@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {weatherMode} from '../weather-effects.js';
+import {celestial,phaseName,skySVG} from '../astronomy.js';
+assert.equal(weatherMode({temperature:-1,rain:true}),'frost');
+assert.equal(weatherMode({temperature:5,rain:true}),'rain');
+assert.equal(weatherMode({temperature:5,dewPoint:4,humidity:95}),'dew');
+assert.equal(weatherMode({temperature:5,dewPoint:1,humidity:80}),'clear');
+assert.equal(weatherMode({temperature:-2,enabled:false}),'off');
+assert.equal(weatherMode({temperature:NaN,dewPoint:NaN,humidity:NaN}),'clear');
+let c=celestial(Date.parse('2026-03-20T12:00:00Z'),0,0);assert(c.sun.alt>85,c.sun.alt);assert(c.fraction>=0&&c.fraction<=1);assert(c.moon.az>=0&&c.moon.az<360);assert(c.moon.alt>=-90&&c.moon.alt<=90);
+assert.equal(phaseName(0),'Neumond');assert.equal(phaseName(.5),'Vollmond');assert.equal(phaseName(.75),'Letztes Viertel');
+const t=Date.parse('2026-12-02T12:00:00Z');assert(!skySVG(t,53.9,9.9,t-43200000,t+43200000).includes('NaN'));console.log('Weather mode and astronomical sanity tests passed');

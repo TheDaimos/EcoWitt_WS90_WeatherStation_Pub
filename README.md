@@ -1,11 +1,7 @@
 # Weather Station Premium
 
-Premium weather instruments for Home Assistant, starting with the Ecowitt WS90 (including Shelly/BTHome and classic Ecowitt gateways). Manufacturer-independent YAML entity mapping.
+Premium, manufacturer-independent local Home Assistant weather station card, starting with Ecowitt WS90 and Shelly/BTHome. YAML entity mapping.
 
-## Status
-Repository initialization; no installable release is published here yet. The existing V1.2.0 package is the intended rollback baseline. V1.3.0 DEV will be developed separately after the exact baseline is imported.
+**Development branch: V1.3.0 DEV 3.** Runtime source and five local graphic assets are now tracked under [frontend/](frontend/). See [installation and version notes](frontend/README.md), [design](docs/DESIGN.md), [seven-view specification](docs/VIEW-SYSTEM.md), and [DEV 3 implementation record](docs/DEV-3.md).
 
-## Design direction
-Photorealistic brushed stainless steel, polished bevels, recessed glass, brass pointers, dark blue dials, original GewitterRadar spring compass, horizontal solar/lunar timeline, responsive 1–3-column layout and optional wipeable weather effects.
-
-No affiliation with Ecowitt, Shelly or Home Assistant is implied. Do not publish private sensor IDs, locations, credentials, or third-party stock reference images. License and rights for reused artwork/code must be reviewed before distribution.
+This is a testable development snapshot, not a released or visually approved final version. Real-device validation and public redistribution-rights review remain pending. No affiliation with Ecowitt, Shelly or Home Assistant is implied. Personal entity IDs, locations and credentials must remain local.

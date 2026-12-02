@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {rangeFor,daylight,fetchHistory} from '../history.js';
+const tz='Europe/Berlin';
+const dst=rangeFor('yesterday',tz,Date.parse('2026-03-30T12:00:00Z'));assert.equal((dst.end-dst.start)/3600000,23);
+const winter=rangeFor('yesterday',tz,Date.parse('2026-10-26T12:00:00Z'));assert.equal((winter.end-winter.start)/3600000,25);
+assert.equal(daylight(Date.parse('2026-12-02T11:00:00Z'),53.9,9.9),true);assert.equal(daylight(Date.parse('2026-12-02T23:00:00Z'),53.9,9.9),false);
+const make=(values)=>({config:{time_zone:tz,latitude:53.9,longitude:9.9},callApi:async(_,path)=>{let a=Date.parse(decodeURIComponent(path.split('/').at(-1).split('?')[0])),end=Date.parse(new URLSearchParams(path.split('?')[1]).get('end_time'));return [values.map((v,i)=>({state:String(v),last_changed:new Date(a+(end-a)*i/values.length).toISOString()}))];}});
+let d=await fetchHistory(make([0,2,2,3]),'sensor.rain','hour',{rain:true,confirmed:true,totalIncreasing:true});assert.equal(d.sum,3);assert.equal(d.coverage,1);assert.equal(d.values.reduce((a,b)=>a+(b.v||0),0),3);
+d=await fetchHistory(make([10,12,0,1.5]),'sensor.rain','hour',{rain:true,confirmed:true,totalIncreasing:true});assert.equal(d.sum,3.5);
+d=await fetchHistory(make([0,2,3]),'sensor.rain','hour',{rain:true,confirmed:false});assert.equal(d.has,false);
+d=await fetchHistory(make([0,2,3]),'sensor.rain','year',{rain:true,confirmed:true,totalIncreasing:false});assert.equal(d.has,false);
+d=await fetchHistory(make([2,4,6,8]),'sensor.temperature','hour');assert.equal(d.min,2);assert.equal(d.max,8);assert.ok(Math.abs(d.mean-5)<.0001);
+d=await fetchHistory(make([2,'unavailable',6,8]),'sensor.temperature','hour');assert.ok(Math.abs(d.coverage-.75)<.0001);
+console.log('8 history checks passed: DST, daylight, rain differences/reset, no unconfirmed totals, temperature/time-weighting, gaps');

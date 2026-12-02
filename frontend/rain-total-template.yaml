@@ -1,0 +1,22 @@
+# OPTIONAL: Home Assistant Template-Sensor für einen bestätigten kumulativen
+# WS90-Niederschlagszähler (mm). NICHT für Regenraten oder Einzelmengen verwenden.
+# Bei bereits vorhandener total_increasing-Entität ist dieser Helfer unnötig.
+# Den Quellnamen an zwei Stellen durch die tatsächliche Entity-ID ersetzen.
+# Als Package speichern (wenn packages eingebunden sind) oder sensor-Liste
+# in den bestehenden template:-Abschnitt der configuration.yaml einfügen.
+template:
+  - sensor:
+      - name: Wetterstation Regenzaehler
+        unique_id: weather_station_premium_rain_total
+        device_class: precipitation
+        state_class: total_increasing
+        unit_of_measurement: mm
+        availability: >-
+          {{ is_number(states('sensor.ws90_niederschlagsmenge'))
+             and state_attr('sensor.ws90_niederschlagsmenge', 'unit_of_measurement') == 'mm'
+             and states('sensor.ws90_niederschlagsmenge') | float(0) >= 0 }}
+        state: >-
+          {{ states('sensor.ws90_niederschlagsmenge') | float(0) }}
+# Nach Konfigurationsprüfung und Laden der Templates die tatsächlich erzeugte
+# Entitäts-ID in Lovelace entities.rain_total eintragen (vermutlich
+# sensor.wetterstation_regenzaehler). Langzeitstatistiken beginnen ab Erstellung.

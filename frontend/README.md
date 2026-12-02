@@ -1,0 +1,93 @@
+# Weather Station Premium – V1.3.0 DEV 3
+
+Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
+
+## Installation
+Kompletten Ordnerinhalt nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.2.0 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.0-dev.3` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen DEV 3 — View System V1
+- Sieben funktionale Presets: Master, Clean, Climate, Wind, Rain, Astronomy, Ambient. Auswahl im Header, gespeicherte Wahl pro Browserprofil und Karte; `view.preset`, `view.density`, `view.remember`. Eindeutiger `storage_key` optional. Master bleibt Standard.
+- Clean: große Temperatur, kompakte Live-Messwerte, reduzierte Astronomie. Ambient: Temperatur, Feuchte, Taupunkt und Wind; übrige Ansichten über Header erreichbar.
+- Climate: großer Feuchtigkeitsspektrum-Bereich, Temperatur und Luftdruck, Taupunkt, weitere Live-Messwerte. Wind: großer Originalkompass mit unveränderter Federinstanz, vollständige Wind-/Böenkurve. Rain: großes Histogramm, Temperatur und Feuchte. Astronomy: horizontale Sonnen-/Mondbahnen im Vordergrund, Licht/UV.
+- Temperatur-/Taupunktkurven (gleiche Einheiten) und Wind-/Böenkurven (in konfigurierter Windeinheit) nutzen denselben Zeitraum; Sekundärserie nur mit verfügbaren historischen Daten. Maximalböe zusätzlich. Keine erfundenen Daten.
+- Klare Scheibe im Header: vollständiges Freiwischen mit konfigurierter Neubildung. Wischmodus und Effekte an/aus erhalten.
+- 35 Ansicht-/Breitenkombinationen (360/390/768/1024/1280 CSS px) in Chromium geprüft, einschließlich Dialogauswahl, Überlauf, Dom-Identität, Kompassanimation, Historiennavigation, Speichertest, Detailgrad, leere Scheibe. Vorherige Tests bestanden. Keine reale HA-/WebKit-Abnahme.
+- Grafische Arbeitsstufe, nicht die endgültige fotorealistische Gestaltung: separate neue Hi-Res-Mastergrafiken für alle Presets, analoge Thermometer-/Barometer-Instrumente, GR-Mondbilder, historische Windrose, Regenkalender/Regendauer, automatische Wetteransicht bleiben offen. Regenzählersemantik nicht bestätigt. Focus-Views nutzen zwei Spalten für Nebenmodule, sofern Platz; Master respektiert 1/2/3 Spalten. Rain-Sensorwert in reduzierten Ansichten ausdrücklich kein Periodentotal.
+
+## Änderungen DEV 2
+- Tap auf Kompass: Kompakt → Premium → Maximized. Original-SVG und Federinstanz bleiben erhalten.
+- Windgeschwindigkeit und Böen vertikal neben dem Kompass, rechts oder links konfigurierbar.
+- Historie bleibt bei allen Größen gleich breit und 74 CSS-Pixel hoch. Tap auf Diagramm oder Überschrift öffnet Windhistorie; Böenhistorie separat in der Detailansicht.
+- `compass.size`, `values_position`, `remember_size`, `tap_action`; optional `storage_key` zur Unterscheidung mehrerer Karten mit gleichen Entitäten. Speicherung pro Browserprofil/Origin, nicht synchronisiert.
+- Browserlayout bei 360/390/768/1024/1280 px getestet. Gleiche DOM-Identität von SVG, Federobjekt und Diagramm während Größenwechsel bestätigt. Speichertest mit simuliertem localStorage (Browsernavigation in Testumgebung blockiert). Keine echten HA-Gerätetests. Die sieben Ansichts-Presets waren in DEV 2 noch offen; siehe DEV 3.
+- `python tests/test-compass-layout.py` führt diese Tests aus. Bei schmalen Spalten ist Maximized durch lesbare Windwerte begrenzt. DEV 2 zeigte Windgeschwindigkeit; DEV 3 ergänzt die gemeinsame Böenkurve.
+
+## Änderungen DEV 1
+- Generierter Edelstahl-Master als optimiertes WebP, 9-Slice-Rahmen und Feuchtigkeitsinstrument. Original-Master separat erhältlich, kein Stockfoto.
+- Tap auf Feuchtigkeitswert: Spektrum → Digital → Historie. Taupunkt und Abstand bleiben sichtbar. Wahl lokal gespeichert.
+- Windstille/Messausfall löscht den visuellen Nadelwinkel nicht mehr. Die originalen Federparameter bleiben unverändert. Kein künstlicher Windverlauf.
+- Horizontale Sonnen-/Mondhöhenkurven mit approximierten lokalen Ereigniszeiten (kein Zenit-Versprechen). Mondauf-/untergang approximiert ohne vollständige topozentrische Korrektur. GR-Mondbilder noch nicht eingebunden.
+- Weather Effects und Wischmodus im Header; auf Mobile zweite Kopfzeile. Bestehende Canvas-Effekte erhalten.
+- Responsive 1/2/3 Spalten; Bluetooth-Signalstärke optional im Diagnosefooter.
+
+## Tests
+`node tests/test-history.mjs`, `node tests/test-effects-astronomy.mjs`, `python tests/test-browser.py` (Playwright + Chromium unter /usr/bin/chromium). Browserprüfung mit simuliertem HA: Zwischenpositionen nach Windstille, gleichbleibende Updates, Violett, 3 Ansichten, Header, 360/390/768/1024/1280 px, Frost/Wischen/Deaktivieren. Keine echten HA-/iPad-/iPhone-Tests. Die vollständige grafische Annäherung an den Master, Rundthermometer, Barometer, GR-Mondassets und Veröffentlichung stehen aus. Keine persönlichen Entitäten im öffentlichen Beispiel. Kein öffentliches Release.
+
+---
+
+## Historische Dokumentation V1.2.0 (Rückfallreferenz; Ressourcenpfad oben verwenden)
+
+# Weather Station Premium 1.2.0
+
+Eigenständige Lovelace-Karte, lokal, ohne Cloud oder externe Grafikbibliothek. V1.1.0 und V1.0.0 bleiben unangetastet. Alle Sensor-Entitäten werden per YAML zugeordnet.
+
+## Installation
+
+1. Den Inhalt dieses Ordners nach `/config/www/js/weather_station_premium_card/` kopieren. Wichtig: `compass.js`, `history.js`, `weather-effects.js`, `astronomy.js` und den kompletten `assets`-Ordner ebenfalls kopieren, nicht nur die Hauptdatei.
+2. In HA → Einstellungen → Dashboards → Ressourcen die bisherige Ressource bearbeiten (nicht doppelt hinzufügen): `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.2.0`, Typ JavaScript-Modul. Bei Cache-Problemen Frontend neu laden, ggf. App-Cache leeren.
+3. `beispiel.yaml` in eine manuelle Lovelace-Karte übernehmen, **alle Beispiel-Entity-IDs durch echte IDs ersetzen**. `type` ist wie in V1.0.0 `custom:weather-station-premium`. Kein HA-Neustart für reine Frontend-Dateien erforderlich.
+4. Karte über die volle verfügbare Breite platzieren (Sections: 12 Spalten); Dashboard-Karte für Desktop ggf. über mehrere Abschnitte verbreitern.
+
+## Bedienung
+
+- Sechs gleichwertige Hauptbereiche: Temperatur, Wind, Niederschlag, Außenklima (Feuchte + Taupunkt), Helligkeit + UV, Luftdruck.
+- Kurzer Tap auf Zeitraumbeschriftung: nächster Zeitraum. Pfeil antippen oder 500 ms gedrückt halten: Menü. Maus-Rechtsklick bzw. Pfeil-nach-unten-Taste geht ebenfalls.
+- Tap auf Instrument-Icon oder Diagramm: Detailansicht; Chevron zurück. Taupunkt, UV und Böen haben eigene Detailhistorien. Info-Icon: HA-Entitätsdialog.
+- Tag/Nacht: Sonnenstand aus HA-Standort (astronomische Näherung), nicht feste Uhrzeiten. Zeiträume in der HA-Zeitzone; „Monat“ und „Jahr“ sind laufender Kalendermonat bzw. laufendes Kalenderjahr, „letzte 7 Tage“ rollierende 168 Stunden. Rohwerte zeitgewichtet, Stundenwerte näherungsweise. Helligkeit in Lux (nicht Sonnenscheindauer). Windhistorie in der Einheit der Quell-Entität; Live in `wind_unit`.
+- Niederschlag: Summe, nicht Mittelwert. Das Widget zeigt absichtlich keinen Quell-Zählerstand als Periodensumme an. Für die kurzen Zeiträume muss die Quelle ein kumulativer Zähler sein; `rain_mode: cumulative` nur aktivieren, wenn das sicher geprüft wurde. Bei `state_class: total_increasing` wird das automatisch akzeptiert. Für Monat/Jahr ist ein `total_increasing`-Sensor erforderlich, optional über `entities.rain_total`. Eine nicht verifizierte oder inkrementelle Quelle wird nicht blind summiert. Sinkende Zählerstände werden nur bei `total_increasing` als Reset interpretiert; keine rückwirkend erfundenen Daten. Rohwertänderungen über Zeitgrenzen sind nur bis zur Auflösung des Recorders bekannt. Lücken/Teilabdeckung werden angezeigt; HA-Ausfälle oder unveränderte Sensoren, die nicht als unavailable markiert wurden, sind über den Recorder nicht immer zu erkennen.
+- Recorder: kurze Zeiträume über REST History; Monat/Jahr über stündliche Langzeitstatistik plus aktuellem Rohverlauf, mit Fallback auf höchstens 7 Tage Rohverlauf, wenn keine Langzeitstatistik vorhanden ist. Standard-Retention in HA i.d.R. 10 Tage für Rohwerte; keine rückwirkende Statistik für zuvor nicht erfasste Entitäten. Eine Statistik ist nur verfügbar, wenn HA diese tatsächlich erzeugt. Monats-/Jahres-Tag/Nacht-Mittelwerte sind aufgrund der Stundenaggregation Näherungen. Daten können fehlen; „—“ ist kein Nullwert.
+- Windkompass: SVG-Grunddesign A aus GewitterRadar, originale Nadelpfade, Skalenmaße, Farbverläufe (Grau, Blau, Rot; Violett ergänzt), Feder-Dämpfer-Modell mit originalen Parametern. Wind und Böen statt Blitzrate als Intensität, Windrichtung zeigt Herkunftsrichtung. Bei Windstille ausgegraut, bei ungültigem Richtungssensor ebenfalls. Reduzierte Bewegung wird respektiert. Farbgrenzen in km/h, konfigurierbar. Kein externer Zugriff zur Laufzeit. Original-PNG-Rahmenvarianten B–F sind in diesem Build nicht enthalten; exakte Zuordnung des Screenshot-Rahmens offen. Grafische Auskopplung ohne Blitzmarkierung und ohne die GR-Kalibrier-/Auswahloberfläche, kein pixelidentisches 1:1-Rendering garantiert.
+
+## Herkunft Kompass
+
+- https://github.com/TheDaimos/gewitterradar/blob/main/frontend/modules/instruments/compass.js (Blob bb1c71367fab8416fb16245ed440dbcb82f51a12; Federparameter und Integrator)
+- https://github.com/TheDaimos/gewitterradar/blob/main/frontend/modules/ui/skeleton.js (SVG-Grafik)
+- https://github.com/TheDaimos/gewitterradar/blob/main/frontend/modules/instruments/compass-scale.js (Skalengeometrie A)
+- Originale vier WebP-Icons aus Nutzer-Uploads unverändert. Sonstige Symbole über HA MDI. Keine neue Grafik generiert.
+
+## Teststatus
+
+Lokale Browser-/Simulationstests mit Mock-HA, keine direkte Installation im echten HA. Entity-IDs und tatsächliche Zählersemantik vor Produktivbetrieb prüfen. `demo.html` simuliert Messwerte und historische Verläufe; im Browser über einen lokalen HTTP-Server öffnen, nicht als echte Messdaten verstehen.
+
+## V1.2.0 – Weather Effects / Glass Surface
+
+- Eine transparente Glasschicht mit Reflexionen liegt über den Instrumenten. Im Normalmodus ist die Canvas nicht interaktiv und blockiert keine Schaltflächen, Long-Press oder das Scrollen.
+- Schalter **Weather Effects AN/AUS**: lokale Browserpräferenz je Kartenname und Temperaturentität (bei `enabled: false` startet die Karte aus; der Schalter kann sie zur Laufzeit einschalten). Die dezente Glasreflexion bleibt als Designelement erhalten. Die Wettereffekte selbst sind vollständig abschaltbar.
+- **Scheibe wischen** aktiviert den Wischmodus. Mit gedrückter Maus oder Finger über die Scheibe ziehen: lokal werden sämtliche Wettereffekte entfernt, nicht die Instrumente. Anschließend Wischen beenden, um normal zu scrollen und die Karte zu bedienen. Die Steuerelemente bleiben erreichbar. Die Fläche bleibt bei unverändertem Wetterzustand und HA-Updates erhalten, beim Größenwechsel wird die Maske skaliert. Nach der konfigurierten Wartezeit wachsen Effekte langsam nach; `regrow_seconds: 0` deaktiviert das Nachwachsen. Ein Wechsel des Wetterzustands baut die Oberfläche neu auf.
+- Priorität: Frostsimulation bei gemessener Lufttemperatur ≤ 0 °C, sonst Regen (binärer Regensensor oder positive Regenrate), sonst Taupunktnähe (Abstand ≤ `dew_threshold`, Standard 2 K, oder relative Luftfeuchte ≥98 %), sonst klar. Celsius/Fahrenheit/Kelvin werden unterstützt. Die Simulation ist kein Nachweis echter Oberflächentemperatur, Vereisung oder Kondensation. Regenzählerstand allein löst keinen Regeneffekt aus.
+- Tropfen mit Lichtreflexionen und Laufspuren, feinste Kondensationstropfen und prozedural erzeugte Eisblumen; keine Stockfotos eingebunden. Die Effekte sind statisch, abgesehen vom interaktiven Freiwischen und dem zeitverzögerten Nachwachsen. Die Canvas-Auflösung ist begrenzt, es gibt keine permanent laufende Partikelanimation.
+- Einstellungen siehe `beispiel.yaml`. `weather_effects: false` startet deaktiviert. Alle vorhandenen Entitätszuordnungen und Regen-/Historienoptionen bleiben kompatibel.
+
+## Sonne & Mond
+
+Gemeinsames horizontales Himmelsdiagramm: außen Horizont (0° Höhe), innen Zenit (90°); Azimut 0° Nord, 90° Ost, 180° Süd, 270° West. Goldene Sonnenbahn, gestrichelte silberblaue Mondbahn, Marker für aktuelle Richtung/Höhe. Unter dem Horizont befindliche Objekte werden hohl am Rand dargestellt. Bahnen beziehen sich auf den heutigen lokalen Kalendertag in der HA-Zeitzone, nur sichtbare geometrische Abschnitte werden gezeichnet. Mondphase und beleuchteter Anteil werden näherungsweise aus dem geozentrischen Winkel berechnet. Berechnung lokal aus `hass.config.latitude`/`longitude`, Uhrzeit und Zeitzone; keine neue HA-Integration, keine Cloud, kein Standortzugriff des Browsers. Aktualisierung je Minute. Keine hochpräzise Ephemeride (insbesondere Mondparallaxe und Refraktion nicht berücksichtigt). Abschaltbar mit `astronomy: false`.
+
+## Kompass V1.2
+
+Der bestehende SVG-Hammerschlagfilter `hammerSteel` und die Federmechanik bleiben unverändert. Kein PNG-Rahmen. Die exakte historische Bezeichnung „Hammerschlag Rustikal“ konnte im geprüften aktuellen GR-Quelltext nicht separat verifiziert werden; verwendet wird weiterhin SVG A mit Hammerschlagfilter. Keine pixelgenaue Identitätszusage.
+
+## Demo V1.2
+
+`demo-standalone.html` enthält alle Module und Bilder eingebettet. Über „Wetter“ zwischen klar, Regen, Tau und Frost wechseln; „Wind ändern“ testet die originale Federanimation. Alle Messwerte und Historien der Demo sind simuliert, die Sonne/Mond-Position wird für den simulierten Standort berechnet. Die Browserprüfung erfolgt mit Mock-HA, nicht in der realen Companion-App.
+
+Test V1.2.0: Chromium Desktop (Regen/Tau/Frost, lokales Wischen, AUS, Historiennavigation, Nadelfarbe, Himmelsdiagramm); Chromium mobile Touch-Emulation (Pointer-Ereignisse und transparente Wischspur bei stabiler Kartengröße); acht bestehende Historientests sowie Effektzustands- und astronomische Plausibilitätstests. Keine iOS-/Android-Realgeräteabnahme.

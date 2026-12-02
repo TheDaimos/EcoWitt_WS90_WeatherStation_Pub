@@ -1,0 +1,60 @@
+type: custom:weather-station-premium
+title: Wetterstation
+subtitle: Ecowitt WS90 · Garten
+wind_unit: km/h  # alternativ m/s
+show_diagnostics: false  # bei kabelgebundener WS90 zunächst ausblenden
+entities:
+  # Alle Entity-IDs sind Beispiele! Durch tatsächliche IDs ersetzen.
+  temperature: sensor.ws90_temperatur
+  humidity: sensor.ws90_luftfeuchtigkeit
+  pressure: sensor.ws90_druck
+  dew_point: sensor.ws90_taupunkt
+  wind_speed: sensor.ws90_geschwindigkeit
+  wind_gust: sensor.ws90_geschwindigkeit_2
+  wind_direction: sensor.ws90_richtung
+  rain: sensor.ws90_niederschlagsmenge
+  rain_detected: binary_sensor.ws90_feuchte
+  illuminance: sensor.ws90_beleuchtungsstarke
+  uv_index: sensor.ws90_uv_index
+  # Optional, nur bei vorhandener Entität eintragen:
+  # rain_rate: sensor.ws90_regenintensitat
+  # solar_radiation: sensor.ws90_solarstrahlung
+  # voltage: sensor.ws90_spannung
+  # battery: sensor.ws90_batterie
+  # rain_total: sensor.wetterstation_regenzaehler  # optional, kumulativer total_increasing-Zähler
+# Die WS90 Shelly Edition meldet laut Dokumentation/Community kumulierten Niederschlag.
+# Prüfen, ob diese konkrete Quell-Entität tatsächlich der kumulative mm-Zähler ist.
+# Für andere Geräte mit unbekannter Zählerart entfernen.
+# rain_mode: cumulative  # erst nach Prüfung aktivieren
+history_default: today  # hour, 24h, today, yesterday, 7d, month, year
+compass:
+  size: premium  # compact, premium, maximized
+  values_position: right  # right oder left
+  remember_size: true
+  tap_action: cycle_size  # history als Alternative
+  spring_needle: true
+  dynamic_motion: true
+  color_source: wind_speed  # alternativ wind_gust
+  color_thresholds:        # stets km/h, unabhängig von wind_unit
+    blue: 20
+    red: 62
+    purple: 118
+
+# Optische Effekte, kein Nachweis echter Oberflächenkondensation oder Vereisung.
+weather_effects:
+  enabled: true
+  intensity: 0.8       # 0.15 bis 1.0
+  dew_threshold: 2     # Kelvin Taupunktabstand
+  brush_radius: 36     # Pixel
+  regrow_seconds: 90   # 0 = freigewischte Bereiche bleiben bis zum Wetterwechsel frei
+astronomy: true        # HA-Standort, lokale astronomische Näherung
+
+layout:
+  columns: auto  # auto, 1, 2 oder 3; bei schmaler Karte reduziert
+
+# View-System: Master, Clean, Climate, Wind, Rain, Astronomy, Ambient
+view:
+  preset: master
+  density: balanced  # compact, balanced, detailed
+  remember: true
+# storage_key: weather-garden  # eindeutig, wenn mehrere Karten dieselben Entitäten nutzen
