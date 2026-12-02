@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — V1.3.6 DEV
+## Unreleased — V1.3.7 DEV
+- One-row responsive header controls and separate left solar / right lunar information.
+- Active lunar tile halo with illumination-dependent strength, no new-moon halo, independent configuration.
+- HA Moon phase integration with explicit calculated and moon_integration switches; preferred integration with automatic calculation fallback only if enabled.
+- Existing history, compass, views, rain setup, and moon asset regressions passed locally.
+
+## V1.3.6 DEV
 - Larger original premium icons in header and instrument panels; responsive sizes.
 - Complete eight-phase moon strip under astronomy with highlighted active phase, illumination and average synodic period.
 - Existing rain setup, views and compass regression tests passed locally.

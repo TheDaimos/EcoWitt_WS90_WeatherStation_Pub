@@ -48,7 +48,14 @@ weather_effects:
   dew_threshold: 2     # Kelvin Taupunktabstand
   brush_radius: 36     # Pixel
   regrow_seconds: 90   # 0 = freigewischte Bereiche bleiben bis zum Wetterwechsel frei
-astronomy: true        # HA-Standort, lokale astronomische Näherung
+astronomy:
+  enabled: true
+  calculated: true
+  moon_integration: true
+  moon_entity: sensor.moon_phase
+  moon_halo:
+    enabled: true
+    intensity: 0.7
 
 layout:
   columns: auto  # auto, 1, 2 oder 3; bei schmaler Karte reduziert

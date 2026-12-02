@@ -1,9 +1,32 @@
-# Weather Station Premium – V1.3.6 DEV
+# Weather Station Premium – V1.3.7 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.5 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.6` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.6 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.7` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V1.3.7 DEV
+- Einzeilige Toolbar mit kompakten Beschriftungen; Statushinweis separat.
+- Sonnenzeiten links, Mondzeiten rechts; acht Originalgrafiken.
+- Halo nur um die aktive Mondphase, ohne Clipping durch die Mondkachel; stufenlos nach berechneter Beleuchtung, Neumond ohne und Vollmond maximal. Separat abschaltbar.
+- HA Moon als bevorzugte Quelle wenn beide Schalter true; calculated-only, integration-only und beide false (keine Mondphasenanzeige) werden unterstützt. Geometrie und Beleuchtung bleiben lokale Näherungen. Quelle sichtbar; fehlende Integration fällt nur bei calculated=true zurück.
+- Bestehendes `astronomy: true` bleibt kompatibel. `astronomy: false` oder `enabled: false` schaltet die Astronomiekachel ab.
+
+```yaml
+astronomy:
+  enabled: true
+  calculated: true
+  moon_integration: true
+  moon_entity: sensor.moon_phase
+  moon_halo:
+    enabled: true
+    intensity: 0.7
+```
+
+Die Entity-ID muss der tatsächlich installierten Moon-Integration entsprechen. Die Integration meldet nur eine Phase, keinen exakten Beleuchtungsgrad. `intensity` liegt zwischen 0 und 1. Bei fehlender Standortposition und gültiger Integration bleibt die Phase sichtbar, der Halo nutzt dann eine nominale Phasenstärke. Keine HA-Konfigurationsänderungen durch die Karte.
+
+### Prüfungen V1.3.7
+`node --experimental-default-type=module tests/test-moon-selection.mjs` und `python tests/test-v137.py` prüfen die vier Schalterkombinationen, acht Integrationszustände, Rückfall und Wiederkehr, Halo-Extrema und Ausschalter, einzeilige Toolbar und Ausrichtung bei sechs Breiten 320–1920 px. Zusätzlich wurden die bisherigen Browser-, Kompass-, View-, Historien-, Regenassistenten- und Mondphasen-Tests ausgeführt. Simulierte HA-Daten; tatsächliche HA-/iOS-/Android-Abnahme bleibt offen. Originale Kompassmechanik und Assets sind unverändert.
 
 ## Änderungen V1.3.6 DEV (2026-12-02)
 - Größere Premium-Icons (Header 88 × 72 px, Instrumentbilder 66 × 66 px; responsive reduziert).
