@@ -1,0 +1,22 @@
+# Ecowitt WS90 Shelly Edition / BTHome
+# Home Assistant Package – Niederschlags-Langzeitstatistik
+# Nur für einen fortlaufenden, kumulativen Niederschlagszähler verwenden.
+# Bei einem Zähler-Reset interpretiert total_increasing den neuen Wert
+# als Beginn eines neuen Zählerzyklus.
+# Die Originalentität bleibt unverändert.
+
+template:
+  - sensor:
+      - name: Wetterstation Regenzaehler
+        unique_id: weather_station_premium_rain_total
+        device_class: precipitation
+        state_class: total_increasing
+        unit_of_measurement: "mm"
+        icon: mdi:weather-pouring
+        availability: >-
+          {% set entity = 'sensor.ws90_niederschlagsmenge' %}
+          {{ is_number(states(entity))
+             and state_attr(entity, 'unit_of_measurement') == 'mm'
+             and states(entity) | float(0) >= 0 }}
+        state: >-
+          {{ states('sensor.ws90_niederschlagsmenge') | float(none) }}

@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — V1.3.4 DEV
+## Unreleased — V1.3.5 DEV
+- Rain setup assistant: entity, unit, counter semantics and actual Recorder statistics checks; copyable package and card YAML.
+- Generic ecowitt_ws90_pkg.yaml included; personalized sensor IDs remain in private local ZIP only.
+- Existing view, compass, moon and effects regression tests passed locally.
+
+## V1.3.4 DEV
 - Sequential version numbering from V1.3.4 onward.
 - Responsive Wind Focus with full-sized history beside compass on wide cards, stacked on narrow cards.
 - Clean/Ambient atmospheric weather effects; optional HA weather entity; subtler glass, shared mood and original wiping.

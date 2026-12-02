@@ -1,9 +1,18 @@
-# Weather Station Premium – V1.3.4 DEV
+# Weather Station Premium – V1.3.5 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-Kompletten Ordnerinhalt nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.2.0 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.4` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.4 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.5` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V1.3.5 DEV (2026-12-02)
+- Niederschlagsassistent über das Info-Symbol oder die neue Schaltfläche „Einrichtung öffnen“ bei fehlender Konfiguration. Er prüft die zugeordneten Sensoren, Einheit mm, Verfügbarkeit, explizite Zählerbestätigung, total_increasing und echte Stundenstatistik-Werte der letzten sieben Tage. Fehlende Statistik und fehlende Berechtigung werden getrennt angezeigt. Keine automatische Bestätigung, kein Eingriff in HA.
+- Passendes Package und YAML-Ergänzungen kopierbar, alternativ Text manuell markieren; kein zweites Package vorgeschlagen, wenn ein geeigneter Langzeitzähler bereits zugeordnet ist. Bestehende native total_increasing-Sensoren benötigen keinen zusätzlichen Helfer.
+- Nicht bestätigte oder inkompatible Regenquellen liefern weiterhin keine erfundene Periodensumme. Sensorwert wird getrennt gekennzeichnet. Bei Wechsel der Zählerklasse wird der Regenhistorien-Cache neu ausgewählt. Alle bisherigen Ansichten, Mondassets, Federnadel und Wettereffekte bleiben erhalten.
+- Lokale Tests: 14 Assistenten-Assertions, 8 Historienprüfungen, Astronomie/Wetter, Dialog/Kopieren/Recorder (simuliert), 35 Ansichts-/Breitenkombinationen, 18 Wetter-/Ansichtskombinationen und Kompassregressionen bestanden. HA/Companion-App-Realtest offen.
+
+## Sensor-Package
+Die Datei `ecowitt_ws90_pkg.yaml` gehört nach `/config/packages/`, **nicht** in den JS-Ordner. In der persönlichen ZIP ist sie bereits für die konkrete WS90 konfiguriert; im öffentlichen GitHub-Quellcode enthält sie nur eine Beispiel-ID, die ersetzt werden muss. Alternativ generiert der Assistent das Package passend zur aktuell hinterlegten Entität. Nur eine der Package-Varianten verwenden (nicht zusätzlich `rain-total-template.yaml` installieren). Packages müssen bereits eingebunden sein, z. B. `homeassistant: packages: !include_dir_named packages` als korrekt eingerücktes YAML. HA-Konfiguration prüfen und neu starten. Die erzeugte Entity-ID prüfen, dann unter `entities: rain_total` zuordnen. `rain_mode: cumulative` nur für bestätigten kumulativen Originalsensor verwenden. Langzeitstatistik beginnt erst mit Einrichtung des neuen Sensors, soweit Recorder ihn erfasst. Eine tatsächliche Zählerrücksetzung gilt nur bei `total_increasing` als neuer Zählerzyklus.
 
 ## Änderungen V1.3.4 DEV (2026-12-02)
 - Versionsnummern künftig fortlaufend: V1.3.4, danach V1.3.5 usw.

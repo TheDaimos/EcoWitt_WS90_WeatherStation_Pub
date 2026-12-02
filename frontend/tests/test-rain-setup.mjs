@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {rainSetup,rainPackage,rainStatistics} from '../rain-setup.js';
+const raw='sensor.rain',total='sensor.total',config={entities:{rain:raw}},state=(v,sc='measurement',u='mm')=>({state:v,attributes:{state_class:sc,unit_of_measurement:u}});
+assert.equal(rainSetup(config,{[raw]:state('0')}).shortReady,false);
+assert.equal(rainSetup({...config,rain_mode:'cumulative'},{[raw]:state('0')}).shortReady,true);
+assert.equal(rainSetup(config,{[raw]:state('0','total_increasing')}).longSource.id,raw);
+assert.equal(rainSetup({...config,entities:{rain:raw,rain_total:total}},{[raw]:state('0','total_increasing')}).longSource.id,raw);
+assert.equal(rainSetup({...config,entities:{rain:raw,rain_total:total}},{[total]:state('0','total_increasing')}).longSource.id,total);
+assert.equal(rainSetup({...config,rain_mode:'cumulative'},{[raw]:state('0','measurement','mm/h')}).shortReady,false);
+assert.equal(rainSetup(config,{[raw]:state('unavailable')}).raw.available,false);
+assert.equal(rainSetup(config,{[raw]:state('')}).raw.available,false);
+assert.equal(rainSetup(config,{[raw]:state('-1')}).raw.available,false);
+assert.ok(rainPackage(raw).includes("states('sensor.rain') | float(none)"));assert.equal(rainPackage('sensor.bad\nkey'),'');
+assert.deepEqual(await rainStatistics({callWS:async()=>({[total]:[{change:0},{change:null},{change:2}]})},total),{status:'available',count:2});
+assert.equal((await rainStatistics({callWS:async()=>({[total]:[]})},total)).status,'empty');
+assert.equal((await rainStatistics({callWS:async()=>{throw Error('offline')}} ,total)).status,'error');
+console.log('14 rain setup assertions passed');
