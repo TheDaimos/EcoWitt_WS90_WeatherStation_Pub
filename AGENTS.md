@@ -1,0 +1,20 @@
+# Development contract — Weather Station Premium
+
+## Scope and workflow
+- Keep the Home Assistant custom card manufacturer-independent. All entity IDs belong in YAML, never in hard-coded device-specific source.
+- Preserve the exact V1.2.0 ZIP and its source before changing runtime code. Do not call an approximate reconstruction a rollback baseline.
+- Develop V1.3.0 on feature/v1.3-premium-redesign. Do not merge or publish a release before validation and owner acceptance.
+- Read docs/DESIGN.md and docs/ROADMAP.md before implementation. Keep changes small, reproducible and documented.
+
+## Protected behavior
+- Reuse the original GewitterRadar compass SVG, rustic hammered steel frame and original spring/damper mechanics. Audit the source and record its upstream commit. Preserve angular shortest-path behavior, velocity, overshoot, settling and four metallic needle colors (gray, blue, red, purple).
+- Fix the visible jump on sparse BTHome updates: keep rendered angle and velocity in a persistent animation instance across hass updates and DOM rerenders. Update target only; animate on requestAnimationFrame while moving. No invented sensor direction. Test 359°→1°, 1°→359°, unchanged updates, disconnect and reattach, reduced motion.
+- Preserve current history periods and statistics, temperature/humidity/dew-point visibility, local wipeable glass, effect toggle, and YAML compatibility. Do not fabricate rainfall totals; validate cumulative semantics and coverage.
+- Do not change GewitterRadar itself when extracting reusable components.
+
+## Quality gates
+- Verify actual code and assets, not only screenshots or mock data. Test math and missing values, then browser interactions and responsive layout with simulated HA data.
+- Browser screenshots at card widths 360, 390, 480, 768, 900, 1024, 1440; portrait and landscape, Panel and Sections, normal and effect-enabled. Check overflow, text readability, touch, scroll, long press and history navigation.
+- Test sparse compass updates at approximately eight-second intervals with unrelated HA state updates in between. Observe intermediate frames and settling; verify no animation restart or snap.
+- Include test commands/results, known limitations, source references and installable ZIP in each delivery. Keep demo values labeled simulated. Real HA/Companion app tests remain owner acceptance.
+- Do not publish private IDs, locations, credentials, private screenshots or unlicensed stock images. Verify artwork/code reuse rights before public distribution. Never mark a task done until its evidence is available.

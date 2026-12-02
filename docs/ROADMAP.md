@@ -1,0 +1,20 @@
+# V1.3.0 DEV backlog
+
+All items are open unless verified in the actual repository. This is a work plan, not an implementation report.
+
+- [ ] Import and verify exact V1.2.0 rollback baseline and source, without exposing personal configuration or unlicensed assets.
+- [ ] Add approved public-safe design master and asset provenance.
+- [ ] Extract original GewitterRadar compass and moon asset sources with pinned upstream commit; identify Hammerschlag Rustikal.
+- [ ] Reproduce compass animation bug; fix persistent animation lifecycle and sparse updates; test four needle colors.
+- [ ] Create separate high-resolution steel frames, dials, pointers and glass assets.
+- [ ] Temperature / humidity / dew point / pressure / rain / light and UV instruments; one-touch views and stored selection.
+- [ ] Horizontal sun/moon astronomy module with event times and curves.
+- [ ] Header Weather Effects controls; retain wipeable rain/dew/frost; test touch vs scroll and reduced motion.
+- [ ] Auto and explicit 1/2/3-column layout, Panel and Sections; test iPad and mobile.
+- [ ] Verify rain counter semantics; preserve raw history and long-term statistics; flag gaps.
+- [ ] Add RSSI, capacitor voltage and optional communications diagnostics.
+- [ ] Automate unit tests and Chromium screenshots (plus WebKit where feasible); compare rendered results with approved master.
+- [ ] Package DEV ZIP, generic YAML example and changelog; owner real-device validation before release.
+
+## Done criteria
+Working code in the DEV branch, reproducible tests, screenshot evidence, installable package, known limitations recorded. Do not replace V1.2.0 baseline or claim production readiness without owner approval.
