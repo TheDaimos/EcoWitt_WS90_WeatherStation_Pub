@@ -4,6 +4,7 @@ subtitle: Ecowitt WS90 · Garten
 wind_unit: km/h  # alternativ m/s
 show_diagnostics: false  # bei kabelgebundener WS90 zunächst ausblenden
 entities:
+  # weather: weather.home  # optional, echte Wetterzustände (Sonne/Nebel/klare Nacht)
   # Alle Entity-IDs sind Beispiele! Durch tatsächliche IDs ersetzen.
   temperature: sensor.ws90_temperatur
   humidity: sensor.ws90_luftfeuchtigkeit

@@ -38,3 +38,17 @@ export class WeatherGlass{
  tick(){if(!this.wiped||!this.regrow||this.last||Date.now()-this.lastWipe<this.regrow*1000)return;const m=this.mask.getContext('2d');m.fillStyle='rgba(255,255,255,.045)';m.fillRect(0,0,this.mask.width,this.mask.height);this.render();if(Date.now()-this.lastWipe>this.regrow*1000+120000){m.fillStyle='#fff';m.fillRect(0,0,this.mask.width,this.mask.height);this.wiped=false;this.render();}}
  destroy(){this.observer.disconnect();for(const [k,v] of Object.entries(this.handlers))this.canvas.removeEventListener(k,v);}
 }
+
+// Sky ambience is illustrative. Actual sky condition is only accepted from an optional HA weather entity.
+export function atmosphereMode({enabled=true,glass='clear',condition='',sunAltitude=NaN,humidity=NaN}={}){
+ if(!enabled)return 'off';
+ if(glass==='frost'||glass==='rain')return glass;
+ if(condition==='fog')return 'fog';
+ if(glass==='dew')return 'dew';
+ if(['rainy','pouring','lightning-rainy','hail'].includes(condition))return 'rain';
+ if(['snowy','snowy-rainy'].includes(condition))return 'frost';
+ if(condition==='sunny')return 'sunny';
+ if(condition==='clear-night')return 'stars';
+ if(Number.isFinite(sunAltitude))return sunAltitude>=0?'daylight':sunAltitude>=-6?'twilight':'night';
+ return 'neutral';
+}

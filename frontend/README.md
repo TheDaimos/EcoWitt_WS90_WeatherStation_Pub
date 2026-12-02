@@ -1,9 +1,21 @@
-# Weather Station Premium – V1.3.0 DEV 3
+# Weather Station Premium – V1.3.4 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-Kompletten Ordnerinhalt nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.2.0 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.0-dev.3` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+Kompletten Ordnerinhalt nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.2.0 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.4` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V1.3.4 DEV (2026-12-02)
+- Versionsnummern künftig fortlaufend: V1.3.4, danach V1.3.5 usw.
+- Wind-Fokus: ab 960 CSS-Pixel Kartenbreite Kompass und Historie nebeneinander; darunter gestapelt. One-Touch-Größen und Original-Federmechanik bleiben erhalten.
+- Astronomy und Clean: volle verfügbare Breite, randseitig weich ausgeblendete Kurven; acht originale Mondphasen des Nutzers als 320px WebP, aktuelle Phase auf Bahn und in der Info; Ambient bei sichtbarem Mond. Phasenbilder sind Klassen, Beleuchtung/Position separat berechnet.
+- Weather Effects: subtile Atmosphäre in Clean/Ambient und Stationshintergrund. Optional `entities.weather: weather.<entity>` für tatsächliche Wetterzustandsangaben (Sonne, klarer Nachthimmel, Nebel); ohne Wetterentität nur Tages-/Nachtlicht aus Sonnenstand und lokale Regen-/Tau-/Frostsimulation. Keine Wolken-/Nebel-/Frostmessung behauptet. Alle Effekte aus über bestehenden Schalter; Wasser/Eis weiterhin wegwischbar.
+- Rain: Außenklima mit Taupunktpotenzial, Temperatur, berechneter absoluter Feuchte und Feuchteverlauf. Keine Oberflächenmessung.
+- Vorherige YAML kompatibel; optionaler Wetterzustand ist nicht erforderlich.
+
+## Prüfstatus V1.3.4
+- Node: 8 Historienprüfungen, Wettermodus und Astronomie-Plausibilität. Chromium: 35 Ansichts-/Breitenkombinationen; drei Kompassgrößen bei fünf Breiten im Master und fünf im Wind-Fokus; 18 Wetter-/Ansichtskombinationen; vollständige Breite von Sonne & Mond; Mondbild tatsächlich geladen; keine Browserfehler. Vorhandene Frost-/Wisch- und Kompassregressionen bestanden. Keine reale Home-Assistant-/iPad-/WebKit-Abnahme.
+- Lokale Wettereffekte sind Illustrationen; insbesondere Luftfrost ist keine gemessene Eisablagerung. Die optional konfigurierte Wetterentität bestimmt klare Sonne, Sterne oder Nebel; sie kann vom örtlichen Sensor abweichen. Mondphase ist eine von acht Bildklassen, keine Echtzeitaufnahme; Astronomie weiterhin Näherungsrechnung.
 
 ## Änderungen DEV 3 — View System V1
 - Sieben funktionale Presets: Master, Clean, Climate, Wind, Rain, Astronomy, Ambient. Auswahl im Header, gespeicherte Wahl pro Browserprofil und Karte; `view.preset`, `view.density`, `view.remember`. Eindeutiger `storage_key` optional. Master bleibt Standard.

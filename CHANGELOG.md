@@ -1,16 +1,23 @@
 # Changelog
 
-## Unreleased — V1.3.0 DEV 3
+## Unreleased — V1.3.4 DEV
+- Sequential version numbering from V1.3.4 onward.
+- Responsive Wind Focus with full-sized history beside compass on wide cards, stacked on narrow cards.
+- Clean/Ambient atmospheric weather effects; optional HA weather entity; subtler glass, shared mood and original wiping.
+- Full-width astronomy in Clean and Celestial, soft edge fade, original eight optimized lunar phase assets.
+- Rain exterior-climate module: condensation potential, absolute humidity, temperature, humidity history.
+- Updated demo, installation notes, local browser and calculation regressions. See docs/V1.3.4.md. No public release.
+
+## V1.3.0 DEV 3
 - Seven view presets and header selector, persisted preferences and detail density.
 - Combined wind/gust and temperature/dew history, max gust; whole-glass clearing.
 - Exact local runtime source and WebP assets imported; local browser and calculation tests.
-- See docs/DEV-3.md for known limitations. No public release.
 
-## V1.3.0 DEV 2 (previous local package)
+## V1.3.0 DEV 2
 - Three compass sizes, stacked wind values, stable spring and chart, history navigation.
 
 ## V1.3.0 DEV 1
 - First generated steel bezel, humidity spectrum, calm-to-wind fix, horizontal astronomy and responsive layout.
 
-## V1.2.0 (previous local package)
+## V1.2.0
 - Wipeable weather effects, astronomy and historical instruments. Exact rollback ZIP remains local; not imported as a release.
