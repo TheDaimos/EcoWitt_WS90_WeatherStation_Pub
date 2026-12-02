@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — V1.3.5 DEV
+## Unreleased — V1.3.6 DEV
+- Larger original premium icons in header and instrument panels; responsive sizes.
+- Complete eight-phase moon strip under astronomy with highlighted active phase, illumination and average synodic period.
+- Existing rain setup, views and compass regression tests passed locally.
+
+## V1.3.5 DEV
 - Rain setup assistant: entity, unit, counter semantics and actual Recorder statistics checks; copyable package and card YAML.
 - Generic ecowitt_ws90_pkg.yaml included; personalized sensor IDs remain in private local ZIP only.
 - Existing view, compass, moon and effects regression tests passed locally.

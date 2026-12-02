@@ -1,9 +1,15 @@
-# Weather Station Premium – V1.3.5 DEV
+# Weather Station Premium – V1.3.6 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.4 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.5` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.5 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.6` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V1.3.6 DEV (2026-12-02)
+- Größere Premium-Icons (Header 88 × 72 px, Instrumentbilder 66 × 66 px; responsive reduziert).
+- Acht originale Mondphasen unter der astronomischen Bahn, aktuelle Phase mit Lichtkante hervorgehoben, Beleuchtung separat. Acht Spalten breit, vier schmal. Synodischer Monat im Mittel 29,53 Tage.
+- Tests: Mondgrafiken und aktive Phase bei fünf Breiten, acht Phasenklassen, keine aktive Phase bei fehlendem Standort; 35 Ansichts-/Breitenkombinationen, Regenassistent, Kompassgrößen, 8 Historien- und 14 Assistentenprüfungen erfolgreich in der lokalen Simulation.
+- Persönliches Sensor-Package unverändert. Kein Eingriff in HA.
 
 ## Änderungen V1.3.5 DEV (2026-12-02)
 - Niederschlagsassistent über das Info-Symbol oder die neue Schaltfläche „Einrichtung öffnen“ bei fehlender Konfiguration. Er prüft die zugeordneten Sensoren, Einheit mm, Verfügbarkeit, explizite Zählerbestätigung, total_increasing und echte Stundenstatistik-Werte der letzten sieben Tage. Fehlende Statistik und fehlende Berechtigung werden getrennt angezeigt. Keine automatische Bestätigung, kein Eingriff in HA.
@@ -112,3 +118,6 @@ Der bestehende SVG-Hammerschlagfilter `hammerSteel` und die Federmechanik bleibe
 `demo-standalone.html` enthält alle Module und Bilder eingebettet. Über „Wetter“ zwischen klar, Regen, Tau und Frost wechseln; „Wind ändern“ testet die originale Federanimation. Alle Messwerte und Historien der Demo sind simuliert, die Sonne/Mond-Position wird für den simulierten Standort berechnet. Die Browserprüfung erfolgt mit Mock-HA, nicht in der realen Companion-App.
 
 Test V1.2.0: Chromium Desktop (Regen/Tau/Frost, lokales Wischen, AUS, Historiennavigation, Nadelfarbe, Himmelsdiagramm); Chromium mobile Touch-Emulation (Pointer-Ereignisse und transparente Wischspur bei stabiler Kartengröße); acht bestehende Historientests sowie Effektzustands- und astronomische Plausibilitätstests. Keine iOS-/Android-Realgeräteabnahme.
+
+## V1.3.6
+Größere originale Premium-Icons und vollständige Mondphasenleiste unter Sonne & Mond. Aktuelle Phasenklasse hervorgehoben, Beleuchtungsgrad separat. Acht Spalten auf breiten Karten, vier auf schmalen. Mittlere synodische Periode rund 29,53 Tage; tatsächliche Perioden variieren. Keine Änderung der Regenlogik.
