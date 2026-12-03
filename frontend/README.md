@@ -1,10 +1,19 @@
-# Weather Station Premium – V2.1.0 DEV · Atmospheric Intelligence Engine
+# Weather Station Premium – V2.2.0 DEV · Wetterglas & Atmospheric Intelligence Engine
 
-Diese vollständige Entwicklungsiteration basiert auf V2.0.8 (separat sichern). Keine früheren Installationsarchive in dieser ZIP.
+Diese Entwicklungsiteration basiert auf V2.1.0 (separat sichern). Keine früheren Installationsarchive in dieser ZIP.
 
 ## Installation
 
-Siehe **[AIE-PKG.md](AIE-PKG.md)** für die vollständige Package-Installation. **[AIE-Zustaende.md](AIE-Zustaende.md)** beschreibt sämtliche Wetterzustände, Grenzwerte und Grenzen. Im Repository ist `ecowitt_ws90_pkg.yaml` ausschließlich das allgemeine Beispiel-Package; Entitäts-IDs vor der Installation anpassen. Persönliche YAMLs sind nur in der privaten Installations-ZIP enthalten. Vor Neustart die HA-Konfiguration prüfen. JavaScript-Module und vollständige `assets/` nach `/config/www/js/weather_station_premium_card/` kopieren, Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.1.0` ändern. Persönliche Karten-YAML und sämtliche bisherigen Entity-Zuordnungen bleiben erhalten.
+Siehe **[AIE-PKG.md](AIE-PKG.md)** für die vollständige Package-Installation. **[AIE-Zustaende.md](AIE-Zustaende.md)** beschreibt sämtliche Wetterzustände, Grenzwerte und Grenzen. Im Repository ist `ecowitt_ws90_pkg.yaml` ausschließlich das allgemeine Beispiel-Package; Entitäts-IDs vor der Installation anpassen. Persönliche YAMLs sind nur in der privaten Installations-ZIP enthalten. Vor Neustart die HA-Konfiguration prüfen. JavaScript-Module und vollständige `assets/` nach `/config/www/js/weather_station_premium_card/` kopieren, Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.0` ändern. Persönliche Karten-YAML und sämtliche bisherigen Entity-Zuordnungen bleiben erhalten.
+
+## V2.2.0 DEV · Wetterglas
+
+- **Lebendige Scheibe:** Regentropfen schlagen ein, verschmelzen und laufen ab einer kritischen Größe ruckelnd ab; dabei hinterlassen sie Mikrotropfen und ziehen klare Spuren durch den Beschlag. Wind lässt sie schräg laufen. Beschlag wächst bei geringem Taupunktabstand und beschlägt gewischte Stellen vom Rand her wieder. Eisblumen wachsen vom Rahmen herein, Tropfen gefrieren zu Eisperlen, Wischen hinterlässt Kratzspuren. Schneeflocken bleiben haften und schmelzen über 0 °C zu Tropfen; unten wächst eine Schneekante.
+- **Himmel hinter den Instrumenten:** eigener Canvas unter den Kacheln. Sterne/Milchstraße/Sternschnuppen nur nachts (Sonnenhöhe aus der Astronomie), volle Stärke nur bei `clear-night`, sonst gedämpft, da die WS90 keine Bewölkung misst. Wolken und fallender Regen/Schnee nur bei entsprechendem Effekt. Blitze nur mit zugeordneter `lightning_entity`.
+- **AIE bleibt maßgeblich:** Der Effekt-Modus kommt unverändert aus AIE bzw. `weatherMode`. Regenrate, AIE-Regenklasse, Wind, Windrichtung, Temperatur, Taupunkt und Sonnenhöhe steuern nur die Darstellung. Keine Regensimulation allein wegen des Feuchtesignals.
+- **Lesbarkeit & Akku:** Messwerte bleiben freier (`protect_readings`), 30 fps Standard, 15 fps bei reinen Sternennächten, Pause bei unsichtbarer Karte/Hintergrund-Tab, Standbild bei reduzierter Bewegung. Die Schleife stoppt, sobald nichts mehr zu animieren ist.
+- **Zahnrad → Einstellungen → „Wetterglas · Effekt-Prototyp“:** Vorschau mit 10 Wetterlagen (inkl. „Live-Werte“), Reglern für Regenrate, Wind, Windrichtung, Temperatur, Taupunkt, Sonnenhöhe und Bewölkung, Gewitter, Wischen und 60-fps-Schalter. Klar als „Vorschau · simuliert“ gekennzeichnet; die Live-Effekte der Karte pausieren solange.
+- Installation wie V2.1.0, Ressource auf `?v=2.2.0` ändern. Geänderte Module: `weather-effects.js`, `weather-station-premium.js`, `aie.js`; Package und Assets unverändert.
 
 ## V2.1.0 DEV
 

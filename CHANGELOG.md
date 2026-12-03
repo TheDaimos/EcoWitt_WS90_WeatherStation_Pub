@@ -1,5 +1,10 @@
 # Changelog
 
+## V2.2.0 DEV — 2026-12-03
+
+- Import Claude's delivered V2.2.0 source snapshot: living weather glass and animated sky, preview and optional effects configuration. No package or asset changes. Real-device acceptance pending.
+
+
 ## V2.1.0 DEV — 2026-12-03
 
 - Restore the delivered V2.1.0 AIE runtime source snapshot: local HA template package, weather states, history journal, icon settings and 38 runtime artwork variants.

@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     page.evaluate("demoCard._setPreset('ambient');demoCard.setConfig(demoCard._config)");assert page.locator('.overview').get_attribute('data-preset')=='ambient'
     page.evaluate("demoCard.setConfig({...demoCard._config,view:{preset:'rain',remember:false,density:'detailed'}})");assert page.locator('.overview').get_attribute('data-preset')=='rain';assert page.locator('.overview').get_attribute('data-density')=='detailed'
     page.evaluate("demoCard.setConfig({...demoCard._config,view:{preset:'not-a-view',remember:false}})");assert page.locator('.overview').get_attribute('data-preset')=='master'
-    page.evaluate("changeWeather('frost')");page.locator('[data-clear-glass]').click();assert page.evaluate("demoCard._glass.wiped && demoCard._glass.mask.getContext('2d').getImageData(10,10,1,1).data[3]===0")
+    page.evaluate("changeWeather('frost')");page.locator('[data-clear-glass]').click();assert page.evaluate("demoCard._glass.wiped && demoCard._glass.frost.getContext('2d').getImageData(10,10,1,1).data[3]===0 && Math.max(...demoCard._glass.fog)<0.01")
     assert not errors,errors
     print('35 view/width combinations, menu, no overflow, shared compass, detail back, storage and density: passed')
     browser.close()

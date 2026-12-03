@@ -1,4 +1,4 @@
-# Weather Station Premium · V2.1.0 DEV
+# Weather Station Premium · V2.2.0 DEV
 ## Atmospheric Intelligence Engine (AIE) – Installation und Betrieb
 
 **Status:** Entwicklungsstand. Frontend lokal in Chromium und Package-Templates in einer nachgebildeten Jinja/HA-Umgebung geprüft. Die echte HA-Konfigurationsprüfung und Geräteabnahme bleiben erforderlich. Kein offizieller Wetterwarnservice.
@@ -7,8 +7,8 @@
 
 1. V2.0.8-ZIP, bestehende Karten-YAML, `configuration.yaml` und das alte `ecowitt_ws90_pkg.yaml` separat sichern. Vorzugsweise zunächst in einer Testinstallation mit den passenden Sensoren testen.
 2. Die bestehende Verzeichnisstruktur beibehalten: `/config/www/js/weather_station_premium_card/`.
-3. Das V2.1.0-Installations-ZIP entpacken. Alle JavaScript-Module **einschließlich `aie.js`**, und den gesamten `assets/`-Ordner in den Kartenordner kopieren. Die Markdown-Dateien, Tests, Demo und Design-Master sind lokale Referenzen; nicht als Dashboard-Ressourcen hinzufügen.
-4. Dashboard-Ressource (JavaScript-Modul) auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.1.0` setzen. Browser/Companion-App bei Cache-Problemen vollständig neu laden.
+3. Das V2.2.0-Installations-ZIP entpacken. Alle JavaScript-Module **einschließlich `aie.js`**, und den gesamten `assets/`-Ordner in den Kartenordner kopieren. Die Markdown-Dateien, Tests, Demo und Design-Master sind lokale Referenzen; nicht als Dashboard-Ressourcen hinzufügen.
+4. Dashboard-Ressource (JavaScript-Modul) auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.0` setzen. Browser/Companion-App bei Cache-Problemen vollständig neu laden.
 5. Persönliche YAML `ecowitt_ws90_card.yaml` als Referenz verwenden. Die 15 bisherigen Entitätszuordnungen sind unverändert. Optional ergänzen:
 
 ```yaml

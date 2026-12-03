@@ -1,3 +1,20 @@
+# V2.2.0 DEV · Testbericht
+
+## Bestanden (V2.2.0)
+- `node --check` für `weather-effects.js`, `aie.js`, `weather-station-premium.js`; alle sechs Node-Testsuiten.
+- Chromium (Standalone-Demo, simuliertes HA): `test-aie.py`, `test-browser.py`, `test-views.py`, `test-v135.py`, `test-v136.py`, `test-v138.py`, `test-compass-layout.py`, `test-aie-pkg.py`, `test-v204-clipboard.py`.
+- Neu `tests/test-v220.py`: Himmel-Canvas angebunden, API-Kompatibilität, AIE-Gate (Regen/Schnee/Frost), laufende Tropfen, Wischen, Effekte AUS leert die Scheibe, Einstellungs-Reiter „Wetterglas · Effekt-Prototyp“ (10 Presets, Modi, Sterne, Regler), Pause/Fortsetzen der Live-Effekte, Aufräumen beim Tab-Wechsel und Schließen, Standbild bei reduzierter Bewegung, keine horizontale Überbreite bei 320/390/820/1366 px, keine JS-Laufzeitfehler.
+- `test-views.py`: eine Prüfung las die interne Maske der alten Engine; sie prüft jetzt Eis-Canvas und Beschlagfeld der neuen Engine.
+
+## Bekannt, unverändert gegenüber V2.1.0
+- `test-v134.py`, `test-v137.py`, `test-v139.py`, `test-v200.py` bis `test-v204.py` schlagen bereits mit dem unveränderten V2.1.0-Paket identisch fehl (Header/Toolbar-Umbau der AIE, veraltete Erwartungen). Nicht durch V2.2.0 verursacht; sollten an das V2.1.0-Layout angepasst werden.
+
+## Offen (V2.2.0)
+- Leistung auf echten Geräten (Android Companion, iPad/Safari, Wandtablet) prüfen; Headless-Chromium ohne GPU ist kein Maßstab.
+- Blitze nur mit realer `lightning_entity` testbar.
+
+---
+
 # V2.1.0 DEV · Testbericht
 
 ## Bestanden

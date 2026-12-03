@@ -173,6 +173,21 @@ weather_effects:
   # Sekunden bis Tropfen / Beschlag nachwachsen; Standard 90.
   # 0 = freigewischte Bereiche bleiben bis zum Moduswechsel frei.
   regrow_seconds: 90
+  # --- V2.2.0 Wetterglas-Engine (alle optional) ---
+  # Bildrate der Animation: 15, 20, 24, 30 oder 60; Standard 30 (akkuschonend).
+  # Ruhige Nächte mit nur Sternen laufen automatisch mit 15 fps.
+  fps: 30
+  # true = um Messwerte bleibt die Scheibe freier (weniger Tropfen/Beschlag/Eis).
+  protect_readings: true
+  # Himmel hinter den Instrumenten (Sterne, Wolken, fallender Regen/Schnee, Blitz).
+  sky: true
+  # Dezente Linsenreflexe bei Sonne; false schaltet sie ab.
+  flare: true
+  # Optional: Zähler-Entität für Blitze (z. B. Blitzortung). Jede Zunahme
+  # löst einen Blitz aus. Ohne Zuordnung gibt es keine Blitze.
+  # lightning_entity: sensor.blitzortung_lightning_counter
+  # true = immer Standbild statt Animation (zusätzlich zur Systemeinstellung).
+  reduced_motion: false
 
 # =====================================================================
 # ASTRONOMIE – Sonne, Mond, Quellen und Lunar Halo

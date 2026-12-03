@@ -1,5 +1,12 @@
 # Changelog – Weather Station Premium
 
+## V2.2.0 DEV – 2026-12-03
+- Neue Wetterglas-Engine in `weather-effects.js` (gleiche Schnittstelle, zusätzlich `update()`, `lightning()`, `pause()`): Tropfen verschmelzen und laufen ab, Beschlag wächst nach, Eisblumen wachsen vom Rand, Schneeflocken bleiben haften oder schmelzen.
+- Neuer Himmel-Layer `canvas.weather-sky` hinter den Instrumenten: Sterne, Milchstraße, Sternschnuppen, Wolken, fallender Regen und Schnee, optional Blitze über `lightning_entity`.
+- Die AIE entscheidet weiterhin, welcher Effekt gezeigt wird; Messwerte und AIE-Regenklasse bestimmen nur die Stärke.
+- Neuer Einstellungs-Reiter „Wetterglas · Effekt-Prototyp“ mit Presets, Reglern und Wischen; als „simuliert“ gekennzeichnet, Live-Effekte pausieren währenddessen.
+- Neue optionale YAML-Werte `fps`, `protect_readings`, `sky`, `flare`, `lightning_entity`, `reduced_motion`. Bestehende YAML bleibt gültig. V2.1.0 bleibt Rückfallversion.
+
 ## V2.1.0 DEV – 2026-12-03
 - Serverseitige AIE, Messfenster, Qualität, 29 Zustandskandidaten, mittiger Wetterstatus, Wetterjournal, Einstellungsmenü, Icon-Wahl, intelligente Effekte.
 - 38 neue Runtime-Assets (512 px), Golden-Master-Originale separat, SHA-256-Manifest. PKG-/Zustandsdokumentation und neue Tests.
