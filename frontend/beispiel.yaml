@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.0.1 DEV
+# WEATHER STATION PREMIUM – V2.0.2 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -203,3 +203,21 @@ one_pager:
   show_moon_phases: true
   # true = zuletzt gewählten Mondpanel-Zustand lokal speichern; false = initial geschlossen.
   remember_moon: true
+
+# =====================================================================
+# INSTRUMENTEN-ICONS – gemeinsame Größe für alle Messinstrumente
+# =====================================================================
+icons:
+  # small = klein; medium = mittel (Standard); large = groß;
+  # maximized = maximiert. Die tatsächliche Größe richtet sich nach der
+  # Kartenbreite. Im One-Pager sind bei geringer Höhe alle Stufen kompakter,
+  # damit die Übersicht möglichst ohne Scrollen auskommt.
+  size: medium
+  # cycle_size = Antippen eines Instrumenten-Icons wechselt für alle Icons
+  # gleichzeitig: klein → mittel → groß → maximiert → klein (Standard).
+  # history = Antippen öffnet stattdessen die Detailansicht wie zuvor.
+  # Die Instrumentenüberschrift und das Diagramm öffnen immer die Historie.
+  tap_action: cycle_size
+  # true = letzte Größenwahl pro Karte/Browser speichern (Standard).
+  # false = bei Neuaufbau immer die unter size gewählte Stufe verwenden.
+  remember_size: true

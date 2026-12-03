@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — V2.0.1 DEV
+## Unreleased — V2.0.2 DEV
+- Four synchronized responsive instrument-icon sizes, with a shared One-Pager compact scale.
+- Separate icon and title actions, animated size feedback, optional local preference and YAML defaults.
+- Original assets, compass, chart modules and rain package retained byte-identically.
+- Browser checks passed in separate master and One-Pager runs; real HA acceptance pending.
+
+## V2.0.1 DEV
 - Stable toolbar control dimensions; metallic wind direction and Beaufort description, calm only once.
 - Original premium close icon and isolated rain-setup status selectors.
 - Eighth view, adaptive One-Pager, with compact history, detail navigation and responsive orientation.

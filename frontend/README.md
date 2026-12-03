@@ -1,9 +1,17 @@
-# Weather Station Premium – V2.0.1 DEV
+# Weather Station Premium – V2.0.2 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V2.0.0 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.0.1` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V2.0.1 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.0.2` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V2.0.2 DEV (2026-12-03)
+
+- Vier gemeinsame Instrumenten-Icongrößen: Klein, Mittel, Groß, Maximiert. Klick auf ein Icon schaltet alle gleichzeitig um, die Überschrift öffnet Details. `icons.tap_action: history` stellt die frühere Icon-Bedienung wieder her.
+- `icons.size: medium`, `icons.tap_action: cycle_size`, `icons.remember_size: true` sind die Standardwerte. Speicherung pro Karte/Browser, optional mit `storage_key` separierbar. Keine Änderung der Kompassgröße oder Bedienelemente.
+- Desktop 48/72/96/120 px, Tablet-Kartenbreite 480–899 px 40/64/88/112 px, schmale Karte 36/56/72/88 px (Mittel bis 350 px: 48 px). One-Pager kompakte Stufen 32/40/44/48 px bei knapper Höhe, sonst 48/64/80/96 px (bei schmaler Karte 40/56/64/72 px); Wunschstufe bleibt beim Wechsel erhalten. Sanfte Größenänderung und temporäres Soft-Fade-Feedback; Reduced Motion respektiert.
+- Originalgrafiken, übrige Module und persönliches Regen-Package unverändert. Vollständig kommentierte YAML im ZIP.
+- Geprüft: Browser-Interaktion und 28 Master-/40 One-Pager-Größenkombinationen, persistierte Einstellungen, Detailnavigation, Kompassidentität und Mondpanel ohne Höhenänderung; alle vier Node-Testsuiten. Der erste gemeinsame Browserlauf wurde durch das Laufzeitlimit beendet; beide Teilprüfungen liefen separat erfolgreich. Reale HA-Geräteabnahme steht aus.
 
 ## Änderungen V2.0.1 DEV (2026-12-03)
 - Statische Toolbar: gleiche Buttonabmessungen bei Effekte AN/AUS, Wischen/Stopp, deaktivierten Zuständen und Ansichtsnamen. Bestehende Goldrahmen/Platin-Schrift und blaue Aktivfüllung bleiben erhalten.

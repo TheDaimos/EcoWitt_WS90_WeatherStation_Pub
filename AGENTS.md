@@ -27,3 +27,6 @@
 ## V2.0.1 interaction standard
 - Keep toolbar dimensions invariant when effect/button state changes. Use original premium close artwork without an additional frame and sticky dialog title. Scope status updates to the intended DOM region.
 - Preserve engraved control artwork masters privately; optimize runtime artwork losslessly, target at least 4x visible CSS size. One-Pager orientation and height are adaptive, not separate compass/measurement instances; opening the lunar overlay must not change card/page height. Avoid forced tiny typography; allow ordinary scrolling where space is insufficient.
+
+## V2.0.2 icon interaction
+- All instrument emblems share a single selected size. Preserve four distinct steps even in tight One-Pager layouts. Keep details available through separate heading/chart controls; do not resize the compass, info, close or chevron artwork. Preserve original image files and support reduced motion.
