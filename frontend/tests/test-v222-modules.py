@@ -33,10 +33,12 @@ try:
         page.wait_for_timeout(200)
         assert not errors,errors
         assert not failures,failures
-        for module in ['station-controls.js','moon-material.js','premium-buttons.js','weather-effects.js','weather-effects-classic.js','aie.js']:
+        for module in ['station-controls.js','moon-material.js','premium-buttons.js','sky-evidence.js','weather-effects.js','weather-effects-classic.js','aie.js']:
             assert any(module+'?v='+VERSION in url for url in loaded),module
         assert any('system-chevron-silver.webp' in url for url in loaded)
         assert all(page.locator('[data-aie-icon] img').evaluate_all('(images)=>images.map(im=>im.complete&&im.naturalWidth===512)'))
+        page.locator('[data-aie-tab=sources]').click()
+        assert page.locator('[data-aie-copy]').first.evaluate("el=>getComputedStyle(el).textTransform")=='none','Technical identifiers must retain literal case'
         browser.close()
 finally:
     server.shutdown();server.server_close();thread.join(timeout=3)

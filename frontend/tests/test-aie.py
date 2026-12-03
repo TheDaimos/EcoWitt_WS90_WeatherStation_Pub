@@ -19,7 +19,7 @@ with sync_playwright() as pw:
   print('responsive',w,flush=True)
  page.set_viewport_size({'width':1366,'height':900});page.evaluate('window.scrollTo(0,0)')
  for preset in ['master','one_pager','clean','climate','wind','rain','astronomy','ambient']:
-  page.evaluate(f"demoCard._setPreset('{preset}')");assert page.locator('.aie-primary').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert control(page,'[data-status]').inner_text()=='15/15 verfügbar';print('view',preset,flush=True)
+  page.evaluate(f"demoCard._setPreset('{preset}')");assert page.locator('.aie-primary').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert control(page,'[data-status]').text_content().strip()=='15/15 verfügbar';print('view',preset,flush=True)
  page.evaluate("demoCard._setPreset('master')");page.locator('ha-card').screenshot(path=str(out/'v2.1.0-master.png'));page.evaluate("demoCard._setPreset('one_pager')")
  # Primary opens journal, secondary opens current detail.
  if page.evaluate('demoCard._systemOpen'):page.locator('[data-system-toggle]').click()

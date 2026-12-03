@@ -1,0 +1,19 @@
+{
+  "baseline": "5dfd5ecd194e6770dd38a992603efecc93d0fc33",
+  "golden_masters": 38,
+  "retina_runtime_icons": 38,
+  "unchanged_baseline_premium_runtime_assets": 61,
+  "original_svg_masters_preserved": true,
+  "general_pkg_version": "2.2.2",
+  "general_pkg_unchanged": true,
+  "general_pkg_sha256": "d9caf4c857e80a012fc7ea7c486168522155ecc892bccaca5816ea34862b1fb2",
+  "personal_pkg_unchanged": true,
+  "new_personal_pkg_delivered": false,
+  "original_engine_sha256": {
+    "weather-effects.js": "e2f8452f43e7da2103fca85ce4a36602df4cc25fdbf62511546185987f26054a",
+    "weather-effects-classic.js": "18aa0086a06bea39ab32cfdf5aabd56013c5b6bdd6964505abbddfb8e509ddef"
+  },
+  "runtime_files_validated": 84,
+  "new_runtime_chevron_sha256": "5d33f353ac0c3310d50e4b137a0e0eab297d765350522e5fdd93989feb0c9623",
+  "private_sources_published": false
+}

@@ -1,0 +1,26 @@
+{
+  "version": "2.2.3 DEV",
+  "date": "2026-12-03",
+  "branch": "feature/v1.3-premium-redesign",
+  "source_commit": null,
+  "public_delivery_complete": false,
+  "build_status": "41 checks and paired browser comparison passed; installation build and extracted payload verification follow from a clean source commit.",
+  "checks_passed": 41,
+  "runtime_files_validated": 84,
+  "aie_pkg_version": "2.2.2",
+  "general_pkg_unchanged": true,
+  "personal_pkg_unchanged": true,
+  "new_personal_pkg_delivered": false,
+  "heartbeat_live_findings": "Recent device reports confirmed by two owner-provided HA diagnostic snapshots; heartbeat/data-age pipeline remains inconsistent.",
+  "heartbeat_installed_configuration_cause": "Owner-provided template fingerprint matches the general example, not the delivered personal prefix template. Correct existing personal PKG and single-package installation recommended; confirmation after HA restart pending.",
+  "real_device_acceptance": "pending",
+  "rollback": {
+    "source_commit": "5dfd5ecd194e6770dd38a992603efecc93d0fc33",
+    "source_archive": "Weather-Station-Premium-V2.2.2-source-5dfd5ec.zip",
+    "source_archive_sha256": "88764da6452df84efdea6b2215d5a37b7ff9f77ffc616056daea0674fc36c7c8",
+    "previous_installation_preserved": true,
+    "personal_pkg_preserved": true
+  },
+  "heartbeat_general_template_fingerprint_confirmed": true,
+  "heartbeat_recovery_confirmed": false
+}

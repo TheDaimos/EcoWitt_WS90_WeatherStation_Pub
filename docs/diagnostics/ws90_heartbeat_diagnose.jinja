@@ -12,6 +12,7 @@ Zeit: {{ now().isoformat() }}
 Heartbeat-Entität: {{ hb_id }} = {{ states(hb_id) }}
 Heartbeat-Zeitstempelattribut: {{ state_attr(hb_id,'timestamp') }}
 Heartbeat-Quelle: {{ state_attr(hb_id,'quelle') }}
+Heartbeat-Hinweis (Fingerabdruck der geladenen Vorlage): {{ state_attr(hb_id,'hinweis') }}
 Kommunikation: {{ states(comm_id) }}
 Datenalter: {{ states(age_id) }} s
 Online: {{ states('binary_sensor.wetterstation_ws90_online') }}
@@ -23,7 +24,7 @@ Warnung / Offline: {{ states('input_number.wsp_heartbeat_warn') }} / {{ states('
 
 GLEICHNAMIGE TEMPLATE-ENTITÄTEN (mögliche Registry-Suffixe):
 {% for obj in states.sensor if obj.entity_id.startswith('sensor.wetterstation_ws90_heartbeat') or obj.entity_id.startswith('sensor.wetterstation_aie_datenalter') or obj.entity_id.startswith('sensor.wetterstation_ws90_kommunikation') %}
-- {{ obj.entity_id }}: {{ obj.state }}; letzte Änderung={{ obj.last_changed }}; last_updated={{ obj.last_updated }}
+- {{ obj.entity_id }}: {{ obj.state }}; letzte Änderung={{ obj.last_changed }}; last_updated={{ obj.last_updated }}; last_reported={{ obj.last_reported|default('nicht vorhanden') }}
 {% else %}
 - Keine der erwarteten Template-Entitäten vorhanden.
 {% endfor %}

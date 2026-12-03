@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width':w,'height':h})
         for view in ['one_pager','master','clean','climate','wind','rain','astronomy','ambient']:
             page.evaluate(f"demoCard._setPreset('{view}')");page.wait_for_timeout(40)
-            assert page.locator('.diag-header').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert page.locator('.diag-separator:visible').count()==(2 if w>=820 else 1);assert not page.locator('.foot [data-diagnostics]').is_visible();assert control(page,'[data-status]').inner_text()=='15/15 verfügbar'
+            assert page.locator('.diag-header').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert page.locator('.diag-separator:visible').count()==(2 if w>=820 else 1);assert not page.locator('.foot [data-diagnostics]').is_visible();assert control(page,'[data-status]').text_content().strip()=='15/15 verfügbar'
             assert page.evaluate('demoCard.shadowRoot.querySelector("[data-diag-gear]")===gear&&gear.querySelector("img").naturalWidth===256')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,view,'overflow')
             assert page.evaluate('''()=>{let r=demoCard.shadowRoot,b=r.querySelector('ha-card').getBoundingClientRect();return [...r.querySelectorAll('.diag-header button,.diag-separator,[data-status]')].filter(e=>e.getClientRects().length).every(e=>{let a=e.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.width>0})}'''),(w,view,'header clip')

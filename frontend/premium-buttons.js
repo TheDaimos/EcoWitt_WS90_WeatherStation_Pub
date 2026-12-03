@@ -15,6 +15,8 @@ export const premiumButtonCSS=`
 .menu select{border:1.6px solid transparent!important;background:radial-gradient(ellipse at 30% 0%,#6a8da42b,transparent 58%) padding-box,linear-gradient(180deg,#192c3c,#08131f 78%,#142535) padding-box,linear-gradient(145deg,#d4aa69 0%,#76502e 15%,#f3dcb0 29%,#76532f 43%,#bc9057 57%,#fce2b6 73%,#725031 87%,#c79b62 100%) border-box!important;color:#e8edf3!important;box-shadow:inset 0 0 0 1px #ffffff12,0 3px 6px #0009!important;font-weight:650;letter-spacing:.065em;color-scheme:dark}
 .menu select:focus-visible{outline:2px solid #b6dfff;outline-offset:2px}.menu select:disabled{opacity:.42}.menu option{background:#102033;color:#e8edf3}
 .menu button:not([data-close-menu]){min-width:0;overflow-wrap:anywhere}.menu button:not([data-close-menu]) :is(span,strong,small){color:inherit}
+/* Copyable technical identifiers retain their literal case. */
+.menu .menubox :is([data-aie-copy],[data-diag-copy]){text-transform:none!important;letter-spacing:normal!important}
 .menu summary{padding:10px 12px;border-radius:8px;list-style:none}.menu summary::-webkit-details-marker{display:none}
 /* Original artwork already supplies its own metal: keep glyphs and readings
    free of synthetic button boxes. Focus remains visible on these controls. */

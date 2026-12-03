@@ -6,6 +6,7 @@
 - Tatsächliches transparentes, graviertes GewitterRadar-Raster-Chevron aus dem verwendeten Originalmodul statt des visuell abweichenden SVG-Motivs; bisherige SVG-Master und alle übrigen Originalgrafiken erhalten.
 - Mobile Shell-Seiteneinrückung gezielt reduziert, Instrumentenkopf als Einheit mit 5 px mehr Luft bei unverändertem Icon-/Titelabstand, vollständige Mini-Statusbezeichnungen, ein einzelner Informationsdialog-Außenrahmen und deaktiviertes/unsichtbares Info-i bei geöffneten Mondphasen.
 - Persönliche und allgemeine AIE-PKG sowie beide ursprünglichen Wetter-Engine-Dateien bleiben funktional unverändert. Separate lesende HA-Jinja-Diagnose für den gemeldeten unbekannten Heartbeat; echte HA-Ursache wird nicht aus gespeicherten Messwerten abgeleitet.
+- Zwei reale Diagnoseausgaben bestätigen aktuelle Geräteberichte trotz defekter HA-Heartbeat-Kette; der zusätzlich gelieferte Vorlagenhinweis entspricht der allgemeinen statt der ausgelieferten persönlichen Variante. Gezielte Installationskorrektur mit vorhandener persönlicher V2.2.2-Datei empfohlen, ohne Helfer-/Registry-Löschung oder spekulativen Quellfix; Bestätigung nach HA-Neustart steht aus.
 - V2.2.2 vollständig als Quell-/Asset-Rückfallstand gesichert. Laufende tatsächliche Chromium-/WebKit-Prüfungen werden im V2.2.3-Testbericht dokumentiert; reale HA-/Geräteabnahme bleibt getrennt.
 
 ## V2.2.2 DEV — 2026-12-03

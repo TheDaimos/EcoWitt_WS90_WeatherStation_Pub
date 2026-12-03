@@ -56,7 +56,7 @@ export function systemSnapshot(card){
   suppression:card._effectDiagnostic?.reason||'Keine',source:card._effectDiagnostic?.source||'unbekannt',animation:card._glass?.paused?'Pausiert (Vorschau)':card._weatherEngine==='classic'?'Standbild (Classic)':card._glass?.reduced?'Standbild (reduzierte Bewegung)':card._glass?.raf?'Animation aktiv':'Keine aktive Animation',
   inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/11 gültig':'siehe Messwertanalyse',
   windows:windows.length?windows.map(([k,ready])=>`${k}: ${ready?'bereit':'Aufbau / Lücke'}`).join(' · '):'unbekannt',
-  light:attrs.licht||'astronomischer Fallback'
+  light:attrs.licht||'astronomischer Fallback',skySource:card._skyEvidence?.label||'Noch nicht bewertet',skyReason:card._skyEvidence?.reason||'Noch nicht bewertet'
  };
 }
 
@@ -139,13 +139,15 @@ export const detailRefinementCSS=`
 @container station (max-width:479px){.shell,.shell[data-preset=one_pager]{padding-inline:4px}}
 /* Move the complete heading unit; preserve internal icon/title gap and size.
    Reclaim the same amount at the bottom, so a fitted row consumes no extra height. */
-.panel-header,.sky-panel .skytitle{padding-top:5px;padding-inline:5px}
+.panel-header,.sky-panel .skytitle{padding-top:0;padding-inline:5px;position:relative;top:5px;margin-bottom:5px}
 .overview[data-preset=one_pager][data-one-fit=true] .grid>.panel{padding-top:11px;padding-bottom:1px}
-.overview[data-preset=one_pager][data-one-fit=true] .panel-header{padding-top:0;transform:none;margin-bottom:0}
+.overview[data-preset=one_pager][data-one-fit=true] .panel-header{padding-top:0;top:0;margin-bottom:0}
 .overview[data-preset=one_pager][data-one-fit=true]>.sky-panel{padding-top:11px;padding-bottom:1px}
-.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skytitle{padding-top:0;transform:none;margin-bottom:0}
+.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skytitle{padding-top:0;top:0;margin-bottom:0}
 /* All mini labels and values fit their actual glyph bounds; no hidden clipping. */
-.system-mini .diag-button{width:44px}.system-mini .diag-name{font-size:7px;line-height:10px;height:auto;max-width:none;overflow:visible;white-space:nowrap}.system-mini .diag-value{white-space:nowrap}.system-mini .diag-line{flex-wrap:nowrap;gap:2px}
+.system-mini .diag-button{width:44px}.system-mini .diag-name{font-size:7px;line-height:10px;height:auto;max-width:none;overflow:visible;white-space:nowrap}.system-mini .diag-value{white-space:nowrap}.system-mini .diag-line{flex-direction:column;flex-wrap:nowrap;gap:1px}
 @container station (max-width:720px){.system-mini .diag-button{width:38px}.system-mini .diag-button[data-diagnostic=voltage]{width:42px}.system-mini .diag-name{font-size:6.5px;max-width:none}.system-mini .diag-value{font-size:8px}}
-@container station (max-width:360px){.aie-brand .title{font-size:12px}.aie-brand .view-edition{font-size:6px}.system-mini .diag-button{width:36px}.system-mini .diag-button[data-diagnostic=voltage]{width:40px}.system-mini .diag-button[data-diagnostic=battery]{width:32px}.system-mini .diag-name{font-size:6.3px}.system-mini .diag-value{font-size:7px}}
+@container station (max-width:320px){.aie-brand .title{font-size:12px}.aie-brand .view-edition{font-size:6px}.system-mini .diag-button{width:36px}.system-mini .diag-button[data-diagnostic=voltage]{width:40px}.system-mini .diag-button[data-diagnostic=battery]{width:32px}.system-mini .diag-name{font-size:6.3px}.system-mini .diag-value{font-size:7px}}
 `;
+
+export const skyEvidenceCSS=`.sky-evidence-note{color:#c6d9eb;font-size:10px;line-height:1.3}.sky-evidence-note[hidden]{display:none!important}`;

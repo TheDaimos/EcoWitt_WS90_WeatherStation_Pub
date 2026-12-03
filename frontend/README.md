@@ -1,10 +1,18 @@
-# Weather Station Premium – V2.2.2 DEV · Heartbeat, Systemmenü und gemeinsame Wetterscheibe
+# Weather Station Premium – V2.2.3 DEV · Premium-CI und responsive Details
 
-## Installation V2.2.2
+## Installation V2.2.3
 
-Vollständige Schritte und Quell-Zuordnung: **[AIE-PKG.md](AIE-PKG.md)**. Alle JS-Module und Assets nach `/config/www/js/weather_station_premium_card/` kopieren; Ressource `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.2`. Das allgemeine Package muss für den Heartbeat aktualisiert und an die eigenen Quell-IDs angepasst werden. Im Installationsarchiv heißt es `ecowitt_ws90_pkg_v2_2_2.yaml`; alte Package-Datei ersetzen, nicht parallel installieren. Persönliche YAML nicht ins öffentliche Repository übernehmen.
+Vollständige Schritte und Quell-Zuordnung: **[AIE-PKG.md](AIE-PKG.md)**. Alle JS-Module und Assets nach `/config/www/js/weather_station_premium_card/` kopieren; Ressource `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.3`. Neu erforderlich sind `premium-buttons.js`, `sky-evidence.js` und `assets/system-chevron-silver.webp`. Die bestehende persönliche V2.2.2-PKG kann unverändert weiterverwendet werden; für diesen Frontend-Wechsel ist kein HA-Neustart erforderlich. Bei Neuinstallation enthält die ZIP das weiterhin allgemeine Package `ecowitt_ws90_pkg_v2_2_2.yaml` mit Beispiel-IDs. Keine Package-Versionen parallel laden und keine persönliche YAML veröffentlichen.
 
 Die vorhandene persönliche Karten-YAML und ihre Speicherkennungen bleiben erhalten. Die Standalone-Demo enthält ausdrücklich simulierte HA-Daten. Paket- und Browser-Prüfungen sowie verbleibende Vor-Ort-Abnahme stehen in [TESTS.md](TESTS.md).
+
+## Änderungen V2.2.3
+
+- Originale V2.2.1-Goldrahmen, Lichtreflexionen und blauer Active-State als gemeinsame Grundlage über Drawer, alle Menü-/Dialogebenen, Auswahlfelder und Wetterglas-Prototyp. Funktionale Größen und Originalgrafik-Bedienelemente bleiben erhalten.
+- Tatsächliches transparentes, graviertes GewitterRadar-Raster-Chevron; unveränderte Dreh-/Drawer-Funktion. Mobile Seitenabstände gezielt auf die innere Rahmenbreite abgestimmt, vollständige kompakte Statusnamen und 5 px mehr Luft für die gesamte Instrumentenkopfgruppe.
+- Ein Informationsdialog-Außenrahmen; bei geöffneten Mondphasen ist das Astronomie-Info-i einschließlich Klickfläche deaktiviert und ausgeblendet. Mondgrafiken, Halo, Reihenfolge und Berechnung unverändert.
+- AIE-PKG und beide ursprünglichen Wetter-Engine-Dateien bleiben unverändert. Sichtbare Einordnung des nächtlichen Himmels bei fehlender AIE als astronomische Illustration mit unbekannter Bewölkung. Allgemeine lesende HA-Diagnose unter `diagnostics/ws90_heartbeat_diagnose.jinja` im Installationsarchiv; persönliche Variante ausschließlich lokal.
+- Vollständiger V2.2.2-Rückfallstand bleibt separat erhalten. Echte HA-Geräte-/Registry-/Scheduler-Abnahme und reale Smartphone-/iPad-Prüfung werden nicht durch Browser-Simulation ersetzt.
 
 ## Änderungen V2.2.2
 

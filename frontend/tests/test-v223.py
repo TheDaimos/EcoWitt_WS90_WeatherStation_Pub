@@ -19,12 +19,12 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width':w,'height':h})
         page.evaluate("sidebar=>{document.body.style.display='block';document.querySelector('main').style.cssText=`width:calc(100% - ${sidebar+16}px);margin:56px 8px 0 ${sidebar+8}px;padding:0`;demoCard._setPreset('one_pager')}",sidebar)
         page.wait_for_timeout(350)
-        result=page.evaluate("""()=>{let r=demoCard.shadowRoot,q=s=>r.querySelector(s),box=el=>{let b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}},card=box(q('ha-card'));return {card,fit:q('.overview').dataset.oneFit,overflow:document.documentElement.scrollWidth-innerWidth,panels:[...r.querySelectorAll('.grid>.panel,.overview>.sky-panel')].map(e=>({...box(e),scroll:e.scrollWidth-e.clientWidth})),mini:[...r.querySelectorAll('.system-mini :is(.diag-name,.diag-value)')].map(e=>{let range=document.createRange();range.selectNodeContents(e);let b=range.getBoundingClientRect(),owner=e.closest('button').getBoundingClientRect();return {text:e.textContent,width:b.width,available:owner.width,clipped:getComputedStyle(e).overflow==='hidden'}}),title:box(q('.aie-brand .title')),controls:box(q('.system-controls')),chevron:box(q('.system-chevron img')),gear:box(q('.diag-gear img'))}}""")
+        result=page.evaluate("""()=>{let r=demoCard.shadowRoot,q=s=>r.querySelector(s),box=el=>{let b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom}},card=box(q('ha-card'));return {card,fit:q('.overview').dataset.oneFit,overflow:document.documentElement.scrollWidth-innerWidth,panels:[...r.querySelectorAll('.grid>.panel,.overview>.sky-panel')].map(e=>({...box(e),scroll:e.scrollWidth-e.clientWidth})),mini:[...r.querySelectorAll('.system-mini :is(.diag-name,.diag-value)')].map(e=>{let range=document.createRange();range.selectNodeContents(e);let b=range.getBoundingClientRect(),owner=e.closest('button').getBoundingClientRect();return {text:e.textContent,width:b.width,available:owner.width,inside:b.left>=owner.left-1&&b.right<=owner.right+1,clipped:getComputedStyle(e).overflow==='hidden'}}),title:box(q('.aie-brand .title')),controls:box(q('.system-controls')),chevron:box(q('.system-chevron img')),gear:box(q('.diag-gear img'))}}""")
         result['profile']=name;records.append(result)
         assert result['overflow']<=1,(name,result)
         assert len(result['panels'])==7
         assert all(p['right']<=result['card']['right']+1 for p in result['panels']),(name,'outside frame',result)
-        assert all(not e['clipped'] and e['width']<=e['available']+1 for e in result['mini']),(name,'mini clipping',result['mini'])
+        assert all(not e['clipped'] and e['inside'] and e['width']<=e['available']+1 for e in result['mini']),(name,'mini clipping',result['mini'])
         assert result['title']['right']<=result['controls']['x']+1,(name,'brand/status overlap',result)
         if w-sidebar-16<480:
             for panel in result['panels']:
@@ -82,6 +82,10 @@ with sync_playwright() as pw:
     for tab in ['current','analysis','journal','settings','states','parameters','icons','effects','sources','preview']:
         page.locator(f'[data-aie-tab="{tab}"]').first.click();page.wait_for_timeout(150)
         inventory(tab)
+        if tab=='current':
+            page.locator('.menu summary').click();inventory('current-technical-expanded')
+            expanded=page.locator('.menu summary').evaluate(style_js)
+            assert expanded['background']==active['background'],'Expanded technical control lost active blue'
         if tab in ['settings','states','preview']:page.locator('.menubox').screenshot(path=str(OUT/f'menu-{tab}.png'))
     page.locator('[data-aie-tab=settings]').first.click()
     enabled=page.locator('[data-aie-toggle="input_boolean.wsp_aie_pause"]')
@@ -109,6 +113,13 @@ with sync_playwright() as pw:
         sample=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=dpr,reduced_motion='reduce')
         sample.goto((F/'demo-standalone.html').as_uri());sample.wait_for_function('window.demoCard && demoCard._glass')
         sample.locator('.system-chevron').screenshot(path=str(OUT/f'chevron-dpr-{dpr}.png'));sample.close()
+    page.evaluate("changeCommunication('offline')")
+    assert page.evaluate('demoCard._skyEvidence.source==="astronomy" && !demoCard._skyEvidence.assessed')
+    assert page.locator('[data-sky-evidence]').is_visible()
+    assert 'Bewölkung unbekannt' in page.locator('[data-sky-evidence]').text_content()
+    page.locator('ha-card').screenshot(path=str(OUT/'offline-astronomical-night.png'))
+    page.evaluate("changeCommunication('online')")
+    assert page.locator('[data-sky-evidence]').is_hidden()
     assert not errors,errors
     browser.close()
 (OUT/'measurements.json').write_text(json.dumps({'browser':args.browser,'profiles':records,'menus':menus,'active_style':active,'errors':errors,'real_devices_tested':False},indent=2)+'\n',encoding='utf-8')

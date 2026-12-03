@@ -1,5 +1,14 @@
 # Changelog – Weather Station Premium
 
+## V2.2.3 DEV — 2026-12-03
+
+- Ursprüngliches V2.2.1-Buttonmaterial einschließlich blauem Active-State, Goldkontur und Reflexionen zentral in `premium-buttons.js`; gemeinsame CI für Drawer, sämtliche AIC-/Einstellungs-Untermenüs, Dialoge, Historien und Effekt-Prototyp. AN/AUS bildet den tatsächlichen Aktivierungszustand zugänglich ab.
+- Tatsächliches transparentes, graviertes GewitterRadar-Raster-Chevron aus dem verwendeten Originalmodul statt des visuell abweichenden SVG-Motivs; bisherige SVG-Master und alle übrigen Originalgrafiken erhalten.
+- Mobile Shell-Seiteneinrückung gezielt reduziert, Instrumentenkopf als Einheit mit 5 px mehr Luft bei unverändertem Icon-/Titelabstand, vollständige Mini-Statusbezeichnungen, ein einzelner Informationsdialog-Außenrahmen und deaktiviertes/unsichtbares Info-i bei geöffneten Mondphasen.
+- Persönliche und allgemeine AIE-PKG sowie beide ursprünglichen Wetter-Engine-Dateien bleiben funktional unverändert. Separate lesende HA-Jinja-Diagnose für den gemeldeten unbekannten Heartbeat; echte HA-Ursache wird nicht aus gespeicherten Messwerten abgeleitet.
+- Zwei reale Diagnoseausgaben bestätigen aktuelle Geräteberichte trotz defekter HA-Heartbeat-Kette; der zusätzlich gelieferte Vorlagenhinweis entspricht der allgemeinen statt der ausgelieferten persönlichen Variante. Gezielte Installationskorrektur mit vorhandener persönlicher V2.2.2-Datei empfohlen, ohne Helfer-/Registry-Löschung oder spekulativen Quellfix; Bestätigung nach HA-Neustart steht aus.
+- V2.2.2 vollständig als Quell-/Asset-Rückfallstand gesichert. Laufende tatsächliche Chromium-/WebKit-Prüfungen werden im V2.2.3-Testbericht dokumentiert; reale HA-/Geräteabnahme bleibt getrennt.
+
 ## V2.2.2 DEV — 2026-12-03
 
 - Zentrale WS90-Heartbeat-Prüfung mit persistenten 120/300-Sekunden-Grenzen, gültigen Nullwerten und getrennten Kommunikations-/Qualitätsdiagnosen. Unveränderte Einzelwerte bleiben nutzbar; historische Lücken werden nicht aufgefüllt.
@@ -7,7 +16,7 @@
 - Permanenter horizontaler Steuer-/System-Drawer, separate goldene Einstellungsschaltfläche und Original-Silber-Chevron. Material aus der tatsächlich geprüften GR-Mondlegende und ihrem Konfigurationsfenster; verbindlicher visueller Master berücksichtigt.
 - One-Pager nach verfügbarer Kartenbreite, Viewport-Höhe und Inhaltshöhen; vollständig sichtbare Astronomie ohne SVG-Verzerrung, kompakte Wettertexte ohne Worttrennung. Vier Icon-Größen und aufwärts öffnende Mondphasen bleiben erhalten.
 - Gemeinsame Wetterscheibe über sieben Instrumenten, schmale Ziffernschutzbereiche und zusätzliche technische AIC-Diagnosen. Beide Original-Engine-Dateien, sämtliche 61 vorhandenen Runtime-/Premium-Assets und alle 38 Golden Masters erhalten.
-- Reproduzierbarer vollständiger Installations-/Demo-Build und gezielte Jinja-/Browser-Regressionen. Reale HA-/iPad-Abnahme und die noch nicht gelieferte persönliche V2.1.1-PKG bleiben gesondert offen; kein Main-Merge und keine Release-Veröffentlichung.
+- Reproduzierbarer vollständiger Installations-/Demo-Build und gezielte Jinja-/Browser-Regressionen. Die persönliche V2.1.1 wurde anschließend separat auf V2.2.2 aktualisiert, privat ausgeliefert und lokal geprüft. Reale HA-/iPad-Abnahme bleibt gesondert offen; kein Main-Merge und keine Release-Veröffentlichung.
 
 ## V2.2.1 DEV – 2026-12-03
 - Zwei unabhängige Renderer: Classic (`weather-effects-classic.js`, original V2.1.0) und Living (`weather-effects.js`, original Claude V2.2.0), beide byteidentisch erhalten.

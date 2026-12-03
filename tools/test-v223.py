@@ -18,7 +18,7 @@ def main():
     env={**os.environ,'PYTHONUTF8':'1'}
     checks=[('build-demo',[sys.executable,'tools/build-demo.py'])]
     checks += [('syntax-'+p.name,['node','--check',str(p.relative_to(ROOT))]) for p in sorted((ROOT/'frontend').glob('*.js'))]
-    checks += [(name,['node','frontend/tests/'+name]) for name in ['test-diagnostics.mjs','test-effects-astronomy.mjs','test-history.mjs','test-moon-selection.mjs','test-rain-setup.mjs','test-aie-journal.mjs']]
+    checks += [(name,['node','frontend/tests/'+name]) for name in ['test-diagnostics.mjs','test-effects-astronomy.mjs','test-history.mjs','test-moon-selection.mjs','test-rain-setup.mjs','test-aie-journal.mjs','test-sky-evidence.mjs']]
     checks += [(name,[sys.executable,'frontend/tests/'+name]) for name in ['test-aie-pkg.py','test-aie-heartbeat.py','test-preserved-assets.py','test-v222-modules.py']]
     checks += [(name,[sys.executable,'frontend/tests/'+name,str(out/name.removesuffix('.py'))]) for name in ['test-v222.py','test-v221.py','test-views.py','test-v203.py','test-aie.py','test-v220.py','test-browser.py','test-compass-layout.py','test-v222-compass.py']]
     checks += [('test-v222-webkit',[sys.executable,'frontend/tests/test-v222.py',str(out/'webkit')])]

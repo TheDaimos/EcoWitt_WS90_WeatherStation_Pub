@@ -1,4 +1,4 @@
-"""Build the complete public V2.2.2 installation and self-contained demo.
+"""Build the current complete public installation and self-contained demo.
 
 Private source files are never searched for or included. Personal PKG integration
 requires the separately supplied reference and is deliberately a separate step.
@@ -6,6 +6,7 @@ requires the separately supplied reference and is deliberately a separate step.
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -15,13 +16,15 @@ from delivery_support import canonical_bytes,runtime_hashes
 
 ROOT=Path(__file__).resolve().parents[1]
 FRONTEND=ROOT/'frontend'
-VERSION='2.2.2'
+VERSION=re.search(r"VERSION='([^']+)'",(FRONTEND/'weather-station-premium.js').read_text(encoding='utf-8')).group(1)
+PKG_VERSION=re.search(r'\n      version: ([0-9.]+)',(FRONTEND/'ecowitt_ws90_pkg.yaml').read_text(encoding='utf-8')).group(1)
+PKG_NAME='ecowitt_ws90_pkg_v'+PKG_VERSION.replace('.','_')+'.yaml'
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=ROOT/'deliveries/V2.2.2')
-    parser.add_argument('--qa',type=Path,help='Directory containing tools/test-v222.py results')
+    parser.add_argument('--output',type=Path,default=ROOT/('deliveries/V'+VERSION))
+    parser.add_argument('--qa',type=Path,help='Directory containing the current complete regression results')
     args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     qa=(args.qa or out/'qa').resolve()
@@ -36,12 +39,15 @@ def main():
         if not path.is_file() or '__pycache__' in path.parts or 'previews' in path.parts:continue
         if path.name.startswith('preview-') and path.suffix.lower()=='.png':continue
         relative=path.relative_to(FRONTEND).as_posix()
-        if relative=='ecowitt_ws90_pkg.yaml':relative='ecowitt_ws90_pkg_v2_2_2.yaml'
-        if path.suffix.lower() not in {'.js','.mjs','.py','.json','.md','.yaml','.html','.webp','.svg','.txt','.png','.jpg','.jpeg','.gif','.woff','.woff2'}:continue
+        if relative=='ecowitt_ws90_pkg.yaml':relative=PKG_NAME
+        if path.suffix.lower() not in {'.js','.mjs','.py','.json','.md','.yaml','.html','.webp','.svg','.txt','.png','.jpg','.jpeg','.gif','.woff','.woff2','.css','.jinja'}:continue
         if any(word in relative.lower() for word in ('personal','private','.local.','secret')):raise SystemExit('Unexpected private path: '+relative)
         entries[prefix+relative]=canonical_bytes(path)
     entries[prefix+'ecowitt_ws90_card.yaml']=entries[prefix+'beispiel.yaml']
+    diagnostic=ROOT/'docs/diagnostics/ws90_heartbeat_diagnose.jinja'
+    if diagnostic.exists():entries[prefix+'diagnostics/ws90_heartbeat_diagnose.jinja']=canonical_bytes(diagnostic)
     metadata={'product':'Weather Station Premium','version':VERSION+' DEV','source_commit':commit,
+              'aie_pkg_version':PKG_VERSION,
               'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'feature/v1.3-premium-redesign',
               'personal_configuration_included':False,'original_engine_sources_preserved':True,
               'source_tree_clean':not bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()),
@@ -51,7 +57,7 @@ def main():
     entries[prefix+'VALIDATION.json']=(json.dumps(validation,indent=2)+'\n').encode()
     manifest={name:{'sha256':sha(raw),'bytes':len(raw)} for name,raw in sorted(entries.items())}
     entries[prefix+'SHA256SUMS.json']=(json.dumps(manifest,indent=2)+'\n').encode()
-    archive=out/'Weather-Station-Premium-V2.2.2-DEV.zip'
+    archive=out/f'Weather-Station-Premium-V{VERSION}-DEV.zip'
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for name,raw in sorted(entries.items()):
             info=zipfile.ZipInfo(name,date_time=(2026,12,3,0,0,0))
@@ -63,18 +69,21 @@ def main():
         for name,record in manifest.items():assert sha(z.read(name))==record['sha256'],name
         assert prefix+'moon-material.js' in z.namelist()
         assert prefix+'station-controls.js' in z.namelist()
-        assert prefix+'ecowitt_ws90_pkg_v2_2_2.yaml' in z.namelist()
-        assert not any('pkg_v2.2.2' in name for name in z.namelist())
-    demo=out/'Weather-Station-Premium-V2.2.2-DEV-Demo.html'
+        assert prefix+'premium-buttons.js' in z.namelist()
+        assert prefix+'sky-evidence.js' in z.namelist()
+        assert prefix+PKG_NAME in z.namelist()
+        assert not any('pkg_v'+PKG_VERSION in name for name in z.namelist())
+    demo=out/f'Weather-Station-Premium-V{VERSION}-DEV-Demo.html'
     demo.write_bytes(entries[prefix+'demo-standalone.html'])
-    (out/'V2.2.2-TESTS.md').write_bytes(entries[prefix+'TESTS.md'])
-    previews=out/'Weather-Station-Premium-V2.2.2-Previews.zip'
+    (out/f'V{VERSION}-TESTS.md').write_bytes(entries[prefix+'TESTS.md'])
+    previews=out/f'Weather-Station-Premium-V{VERSION}-Previews.zip'
     with zipfile.ZipFile(previews,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         z.writestr('results.json',json.dumps(validation,indent=2)+'\n')
-        for folder,label in [(qa/'test-v222','chromium'),(qa/'webkit','webkit')]:
-            for path in sorted(folder.glob('*')):
-                if path.suffix.lower()=='.png' or path.name=='measurements.json':z.writestr(label+'/'+path.name,path.read_bytes())
-    sums={p.name:{'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size} for p in (archive,demo,out/'V2.2.2-TESTS.md',previews)}
+        folders=[(qa/'test-v222','regression-chromium'),(qa/'webkit','regression-webkit'),(qa/'ci-chromium','ci-chromium'),(qa/'ci-webkit','ci-webkit'),(qa/'comparisons','before-after')]
+        for folder,label in folders:
+            for path in sorted(folder.rglob('*')):
+                if path.is_file() and (path.suffix.lower()=='.png' or path.name=='measurements.json'):z.writestr(label+'/'+path.relative_to(folder).as_posix(),path.read_bytes())
+    sums={p.name:{'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size} for p in (archive,demo,out/f'V{VERSION}-TESTS.md',previews)}
     (out/'SHA256SUMS.json').write_text(json.dumps({'source_commit':commit,'artifacts':sums},indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'archive':str(archive),'source_commit':commit,'files':len(entries),'sha256':sums[archive.name]['sha256']},indent=2))
 

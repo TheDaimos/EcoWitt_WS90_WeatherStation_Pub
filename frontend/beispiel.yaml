@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.1.0 DEV
+# WEATHER STATION PREMIUM – V2.2.3 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -15,7 +15,7 @@ type: custom:weather-station-premium
 title: Wetterstation
 subtitle: Lokale Wetterdaten
 
-# AIE V2.1.0: serverseitige Auswertung aus dem separaten Package.
+# AIE-PKG V2.2.2: serverseitige Auswertung, gegenüber dem V2.2.2-Stand unverändert.
 # Die ursprünglichen Sensor-Zuordnungen bleiben bestehen.
 aie:
   enabled: true

@@ -1,7 +1,7 @@
 """Canonical source bytes shared by validation and the reproducible ZIP build."""
 import hashlib
 
-TEXT={'.js','.mjs','.py','.json','.md','.yaml','.yml','.html','.txt'}
+TEXT={'.js','.mjs','.py','.json','.md','.yaml','.yml','.html','.txt','.css','.jinja'}
 def canonical_bytes(path):
     raw=path.read_bytes()
     return raw.decode('utf-8').replace('\r\n','\n').encode('utf-8') if path.suffix.lower() in TEXT else raw

@@ -3,6 +3,8 @@ from pathlib import Path
 from aie_fixture import PackageFixture,States
 
 TEMPLATE=Path(__file__).resolve().parents[2]/'docs/diagnostics/ws90_heartbeat_diagnose.jinja'
+if not TEMPLATE.exists():
+    TEMPLATE=Path(__file__).resolve().parents[1]/'diagnostics/ws90_heartbeat_diagnose.jinja'
 
 class DomainStates(States):
     def __getattr__(self,domain):

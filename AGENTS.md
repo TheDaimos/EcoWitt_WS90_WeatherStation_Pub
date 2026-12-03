@@ -35,3 +35,11 @@
 - Each private install ZIP contains only the current version; preserve rollback versions separately, with hashes. Include the interactive standalone HTML demo, actual-browser previews, commented YAML and test report in each delivery.
 - One-Pager astronomy should use its full inner width without stretching. Preserve marker visibility, crop only unused whitespace, and allow ordinary vertical scroll when required. Lunar overlay must not change card/page height.
 - Show solar lighting and voltage trend only as evidence; never infer or assert a power source from lux alone. Explicit solar charging status is required for confirmation. Uncalibrated bars must not invent a charge percentage or health threshold. Keep diagnostic status updates scoped; avoid clipping icon feedback in instrument tiles.
+
+## Mandatory completion and DEV synchronization (V2.2.3 onward)
+- Every completed development iteration includes implementation, executed QA, actual installation artifacts and full synchronization to `feature/v1.3-premium-redesign`; a local ZIP alone is insufficient.
+- Commit relevant public source changes, original/runtime assets, tests, results, documentation and changelog. Keep private configurations, attachments and temporary/generated work outside the public index.
+- Push the intended DEV branch, fetch/read its actual remote HEAD again, compare local and remote commits, and verify the synchronized source set is complete. Never force-push or merge to main as part of this workflow.
+- Provide a versioned ChatGPT analysis handoff linking the source commit, changes, relevant modules/assets, tests/results, known limitations, installation notes and artifact SHA-256 delivery evidence.
+- Final delivery must link the actual generated installation ZIP, standalone demo, browser previews and technical report through working URLs or absolute local paths. A normal GitHub source archive is not the installation ZIP; retain versioned rollbacks separately.
+- Separate simulated browser/template evidence from real HA/device results. Preserve established entity identities and settings, and deliver a new private PKG only when a demonstrated functional package change requires it.

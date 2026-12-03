@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     for w,h in [(1920,1080),(1440,900),(1366,768),(1280,800),(1024,768),(820,1180),(768,1024),(600,900),(390,844),(320,640)]:
         page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(100)
         assert page.locator('.grid > .panel:visible').count()==6
-        assert page.locator('.diag-header').is_visible();assert not page.locator('.foot [data-diagnostics]').is_visible();assert control(page,'[data-status]').inner_text()=='15/15 verfügbar'
+        assert page.locator('.diag-header').is_visible();assert not page.locator('.foot [data-diagnostics]').is_visible();assert control(page,'[data-status]').text_content().strip()=='15/15 verfügbar'
         assert page.evaluate('demoCard._spring===spring')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,h,'page overflow')
         layout=page.evaluate('''()=>{let r=demoCard.shadowRoot,q=s=>r.querySelector(s),b=s=>q(s).getBoundingClientRect(),svg=q('.skymap>svg'),v=svg.viewBox.baseVal,g=b('.skymap>svg'),m=b('.skymap'),d=b('.skydata'),a=b('[data-status]'),z=b('.diag-header');return {ratio:g.width/g.height,aspect:v.width/v.height,width:g.width/m.width,above:d.bottom<=g.top+1,header:z.right<=a.left+1||z.bottom<=a.top+1,fit:b('ha-card').bottom<=innerHeight+1}}''')
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     control(page,'[data-status]').click();assert page.locator('.diag-entity').count()==15;assert page.locator('.diag-entity [data-ok=true]').count()==15;page.locator('[data-close-menu]').click()
     # Missing sensor and Recorder errors must be visible, not fabricated.
     page.evaluate("window.batteryID=demoCard._id('battery');window.savedBattery={...demoHass.states[batteryID]};demoHass.states[batteryID]={...savedBattery,state:'unavailable'};demoCard.hass={...demoHass,states:{...demoHass.states}}")
-    assert page.locator('[data-diagnostic=battery]').get_attribute('data-available')=='false';assert control(page,'[data-status]').inner_text()=='14/15 verfügbar'
+    assert page.locator('[data-diagnostic=battery]').get_attribute('data-available')=='false';assert control(page,'[data-status]').text_content().strip()=='14/15 verfügbar'
     control(page,'[data-status]').click();assert page.locator('.diag-entity [data-ok=false]').count()==1;page.locator('[data-close-menu]').click()
     page.evaluate("demoHass.states[batteryID]=savedBattery;demoCard.hass={...demoHass,callApi:async()=>{throw new Error('test failure')}}")
     page.locator('[data-diagnostic=battery]').click();page.wait_for_function("demoCard.shadowRoot.querySelector('[data-diag-history]').textContent.includes('konnte nicht geladen')");assert page.locator('.diag-history-svg').count()==0;page.locator('[data-close-menu]').click();page.evaluate('demoCard.hass=demoHass')

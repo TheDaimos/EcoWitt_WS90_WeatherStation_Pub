@@ -1,16 +1,16 @@
-# Weather Station Premium · V2.2.2 DEV
+# Weather Station Premium · V2.2.3 DEV / AIE-PKG V2.2.2
 ## Atmospheric Intelligence Engine — Installation und Betrieb
 
 Entwicklungsstand mit ausgeführten Jinja- und Browser-Regressionsprüfungen. Diese Prüfungen ersetzen keine reale Home-Assistant-Konfigurationsprüfung und keine Geräteabnahme. Die Wetterzustände sind lokale Indizien und Messwertauswertungen, kein Wetterwarnservice.
 
 ## Installation und Rückfall
 
-1. Bestehende Karten-YAML, Package, Frontend-Verzeichnis und HA-Konfiguration sichern. Der vollständige V2.2.1-Quellstand bleibt als Git-Commit `2a16f9d09e79c4bab108a89def50930bd1b706ba` und als getrenntes, hashgeprüftes Rückfallarchiv erhalten. Das V2.2.2-Installationsarchiv enthält ausschließlich die aktuelle Installation.
-2. Alle JavaScript-Dateien und den vollständigen `assets/`-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Dazu gehören die neuen Module `station-controls.js` und `moon-material.js` sowie beide unabhängigen Original-Renderer.
-3. Die Dashboard-Ressource als JavaScript-Modul auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.2` setzen und die Browser-/Companion-App-Ressourcen neu laden.
+1. Bestehende Karten-YAML, Package, Frontend-Verzeichnis und HA-Konfiguration sichern. Der vollständige V2.2.2-Quell-/Assetstand bleibt als Git-Commit `5dfd5ecd194e6770dd38a992603efecc93d0fc33` und als getrenntes, hashgeprüftes Rückfallarchiv erhalten. Das V2.2.3-Installationsarchiv enthält ausschließlich die aktuelle Installation; der bisherige V2.2.2-Installationssatz bleibt getrennt erhalten.
+2. Alle JavaScript-Dateien und den vollständigen `assets/`-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Dazu gehören `station-controls.js`, `moon-material.js`, die neuen Module `premium-buttons.js` und `sky-evidence.js` sowie `assets/system-chevron-silver.webp` sowie beide unabhängigen Original-Renderer.
+3. Die Dashboard-Ressource als JavaScript-Modul auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.3` setzen und die Browser-/Companion-App-Ressourcen neu laden.
 4. Die bisherige persönliche Karten-YAML weiterverwenden. `beispiel.yaml` beziehungsweise `ecowitt_ws90_card.yaml` im Installationsarchiv ist die vollständig kommentierte allgemeine Referenz. Bestehende Entitätszuordnungen und lokale Speicherkennungen beibehalten, damit persönliche Einstellungen erhalten bleiben.
 5. Das allgemeine Package im Repository heißt `ecowitt_ws90_pkg.yaml`; im Installationsarchiv liegt es als `ecowitt_ws90_pkg_v2_2_2.yaml`. Vor Installation sämtliche generischen Quell-IDs an die eigene Station anpassen. Package-Dateinamen enthalten keine Punkte innerhalb der Versionsnummer.
-6. Das alte Package ersetzen, nicht beide parallel installieren. Vor dem Neustart die Konfiguration in Home Assistant prüfen. Der ursprüngliche kumulative Regenzähler, seine Unique-ID, Einheit und `total_increasing`-Semantik bleiben erhalten; bestehende Entitätsregistereinträge nicht löschen.
+6. Beim Upgrade des Frontends von V2.2.2 bleibt die bestehende persönliche V2.2.2-PKG unverändert; dafür sind weder Package-Austausch noch HA-Neustart nötig. Bei einer tatsächlich nötigen Package-Installation die alte Datei ersetzen, nicht beide parallel installieren. Vor dem Neustart die Konfiguration in Home Assistant prüfen. Der ursprüngliche kumulative Regenzähler, seine Unique-ID, Einheit und `total_increasing`-Semantik bleiben erhalten; bestehende Entitätsregistereinträge nicht löschen.
 7. Nach dem Neustart Kommunikationsstatus, AIE-Version, Eingangswerte und den echten Aufbau der Messfenster im AIC prüfen. Nach Unterbrechungen bleiben betroffene Fenster zunächst im Aufbau.
 
 Packages werden beispielsweise so eingebunden; einen bestehenden `homeassistant:`-Abschnitt ergänzen, nicht doppelt anlegen:
@@ -21,6 +21,14 @@ homeassistant:
 ```
 
 Die persönliche PKG V2.1.1 wurde inzwischen übergeben und separat auf V2.2.2 aktualisiert. Dabei bleiben alle 24 bestehenden Template-Unique-IDs, zehn Rohsensor-Zuordnungen und 36 Helfer-Schlüssel erhalten. Die persönliche Variante verwendet weiterhin das bereitgestellte Gerätepräfix für den Heartbeat, erhält die drei bisherigen Diagnoseattribute und übernimmt schon vorhandene Zahlenhelferwerte beim ersten Start. Sie liegt ausschließlich im lokal ignorierten Auslieferungsverzeichnis. Das öffentliche Package enthält weiterhin allgemeine Beispiel-IDs; die persönliche Datei wird nicht in die öffentliche ZIP oder Git aufgenommen. Sieben zusätzliche lokale YAML-/Jinja-Prüfblöcke sind bestanden; echte HA-/iPad-Abnahme bleibt offen.
+
+## V2.2.3: Versions- und Heartbeat-Befund
+
+Frontend-Version ist **2.2.3 DEV**, AIE-/Package-Version bleibt **2.2.2**. Diese Kombination ist beabsichtigt: Beide allgemeinen und persönlichen Package-Templates sowie ihre Identitäten sind gegenüber V2.2.2 funktional unverändert. Die persönliche Karten-YAML und gespeicherte Einstellungen bleiben gültig. Die allgemeine PKG in der ZIP ist keine persönliche Ersatzdatei.
+
+Die vom Eigentümer gelieferten Live-Diagnosen zeigen aktuelle WS90-Reports bei gleichzeitig unbekanntem Heartbeat und zwei Datenalter-Entitäten. Der nachgereichte Vorlagenhinweis entspricht dem allgemeinen Package statt der gelieferten persönlichen Präfixvorlage. Die Installationskorrektur ist die ausschließliche Verwendung der vorhandenen persönlichen V2.2.2-Datei nach Sicherung der allgemeinen/älteren Varianten, Konfigurationsprüfung und HA-Neustart. Ihre Bestätigung steht noch aus; die Offline-Erkennung wird nicht ausgeschaltet und keine Registry-Einträge werden gelöscht. Der Befund und die Grenzen stehen im [Heartbeat-Audit auf dem DEV-Branch](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/blob/feature/v1.3-premium-redesign/docs/V2.2.3-HEARTBEAT-AUDIT.md).
+
+Im Installationsarchiv liegt eine lesende Diagnose unter `diagnostics/ws90_heartbeat_diagnose.jinja`. Beispielpräfixe vor Verwendung anpassen; die bereits lokal zugeordnete persönliche Diagnose gehört ausschließlich zur privaten Installation. Nachts wird bei fehlender AIE ausdrücklich auf eine astronomische Illustration mit unbekannter Bewölkung hingewiesen.
 
 ## Quell-Entitäten zuordnen
 
