@@ -1,54 +1,70 @@
-# V2.2.1 DEV – Testbericht
+# Weather Station Premium · V2.2.2 DEV — Testbericht
 
-## Neu geprüft
-- ZIP V2.2.0 gelesen und CRC vollständig geprüft. V2.1.0→V2.2.0: beide PKG-Dateien und alle Runtime-/Design-Assets identisch; Änderungen an JS, YAML-Kommentaren, Dokumentation, Demo-Builder und Tests.
-- Beide Wetterrenderer byteidentisch zu den jeweiligen Ausgangsdateien; SHA-256 Classic `18aa0086a06bea39ab32cfdf5aabd56013c5b6bdd6964505abbddfb8e509ddef`, Living `e2f8452f43e7da2103fca85ce4a36602df4cc25fdbf62511546185987f26054a`.
-- `node --check weather-station-premium.js` und `node --check aie.js` sowie alle sechs Node-Suiten erfolgreich.
-- `python tests/test-aie-pkg.py` erfolgreich (unverändertes PKG mit HA-Zustandsnachbildung; keine HA-Core-Prüfung).
-- `python tests/test-v221.py` erfolgreich: beide Renderer, Engine-Lifecycle, keine laufende alte Living-RAF nach Wechsel, Classic-Bildstabilität für Nebel/Schnee/Regen, Wischen/Klar, unabhängige Living-Vorschau und Pause/Resume, Erhalt globaler Effekte-AN/AUS, gespeicherte Wahl beim Card-Neuaufbau, YAML-Standard/Rücksetzen, alle acht Ansichten × vier Breiten × zwei Engines (64 Layoutkombinationen mit Effekten aus, separat vom Animationstest), keine JS-Laufzeitfehler. Desktop- und mobile Einstellungs-Screenshots und zwei Regen-Szenen.
-- `python tests/test-aie.py /tmp/wsp221-aie-regression` erfolgreich: 7 Breiten, 8 Ansichten, Journal/Analyse/Detail, Parameter, Effekte, Icons, bestehende Controls. Simuliertes HA.
-- Die Testumgebung blockiert `file://`-Navigation in Chromium; Tests laden die tatsächliche Standalone-Datei mit `set_content` und simuliertem localStorage. Persistenz wurde über Card-Neuaufbau getestet, nicht über echte Browser-Neustarts. Alte V2.2.0-Testberichte werden als historische Ergebnisse mitgeführt; die vollständigen älteren Browser-Suites wurden in V2.2.1 nicht erneut ausgeführt.
-- Beide PKG-Dateien, sämtliche `assets/`- und `design-masters/`-Dateien byteidentisch mit V2.2.0.
+Stand: 03.12.2026. **33 ausgeführte Prüfläufe, alle bestanden.** Die Zahl enthält zwölf Syntaxprüfungen; die nachstehenden Funktions-, Jinja-, Asset- und Browserprüfungen wurden zusätzlich tatsächlich ausgeführt. Simulierte HA-Daten und Browserprofile sind keine realen HA-/iPad-Gerätetests.
 
-## Offen
-- Echte HA-Installation, Android/iOS/iPad/Safari, Wandtablet, GPU-Leistung, Akku, realer Blitzzähler.
-- Historische, laut V2.2.0-Bericht bereits veraltete Tests (v134, v137, v139, v200–v204) noch nicht angepasst. Keine Aussage über deren Ergebnis in V2.2.1.
-- WS90-Heartbeat/Aktualitätsfix bewusst noch nicht enthalten. AIE-Backend bleibt V2.1.0.
-- Vor öffentlicher Freigabe Entwicklerbranch und Golden-Master-Bestand abgleichen. Keine persönlichen YAML-Dateien oder privaten IDs ins öffentliche Repository übernehmen.
+## Umgebung und Reproduktion
 
----
+Windows, Python 3.12.10, Node 24.20.0, Playwright 1.65.3, Chrome 158.0.8127.107 und Playwright-WebKit 27.2 (Build 2388). PyYAML 6.0.4, Jinja2 3.1.6 und Pillow 13.0.0. Die Browserläufe wurden seriell ausgeführt, damit sich die Software-Renderer nicht gegenseitig die festen Prüffenster nehmen.
 
-# V2.2.0 DEV · Testbericht
+Aus dem Repository:
 
-## Bestanden (V2.2.0)
-- `node --check` für `weather-effects.js`, `aie.js`, `weather-station-premium.js`; alle sechs Node-Testsuiten.
-- Chromium (Standalone-Demo, simuliertes HA): `test-aie.py`, `test-browser.py`, `test-views.py`, `test-v135.py`, `test-v136.py`, `test-v138.py`, `test-compass-layout.py`, `test-aie-pkg.py`, `test-v204-clipboard.py`.
-- Neu `tests/test-v220.py`: Himmel-Canvas angebunden, API-Kompatibilität, AIE-Gate (Regen/Schnee/Frost), laufende Tropfen, Wischen, Effekte AUS leert die Scheibe, Einstellungs-Reiter „Wetterglas · Effekt-Prototyp“ (10 Presets, Modi, Sterne, Regler), Pause/Fortsetzen der Live-Effekte, Aufräumen beim Tab-Wechsel und Schließen, Standbild bei reduzierter Bewegung, keine horizontale Überbreite bei 320/390/820/1366 px, keine JS-Laufzeitfehler.
-- `test-views.py`: eine Prüfung las die interne Maske der alten Engine; sie prüft jetzt Eis-Canvas und Beschlagfeld der neuen Engine.
+```console
+python -m pip install -r frontend/tests/requirements.txt
+python -m playwright install chromium webkit
+python tools/test-v222.py --output deliveries/V2.2.2/qa
+python tools/build-delivery.py --output deliveries/V2.2.2 --qa deliveries/V2.2.2/qa
+```
 
-## Bekannt, unverändert gegenüber V2.1.0
-- `test-v134.py`, `test-v137.py`, `test-v139.py`, `test-v200.py` bis `test-v204.py` schlagen bereits mit dem unveränderten V2.1.0-Paket identisch fehl (Header/Toolbar-Umbau der AIE, veraltete Erwartungen). Nicht durch V2.2.0 verursacht; sollten an das V2.1.0-Layout angepasst werden.
+Ein vorhandenes Chrome/Chromium wird automatisch gefunden; `WSP_BROWSER_PATH` kann den Chromium-Pfad vorgeben. WebKit wird unabhängig davon über Playwright gestartet. `tools/test-v222.py --only TESTNAME --output AUSGABE` wiederholt gezielt einen Prüflauf und aktualisiert dessen Ergebnis. `results.json` enthält die tatsächlichen Rückgabecodes, Laufzeiten und SHA-256 des validierten Runtime-Dateisatzes. Der ZIP-Build prüft diesen Dateisatz gegen die Ergebnisse, bevor er ihn verpackt.
 
-## Offen (V2.2.0)
-- Leistung auf echten Geräten (Android Companion, iPad/Safari, Wandtablet) prüfen; Headless-Chromium ohne GPU ist kein Maßstab.
-- Blitze nur mit realer `lightning_entity` testbar.
+## Ausgeführt und bestanden
 
----
+| Prüfung | Nachweis |
+| --- | --- |
+| Build und zwölf JS-Syntaxprüfungen | Standalone-Demo gebaut; alle zwölf Runtime-Module von Node geprüft |
+| Sechs bestehende Node-Suites | Diagnosen/Solar-Hysterese, Wettereffekte/Astronomie, Historie einschließlich DST und Zählerrückgang, Mondquellen, Regen-Setup und Journal |
+| `test-aie-pkg.py` | Tatsächliche PKG-Jinja: Profile/Parametergrenzen, m/s-Umrechnung, unveränderte gültige Messwerte, Einheiten/Verfügbarkeit, Zählerrückgänge/Lücken, Nebel/Tau, Intensität und mögliche Phase, Tag/Nacht/tiefer Sonnenstand, Gefahren, Filter und Pause |
+| `test-aie-heartbeat.py` | Exakte 120/300-Sekunden-Grenzen, online/eingeschränkt/offline/Wiederkehr, alte unveränderte Einzelwerte, alle gültigen Nullwerte, getrennte Datenqualität, kein Auffüllen ohne neuen Report, Wiederaufbau echter Messfenster, Licht-Hysterese/Bestätigung, einzelne Nebel-Persistenz, sofortiger gemessener Niederschlagsbeginn und physikalische Taupunktkonsistenz |
+| `test-preserved-assets.py` | Alle 38 Golden Masters: SHA-256, Dekodierung, Abmessungen und Alpha. Alle 38 Runtime-Icons: SHA-256 und 512 × 512. Alle 61 bestehenden Runtime-/Premium-Assets unverändert. Beide ursprünglichen Engine-Quellen unverändert gegenüber V2.2.1 (Git/LF-Vergleich für Text-Checkouts). Original-Silber-SVGs exakt gegen Upstream-Git-Blobs geprüft |
+| `test-v222-modules.py` | Tatsächliche ES-Module und Assets über lokalen HTTP-Server; alle versionierten Imports einschließlich `moon-material.js`, 38 dekodierte Galeriebilder, keine fehlgeschlagenen Requests/JS-Fehler, identische HA-Konfiguration baut weder Glasscheibe noch Kompass neu auf |
+| `test-v222.py` — Chromium **und** WebKit | Sieben Profile je Engine; verfügbare Fläche mit Sidebar/App-Kopfbereich, sieben Instrumente, Seitenüberlauf, echte Sonnen-/Mondzeiten-Bounds, unverzerrte Astronomie, Drawer ohne Reflow/Engine-Neuaufbau, Offenbleiben bei HA-Updates und `setConfig`, Animation und Original-Chevron, vier synchronisierte Icon-Größen, Mondphasen ohne Höhenänderung, bemalte Glasfläche in jedem Instrument, Wischen über Sonne & Mond, Renderer-Cleanup, sichere Standard-Effektzuordnung bei ungültigem JSON, getrenntes Licht, laufend aktualisierte AIC-Diagnosen und Offline-Unterdrückung/Wiederkehr |
+| `test-v221.py` | Beide Renderer, 64 Ansichts-/Breitenkombinationen, globale AUS-Funktion, Standbilder, Wischen, Speicherung/Reset, Ressourcenwechsel und unabhängige pausierende Living-Vorschau |
+| `test-views.py` | 35 bestehende Ansichts-/Breitenkombinationen, Navigation, keine Überbreite, gemeinsamer Kompass, Details/Zurück, Speicherung und Dichte |
+| `test-v203.py` | Zehn responsive Geometrien, voller nativer SVG-Plot ohne Verzerrung, Diagnosen, Solar-Schwellen, begrenzte Statusaktualisierung, Mond-Overlay und 16 Icon-Aktionen |
+| `test-aie.py` | AIC/Journal, Zeitraumauswahl, Neben-Icon-Analyse, Pause/Filter, Parameter/Reset, Zuordnungen, 38 Galerie-Icons und Auswahl, Wetterfälle und sieben Breiten |
+| `test-v220.py` | Living-Physik-Szenen, Regen/Schnee/Frost, Wischen/Klar, unabhängiger Prototyp mit Presets/Reglern, reduzierte Bewegung und vier Breiten |
+| `test-browser.py` | Wind-Animation mit Zwischenframes und unveränderten HA-Updates, vierfarbige Nadel, Grundbedienung, 360…1280 px, Frost/Wischen und Effekte AUS |
+| `test-compass-layout.py` | Drei Kompassgrößen, unveränderte Historiengeometrie nach abgeschlossener Größenanpassung, bestehendes SVG/Animation, Detailnavigation und gespeicherte Größe |
+| `test-v222-compass.py` | 359°→1° und 1°→359° über den kürzesten Weg, Reports im Acht-Sekunden-Abstand, unveränderte Winkelgeschwindigkeit bei fremdem HA-Update während der Bewegung, stabiles DOM, Grau/Blau/Rot/Violett, Disconnect/Reattach mit bereinigten Frames und Reduced Motion |
 
-# V2.1.0 DEV · Testbericht
+Die vorher vorhandenen Browsertests wurden auf portable Browserpfade und die tatsächliche Drawer-Bedienung angepasst. Die ursprünglichen Verhaltensprüfungen bleiben erhalten. Die Größenprüfung wartet auf den tatsächlichen ResizeObserver-Abschluss statt eine vorangegangene Mehrspaltengeometrie zu messen. Die neue gemeinsame Größensteuerung bündelt Observer-Schreibzugriffe in einen nachfolgenden Animationsframe; die WebKit-Meldung über nicht zugestellte ResizeObserver-Benachrichtigungen tritt im finalen Lauf nicht mehr auf.
 
-## Bestanden
-- `node --check` für geänderte Module; fünf bestehende Node-Testsuiten (Diagnose, Wettereffekte/Astronomie, Historie, Mondphasen, Regen-Setup).
-- `tests/test-aie-pkg.py`: YAML eingelesen, exakte Jinja-Templates syntaktisch und in einer HA-Zustandsnachbildung ausgeführt. Erhalt des alten Regenzählerobjekts; Standard-/Hochprofil, Parametergrenzen, m/s-Umrechnung, fehlende/alte Daten, Regenzähler-Reset, Messlücken, Nebel/Tau, Regenklassen, möglicher Schnee, Tag/Nacht, Sturm, Filter und Pause.
-- `tests/test-aie.py`: echte Chromium-Standalone-Demo mit simulierten HA-Service-Aufrufen; 7 Displaybreiten (1920, 1366, 1024, 820, 600, 390, 320 px), 8 Ansichten, zentrierter Header auf Desktop, keine horizontale Seitenüberbreite, Wetterjournal-Zeitraumwahl, Neben-Icon-Detail, Analyse, AIE-Pause, Zustandsfilter, Parameter/Reset, Effektzuordnung, 38 Icon-Galerieeinträge, Auswahl und Rücksetzen, Regen/Tau/Frost/Nebel/Schnee/Nacht, gemeinsame Icon-Größe, Mondphasenpanel, keine JS-Laufzeitfehler in diesem Test.
-- ZIP und Master-Hashes geprüft; Runtime-Assets separat 512 × 512 px. Eine gelieferte 512-px-Wetterfront-Grafik hat keinen Alphakanal; sie bleibt originalgetreu und als alternative Darstellung verfügbar. Zwei zahlengebundene Schnee-Icons sind in der Galerie sichtbar, aber nicht als Live-Icon auswählbar.
+## Reale Eingangswerte als Regression
 
-## Grenzen / offen
-- Keine HA-Core-Installation in der Testumgebung: echte HA-Konfigurationsprüfung, Entitätsregister, Trigger-Scheduler, Recorder-Aufbewahrung, Schreibrechte der Helfer und unveränderte BTHome-Meldungen vor Ort prüfen. Jinja-Nachbildung ersetzt diese Prüfung nicht.
-- Safari, iPad, Android Companion-App und vollständige historische Browser-Regression nicht erneut vollständig geprüft.
-- Die Demo-Historie und die HA-Helfer sind simuliert. Sie testen das Frontend, nicht die realen HA-Daten.
-- Lokale meteorologische Kalibrierung offen. Keine verbindlichen Wetterwarnungen oder Wahrscheinlichkeitswerte aus der AIE ableiten.
-- Wetterjournal zeigt Hauptzustände. Icon-Präferenzen sind browser-/benutzer-/kartengebunden, nicht geräteübergreifend synchronisiert.
-- GitHub-Binärübertragung aller 38 Originale über die vorhandene Schnittstelle nicht abgeschlossen. Repository-fertige Übergabe und unveränderte Golden-Master-Dateien separat verfügbar.
+Die vom Eigentümer angegebenen 4,6 °C, 97 %, 4,16 °C Taupunkt, 0,44 K Abstand, näherungsweise 4,2 °C Feuchttemperatur, 0 km/h Wind/Böe, 0,8 mm Zähler, aktives Feuchtesignal, 0 lx, UV 0, Sonnenhöhe −4,81° und 1034,4 hPa werden von den tatsächlich geladenen Package-Templates verarbeitet. Alle elf meteorologischen Eingänge sind gültig; unvollständige Historien werden nicht erfunden. Hohes Kondensationspotenzial und Tau-Indiz entstehen vor fertigem Wind-/Regenfenster; Nebelverdacht folgt erst der echten vorhandenen Persistenz.
 
-- Zusätzlicher Journal-Unit-Test bestanden; 38 Master-SHA-256 und 38 Runtime-Abmessungen verifiziert; bisherige Assets und Design-Master byteidentisch.
+Das ist eine Regression der bereitgestellten Werte in der Jinja-Nachbildung, keine erneute Messung an der Station. Der separate Bericht über die reale persönliche PKG V2.1.1 wurde nicht als von uns durchgeführter Gerätetest verbucht.
+
+## Profile und Screenshots
+
+| Browser-Viewport | Simulierte HA-Sidebar | Nutzbare Kartenbreite | Verhalten |
+| --- | --- | --- | --- |
+| 1440 × 900 | 256 px | 1168 px | Querformat, alle sieben Instrumente vollständig |
+| 1180 × 820 | 56 px | 1108 px | iPad-Querformatprofil, vollständig |
+| 1024 × 768 | 56 px | 952 px | iPad-Querformatprofil, einschließlich aller Mondzeiten |
+| 1024 × 768 | 256 px | 752 px | Zusätzliche Sidebar, vollständig und ohne Wortzerlegung der Instrumententitel |
+| 820 × 1180 | 56 px | 748 px | Eigenständige Hochformat-Komposition |
+| 390 × 844 | 0 px | 374 px | Smartphone, regulärer vertikaler Fluss |
+| 320 × 640 | 0 px | 304 px | Schmales Smartphone, keine horizontale Seitenüberbreite |
+
+Für alle Profile wurde ein 56-px-App-Kopfbereich berücksichtigt. Die verfügbaren Höhen werden nicht aus einer Gerätekennung oder bloß der Bildschirmbreite abgeleitet. Ist eine Fläche für die tatsächlichen Mindestinhalte zu klein, bleibt normaler Scrollfluss möglich, statt Beschriftungen unlesbar zu verkleinern oder Inhalte abzuschneiden.
+
+Das Vorschauarchiv enthält tatsächliche Chromium-/WebKit-Screenshots mit geschlossenem/offenem Drawer, Mond-Overlay sowie Classic-/Living-Nebel und die gemessenen Rechtecke als JSON. Die Referenz aus `docs/V2.2.2-MATERIAL-SOURCE.md` wurde vollständig gelesen; ihr originales Fensterbild wurde blob-verifiziert und visuell geprüft. Keine illustrative Astronomie aus dem Bild wurde in die Berechnung übernommen.
+
+## Auslieferungsprüfung und Grenzen
+
+Der Build erzeugt die vollständige aktuelle Installation, kommentierte Karten-YAML, allgemeine PKG mit unterstrichener Versionsnummer, Offline-Demo, Testbericht, Vorschauen sowie interne/externe SHA-256-Manifeste. ZIP-CRC und alle verpackten Bytes werden erneut geprüft. Die 38 Golden Masters verbleiben im Repository und im separat gesicherten vollständigen V2.2.1-Rückfallstand; sie werden nicht unnötig in das HA-www-Laufzeitverzeichnis kopiert. Kein Main-Merge, kein Force-Push und keine Release-Veröffentlichung.
+
+**Noch offen:** Die angekündigte getestete persönliche PKG V2.1.1 wurde noch nicht geliefert. Deshalb sind der Abgleich ihrer privaten Quell-IDs, Heartbeat-Unique-IDs und die separate persönliche PKG-Auslieferung nicht abgeschlossen. Keine persönliche YAML wurde veröffentlicht oder eine unbekannte persönliche Zuordnung geraten.
+
+**Nicht durchgeführt:** Echte HA-Core-Konfigurations-/Scheduler-/Recorder-/Entity-Registry-/Restore-State-Prüfung, echter Funk-Ausfall/Wiederkehr an der Station, reale iPad-/Safari-/Companion-App-Abnahme, Android und iOS sowie Messung von GPU-/Akkuleistung. WebKit unter Windows ist zusätzliche Browser-Evidenz, kein realer Safari-/iPad-Nachweis. Öffentliche DEV-Sicherung ist keine als abgenommen erklärte Produktfreigabe.

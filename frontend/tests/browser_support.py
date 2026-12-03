@@ -19,6 +19,14 @@ def browser_executable():
 
 
 def launch(browser_type, **kwargs):
+    if browser_type.name != 'chromium':
+        executable=Path(browser_type.executable_path)
+        if os.name=='nt' and not executable.exists():
+            cache=Path(os.environ.get('USERPROFILE',str(Path.home())))/'AppData/Local/ms-playwright'
+            installed=cache/executable.parent.name/executable.name
+            if installed.exists():
+                return browser_type.launch(executable_path=str(installed),headless=True,**kwargs)
+        return browser_type.launch(headless=True, **kwargs)
     return browser_type.launch(executable_path=browser_executable(), headless=True,
                                args=['--no-sandbox'], **kwargs)
 

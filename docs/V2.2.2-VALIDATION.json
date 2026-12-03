@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-03",
+  "tests": [
+    {
+      "test": "build-demo",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.41
+    },
+    {
+      "test": "syntax-aie.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "syntax-astronomy.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "syntax-compass.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "syntax-diagnostics.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "syntax-history.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "syntax-moon-material.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "syntax-rain-setup.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "syntax-station-controls.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "syntax-views.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "syntax-weather-effects-classic.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "syntax-weather-effects.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.08
+    },
+    {
+      "test": "test-diagnostics.mjs",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.27
+    },
+    {
+      "test": "test-effects-astronomy.mjs",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.12
+    },
+    {
+      "test": "test-history.mjs",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.14
+    },
+    {
+      "test": "test-moon-selection.mjs",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "test": "test-rain-setup.mjs",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "test-preserved-assets.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.75
+    },
+    {
+      "test": "test-views.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 21.36
+    },
+    {
+      "test": "test-aie.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 19.36
+    },
+    {
+      "test": "test-v220.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 34.38
+    },
+    {
+      "test": "test-browser.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 11.52
+    },
+    {
+      "test": "syntax-weather-station-premium.js",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "test": "test-v222.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 22.69
+    },
+    {
+      "test": "test-v221.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 22.39
+    },
+    {
+      "test": "test-v203.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 23.56
+    },
+    {
+      "test": "test-compass-layout.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 10.52
+    },
+    {
+      "test": "test-v222-webkit",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 49.17
+    },
+    {
+      "test": "test-aie-journal.mjs",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "test": "test-aie-pkg.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 0.84
+    },
+    {
+      "test": "test-aie-heartbeat.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 2.22
+    },
+    {
+      "test": "test-v222-modules.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 7.52
+    },
+    {
+      "test": "test-v222-compass.py",
+      "passed": true,
+      "exit_code": 0,
+      "seconds": 25.17
+    }
+  ],
+  "runtime_hashes": {
+    "frontend/AIE-assets.json": "5143133f2d2d63ef7bb9a7e403065f832843c30233ebac7cc8198e0578c21d7e",
+    "frontend/AIE-settings.json": "95bcc18e140b562b61db3d967903d2716d35e28b534fcce1307754519df1aaa5",
+    "frontend/aie.js": "debefa7a4a275ba8fbc7db800c2de7f3034ade59314654e622f397760a4110c8",
+    "frontend/assets/aie-01-barometer-analog-hpa.webp": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
+    "frontend/assets/aie-01-bodennebel-sonnenaufgang.webp": "ff3a0d9de844ea7e66f50a2d62293a6481185d9c2573cb3ecb01b6d64ada514d",
+    "frontend/assets/aie-01-sonne-helligkeitsregler.webp": "d504f2796b5445f7d9e66f2d04fc53b6abf0ecd2e2cb221c259931d256ec589b",
+    "frontend/assets/aie-01-tropfen-nebel.webp": "6df3dc3dbb792243917477eb6428df6783cb654e5fc54037ea656ee6d96fe314",
+    "frontend/assets/aie-01-waerme.webp": "1704d22d717a8408d3b409bbe87abeb67941a4673c9ffde7a2c190fddc70d260",
+    "frontend/assets/aie-01-winterlandschaft.webp": "ce11c73649848b91347356c5f6f81a90cf9d134b90520f702be8987a5513e3b4",
+    "frontend/assets/aie-02-glatteis.webp": "bc44cb56ce6a56e72ff3d48a3cc9953de69c289786d189cfc8416bf47e706f64",
+    "frontend/assets/aie-02-gluehbirne.webp": "3ca3d581683931632432eca0687927b2efd45d0df1ee6c8772513742bcd6760e",
+    "frontend/assets/aie-02-kaelte.webp": "8acb664ef800de5427d90679e2b5be85ce0d7e93c0205988294cc002d9a5a168",
+    "frontend/assets/aie-02-schneefall-intensitaet.webp": "ad2a6fa6a1397ab7b985258f19553583bfe4934227c3b6c64ada522a42c7d067",
+    "frontend/assets/aie-02-sonnenstrahlen-durch-wolken.webp": "b184bbd4743a3fe34e014957eb2b692d4e132f1bb885116fa9290a0c8845cc48",
+    "frontend/assets/aie-02-tropfen-prozent.webp": "9d97de397d70b1f2d1ac064f2f16eb4760629b87fa8eebf017b57c7cc980dcca",
+    "frontend/assets/aie-02-wetterfronten.webp": "9da7a8262103f29cf5f6ad27b586de2282592db107f40d00b60690304c0dda11",
+    "frontend/assets/aie-03-hygrometer.webp": "1024c04ed7f35e4fb5e7c3dd0f4bb98e094717c0754500fb4915f3530cd614fc",
+    "frontend/assets/aie-03-nebel-strassenverkehr.webp": "0459f2229dbae962b0d2e2e41b6327d714b97e6b4c9dfb65aef57574161b8109",
+    "frontend/assets/aie-03-quecksilberbarometer-wettertrend.webp": "f54c774fd174cc3ef54ea2ed7e8d4595fca4619986b87c5ef3def65dd4d48368",
+    "frontend/assets/aie-03-schnee-glaettewarnung.webp": "09076c8534bdaf392d23c1173641abf6a85f19e527a8b2676048ae5388c71b6c",
+    "frontend/assets/aie-03-sonneneinstrahlung-solarpanel.webp": "4444cb92a8cbea6b71996c1dd808270b4e7b4e55d50b01744aaf4ae77d2684fe",
+    "frontend/assets/aie-03-temperaturtrend.webp": "cb976f2f8e1b031670dded34aefbb34a16621283f6c9f3d651b7a999a6614371",
+    "frontend/assets/aie-04-helligkeitsskala.webp": "8bbbd81e17acc3690c68c7dd09fb01d94191e309121899130c78e26f16f7fbc1",
+    "frontend/assets/aie-04-hpa-trenddiagramm.webp": "169e5a8c5e2d68ace1730960bb4ed5e05935fe7330ef711d56f6768e1567aeba",
+    "frontend/assets/aie-04-lux-anzeige.webp": "fe47e6ef0c76d85ab1c959fd7e151a0f9d0d9027247303ae996621a2bc0f048b",
+    "frontend/assets/aie-04-schneehoehe.webp": "de1756831072866d126110630d0b18a5009bc003ab2bfc2aefc1c41e09b161cf",
+    "frontend/assets/aie-04-tau-kondensation.webp": "2eadff719db17a1d0fa8337f6ec91a98d1d074ed8d90af83862f1e3b64382a56",
+    "frontend/assets/aie-04-temperatur-extreme.webp": "65de749f955b8b4a2169b3ce2ef4ea5b3817fdb9cd2f6cc617b72f257cb62c12",
+    "frontend/assets/aie-04-wolke-tropfen.webp": "7a87fbf57453bd75f13012fd684b3bbf6aa881c98af915a512ad5b10c329548f",
+    "frontend/assets/aie-05-feuchte-luftstroemung.webp": "2f70d62f14c2ce6d4689239384c59cd0fa8596d5f9b35ecfa62572c0dcecc11e",
+    "frontend/assets/aie-05-gefrorener-see.webp": "b71ec80b3a42b8b279f472617f28e5ca2c3bd0b33783f5c8037415a72c46d416",
+    "frontend/assets/aie-05-schneefallwahrscheinlichkeit.webp": "4b9b71677443fa9be25bd407efa28946eedfce7cbf7fda58d0e5d49019d8b737",
+    "frontend/assets/aie-05-tag-nacht.webp": "08ef83976b94ce0088c3dc79834c9940c26f4b1d5376696f3a37e2b857a14deb",
+    "frontend/assets/aie-05-uv-schutz.webp": "b59169970b78f669e85c2ce44c975748fda2c35adfe310a58cf983f656dc24d6",
+    "frontend/assets/aie-06-nebel-windsack.webp": "21dd9000a6b81e6b53a13ee6701eb8e8f02a8d1aa5084f02b679c600a3234ba4",
+    "frontend/assets/aie-06-schnee-frost.webp": "92cd80517d689d1fca102861e8772b34ac4324619870382bb39ca1a15e2fd66e",
+    "frontend/assets/aie-06-segmentanzeige-hpa-wetter.webp": "4d9b60bc634c874d1b4c5e19ddd264b7e71e25aabd0fe12085e45a4b1c40f688",
+    "frontend/assets/aie-06-sonnenintensitaet-balken.webp": "59dbd34aa3a10186fae0d186e27eefa53c1511c0b96ffaa594d75ce6f2dc3f46",
+    "frontend/assets/aie-06-tauperle.webp": "3dacb1a33f73c27e59388a49b50eb170f21fa117e59a4a14458faf0323b6bf35",
+    "frontend/assets/aie-06-temperaturanzeige.webp": "1b49beba12f7f2d3ccda23ec230c78e95e3e1493a5ad6691cd27a177b9c1f641",
+    "frontend/assets/aie-07-vorherige-auswahl-04-solarstrahlung-watt-pro-quadratmeter.webp": "47bafb4e6a0a9f7081508170bb4f8d909d4f9069e01927a3be6e645c410d0cf4",
+    "frontend/assets/close-premium.webp": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6",
+    "frontend/assets/gewitterradar-chevron-left-silver-hires.svg": "2b66743479a6ca2f712341f0f0a945b4c94bca2fc27682884bb6a8955182728f",
+    "frontend/assets/gewitterradar-chevron-right-silver-hires.svg": "0d6760f3a7f7e20d013d5bd13f11ce39df911580cc999f3e17155190f54c2b1e",
+    "frontend/assets/humidity.webp": "e4e16bb92098ad81c28a122b60e7620c9492409509c01085446332125aa14700",
+    "frontend/assets/illuminance.webp": "5efb05c5c027f2ee3ed49f0f94cb8655f91e7abd1dff191954d76e8f16d40345",
+    "frontend/assets/info.webp": "22527a7260449ad83cb38e0b6b34035cb86e65d1bcd9fe259fd8c76c4020095a",
+    "frontend/assets/lunar-chevron.webp": "29d2d0b054d2d579dbcbceb9e1ef1316207c3d6cc49480850228191f98109d3b",
+    "frontend/assets/moon-0.webp": "8799435a2aaccec41ecb4db5a5ef16c4b6edcd2c05be1aa8058649ca55224362",
+    "frontend/assets/moon-1.webp": "426fe6183d14d131ba6bc358d834fdc80dd8a6bbb5d7061a21833cfef149bc17",
+    "frontend/assets/moon-2.webp": "7288f45d6d5230ef321607829b86b6a6d35db63b96c01e7a292bc30aa3d5f4c2",
+    "frontend/assets/moon-3.webp": "b4cb0c6915bd9b696efe1db35b821c4037b9dbab983ab4ab41c4fd644b14d5bd",
+    "frontend/assets/moon-4.webp": "8970fe0b7ea26aa4d8c522044067ac320216b45fbc72509c4c2d3abf666942d2",
+    "frontend/assets/moon-5.webp": "02e7d4ce90c5d1129339201722781e8682cbc1c1ffc2c8216bffced468585406",
+    "frontend/assets/moon-6.webp": "46f7740353d010686f0c2a4f84c5f27413ff9120b92d73f6f00d5334c1360697",
+    "frontend/assets/moon-7.webp": "dde7083d726da512471342ae1026ab1e6263cd6e496eec07a0facda4205444de",
+    "frontend/assets/overview.webp": "e090d022517998bb8dd49f46aa8f7d1bf08ddbfad080af9170290cc2a74967a2",
+    "frontend/assets/precipitation.webp": "3ff07a987067ee27853db2e0d8bb02cd8d3b5d990df6d0270e635e88d8221307",
+    "frontend/assets/pressure.webp": "5328bc8e5b8b246ea5614aead05dbe1a68240a744520cd03405d53663fb7dbc5",
+    "frontend/assets/rain-emblem.webp": "a8186272dfa85b9b9cb37aeb3a16667ca8e9197a05501a79757d7f02e7dbe70a",
+    "frontend/assets/settings-gear.webp": "a65478ca84ecfa55786e61f6b1892a2824450918e04be3738109d529878d628f",
+    "frontend/assets/steel-bezel.webp": "7ff849b2b6c27e3014df1ca09485083ba4438456de594c9a28018a2fbe9518ce",
+    "frontend/assets/temperature.webp": "ef43ef7a76b89029c0d39564dcc5810ba88f299f9307f1bc97068116771042d6",
+    "frontend/assets/weather.webp": "cb8403d4a1b3927e23e04cfb577d38889584846324d1c62bbf5e8cd0b4a6360c",
+    "frontend/assets/wind-emblem.webp": "eb9a7cc637748a13fb41070f8db85f2161db5c95d8f51e65b86f66c1a52e466a",
+    "frontend/assets/wind.webp": "1ab221299a32c1658922297cef622e5e9ba314b55d8ade597aa580b99c54df6b",
+    "frontend/astronomy.js": "36a5bc6f984afb3d434e5431c220a3cbcf767cf8a432387f8b6f851d61e148b0",
+    "frontend/beispiel.yaml": "a3f06280b602e5d7a67d21b9a6fcbf9c84f378e9ef4ddba0b8d62fc008f44168",
+    "frontend/compass.js": "691702d5f259819ac4b329e05002a8d89bb48ad76cf33c6cde8f79376dae7795",
+    "frontend/demo.html": "69030c606fb4ecec4b43decca2af6fc82ff9845264c0eda501665fd079d9e342",
+    "frontend/diagnostics.js": "7a6104cd2395b2ff3956cc21fa5506cc36e5aececf14251ac7d77d3b56c69808",
+    "frontend/ecowitt_ws90_pkg.yaml": "d9caf4c857e80a012fc7ea7c486168522155ecc892bccaca5816ea34862b1fb2",
+    "frontend/history.js": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
+    "frontend/moon-material.js": "762ae34f1ab2a848a006b5d074ebffe23ce0b0617fa9102af1867145fc010fde",
+    "frontend/rain-setup.js": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af",
+    "frontend/rain-total-template.yaml": "c2ebcf79021f78ec39a0a894e676ec46ee8b9d1e1b6a16f335f48e45bfa4b789",
+    "frontend/station-controls.js": "09e0e81c33748d3783db0704d1b958999e68d4c3fd89885d6515fdcdc7a68cf3",
+    "frontend/views.js": "ff45e9545ee58d281e0943c7227134436f9ae6fc5d60c7ab38267f4ef90e79e8",
+    "frontend/weather-effects-classic.js": "18aa0086a06bea39ab32cfdf5aabd56013c5b6bdd6964505abbddfb8e509ddef",
+    "frontend/weather-effects.js": "e2f8452f43e7da2103fca85ce4a36602df4cc25fdbf62511546185987f26054a",
+    "frontend/weather-station-premium.js": "c6ef95b923255e35ff00ba27aafec516fb93d878e1115468f7a7af18d34df3cb"
+  }
+}

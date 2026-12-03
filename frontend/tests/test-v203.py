@@ -42,6 +42,7 @@ with sync_playwright() as pw:
     page.evaluate("demoHass.states[batteryID]=savedBattery;demoCard.hass={...demoHass,callApi:async()=>{throw new Error('test failure')}}")
     page.locator('[data-diagnostic=battery]').click();page.wait_for_function("demoCard.shadowRoot.querySelector('[data-diag-history]').textContent.includes('konnte nicht geladen')");assert page.locator('.diag-history-svg').count()==0;page.locator('[data-close-menu]').click();page.evaluate('demoCard.hass=demoHass')
     # Rain-dialog regression: diagnostics must not overwrite scoped status nodes.
+    if page.evaluate('demoCard._systemOpen'):page.locator('[data-system-toggle]').click()
     page.locator('[data-info=rain]').click();page.wait_for_timeout(100);a=page.locator('.rain-setup-row').first.inner_text();page.evaluate('demoCard._update()');assert page.locator('.rain-setup-row').first.inner_text()==a;page.locator('[data-close-menu]').click()
     # Four global icon sizes, feedback above tile stacking context, card clipping accounted for.
     for w,h in [(1366,768),(820,1180),(390,844),(320,640)]:

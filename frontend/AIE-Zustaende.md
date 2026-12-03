@@ -1,12 +1,12 @@
-# Atmospheric Intelligence Engine (AIE) · Zustandskatalog V2.1.0 DEV
+# Atmospheric Intelligence Engine (AIE) · Zustandskatalog V2.2.2 DEV
 
-Der Hauptzustand ist der erste erlaubte Kandidat in der nachstehenden Priorität. Weitere Kandidaten bleiben in `nebenzustaende`; der Header zeigt die beiden höchstpriorisierten Neben-Zustände. Die Zustandsbezeichnungen sind absichtlich qualifiziert, wenn keine direkte Messung möglich ist. Keine Prozentwahrscheinlichkeiten.
+Der Hauptzustand ist der erste erlaubte und bestätigte Kandidat in der nachstehenden Priorität. Weitere Kandidaten bleiben in `nebenzustaende`; der Header zeigt die beiden höchstpriorisierten Neben-Zustände. Die Zustandsbezeichnungen sind absichtlich qualifiziert, wenn keine direkte Messung möglich ist. Keine Prozentwahrscheinlichkeiten.
 
 ## Hauptzustände, Reihenfolge und Auswertungsregeln
 
 | Schlüssel | Anzeige | Kategorie | Regel (Normalprofil; nur bei gültigen Daten) |
 |---|---|---|---|
-| `freezing_rain_possible` | Gefrierender Regen möglich | Indiz | Zählerzunahme im 5-min-Fenster, −2 bis +1 °C und Feuchtesignal; Niederschlagsphase/Oberfläche unbekannt |
+| `freezing_rain_possible` | Gefrierender Regen möglich | Indiz | Validierte jüngste Zählerzunahme, −2 bis +1 °C und Feuchtesignal; Niederschlagsphase/Oberfläche unbekannt |
 | `heavy_rain` | Starker Niederschlag | Zählerauswertung | Jüngste Zunahme und ca. 15-min-Hochrechnung ≥10 mm/h |
 | `storm` | Sturm | Windmittel | 10-min-Stichprobenmittel ≥75 km/h |
 | `storm_gust` | Sturmböen | Messwert | Aktuelle oder in 10-min-Stichproben beobachtete Böe ≥75 km/h |
@@ -22,14 +22,16 @@ Der Hauptzustand ist der erste erlaubte Kandidat in der nachstehenden Priorität
 | `hoarfrost_possible` | Reifpotenzial | Indiz | Luft ≤2 °C, Taupunkt ≤0 °C, RH ≥90 %, Windmittel ≤5 km/h, kein gemessener jüngster Niederschlag |
 | `severe_frost` | Starker Luftfrost | Temperatur | ≤−10 °C |
 | `frost` | Luftfrost | Temperatur | <0 °C oberhalb −10 °C |
-| `dew_possible` | Tau wahrscheinlich | Indiz | Feuchtesignal, gültiges 5-min-Fenster ohne Zunahme, RH ≥90 %, Abstand ≤2 K; Nieselregen nicht ausgeschlossen |
+| `dew_possible` | Tau wahrscheinlich | Indiz | Feuchtesignal, kein validierter jüngster Niederschlag, RH ≥95 %, Abstand ≤1 K; Hysterese bis RH ≥93 % / Abstand ≤1,5 K; nach 3 min bestätigt, auch ohne fertige Wind-/Regenfenster; Nieselregen nicht ausgeschlossen |
 | `wet_unknown` | Feuchtesignal – Ursache offen | Binärsignal | Feuchtesignal aktiv, kein gemessener jüngster Niederschlag und Tau-Kriterien nicht erfüllt oder Daten fehlen |
 | `stormy` | Stürmisch | Windmittel | 62 bis <75 km/h |
 | `windy` | Windig | Windmittel | 29 bis <62 km/h |
 | `extreme_heat` | Starke Hitze | Temperatur | ≥35 °C (Hitzegrenze +5 K) |
 | `heat` | Hitze | Temperatur | ≥30 °C und <35 °C |
+| `dark` | Lokale Dunkelheit | Lokale Lichtmessung + Astronomie | Sonne <0°, Lux ≤10 und UV ≤0,1 über 2 min; Austritt ab 30 lx mit Bestätigung; unabhängig von Dämmerung |
+| `low_sun` | Tiefer Sonnenstand | Astronomie | Sonnenhöhe 0…10°; keine astronomische Dämmerung und keine Wolkenmessung |
 | `night` | Nacht | Astronomisch | Sonnenhöhe <−6°; keine Aussage über Bewölkung |
-| `twilight` | Dämmerung / tiefer Sonnenstand | Astronomisch | Sonnenhöhe −6° bis +10°; bewusst keine Bewölkungsklassifikation |
+| `twilight` | Bürgerliche Dämmerung | Astronomie | Sonnenhöhe −6° bis unter 0°; lokale Dunkelheit bleibt separat |
 | `partly_cloudy_possible` | Wechselnd / aufgelockert möglich | Indiz | 15-min-Lichtindex-Schwankung ≥0,45 (vor den übrigen Helligkeitsregeln) oder mittlerer Index |
 | `sunny_possible` | Sonnig wahrscheinlich | Indiz | Sonnenhöhe >10°, 15-min-Lichtindex ≥0,65 ohne starke Schwankung |
 | `overcast_possible` | Bedeckt wahrscheinlich | Indiz | Sonnenhöhe >10°, Lichtindex ≤0,25 ohne starke Schwankung |
@@ -57,7 +59,6 @@ Die Zustände werden aus lokalen WS90-Messwerten abgeleitet. Windgeschwindigkeit
 | `light_low` | 0,20 | 0,25 | 0,30 | Lichtindex bedeckt |
 | `light_high` | 0,80 | 0,65 | 0,55 | Lichtindex sonnig |
 | `ice` | 1 | 2 | 3 | Glätte-Lufttemperaturgrenze °C |
-| `fresh` | 5 | 10 | 15 | Maximal akzeptiertes HA-Sensoralter min |
 | `rain_mod` | 2,5 | 2,5 | 2,5 | Mäßiger Niederschlag mm/h |
 | `rain_high` | 10 | 10 | 10 | Starker Niederschlag mm/h |
 | `heat` | 30 | 30 | 30 | Hitze °C |
@@ -67,3 +68,11 @@ Nebelpotenzial ist separat `sehr hoch`, wenn persistente Bedingungen, RH ≥97 %
 ## Nicht gemessen / nicht bestätigt
 
 Keine Sichtweite, kein Wolkenbedeckungsgrad, keine Oberflächen- oder Straßentemperatur, keine Schneehöhe, keine verlässliche Niederschlagsphase, keine Blitz-/Hagelerkennung. Alle Glätte- und Frost-Indizien sind nicht als amtliche Warnung zu verwenden. Die WS90 stellt mit ihren Messgrößen eine lokale, unkalibrierte Datengrundlage zur Verfügung; die AIE ist eine heuristische Zustandsbewertung. Für belastbare Kalibrierung benötigen wir spätere Vergleichsbeobachtungen vor Ort.
+
+## V2.2.2 — Bestätigung, Lücken und Kurztexte
+
+Gefahren und validierter Niederschlagsbeginn wirken sofort. Eine positive Zählerzunahme aus gültigen benachbarten Stichproben liefert `precip_recent`, auch wenn noch kein vollständiges Fünf-/Fünfzehnminutenfenster existiert. Eine Intensität wird erst mit echter Abdeckung abgeleitet. Nebel erhält keine zweite Verzögerung zusätzlich zur bisherigen Persistenz. Kondensation und allgemeine Zustände werden standardmäßig drei Minuten bestätigt, Lichtzustände zwei Minuten. Lokale Dunkelheit hat eine eigene Lux-Hysterese.
+
+Kommunikationsstatus und Eingangsgültigkeit sind getrennt. Unveränderte Einzelwerte bleiben bei Gerätekommunikation gültig; ohne neuen Report wird eine historische Lücke gespeichert. Offline/unknown erscheinen im Journal als Datenlücke / nicht bewertet, ohne Wetterereignis-Icon. Die frühere Einzelwert-Altersgrenze `fresh` gilt nicht mehr.
+
+Im One-Pager gelten kurze, weiterhin qualifizierte Beschriftungen, beispielsweise Tau möglich, Feuchtesignal, Nebelverdacht, Dunkelheit und Sonne tief. Die ausführlichen Bezeichnungen und Begründungen bleiben im AIC, Journal und in Tooltips erhalten. Windstill wird dort nicht zusätzlich neben dem Beaufort-Wert wiederholt.

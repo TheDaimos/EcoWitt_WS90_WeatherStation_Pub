@@ -282,3 +282,34 @@ icons:
   # true = letzte Größenwahl pro Karte/Browser speichern (Standard).
   # false = bei Neuaufbau immer die unter size gewählte Stufe verwenden.
   remember_size: true
+
+# V2.2.2 · HEARTBEAT, LICHT UND SYSTEMMENÜ
+# Das vollständige Menü öffnet über den Original-Silber-Chevron. Es bleibt bis
+# zum erneuten Antippen offen; das Zahnrad ist immer erreichbar. Keine eigene
+# Menü-YAML nötig. Die Premium-Materialien stammen aus der GR-Mondlegende.
+# Die vorhandenen one_pager.fit_screen/auto_orientation-Optionen gelten weiter:
+# true = auf verfügbarer Querformatfläche einpassen; false = natürliche Höhe.
+# Smartphones und schmale Hochformate dürfen regulär scrollen.
+#
+# Serverseitige Helfer (Zahnrad > Allgemein), Werte bleiben nach HA-Neustart:
+# input_number.wsp_heartbeat_warn: Standard 120 s, 30..1800 s, Schritt 10.
+# input_number.wsp_heartbeat_offline: Standard 300 s, 60..3600 s, Schritt 10.
+# Offline muss mindestens 10 s über Warnung liegen. Kein initial in der PKG;
+# einmalige Einrichtung über input_boolean.wsp_heartbeat_initialized.
+# Online bis einschließlich Warnung; eingeschränkt bis einschließlich Offline;
+# danach offline. Die PKG-Quellen inklusive echter WS90-RSSI-Entität zuordnen.
+#
+# Weitere AIE-Parameter (input_text.wsp_aie_parameters, Oberfläche > Parameter):
+# dark_enter: Standard 10 lx, 0..100; Eintritt nur bei Sonne <0° und UV <=0,1.
+# dark_exit: Standard 30 lx, 10..300; effektiv mindestens dark_enter +5 lx.
+# Dunkelheit: 120 s bestätigen, beim Austritt ebenfalls 120 s; Astronomie bleibt
+# unabhängig und unverändert. Kein Lux-/UV-Nachweis für Wolken oder Sichtweite.
+# stable: Standard 180 s, 30..600 s, allgemeine Zustandsbestätigung.
+# condense_hold: Standard 180 s, 30..600 s, Kondensation bestätigen.
+# Gefahren/validierter Niederschlag sofort; Nebel nutzt vorhandene Persistenz.
+# Alte fresh-Parameter werden ignoriert. Ungültiges JSON verwendet Standards.
+#
+# Eine Scheibe über allen sieben Instrumenten. protect_readings schützt im Living-
+# Renderer nur Textfragmente; protect_selector erzeugt keine ganzen Modullöcher.
+# Die Wahl Classic/Living und alle bestehenden lokalen Einstellungen bleiben
+# browser-/kartenbezogen erhalten. Siehe AIE-PKG.md und TESTS.md.

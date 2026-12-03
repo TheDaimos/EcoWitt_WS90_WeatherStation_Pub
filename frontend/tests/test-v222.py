@@ -3,6 +3,7 @@
 No assertion here claims real iPad/Safari or HA Core/device verification.
 """
 import json
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -15,8 +16,9 @@ profiles=[('desktop',1440,900,256),('ipad-landscape',1180,820,56),
           ('ipad-1024',1024,768,56),('ha-sidebar',1024,768,256),
           ('ipad-portrait',820,1180,56),('phone',390,844,0),('phone-small',320,640,0)]
 measurements=[]
+BROWSER=os.environ.get('WSP_TEST_BROWSER','chromium')
 with sync_playwright() as pw:
-    browser=launch(pw.chromium)
+    browser=launch(getattr(pw,BROWSER))
     page=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
     page.set_default_timeout(12000)
     errors=[]
@@ -79,6 +81,20 @@ with sync_playwright() as pw:
     page.locator('[data-lunar-toggle]').click()
     print('PASS four icon sizes + upward moon overlay:',sizes,flush=True)
 
+    # Actual source timing, then explicit-open state across HA card reconfiguration.
+    page.emulate_media(reduced_motion='no-preference')
+    page.locator('[data-system-toggle]').click()
+    page.wait_for_timeout(100)
+    assert page.evaluate("getComputedStyle(demoCard.shadowRoot.querySelector('.system-chevron img')).transform!=='none'")
+    page.wait_for_timeout(450)
+    page.evaluate('demoCard.setConfig(demoCard._config)')
+    assert page.evaluate('demoCard._systemOpen')
+    assert page.locator('[data-system-toggle]').get_attribute('aria-expanded')=='true'
+    page.locator('[data-system-toggle]').click()
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_timeout(250)
+    print('PASS animated chevron and retained open state across setConfig',flush=True)
+
     for engine in ['classic','living']:
         page.evaluate('engine=>{demoCard._setWeatherEngine(engine);demoCard._effectsEnabled=true;changeWeather("dew")}',engine)
         page.wait_for_timeout(400)
@@ -104,6 +120,8 @@ with sync_playwright() as pw:
             assert coverage<.4,('Module-sized protected holes',coverage)
         page.evaluate('changeWeather("fog")')
         page.wait_for_timeout(400)
+        painted=page.evaluate("""()=>{const r=demoCard.shadowRoot,c=demoCard._glass.canvas,b=c.getBoundingClientRect(),ctx=c.getContext('2d'),sx=c.width/b.width,sy=c.height/b.height;return [...r.querySelectorAll('.grid>.panel,.overview>.sky-panel')].map(el=>{const p=el.getBoundingClientRect(),x=Math.max(0,Math.floor((p.left-b.left+3)*sx)),y=Math.max(0,Math.floor((p.top-b.top+3)*sy)),w=Math.min(c.width-x,Math.floor((p.width-6)*sx)),h=Math.min(c.height-y,Math.floor((p.height-6)*sy)),data=ctx.getImageData(x,y,w,h).data;let count=0;for(let i=3;i<data.length;i+=16)if(data[i]>0)count++;return {name:el.dataset.panel||'astronomy',painted:count}})}""")
+        assert all(p['painted']>0 for p in painted),(engine,'unpainted instrument',painted)
         page.locator('ha-card').screenshot(path=str(OUT/f'{engine}-fog-pane.png'))
         page.evaluate('window.oldGlass=demoCard._glass;window.destroyed=false;const original=oldGlass.destroy.bind(oldGlass);oldGlass.destroy=()=>{window.destroyed=true;original()}')
         page.evaluate('engine=>demoCard._setWeatherEngine(engine=== "living" ? "classic" : "living")',engine)
@@ -115,7 +133,23 @@ with sync_playwright() as pw:
         page.evaluate('value=>{demoHass.states["input_text.wsp_aie_effects"].state=value;changeWeather("rain")}',value)
         assert page.evaluate('demoCard._glass.mode')=='rain',value
     print('PASS default effect mapping survives invalid JSON',flush=True)
+    page.evaluate('window.astronomyBefore=demoCard.shadowRoot.querySelector("[data-sun]").textContent;changeSolar(0,3.2)')
+    for engine in ['classic','living']:
+        page.evaluate('engine=>demoCard._setWeatherEngine(engine)',engine)
+        assert page.evaluate('demoCard._glass.env.localLight')=='dark'
+        assert page.evaluate('demoCard.shadowRoot.querySelector("[data-sun]").textContent===astronomyBefore')
+    page.locator('[data-diag-gear]').click()
+    page.locator('[data-aie-tab=analysis]').click()
+    page.locator('.aie-technical summary').click()
+    page.evaluate('changeCommunication("offline",301)')
+    assert page.evaluate('demoCard._glass.mode')=='clear'
+    assert 'offline' in page.locator('[data-aie-technical-values]').inner_text()
+    assert page.locator('.aie-technical').get_attribute('open') is not None
+    page.locator('[data-close-menu]').click()
+    page.evaluate('changeCommunication("online",0);changeWeather("rain")')
+    assert page.evaluate('demoCard._glass.mode')=='rain'
+    print('PASS separate light in both engines, unchanged astronomy, live AIC diagnostics and offline suppression/recovery',flush=True)
     assert not errors,errors
     browser.close()
 (OUT/'measurements.json').write_text(json.dumps(measurements,indent=2),encoding='utf-8')
-print('V2.2.2 Chromium measurements/screenshots complete; real HA/iPad tests not performed.',flush=True)
+print(f'V2.2.2 {BROWSER} measurements/screenshots complete; real HA/iPad tests not performed.',flush=True)

@@ -25,10 +25,12 @@
     "storm_gust": "Sturmböen",
     "calm": "Windstill",
     "night": "Nacht",
-    "twilight": "Dämmerung / tiefer Sonnenstand",
+    "twilight": "Bürgerliche Dämmerung",
     "sunny_possible": "Sonnig wahrscheinlich",
     "overcast_possible": "Bedeckt wahrscheinlich",
-    "partly_cloudy_possible": "Wechselnd / aufgelockert möglich"
+    "partly_cloudy_possible": "Wechselnd / aufgelockert möglich",
+    "dark": "Lokale Dunkelheit",
+    "low_sun": "Tiefer Sonnenstand"
   },
   "parameters": {
     "rh": {
@@ -108,17 +110,6 @@
       "max": 5,
       "step": 0.5
     },
-    "fresh": {
-      "label": "Max. Sensoralter (min)",
-      "presets": {
-        "Gering": 5,
-        "Normal": 10,
-        "Hoch": 15
-      },
-      "min": 2,
-      "max": 30,
-      "step": 1
-    },
     "rain_mod": {
       "label": "Mäßiger Niederschlag ab (mm/h)",
       "presets": {
@@ -151,6 +142,50 @@
       "min": 25,
       "max": 40,
       "step": 1
+    },
+    "dark_enter": {
+      "label": "Eintritt Dunkelheit (lx)",
+      "presets": {
+        "Gering": 10,
+        "Normal": 10,
+        "Hoch": 10
+      },
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "dark_exit": {
+      "label": "Austritt Dunkelheit (lx)",
+      "presets": {
+        "Gering": 30,
+        "Normal": 30,
+        "Hoch": 30
+      },
+      "min": 10,
+      "max": 300,
+      "step": 1
+    },
+    "stable": {
+      "label": "Allgemeine Zustandsbestätigung (s)",
+      "presets": {
+        "Gering": 180,
+        "Normal": 180,
+        "Hoch": 180
+      },
+      "min": 30,
+      "max": 600,
+      "step": 10
+    },
+    "condense_hold": {
+      "label": "Kondensation bestätigen (s)",
+      "presets": {
+        "Gering": 180,
+        "Normal": 180,
+        "Hoch": 180
+      },
+      "min": 30,
+      "max": 600,
+      "step": 10
     }
   }
 }

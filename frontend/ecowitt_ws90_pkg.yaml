@@ -136,7 +136,8 @@ template:
           {% set ns.v=dict(ns.v, **{k:x|round(4) if x is not none else none}) %}
         {% endfor %}
         {% set elev=state_attr('sun.sun','elevation') %}
-        {% set sun=elev|float if connected and is_number(elev) and -90<=elev|float<=90 else none %}
+        {% set sun=elev|float if connected and states('sun.sun') not in ['unknown','unavailable','none','None',''] and is_number(elev) and -90<=elev|float<=90 else none %}
+        {% if ns.v.t is not none and ns.v.d is not none and ns.v.d>ns.v.t+0.5 %}{% set ns.v=dict(ns.v,d=none) %}{% endif %}
         {{ dict(ns.v, sun=sun) }}
 - sensor:
   - name: Wetterstation AIE Parameter
@@ -174,8 +175,9 @@ template:
         {% set v=state_attr('sensor.wetterstation_aie_eingangswerte','werte') or {} %}
         {% set age=states('sensor.wetterstation_aie_datenalter')|float(999999) %}
         {# No reports in this sampling interval: record an explicit gap, never fill it with old values. #}
-        {% set live=is_state('binary_sensor.wetterstation_ws90_online','on') and 0<=age<=90 %}
         {% set old=this.attributes.samples|default([],true) if this is not none and this.attributes is defined else [] %}
+        {% set reported=state_attr('sensor.wetterstation_ws90_heartbeat','timestamp') %}
+        {% set live=is_state('binary_sensor.wetterstation_ws90_online','on') and 0<=age<=90 and is_number(reported) and (not old or reported>old[-1][0]) %}
         {% set out=namespace(rows=[]) %}
         {% for row in old if row is sequence and row|length==12 and row[0] is number and now_s-3660<=row[0]<now_s-30 %}
           {% set out.rows=out.rows+[row] %}
@@ -196,8 +198,9 @@ template:
         {% set v=state_attr('sensor.wetterstation_aie_eingangswerte','werte') or {} %}
         {% set age=states('sensor.wetterstation_aie_datenalter')|float(999999) %}
         {# No reports in this sampling interval: record an explicit gap, never fill it with old values. #}
-        {% set live=is_state('binary_sensor.wetterstation_ws90_online','on') and 0<=age<=90 %}
         {% set old=this.attributes.samples|default([],true) if this is not none and this.attributes is defined else [] %}
+        {% set reported=state_attr('sensor.wetterstation_ws90_heartbeat','timestamp') %}
+        {% set live=is_state('binary_sensor.wetterstation_ws90_online','on') and 0<=age<=90 and is_number(reported) and (not old or reported>old[-1][0]) %}
         {% set out=namespace(rows=[]) %}
         {% for row in old if row is sequence and row|length==2 and row[0] is number and now_s-11100<=row[0]<now_s-30 %}
           {% set out.rows=out.rows+[row] %}
@@ -263,6 +266,16 @@ template:
         {% endfor %}
         {% set fog_ready=ns.ok and ns.n>=2 and ns.first is not none and ts-ns.first>=hold-60 and ns.prev is not none and 0<=now_s-ns.prev<=100 %}
         {% set f.v=dict(f.v, fog_persistent=fog_ready, rain_rate=f.v.get('rain_rate'), light_range=f.v.get('light_range'), sample_age=now_s-rows[-1][0] if rows else none, communication_age=states('sensor.wetterstation_aie_datenalter')|float(none), communication=states('sensor.wetterstation_ws90_kommunikation'), input_valid=([x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9],x[10],x[11]]|reject('none')|list|length)) %}
+        {# A directly observed positive counter step needs no invented complete five-minute window. #}
+        {% set rain=namespace(previous=none,at=none,seen=false) %}
+        {% for row in rows if now_s-360<=row[0]<=now_s %}
+          {% set value=row[6] %}
+          {% if value is none or (rain.at is not none and row[0]-rain.at>100) or (rain.previous is not none and value is not none and value<rain.previous) %}
+            {% set rain.seen=false %}{% set rain.previous=none %}
+          {% elif rain.previous is not none and value-rain.previous>=0.05 %}{% set rain.seen=true %}{% endif %}
+          {% set rain.previous=value %}{% set rain.at=row[0] %}
+        {% endfor %}
+        {% set f.v=dict(f.v,rain_observed=rain.seen and rain.at is not none and 0<=now_s-rain.at<=100) %}
         {{ f.v }}
 - sensor:
   - name: Wetterstation Taupunktabstand
@@ -382,10 +395,10 @@ template:
     state: |-
       {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
       {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
-      {{ f.get('rain5') is not none and f.get('rain5')>=0.05 }}
+      {{ (f.get('rain5') is not none and f.get('rain5')>=0.05) or f.get('rain_observed',false) }}
     availability: |-
       {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
-      {{ f.get('rain5') is not none }}
+      {{ f.get('rain5') is not none or f.get('rain_observed',false) }}
   - name: Wetterstation Frostpotenzial
     unique_id: wsp_aie_frost
     default_entity_id: binary_sensor.wetterstation_frostpotenzial
@@ -417,7 +430,7 @@ template:
         {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
         {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
         {% set t=f.get('temperature') %}{% set rh=f.get('humidity') %}{% set d=f.get('dew_delta') %}{% set w=f.get('wind10') %}{% set g=f.get('gust10') %}{% set tw=f.get('wet_bulb') %}{% set rain=f.get('rain5') %}{% set rate=f.get('rain_rate') %}{% set light=f.get('light15') %}{% set lrange=f.get('light_range') %}{% set sun=f.get('sun_elevation') %}{% set wet=f.get('wet') %}
-        {% set raining=rain is not none and rain>=0.05 %}{% set dry_window=rain is not none and rain<0.05 %}
+        {% set raining=(rain is not none and rain>=0.05) or f.get('rain_observed',false) %}{% set dry_window=rain is not none and rain<0.05 %}
         {% set ns=namespace(c=[]) %}
         {# Hazard candidates before routine conditions, no phase asserted as measured. #}
         {% if raining and t is not none and -2<=t<=1 and wet==1 %}{% set ns.c=ns.c+['freezing_rain_possible'] %}{% endif %}
@@ -446,7 +459,8 @@ template:
         {# Sky brightness is only a local proxy; require a valid fifteen-minute index. #}
         {% if is_state('binary_sensor.wetterstation_lokale_dunkelheit','on') %}{% set ns.c=ns.c+['dark'] %}
         {% elif sun is not none and sun<-6 %}{% set ns.c=ns.c+['night'] %}
-        {% elif sun is not none and -6<=sun<=10 %}{% set ns.c=ns.c+['twilight'] %}
+        {% elif sun is not none and -6<=sun<0 %}{% set ns.c=ns.c+['twilight'] %}
+        {% elif sun is not none and 0<=sun<=10 %}{% set ns.c=ns.c+['low_sun'] %}
         {% elif light is not none and sun is not none and sun>10 %}
           {% if lrange is not none and lrange>=0.45 %}{% set ns.c=ns.c+['partly_cloudy_possible'] %}
           {% elif light>=p.get('light_high',0.65) %}{% set ns.c=ns.c+['sunny_possible'] %}
@@ -495,7 +509,7 @@ template:
       {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
       {% set sun=f.get('sun_elevation') %}{% set lux=f.get('lux') %}{% set uv=f.get('uv') %}
       {% set on=this is not none and this.state|default('off')=='on' %}
-      {{ sun is not none and lux is not none and uv is not none and sun<0 and uv<=0.1 and lux<(p.get('dark_exit',30) if on else p.get('dark_enter',10)+0.0001) }}
+      {{ sun is not none and lux is not none and uv is not none and sun<0 and uv<=0.1 and ((on and lux<p.get('dark_exit',30)) or (not on and lux<=p.get('dark_enter',10))) }}
     availability: '{{ is_state(''binary_sensor.wetterstation_ws90_online'',''on'') }}'
     delay_on:
       minutes: 2
@@ -521,7 +535,7 @@ template:
       {% for k in raw %}
         {% set since=previous.get(k,now_s)|float(now_s) %}
         {% set since=since if 0<=since<=now_s else now_s %}
-        {% set wait=0 if k in immediate else p.get('condense_hold',180) if k=='dew_possible' else 120 if k in ['night','twilight'] else p.get('stable',180) %}
+        {% set wait=0 if k in immediate else p.get('condense_hold',180) if k=='dew_possible' else 120 if k in ['night','twilight','low_sun'] else p.get('stable',180) %}
         {% set out.since=dict(out.since, **{k:since}) %}
         {% if now_s-since>=wait %}{% set out.states=out.states+[k] %}{% endif %}
       {% endfor %}
@@ -538,7 +552,7 @@ template:
         {% for k in raw %}
           {% set since=previous.get(k,now_s)|float(now_s) %}
           {% set since=since if 0<=since<=now_s else now_s %}
-          {% set wait=0 if k in immediate else p.get('condense_hold',180) if k=='dew_possible' else 120 if k in ['night','twilight'] else p.get('stable',180) %}
+          {% set wait=0 if k in immediate else p.get('condense_hold',180) if k=='dew_possible' else 120 if k in ['night','twilight','low_sun'] else p.get('stable',180) %}
           {% set out.since=dict(out.since, **{k:since}) %}
           {% if now_s-since>=wait %}{% set out.states=out.states+[k] %}{% endif %}
         {% endfor %}
@@ -554,7 +568,7 @@ template:
         {% for k in raw %}
           {% set since=previous.get(k,now_s)|float(now_s) %}
           {% set since=since if 0<=since<=now_s else now_s %}
-          {% set wait=0 if k in immediate else p.get('condense_hold',180) if k=='dew_possible' else 120 if k in ['night','twilight'] else p.get('stable',180) %}
+          {% set wait=0 if k in immediate else p.get('condense_hold',180) if k=='dew_possible' else 120 if k in ['night','twilight','low_sun'] else p.get('stable',180) %}
           {% set out.since=dict(out.since, **{k:since}) %}
           {% if now_s-since>=wait %}{% set out.states=out.states+[k] %}{% endif %}
         {% endfor %}
@@ -615,13 +629,15 @@ input_boolean:
   wsp_aie_hide_night:
     name: 'WSP Zustand ausblenden: Nacht'
   wsp_aie_hide_twilight:
-    name: 'WSP Zustand ausblenden: Dämmerung / tiefer Sonnenstand'
+    name: 'WSP Zustand ausblenden: Bürgerliche Dämmerung'
   wsp_aie_hide_sunny_possible:
     name: 'WSP Zustand ausblenden: Sonnig wahrscheinlich'
   wsp_aie_hide_overcast_possible:
     name: 'WSP Zustand ausblenden: Bedeckt wahrscheinlich'
   wsp_aie_hide_partly_cloudy_possible:
     name: 'WSP Zustand ausblenden: Wechselnd / aufgelockert möglich'
+  wsp_aie_hide_low_sun:
+    name: 'WSP Zustand ausblenden: Tiefer Sonnenstand'
   wsp_aie_hide_dark:
     name: 'WSP Zustand ausblenden: Lokale Dunkelheit'
   wsp_heartbeat_initialized:

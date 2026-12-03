@@ -1,145 +1,91 @@
-# Weather Station Premium · V2.2.1 DEV
-## Atmospheric Intelligence Engine (AIE) – Installation und Betrieb
+# Weather Station Premium · V2.2.2 DEV
+## Atmospheric Intelligence Engine — Installation und Betrieb
 
-**Status:** Entwicklungsstand. Frontend lokal in Chromium und Package-Templates in einer nachgebildeten Jinja/HA-Umgebung geprüft. Die echte HA-Konfigurationsprüfung und Geräteabnahme bleiben erforderlich. Kein offizieller Wetterwarnservice.
+Entwicklungsstand mit ausgeführten Jinja- und Browser-Regressionsprüfungen. Diese Prüfungen ersetzen keine reale Home-Assistant-Konfigurationsprüfung und keine Geräteabnahme. Die Wetterzustände sind lokale Indizien und Messwertauswertungen, kein Wetterwarnservice.
 
-### 1. Vorbereitung und Rückfall
+## Installation und Rückfall
 
-1. V2.0.8-ZIP, bestehende Karten-YAML, `configuration.yaml` und das alte `ecowitt_ws90_pkg.yaml` separat sichern. Vorzugsweise zunächst in einer Testinstallation mit den passenden Sensoren testen.
-2. Die bestehende Verzeichnisstruktur beibehalten: `/config/www/js/weather_station_premium_card/`.
-3. Das V2.2.1-Installations-ZIP entpacken. Alle JavaScript-Module **einschließlich `aie.js` und `weather-effects-classic.js`**, und den gesamten `assets/`-Ordner in den Kartenordner kopieren. Die Markdown-Dateien, Tests, Demo und Design-Master sind lokale Referenzen; nicht als Dashboard-Ressourcen hinzufügen.
-4. Dashboard-Ressource (JavaScript-Modul) auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.1` setzen. Browser/Companion-App bei Cache-Problemen vollständig neu laden.
-5. Persönliche YAML `ecowitt_ws90_card.yaml` als Referenz verwenden. Die 15 bisherigen Entitätszuordnungen sind unverändert. Optional ergänzen:
+1. Bestehende Karten-YAML, Package, Frontend-Verzeichnis und HA-Konfiguration sichern. Der vollständige V2.2.1-Quellstand bleibt als Git-Commit `2a16f9d09e79c4bab108a89def50930bd1b706ba` und als getrenntes, hashgeprüftes Rückfallarchiv erhalten. Das V2.2.2-Installationsarchiv enthält ausschließlich die aktuelle Installation.
+2. Alle JavaScript-Dateien und den vollständigen `assets/`-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Dazu gehören die neuen Module `station-controls.js` und `moon-material.js` sowie beide unabhängigen Original-Renderer.
+3. Die Dashboard-Ressource als JavaScript-Modul auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.2` setzen und die Browser-/Companion-App-Ressourcen neu laden.
+4. Die bisherige persönliche Karten-YAML weiterverwenden. `beispiel.yaml` beziehungsweise `ecowitt_ws90_card.yaml` im Installationsarchiv ist die vollständig kommentierte allgemeine Referenz. Bestehende Entitätszuordnungen und lokale Speicherkennungen beibehalten, damit persönliche Einstellungen erhalten bleiben.
+5. Das allgemeine Package im Repository heißt `ecowitt_ws90_pkg.yaml`; im Installationsarchiv liegt es als `ecowitt_ws90_pkg_v2_2_2.yaml`. Vor Installation sämtliche generischen Quell-IDs an die eigene Station anpassen. Package-Dateinamen enthalten keine Punkte innerhalb der Versionsnummer.
+6. Das alte Package ersetzen, nicht beide parallel installieren. Vor dem Neustart die Konfiguration in Home Assistant prüfen. Der ursprüngliche kumulative Regenzähler, seine Unique-ID, Einheit und `total_increasing`-Semantik bleiben erhalten; bestehende Entitätsregistereinträge nicht löschen.
+7. Nach dem Neustart Kommunikationsstatus, AIE-Version, Eingangswerte und den echten Aufbau der Messfenster im AIC prüfen. Nach Unterbrechungen bleiben betroffene Fenster zunächst im Aufbau.
 
-```yaml
-aie:
-  enabled: true
-  entity: sensor.wetterstation_wetterzustand
-```
-
-Ohne Package ist die Karte weiterhin nutzbar; der AIE-Status meldet fehlende Daten. `aie.enabled: false` blendet den mittigen Status aus. Die Diagnoseanzeige bleibt unabhängig davon konfigurierbar.
-
-### 2. Package installieren
-
-**Nur bei Erstinstallation oder älterem Package:** V2.2.1 enthält unverändert das AIE-Package V2.1.0. Für ein Upgrade von bereits installiertem V2.1.0 oder V2.2.0 ist kein Package-Austausch und kein Home-Assistant-Neustart notwendig. Die ausstehende WS90-Heartbeat-Korrektur gehört nicht zu diesem Frontend-Update.
-
-
-Das **persönliche** `ecowitt_ws90_pkg.yaml` ersetzt das alte Package. Nicht beide parallel installieren. Der bestehende Regenzähler mit seiner Unique-ID und seinen Einheiten bleibt erhalten. Der kumulative Originalzähler muss tatsächlich als kumulativer mm-Zähler verifiziert sein; andernfalls die AIE-Niederschlagsauswertung nicht als verlässlich ansehen.
-
-Falls Packages bisher nicht aktiviert sind, in `configuration.yaml` den bestehenden `homeassistant:`-Abschnitt ergänzen, nicht doppelt anlegen:
+Packages werden beispielsweise so eingebunden; einen bestehenden `homeassistant:`-Abschnitt ergänzen, nicht doppelt anlegen:
 
 ```yaml
 homeassistant:
   packages: !include_dir_named packages
 ```
 
-Dann Datei nach `/config/packages/ecowitt_ws90_pkg.yaml` kopieren. Für andere Stationen `ecowitt_ws90_pkg_beispiel.yaml` verwenden **anstatt** der persönlichen Datei: die Beispiel-IDs des Regenzählers und der beiden Messfenster anpassen. Im Package werden in den beiden `samples`-Templates alle Eingangssensoren mit ihren Einheiten festgelegt. Die Karten-YAML ändert diese Server-Zuordnungen nicht automatisch.
+Die separat angekündigte, real getestete persönliche PKG V2.1.1 wurde für diesen Entwicklungsauftrag noch nicht übergeben. Ihr Abgleich, einschließlich bestehender Heartbeat-Unique-IDs und privater RSSI-Zuordnung, ist deshalb offen. Das öffentliche Package enthält ausschließlich allgemeine Beispiel-IDs; es ist keine als geprüft ausgegebene persönliche Installation.
 
-In HA unter Entwicklerwerkzeuge > YAML **Konfiguration prüfen**. Bei Fehlern nicht neu starten; Fehlermeldung und Entity-IDs prüfen. Anschließend HA neu starten. Ein bloßer Frontend-Neustart installiert keine HA-Helfer.
+## Quell-Entitäten zuordnen
 
-Kontrolle in Entwicklerwerkzeuge > Zustände:
-- `sensor.wetterstation_regenzaehler` muss die bisherigen Daten behalten.
-- `sensor.wetterstation_aie_kurzfenster` und `sensor.wetterstation_aie_druckfenster` müssen fortlaufende Stichproben aufbauen.
-- `sensor.wetterstation_wetterzustand` muss einen definierten AIE-Zustand melden; zunächst kann `unknown` erscheinen.
-- `input_boolean.wsp_aie_pause` muss `off` sein; Standard ist nicht pausiert.
-- `input_select.wsp_aie_sensitivity` soll `Normal` anzeigen.
-- Bei abweichenden registrierten Entity-IDs interne Verweise konsistent korrigieren. `default_entity_id` gilt bei erstmaliger Registrierung; alte manuelle Umbenennungen überschreibt HA nicht.
+| Eingang | Allgemeines Beispiel | Unterstützte Einheit / Bereich |
+| --- | --- | --- |
+| Temperatur | `sensor.ws90_temperatur` | °C oder °F; nach Umrechnung −60…70 °C |
+| Relative Feuchte | `sensor.ws90_luftfeuchtigkeit` | %, 0…100 |
+| Taupunkt | `sensor.ws90_taupunkt` | °C oder °F; −90…70 °C, höchstens 0,5 K über Lufttemperatur |
+| Wind | `sensor.ws90_geschwindigkeit` | km/h, m/s, mph, kn/kt/knots; 0…300 km/h |
+| Böe | `sensor.ws90_geschwindigkeit_2` | gleiche Umrechnung, 0…350 km/h |
+| Kumulativer Niederschlag | `sensor.ws90_niederschlagsmenge` | mm, nicht negativ; kein frei erfundener Tageszähler |
+| Helligkeit | `sensor.ws90_beleuchtungsstarke` | lx, 0…400000 |
+| Luftdruck | `sensor.ws90_druck` | hPa, mbar oder Pa; 300…1200 hPa |
+| UV | `sensor.ws90_uv_index` | einheitenlos, UVI, UV index oder UV-Index; 0…30 |
+| Feuchtesignal | `binary_sensor.ws90_feuchte` | on/off; allein kein Regennachweis |
+| Sonnenhöhe | `sun.sun` / elevation | verfügbar, numerisch, −90…90° |
+| Zusätzlicher Heartbeat | `sensor.ws90_signalstarke` | echte WS90-RSSI-Reports; nicht die Verbindungsdaten eines anderen Geräts |
 
-Es gibt bewusst keine automatische Änderung von HA-Konfigurationsdateien, kein automatisches Recorder-Reset und keine Löschung der Regenhistorie.
+Die Quell-IDs stehen zentral im Heartbeat-Scan und in der Eingangswerte-Tabelle; die Quelle des ursprünglichen Regenzählers ebenfalls anpassen. `sun.sun` und die neu erzeugten Helfer zählen ausdrücklich nicht als WS90-Lebenszeichen.
 
-### 3. Startphase und Datenqualität
+## Kommunikation und Datenqualität
 
-Die Auswertung läuft in HA unabhängig vom Dashboard. Kurze Fenster werden einmal je Minute, das Druckfenster einmal je 5 Minuten aufgebaut. HA kann Attribute triggerbasierter Template-Sensoren nach Neustart wiederherstellen, sofern verfügbar. Fehlende/zu alte Stichproben und Lücken werden geprüft; sie werden nicht mit Null aufgefüllt.
+Alle zehn Sekunden wird der neueste tatsächliche `last_reported`-Zeitpunkt der zugeordneten WS90-Quellen geprüft. Damit zählen auch unveränderte Reports. Falls das State-Objekt `last_reported` nicht anbietet, wird `last_updated` verwendet; eine Integration ohne Reports unveränderter Werte benötigt eine tatsächlich regelmäßig berichtende Heartbeat-Quelle. Als wiederhergestellt markierte Zustände, nicht verfügbare Entitäten und ungültige/future Zeitpunkte erzeugen kein Lebenszeichen. [HA State-Objekt](https://www.home-assistant.io/docs/configuration/state_object/).
 
-| Zeitfenster | Zweck |
-|---|---|
-| ca. 5 min | Jüngste messbare Regenzählerzunahme |
-| ca. 10 min | Windmittel, Stichproben-Böenmaximum, Nebel-Mindestdauer (Normal) |
-| ca. 15 min | Niederschlagsintensität, Lichtindex und Schwankungen |
-| ca. 60 min | Temperaturtrend |
-| ca. 3 h | Lokaler Luftdrucktrend |
+- Alter bis einschließlich 120 s: `online`.
+- Über 120 s bis einschließlich 300 s: `eingeschraenkt`.
+- Über 300 s oder kein Lebenszeichen: `offline`.
 
-Die Berechnung nutzt Zeitfenster mit begrenzter Toleranz (max. 100 s zwischen kurzen Stichproben; 420 s im Druckfenster). Das ist keine hochfrequente Wetterstationsauswertung: kurze Spitzen zwischen Stichproben können fehlen. Die Niederschlagsintensität wird aus Zählerdifferenz und tatsächlicher Fensterdauer hochgerechnet. Ein beobachteter Rücksprung des kumulativen Zählers macht das betreffende Fenster ungültig. Ein Reset zwischen zwei Stichproben kann prinzipiell unbemerkt bleiben; deshalb kein garantierter Niederschlagsnachweis.
+`binary_sensor.wetterstation_ws90_online` bleibt bei eingeschränkter Kommunikation an und geht erst bei Offline aus. `sensor.wetterstation_ws90_heartbeat` enthält den Zeitstempel; `sensor.wetterstation_aie_datenalter` das Kommunikationsalter in Sekunden. Kommunikationsstatus und die Gültigkeit der elf meteorologischen Eingangswerte werden getrennt ausgewiesen.
 
-Das Standardalter für Eingangssensoren beträgt 10 Minuten (`fresh`). HA-`last_reported` zeigt die letzte Zustandsmeldung an HA, nicht zwingend das letzte physische Funkpaket. Falls die Integration unveränderte Messwerte nicht erneut schreibt, kann die Datenqualität bei stabilen Sensoren eingeschränkt sein. Zunächst die Meldungszeiten kontrollieren; das zulässige Alter kann auf bis zu 30 Minuten angepasst werden. Eine fehlende Meldung bleibt als unbekannt behandelt. Für den binären Feuchtesensor bedeutet `on` **Feuchtesignal**, nicht bestätigter Regen.
+Unveränderte Einzelwerte werden bei bestehender Gerätekommunikation nicht mehr nach zehn Minuten verworfen. Nullwerte für Wind, Böe, Lux, UV und Niederschlag bleiben gültig. Einheiten, Wertebereiche, physikalische Taupunktkonsistenz und Entitätsverfügbarkeit werden weiter geprüft. Offline liefert die AIE keinen interpretierten Wetterzustand; das Frontend unterdrückt die zugehörigen Wetterphänomene und nennt den Grund.
 
-Nebel wird erst nach anhaltend erfüllten Bedingungen mit einem zeitlichen Haltefenster angezeigt. Bei leichtem Verlassen der Schwelle gilt Hysterese (Feuchte −3 Prozentpunkte, Abstand +0,5 K, Wind +2 km/h) und 5 Minuten Ausschaltverzögerung. Keine Hysterese für alle übrigen Zustände; deren Zeitfenster glätten Messschwankungen. In der Startphase kann ein anderer Zustand oder ein eingeschränkter Status angezeigt werden.
+## Dauerhaft gespeicherte Einstellungen
 
-### 4. Neue Entitäten und Automationen
+| Helfer / Parameter | Standard | Zulässig / Verhalten |
+| --- | --- | --- |
+| `input_number.wsp_heartbeat_warn` | 120 s | 30…1800 s, Schritt 10 |
+| `input_number.wsp_heartbeat_offline` | 300 s | 60…3600 s, Schritt 10; effektiv mindestens Warnung + 10 s |
+| `dark_enter` in AIE-Parameter-JSON | 10 lx | 0…100 lx, Sonne unter Horizont, UV ≤ 0,1 |
+| `dark_exit` | 30 lx | 10…300 lx; effektiv mindestens Eintritt + 5 lx |
+| `stable` | 180 s | 30…600 s, allgemeine Zustandsbestätigung |
+| `condense_hold` | 180 s | 30…600 s, Kondensation bestätigen |
 
-| Entity-ID | Zweck / Einheit |
-|---|---|
-| `sensor.wetterstation_wetterzustand` | Hauptzustand, stabiler maschinenlesbarer Schlüssel (siehe Zustandsdokumentation); Attribute `nebenzustaende`, `datenqualitaet`, `nebel`, `kondensation`, `messwerte`, `parameter` |
-| `sensor.wetterstation_nebelpotenzial` | gering / mittel / hoch / sehr hoch / unbekannt |
-| `sensor.wetterstation_kondensationspotenzial` | gering / mittel / hoch / unbekannt |
-| `sensor.wetterstation_taupunktabstand` | K (kleine negative Differenzen innerhalb 0,5 K werden auf 0 gesetzt; größere Inkonsistenzen nicht gewertet) |
-| `sensor.wetterstation_feuchttemperatur` | °C, Stull-Näherung innerhalb des dokumentierten Bereichs |
-| `sensor.wetterstation_niederschlagsintensitaet` | mm/h, Fenster-Hochrechnung |
-| `sensor.wetterstation_lichtindex` | dimensionslose, unkalibrierte Helligkeitsreferenz |
-| `sensor.wetterstation_luftdrucktrend` | hPa, Änderung in ca. 3 h |
-| `sensor.wetterstation_temperaturtrend` | K, Änderung in ca. 1 h |
-| `sensor.wetterstation_windmittel_10min` | km/h, Mittel aus Minuten-Stichproben |
-| `sensor.wetterstation_datenqualitaet` | ausreichend / eingeschraenkt / unzureichend |
-| `binary_sensor.wetterstation_niederschlag_aktiv` | Zählerzunahme ≥0,05 mm im letzten ca. 5-min-Fenster (nicht momentaner Regennachweis) |
-| `binary_sensor.wetterstation_nebelverdacht` | Stabilisiertes Nebelindiz |
-| `binary_sensor.wetterstation_frostpotenzial` | Lufttemperatur ≤3 °C |
-| `binary_sensor.wetterstation_glatteispotenzial` | Kalte und feuchte Bedingungen (kein Bodentemperaturnachweis) |
-| `sensor.wetterstation_aie_kurzfenster` | Interner Ringpuffer für kurze Zeitfenster |
-| `sensor.wetterstation_aie_druckfenster` | Interner Druck-Ringpuffer |
-| `sensor.wetterstation_aie_parameter` | Effektive Parameter als Attribut `werte` |
-| `sensor.wetterstation_aie_merkmale` | Interne abgeleitete Messwerte |
-| `sensor.wetterstation_aie_bewertung` | Priorisierte Zustandsliste |
+Die Heartbeat-Zahlenhelfer haben absichtlich kein `initial`. HA stellt die gespeicherten Werte wieder her. Eine Automation setzt 120/300 nur einmal, solange `input_boolean.wsp_heartbeat_initialized` noch nicht an ist; dieser Marker wird ebenfalls wiederhergestellt. Den Marker nicht bei jedem Neustart löschen. [HA Input number / Restore state](https://www.home-assistant.io/integrations/input_number/).
 
-**Beispiel für einen Automations-Trigger** (keine automatische Installation):
+Zahnrad → Allgemein bietet die beiden Heartbeat-Grenzen. Die übrigen Werte stehen unter Erkennungsparameter; Profilparameter für Nebel, Niederschlagsklassen und Hitze bleiben erhalten. Gespeicherte alte `fresh`-Overrides werden nicht mehr verwendet. Fehlerhaftes, leeres, `unknown`-, `unavailable`- oder nicht objektförmiges JSON fällt auf die Standardwerte zurück.
 
-```yaml
-triggers:
-  - trigger: state
-    entity_id: binary_sensor.wetterstation_nebelverdacht
-    to: "on"
-```
+## Echte Messfenster und Zustandsbestätigung
 
-Hauptzustand kann alternativ über `sensor.wetterstation_wetterzustand` mit `to: fog_possible` ausgelöst werden. Ein solcher Zustands-Trigger vermeidet Auslösung allein durch aktualisierte Attribute. Kein sicherheitskritischer Automatismus sollte allein aus einem Indiz für Glätte, Nebel oder gefrierenden Regen ausgelöst werden.
+Der Kurzpuffer enthält echte einminütige Stichproben, der Druckpuffer fünfminütige Stichproben. Ohne neuen Gerätebericht seit der vorherigen Stichprobe wird eine explizite Lücke gespeichert; alte Werte werden nicht zur Auffüllung benutzt. Das gilt auch innerhalb der Online-Gnadenzeit. Lücken, unplausible Daten und Zählerrückgänge verhindern die betreffende Fensterableitung. Nach einem Ausfall müssen reale neue Stichproben das Fenster wieder abdecken.
 
-### 5. Bedienung und Einstellungen
+Eine direkt beobachtete positive Niederschlagszählerzunahme zwischen gültigen benachbarten Stichproben kann sofort als zuletzt gemessener Niederschlag erscheinen. Dafür wird kein vollständiges Fünfminutenfenster erfunden; eine Intensität gibt es erst bei ausreichender Fensterabdeckung. Gefährliche Lagen und validierter Niederschlag haben keine zusätzliche Bestätigungsverzögerung.
 
-Das große Haupt-Icon oben mittig öffnet direkt das **Wetterjournal**. Die beiden kleineren Icons öffnen den aktuellen Zustand mit Detailinformationen. Im Center stehen Aktuell, Analyse, Journal und Einstellungen zur Verfügung. Das goldene Zahnrad öffnet direkt die Einstellungen in sämtlichen acht Kartenansichten. Wetterzustandsfilter beeinflussen die priorisierte AIE-Liste, nicht die unabhängigen Mess-/Potenzial-Sensoren. Rohmessungen bleiben erhalten.
+Nebel verwendet ausschließlich die bestehende fünf- bis zwanzigminütige Profilpersistenz und vorhandene Ausschalthysterese; es wird keine zweite Wartezeit angehängt. Hohes Kondensationspotenzial und ein Tau-Indiz benötigen kein fertiges Wind-/Regenfenster. Tau bleibt ein Indiz, keine gemessene Oberflächentemperatur oder gesicherte Beobachtung.
 
-- Allgemein: AIE-Pause, AIE-Effektsteuerung, Normal/Gering/Hoch, Werkseinstellungen (mit Bestätigung).
-- Wetterzustände: einzelne Schlüssel ein-/ausblenden (HA-Helfer `input_boolean.wsp_aie_hide_<schluessel>`; `on` bedeutet ausgeblendet).
-- Erkennungsparameter: Profilwerte oder individuelle Übersteuerung. Leere Eingabe = Profil. Die JSON-Helfer `input_text.wsp_aie_parameters` und `input_text.wsp_aie_effects` sind auf 255 Zeichen begrenzt; Eingaben werden im UI und Schwellen im Package validiert. Der globale Pause-Helfer hat keine `initial`-Vorgabe, damit HA ihn wiederherstellen kann.
-- Icon-Auswahl: Temperatur, Wind, Niederschlag, Außenklima, Helligkeit, Luftdruck sowie AIE-Zustände. Auswahl gilt pro Browser, HA-Benutzer und Karte (`storage_key` optional). Kein geräteübergreifender Profilabgleich in dieser Version. Alle 38 Motive vorhanden; zwei zahlengebundene Schnee-Motive bleiben Reserve, damit keine falschen 80 % oder Schneehöhen angezeigt werden.
-- Effekte: Auto-Zuordnungen oder individuelle Auswahl für Nebel, Tau, Regen, möglichen Schnee und Frost. Der globale Effekte-Schalter bleibt maßgeblich; Nebel-/Schneesimulation ist rein visuell. Wischen/Klar bleibt für Regentropfen, Tau und Eisblumen nutzbar. Die neue AIE-Zustandsanzeige ersetzt redundante Effekttexte; aktiver Effekt steht im Tooltip des Effekte-Schalters, Wischhinweis bleibt sichtbar.
-- Datenquellen: Karten-Entity-IDs anzeigen/kopieren. Zum Ändern der serverseitigen Rohsensoren die Package-Mappings bearbeiten; keine automatische Konfigurationsdatei-Änderung.
+Lokale Dunkelheit wird unabhängig von astronomischer Dämmerung nach zwei Minuten bestätigt und verlässt den Zustand mit Lux-Hysterese und zwei Minuten Bestätigung. Sie wird separat an beide Renderer übergeben. Sonne & Mond zeigt weiter die unveränderten astronomischen Berechnungen. Im Journal sind ausdrücklich nicht bewertete/offline Phasen als Datenlücke gekennzeichnet.
 
-### 6. Recorder und Wetterjournal
+## Bedienung und Darstellung
 
-Das Journal verwendet die HA-Historie des **Hauptzustand-Sensors** (`sensor.wetterstation_wetterzustand`), keine erfundene lokale Ereignisdatenbank. Zeiträume: 24 Stunden, 7 Tage und 30 Tage. Der Recorder muss die Entität einschließen, und seine Aufbewahrung muss den Zeitraum abdecken. Es gibt keine rückwirkende AIE-Erkennung vor Installation. Gleiche aufeinanderfolgende Hauptzustände werden zusammengeführt. Beginn/Dauer beziehen sich auf Recorder-Zustandsübergänge; nicht erfasste Ausfälle sind nicht garantiert rekonstruierbar. Sekundäre Zustände stehen als Attribute und teilweise eigenständige Binärsensoren zur Verfügung; die Journalansicht dieser Version zeigt nur den Hauptzustand. Die Demo simuliert Historie, keine echten HA-Messwerte.
+Links Branding, mittig kompakte Wettericons, rechts die verkleinerten drei Systemanzeigen, Original-Silber-Chevron und das jederzeit erreichbare Zahnrad. Das Chevron öffnet den ganzen bisherigen Bedienblock horizontal als Overlay. Es bleibt bis zum erneuten Antippen offen, auch bei HA-Updates; Öffnen und Schließen verändert weder Instrumentenlayout noch Rendererinstanz.
 
-Zur Vermeidung großer, häufig aufgezeichneter Ringpuffer optional in **bestehenden** `recorder:`-Abschnitt integrieren, nicht als zweites `recorder:`-Objekt. Nicht den Hauptzustand ausschließen. Bei Ausschluss der internen Puffer kann nach einem Neustart eine neue Aufwärmphase nötig sein:
+Die gemeinsame Wetterscheibe liegt über allen sieben Instrumenten. Im Living-Renderer schützen schmale Textrechtecke die Ziffern statt ganze Module. `protect_readings: false` schaltet diesen Schutz aus; ein eigener `protect_selector` wird ebenfalls auf Textfragmente begrenzt. Wischen und Klar reichen über dieselbe gesamte Scheibe. Classic und Living bleiben eigene, unveränderte Originalmodule mit gemeinsamer Einbettung; nur eine Live-Engine arbeitet gleichzeitig.
 
-```yaml
-recorder:
-  exclude:
-    entities:
-      - sensor.wetterstation_aie_kurzfenster
-      - sensor.wetterstation_aie_druckfenster
-      - sensor.wetterstation_aie_merkmale
-```
+Das AIC zeigt AIE-/Frontend-Version, Kommunikationsstatus, Lebenszeichen, Alter, Eingangsgültigkeit, Messfenster, Lichtzustand, Renderer, angeforderten und dargestellten Effekt, Effektquelle und Unterdrückungs-/Animationsstatus. Kurztexte im One-Pager ersetzen nicht die ausführlichen Unsicherheitsangaben in Analyse und Journal.
 
-Die Standard-Aufbewahrungszeit deines HA nicht blind verändern. Vor Änderungen der Recorder-Konfiguration vorhandene `include`/`exclude`-Regeln berücksichtigen.
+## Prüfung vor Ort
 
-### 7. Rückfall auf V2.0.8
-
-Karte und Ressource auf separat gesicherte V2.0.8 zurücksetzen. Falls das AIE-Package vollständig entfernt werden soll, das alte Package zurückspielen und HA-Konfiguration erneut prüfen/neustarten. Die alte Unique-ID des Regenzählers bleibt unverändert. Keine Entity-Registry-/Recorder-Löschung durchführen, wenn die historischen Zustände erhalten bleiben sollen.
-
-### Quellen und technische Grenzen
-
-- HA Template: https://www.home-assistant.io/integrations/template/
-- HA States / `last_reported`: https://www.home-assistant.io/docs/configuration/state_object/
-- HA Input Select: https://www.home-assistant.io/integrations/input_select/
-- HA Input Text: https://www.home-assistant.io/integrations/input_text/
-- HA Recorder: https://www.home-assistant.io/integrations/recorder/
-- Stull (2011): Wet-Bulb Temperature from Relative Humidity and Air Temperature, Journal of Applied Meteorology and Climatology, doi:10.1175/JAMC-D-11-0143.1 (Näherung, kein Niederschlagsphasennachweis).
-
-Die Schwellwerte sind technische Startwerte, keine auf diesem Gerät empirisch validierten meteorologischen Klassifikatoren. Keine Aussagen über tatsächliche Sichtweite, Bodenglätte, Niederschlagsphase, Schneehöhe, Gewitter, Hagel oder amtliche Warnungen ohne weitere Quellen.
+In einer echten HA-Installation noch zu prüfen: Konfiguration, Entity Registry/Unique-IDs, Startreihenfolge und Restore State, echte RSSI-/BTHome-Reports, Ausfall/Wiederkehr, Recorder-Lücken und Sensorsemantik. Auf echtem iPad/Safari/Companion-App: Glas, Touch, Menü, Ausrichtung, Zoom und Lesbarkeit. Die Browser-Simulation ist dafür keine Abnahme.

@@ -1,10 +1,22 @@
-# Weather Station Premium – V2.2.1 DEV · Classic & Living Weather
+# Weather Station Premium – V2.2.2 DEV · Heartbeat, Systemmenü und gemeinsame Wetterscheibe
 
-Diese Entwicklungsiteration basiert auf dem unveränderten V2.2.0-ZIP von Claude und der originalen Wetterglas-Engine aus V2.1.0. Beide Vorversionen separat sichern. Keine früheren Installationsarchive in dieser ZIP.
+## Installation V2.2.2
 
-## Installation
+Vollständige Schritte und Quell-Zuordnung: **[AIE-PKG.md](AIE-PKG.md)**. Alle JS-Module und Assets nach `/config/www/js/weather_station_premium_card/` kopieren; Ressource `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.2`. Das allgemeine Package muss für den Heartbeat aktualisiert und an die eigenen Quell-IDs angepasst werden. Im Installationsarchiv heißt es `ecowitt_ws90_pkg_v2_2_2.yaml`; alte Package-Datei ersetzen, nicht parallel installieren. Persönliche YAML nicht ins öffentliche Repository übernehmen.
 
-Siehe **[AIE-PKG.md](AIE-PKG.md)** für die vollständige Package-Installation. **[AIE-Zustaende.md](AIE-Zustaende.md)** beschreibt sämtliche Wetterzustände, Grenzwerte und Grenzen. Im Repository ist `ecowitt_ws90_pkg.yaml` ausschließlich das allgemeine Beispiel-Package; Entitäts-IDs vor der Installation anpassen. Persönliche YAMLs sind nur in der privaten Installations-ZIP enthalten. Vor Neustart die HA-Konfiguration prüfen. JavaScript-Module und vollständige `assets/` nach `/config/www/js/weather_station_premium_card/` kopieren, Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.1` ändern. Persönliche Karten-YAML und sämtliche bisherigen Entity-Zuordnungen bleiben erhalten.
+Die vorhandene persönliche Karten-YAML und ihre Speicherkennungen bleiben erhalten. Die Standalone-Demo enthält ausdrücklich simulierte HA-Daten. Paket- und Browser-Prüfungen sowie verbleibende Vor-Ort-Abnahme stehen in [TESTS.md](TESTS.md).
+
+## Änderungen V2.2.2
+
+- Zentrale WS90-Kommunikation über echte Reports statt individueller Zehn-Minuten-Verwerfung; gültige Nullwerte, getrennte Datenqualität, dauerhafte 120/300-Sekunden-Grenzen und echte Wiederaufbaufenster.
+- Lokale Dunkelheit mit Lux-Hysterese unabhängig von der Astronomie; Wetterpriorität und Bestätigungszeiten, Kondensation ohne fertige Wind-/Regenfenster, keine zusätzliche Nebel-Wartezeit.
+- Kompakter dreigeteilter Header und horizontaler, explizit offen bleibender Steuer-/System-Drawer. Zahnrad separat erreichbar; originaler Silber-Chevron. Material aus der tatsächlichen GewitterRadar-Mondlegende einschließlich Konfigurationsfenster und verbindlichem Designmaster.
+- One-Pager berücksichtigt die verfügbare Kartenbreite und Viewport-Höhe, HA-Sidebar und App-Kopfbereich. Auf schmalen Hochformaten bleibt gewöhnliches Scrollen möglich. Vier Icon-Größen und die nach oben öffnende Mondphasen-Einblendung bleiben erhalten.
+- Eine gemeinsame Wetterscheibe über sieben Instrumenten, schmale Ziffernschutzbereiche und diagnosefähige Renderer-Ansteuerung. Beide Original-Engines, 38 Golden Masters, 38 Retina-Runtime-Grafiken und Premium-Assets bleiben erhalten.
+
+## Frühere Entwicklungsstände
+
+Die folgenden Abschnitte dokumentieren ältere Iterationen; deren frühere Installationshinweise gelten nicht als Upgrade-Anleitung für V2.2.2.
 
 ## V2.2.1 DEV · Wetterdarstellung Starr & Lebendig
 

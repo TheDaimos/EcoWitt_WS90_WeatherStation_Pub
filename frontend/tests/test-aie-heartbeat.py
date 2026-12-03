@@ -82,3 +82,21 @@ for value in ['unknown', 'unavailable', '', '[]', 'null', '{broken']:
     f.evaluate('sensor.wetterstation_aie_parameter')
     assert f.attr('sensor.wetterstation_aie_parameter', 'werte')['rh'] == 95
 print('PASS: malformed/unknown parameter configuration retains defaults')
+
+g=PackageFixture();g.seed_real();g.tick(sample=True)
+g.time+=60;g.tick(sample=True)
+assert g.states('sensor.wetterstation_ws90_kommunikation')=='online'
+assert g.attr('sensor.wetterstation_aie_eingangswerte','werte')['w']==0
+assert all(value is None for value in g.attr('sensor.wetterstation_aie_kurzfenster','samples')[-1][1:])
+print('PASS: no new report in a sampling interval records a gap even during the communication grace period')
+
+h=PackageFixture();h.seed_real();h.tick(sample=True)
+h.time+=60;h.report();h.put('sensor.ws90_niederschlagsmenge',.9,{'unit_of_measurement':'mm'});h.tick(sample=True)
+assert h.attr('sensor.wetterstation_aie_merkmale','werte')['rain5'] is None
+assert h.attr('sensor.wetterstation_aie_merkmale','werte')['rain_observed'] is True
+assert h.states('sensor.wetterstation_wetterzustand')=='precip_recent'
+h.put('sun.sun','unavailable',{'elevation':-4.81});h.evaluate('sensor.wetterstation_aie_eingangswerte')
+assert h.attr('sensor.wetterstation_aie_eingangswerte','werte')['sun'] is None
+h.put('sensor.ws90_taupunkt',10,{'unit_of_measurement':'°C'});h.evaluate('sensor.wetterstation_aie_eingangswerte')
+assert h.attr('sensor.wetterstation_aie_eingangswerte','werte')['d'] is None
+print('PASS: measured precipitation begins immediately without fabricating a full window; availability and physical dewpoint consistency checked')

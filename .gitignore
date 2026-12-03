@@ -10,3 +10,5 @@ __pycache__/
 .DS_Store
 /frontend/demo-standalone.html
 /frontend/previews/
+/frontend/preview-*.png
+/deliveries/

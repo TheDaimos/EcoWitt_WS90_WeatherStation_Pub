@@ -14,7 +14,7 @@ assert p['rh']==100 and p['wind']==1 and p['rain_high']>p['rain_mod'] and p['dar
 f.put('input_select.wsp_aie_sensitivity','Normal');f.put('input_text.wsp_aie_parameters','{}');f.evaluate('sensor.wetterstation_aie_parameter')
 # Central heartbeat validates continued communication, not every unchanged value's age.
 f.put('sensor.ws90_geschwindigkeit',.5,{'unit_of_measurement':'m/s'},age=700)
-f.evaluate('sensor.wetterstation_aie_eingangswerte');f.evaluate('sensor.wetterstation_aie_kurzfenster')
+f.advance(60)
 assert f.attr('sensor.wetterstation_aie_kurzfenster','samples')[-1][4]==1.8
 f.put('sensor.ws90_temperatur',5,{'unit_of_measurement':'bananas'})
 f.evaluate('sensor.wetterstation_aie_eingangswerte');assert f.attr('sensor.wetterstation_aie_eingangswerte','werte')['t'] is None
@@ -55,6 +55,8 @@ k,side,m=run(t=-5,rh=95,d=-5.5,w=3,wet=1,rain_change=.5);assert 'snow_possible' 
 k,side,m=run(t=15,rh=50,d=5,w=1,g=2,lux=90000,elev=60,wet=0);assert k=='sunny_possible',(k,m)
 k,side,m=run(t=15,rh=50,d=5,w=1,g=2,lux=10000,elev=45,wet=0);assert k=='overcast_possible',(k,m)
 k,side,m=run(t=15,rh=50,d=5,w=1,g=2,lux=0,elev=-20,wet=0);assert k=='night',(k,m)
+k,side,m=run(t=15,rh=50,d=5,w=1,g=2,lux=100,elev=5,wet=0);assert k=='low_sun',(k,m)
+k,side,m=run(t=15,rh=50,d=5,w=1,g=2,lux=10,elev=-1,wet=0);assert k=='twilight',(k,m)
 k,side,m=run(t=15,rh=50,d=5,w=80,g=100,lux=10000,elev=45,wet=0);assert k=='storm' and 'storm_gust' in side,(k,side)
 f.put('input_boolean.wsp_aie_hide_storm','on');k,side,m=run(t=15,rh=50,d=5,w=80,g=100,wet=0);assert k=='storm_gust' and 'storm' not in side
 f.put('input_boolean.wsp_aie_pause','on');k,side,m=run();assert k=='disabled' and not side

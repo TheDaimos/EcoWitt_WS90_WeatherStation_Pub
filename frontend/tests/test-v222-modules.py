@@ -1,0 +1,40 @@
+"""Serve actual ES modules/assets over HTTP; no generated-bundle substitution."""
+import functools
+import http.server
+import sys
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from browser_support import launch
+
+F=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1]
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(F)))
+thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+try:
+    with sync_playwright() as pw:
+        browser=launch(pw.chromium)
+        page=browser.new_page(viewport={'width':1180,'height':820},reduced_motion='reduce')
+        errors=[];failures=[];loaded=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('response',lambda r:failures.append((r.status,r.url)) if r.status>=400 and not r.url.endswith('favicon.ico') else loaded.append(r.url))
+        page.goto(f'http://127.0.0.1:{server.server_port}/demo.html')
+        page.wait_for_function('window.demoCard && demoCard._glass')
+        page.evaluate('window.glassBefore=demoCard._glass;window.compassBefore=demoCard._spring;demoCard.setConfig(demoCard._config)')
+        assert page.evaluate('demoCard._glass===glassBefore && demoCard._spring===compassBefore'),'Identical HA configuration rebuilt live resources'
+        page.locator('[data-system-toggle]').click()
+        assert page.locator('[data-system-toggle]').get_attribute('aria-expanded')=='true'
+        page.locator('[data-diag-gear]').click()
+        page.locator('[data-aie-tab=icons]').click()
+        assert page.locator('[data-aie-icon]').count()==38
+        page.wait_for_timeout(200)
+        assert not errors,errors
+        assert not failures,failures
+        for module in ['station-controls.js','moon-material.js','weather-effects.js','weather-effects-classic.js','aie.js']:
+            assert any(module+'?v=2.2.2' in url for url in loaded),module
+        assert all(page.locator('[data-aie-icon] img').evaluate_all('(images)=>images.map(im=>im.complete&&im.naturalWidth===512)'))
+        browser.close()
+finally:
+    server.shutdown();server.server_close();thread.join(timeout=3)
+print('PASS: actual HTTP ES modules, versioned imports, original SVG asset, 38 decoded icons, no failed requests/JS errors and no rebuild for identical configuration')

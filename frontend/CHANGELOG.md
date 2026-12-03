@@ -1,5 +1,14 @@
 # Changelog – Weather Station Premium
 
+## V2.2.2 DEV — 2026-12-03
+
+- Zentrale WS90-Heartbeat-Prüfung mit persistenten 120/300-Sekunden-Grenzen, gültigen Nullwerten und getrennten Kommunikations-/Qualitätsdiagnosen. Unveränderte Einzelwerte bleiben nutzbar; historische Lücken werden nicht aufgefüllt.
+- Lokale Dunkelheit mit Lux-Hysterese, getrennte Dämmerung/tiefer Sonnenstand, priorisierte Meteorologie und Zustandsbestätigung. Keine zweite Nebel-Verzögerung; Kondensation unabhängig von fertigen Messfenstern. Direkt beobachtete Niederschlagszunahme ohne erfundene Intensität.
+- Permanenter horizontaler Steuer-/System-Drawer, separate goldene Einstellungsschaltfläche und Original-Silber-Chevron. Material aus der tatsächlich geprüften GR-Mondlegende und ihrem Konfigurationsfenster; verbindlicher visueller Master berücksichtigt.
+- One-Pager nach verfügbarer Kartenbreite, Viewport-Höhe und Inhaltshöhen; vollständig sichtbare Astronomie ohne SVG-Verzerrung, kompakte Wettertexte ohne Worttrennung. Vier Icon-Größen und aufwärts öffnende Mondphasen bleiben erhalten.
+- Gemeinsame Wetterscheibe über sieben Instrumenten, schmale Ziffernschutzbereiche und zusätzliche technische AIC-Diagnosen. Beide Original-Engine-Dateien, sämtliche 61 vorhandenen Runtime-/Premium-Assets und alle 38 Golden Masters erhalten.
+- Reproduzierbarer vollständiger Installations-/Demo-Build und gezielte Jinja-/Browser-Regressionen. Reale HA-/iPad-Abnahme und die noch nicht gelieferte persönliche V2.1.1-PKG bleiben gesondert offen; kein Main-Merge und keine Release-Veröffentlichung.
+
 ## V2.2.1 DEV – 2026-12-03
 - Zwei unabhängige Renderer: Classic (`weather-effects-classic.js`, original V2.1.0) und Living (`weather-effects.js`, original Claude V2.2.0), beide byteidentisch erhalten.
 - Zahnrad → Allgemein → Wetterdarstellung Starr / Lebendig. Sofortige Umschaltung mit sauberem Lifecycle und lokaler Speicherung, optionalem YAML-Startwert `weather_effects.engine` (living/classic) sowie Rücksetzung auf YAML-Standard.

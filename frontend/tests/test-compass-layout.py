@@ -9,6 +9,9 @@ with sync_playwright() as pw:
     dial=page.locator('.wind-module .dial');body=page.locator('.windbody');chart=page.locator('.wind-module .chart');panel=page.locator('.wind-module')
     for width in [360,390,768,1024,1280]:
         page.set_viewport_size({'width':width,'height':1000});page.wait_for_timeout(150)
+        # Wait for the responsive ResizeObserver pass, rather than sampling a
+        # previous multi-column geometry during a viewport change.
+        page.wait_for_function("()=>{const r=demoCard.shadowRoot,c=r.querySelector('[data-chart=wind_speed]'),p=r.querySelector('.wind-module');return c.getBoundingClientRect().width>=p.clientWidth*.8}")
         sizes={};chart_sizes=[]
         for mode in ['compact','premium','maximized']:
             page.evaluate('(m)=>demoCard._setCompassSize(m)',mode);page.wait_for_timeout(50)
