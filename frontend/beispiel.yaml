@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V1.3.9 DEV
+# WEATHER STATION PREMIUM – V2.0.0 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -48,6 +48,8 @@ entities:
   # Temperatur: °C oder °F. Mit Taupunkt gleicher Einheit gemeinsamer Verlauf.
   temperature: sensor.ws90_temperatur
   # Relative Luftfeuchtigkeit in %. Grundlage für absolute Feuchte.
+  # Feuchte (%) und Taupunkt (°C/°F) teilen einen Chart mit separaten Skalen.
+  # In den detaillierten Ansichten bleibt die Historie auch im Digital-/Spektrummodus sichtbar.
   humidity: sensor.ws90_luftfeuchtigkeit
   # Luftdruck: hPa / mbar bzw. Einheit der HA-Entität.
   pressure: sensor.ws90_druck

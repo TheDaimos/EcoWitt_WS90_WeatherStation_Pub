@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — V1.3.9 DEV
+## Unreleased — V2.0.0 DEV
+- Hybrid C typography: gold serif instrument titles and wider tracking; platinum sans-serif controls.
+- Original GewitterRadar location dialog gold gradient and masked edge, enhanced highlights and layered blue active glass.
+- Outdoor climate humidity and dew point history on independent labeled axes, visible in detailed presets regardless of digital/spectrum mode.
+- Shared line halo and gradient areas, separate valid runs without bridging gaps; blue rain bar gradients and subtle celestial curve glow.
+- Existing configuration values and protected modules unchanged. Local browser regression tests passed; real HA acceptance pending.
+
+## V1.3.9 DEV
 - Availability below effect status; single-row controls retained.
 - Wind measurement and unit kept together, full Windgeschwindigkeit label, responsive compass value layout, animated size feedback with reduced-motion support.
 - Rain bar values inside/above bars; no zero-value labels; suppress narrow labels to avoid overlaps.

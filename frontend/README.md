@@ -1,9 +1,17 @@
-# Weather Station Premium – V1.3.9 DEV
+# Weather Station Premium – V2.0.0 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.8 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.9` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.9 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.0.0` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V2.0.0 DEV (2026-12-03)
+- Option C: goldene Serifentitel mit erhöhtem Zeichenabstand (lokale Georgia-/Times-Fallbacks), platinfarbene serifenlose Toolbar-Schrift mit mehrstufigem Textfarbverlauf und Schatten. Native Schaltflächen bleiben bedienbar; vier Buttons in einer Zeile.
+- Originaler Goldrahmen aus GewitterRadar-Ortssuche (`frontend/modules/ui/skeleton.js`, Blob `96f831f2d0e2a114fa955f296c5e65120052efb1`, `.v407-location-search-dialog:before`): identischer 145°-Farbverlauf, 1,6-px-Maskenrahmen und Schatten. Eigene Lichtreflexionslagen und gestaffelte blaue Aktivzustands-Glasfüllung für kleine Buttons; kein Bild als Oberfläche. Die generierte Designvorlage ist nicht pixelidentisch nachgebildet. Der äußere Kartenrahmen bleibt Stahl.
+- Außenklima: Verlauf von Luftfeuchtigkeit und Taupunkt gemeinsam in Master/Climate/Rain und in der separaten Historienansicht, unabhängig vom digitalen/Spektrum-Modus. Getrennte, eindeutig bezeichnete Skalen (% und °C bzw. °F), separate Durchschnittswerte und Taupunkt-Datenabdeckung. Clean/Ambient behalten ihre reduzierte Darstellung. Fehlende Taupunktdaten werden nicht ergänzt; alleinige Feuchtehistorie bleibt sichtbar.
+- Alle Messwert-Line-Charts: dezenter, farbabhängiger Linien-Halo und Verlauf-Füllung bei einer Kurve bzw. zwischen zwei Kurven. Die Füllung folgt nur zusammenhängenden gültigen Messwerten; Kreuzungen werden aufgeteilt. Die Fläche zwischen getrennt skalierten Achsen ist keine physikalische Differenz. Keine Glättung erfundener Messwerte. SVG-IDs pro Instanz eindeutig. Regenbalken mit blauem Materialverlauf und Halo, Beschriftungen erhalten; Sonnen-/Mondkurven mit subtiler Leuchtkante.
+- Keine neue YAML-Option. Persönliche YAML-Werte, Sensor-Package, Originalgrafiken, Kompass-, Recorder-, Astronomie- und Wettereffektmodule unverändert. V1.3.9 bleibt Rückfallversion.
+- Tests: `python build-demo.py`, vier Node-Suites, `python tests/test-v200.py`, `test-v139.py`, `test-v138.py`, `test-v137.py`, `test-v136.py`, `test-v135.py`, `test-v134.py`, `test-compass-layout.py`, `test-views.py`, `test-browser.py` bestanden. Screenshots von Desktop-/Mobile-Außenklima und Toolbar visuell geprüft. Browser-Simulation, HA-/Companion-Abnahme und Rechteprüfung für öffentliche Releases offen.
 
 ## Änderungen V1.3.9 DEV (2026-12-03)
 - Verfügbarkeitsstatus rechts unter dem Effektestatus; Toolbar unverändert einzeilig.
