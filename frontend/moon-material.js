@@ -16,12 +16,12 @@ export const moonMaterialCSS=`
  box-shadow:0 0 0 1px #081020,0 0 0 2px #c5d8ef59,0 14px 42px #0009,inset 0 1px 2px #fff9,inset 0 -2px 4px #03091499;
  filter:none;
 }
-.system-drawer::before,.menu .menubox::before{
+.system-drawer::before{
  content:'';position:absolute;inset:1px;padding:3px;border-radius:inherit;z-index:4;pointer-events:none;
  background:linear-gradient(180deg,#ffffffa3,transparent 18%,#0005 46%,transparent 67%,#ffffff88),var(--moon-metal-gradient);box-shadow:inset 0 0 2px #fff;
  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
 }
-.system-drawer::after,.menu .menubox::after{
+.system-drawer::after{
  content:'';position:absolute;inset:0;padding:5px;border-radius:inherit;z-index:5;pointer-events:none;
  background:radial-gradient(ellipse 90px 5px at 13% 0,var(--moon-glint),transparent),radial-gradient(ellipse 126px 5px at 76% 0,var(--moon-glint),transparent),radial-gradient(ellipse 5px 56px at 0 12%,var(--moon-glint),transparent),radial-gradient(ellipse 70px 5px at 78% 100%,var(--moon-glint),transparent),radial-gradient(ellipse 55px 4px at 14% 100%,var(--moon-glint),transparent),radial-gradient(circle 24px at 98% 95%,rgba(var(--moon-light-rgb),.5),transparent);
  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
@@ -36,15 +36,10 @@ export const moonMaterialCSS=`
  background:linear-gradient(100deg,#a3b2cb25,#52658117 27%,#0913263d 66%,#53648202);
  box-shadow:inset 1px 0 #ccd8ec58,inset 4px 0 7px #9badcb09,0 2px 4px #0002;
 }
-.system-drawer .effect-controls>button{
- border:1px solid #bccde16b;background:radial-gradient(ellipse at 25% 0,#eef7ff2b,transparent 65%),linear-gradient(145deg,#60748c66,#17263dbb 60%,#6a7b9240);
- box-shadow:inset 0 1px #f0f7ff88,inset 0 -1px #09132499,0 2px 4px #0004;color:#edf3ff;
-}
-.system-drawer .effect-controls>button[aria-pressed=true]{border:1px solid transparent;background:linear-gradient(145deg,#35495b,#18263d 65%) padding-box,var(--moon-gold-gradient) border-box;box-shadow:inset 0 1px #fff4,0 0 7px #d5ac6340}
 .menu .menubox{
  position:relative;isolation:isolate;box-sizing:border-box;border:4px solid transparent!important;border-radius:24px!important;
  color:#e4ecf5;background:var(--moon-night-glass) padding-box,var(--moon-metal-gradient) border-box!important;
- box-shadow:0 0 0 1px #081020,0 0 0 2px #c5d8ef59,0 14px 42px #0009,inset 0 1px 2px #fff9,inset 0 -2px 4px #03091499!important;
+ box-shadow:0 14px 42px #0009,inset 0 1px 2px #fff9,inset 0 -2px 4px #03091499!important;
  backdrop-filter:blur(22px) saturate(.88);-webkit-backdrop-filter:blur(22px) saturate(.88);
 }
 .menu .menutitle{

@@ -1,5 +1,13 @@
 # Changelog
 
+## V2.2.3 DEV — 2026-12-03
+
+- Ursprüngliches V2.2.1-Buttonmaterial einschließlich blauem Active-State, Goldkontur und Reflexionen zentral in `premium-buttons.js`; gemeinsame CI für Drawer, sämtliche AIC-/Einstellungs-Untermenüs, Dialoge, Historien und Effekt-Prototyp. AN/AUS bildet den tatsächlichen Aktivierungszustand zugänglich ab.
+- Tatsächliches transparentes, graviertes GewitterRadar-Raster-Chevron aus dem verwendeten Originalmodul statt des visuell abweichenden SVG-Motivs; bisherige SVG-Master und alle übrigen Originalgrafiken erhalten.
+- Mobile Shell-Seiteneinrückung gezielt reduziert, Instrumentenkopf als Einheit mit 5 px mehr Luft bei unverändertem Icon-/Titelabstand, vollständige Mini-Statusbezeichnungen, ein einzelner Informationsdialog-Außenrahmen und deaktiviertes/unsichtbares Info-i bei geöffneten Mondphasen.
+- Persönliche und allgemeine AIE-PKG sowie beide ursprünglichen Wetter-Engine-Dateien bleiben funktional unverändert. Separate lesende HA-Jinja-Diagnose für den gemeldeten unbekannten Heartbeat; echte HA-Ursache wird nicht aus gespeicherten Messwerten abgeleitet.
+- V2.2.2 vollständig als Quell-/Asset-Rückfallstand gesichert. Laufende tatsächliche Chromium-/WebKit-Prüfungen werden im V2.2.3-Testbericht dokumentiert; reale HA-/Geräteabnahme bleibt getrennt.
+
 ## V2.2.2 DEV — 2026-12-03
 
 - Zentrale WS90-Heartbeat-Prüfung mit persistenten 120/300-Sekunden-Grenzen, gültigen Nullwerten und getrennten Kommunikations-/Qualitätsdiagnosen. Unveränderte Einzelwerte bleiben nutzbar; historische Lücken werden nicht aufgefüllt.

@@ -1,6 +1,7 @@
 """Serve actual ES modules/assets over HTTP; no generated-bundle substitution."""
 import functools
 import http.server
+import re
 import sys
 import threading
 from pathlib import Path
@@ -8,6 +9,7 @@ from playwright.sync_api import sync_playwright
 from browser_support import launch
 
 F=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1]
+VERSION=re.search(r"VERSION='([^']+)'",(F/'weather-station-premium.js').read_text(encoding='utf-8')).group(1)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(F)))
@@ -31,10 +33,11 @@ try:
         page.wait_for_timeout(200)
         assert not errors,errors
         assert not failures,failures
-        for module in ['station-controls.js','moon-material.js','weather-effects.js','weather-effects-classic.js','aie.js']:
-            assert any(module+'?v=2.2.2' in url for url in loaded),module
+        for module in ['station-controls.js','moon-material.js','premium-buttons.js','weather-effects.js','weather-effects-classic.js','aie.js']:
+            assert any(module+'?v='+VERSION in url for url in loaded),module
+        assert any('system-chevron-silver.webp' in url for url in loaded)
         assert all(page.locator('[data-aie-icon] img').evaluate_all('(images)=>images.map(im=>im.complete&&im.naturalWidth===512)'))
         browser.close()
 finally:
     server.shutdown();server.server_close();thread.join(timeout=3)
-print('PASS: actual HTTP ES modules, versioned imports, original SVG asset, 38 decoded icons, no failed requests/JS errors and no rebuild for identical configuration')
+print('PASS: actual HTTP ES modules, consistent current version imports, original raster chevron, 38 decoded icons, no failed requests/JS errors and no rebuild for identical configuration')

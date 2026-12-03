@@ -1,6 +1,6 @@
-/* V2.2.2 shared header, persistent side controls and narrow reading protection.
+/* V2.2.3 shared header, persistent side controls and narrow reading protection.
    Original renderer modules remain independent and unchanged. */
-const chevronURL=new URL('./assets/gewitterradar-chevron-left-silver-hires.svg',import.meta.url).href;
+const chevronURL=new URL('./assets/system-chevron-silver.webp',import.meta.url).href;
 const escapeHTML=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function controlMarkup(card,asset,diagnosticMarkup){
@@ -50,7 +50,7 @@ export function systemSnapshot(card){
   communication:attrs.kommunikation||s('sensor.wetterstation_ws90_kommunikation')||'unbekannt',
   heartbeat:attrs.heartbeat||s('sensor.wetterstation_ws90_heartbeat')||'unbekannt',
   age:age!=null&&age!==''&&Number.isFinite(Number(age))?Math.max(0,Number(age))+' s':'unbekannt',
-  quality:attrs.datenqualitaet||'unbekannt',aieVersion:attrs.version||'unbekannt',frontend:'2.2.2 DEV',
+  quality:attrs.datenqualitaet||'unbekannt',aieVersion:attrs.version||'unbekannt',frontend:'2.2.3 DEV',
   renderer:card._weatherEngine==='classic'?'Classic Weather':'Living Weather',
   requested:card._effectDiagnostic?.requested||'unbekannt',rendered:card._glass?.mode||'off',
   suppression:card._effectDiagnostic?.reason||'Keine',source:card._effectDiagnostic?.source||'unbekannt',animation:card._glass?.paused?'Pausiert (Vorschau)':card._weatherEngine==='classic'?'Standbild (Classic)':card._glass?.reduced?'Standbild (reduzierte Bewegung)':card._glass?.raf?'Animation aktiv':'Keine aktive Animation',
@@ -131,4 +131,21 @@ export const stationCSS=`
  .overview[data-preset=one_pager][data-one-fit=true] .windbody .dial{width:var(--fit-dial);max-width:var(--fit-dial);min-width:0}
 }
 @media(prefers-reduced-motion:reduce){.system-drawer,.system-chevron img{transition:none!important}}
+`;
+
+export const detailRefinementCSS=`
+/* Mobile inset cause: 8px card padding plus 10px shell padding behind an
+   18px nine-slice bezel. Retain the bezel, reduce only the extra shell side gap. */
+@container station (max-width:479px){.shell,.shell[data-preset=one_pager]{padding-inline:4px}}
+/* Move the complete heading unit; preserve internal icon/title gap and size.
+   Reclaim the same amount at the bottom, so a fitted row consumes no extra height. */
+.panel-header,.sky-panel .skytitle{padding-top:5px;padding-inline:5px}
+.overview[data-preset=one_pager][data-one-fit=true] .grid>.panel{padding-top:11px;padding-bottom:1px}
+.overview[data-preset=one_pager][data-one-fit=true] .panel-header{padding-top:0;transform:none;margin-bottom:0}
+.overview[data-preset=one_pager][data-one-fit=true]>.sky-panel{padding-top:11px;padding-bottom:1px}
+.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skytitle{padding-top:0;transform:none;margin-bottom:0}
+/* All mini labels and values fit their actual glyph bounds; no hidden clipping. */
+.system-mini .diag-button{width:44px}.system-mini .diag-name{font-size:7px;line-height:10px;height:auto;max-width:none;overflow:visible;white-space:nowrap}.system-mini .diag-value{white-space:nowrap}.system-mini .diag-line{flex-wrap:nowrap;gap:2px}
+@container station (max-width:720px){.system-mini .diag-button{width:38px}.system-mini .diag-button[data-diagnostic=voltage]{width:42px}.system-mini .diag-name{font-size:6.5px;max-width:none}.system-mini .diag-value{font-size:8px}}
+@container station (max-width:360px){.aie-brand .title{font-size:12px}.aie-brand .view-edition{font-size:6px}.system-mini .diag-button{width:36px}.system-mini .diag-button[data-diagnostic=voltage]{width:40px}.system-mini .diag-button[data-diagnostic=battery]{width:32px}.system-mini .diag-name{font-size:6.3px}.system-mini .diag-value{font-size:7px}}
 `;

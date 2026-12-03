@@ -1,0 +1,62 @@
+{# Diagnose in HA: Entwicklerwerkzeuge > Template. Keine Konfiguration wird geändert.
+   Diese öffentliche Fassung verwendet Beispielpräfixe. Beide Präfixe anpassen;
+   alternativ die separat lokal gelieferte persönliche Diagnose verwenden.
+   Den vollständigen Befund einschließlich HA-Template-Fehlern prüfen. #}
+{% set sensor_prefix = 'sensor.ws90_' %}
+{% set binary_prefix = 'binary_sensor.ws90_' %}
+{% set hb_id = 'sensor.wetterstation_ws90_heartbeat' %}
+{% set age_id = 'sensor.wetterstation_aie_datenalter' %}
+{% set comm_id = 'sensor.wetterstation_ws90_kommunikation' %}
+{% set now_s = as_timestamp(now()) %}
+Zeit: {{ now().isoformat() }}
+Heartbeat-Entität: {{ hb_id }} = {{ states(hb_id) }}
+Heartbeat-Zeitstempelattribut: {{ state_attr(hb_id,'timestamp') }}
+Heartbeat-Quelle: {{ state_attr(hb_id,'quelle') }}
+Kommunikation: {{ states(comm_id) }}
+Datenalter: {{ states(age_id) }} s
+Online: {{ states('binary_sensor.wetterstation_ws90_online') }}
+AIE: {{ states('sensor.wetterstation_wetterzustand') }}
+AIE-Version: {{ state_attr('sensor.wetterstation_wetterzustand','version') }}
+Datenqualität: {{ states('sensor.wetterstation_datenqualitaet') }}
+Warnung / Offline: {{ states('input_number.wsp_heartbeat_warn') }} / {{ states('input_number.wsp_heartbeat_offline') }} s
+Übernahmemarker: {{ states('input_boolean.wsp_heartbeat_initialized') }}
+
+GLEICHNAMIGE TEMPLATE-ENTITÄTEN (mögliche Registry-Suffixe):
+{% for obj in states.sensor if obj.entity_id.startswith('sensor.wetterstation_ws90_heartbeat') or obj.entity_id.startswith('sensor.wetterstation_aie_datenalter') or obj.entity_id.startswith('sensor.wetterstation_ws90_kommunikation') %}
+- {{ obj.entity_id }}: {{ obj.state }}; letzte Änderung={{ obj.last_changed }}; last_updated={{ obj.last_updated }}
+{% else %}
+- Keine der erwarteten Template-Entitäten vorhanden.
+{% endfor %}
+
+UNABHÄNGIGER QUELLENSCAN:
+{% set ns = namespace(count=0,eligible=0,ts=0,source='') %}
+{% for domain in [states.sensor, states.binary_sensor] %}
+{% for obj in domain if obj.entity_id.startswith(sensor_prefix) or obj.entity_id.startswith(binary_prefix) %}
+{% set ns.count = ns.count + 1 %}
+{% set restored = state_attr(obj.entity_id,'restored')|default(false,true) %}
+{% set ts = as_timestamp(obj.last_reported|default(obj.last_updated),0) %}
+{% set valid_state = obj.state in ['on','off'] if obj.entity_id.startswith('binary_sensor.') else obj.state not in ['unknown','unavailable','none','None',''] %}
+{% set eligible = valid_state and not restored and 0<ts<=now_s+1 %}
+{% if eligible %}{% set ns.eligible=ns.eligible+1 %}{% endif %}
+{% if eligible and ts>ns.ts %}{% set ns.ts=ts %}{% set ns.source=obj.entity_id %}{% endif %}
+- {{ obj.entity_id }}
+  Zustand={{ obj.state }}; Einheit={{ state_attr(obj.entity_id,'unit_of_measurement') }}; restored={{ restored }}; auswertbar={{ eligible }}
+  last_reported={{ obj.last_reported|default('nicht vorhanden') }}
+  last_updated={{ obj.last_updated }}; last_changed={{ obj.last_changed }}
+  Reportalter={{ (now_s-ts)|round(1) if ts>0 else 'unbekannt' }} s
+{% endfor %}
+{% endfor %}
+Präfix-Treffer: {{ ns.count }}; auswertbare Quellen: {{ ns.eligible }}
+Neuester tatsächlicher Report: {{ as_datetime(ns.ts).isoformat() if ns.ts>0 else 'kein valider Report' }}
+Quelle: {{ ns.source or 'keine' }}
+Unabhängig berechnetes Alter: {{ (now_s-ns.ts)|round(1) if ns.ts>0 else 'unbekannt' }} s
+
+{% if ns.count==0 %}
+BEFUND: Keine Quellen zum Präfix gefunden. Die tatsächlichen Entity-IDs und die installierte persönliche PKG vergleichen.
+{% elif ns.ts<=0 %}
+BEFUND: Quellen vorhanden, aber kein auswertbarer Gerätebericht. Verfügbarkeit, Restore-Markierung und Zeitstempel prüfen.
+{% elif states(hb_id) in ['unknown','unavailable','none','None',''] %}
+BEFUND: Ein unabhängiger Report ist vorhanden, die erwartete Heartbeat-Entität liefert aber keinen Zeitpunkt. Installiertes Package, doppelte/umbenannte Template-Entitäten, Start-/10-s-Trigger und HA-Protokolle auf Template-Fehler prüfen.
+{% else %}
+BEFUND: Gerätebericht und Heartbeat lassen sich vergleichen. Alte gespeicherte Messwerte allein sind kein Kommunikationsnachweis. Den Scan nach ca. 20 Sekunden erneut ausführen und Reportzeitpunkte vergleichen.
+{% endif %}
