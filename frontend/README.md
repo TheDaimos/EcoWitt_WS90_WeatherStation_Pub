@@ -1,10 +1,20 @@
-# Weather Station Premium – V2.2.0 DEV · Wetterglas & Atmospheric Intelligence Engine
+# Weather Station Premium – V2.2.1 DEV · Classic & Living Weather
 
-Diese Entwicklungsiteration basiert auf V2.1.0 (separat sichern). Keine früheren Installationsarchive in dieser ZIP.
+Diese Entwicklungsiteration basiert auf dem unveränderten V2.2.0-ZIP von Claude und der originalen Wetterglas-Engine aus V2.1.0. Beide Vorversionen separat sichern. Keine früheren Installationsarchive in dieser ZIP.
 
 ## Installation
 
-Siehe **[AIE-PKG.md](AIE-PKG.md)** für die vollständige Package-Installation. **[AIE-Zustaende.md](AIE-Zustaende.md)** beschreibt sämtliche Wetterzustände, Grenzwerte und Grenzen. Im Repository ist `ecowitt_ws90_pkg.yaml` ausschließlich das allgemeine Beispiel-Package; Entitäts-IDs vor der Installation anpassen. Persönliche YAMLs sind nur in der privaten Installations-ZIP enthalten. Vor Neustart die HA-Konfiguration prüfen. JavaScript-Module und vollständige `assets/` nach `/config/www/js/weather_station_premium_card/` kopieren, Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.0` ändern. Persönliche Karten-YAML und sämtliche bisherigen Entity-Zuordnungen bleiben erhalten.
+Siehe **[AIE-PKG.md](AIE-PKG.md)** für die vollständige Package-Installation. **[AIE-Zustaende.md](AIE-Zustaende.md)** beschreibt sämtliche Wetterzustände, Grenzwerte und Grenzen. Im Repository ist `ecowitt_ws90_pkg.yaml` ausschließlich das allgemeine Beispiel-Package; Entitäts-IDs vor der Installation anpassen. Persönliche YAMLs sind nur in der privaten Installations-ZIP enthalten. Vor Neustart die HA-Konfiguration prüfen. JavaScript-Module und vollständige `assets/` nach `/config/www/js/weather_station_premium_card/` kopieren, Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.2.1` ändern. Persönliche Karten-YAML und sämtliche bisherigen Entity-Zuordnungen bleiben erhalten.
+
+## V2.2.1 DEV · Wetterdarstellung Starr & Lebendig
+
+- Zahnrad → Einstellungen → Allgemein → **Wetterdarstellung**: Starr (Classic Weather) und Lebendig (Living Weather). Die ausgewählte Darstellung wird sofort übernommen, ohne Karte, Kompass oder Historien neu aufzubauen.
+- `weather-effects-classic.js` ist die byteidentische V2.1.0-Wetterglas-Engine; `weather-effects.js` ist die byteidentische V2.2.0-Engine von Claude. Der kleine Classic-Adapter deaktiviert die kontinuierliche Nebel-/Schneedrift, behält aber Wischen und Regeneration bei.
+- Nur eine Live-Engine aktiv. Alte Canvas-Inhalte und Wischzustand werden beim Wechsel bereinigt, die alte Engine einschließlich Observern/Animationen zerstört. Der zusätzliche Himmel-Canvas ist im Classic-Modus ausgeblendet. Beide Varianten verwenden dieselben AIE-Zustände und den bisherigen Fallback. Der globale Effekte-Schalter bleibt maßgeblich.
+- Die Auswahl wird lokal pro Browser und Karte gespeichert. Optional `weather_effects.engine: classic` oder `living` (Standard) in der YAML setzen. Gespeicherte Wahl hat Vorrang; die Werkseinstellungen stellen den YAML-Startwert wieder her. Keine zusätzlichen HA-Helfer.
+- Der Wetterglas-Effekt-Prototyp bleibt eine separate Living-Vorschau, auch wenn Classic als Live-Modus ausgewählt ist. Während der Vorschau pausiert die Live-Engine.
+- **Upgrade von V2.1.0 oder V2.2.0:** Das Package ist byteidentisch. Kein Austausch des bereits installierten V2.1.0-AIE-Packages und kein HA-Neustart für diesen Frontend-Wechsel erforderlich. Alle JS-Module inklusive `weather-effects-classic.js` und Assets bereitstellen; Ressource auf `?v=2.2.1` setzen. Der Heartbeat-Fix ist bewusst noch nicht Bestandteil dieses visuellen Updates.
+- Browser/JS/Jinja-Testergebnisse in `TESTS.md`. Reale HA-Geräte und GPU-/Akkuleistung bleiben offen.
 
 ## V2.2.0 DEV · Wetterglas
 

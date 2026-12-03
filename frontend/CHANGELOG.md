@@ -1,5 +1,13 @@
 # Changelog – Weather Station Premium
 
+## V2.2.1 DEV – 2026-12-03
+- Zwei unabhängige Renderer: Classic (`weather-effects-classic.js`, original V2.1.0) und Living (`weather-effects.js`, original Claude V2.2.0), beide byteidentisch erhalten.
+- Zahnrad → Allgemein → Wetterdarstellung Starr / Lebendig. Sofortige Umschaltung mit sauberem Lifecycle und lokaler Speicherung, optionalem YAML-Startwert `weather_effects.engine` (living/classic) sowie Rücksetzung auf YAML-Standard.
+- Classic-Adapter hält Nebel und Schnee statisch, ohne das ursprüngliche Modul umzuschreiben. Wischen/Regeneration bleiben; der zusätzliche Himmel-Canvas wird ausgeblendet.
+- Bestehende Living-Effekt-Vorschau unabhängig von gewähltem Live-Renderer, pausiert beide Varianten.
+- Package und Runtime-/Design-Assets unverändert; Heartbeat-Korrektur bewusst separate Iteration. V2.1.0 und V2.2.0 als unveränderte lokale Rückfallpunkte erhalten.
+- Neue Browser-Tests für Engine-Wechsel, Speicherung/Neuaufbau, Wischen, Vorschau, 64 Layoutkombinationen (Effekte aus), keine JS-Fehler.
+
 ## V2.2.0 DEV – 2026-12-03
 - Neue Wetterglas-Engine in `weather-effects.js` (gleiche Schnittstelle, zusätzlich `update()`, `lightning()`, `pause()`): Tropfen verschmelzen und laufen ab, Beschlag wächst nach, Eisblumen wachsen vom Rand, Schneeflocken bleiben haften oder schmelzen.
 - Neuer Himmel-Layer `canvas.weather-sky` hinter den Instrumenten: Sterne, Milchstraße, Sternschnuppen, Wolken, fallender Regen und Schnee, optional Blitze über `lightning_entity`.

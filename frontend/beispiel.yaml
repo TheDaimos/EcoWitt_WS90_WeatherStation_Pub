@@ -161,6 +161,9 @@ compass:
 # Kein Nachweis realer Kondensation, Eisbildung oder Wetterwarnungen.
 # Kurzform weather_effects: false deaktiviert den Startzustand ebenfalls.
 weather_effects:
+  # Wetterdarstellung: living (Lebendig, Standard) oder classic (Starr).
+  # Die Wahl im Zahnrad-Menü überschreibt diesen Startwert lokal pro Browser/Karte.
+  engine: living
   # true = Effekte initial an; zuletzt gespeicherter Browserzustand gilt.
   # false = beim Neuaufbau zunächst aus; über Toolbar weiterhin umschaltbar.
   enabled: true

@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.2.1 DEV — 2026-12-03
+
+- Classic and Living Weather modes, immediate switch and browser/card persistence. Both renderer modules preserved byte-identically. Original AIE package unchanged; Heartbeat correction remains open.
+- New dual-renderer browser tests and verified 64 layout combinations (effects disabled during layout sweep). Owner HA/device validation pending.
+
+
 ## V2.2.0 DEV — 2026-12-03
 
 - Import Claude's delivered V2.2.0 source snapshot: living weather glass and animated sky, preview and optional effects configuration. No package or asset changes. Real-device acceptance pending.
