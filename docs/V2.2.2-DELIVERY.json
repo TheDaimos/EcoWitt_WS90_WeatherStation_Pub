@@ -21,8 +21,17 @@
   "date": "2026-12-03",
   "version": "2.2.2 DEV",
   "public_delivery_complete": true,
-  "personal_delivery_complete": false,
-  "personal_reference_status": "Tested personal PKG V2.1.1 not supplied",
+  "personal_delivery_complete": true,
+  "personal_reference_status": "Supplied personal V2.1.1 migrated and checked locally; private YAML excluded from Git and public artifacts",
+  "personal_validation": {
+    "checks_passed": 7,
+    "preserved_template_unique_ids": 24,
+    "mapped_raw_sources": 10,
+    "preserved_helper_keys": 36,
+    "rain_counter_unchanged": true,
+    "existing_thresholds_preserved_on_migration": true,
+    "real_HA_iPad_acceptance": "pending"
+  },
   "real_HA_iPad_acceptance": "pending",
   "checks_passed": 33,
   "archive_verification": {

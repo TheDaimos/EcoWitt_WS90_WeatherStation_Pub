@@ -12,3 +12,4 @@ __pycache__/
 /frontend/previews/
 /frontend/preview-*.png
 /deliveries/
+/.codex-attachments/

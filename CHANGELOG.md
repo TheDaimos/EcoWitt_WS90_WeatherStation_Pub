@@ -7,7 +7,7 @@
 - Permanenter horizontaler Steuer-/System-Drawer, separate goldene Einstellungsschaltfläche und Original-Silber-Chevron. Material aus der tatsächlich geprüften GR-Mondlegende und ihrem Konfigurationsfenster; verbindlicher visueller Master berücksichtigt.
 - One-Pager nach verfügbarer Kartenbreite, Viewport-Höhe und Inhaltshöhen; vollständig sichtbare Astronomie ohne SVG-Verzerrung, kompakte Wettertexte ohne Worttrennung. Vier Icon-Größen und aufwärts öffnende Mondphasen bleiben erhalten.
 - Gemeinsame Wetterscheibe über sieben Instrumenten, schmale Ziffernschutzbereiche und zusätzliche technische AIC-Diagnosen. Beide Original-Engine-Dateien, sämtliche 61 vorhandenen Runtime-/Premium-Assets und alle 38 Golden Masters erhalten.
-- Reproduzierbarer vollständiger Installations-/Demo-Build und gezielte Jinja-/Browser-Regressionen. Reale HA-/iPad-Abnahme und die noch nicht gelieferte persönliche V2.1.1-PKG bleiben gesondert offen; kein Main-Merge und keine Release-Veröffentlichung.
+- Reproduzierbarer vollständiger Installations-/Demo-Build und gezielte Jinja-/Browser-Regressionen. Die inzwischen übergebene persönliche V2.1.1-PKG wurde separat und ausschließlich lokal auf V2.2.2 aktualisiert: bestehende Identitäten, Quellzuordnungen und Helfer erhalten, ursprünglicher Gerätepräfix-Heartbeat und gespeicherte Grenzen übernommen, sieben zusätzliche Migrations-/Jinja-Prüfblöcke bestanden. Reale HA-/iPad-Abnahme bleibt offen; kein Main-Merge und keine Release-Veröffentlichung.
 
 ## V2.2.1 DEV — 2026-12-03
 

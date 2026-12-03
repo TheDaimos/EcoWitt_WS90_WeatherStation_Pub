@@ -20,7 +20,7 @@ homeassistant:
   packages: !include_dir_named packages
 ```
 
-Die separat angekündigte, real getestete persönliche PKG V2.1.1 wurde für diesen Entwicklungsauftrag noch nicht übergeben. Ihr Abgleich, einschließlich bestehender Heartbeat-Unique-IDs und privater RSSI-Zuordnung, ist deshalb offen. Das öffentliche Package enthält ausschließlich allgemeine Beispiel-IDs; es ist keine als geprüft ausgegebene persönliche Installation.
+Die persönliche PKG V2.1.1 wurde inzwischen übergeben und separat auf V2.2.2 aktualisiert. Dabei bleiben alle 24 bestehenden Template-Unique-IDs, zehn Rohsensor-Zuordnungen und 36 Helfer-Schlüssel erhalten. Die persönliche Variante verwendet weiterhin das bereitgestellte Gerätepräfix für den Heartbeat, erhält die drei bisherigen Diagnoseattribute und übernimmt schon vorhandene Zahlenhelferwerte beim ersten Start. Sie liegt ausschließlich im lokal ignorierten Auslieferungsverzeichnis. Das öffentliche Package enthält weiterhin allgemeine Beispiel-IDs; die persönliche Datei wird nicht in die öffentliche ZIP oder Git aufgenommen. Sieben zusätzliche lokale YAML-/Jinja-Prüfblöcke sind bestanden; echte HA-/iPad-Abnahme bleibt offen.
 
 ## Quell-Entitäten zuordnen
 
