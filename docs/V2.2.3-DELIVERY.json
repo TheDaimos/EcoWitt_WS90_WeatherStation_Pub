@@ -2,9 +2,9 @@
   "version": "2.2.3 DEV",
   "date": "2026-12-03",
   "branch": "feature/v1.3-premium-redesign",
-  "source_commit": null,
-  "public_delivery_complete": false,
-  "build_status": "41 checks and paired browser comparison passed; installation build and extracted payload verification follow from a clean source commit.",
+  "source_commit": "7eb4d0ba7232311269982e1da5e4a8c9b7d1c3ec",
+  "public_delivery_complete": true,
+  "build_status": "Built from clean source 7eb4d0b; 41 checks and all 84 runtime hashes passed. Both ZIPs passed CRC and privacy checks. All 135 installation payload hashes match. Six package/asset/diagnostic/HTTP tests passed again from the extracted 136-file installation. Subsequent documentation-only commits record final delivery evidence without changing shipped runtime bytes.",
   "checks_passed": 41,
   "runtime_files_validated": 84,
   "aie_pkg_version": "2.2.2",
@@ -19,8 +19,61 @@
     "source_archive": "Weather-Station-Premium-V2.2.2-source-5dfd5ec.zip",
     "source_archive_sha256": "88764da6452df84efdea6b2215d5a37b7ff9f77ffc616056daea0674fc36c7c8",
     "previous_installation_preserved": true,
-    "personal_pkg_preserved": true
+    "personal_pkg_preserved": true,
+    "previous_installation": {
+      "archive": "Weather-Station-Premium-V2.2.2-DEV.zip",
+      "sha256": "395ca811c18800acb81eb75026b65dff09fab6ac9d5f885e5713984121afcc59",
+      "bytes": 10366135
+    }
   },
   "heartbeat_general_template_fingerprint_confirmed": true,
-  "heartbeat_recovery_confirmed": false
+  "heartbeat_recovery_confirmed": false,
+  "artifacts": {
+    "Weather-Station-Premium-V2.2.3-DEV.zip": {
+      "sha256": "34db92b29fcf4b838923d5ca4b6976865b09dee500f61c838049719abc358238",
+      "bytes": 10412916
+    },
+    "Weather-Station-Premium-V2.2.3-DEV-Demo.html": {
+      "sha256": "8bd3ae8089e81b5bd88a67c2b2ad93964b681adee9f5f75e4a5fd4eb517d414d",
+      "bytes": 7046354
+    },
+    "V2.2.3-TESTS.md": {
+      "sha256": "8d3c3d64bea34879509e992a0f88aed3583d1978d3469cc3383fffbb34d92d67",
+      "bytes": 11279
+    },
+    "Weather-Station-Premium-V2.2.3-Previews.zip": {
+      "sha256": "6cbac0de67d95d5567990b7e1d60810222dbb6a5633ec10d1683bad8a1b05a27",
+      "bytes": 104318377
+    }
+  },
+  "artifact_location": "Local ignored deliveries/V2.2.3/; absolute working links supplied in the completion reply. These are generated installation artifacts, not a GitHub source archive.",
+  "archive_verification": {
+    "installation_files": 136,
+    "payload_sha256_entries": 135,
+    "runtime_hashes": 84,
+    "checks": 41,
+    "preview_entries": 159,
+    "preview_pngs": 152,
+    "zip_crc": "passed",
+    "sha256": "passed",
+    "private_identifier_scan": "passed",
+    "packaged_tests": [
+      "test-aie-heartbeat.py",
+      "test-aie-pkg.py",
+      "test-preserved-assets.py",
+      "test-v223-assets.py",
+      "test-heartbeat-diagnostic.py",
+      "test-v222-modules.py"
+    ],
+    "packaged_tests_passed": true
+  },
+  "repository_synchronization": {
+    "verified_source_commit": "7eb4d0ba7232311269982e1da5e4a8c9b7d1c3ec",
+    "verified_remote_branch": "feature/v1.3-premium-redesign",
+    "source_push_and_subsequent_fetch_equal": true,
+    "final_documentation": "Final delivery-only documentation is committed and pushed after this verification; the final local/remote HEAD comparison is reported in the completion reply.",
+    "force_push": false,
+    "main_merged": false,
+    "private_files_published": false
+  }
 }
