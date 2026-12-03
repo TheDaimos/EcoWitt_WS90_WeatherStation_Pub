@@ -34,6 +34,7 @@ def main():
     prefix='weather_station_premium_card/'
     for path in FRONTEND.rglob('*'):
         if not path.is_file() or '__pycache__' in path.parts or 'previews' in path.parts:continue
+        if path.name.startswith('preview-') and path.suffix.lower()=='.png':continue
         relative=path.relative_to(FRONTEND).as_posix()
         if relative=='ecowitt_ws90_pkg.yaml':relative='ecowitt_ws90_pkg_v2_2_2.yaml'
         if path.suffix.lower() not in {'.js','.mjs','.py','.json','.md','.yaml','.html','.webp','.svg','.txt','.png','.jpg','.jpeg','.gif','.woff','.woff2'}:continue
