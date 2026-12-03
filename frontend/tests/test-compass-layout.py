@@ -1,10 +1,11 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_support import launch, control
 p=Path(__file__).resolve().parents[1]
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+    browser=launch(pw.chromium)
     page=browser.new_page(viewport={'width':1280,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-    page.evaluate("()=>{const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))},configurable:true})}");page.set_content((p/'demo-standalone.html').read_text());page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-chart=wind_speed] svg')")
+    page.evaluate("()=>{const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))},configurable:true})}");page.set_content((p/'demo-standalone.html').read_text(encoding='utf-8'));page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-chart=wind_speed] svg')")
     dial=page.locator('.wind-module .dial');body=page.locator('.windbody');chart=page.locator('.wind-module .chart');panel=page.locator('.wind-module')
     for width in [360,390,768,1024,1280]:
         page.set_viewport_size({'width':width,'height':1000});page.wait_for_timeout(150)

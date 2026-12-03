@@ -1,22 +1,23 @@
 from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
+from browser_support import launch, control
 p=Path(__file__).resolve().parents[1]; out=Path(sys.argv[1]) if len(sys.argv)>1 else p/'previews';out.mkdir(exist_ok=True,parents=True)
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=browser.new_page(viewport={'width':1366,'height':768},reduced_motion='reduce');page.set_default_timeout(6000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    browser=launch(pw.chromium);page=browser.new_page(viewport={'width':1366,'height':768},reduced_motion='reduce');page.set_default_timeout(6000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.evaluate("()=>{const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))},configurable:true})}")
-    page.set_content((p/'demo-standalone.html').read_text());page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-sky] svg') && demoCard.shadowRoot.querySelector('[data-chart=humidity] .dual-axis')")
+    page.set_content((p/'demo-standalone.html').read_text(encoding='utf-8'));page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-sky] svg') && demoCard.shadowRoot.querySelector('[data-chart=humidity] .dual-axis')")
     page.evaluate("demoCard._setPreset('one_pager');window.spring=demoCard._spring;document.querySelector('main').style.width='100%'")
     for w,h in [(1920,1080),(1440,900),(1366,768),(1280,800),(1024,768),(820,1180),(768,1024),(600,900),(390,844),(320,640)]:
         page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(100)
         assert page.locator('.grid > .panel:visible').count()==6
-        assert page.locator('.diag-header').is_visible();assert not page.locator('.foot [data-diagnostics]').is_visible();assert page.locator('[data-status]').inner_text()=='15/15 verfügbar'
+        assert page.locator('.diag-header').is_visible();assert not page.locator('.foot [data-diagnostics]').is_visible();assert control(page,'[data-status]').inner_text()=='15/15 verfügbar'
         assert page.evaluate('demoCard._spring===spring')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,h,'page overflow')
         layout=page.evaluate('''()=>{let r=demoCard.shadowRoot,q=s=>r.querySelector(s),b=s=>q(s).getBoundingClientRect(),svg=q('.skymap>svg'),v=svg.viewBox.baseVal,g=b('.skymap>svg'),m=b('.skymap'),d=b('.skydata'),a=b('[data-status]'),z=b('.diag-header');return {ratio:g.width/g.height,aspect:v.width/v.height,width:g.width/m.width,above:d.bottom<=g.top+1,header:z.right<=a.left+1||z.bottom<=a.top+1,fit:b('ha-card').bottom<=innerHeight+1}}''')
         assert layout['width']>=.95 and abs(layout['ratio']-layout['aspect'])<.02 and layout['above'] and layout['header'],(w,h,layout)
         # All controls have stable boxes across toggling weather effects.
-        buttons="()=>[...demoCard.shadowRoot.querySelectorAll('.effect-controls button')].map(e=>{let b=e.getBoundingClientRect();return [Math.round(b.x-e.closest('header').getBoundingClientRect().x),Math.round(b.y-e.closest('header').getBoundingClientRect().y),Math.round(b.width),Math.round(b.height)]})";before=page.evaluate(buttons);page.locator('[data-effects]').click();assert before==page.evaluate(buttons),(w,h,'toolbar changed');page.locator('[data-effects]').click()
+        buttons="()=>[...demoCard.shadowRoot.querySelectorAll('.effect-controls button')].map(e=>{let b=e.getBoundingClientRect();return [Math.round(b.x-e.closest('header').getBoundingClientRect().x),Math.round(b.y-e.closest('header').getBoundingClientRect().y),Math.round(b.width),Math.round(b.height)]})";before=page.evaluate(buttons);control(page,'[data-effects]').click();assert before==page.evaluate(buttons),(w,h,'toolbar changed');control(page,'[data-effects]').click()
         card_h=page.locator('ha-card').bounding_box()['height'];scroll_h=page.evaluate('document.documentElement.scrollHeight');page.locator('[data-lunar-toggle]').click();page.locator('.moon-cycle').wait_for();assert page.locator('.moon-cycle-item').count()==8;assert abs(page.locator('ha-card').bounding_box()['height']-card_h)<1;assert page.evaluate('document.documentElement.scrollHeight')==scroll_h;page.locator('[data-lunar-toggle]').click();page.locator('.moon-cycle').wait_for(state='hidden')
         if w in (1366,820,390):page.locator('ha-card').screenshot(path=str(out/f'preview-onepager-{w}.png'),scale='css')
         print(w,h,'plot width',round(layout['width']*100),'%, viewport fit',layout['fit'],'height',round(card_h),flush=True)
@@ -33,11 +34,11 @@ with sync_playwright() as pw:
             page.locator(f'[data-diag-period="{period}"]').click();page.locator('.diag-history-svg').wait_for();assert page.locator(f'[data-diag-period="{period}"]').get_attribute('aria-pressed')=='true'
         if k=='voltage':page.screenshot(path=str(out/'preview-diagnostics.png'),scale='css')
         page.locator('[data-close-menu]').click();assert not page.locator('.menu').is_visible()
-    page.locator('[data-status]').click();assert page.locator('.diag-entity').count()==15;assert page.locator('.diag-entity [data-ok=true]').count()==15;page.locator('[data-close-menu]').click()
+    control(page,'[data-status]').click();assert page.locator('.diag-entity').count()==15;assert page.locator('.diag-entity [data-ok=true]').count()==15;page.locator('[data-close-menu]').click()
     # Missing sensor and Recorder errors must be visible, not fabricated.
     page.evaluate("window.batteryID=demoCard._id('battery');window.savedBattery={...demoHass.states[batteryID]};demoHass.states[batteryID]={...savedBattery,state:'unavailable'};demoCard.hass={...demoHass,states:{...demoHass.states}}")
-    assert page.locator('[data-diagnostic=battery]').get_attribute('data-available')=='false';assert page.locator('[data-status]').inner_text()=='14/15 verfügbar'
-    page.locator('[data-status]').click();assert page.locator('.diag-entity [data-ok=false]').count()==1;page.locator('[data-close-menu]').click()
+    assert page.locator('[data-diagnostic=battery]').get_attribute('data-available')=='false';assert control(page,'[data-status]').inner_text()=='14/15 verfügbar'
+    control(page,'[data-status]').click();assert page.locator('.diag-entity [data-ok=false]').count()==1;page.locator('[data-close-menu]').click()
     page.evaluate("demoHass.states[batteryID]=savedBattery;demoCard.hass={...demoHass,callApi:async()=>{throw new Error('test failure')}}")
     page.locator('[data-diagnostic=battery]').click();page.wait_for_function("demoCard.shadowRoot.querySelector('[data-diag-history]').textContent.includes('konnte nicht geladen')");assert page.locator('.diag-history-svg').count()==0;page.locator('[data-close-menu]').click();page.evaluate('demoCard.hass=demoHass')
     # Rain-dialog regression: diagnostics must not overwrite scoped status nodes.

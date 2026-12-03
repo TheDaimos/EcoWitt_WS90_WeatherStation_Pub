@@ -1,20 +1,21 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_support import launch, control
 p=Path(__file__).resolve().parents[1]
 views=['master','clean','climate','wind','rain','astronomy','ambient']
 expected={'master':6,'clean':0,'climate':3,'wind':1,'rain':3,'astronomy':1,'ambient':0}
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+    browser=launch(pw.chromium)
     page=browser.new_page(viewport={'width':1280,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.evaluate("()=>{const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))},configurable:true})}")
-    page.set_content((p/'demo-standalone.html').read_text());page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-chart=wind_speed] svg')")
+    page.set_content((p/'demo-standalone.html').read_text(encoding='utf-8'));page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-chart=wind_speed] svg')")
     page.wait_for_function("demoCard.shadowRoot.querySelector('[data-series=wind_gust]') && demoCard.shadowRoot.querySelector('[data-series=dew_point]')")
     assert 'Max. Böe' in page.locator('.wind-module [data-stats]').inner_text()
     page.evaluate("window.oldSpring=demoCard._spring;window.oldSvg=demoCard.shadowRoot.querySelector('#compass');window.oldChart=demoCard.shadowRoot.querySelector('[data-chart=wind_speed] svg')")
     for width in [360,390,768,1024,1280]:
         page.set_viewport_size({'width':width,'height':1000})
         for view in views:
-            page.locator('[data-view-menu]').click();assert page.locator('[data-view-choice]').count()==8
+            control(page,'[data-view-menu]').click();assert page.locator('[data-view-choice]').count()==8
             page.locator(f'[data-view-choice={view}]').click();page.wait_for_timeout(80)
             assert page.locator('.overview').get_attribute('data-preset')==view
             assert page.locator('.grid > .panel:visible').count()==expected[view],(view,width)
@@ -35,7 +36,7 @@ with sync_playwright() as pw:
     page.evaluate("demoCard._setPreset('ambient');demoCard.setConfig(demoCard._config)");assert page.locator('.overview').get_attribute('data-preset')=='ambient'
     page.evaluate("demoCard.setConfig({...demoCard._config,view:{preset:'rain',remember:false,density:'detailed'}})");assert page.locator('.overview').get_attribute('data-preset')=='rain';assert page.locator('.overview').get_attribute('data-density')=='detailed'
     page.evaluate("demoCard.setConfig({...demoCard._config,view:{preset:'not-a-view',remember:false}})");assert page.locator('.overview').get_attribute('data-preset')=='master'
-    page.evaluate("changeWeather('frost')");page.locator('[data-clear-glass]').click();assert page.evaluate("demoCard._glass.wiped && demoCard._glass.frost.getContext('2d').getImageData(10,10,1,1).data[3]===0 && Math.max(...demoCard._glass.fog)<0.01")
+    page.evaluate("changeWeather('frost')");control(page,'[data-clear-glass]').click();assert page.evaluate("demoCard._glass.wiped && demoCard._glass.frost.getContext('2d').getImageData(10,10,1,1).data[3]===0 && Math.max(...demoCard._glass.fog)<0.01")
     assert not errors,errors
     print('35 view/width combinations, menu, no overflow, shared compass, detail back, storage and density: passed')
     browser.close()

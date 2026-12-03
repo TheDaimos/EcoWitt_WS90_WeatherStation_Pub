@@ -1,24 +1,25 @@
 from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
+from browser_support import launch, control
 p=Path(__file__).resolve().parents[1];out=Path(sys.argv[1]) if len(sys.argv)>1 else p/'previews';out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=browser.new_page(viewport={'width':1366,'height':768},reduced_motion='reduce');page.set_default_timeout(6000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    browser=launch(pw.chromium);page=browser.new_page(viewport={'width':1366,'height':768},reduced_motion='reduce');page.set_default_timeout(6000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.evaluate("()=>{const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v))},configurable:true});Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.copied=t}},configurable:true})}")
-    page.set_content((p/'demo-standalone.html').read_text());page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-sky] svg')")
+    page.set_content((p/'demo-standalone.html').read_text(encoding='utf-8'));page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-sky] svg')")
     page.evaluate("document.querySelector('main').style.width='100%';window.gear=demoCard.shadowRoot.querySelector('[data-diag-gear]')")
     for w,h in [(1366,768),(820,1180),(390,844),(320,640)]:
         page.set_viewport_size({'width':w,'height':h})
         for view in ['one_pager','master','clean','climate','wind','rain','astronomy','ambient']:
             page.evaluate(f"demoCard._setPreset('{view}')");page.wait_for_timeout(40)
-            assert page.locator('.diag-header').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert page.locator('.diag-separator:visible').count()==(2 if w>=820 else 1);assert not page.locator('.foot [data-diagnostics]').is_visible();assert page.locator('[data-status]').inner_text()=='15/15 verfügbar'
+            assert page.locator('.diag-header').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert page.locator('.diag-separator:visible').count()==(2 if w>=820 else 1);assert not page.locator('.foot [data-diagnostics]').is_visible();assert control(page,'[data-status]').inner_text()=='15/15 verfügbar'
             assert page.evaluate('demoCard.shadowRoot.querySelector("[data-diag-gear]")===gear&&gear.querySelector("img").naturalWidth===256')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,view,'overflow')
             assert page.evaluate('''()=>{let r=demoCard.shadowRoot,b=r.querySelector('ha-card').getBoundingClientRect();return [...r.querySelectorAll('.diag-header button,.diag-separator,[data-status]')].filter(e=>e.getClientRects().length).every(e=>{let a=e.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.width>0})}'''),(w,view,'header clip')
             page.locator('[data-diag-gear]').click();assert not page.locator('.menu').is_visible()
         print('all eight views',w,h,'PASS',flush=True)
         page.evaluate("demoCard._setPreset('one_pager');window.scrollTo(0,0)")
-        page.locator('[data-status]').click();assert page.locator('.diag-entity').count()==15
+        control(page,'[data-status]').click();assert page.locator('.diag-entity').count()==15
         row=page.locator('.diag-entity').first;title=row.locator('.diag-entity-title');copy=row.locator('.diag-copy');date=row.locator('.diag-updated');rects=[x.bounding_box() for x in [title,copy,date]]
         if w>=820:assert max(x['y']+x['height']/2 for x in rects)-min(x['y']+x['height']/2 for x in rects)<2,(w,rects)
         else:assert rects[0]['y']<rects[1]['y']<rects[2]['y'],(w,rects)

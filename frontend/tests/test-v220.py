@@ -1,10 +1,11 @@
 """V2.2.0: Wetterglas engine, sky layer and the 'Wetterglas · Effekt-Prototyp' settings tab (simulated HA demo)."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_support import launch, control
 import sys
 p=Path(__file__).resolve().parents[1];out=Path(sys.argv[1]) if len(sys.argv)>1 else p/'previews';out.mkdir(exist_ok=True,parents=True)
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(viewport={'width':430,'height':1400},device_scale_factor=2);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(12000)
+ b=launch(pw.chromium);page=b.new_page(viewport={'width':430,'height':1400},device_scale_factor=2);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_default_timeout(12000)
  page.goto((p/'demo-standalone.html').as_uri());page.wait_for_timeout(1200)
  page.evaluate("document.querySelector('main')&&(document.querySelector('main').style.width='100%')")
  assert page.evaluate("!!demoCard.shadowRoot.querySelector('.shell>canvas.weather-sky')"),'sky canvas'
@@ -18,9 +19,9 @@ with sync_playwright() as pw:
  page.evaluate("changeWeather('snow')");page.wait_for_timeout(4000);assert page.evaluate("demoCard._glass.mode")=='snow';assert page.evaluate("demoCard._glass.flakes.length")>20
  page.evaluate("changeWeather('frost')");page.wait_for_timeout(3000);assert page.evaluate("demoCard._glass.tips.length+demoCard._glass.frostLen")>0
  # wipe still works on the new engine
- page.locator('[data-wipe]').click();assert page.evaluate('demoCard._glass.active');box=page.locator('canvas.weather-glass').bounding_box();page.mouse.move(box['x']+80,box['y']+400);page.mouse.down();page.mouse.move(box['x']+250,box['y']+500,steps=8);page.mouse.up();assert page.evaluate('demoCard._glass.wiped');page.locator('[data-wipe]').click()
+ control(page,'[data-wipe]').click();assert page.evaluate('demoCard._glass.active');box=page.locator('canvas.weather-glass').bounding_box();page.mouse.move(box['x']+80,box['y']+400);page.mouse.down();page.mouse.move(box['x']+250,box['y']+500,steps=8);page.mouse.up();assert page.evaluate('demoCard._glass.wiped');control(page,'[data-wipe]').click()
  # effects off clears everything
- page.locator('[data-effects]').click();assert page.evaluate("demoCard._glass.mode")=='off';assert page.evaluate("demoCard._glass.drops.length")==0;page.locator('[data-effects]').click()
+ control(page,'[data-effects]').click();assert page.evaluate("demoCard._glass.mode")=='off';assert page.evaluate("demoCard._glass.drops.length")==0;control(page,'[data-effects]').click()
  # settings tab
  page.locator('[data-diag-gear]').click();page.locator('[data-aie-tab=preview]').click();page.wait_for_timeout(600)
  assert page.locator('[data-wgp-stage]').is_visible();assert page.locator('.wgp-badge').inner_text().lower().startswith('vorschau')

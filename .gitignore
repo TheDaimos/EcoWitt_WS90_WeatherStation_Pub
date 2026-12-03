@@ -8,3 +8,5 @@ secrets.yaml
 *.local.yml
 __pycache__/
 .DS_Store
+/frontend/demo-standalone.html
+/frontend/previews/

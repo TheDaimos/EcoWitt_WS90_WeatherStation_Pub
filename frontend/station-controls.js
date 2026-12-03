@@ -1,0 +1,130 @@
+/* V2.2.2 shared header, persistent side controls and narrow reading protection.
+   Original renderer modules remain independent and unchanged. */
+const chevronURL=new URL('./assets/gewitterradar-chevron-left-silver-hires.svg',import.meta.url).href;
+const escapeHTML=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+export function controlMarkup(card,asset,diagnosticMarkup){
+ return `<div class="system-controls" data-system-controls>
+ <div class="system-compact"><div class="system-mini" data-system-mini></div><button class="system-chevron" data-system-toggle aria-controls="wsp-system-drawer" aria-expanded="false" aria-label="Steuerung und System ausfahren"><img src="${chevronURL}" alt="" draggable="false"></button><div class="system-gear-slot" data-system-gear></div></div>
+ <section id="wsp-system-drawer" class="system-drawer" aria-label="Steuerung und System" inert><div class="effect-controls">
+ <button class="view-toggle" data-view-menu aria-label="Ansicht auswählen" aria-haspopup="dialog"><ha-icon icon="mdi:view-dashboard-outline"></ha-icon><span class="platinum-label" data-view-label>Master</span></button>
+ <button data-effects aria-pressed="false" aria-label="Wettereffekte umschalten"><span class="platinum-label">Effekte</span></button><button data-wipe aria-pressed="false" aria-label="Scheibe wischen"><span class="platinum-label">Wischen</span></button><button data-clear-glass aria-label="Scheibe vollständig freiwischen"><span class="platinum-label">Klar</span></button>
+ <div class="status-row"><span class="effect-state" data-effect-state></span><div data-system-status>${diagnosticMarkup(card,asset)}</div><button class="status" data-status data-diagnostic="availability" aria-haspopup="dialog"></button></div>
+ <dl class="system-tech" data-system-tech aria-label="Aktueller Systemstatus"></dl></div></section></div>`;
+}
+
+export function toggleControls(card,open=!card._systemOpen){
+ card._systemOpen=!!open;
+ const root=card.shadowRoot,wrap=root.querySelector('[data-system-controls]');if(!wrap)return;
+ const drawer=wrap.querySelector('.system-drawer'),button=wrap.querySelector('[data-system-toggle]');
+ wrap.dataset.open=String(card._systemOpen);drawer.inert=!card._systemOpen;
+ button.setAttribute('aria-expanded',String(card._systemOpen));
+ button.setAttribute('aria-label',`Steuerung und System ${card._systemOpen?'einfahren':'ausfahren'}`);
+ const header=root.querySelector('[data-diagnostic-header]');
+ const target=wrap.querySelector(card._systemOpen?'[data-system-status]':'[data-system-mini]');
+ if(header&&header.parentElement!==target)target.append(header);
+}
+
+export function mountControls(card){
+ const root=card.shadowRoot;
+ const gear=root.querySelector('[data-diag-gear]');if(gear)root.querySelector('[data-system-gear]').append(gear);
+ root.querySelectorAll('.system-controls .diag-separator').forEach(el=>el.remove());
+ toggleControls(card,card._systemOpen===true);
+}
+
+export function compactAstronomy(card){
+ const root=card.shadowRoot,fit=root.querySelector('.overview')?.dataset.oneFit==='true';
+ const names={'Morgendämmerung':'Morgen','Sonnenaufgang':'Aufgang','Sonnenmittag':'Mittag','Sonnenuntergang':'Untergang','Abenddämmerung':'Abend'};
+ for(const span of root.querySelectorAll('.sky-bottom .event-item>span')){
+  const full=span.dataset.fullLabel||span.textContent;span.dataset.fullLabel=full;span.title=full;
+  const label=fit?(names[full]||full):full;if(span.textContent!==label)span.textContent=label;
+ }
+}
+
+export function systemSnapshot(card){
+ const attrs=card._hass?.states?.[card._config.aie?.entity||'sensor.wetterstation_wetterzustand']?.attributes||{};
+ const s=eid=>card._hass?.states?.[eid]?.state;
+ const age=attrs.kommunikationsalter??s('sensor.wetterstation_aie_datenalter');
+ const windows=attrs.fenster&&typeof attrs.fenster==='object'?Object.entries(attrs.fenster):[];
+ return {
+  communication:attrs.kommunikation||s('sensor.wetterstation_ws90_kommunikation')||'unbekannt',
+  heartbeat:attrs.heartbeat||s('sensor.wetterstation_ws90_heartbeat')||'unbekannt',
+  age:age!=null&&age!==''&&Number.isFinite(Number(age))?Math.max(0,Number(age))+' s':'unbekannt',
+  quality:attrs.datenqualitaet||'unbekannt',aieVersion:attrs.version||'unbekannt',frontend:'2.2.2 DEV',
+  renderer:card._weatherEngine==='classic'?'Classic Weather':'Living Weather',
+  requested:card._effectDiagnostic?.requested||'unbekannt',rendered:card._glass?.mode||'off',
+  suppression:card._effectDiagnostic?.reason||'Keine',
+  inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/11 gültig':'siehe Messwertanalyse',
+  windows:windows.length?windows.map(([k,ready])=>`${k}: ${ready?'bereit':'Aufbau / Lücke'}`).join(' · '):'unbekannt',
+  light:attrs.licht||'astronomischer Fallback'
+ };
+}
+
+export function updateControls(card){
+ const slot=card.shadowRoot.querySelector('[data-system-tech]');if(!slot)return;
+ const s=systemSnapshot(card);
+ const values=[['WS90',s.communication],['Lebenszeichen',s.heartbeat],['Kommunikationsalter',s.age],['Datenqualität',s.quality],['AIE',s.aieVersion],['Frontend',s.frontend]];
+ const html=values.map(([label,value])=>`<div><dt>${label}</dt><dd>${escapeHTML(value)}</dd></div>`).join('');
+ if(slot._markup!==html){slot.innerHTML=html;slot._markup=html;}
+}
+
+// Text fragments, not enclosing flex/grid blocks, protect the actual digits.
+// A custom selector is still honored, but cannot punch an entire instrument out.
+export function narrowProtection(glass){
+ glass.zoneT=0;glass.prot.fill(0);if(!glass.protectSel||!glass.W)return;
+ const root=glass.canvas.getRootNode(),origin=glass.canvas.getBoundingClientRect();
+ let nodes;try{nodes=root.querySelectorAll(glass.protectSel)}catch{return;}
+ const cell=glass.CELL,cols=glass.GW,rows=glass.GH,seen=new Set();
+ for(const el of nodes){
+  if(el.closest('[hidden],.system-drawer,dialog')||!el.getClientRects().length)continue;
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+   const text=walker.currentNode;if(seen.has(text)||!text.textContent.trim())continue;seen.add(text);
+   const range=document.createRange();range.selectNodeContents(text);
+   for(const r of range.getClientRects()){
+    if(!r.width||!r.height||r.height>64||r.width>Math.min(glass.W*.65,500))continue;
+    const x0=Math.max(0,Math.floor((r.left-origin.left-2)/cell)),x1=Math.min(cols-1,Math.ceil((r.right-origin.left+2)/cell));
+    const y0=Math.max(0,Math.floor((r.top-origin.top-2)/cell)),y1=Math.min(rows-1,Math.ceil((r.bottom-origin.top+2)/cell));
+    if(x1<x0||y1<y0)continue;
+    for(let y=y0;y<=y1;y++)glass.prot.fill(1,y*cols+x0,y*cols+x1+1);
+   }
+  }
+ }
+}
+
+export const stationCSS=`
+.shell>header,.shell>header:has(.aie-center[hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,230px) minmax(200px,1fr);grid-template-areas:'brand weather controls';gap:8px;align-items:center;min-height:84px;padding-bottom:8px;margin-bottom:8px;position:relative;z-index:auto}
+.shell>header>.aie-brand{grid-area:brand;min-width:0}.shell>header>.aie-center{grid-area:weather;justify-self:center;max-width:100%;margin:0}.shell>header>.system-controls{grid-area:controls;justify-self:end;align-self:start;min-width:0}
+.aie-brand .brandimg{width:54px;height:54px;flex:0 0 54px}.aie-brand .title{font-size:clamp(16px,2.1cqw,26px);overflow-wrap:normal;word-break:normal}.aie-brand .sub{font-size:10px}.aie-brand .eyebrow{font-size:9px;letter-spacing:.08em}.aie-brand .view-edition{font-size:8px;margin-top:2px}
+.aie-center{align-items:end;gap:4px}.aie-center button{min-width:0;justify-content:end;align-self:stretch}.aie-center button>span{hyphens:none!important;overflow-wrap:normal;word-break:normal;line-height:1.15;min-height:2.3em;max-height:2.3em;font-size:10px;display:flex;align-items:flex-start;justify-content:center;text-transform:none;letter-spacing:0}.aie-center .aie-primary>small{display:none}.aie-center .aie-primary img{width:66px;height:66px}.aie-center .aie-secondary img{width:44px;height:44px}.aie-center .aie-primary,.aie-center .aie-secondary{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;max-width:90px;padding:0 2px}
+.system-controls{position:relative;z-index:12}.system-compact{display:flex;align-items:center;justify-content:flex-end;gap:2px;min-height:44px}.system-gear-slot{flex:none}.system-gear-slot .diag-gear{width:42px;height:42px;min-width:42px;min-height:42px;border:0;background:none;box-shadow:none;padding:1px}.system-gear-slot .diag-gear img{display:block;width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 3px #000b)}
+.system-chevron{width:44px;height:44px;min-width:44px;border:0;background:none;padding:0;display:grid;place-items:center;position:relative;z-index:2}.system-chevron img{width:42px;height:42px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 5px #000c);transition:transform .42s cubic-bezier(.22,1,.36,1)}.system-controls[data-open=true] .system-chevron img{transform:rotate(180deg)}
+.system-mini{display:flex;align-items:center;min-width:0;max-width:150px}.system-mini .diag-header:not([hidden]){display:flex!important;min-width:0}.system-mini .diag-meters{gap:2px!important;display:flex!important;flex-wrap:nowrap!important}.system-mini .diag-button{width:46px;min-width:0;min-height:44px;padding:2px 0!important;display:flex;flex-direction:column;justify-content:center;border:0;background:none;box-shadow:none;color:#d9e3ed}.system-mini .diag-name{font-size:7px;line-height:9px;height:10px;justify-content:center;max-width:46px;overflow:hidden}.system-mini .diag-line{display:flex;gap:3px;justify-content:center;align-items:center;flex-wrap:wrap}.system-mini .diag-value{font-size:9px;line-height:10px}.system-mini .diag-meter{transform:scale(.5);transform-origin:center;flex:none;margin-inline:-6px}.system-mini .diag-sun{display:none}.system-controls[data-open=true] .system-mini{display:none}
+.system-drawer{position:absolute;right:88px;top:0;width:min(590px,calc(100cqw - 116px));max-width:calc(100vw - 120px);transform:translateX(24px);clip-path:inset(-15px -15px -30px 100%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .42s cubic-bezier(.22,1,.36,1),clip-path .42s cubic-bezier(.22,1,.36,1),opacity .24s ease,visibility 0s linear .42s;filter:drop-shadow(0 8px 14px #0009)}
+.system-controls[data-open=true] .system-drawer{transform:translateX(0);clip-path:inset(-15px -15px -30px -15px);opacity:1;visibility:visible;pointer-events:auto;transition:transform .42s cubic-bezier(.22,1,.36,1),clip-path .42s cubic-bezier(.22,1,.36,1),opacity .24s ease}
+.system-drawer>.effect-controls{display:grid!important;grid-template-columns:minmax(108px,1.3fr) repeat(3,minmax(64px,1fr))!important;gap:6px;min-width:0;width:100%!important;max-width:100%;padding:8px;margin:0;border:1px solid #c1cbd2b0;border-radius:12px;background:linear-gradient(145deg,#334450fa,#101a27fc 72%,#283a49fa);box-shadow:inset 0 1px 1px #f4f8ff70,inset 0 -1px 2px #0009;box-sizing:border-box;position:relative;z-index:12}
+.system-drawer .effect-controls>button{width:100%;min-width:0!important;min-height:38px;padding:5px!important;justify-content:center;white-space:nowrap;grid-column:auto}.system-drawer .status-row{grid-column:1/-1;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}.system-drawer [data-system-status]{margin-left:auto}.system-drawer .status-row>.effect-state{font-size:10px;white-space:normal;margin:0;flex:1 1 100%;text-align:left}.system-drawer .diag-header:not([hidden]){display:flex!important}.system-drawer .diag-meters{gap:9px;flex-wrap:nowrap!important}.system-drawer .status-row>.status{min-height:36px;font-size:11px}
+.system-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;grid-column:1/-1;margin:0;padding:7px 2px 1px;border-top:1px solid #c1cbd230;min-width:0}.system-tech>div{min-width:0}.system-tech dt{font-size:9px;color:#b1c6d6}.system-tech dd{margin:2px 0 0;font-size:10px;color:#e5d5ad;overflow-wrap:anywhere;line-height:1.25}
+.shell>.weather-sky{z-index:0}.shell>.glass-shine{z-index:4}.shell>.weather-glass{z-index:8}.shell>.overview,.shell>.detail{position:relative;z-index:auto}.overview[data-preset=one_pager] .sky-panel{z-index:auto!important}.overview .sky-panel .lunar-dock{z-index:10}.panel-header button,.skytitle button,.lunar-toggle,.period,.wind-history-head{position:relative;z-index:9}.menu{z-index:30}.system-chevron:focus-visible,.system-gear-slot button:focus-visible{outline:2px solid #e4ce95;outline-offset:1px;border-radius:6px}
+@container station (max-width:720px){.shell>header,.shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) minmax(152px,190px) minmax(164px,1fr)}.aie-brand{gap:4px}.aie-brand .brandimg{display:none}.aie-brand .eyebrow{font-size:8px}.aie-brand .title{font-size:17px}.aie-brand .sub{display:none}.system-mini .diag-button{width:30px}.system-mini .diag-name{max-width:30px;font-size:6px}.system-mini .diag-value{font-size:8px}.system-drawer{right:86px;width:calc(100cqw - 108px)}}
+@container station (max-width:570px){.shell>header,.shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand controls' 'weather weather';gap:5px;min-height:0}.shell>header>.aie-center{margin-top:0}.aie-brand .brandimg{display:none}.aie-brand .title{font-size:16px}.aie-brand .eyebrow{display:none}.system-drawer{right:44px;top:46px;width:calc(100cqw - 68px);max-width:calc(100vw - 80px)}.system-drawer>.effect-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}.system-tech{grid-template-columns:repeat(2,minmax(0,1fr))}.system-drawer .status-row{justify-content:center}.system-drawer .diag-meters{gap:4px}.system-mini .diag-button{width:28px}.aie-center .aie-primary img{width:58px;height:58px}.aie-center .aie-secondary img{width:40px;height:40px}}
+.overview[data-preset=one_pager][data-one-fit=true]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:var(--one-body);min-height:0;gap:7px}
+.overview[data-preset=one_pager][data-one-fit=true]>.grid{display:contents}.overview[data-preset=one_pager][data-one-fit=true]>.sky-panel{grid-column:span 2;min-height:0;justify-content:flex-start;padding:6px;gap:3px}.overview[data-preset=one_pager][data-one-fit=true] .grid>.panel{min-width:0;min-height:0;gap:3px;padding:6px;overflow:visible}
+.overview[data-preset=one_pager][data-one-fit=true] .grid .chart,.overview[data-preset=one_pager][data-one-fit=true][data-one-ultra=true] .grid>.panel .chart{height:auto;min-height:28px;flex:1 1 36px}.overview[data-preset=one_pager][data-one-fit=true] .grid .summary{flex:none}.overview[data-preset=one_pager][data-one-fit=true] .grid .value{font-size:clamp(24px,8cqw,38px);line-height:1.05}.overview[data-preset=one_pager][data-one-fit=true] .grid .panel-header{flex:none}
+.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skytitle{min-height:22px;flex:none}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skybody{flex:1;min-height:0;gap:3px}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skydata{min-height:30px;flex:none;gap:3px}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skymap{flex:1;min-height:0;gap:2px}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .skymap>svg{max-height:90px;min-height:40px;height:auto;flex:1;overflow:visible}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .sky-bottom{flex:none;padding:0;gap:2px}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .event-item{padding:2px}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .event-item>span{font-size:9px;line-height:1.1}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .event-item>b{font-size:11px;line-height:1.1}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .lunar-events .event-list{min-height:34px!important}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .lunar-toggle{min-height:36px}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .lunar-toggle img{width:32px;height:32px}.overview[data-preset=one_pager][data-one-fit=true] .sky-panel .lunar-dock{bottom:1px}
+.overview[data-preset=one_pager][data-one-fit=true] .wind-module .windbody[data-size]{grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:3px}.overview[data-preset=one_pager][data-one-fit=true] .wind-module .windread{min-width:0}.overview[data-preset=one_pager][data-one-fit=true] .wind-module .windread .label{font-size:9px}.overview[data-preset=one_pager][data-one-fit=true] .wind-module .windread .reading{font-size:var(--wind-fit,15px)}.overview[data-preset=one_pager][data-one-fit=true] .wind-module [data-beaufort]{font-size:9px}.overview[data-preset=one_pager][data-one-fit=true] .wind-module .wind-main{flex:none}
+.shell[data-local-light=dark] .ambient-sky{background:radial-gradient(ellipse at 50% 20%,#17283b80,transparent 70%),#060d18}
+@container oneinstrument (max-width:215px){
+ .overview[data-preset=one_pager][data-one-fit=true] .panel-header{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px;align-items:center}
+ .overview[data-preset=one_pager][data-one-fit=true] .instrument-heading{display:contents}
+ .overview[data-preset=one_pager][data-one-fit=true] .panel-header [data-icon-size-toggle]{grid-column:1;grid-row:1;justify-self:start}
+ .overview[data-preset=one_pager][data-one-fit=true] .panel-header [data-info]{grid-column:2;grid-row:1}
+ .overview[data-preset=one_pager][data-one-fit=true] .panel-header [data-open]{grid-column:1/-1;grid-row:2;justify-self:start;white-space:nowrap}
+ .overview[data-preset=one_pager][data-one-fit=true] .panel-header .name{white-space:nowrap;hyphens:none;overflow-wrap:normal;word-break:normal;font-size:12px}
+ .overview[data-preset=one_pager][data-one-fit=true] .windbody[data-size]{--fit-dial:54px;grid-template-columns:var(--fit-dial) minmax(0,1fr)}
+ .overview[data-preset=one_pager][data-one-fit=true] .windbody[data-size=compact]{--fit-dial:42px}
+ .overview[data-preset=one_pager][data-one-fit=true] .windbody[data-size=maximized]{--fit-dial:66px}
+ .overview[data-preset=one_pager][data-one-fit=true] .windbody .dial{width:var(--fit-dial);max-width:var(--fit-dial);min-width:0}
+}
+@media(prefers-reduced-motion:reduce){.system-drawer,.system-chevron img{transition:none!important}}
+`;

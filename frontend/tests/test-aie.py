@@ -1,24 +1,25 @@
 """Chromium integration tests on the actual self-contained demo; HA service calls are simulated."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_support import launch, control
 import sys
 p=Path(__file__).resolve().parents[1];out=Path(sys.argv[1]) if len(sys.argv)>1 else p/'previews';out.mkdir(exist_ok=True,parents=True)
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(viewport={'width':1366,'height':900},reduced_motion='reduce');page.set_default_timeout(12000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.evaluate("()=>{const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},configurable:true})}");page.set_content((p/'demo-standalone.html').read_text(),timeout=30000);page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-aie-open]')",timeout=15000)
+ b=launch(pw.chromium);page=b.new_page(viewport={'width':1366,'height':900},reduced_motion='reduce');page.set_default_timeout(12000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.evaluate("()=>{const store=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},configurable:true})}");page.set_content((p/'demo-standalone.html').read_text(encoding='utf-8'),timeout=30000);page.wait_for_function("window.demoCard && demoCard.shadowRoot.querySelector('[data-aie-open]')",timeout=15000)
  page.evaluate("document.querySelector('main').style.width='100%'")
  for w,h in [(1920,1080),(1366,900),(1024,768),(820,1180),(600,900),(390,844),(320,640)]:
   page.set_viewport_size({'width':w,'height':h});page.wait_for_timeout(200);assert page.locator('.aie-primary').inner_text().upper().startswith('NEBELVERDACHT'),page.locator('.aie-primary').inner_text();assert page.locator('[data-aie-open]').count()==3
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
   # Ensure the three header groups do not overlap; the wide layout is truly centered.
-  a=page.evaluate('''()=>{let q=s=>demoCard.shadowRoot.querySelector(s).getBoundingClientRect();return ['.aie-brand','.aie-center','.effect-controls','header'].map(s=>{let b=q(s);return [b.left,b.top,b.right,b.bottom,b.width]})}''');
+  a=page.evaluate('''()=>{let q=s=>demoCard.shadowRoot.querySelector(s).getBoundingClientRect();return ['.aie-brand','.aie-center','.system-controls','header'].map(s=>{let b=q(s);return [b.left,b.top,b.right,b.bottom,b.width]})}''');
   if w>=1366:assert abs((a[1][0]+a[1][2])/2-(a[3][0]+a[3][2])/2)<2 and a[0][2]<=a[1][0] and a[1][2]<=a[2][0],(w,a)
-  for name in ['.aie-center','.effect-controls']:
+  for name in ['.aie-center','.system-controls']:
    assert page.locator(name).is_visible()
   if w in (1366,820,390):page.locator('ha-card').screenshot(path=str(out/f'v2.1.0-{w}.png'),timeout=15000)
   print('responsive',w,flush=True)
  page.set_viewport_size({'width':1366,'height':900});page.evaluate('window.scrollTo(0,0)')
  for preset in ['master','one_pager','clean','climate','wind','rain','astronomy','ambient']:
-  page.evaluate(f"demoCard._setPreset('{preset}')");assert page.locator('.aie-primary').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert page.locator('[data-status]').inner_text()=='15/15 verfügbar';print('view',preset,flush=True)
+  page.evaluate(f"demoCard._setPreset('{preset}')");assert page.locator('.aie-primary').is_visible();assert page.locator('[data-diag-gear]').is_visible();assert control(page,'[data-status]').inner_text()=='15/15 verfügbar';print('view',preset,flush=True)
  page.evaluate("demoCard._setPreset('master')");page.locator('ha-card').screenshot(path=str(out/'v2.1.0-master.png'));page.evaluate("demoCard._setPreset('one_pager')")
  # Primary opens journal, secondary opens current detail.
  page.locator('.aie-primary').click();page.locator('.aie-journal-row').first.wait_for();assert page.locator('.aie-journal-row').count()>2;page.locator('[data-aie-hours="168"]').click();page.locator('.aie-journal-row').first.wait_for();assert page.locator('[data-aie-hours="168"]').get_attribute('aria-pressed')=='true';page.locator('.menu').screenshot(path=str(out/'v2.1.0-journal.png'));page.locator('[data-aie-tab=analysis]').click();assert page.get_by_text('Warum dieser Zustand?',exact=True).is_visible();page.locator('[data-close-menu]').click()
