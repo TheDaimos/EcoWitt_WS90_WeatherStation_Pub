@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — V1.3.7 DEV
+## Unreleased — V1.3.8 DEV
+- Four owner-selected premium instrument emblems and the original gold GewitterRadar info-i; normalize existing wind/rain emblem display sizes without replacing original assets.
+- Center period summaries with instrument-colored values; move technical explanations into information dialogs; retain visible missing-coverage warnings and HA entity access.
+- Wind direction beside speed, calm/unknown handling, Beaufort descriptions, consistent history unit.
+- Fully commented manufacturer-independent example YAML; personal YAML and sensor package only in private ZIP.
+- Local simulated browser and calculation regressions passed; no release or main merge.
+
+## V1.3.7 DEV
 - One-row responsive header controls and separate left solar / right lunar information.
 - Active lunar tile halo with illumination-dependent strength, no new-moon halo, independent configuration.
 - HA Moon phase integration with explicit calculated and moon_integration switches; preferred integration with automatic calculation fallback only if enabled.

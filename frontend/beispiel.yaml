@@ -1,68 +1,185 @@
+# =====================================================================
+# WEATHER STATION PREMIUM – V1.3.8 DEV
+# Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
+# =====================================================================
+# In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
+# HA entfernt ggf. Kommentare im Dashboard. Diese Datei als Referenz behalten.
+# Alle Entity-IDs unten sind Beispiele und müssen angepasst werden.
+# Nicht vorhandene optionale Entitäten auskommentiert lassen oder entfernen.
+# Bestehende Karten-Konfiguration vor Änderungen sichern.
+
+# Pflicht: Name des Custom-Card-Elements (nicht ändern).
 type: custom:weather-station-premium
+# Frei wählbare Überschrift und Untertitel.
+# Standard: Wetterstation / Lokale Wetterdaten.
 title: Wetterstation
-subtitle: Ecowitt WS90 · Garten
-wind_unit: km/h  # alternativ m/s
-show_diagnostics: false  # bei kabelgebundener WS90 zunächst ausblenden
+subtitle: Lokale Wetterdaten
+
+# Anzeigeeinheit für Windgeschwindigkeit, Böen und Historie:
+# km/h = Kilometer pro Stunde (Standard); m/s = Meter pro Sekunde.
+# Die Kompass-Farbschwellen werden immer in km/h konfiguriert.
+wind_unit: km/h
+
+# true = Spannungs-, Batterie- und Signalwerte in der Fußzeile anzeigen,
+# soweit entsprechende Entitäten konfiguriert sind.
+# false = stattdessen Hinweis auf lokale Daten / HA Recorder (Standard).
+show_diagnostics: false
+
+# Anfangszeitraum der Historie für alle Instrumente. Standard: today.
+# hour = letzte Stunde, 24h = letzte 24 Stunden, today = heute,
+# yesterday = gestern, 7d = letzte 7 Tage, month = laufender Monat,
+# year = laufendes Jahr. Tap schaltet weiter; Halten / Chevron öffnet Auswahl.
+history_default: today
+
+# Nur nach Prüfung des tatsächlichen Zählerverhaltens aktivieren!
+# cumulative = Originalsensor liefert kumulative Regenmenge in mm.
+# Fehlt die Option, wird der Originalsensor nur bei geeigneter State Class
+# total_increasing als Zähler akzeptiert. Keine Summierung von Einzelwerten.
+# rain_total erlaubt Langzeitstatistik über einen total_increasing-Sensor.
+# rain_mode: cumulative
+
+# =====================================================================
+# ENTITÄTEN – Zuordnung vorhandener HA-Sensoren
+# =====================================================================
+# entities ist erforderlich; einzelne Sensoren sind optional.
+# Kacheln werden abhängig von vorhandenen Zuordnungen aufgebaut.
+# Keine automatischen Schreibzugriffe auf HA-Konfiguration oder Sensoren.
 entities:
-  # weather: weather.home  # optional, echte Wetterzustände (Sonne/Nebel/klare Nacht)
-  # Alle Entity-IDs sind Beispiele! Durch tatsächliche IDs ersetzen.
+  # Temperatur: °C oder °F. Mit Taupunkt gleicher Einheit gemeinsamer Verlauf.
   temperature: sensor.ws90_temperatur
+  # Relative Luftfeuchtigkeit in %. Grundlage für absolute Feuchte.
   humidity: sensor.ws90_luftfeuchtigkeit
+  # Luftdruck: hPa / mbar bzw. Einheit der HA-Entität.
   pressure: sensor.ws90_druck
+  # Taupunkt: °C oder °F; Abstand zur Temperatur und Kondensationspotenzial.
   dew_point: sensor.ws90_taupunkt
+  # Windgeschwindigkeit und Böen. Unterstützte Einheiten:
+  # m/s, km/h, mph, kn, kt, knots, ft/s. Umrechnung gemäß wind_unit.
   wind_speed: sensor.ws90_geschwindigkeit
   wind_gust: sensor.ws90_geschwindigkeit_2
+  # Windrichtung in Grad (0=N, 90=O, 180=S, 270=W), Richtung aus der der Wind kommt.
   wind_direction: sensor.ws90_richtung
+  # Originaler Niederschlagszähler (mm); nur bei bestätigter Zählerart Summen.
   rain: sensor.ws90_niederschlagsmenge
+  # Optionaler Langzeit-Zähler: mm, State Class total_increasing.
+  # Package ecowitt_ws90_pkg.yaml separat in HA installieren, Entity-ID prüfen.
+  # rain_total: sensor.wetterstation_regenzaehler
+  # Binäre Regenerkennung: on = Niederschlag erkannt, off = trocken.
   rain_detected: binary_sensor.ws90_feuchte
+  # Beleuchtungsstärke in lx und dimensionsloser UV-Index.
   illuminance: sensor.ws90_beleuchtungsstarke
   uv_index: sensor.ws90_uv_index
-  # Optional, nur bei vorhandener Entität eintragen:
+  # Optionale Regenintensität (z. B. mm/h) und Solarstrahlung (z. B. W/m²).
   # rain_rate: sensor.ws90_regenintensitat
   # solar_radiation: sensor.ws90_solarstrahlung
+  # Optionale Diagnosewerte (Einheiten gemäß HA-Sensor).
   # voltage: sensor.ws90_spannung
   # battery: sensor.ws90_batterie
-  # rain_total: sensor.wetterstation_regenzaehler  # optional, kumulativer total_increasing-Zähler
-# Die WS90 Shelly Edition meldet laut Dokumentation/Community kumulierten Niederschlag.
-# Prüfen, ob diese konkrete Quell-Entität tatsächlich der kumulative mm-Zähler ist.
-# Für andere Geräte mit unbekannter Zählerart entfernen.
-# rain_mode: cumulative  # erst nach Prüfung aktivieren
-history_default: today  # hour, 24h, today, yesterday, 7d, month, year
+  # signal_strength: sensor.ws90_signalstarke
+  # Optional: HA-Wetterentität für atmosphärische Darstellung, z. B. Nebel.
+  # weather: weather.home
+
+# =====================================================================
+# KOMPASS – Darstellung und Mechanik
+# =====================================================================
 compass:
-  size: premium  # compact, premium, maximized
-  values_position: right  # right oder left
+  # Startgröße: compact = klein; premium = mittel (Standard);
+  # maximized = größtmöglich im verfügbaren Platz.
+  size: premium
+  # right = Windwerte rechts, left = Windwerte links neben dem Kompass.
+  values_position: right
+  # true = letzte Größe im lokalen Browser speichern (Standard).
+  # false = bei Neuaufbau immer die konfigurierte Startgröße nutzen.
   remember_size: true
-  tap_action: cycle_size  # history als Alternative
+  # cycle_size = Antippen wechselt die drei Größen (Standard).
+  # history = Antippen öffnet Windhistorie statt Größenwechsel.
+  tap_action: cycle_size
+  # true = originale Feder-Dämpfer-Mechanik (Standard).
+  # false = direkte Nadelbewegung; reduzierte Bewegung des OS wird respektiert.
   spring_needle: true
+  # true = Federprofil von Wind und Böen abhängig (Standard).
+  # false = festes ruhiges Federprofil; spring_needle wirkt weiterhin.
   dynamic_motion: true
-  color_source: wind_speed  # alternativ wind_gust
-  color_thresholds:        # stets km/h, unabhängig von wind_unit
+  # wind_speed = Farbe anhand Windgeschwindigkeit (Standard).
+  # wind_gust = Farbe anhand Böen.
+  color_source: wind_speed
+  # Grenzwerte in km/h, unabhängig von wind_unit; aufsteigend einstellen.
+  # Unter blue = Silber/Grau; ab blue = Blau; ab red = Rot; ab purple = Violett.
+  color_thresholds:
     blue: 20
     red: 62
     purple: 118
 
-# Optische Effekte, kein Nachweis echter Oberflächenkondensation oder Vereisung.
+# =====================================================================
+# WEATHER EFFECTS – Optische Simulationen auf Instrumentenglas
+# =====================================================================
+# Kein Nachweis realer Kondensation, Eisbildung oder Wetterwarnungen.
+# Kurzform weather_effects: false deaktiviert den Startzustand ebenfalls.
 weather_effects:
+  # true = Effekte initial an; zuletzt gespeicherter Browserzustand gilt.
+  # false = beim Neuaufbau zunächst aus; über Toolbar weiterhin umschaltbar.
   enabled: true
-  intensity: 0.8       # 0.15 bis 1.0
-  dew_threshold: 2     # Kelvin Taupunktabstand
-  brush_radius: 36     # Pixel
-  regrow_seconds: 90   # 0 = freigewischte Bereiche bleiben bis zum Wetterwechsel frei
+  # Intensität: 0.15 bis 1.0; Standard 0.8. Für Aus enabled: false verwenden.
+  intensity: 0.8
+  # Taupunktabstand in Kelvin für Kondensationssimulation, Standard 2.
+  dew_threshold: 2
+  # Wischradius in Pixeln: 15 bis 100; Standard 36.
+  brush_radius: 36
+  # Sekunden bis Tropfen / Beschlag nachwachsen; Standard 90.
+  # 0 = freigewischte Bereiche bleiben bis zum Moduswechsel frei.
+  regrow_seconds: 90
+
+# =====================================================================
+# ASTRONOMIE – Sonne, Mond, Quellen und Lunar Halo
+# =====================================================================
+# Standort und Zeitzone werden aus HA übernommen. Positionen und Beleuchtung
+# sind lokale Näherungsberechnungen, keine externen API-Abfragen.
+# astronomy: true  = Kurzform, Eigenberechnung ohne Moon-Integration.
+# astronomy: false = Astronomiekachel und Mondphasen deaktivieren.
 astronomy:
+  # true = Astronomie-Kachel zulassen (Standard, abhängig von Ansicht).
+  # false = Astronomie-Kachel ausblenden.
   enabled: true
+  # true = eigene Mondphasenberechnung erlauben (Standard).
+  # false = keine eigene Mondphasenberechnung als Datenquelle verwenden.
   calculated: true
+  # true = HA Moon als Datenquelle zulassen; false = ignorieren (Standard).
+  # calculated / moon_integration:
+  # true  / true  = Integration bevorzugt, Eigenberechnung als Fallback
+  # true  / false = nur Eigenberechnung
+  # false / true  = nur Integration; bei Ausfall keine aktive Phase
+  # false / false = keine Mondphasenanzeige, geometrische Daten bleiben.
   moon_integration: true
+  # Entity-ID der Moon-Integration, Standard sensor.moon_phase.
+  # Wenn die Integration nicht installiert ist, Fallback bei true/true.
   moon_entity: sensor.moon_phase
   moon_halo:
+    # true = aktiver Mondkachel-Halo, unabhängig von Weather Effects (Standard).
+    # false = Halo aus; die aktive Phase bleibt hervorgehoben.
     enabled: true
+    # 0.0 = kein Halo; 1.0 = maximale Intensität; Standard 0.7.
+    # Neumond bleibt ohne Halo; Vollmond maximale Stärke; sonst Beleuchtungsgrad.
     intensity: 0.7
 
+# =====================================================================
+# LAYOUT & ANSICHTEN
+# =====================================================================
 layout:
-  columns: auto  # auto, 1, 2 oder 3; bei schmaler Karte reduziert
-
-# View-System: Master, Clean, Climate, Wind, Rain, Astronomy, Ambient
+  # auto = abhängig von Kartenbreite (Standard); 1, 2 oder 3 = gewünschte
+  # Spaltenzahl, bei schmaler Karte automatisch reduziert.
+  columns: auto
 view:
+  # master = alle Instrumente; clean = kompakte Platinum-Ansicht;
+  # climate = Außenklima; wind = Windfokus; rain = Niederschlag;
+  # astronomy = Sonne/Mond und Licht; ambient = reduzierte Stimmungsansicht.
+  # Standard: master.
   preset: master
-  density: balanced  # compact, balanced, detailed
+  # compact = kompakter; balanced = ausgewogen (Standard);
+  # detailed = größere Diagramme. Wirkung abhängig von Ansicht.
+  density: balanced
+  # true = zuletzt gewählte Ansicht im Browser speichern (Standard).
+  # false = bei Neuaufbau immer preset anwenden.
   remember: true
-# storage_key: weather-garden  # eindeutig, wenn mehrere Karten dieselben Entitäten nutzen
+# Optional: eigener Schlüssel für lokal gespeicherte Ansichtseinstellungen,
+# damit Karten mit denselben Entitäten unterschiedliche Ansichten behalten.
+# storage_key: weather-garden

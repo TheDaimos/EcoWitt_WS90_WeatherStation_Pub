@@ -24,6 +24,6 @@ with sync_playwright() as pw:
     page.evaluate("demoCard._restoreCompassSize()")
     assert body.get_attribute('data-size')=='maximized'
     assert not errors,errors
-    page.evaluate("demoCard._setCompassSize('premium')");panel.screenshot(path='/mnt/data/wsp-v134-wind-premium.png');page.evaluate("demoCard._setCompassSize('maximized')");panel.screenshot(path='/mnt/data/wsp-v134-wind-maximized.png')
-    page.set_viewport_size({'width':390,'height':1000});page.wait_for_timeout(150);panel.screenshot(path='/mnt/data/wsp-v134-wind-mobile.png')
+    page.evaluate("demoCard._setCompassSize('premium')");panel.screenshot(path=str(p/'preview-compass-premium.png'));page.evaluate("demoCard._setCompassSize('maximized')");panel.screenshot(path=str(p/'preview-compass-maximized.png'))
+    page.set_viewport_size({'width':390,'height':1000});page.wait_for_timeout(150);panel.screenshot(path=str(p/'preview-compass-mobile.png'))
     print('Compass layout, stable DOM and animation, history, size restore passed');browser.close()

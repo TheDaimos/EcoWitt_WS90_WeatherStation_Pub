@@ -18,3 +18,8 @@
 - Test sparse compass updates at approximately eight-second intervals with unrelated HA state updates in between. Observe intermediate frames and settling; verify no animation restart or snap.
 - Include test commands/results, known limitations, source references and installable ZIP in each delivery. Keep demo values labeled simulated. Real HA/Companion app tests remain owner acceptance.
 - Do not publish private IDs, locations, credentials, private screenshots or unlicensed stock images. Verify artwork/code reuse rights before public distribution. Never mark a task done until its evidence is available.
+
+## Configuration documentation and private packages (V1.3.8 onward)
+- Every configurable option must be documented in the fully commented German `frontend/beispiel.yaml` in the same iteration, including true/false meaning, allowed values, units, defaults, dependencies and fallbacks. HA may strip YAML comments; the ZIP is the durable reference.
+- Each personal installation ZIP must contain a complete commented `ecowitt_ws90_card.yaml`, the applicable `ecowitt_ws90_pkg.yaml`, README and CHANGELOG. Keep personal entity IDs, locations and other private configuration out of the public repository. Preserve original user-provided artwork separately from optimized runtime assets, and review redistribution rights before a public release.
+- Instrument summaries use jointly centered inline label/value with an instrument-colored prominent value. Put technical explanations behind the gold info-i; preserve warnings and native HA entity access.
