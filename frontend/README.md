@@ -1,9 +1,18 @@
-# Weather Station Premium – V2.0.2 DEV
+# Weather Station Premium – V2.0.3 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V2.0.1 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.0.2` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V2.0.2 separat sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.0.3` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V2.0.3 DEV (2026-12-03)
+
+- One-Pager: Sonne und Mond Azimut/Höhe oben links/rechts, native SVG über die gesamte Modulinnenbreite. Leeren vertikalen Raum abhängig von den tatsächlichen Kurven beschnitten, ohne geometrische Verzerrung oder Abschneiden von Markern; weiche Alpha-Maske nur in den äußeren 15 % der Plotbreite, zentrale 70 % unverändert. Master-Kurven und -Anordnung bleiben unverändert. Mondphasen-Chevron mittig zwischen den Mondzeiten, Panel öffnet weiterhin ohne Layoutsprung.
+- Systemdiagnose im One-Pager rechts vor der Verfügbarkeit: Kondensator, Batterie und Empfang mit hochauflösenden metallischen Vektor-/CSS-Balken, echtem Sensorwert und Hover-Tooltip. Antippen öffnet metallisches Diagnosefenster mit Original-Schließen-X, aktuellem Status, letzter Aktualisierung, Minimum/Maximum/Durchschnitt und Recorder-Verlauf (24 h, 7 Tage, Monat, Jahr). Verfügbarkeit öffnet Entitätsliste; sie zeigt eine Momentaufnahme, keine erfundene Sammelzeitreihe. Fußzeile entfällt bei aktiver Diagnose; Versionsnummer dezent unten rechts.
+- Goldene Sonne ab 10.000 lx, aus unter 5.000 lx (konfigurierbar), stärkerer Halo bei mindestens 0,02 V Spannungsanstieg über fünf Minuten Live-Beobachtung. Nur eine explizit zugeordnete Solar-Ladestatus-Entität kann eine Ladung bestätigen; kein Rückschluss auf Batterie/Netz. Fehlende Messwerte und nicht kalibrierte Balkenskalen werden ausdrücklich angezeigt. `%` für Batterie und dBm-Anzeigeskala für Empfang; andere Skalen und Warnschwellen optional, keine gerätespezifischen Annahmen.
+- Icongrößenfeedback in gemeinsamer Karten-Overlay-Ebene statt im abgeschnittenen Kachelcontainer. Position an den äußeren Kartenrand angepasst; vier Stufen und lokale Speicherung unverändert.
+- Neue optionale Gruppe `diagnostics` in beiden vollständig kommentierten Karten-YAML-Dateien. Die persönliche Zuordnung aller vorhandenen Entitäten bleibt erhalten. Bei `show_diagnostics: true` werden die bereits zugeordneten Sensoren automatisch genutzt; es sind keine weiteren Helfer notwendig. Die bisherige YAML bleibt ohne Ergänzung gültig.
+- `demo-standalone.html` startet im One-Pager, enthält simulierte 15 Messentitäten, Wetter-/Wind-/Licht-Testschaltflächen, Ansichtswahl und bedienbare Diagnosefenster. Sie ist eine lokale Demo ohne Verbindung zur persönlichen HA-Installation. `diagnostics.js` ist ein neues Pflichtmodul; zusammen mit allen bestehenden JS und `assets/` kopieren. Keine alten Installationsarchive im ZIP. V2.0.2 bleibt separat unverändert.
 
 ## Änderungen V2.0.2 DEV (2026-12-03)
 

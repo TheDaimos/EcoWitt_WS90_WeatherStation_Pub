@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.0.3 DEV — 2026-12-03
+
+- Full-width undistorted One-Pager astronomy with 15% edge fades; upper azimuth readings and centered lunar overlay control.
+- Metallic header diagnostics and Recorder history dialogs; Lux hysteresis, voltage trend evidence and optional explicit solar charging state.
+- Shared overlay fixes clipped icon-size feedback. Commented YAML, private single-version ZIP, standalone demo and documented browser checks. See docs/V2.0.3.md. Owner real-device acceptance pending.
+
 ## Unreleased — V2.0.2 DEV
 - Four synchronized responsive instrument-icon sizes, with a shared One-Pager compact scale.
 - Separate icon and title actions, animated size feedback, optional local preference and YAML defaults.

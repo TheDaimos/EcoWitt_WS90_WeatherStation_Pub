@@ -30,3 +30,8 @@
 
 ## V2.0.2 icon interaction
 - All instrument emblems share a single selected size. Preserve four distinct steps even in tight One-Pager layouts. Keep details available through separate heading/chart controls; do not resize the compass, info, close or chevron artwork. Preserve original image files and support reduced motion.
+
+## V2.0.3 delivery and diagnostics standard
+- Each private install ZIP contains only the current version; preserve rollback versions separately, with hashes. Include the interactive standalone HTML demo, actual-browser previews, commented YAML and test report in each delivery.
+- One-Pager astronomy should use its full inner width without stretching. Preserve marker visibility, crop only unused whitespace, and allow ordinary vertical scroll when required. Lunar overlay must not change card/page height.
+- Show solar lighting and voltage trend only as evidence; never infer or assert a power source from lux alone. Explicit solar charging status is required for confirmation. Uncalibrated bars must not invent a charge percentage or health threshold. Keep diagnostic status updates scoped; avoid clipping icon feedback in instrument tiles.

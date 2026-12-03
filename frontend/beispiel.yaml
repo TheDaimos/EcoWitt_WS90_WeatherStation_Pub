@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.0.2 DEV
+# WEATHER STATION PREMIUM – V2.0.3 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -20,10 +20,46 @@ subtitle: Lokale Wetterdaten
 # Die Kompass-Farbschwellen werden immer in km/h konfiguriert.
 wind_unit: km/h
 
-# true = Spannungs-, Batterie- und Signalwerte in der Fußzeile anzeigen,
-# soweit entsprechende Entitäten konfiguriert sind.
-# false = stattdessen Hinweis auf lokale Daten / HA Recorder (Standard).
+# true = Diagnosewerte anzeigen, soweit die Entitäten zugeordnet sind.
+# Im One-Pager rechts oben, antippbar; in anderen Ansichten wie bisher unten.
+# false = Hinweis auf lokale Daten / HA Recorder (Standard).
 show_diagnostics: false
+
+# Systemdiagnose / Solar-Indikator. Diese gesamte Gruppe ist optional.
+# Die Sonne ist ohne explizite Ladestatus-Entität ein Helligkeits-/Ladeindiz,
+# KEIN Nachweis für Solar-, Netz- oder Batteriebetrieb. Keine Schreibzugriffe.
+diagnostics:
+  # true = Sonnenindikator verwenden (Standard), false = ausblenden.
+  solar_indicator: true
+  # Lux-Hysterese: ab 10000 lx ein, unter 5000 lx aus (Standardwerte).
+  # Positive Zahlen in lx, Ausschaltwert <= Einschaltwert. Nur lx-Sensoren.
+  # Werte sind Anzeigeschwellen und keine WS90-Ladespezifikation.
+  solar_lux_on: 10000
+  solar_lux_off: 5000
+  # Live-Spannungstrend: Zeitraum in Minuten, Standard 5; positiv.
+  # Erst nach ausreichender Beobachtung im geöffneten Dashboard verfügbar.
+  # Ein Anstieg um mindestens 0.02 V in diesem Zeitraum plus Helligkeit
+  # lässt die Sonne leuchten; gilt nur als plausibles Ladeindiz.
+  solar_trend_minutes: 5
+  solar_trend_delta_v: 0.02
+  # Optional: exakte Solar-Ladestatus-Binärentität; on = bestätigt, off = aus.
+  # Nur eine Entität zuordnen, die WIRKLICH Solaraufladung meldet.
+  # solar_charging_entity: binary_sensor.ws90_solar_charging
+  # Balkenskalen [Minimum, Maximum] in der tatsächlichen Sensor-Einheit.
+  # Spannungs- und nichtprozentuale Batterie-Skalen standardmäßig unkalibriert.
+  # Nach Prüfung der Hardware/Einheit bei Bedarf aktivieren und anpassen.
+  # voltage_range: [0, 5]      # BEISPIEL für V, kein Hardware-Grenzwert
+  # battery_range: [0, 3.3]   # BEISPIEL für V, nur bei Batterie-Spannung
+  # Batterie in % nutzt automatisch [0, 100]. Empfang in dBm nutzt
+  # standardmäßig [-100, -40] als reine visuelle Skala, keine Qualitätsgarantie.
+  # Andere Empfangseinheiten benötigen eine passende explizite Skala.
+  # signal_range: [-100, -40]
+  # Optional: Warnschwellen je Entität in ihrer tatsächlichen Einheit.
+  # Ohne Vorgabe kein erfundenes Urteil über den Gerätezustand.
+  # warning_below:
+  #   voltage: 2.5             # BEISPIEL, nur nach Hardwareprüfung setzen
+  #   battery: 20              # BEISPIEL für %
+  #   signal_strength: -90     # BEISPIEL für dBm
 
 # Anfangszeitraum der Historie für alle Instrumente. Standard: today.
 # hour = letzte Stunde, 24h = letzte 24 Stunden, today = heute,
