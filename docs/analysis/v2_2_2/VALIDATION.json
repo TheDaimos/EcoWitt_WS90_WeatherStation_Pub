@@ -1,0 +1,39 @@
+{
+  "version": "2.2.2 DEV",
+  "scope": "Anonymized migration snapshots plus actual Jinja; simulated HA state facade",
+  "tests": [
+    {
+      "test": "Anonymized old/new YAML/Jinja; 24 template identities, 10 raw mappings, 36 helper keys and original rain counter",
+      "passed": true
+    },
+    {
+      "test": "Anonymized mappings execute complete test-aie-heartbeat.py",
+      "passed": true
+    },
+    {
+      "test": "Anonymized mappings execute complete test-aie-pkg.py",
+      "passed": true
+    },
+    {
+      "test": "Original device-prefix scan: RSSI/additional sensors, unchanged binary reports, unrelated/restored/unavailable/future rejection",
+      "passed": true
+    },
+    {
+      "test": "Upgrade initialization retains restored 90/450 thresholds before marker exists; unavailable fallback 120/300; no restart reset",
+      "passed": true
+    },
+    {
+      "test": "Three legacy dashboard diagnostic attribute names remain available",
+      "passed": true
+    },
+    {
+      "test": "All other V2.2.2 template logic identical after source mapping and retained identities",
+      "passed": true
+    }
+  ],
+  "real_HA_iPad_acceptance": "pending",
+  "snapshot_sha256": {
+    "ecowitt_ws90_pkg_v2_1_1_anonymisiert.yaml": "765b93709eeba97516048e1594f7b2bd64e4a1585a7d8a1be00482910374b745",
+    "ecowitt_ws90_pkg_v2_2_2_anonymisiert.yaml": "ef70f2d34a2c1c80a4aeae9bcebce049a85e372498536ff38e1eef632b0ff2a1"
+  }
+}
