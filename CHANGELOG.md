@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.1.0 DEV — 2026-12-03
+
+- Restore the delivered V2.1.0 AIE runtime source snapshot: local HA template package, weather states, history journal, icon settings and 38 runtime artwork variants.
+- Public example configuration only; exact private install ZIP retained separately. Golden Masters untouched. Local simulated tests documented in frontend/TESTS.md.
+
+
 ## V2.0.3 DEV — 2026-12-03
 
 - Full-width undistorted One-Pager astronomy with 15% edge fades; upper azimuth readings and centered lunar overlay control.

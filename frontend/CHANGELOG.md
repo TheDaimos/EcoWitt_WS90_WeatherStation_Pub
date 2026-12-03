@@ -1,0 +1,77 @@
+# Changelog – Weather Station Premium
+
+## V2.1.0 DEV – 2026-12-03
+- Serverseitige AIE, Messfenster, Qualität, 29 Zustandskandidaten, mittiger Wetterstatus, Wetterjournal, Einstellungsmenü, Icon-Wahl, intelligente Effekte.
+- 38 neue Runtime-Assets (512 px), Golden-Master-Originale separat, SHA-256-Manifest. PKG-/Zustandsdokumentation und neue Tests.
+- V2.0.8 als separate Rückfallversion. Reale HA- und Safari-Abnahme ausstehend.
+
+## V2.0.8 DEV
+
+- Untere Sonnen- und Mond-Zierlinie vertikal gespiegelt; obere Linie, Farben und Transparenz unverändert.
+
+## V2.0.6 DEV
+
+- Kompakte Header-Schaltflächen unabhängig von Diagnosebreite; grazile V2.0.4-Trenner.
+- Premium-Dialogtitel, goldene Tastaturfokus-Markierung statt blauem Ring, Dialog-Autofokus.
+- Kondensator-Hinweis entfernt; Messlogik unverändert.
+
+## V2.0.5 DEV – 2026-12-03
+
+- Gemeinsamer Diagnoseheader für alle acht Ansichten, Premium-Zahnrad als vorbereitete Schaltfläche, zwei auslaufende Platinsilber-Trennlinien.
+- Verfügbarkeitsliste als responsive Tabelle mit Entity-ID-Kopierfunktion, visuellem Feedback und gezielten Live-Updates.
+- V2.0.3 separat als Rückfallstand; keine älteren Installationsarchive im ZIP.
+
+## V2.0.3 DEV – 2026-12-03
+
+- One-Pager: breite Sonne/Mond-Kurven mit 15-%-Rand-Fade, Azimut oben und Mondphasen-Chevron zwischen den Mondzeiten.
+- Metallische Header-Diagnose, Recorder-Verläufe und Verfügbarkeitsliste; Lux-Hysterese und Spannungsindiz mit optionaler bestätigender Solarstatus-Entität.
+- Kachelübergreifendes Icongrößenfeedback; kommentierte YAML und interaktive Standalone-Demo.
+- Separate Rückfallversion V2.0.2; keine vorherigen ZIPs im aktuellen Paket.
+
+## V2.0.2 DEV – 2026-12-03
+
+- Vier gemeinsame Größenstufen, responsiv und im One-Pager begrenzt.
+- Getrennte Icon- und Titelbedienung, Soft-Fade, Speicherung und YAML.
+
+## V2.0.1 DEV – 2026-12-03
+- Statische Toolbar, metallische dynamische Windrichtung und Beaufort-Schrift; Windstill nur einmal.
+- Originales Premium-Schließen-X und korrigierte Regenassistent-Prüfergebnisse bei HA-Updates.
+- Adaptiver One-Pager mit 1–4 Spalten nach Breite/Höhe, kompakten Verläufen, Detailnavigation und Scroll-Fallback.
+- Mondphasen-Slide-Up mit 512px-Original-Chevron, GR-Drehtransition, Lunar Halo, lokalem Zustand und ohne Layout-Höhenänderung.
+- Kommentierte One-Pager-YAML, Originalgrafiken privat; Sensor-Package unverändert. V2.0.0 Rückfallversion.
+
+## V2.0.0 DEV – 2026-12-03
+- Hybrid-Typografie Option C: goldene Serifentitel, weiter Zeichenabstand, Platin-Toolbar-Schrift.
+- Original-GR-Goldrahmen der Ortssuche, zusätzliche Reflexionen und tief gestaffelte blaue Aktivfüllung.
+- Außenklima-Historie mit Feuchte und Taupunkt auf separaten Skalen, auch im Digital- und Spektrummodus; separate Durchschnittswerte.
+- Gemeinsamer Chart-Stil: Halo, Farbverläufe zwischen Kurven bzw. unter Einzelkurven; Lücken bleiben offen. Regenbalken mit Materialverlauf und Halo; Astronomie mit dezentem Linienglanz.
+- Keine neue YAML-Option; persönliche Konfiguration und Package unverändert; V1.3.9 Rückfallversion. Lokale Tests und visuelle Kontrolle bestanden; Realabnahme offen.
+
+## V1.3.9 DEV – 2026-12-03
+- Status rechts unter Effektestatus, einzeilige Toolbar.
+- Windgeschwindigkeit ohne Umbruch; Größenfeedback mit sanftem Fade und Skalierung.
+- Mengenangaben im bzw. oberhalb der Niederschlagsbalken, Nullwerte und zu schmale Balken ohne Label.
+- Kompakte Astronomy InfoZone mit originalen GR-Gold-/PRO-Blau-Metalllinien, Ereignisstatus und goldenem Info-i statt technischer Fußzeile.
+- Vollständig kommentierte YAML-Dateien, Originalassets und unverändertes Sensor-Package; V1.3.8 Rückfallversion.
+
+## V1.3.8 DEV – 2026-12-03
+- Vier neue Premium-Instrumenten-Icons und goldenes Info-i.
+- Sichtbare Emblemgrößen vereinheitlicht, Wind-/Regen-Originale erhalten.
+- Zeitraumstatistiken zentriert, technische Erläuterungen in Info-Dialoge verlagert.
+- Windgeschwindigkeit mit Himmelsrichtung, Gradzahl, Windstille, Beaufort-Bezeichnung.
+- Vollständig kommentierte generische und persönliche Karten-YAML, unverändertes Sensor-Package.
+- V1.3.7 als unveränderte Rückfallversion.
+
+## V1.3.7 DEV
+- Einzeilige Toolbar, Sonne links / Mond rechts, Lunar Halo und Moon-Integration mit Fallback.
+
+## V1.3.6 DEV
+- Größere Premium-Icons, acht Mondphasen und aktive Phase.
+
+## V1.3.5 DEV
+- Niederschlagsassistent und Sensor-Package.
+
+## V1.3.4 DEV
+- Sieben Ansichten, responsive Windansicht, Astronomie und Wettereffekte.
+
+Weitere historische Änderungen und Installationshinweise: README.md.

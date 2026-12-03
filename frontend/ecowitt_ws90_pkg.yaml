@@ -1,22 +1,476 @@
-# Ecowitt WS90 Shelly Edition / BTHome
-# Home Assistant Package – Niederschlags-Langzeitstatistik
-# Nur für einen fortlaufenden, kumulativen Niederschlagszähler verwenden.
-# Bei einem Zähler-Reset interpretiert total_increasing den neuen Wert
-# als Beginn eines neuen Zählerzyklus.
-# Die Originalentität bleibt unverändert.
-
+# Weather Station Premium · V2.1.0 DEV / Atmospheric Intelligence Engine
+# Beispiel-WS90-Entitäten – vor Installation anpassen. Installationsanleitung: AIE-PKG.md.
+# Bestehendes Package ersetzen, nicht parallel installieren. Original-Regenzähler bleibt erhalten.
+# Einheit und Aktualität werden geprüft. Keine Wetter-API, keine bestätigte Sichtweite oder Niederschlagsphase.
+# Quelle in den beiden Messfenstern anpassen, falls andere Entity-IDs verwendet werden.
+# AIE standardmäßig aktiv (Pause-Schalter aus); Normal-Schwellenwerte werden ohne Initialwerte abgeleitet.
+# Helfer behalten Einstellungen nach HA-Neustart. Recorder: Kurz-/Druckfenster bei Bedarf ausschließen.
 template:
-  - sensor:
-      - name: Wetterstation Regenzaehler
-        unique_id: weather_station_premium_rain_total
-        device_class: precipitation
-        state_class: total_increasing
-        unit_of_measurement: "mm"
-        icon: mdi:weather-pouring
-        availability: >-
-          {% set entity = 'sensor.ws90_niederschlagsmenge' %}
-          {{ is_number(states(entity))
-             and state_attr(entity, 'unit_of_measurement') == 'mm'
-             and states(entity) | float(0) >= 0 }}
-        state: >-
-          {{ states('sensor.ws90_niederschlagsmenge') | float(none) }}
+- sensor:
+  - name: Wetterstation Regenzaehler
+    unique_id: weather_station_premium_rain_total
+    device_class: precipitation
+    state_class: total_increasing
+    unit_of_measurement: mm
+    icon: mdi:weather-pouring
+    availability: "{% set entity = 'sensor.ws90_niederschlagsmenge' %} {{ is_number(states(entity))\n   and state_attr(entity,\
+      \ 'unit_of_measurement') == 'mm'\n   and states(entity) | float(0) >= 0 }}"
+    state: '{{ states(''sensor.ws90_niederschlagsmenge'') | float(none) }}'
+- sensor:
+  - name: Wetterstation AIE Parameter
+    unique_id: wsp_aie_parameters
+    default_entity_id: sensor.wetterstation_aie_parameter
+    state: |-
+      {{ states('input_select.wsp_aie_sensitivity') if states('input_select.wsp_aie_sensitivity') in ['Gering','Normal','Hoch'] else 'Normal' }}
+    attributes:
+      werte: |-
+        {% set preset = states('input_select.wsp_aie_sensitivity') %}
+        {% set overrides = states('input_text.wsp_aie_parameters') | from_json(default={}) %}
+        {% set overrides = overrides if overrides is mapping else {} %}
+        {% set ns = namespace(p={}) %}
+        {% set specs = {'rh': [97, 95, 93, 85, 100], 'td': [0.7, 1, 1.5, 0.1, 4], 'wind': [3, 5, 8, 1, 15], 'hold': [20, 10, 5, 5, 30], 'light_low': [0.2, 0.25, 0.3, 0.05, 0.6], 'light_high': [0.8, 0.65, 0.55, 0.4, 1.2], 'ice': [1, 2, 3, 0, 5], 'fresh': [5, 10, 15, 2, 30], 'rain_mod': [2.5, 2.5, 2.5, 0.5, 8], 'rain_high': [10, 10, 10, 3, 30], 'heat': [30, 30, 30, 25, 40]} %}
+        {% for k,v in specs.items() %}
+          {% set fallback = v[0] if preset=='Gering' else v[2] if preset=='Hoch' else v[1] %}
+          {% set raw = overrides.get(k,fallback) %}
+          {% set n = raw | float(fallback) if is_number(raw) else fallback %}
+          {% set n = [[n,v[3]]|max,v[4]]|min %}
+          {% set ns.p = dict(ns.p, **{k:n}) %}
+        {% endfor %}
+        {% set ns.p = dict(ns.p, light_high=[ns.p.light_high,ns.p.light_low+0.1]|max, rain_high=[ns.p.rain_high,ns.p.rain_mod+0.5]|max) %}
+        {{ ns.p }}
+- triggers:
+  - trigger: time_pattern
+    minutes: /1
+  sensor:
+  - name: Wetterstation AIE Kurzfenster
+    unique_id: wsp_aie_short_buffer
+    default_entity_id: sensor.wetterstation_aie_kurzfenster
+    state: |-
+      {{ as_timestamp(now())|int }}
+    attributes:
+      samples: |-
+        {% set specs = {'t': ('sensor.ws90_temperatur', 'temp', -60, 70), 'rh': ('sensor.ws90_luftfeuchtigkeit', 'pct', 0, 100), 'd': ('sensor.ws90_taupunkt', 'temp', -90, 70), 'w': ('sensor.ws90_geschwindigkeit', 'wind', 0, 300), 'g': ('sensor.ws90_geschwindigkeit_2', 'wind', 0, 350), 'r': ('sensor.ws90_niederschlagsmenge', 'rain', 0, 10000000), 'lx': ('sensor.ws90_beleuchtungsstarke', 'lux', 0, 400000), 'p': ('sensor.ws90_druck', 'pressure', 300, 1200), 'uv': ('sensor.ws90_uv_index', 'uv', 0, 30), 'wet': ('binary_sensor.ws90_feuchte', 'binary', 0, 1)} %}
+        {% set params = state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+        {% set now_s = as_timestamp(now()) | int %}
+        {% set ns = namespace(v={}) %}
+        {% for k, spec in specs.items() %}
+          {% set id = spec[0] %}{% set kind = spec[1] %}{% set obj = states[id] %}
+          {% set value = states(id) %}{% set unit = state_attr(id,'unit_of_measurement') %}
+          {% set age = now_s - as_timestamp(obj.last_reported | default(obj.last_updated),0) if obj is not none else 999999 %}
+          {% set x = none %}
+          {% if -1 <= age <= (params.get('fresh',10)|float(10)*60) %}
+            {% if kind=='binary' and value in ['on','off'] %}{% set x = 1 if value=='on' else 0 %}
+            {% elif is_number(value) %}
+              {% set n = value|float %}
+              {% if kind=='temp' %}{% set x=n if unit=='°C' else (n-32)*5/9 if unit=='°F' else none %}
+              {% elif kind=='wind' %}{% set x=n*3.6 if unit=='m/s' else n if unit=='km/h' else n*1.609344 if unit=='mph' else n*1.852 if unit in ['kn','kt','knots'] else none %}
+              {% elif kind=='pressure' %}{% set x=n if unit in ['hPa','mbar'] else n/100 if unit=='Pa' else none %}
+              {% elif kind=='pct' and unit=='%' or kind=='rain' and unit=='mm' or kind=='lux' and unit=='lx' or kind=='uv' %}{% set x=n %}{% endif %}
+            {% endif %}
+          {% endif %}
+          {% if x is not none and not spec[2]<=x<=spec[3] %}{% set x=none %}{% endif %}
+          {% set ns.v = dict(ns.v, **{k:x|round(4) if x is not none else none}) %}
+        {% endfor %}
+        {% set elev=state_attr('sun.sun','elevation') %}
+        {% set ns.v=dict(ns.v, ts=now_s, sun=elev|float if is_number(elev) else none) %}
+        {% set old = this.attributes.samples | default([], true) if this is not none and this.attributes is defined else [] %}
+        {% set out = namespace(rows=[]) %}
+        {% for row in old if row is sequence and row|length==12 and row[0] is number and now_s-3660<=row[0]<now_s-30 %}
+          {% set out.rows=out.rows+[row] %}
+        {% endfor %}
+        {{ (out.rows+[[now_s,ns.v.t,ns.v.rh,ns.v.d,ns.v.w,ns.v.g,ns.v.r,ns.v.lx,ns.v.wet,ns.v.sun,ns.v.p,ns.v.uv]])[-62:] }}
+      quelle: |-
+        {{ 'WS90 · 1-Minuten-Stichprobe' }}
+- triggers:
+  - trigger: time_pattern
+    minutes: /5
+  sensor:
+  - name: Wetterstation AIE Druckfenster
+    unique_id: wsp_aie_pressure_buffer
+    default_entity_id: sensor.wetterstation_aie_druckfenster
+    state: |-
+      {{ as_timestamp(now())|int }}
+    attributes:
+      samples: |-
+        {% set specs = {'t': ('sensor.ws90_temperatur', 'temp', -60, 70), 'rh': ('sensor.ws90_luftfeuchtigkeit', 'pct', 0, 100), 'd': ('sensor.ws90_taupunkt', 'temp', -90, 70), 'w': ('sensor.ws90_geschwindigkeit', 'wind', 0, 300), 'g': ('sensor.ws90_geschwindigkeit_2', 'wind', 0, 350), 'r': ('sensor.ws90_niederschlagsmenge', 'rain', 0, 10000000), 'lx': ('sensor.ws90_beleuchtungsstarke', 'lux', 0, 400000), 'p': ('sensor.ws90_druck', 'pressure', 300, 1200), 'uv': ('sensor.ws90_uv_index', 'uv', 0, 30), 'wet': ('binary_sensor.ws90_feuchte', 'binary', 0, 1)} %}
+        {% set params = state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+        {% set now_s = as_timestamp(now()) | int %}
+        {% set ns = namespace(v={}) %}
+        {% for k, spec in specs.items() %}
+          {% set id = spec[0] %}{% set kind = spec[1] %}{% set obj = states[id] %}
+          {% set value = states(id) %}{% set unit = state_attr(id,'unit_of_measurement') %}
+          {% set age = now_s - as_timestamp(obj.last_reported | default(obj.last_updated),0) if obj is not none else 999999 %}
+          {% set x = none %}
+          {% if -1 <= age <= (params.get('fresh',10)|float(10)*60) %}
+            {% if kind=='binary' and value in ['on','off'] %}{% set x = 1 if value=='on' else 0 %}
+            {% elif is_number(value) %}
+              {% set n = value|float %}
+              {% if kind=='temp' %}{% set x=n if unit=='°C' else (n-32)*5/9 if unit=='°F' else none %}
+              {% elif kind=='wind' %}{% set x=n*3.6 if unit=='m/s' else n if unit=='km/h' else n*1.609344 if unit=='mph' else n*1.852 if unit in ['kn','kt','knots'] else none %}
+              {% elif kind=='pressure' %}{% set x=n if unit in ['hPa','mbar'] else n/100 if unit=='Pa' else none %}
+              {% elif kind=='pct' and unit=='%' or kind=='rain' and unit=='mm' or kind=='lux' and unit=='lx' or kind=='uv' %}{% set x=n %}{% endif %}
+            {% endif %}
+          {% endif %}
+          {% if x is not none and not spec[2]<=x<=spec[3] %}{% set x=none %}{% endif %}
+          {% set ns.v = dict(ns.v, **{k:x|round(4) if x is not none else none}) %}
+        {% endfor %}
+        {% set elev=state_attr('sun.sun','elevation') %}
+        {% set ns.v=dict(ns.v, ts=now_s, sun=elev|float if is_number(elev) else none) %}
+        {% set old=this.attributes.samples|default([],true) if this is not none and this.attributes is defined else [] %}
+        {% set out=namespace(rows=[]) %}
+        {% for row in old if row is sequence and row|length==2 and row[0] is number and now_s-11100<=row[0]<now_s-30 %}{% set out.rows=out.rows+[row] %}{% endfor %}
+        {{ (out.rows+[[now_s,ns.v.p]])[-38:] }}
+- sensor:
+  - name: Wetterstation AIE Merkmale
+    unique_id: wsp_aie_features
+    default_entity_id: sensor.wetterstation_aie_merkmale
+    state: |-
+      {{ 'aktuell' if is_number(states('sensor.wetterstation_aie_kurzfenster')) and 0<=as_timestamp(now())-states('sensor.wetterstation_aie_kurzfenster')|float(0)<=120 else 'wartet' }}
+    attributes:
+      werte: |-
+        {% set now_s=as_timestamp(now())|int %}
+        {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+        {% set rows=state_attr('sensor.wetterstation_aie_kurzfenster','samples') or [] %}
+        {% set pr=state_attr('sensor.wetterstation_aie_druckfenster','samples') or [] %}
+        {% set x=rows[-1] if rows and 0<=now_s-rows[-1][0]<=120 else [now_s,none,none,none,none,none,none,none,none,none,none,none] %}
+        {% set ts=x[0] %}
+        {% set f=namespace(v={'temperature':x[1],'humidity':x[2],'dew_point':x[3],'wind_now':x[4],'gust_now':x[5],'rain_counter':x[6],'lux':x[7],'wet':x[8],'sun_elevation':x[9],'pressure':x[10],'uv':x[11]}) %}
+        {% set t=x[1] %}{% set rh=x[2] %}{% set d=x[3] %}
+        {% set delta=([t-d,0]|max)|round(2) if t is not none and d is not none and d<=t+0.5 else none %}
+        {% set tw=none %}
+        {% if t is not none and rh is not none and -20<=t<=50 and 5<=rh<=99 %}
+          {% set tw=(t*atan(0.151977*sqrt(rh+8.313659))+atan(t+rh)-atan(rh-1.676331)+0.00391838*rh**1.5*atan(0.023101*rh)-4.686035)|round(1) %}
+        {% elif t is not none and rh==100 %}{% set tw=t %}{% endif %}
+        {% set f.v=dict(f.v, dew_delta=delta, wet_bulb=tw) %}
+        {# A window requires end-to-end coverage and no invalid sample, with a bounded gap. #}
+        {% for key,idx,span,kind in [('rain5',6,300,'rain'),('rain15',6,900,'rain'),('wind10',4,600,'mean'),('gust10',5,600,'max'),('temp60',1,3600,'diff'),('light15',7,900,'light'),('pressure180',1,10800,'pressure')] %}
+          {% set source=pr if kind=='pressure' else rows %}
+          {% set maxgap=420 if kind=='pressure' else 100 %}
+          {% set end=source[-1][0] if source else 0 %}
+          {% set ns=namespace(data=[],prev=none,prev_t=none,ok=true) %}
+          {% for row in source if end-span-10<=row[0]<=end %}
+            {% set val=row[idx] %}
+            {% if kind=='light' %}
+              {% set val=val/(120000*sin(row[9]*pi/180)) if val is not none and row[9] is not none and row[9]>10 else none %}
+            {% endif %}
+            {% if val is none or (ns.prev_t is not none and row[0]-ns.prev_t>maxgap) or (kind=='rain' and ns.prev is not none and val is not none and val<ns.prev-0.00001) %}{% set ns.ok=false %}{% endif %}
+            {% if val is not none %}{% set ns.data=ns.data+[[row[0],val]] %}{% endif %}
+            {% set ns.prev=val %}{% set ns.prev_t=row[0] %}
+          {% endfor %}
+          {% set result=none %}
+          {% if ns.ok and ns.data|length>=2 and 0<=now_s-end<=maxgap and ns.data[-1][0]-ns.data[0][0]>=span-maxgap %}
+            {% set values=ns.data|map(attribute=1)|list %}
+            {% if kind=='rain' or kind=='diff' or kind=='pressure' %}{% set result=(values[-1]-values[0])|round(4) %}
+            {% elif kind=='max' %}{% set result=values|max %}
+            {% else %}{% set result=(values|sum/(values|length))|round(3) %}{% endif %}
+            {% if key=='rain15' %}{% set f.v=dict(f.v, rain_rate=(result*3600/(ns.data[-1][0]-ns.data[0][0]))|round(2)) %}{% endif %}
+            {% if key=='light15' %}{% set f.v=dict(f.v, light_range=((values|max)-(values|min))|round(3)) %}{% endif %}
+          {% endif %}
+          {% set f.v=dict(f.v, **{key:result}) %}
+        {% endfor %}
+        {# Fog persistence: verify every sample over configured interval, including wind and physically consistent dewpoint. #}
+        {% set ns=namespace(ok=true,n=0,first=none,prev=none) %}
+        {% set hold=p.get('hold',10)|float(10)*60 %}
+        {% for row in rows if ts-hold-10<=row[0]<=ts %}
+          {% if ns.first is none %}{% set ns.first=row[0] %}{% endif %}
+          {% if ns.prev is not none and row[0]-ns.prev>100 %}{% set ns.ok=false %}{% endif %}
+          {% if row[1] is none or row[2] is none or row[3] is none or row[4] is none or row[2]<p.get('rh',95) or row[3]>row[1]+0.5 or row[1]-row[3]>p.get('td',1) or row[4]>p.get('wind',5) %}{% set ns.ok=false %}{% endif %}
+          {% set ns.prev=row[0] %}{% set ns.n=ns.n+1 %}
+        {% endfor %}
+        {% set fog_ready=ns.ok and ns.n>=2 and ns.first is not none and ts-ns.first>=hold-60 and 0<=now_s-ts<=120 %}
+        {% set f.v=dict(f.v, fog_persistent=fog_ready, rain_rate=f.v.get('rain_rate'), light_range=f.v.get('light_range'), sample_age=now_s-ts if rows and x[1] is not none else none) %}
+        {{ f.v }}
+- sensor:
+  - name: Wetterstation Taupunktabstand
+    unique_id: wsp_aie_delta
+    default_entity_id: sensor.wetterstation_taupunktabstand
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('dew_delta') }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ is_number(f.get('dew_delta')) }}
+    unit_of_measurement: K
+    state_class: measurement
+  - name: Wetterstation Feuchttemperatur
+    unique_id: wsp_aie_wetbulb
+    default_entity_id: sensor.wetterstation_feuchttemperatur
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('wet_bulb') }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ is_number(f.get('wet_bulb')) }}
+    unit_of_measurement: °C
+    state_class: measurement
+    device_class: temperature
+  - name: Wetterstation Niederschlagsintensitaet
+    unique_id: wsp_aie_rainrate
+    default_entity_id: sensor.wetterstation_niederschlagsintensitaet
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('rain_rate') }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ is_number(f.get('rain_rate')) }}
+    unit_of_measurement: mm/h
+    state_class: measurement
+  - name: Wetterstation Lichtindex
+    unique_id: wsp_aie_light
+    default_entity_id: sensor.wetterstation_lichtindex
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('light15') }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ is_number(f.get('light15')) }}
+  - name: Wetterstation Luftdrucktrend
+    unique_id: wsp_aie_pressure
+    default_entity_id: sensor.wetterstation_luftdrucktrend
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('pressure180') }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ is_number(f.get('pressure180')) }}
+    unit_of_measurement: hPa
+    state_class: measurement
+  - name: Wetterstation Temperaturtrend
+    unique_id: wsp_aie_temptrend
+    default_entity_id: sensor.wetterstation_temperaturtrend
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('temp60') }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ is_number(f.get('temp60')) }}
+    unit_of_measurement: K
+    state_class: measurement
+  - name: Wetterstation Windmittel 10min
+    unique_id: wsp_aie_windavg
+    default_entity_id: sensor.wetterstation_windmittel_10min
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('wind10') }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ is_number(f.get('wind10')) }}
+    unit_of_measurement: km/h
+    state_class: measurement
+  - name: Wetterstation Nebelpotenzial
+    unique_id: wsp_aie_fog
+    default_entity_id: sensor.wetterstation_nebelpotenzial
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+      {% set rh=f.get('humidity') %}{% set d=f.get('dew_delta') %}{% set w=f.get('wind10') %}
+      {{ 'unbekannt' if rh is none or d is none or w is none else 'sehr hoch' if f.get('fog_persistent') and rh>=97 and d<=0.5 and w<=3 else 'hoch' if rh>=p.get('rh',95) and d<=p.get('td',1) and w<=p.get('wind',5) else 'mittel' if rh>=90 and d<=2 and w<=10 else 'gering' }}
+  - name: Wetterstation Kondensationspotenzial
+    unique_id: wsp_aie_dew
+    default_entity_id: sensor.wetterstation_kondensationspotenzial
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {% set rh=f.get('humidity') %}{% set d=f.get('dew_delta') %}
+      {{ 'unbekannt' if rh is none or d is none else 'hoch' if rh>=95 and d<=1 else 'mittel' if rh>=90 and d<=2 else 'gering' }}
+  - name: Wetterstation Datenqualitaet
+    unique_id: wsp_aie_quality
+    default_entity_id: sensor.wetterstation_datenqualitaet
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {% set ns=namespace(missing=[]) %}{% for k in ['temperature','humidity','dew_delta','wind_now','gust_now','rain5','rain_rate','wet','lux','sun_elevation','pressure'] if f.get(k) is none %}{% set ns.missing=ns.missing+[k] %}{% endfor %}
+      {{ 'unzureichend' if f.get('temperature') is none and f.get('humidity') is none and f.get('wind_now') is none else 'eingeschraenkt' if ns.missing else 'ausreichend' }}
+- binary_sensor:
+  - name: Wetterstation Nebelverdacht
+    unique_id: wsp_aie_fog_flag
+    default_entity_id: binary_sensor.wetterstation_nebelverdacht
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+      {% set on=this is not none and this.state|default('off')=='on' %}{% set rh=f.get('humidity') %}{% set d=f.get('dew_delta') %}{% set w=f.get('wind10') %}
+      {{ rh is not none and d is not none and w is not none and (f.get('fog_persistent') or (on and rh>=p.get('rh',95)-3 and d<=p.get('td',1)+0.5 and w<=p.get('wind',5)+2)) }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('humidity') is not none and f.get('dew_delta') is not none and f.get('wind10') is not none }}
+    delay_off:
+      minutes: 5
+  - name: Wetterstation Niederschlag aktiv
+    unique_id: wsp_aie_rain_flag
+    default_entity_id: binary_sensor.wetterstation_niederschlag_aktiv
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+      {{ f.get('rain5') is not none and f.get('rain5')>=0.05 }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('rain5') is not none }}
+  - name: Wetterstation Frostpotenzial
+    unique_id: wsp_aie_frost
+    default_entity_id: binary_sensor.wetterstation_frostpotenzial
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+      {{ f.get('temperature') is not none and f.get('temperature')<=3 }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('temperature') is not none }}
+  - name: Wetterstation Glatteispotenzial
+    unique_id: wsp_aie_ice
+    default_entity_id: binary_sensor.wetterstation_glatteispotenzial
+    state: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+      {% set t=f.get('temperature') %}{% set r=f.get('rain5') %}{% set d=f.get('dew_delta') %}{% set rh=f.get('humidity') %}
+      {{ t is not none and t<=p.get('ice',2) and (f.get('wet')==1 or (r is not none and r>=0.05) or (d is not none and rh is not none and rh>=95 and d<=1)) }}
+    availability: |-
+      {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+      {{ f.get('temperature') is not none and (f.get('wet') is not none or f.get('rain5') is not none or (f.get('dew_delta') is not none and f.get('humidity') is not none)) }}
+- sensor:
+  - name: Wetterstation AIE Bewertung
+    unique_id: wsp_aie_candidates
+    default_entity_id: sensor.wetterstation_aie_bewertung
+    state: |-
+      {{ 'pausiert' if is_state('input_boolean.wsp_aie_pause','on') else 'aktiv' }}
+    attributes:
+      zustaende: |-
+        {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+        {% set p=state_attr('sensor.wetterstation_aie_parameter','werte') or {} %}
+        {% set t=f.get('temperature') %}{% set rh=f.get('humidity') %}{% set d=f.get('dew_delta') %}{% set w=f.get('wind10') %}{% set g=f.get('gust10') %}{% set tw=f.get('wet_bulb') %}{% set rain=f.get('rain5') %}{% set rate=f.get('rain_rate') %}{% set light=f.get('light15') %}{% set lrange=f.get('light_range') %}{% set sun=f.get('sun_elevation') %}{% set wet=f.get('wet') %}
+        {% set raining=rain is not none and rain>=0.05 %}{% set dry_window=rain is not none and rain<0.05 %}
+        {% set ns=namespace(c=[]) %}
+        {# Hazard candidates before routine conditions, no phase asserted as measured. #}
+        {% if raining and t is not none and -2<=t<=1 and wet==1 %}{% set ns.c=ns.c+['freezing_rain_possible'] %}{% endif %}
+        {% if rate is not none and raining and rate>=p.get('rain_high',10) %}{% set ns.c=ns.c+['heavy_rain'] %}{% endif %}
+        {% if w is not none and w>=75 %}{% set ns.c=ns.c+['storm'] %}{% endif %}
+        {% if (g is not none and g>=75) or (f.get('gust_now') is not none and f.get('gust_now')>=75) %}{% set ns.c=ns.c+['storm_gust'] %}{% endif %}
+        {% if is_state('binary_sensor.wetterstation_glatteispotenzial','on') %}{% set ns.c=ns.c+['ice'] %}{% endif %}
+        {% if raining %}
+          {% if tw is not none and t is not none and tw<=0 and t<=2 %}{% set ns.c=ns.c+['snow_possible'] %}
+          {% elif tw is not none and t is not none and 0<tw<=2 and t<=4 %}{% set ns.c=ns.c+['sleet_possible'] %}{% endif %}
+          {% if rate is none %}{% set ns.c=ns.c+['precip_recent'] %}
+          {% elif rate<p.get('rain_high',10) and rate>=p.get('rain_mod',2.5) %}{% set ns.c=ns.c+['moderate_rain'] %}
+          {% elif rate<p.get('rain_mod',2.5) and wet==1 and rate<=0.5 %}{% set ns.c=ns.c+['drizzle_possible','light_rain'] %}
+          {% elif rate<p.get('rain_mod',2.5) %}{% set ns.c=ns.c+['light_rain'] %}{% endif %}
+        {% endif %}
+        {% if is_state('binary_sensor.wetterstation_nebelverdacht','on') %}{% set ns.c=ns.c+['fog_possible'] %}
+        {% elif rh is not none and d is not none and w is not none and rh>=90 and d<=2 and w<=10 %}{% set ns.c=ns.c+['mist_possible'] %}{% endif %}
+        {% if t is not none and d is not none and rh is not none and w is not none and t<=2 and f.get('dew_point') is not none and f.get('dew_point')<=0 and rh>=90 and w<=5 and dry_window %}{% set ns.c=ns.c+['hoarfrost_possible'] %}{% endif %}
+        {% if t is not none and t<=-10 %}{% set ns.c=ns.c+['severe_frost'] %}{% elif t is not none and t<0 %}{% set ns.c=ns.c+['frost'] %}{% endif %}
+        {% if wet==1 and not raining %}
+          {% if dry_window and rh is not none and d is not none and rh>=90 and d<=2 %}{% set ns.c=ns.c+['dew_possible'] %}{% else %}{% set ns.c=ns.c+['wet_unknown'] %}{% endif %}
+        {% endif %}
+        {% if w is not none and 62<=w<75 %}{% set ns.c=ns.c+['stormy'] %}{% elif w is not none and 29<=w<62 %}{% set ns.c=ns.c+['windy'] %}{% endif %}
+        {% if t is not none and t>=p.get('heat',30)+5 %}{% set ns.c=ns.c+['extreme_heat'] %}{% elif t is not none and t>=p.get('heat',30) %}{% set ns.c=ns.c+['heat'] %}{% endif %}
+        {# Sky brightness is only a local proxy; require a valid fifteen-minute index. #}
+        {% if sun is not none and sun<-6 %}{% set ns.c=ns.c+['night'] %}
+        {% elif sun is not none and -6<=sun<=10 %}{% set ns.c=ns.c+['twilight'] %}
+        {% elif light is not none and sun is not none and sun>10 %}
+          {% if lrange is not none and lrange>=0.45 %}{% set ns.c=ns.c+['partly_cloudy_possible'] %}
+          {% elif light>=p.get('light_high',0.65) %}{% set ns.c=ns.c+['sunny_possible'] %}
+          {% elif light<=p.get('light_low',0.25) %}{% set ns.c=ns.c+['overcast_possible'] %}
+          {% else %}{% set ns.c=ns.c+['partly_cloudy_possible'] %}{% endif %}
+        {% endif %}
+        {% if w is not none and w<1 %}{% set ns.c=ns.c+['calm'] %}{% endif %}
+        {% if t is not none and 0<=t<=5 %}{% set ns.c=ns.c+['cold'] %}{% endif %}
+        {% set out=namespace(c=[]) %}
+        {% for k in ns.c if not is_state('input_boolean.wsp_aie_hide_'+k,'on') and k not in out.c %}{% set out.c=out.c+[k] %}{% endfor %}
+        {% if is_state('input_boolean.wsp_aie_pause','on') %}{{ ['disabled'] }}{% elif out.c %}{{ out.c }}{% else %}{{ ['unknown'] }}{% endif %}
+- sensor:
+  - name: Wetterstation Wetterzustand
+    unique_id: wsp_aie_state
+    default_entity_id: sensor.wetterstation_wetterzustand
+    state: |-
+      {% set c=state_attr('sensor.wetterstation_aie_bewertung','zustaende') or ['unknown'] %}
+      {{ c[0] if c else 'unknown' }}
+    icon: mdi:weather-partly-cloudy
+    attributes:
+      nebenzustaende: |-
+        {% set c=state_attr('sensor.wetterstation_aie_bewertung','zustaende') or [] %}{{ c[1:] }}
+      datenqualitaet: |-
+        {{ states('sensor.wetterstation_datenqualitaet') }}
+      nebel: |-
+        {{ states('sensor.wetterstation_nebelpotenzial') }}
+      kondensation: |-
+        {{ states('sensor.wetterstation_kondensationspotenzial') }}
+      messwerte: |-
+        {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
+        {{ f }}
+      parameter: |-
+        {{ state_attr('sensor.wetterstation_aie_parameter','werte') or {} }}
+      version: 2.1.0
+input_boolean:
+  wsp_aie_pause:
+    name: WSP AIE pausieren
+  wsp_aie_effects_off:
+    name: WSP AIE-Effektzuordnung deaktivieren
+  wsp_aie_hide_fog_possible:
+    name: 'WSP Zustand ausblenden: Nebelverdacht'
+  wsp_aie_hide_mist_possible:
+    name: 'WSP Zustand ausblenden: Dunstpotenzial'
+  wsp_aie_hide_dew_possible:
+    name: 'WSP Zustand ausblenden: Tau wahrscheinlich'
+  wsp_aie_hide_wet_unknown:
+    name: 'WSP Zustand ausblenden: Feuchtesignal – Ursache offen'
+  wsp_aie_hide_drizzle_possible:
+    name: 'WSP Zustand ausblenden: Nieselregen möglich'
+  wsp_aie_hide_light_rain:
+    name: 'WSP Zustand ausblenden: Leichter Niederschlag'
+  wsp_aie_hide_moderate_rain:
+    name: 'WSP Zustand ausblenden: Mäßiger Niederschlag'
+  wsp_aie_hide_heavy_rain:
+    name: 'WSP Zustand ausblenden: Starker Niederschlag'
+  wsp_aie_hide_precip_recent:
+    name: 'WSP Zustand ausblenden: Niederschlag zuletzt gemessen'
+  wsp_aie_hide_snow_possible:
+    name: 'WSP Zustand ausblenden: Schneefall möglich'
+  wsp_aie_hide_sleet_possible:
+    name: 'WSP Zustand ausblenden: Schneeregen möglich'
+  wsp_aie_hide_freezing_rain_possible:
+    name: 'WSP Zustand ausblenden: Gefrierender Regen möglich'
+  wsp_aie_hide_frost:
+    name: 'WSP Zustand ausblenden: Luftfrost'
+  wsp_aie_hide_hoarfrost_possible:
+    name: 'WSP Zustand ausblenden: Reifpotenzial'
+  wsp_aie_hide_ice:
+    name: 'WSP Zustand ausblenden: Glättepotenzial'
+  wsp_aie_hide_cold:
+    name: 'WSP Zustand ausblenden: Kalt'
+  wsp_aie_hide_heat:
+    name: 'WSP Zustand ausblenden: Hitze'
+  wsp_aie_hide_extreme_heat:
+    name: 'WSP Zustand ausblenden: Starke Hitze'
+  wsp_aie_hide_severe_frost:
+    name: 'WSP Zustand ausblenden: Starker Luftfrost'
+  wsp_aie_hide_windy:
+    name: 'WSP Zustand ausblenden: Windig'
+  wsp_aie_hide_stormy:
+    name: 'WSP Zustand ausblenden: Stürmisch'
+  wsp_aie_hide_storm:
+    name: 'WSP Zustand ausblenden: Sturm'
+  wsp_aie_hide_storm_gust:
+    name: 'WSP Zustand ausblenden: Sturmböen'
+  wsp_aie_hide_calm:
+    name: 'WSP Zustand ausblenden: Windstill'
+  wsp_aie_hide_night:
+    name: 'WSP Zustand ausblenden: Nacht'
+  wsp_aie_hide_twilight:
+    name: 'WSP Zustand ausblenden: Dämmerung / tiefer Sonnenstand'
+  wsp_aie_hide_sunny_possible:
+    name: 'WSP Zustand ausblenden: Sonnig wahrscheinlich'
+  wsp_aie_hide_overcast_possible:
+    name: 'WSP Zustand ausblenden: Bedeckt wahrscheinlich'
+  wsp_aie_hide_partly_cloudy_possible:
+    name: 'WSP Zustand ausblenden: Wechselnd / aufgelockert möglich'
+input_select:
+  wsp_aie_sensitivity:
+    name: WSP AIE Empfindlichkeit
+    options:
+    - Normal
+    - Gering
+    - Hoch
+input_text:
+  wsp_aie_parameters:
+    name: WSP AIE Parameter (JSON)
+    max: 255
+  wsp_aie_effects:
+    name: WSP AIE Effektzuordnungen (JSON)
+    max: 255

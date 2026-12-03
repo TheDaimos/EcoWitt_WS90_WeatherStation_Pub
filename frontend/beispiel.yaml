@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.0.3 DEV
+# WEATHER STATION PREMIUM – V2.1.0 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -15,13 +15,20 @@ type: custom:weather-station-premium
 title: Wetterstation
 subtitle: Lokale Wetterdaten
 
+# AIE V2.1.0: serverseitige Auswertung aus dem separaten Package.
+# Die ursprünglichen Sensor-Zuordnungen bleiben bestehen.
+aie:
+  enabled: true
+  entity: sensor.wetterstation_wetterzustand
+
+
 # Anzeigeeinheit für Windgeschwindigkeit, Böen und Historie:
 # km/h = Kilometer pro Stunde (Standard); m/s = Meter pro Sekunde.
 # Die Kompass-Farbschwellen werden immer in km/h konfiguriert.
 wind_unit: km/h
 
 # true = Diagnosewerte anzeigen, soweit die Entitäten zugeordnet sind.
-# Im One-Pager rechts oben, antippbar; in anderen Ansichten wie bisher unten.
+# In allen Ansichten rechts oben: Zahnrad, Diagnosewerte und Verfügbarkeit.
 # false = Hinweis auf lokale Daten / HA Recorder (Standard).
 show_diagnostics: false
 
@@ -102,7 +109,7 @@ entities:
   # Optionaler Langzeit-Zähler: mm, State Class total_increasing.
   # Package ecowitt_ws90_pkg.yaml separat in HA installieren, Entity-ID prüfen.
   # rain_total: sensor.wetterstation_regenzaehler
-  # Binäre Regenerkennung: on = Niederschlag erkannt, off = trocken.
+  # Binäres Feuchtesignal: on = Feuchtigkeit erkannt; kein Nachweis von Regen.
   rain_detected: binary_sensor.ws90_feuchte
   # Beleuchtungsstärke in lx und dimensionsloser UV-Index.
   illuminance: sensor.ws90_beleuchtungsstarke

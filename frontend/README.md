@@ -1,9 +1,22 @@
-# Weather Station Premium – V2.0.3 DEV
+# Weather Station Premium – V2.1.0 DEV · Atmospheric Intelligence Engine
 
-Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
+Diese vollständige Entwicklungsiteration basiert auf V2.0.8 (separat sichern). Keine früheren Installationsarchive in dieser ZIP.
 
 ## Installation
-JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V2.0.2 separat sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.0.3` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+Siehe **[AIE-PKG.md](AIE-PKG.md)** für die vollständige Package-Installation. **[AIE-Zustaende.md](AIE-Zustaende.md)** beschreibt sämtliche Wetterzustände, Grenzwerte und Grenzen. Im Repository ist `ecowitt_ws90_pkg.yaml` ausschließlich das allgemeine Beispiel-Package; Entitäts-IDs vor der Installation anpassen. Persönliche YAMLs sind nur in der privaten Installations-ZIP enthalten. Vor Neustart die HA-Konfiguration prüfen. JavaScript-Module und vollständige `assets/` nach `/config/www/js/weather_station_premium_card/` kopieren, Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=2.1.0` ändern. Persönliche Karten-YAML und sämtliche bisherigen Entity-Zuordnungen bleiben erhalten.
+
+## V2.1.0 DEV
+
+- HA-seitige AIE mit Messfenstern, Qualitätsprüfung, 29 meteorologischen/astronomischen Kandidaten plus technischen Statuswerten; Prioritäten, Neben-Zustände und Nebel-Hysterese.
+- Wetterstatus oben mittig in allen acht Ansichten. Haupt-Icon öffnet Wetterjournal (24 h / 7 / 30 Tage), Neben-Icons die Detailansicht.
+- Zahnrad: AIE, Zustandsfilter, Empfindlichkeit, Parameter, Icon-Auswahl, Effekte, Datenquellen und bestätigtes Zurücksetzen. HA-Helfer für serverseitige Einstellungen; lokale Icon-Präferenzen pro Browser, Karte und Benutzer.
+- 38 neue Runtime-Icons mit 512 × 512 px, separater Golden-Master-Bestand mit originalen Bytes und Prüfsummen. Kein Löschen/Überschreiben alter Originale.
+- AIE-basierte Regen-/Tau-/Nebel-/Schnee-/Frostsimulation, keine Regensimulation allein wegen des binären Feuchtesignals.
+- Standalone-Demo mit simuliertem HA und bedienbaren Funktionen; tatsächliche Chromium-Vorschauen.
+- Tests: fünf vorhandene JS-Suites, AIE-Jinja-Simulation, sieben Displaybreiten, acht Ansichten und AIE-Interaktionen. Echte HA-Konfigurationsprüfung, Safari/iPad und langfristige Kalibrierung noch erforderlich.
+
+## Dokumentation früherer Entwicklungsstände (keine alten Installationspakete)
 
 ## Änderungen V2.0.3 DEV (2026-12-03)
 

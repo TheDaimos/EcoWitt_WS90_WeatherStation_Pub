@@ -15,11 +15,17 @@ export class WeatherGlass{
  }
  resize(){const r=this.canvas.parentElement.getBoundingClientRect();const w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||w===this.w&&h===this.h)return;let old=null;if(this.w&&this.h){old=document.createElement('canvas');old.width=this.mask.width;old.height=this.mask.height;old.getContext('2d').drawImage(this.mask,0,0);}this.w=w;this.h=h;this.dpr=Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(3000000/(w*h)));for(const c of [this.canvas,this.surface,this.mask]){c.width=Math.max(1,Math.round(w*this.dpr));c.height=Math.max(1,Math.round(h*this.dpr));}const m=this.mask.getContext('2d');m.fillStyle='#fff';m.fillRect(0,0,this.mask.width,this.mask.height);if(old){m.clearRect(0,0,this.mask.width,this.mask.height);m.drawImage(old,0,0,this.mask.width,this.mask.height);}this.drawSurface();this.render();}
  setMode(mode){if(mode===this.mode)return;this.mode=mode;const m=this.mask.getContext('2d');m.fillStyle='#fff';m.fillRect(0,0,this.mask.width,this.mask.height);this.wiped=false;this.drawSurface();this.render();this.setWipe(this.active&&mode!=='off'&&mode!=='clear');}
- setWipe(active){this.active=!!active&&this.mode!=='off'&&this.mode!=='clear';this.canvas.classList.toggle('wiping',this.active);this.canvas.setAttribute('aria-hidden','true');if(!this.active)this.last=null;}
+ setWipe(active){this.active=!!active&&['rain','dew','frost'].includes(this.mode);this.canvas.classList.toggle('wiping',this.active);this.canvas.setAttribute('aria-hidden','true');if(!this.active)this.last=null;}
  drawSurface(){if(!this.w)return;const c=this.surface.getContext('2d'),w=this.w,h=this.h,r=rng(1821),a=this.intensity;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);if(this.mode==='off'||this.mode==='clear')return;
  if(this.mode==='rain'||this.mode==='dew'){
   const dew=this.mode==='dew',count=Math.min(9500,Math.floor(w*h/(dew?100:1050)*a));if(dew){const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(188,220,236,.16)');g.addColorStop(.5,'rgba(205,229,245,.05)');g.addColorStop(1,'rgba(180,213,233,.17)');c.fillStyle=g;c.fillRect(0,0,w,h);}
   for(let i=0;i<count;i++){const x=r()*w,y=r()*h,rr=dew?.35+r()**2*1.7:1.5+r()**2*6.6,ry=rr*(dew?1:1+r()*.45);c.save();c.translate(x,y);c.scale(1,ry/rr);let g=c.createRadialGradient(-rr*.28,-rr*.38,.1,0,0,rr);g.addColorStop(0,'rgba(230,250,255,.07)');g.addColorStop(.48,'rgba(170,213,244,.06)');g.addColorStop(.78,'rgba(10,25,40,.34)');g.addColorStop(.91,'rgba(235,249,255,.64)');g.addColorStop(1,'rgba(8,19,30,.38)');c.fillStyle=g;c.beginPath();c.arc(0,0,rr,0,Math.PI*2);c.fill();c.strokeStyle=`rgba(240,253,255,${dew?.34:.78})`;c.lineWidth=dew?.4:.7;c.beginPath();c.arc(0,0,rr*.76,3.8,5.1);c.stroke();if(!dew&&rr>4&&r()<.28){const l=18+r()*55;c.strokeStyle='rgba(220,244,255,.16)';c.lineWidth=rr*.32;c.beginPath();c.moveTo(rr*.2,-rr);c.bezierCurveTo(rr*.8,-l*.3,-rr*.4,-l*.65,rr*.1,-l);c.stroke();}c.restore();}
+ }else if(this.mode==='fog'){
+  const drift=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:Date.now()/1000;
+  for(let i=0;i<12;i++){const x=((r()*w+drift*(2+i%3))%(w*1.6))-w*.3,y=h*(.25+r()*.7),rx=w*(.28+r()*.4),ry=h*(.035+r()*.08);c.save();c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,`rgba(194,219,235,${.095*a})`);g.addColorStop(.55,`rgba(174,202,223,${.045*a})`);g.addColorStop(1,'rgba(174,202,223,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,rx,0,Math.PI*2);c.fill();c.restore();}
+ }else if(this.mode==='snow'){
+  const drift=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:Date.now()/1000;
+  for(let i=0;i<Math.min(260,Math.floor(w*h/3500));i++){const x=(r()*w+drift*(2+i%3))%w,y=(r()*h+drift*(4+i%5))%h,rr=.7+r()*2;c.fillStyle=`rgba(225,243,255,${(.2+r()*.4)*a})`;c.beginPath();c.arc(x,y,rr,0,Math.PI*2);c.fill();}
  }else if(this.mode==='frost'){
   // Frost zones at the edges, fernlike branching crystals and fine grain.
   const edge=c.createLinearGradient(0,0,w,0);edge.addColorStop(0,'rgba(180,222,247,.22)');edge.addColorStop(.18,'rgba(170,210,239,.025)');edge.addColorStop(.8,'rgba(170,210,239,.02)');edge.addColorStop(1,'rgba(180,222,247,.23)');c.fillStyle=edge;c.fillRect(0,0,w,h);
@@ -35,14 +41,14 @@ export class WeatherGlass{
  end(e){if(this.pointer!==e.pointerId)return;this.pointer=null;this.last=null;this.lastWipe=Date.now();}
  erase(a,b){const m=this.mask.getContext('2d');m.save();m.globalCompositeOperation='destination-out';m.lineWidth=this.brush*2*this.dpr;m.lineCap='round';m.strokeStyle='#fff';m.beginPath();m.moveTo(...a);m.lineTo(b[0]+.01,b[1]+.01);m.stroke();m.restore();this.wiped=true;this.lastWipe=Date.now();this.render();}
  clearAll(){if(!['rain','dew','frost'].includes(this.mode))return;const m=this.mask.getContext('2d');m.clearRect(0,0,this.mask.width,this.mask.height);this.wiped=true;this.lastWipe=Date.now();this.render();}
- tick(){if(!this.wiped||!this.regrow||this.last||Date.now()-this.lastWipe<this.regrow*1000)return;const m=this.mask.getContext('2d');m.fillStyle='rgba(255,255,255,.045)';m.fillRect(0,0,this.mask.width,this.mask.height);this.render();if(Date.now()-this.lastWipe>this.regrow*1000+120000){m.fillStyle='#fff';m.fillRect(0,0,this.mask.width,this.mask.height);this.wiped=false;this.render();}}
+ tick(){if(['fog','snow'].includes(this.mode)&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){this.drawSurface();this.render();}if(!this.wiped||!this.regrow||this.last||Date.now()-this.lastWipe<this.regrow*1000)return;const m=this.mask.getContext('2d');m.fillStyle='rgba(255,255,255,.045)';m.fillRect(0,0,this.mask.width,this.mask.height);this.render();if(Date.now()-this.lastWipe>this.regrow*1000+120000){m.fillStyle='#fff';m.fillRect(0,0,this.mask.width,this.mask.height);this.wiped=false;this.render();}}
  destroy(){this.observer.disconnect();for(const [k,v] of Object.entries(this.handlers))this.canvas.removeEventListener(k,v);}
 }
 
 // Sky ambience is illustrative. Actual sky condition is only accepted from an optional HA weather entity.
 export function atmosphereMode({enabled=true,glass='clear',condition='',sunAltitude=NaN,humidity=NaN}={}){
  if(!enabled)return 'off';
- if(glass==='frost'||glass==='rain')return glass;
+ if(['frost','rain','fog','snow'].includes(glass))return glass==='snow'?'frost':glass;
  if(condition==='fog')return 'fog';
  if(glass==='dew')return 'dew';
  if(['rainy','pouring','lightning-rainy','hail'].includes(condition))return 'rain';
