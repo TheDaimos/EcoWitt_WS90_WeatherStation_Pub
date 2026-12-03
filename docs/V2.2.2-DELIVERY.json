@@ -1,20 +1,20 @@
 {
-  "source_commit": "bd46570f8896cd07cc4cb16ce598d8d898679245",
+  "source_commit": "f676bd6255a07e9d070774137f5981c8670807e2",
   "artifacts": {
     "Weather-Station-Premium-V2.2.2-DEV.zip": {
-      "sha256": "625dfd66c53664e60f8fb2b1baf33cb4a6db56bd08d9aca8d0cd01f953e3fd3e",
-      "bytes": 10365663
+      "sha256": "395ca811c18800acb81eb75026b65dff09fab6ac9d5f885e5713984121afcc59",
+      "bytes": 10366135
     },
     "Weather-Station-Premium-V2.2.2-DEV-Demo.html": {
       "sha256": "89da823966d4970590a58cf377c5f86520b43548fa50da6f2a902fa8991f2e3e",
       "bytes": 7021809
     },
     "V2.2.2-TESTS.md": {
-      "sha256": "19871a01c0a039d1f98f756805d36cd78f19739384f752f2d2b280a76fa0c823",
-      "bytes": 9534
+      "sha256": "bfd27384cfb889a4be31db0360a6a473724ed1a3e609660b689eaeb4115056ef",
+      "bytes": 10376
     },
     "Weather-Station-Premium-V2.2.2-Previews.zip": {
-      "sha256": "b3d77555a5682e5c066dbc7894219471184e472e955ee5c8aafe639e3848a267",
+      "sha256": "476b1e2ab18775ee148aa874deeddbcfe6a56721eff5a8fb3ac280a5ca836540",
       "bytes": 18350564
     }
   },
@@ -47,5 +47,5 @@
     "archive": "Weather-Station-Premium-V2.2.1-rollback.zip",
     "sha256": "f3e69436bf76f0c94cb11c808662acedaae3db838c812cc26bc5fe6e8d36f58e"
   },
-  "build_status": "Verified from clean source bd46570; generated previews excluded from installation and supplied separately. Later documentation-only commits record these final artifact hashes."
+  "build_status": "Verified from clean source f676bd6; documentation-only refresh after personal PKG delivery. All 81 public runtime hashes remain unchanged. Extracted package/asset/HTTP checks passed again; public archive and demo checked for private mappings. Later documentation-only commits record these final artifact hashes."
 }
