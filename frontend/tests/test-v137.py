@@ -10,7 +10,7 @@ with sync_playwright() as pw:
         page.set_viewport_size({'width':width,'height':1000});page.wait_for_timeout(120)
         assert page.evaluate('''()=>{let b=[...demoCard.shadowRoot.querySelectorAll('.effect-controls button')].map(e=>e.getBoundingClientRect());return b.length===4&&b.every(x=>Math.abs(x.top-b[0].top)<1&&x.right<=innerWidth)}'''),width
         assert page.evaluate('''()=>[...demoCard.shadowRoot.querySelectorAll('.effect-controls button')].every(e=>e.scrollWidth<=e.clientWidth+1)'''),('button overflow',width)
-        assert page.evaluate("getComputedStyle(demoCard.shadowRoot.querySelector('.solar-events')).textAlign==='left'&&getComputedStyle(demoCard.shadowRoot.querySelector('.lunar-events')).textAlign==='right'")
+        assert page.evaluate("getComputedStyle(demoCard.shadowRoot.querySelector('.solar-events')).textAlign==='center'&&getComputedStyle(demoCard.shadowRoot.querySelector('.lunar-events')).textAlign==='center'")
         assert page.evaluate("['.moon-cycle','.moon-cycle-grid','.moon-cycle-item','.sky-panel'].every(s=>getComputedStyle(demoCard.shadowRoot.querySelector(s)).overflow==='visible')")
     page.evaluate('''()=>{window.baseConfig=demoCard._config;window.setMoon=(calc,integ,state,halo=true)=>{demoCard.setConfig({...baseConfig,view:{preset:'astronomy',remember:false},astronomy:{enabled:true,calculated:calc,moon_integration:integ,moon_entity:'sensor.test_moon',moon_halo:{enabled:halo,intensity:.7}}});demoCard.hass={...demoHass,states:{...demoHass.states,'sensor.test_moon':{state}}}}}''')
     for i,state in enumerate(['new_moon','waxing_crescent','first_quarter','waxing_gibbous','full_moon','waning_gibbous','last_quarter','waning_crescent']):

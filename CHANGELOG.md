@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — V1.3.8 DEV
+## Unreleased — V1.3.9 DEV
+- Availability below effect status; single-row controls retained.
+- Wind measurement and unit kept together, full Windgeschwindigkeit label, responsive compass value layout, animated size feedback with reduced-motion support.
+- Rain bar values inside/above bars; no zero-value labels; suppress narrow labels to avoid overlaps.
+- Compact astronomy event rows, original GewitterRadar Standard gold and PRO blue metallic rules for active events, astronomy info dialog instead of technical footer legend.
+- Personal installation ZIP includes unchanged sensor package, artwork, and fully commented YAML. Local browser regression tests passed; real HA acceptance pending.
+
+## V1.3.8 DEV
 - Four owner-selected premium instrument emblems and the original gold GewitterRadar info-i; normalize existing wind/rain emblem display sizes without replacing original assets.
 - Center period summaries with instrument-colored values; move technical explanations into information dialogs; retain visible missing-coverage warnings and HA entity access.
 - Wind direction beside speed, calm/unknown handling, Beaufort descriptions, consistent history unit.

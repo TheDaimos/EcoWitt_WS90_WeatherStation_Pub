@@ -1,9 +1,19 @@
-# Weather Station Premium – V1.3.8 DEV
+# Weather Station Premium – V1.3.9 DEV
 
 Erste Arbeitsstufe des Premium-Redesigns. Keine finale Designabnahme. V1.2.0 bleibt unverändert (SHA-256: 1d0f5478902939bdc60ba023176101af77f742fd0b2aebd307d1ef7ec469e006).
 
 ## Installation
-JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.7 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.8` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+JavaScript-Module und den vollständigen Asset-Ordner nach `/config/www/js/weather_station_premium_card/` kopieren. Vorher V1.3.8 sichern. Dashboard-Ressource auf `/local/js/weather_station_premium_card/weather-station-premium.js?v=1.3.9` ändern (JavaScript-Modul). Bisherige YAML bleibt gültig. `layout.columns: auto` oder 1/2/3 (bei zu wenig Platz reduziert). Regenmodus nur nach Zählerprüfung aktivieren.
+
+## Änderungen V1.3.9 DEV (2026-12-03)
+- Verfügbarkeitsstatus rechts unter dem Effektestatus; Toolbar unverändert einzeilig.
+- Windgeschwindigkeit ohne Trennstrich; Zahl und Einheit untrennbar, Richtungslabel ohne Wortbruch. Messwerte bei zu schmaler Windkachel unter dem Kompass. Alle drei Kompassgrößen bleiben unterscheidbar. Größenlabel Kompakt/Premium/Maximiert erscheint nur beim Wechsel mit sanftem Skalieren und Ausblenden über 3 Sekunden, ohne zusätzliche Layoutsprünge; Reduced Motion berücksichtigt.
+- Niederschlagsbalken: dezente Mengenwerte im Balken, bei kleinen Balken darüber; echte Nullwerte und fehlende Werte ohne Label. Zu schmale Balken unterdrücken Labels zur Vermeidung von Überlappungen; SVG-Tooltips und Detailhistorie bleiben verfügbar. Keine Änderung der Niederschlagsberechnung.
+- Astronomy InfoZone: kompakte Ereignisreihen übereinander, Sonne Gold und Mond Original-GR-PRO-Blau. Desktop 5+2 Ereignisse, schmale Karten 2+2+1 und 2. Zuletzt erreichter Zeitpunkt des Tages wird durch zwei originale 5-px-Metalllinien markiert, ohne Tile-Fläche. Kein erfundener Zeitpunkt; aktueller Horizont-/Dämmerungsstatus getrennt. Azimut/Höhe kompakt darunter. Mondphase, Moon-Integration und Lunar Halo unverändert.
+- Goldene Astronomy-Info-i-Schaltfläche mit Kurvenlegende, lokaler Näherung, Definitionen, Quelle und Halo-Erklärung; keine technische Legende auf der Oberfläche.
+- Originale GR-Linien: `TheDaimos/gewitterradar`, `frontend/modules/ui/i18n-settings.js`, Git-Blob `c2731681c482b469b1e20629ff68e921f7c3cb69`, Selektoren `.help-standard-header::before`, `.help-standard::after`, `.help-pro-header::before`, `.help-pro::after`. Exakte Verläufe, Reflexion, Schatten, Maskierung, 5-px-Höhe und Radius; nur Selektoren und Positionierung an Ereignisse angepasst. Keine Änderung am GR-Repository.
+- Keine neue YAML-Option. Vollständig kommentierte generische und persönliche Karten-YAML weiter enthalten; Werte unverändert, Sensor-Package byteidentisch. Alle Assets aus V1.3.8 bleiben unverändert. V1.3.8 bleibt Rückfallversion.
+- Tests und Einschränkungen: siehe `CHANGELOG.md` und Entwicklungsdokumentation. Browser-Simulation, keine echte HA-/Companion-Abnahme.
 
 ## Änderungen V1.3.8 DEV (2026-12-03)
 - Vier neue, vom Betreiber ausgewählte Instrumentembleme: Thermometer Hitze/Frost, Tropfen mit Prozentzeichen, Aneroid-Barometer, strahlende Sonne. Originales GewitterRadar-Info-i als Informationsbutton. Transparente WebP-Laufzeitgrafiken mit 520 × 520 Pixeln; einheitliche sichtbare Durchmesser. Bestehende Wind-/Regenmotive nur in zusätzliche, normierte Laufzeitgrafiken umgerechnet, Originaldateien bleiben erhalten.
