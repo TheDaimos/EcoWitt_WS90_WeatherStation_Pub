@@ -23,3 +23,7 @@
 - Every configurable option must be documented in the fully commented German `frontend/beispiel.yaml` in the same iteration, including true/false meaning, allowed values, units, defaults, dependencies and fallbacks. HA may strip YAML comments; the ZIP is the durable reference.
 - Each personal installation ZIP must contain a complete commented `ecowitt_ws90_card.yaml`, the applicable `ecowitt_ws90_pkg.yaml`, README and CHANGELOG. Keep personal entity IDs, locations and other private configuration out of the public repository. Preserve original user-provided artwork separately from optimized runtime assets, and review redistribution rights before a public release.
 - Instrument summaries use jointly centered inline label/value with an instrument-colored prominent value. Put technical explanations behind the gold info-i; preserve warnings and native HA entity access.
+
+## V2.0.1 interaction standard
+- Keep toolbar dimensions invariant when effect/button state changes. Use original premium close artwork without an additional frame and sticky dialog title. Scope status updates to the intended DOM region.
+- Preserve engraved control artwork masters privately; optimize runtime artwork losslessly, target at least 4x visible CSS size. One-Pager orientation and height are adaptive, not separate compass/measurement instances; opening the lunar overlay must not change card/page height. Avoid forced tiny typography; allow ordinary scrolling where space is insufficient.

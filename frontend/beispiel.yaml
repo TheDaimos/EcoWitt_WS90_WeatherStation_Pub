@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.0.0 DEV
+# WEATHER STATION PREMIUM – V2.0.1 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -174,6 +174,7 @@ view:
   # master = alle Instrumente; clean = kompakte Platinum-Ansicht;
   # climate = Außenklima; wind = Windfokus; rain = Niederschlag;
   # astronomy = Sonne/Mond und Licht; ambient = reduzierte Stimmungsansicht.
+  # one_pager = adaptive Übersicht mit optional ausfahrbaren Mondphasen.
   # Standard: master.
   preset: master
   # compact = kompakter; balanced = ausgewogen (Standard);
@@ -185,3 +186,20 @@ view:
 # Optional: eigener Schlüssel für lokal gespeicherte Ansichtseinstellungen,
 # damit Karten mit denselben Entitäten unterschiedliche Ansichten behalten.
 # storage_key: weather-garden
+
+# ONE-PAGER – nur in Ansicht one_pager wirksam.
+one_pager:
+  # true = Hoch-/Querformat automatisch anhand verfügbarer Kartenfläche wählen.
+  # false = feste Querformat-Logik, schmale Karten bleiben responsiv.
+  auto_orientation: true
+  # true = bei geringer verfügbarer Höhe kompakter darstellen (Standard).
+  # false = normale Größen; bei Platzmangel in beiden Modi Scrollen erlaubt.
+  fit_screen: true
+  # true = kompakte Verlaufsdiagramme anzeigen; false = nur Live-Messwerte.
+  show_history: true
+  # true = Sonne/Mond anzeigen, sofern astronomy aktiv; false = ausblenden.
+  show_astronomy: true
+  # true = Mondphasen per Chevron einblendbar; false = kein Panel.
+  show_moon_phases: true
+  # true = zuletzt gewählten Mondpanel-Zustand lokal speichern; false = initial geschlossen.
+  remember_moon: true

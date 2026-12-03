@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     for width in [360,390,768,1024,1280]:
         page.set_viewport_size({'width':width,'height':1000})
         for view in views:
-            page.locator('[data-view-menu]').click();assert page.locator('[data-view-choice]').count()==7
+            page.locator('[data-view-menu]').click();assert page.locator('[data-view-choice]').count()==8
             page.locator(f'[data-view-choice={view}]').click();page.wait_for_timeout(80)
             assert page.locator('.overview').get_attribute('data-preset')==view
             assert page.locator('.grid > .panel:visible').count()==expected[view],(view,width)
@@ -24,7 +24,9 @@ with sync_playwright() as pw:
             assert page.evaluate("()=>{const ov=demoCard.shadowRoot.querySelector('.overview'),r=ov.getBoundingClientRect();return [...ov.querySelectorAll('.panel:not([hidden]),.mini-metric:not([hidden]),.view-hero:not([hidden])')].filter(e=>e.getClientRects().length).every(e=>{const b=e.getBoundingClientRect();return b.right<=r.right+1&&b.left>=r.left-1&&e.scrollWidth<=e.clientWidth+2})}"),(view,width,'overflow')
             assert page.evaluate("demoCard._spring===oldSpring && demoCard.shadowRoot.querySelector('#compass')===oldSvg")
             if width==1280 or width==390:
-                page.screenshot(path=str(p/f'view-{view}-{width}.png'),full_page=True,animations='disabled')
+                # Screenshot capture is separate from the functional regression contract.
+                pass
+    print('35 original view/width combinations passed; checking navigation and spring',flush=True)
     page.evaluate("demoCard._setPreset('wind');demoCard._setCompassSize('maximized');changeWind(220,28,40)")
     page.wait_for_timeout(120);pos=page.evaluate('demoCard._spring._compassVisualAzimuth');assert pos!=220
     page.evaluate("demoCard._setPreset('clean');demoCard._setPreset('wind')");assert page.evaluate('demoCard._spring===oldSpring');assert page.locator('.windbody').get_attribute('data-size')=='maximized'

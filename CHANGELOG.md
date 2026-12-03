@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — V2.0.0 DEV
+## Unreleased — V2.0.1 DEV
+- Stable toolbar control dimensions; metallic wind direction and Beaufort description, calm only once.
+- Original premium close icon and isolated rain-setup status selectors.
+- Eighth view, adaptive One-Pager, with compact history, detail navigation and responsive orientation.
+- Lunar slide-up overlay with original engraved chevron, GR transition and no layout-height change.
+- Commented YAML options, lossless 512px control artwork, protected sensor package. Local browser regressions passed; HA device acceptance pending.
+
+## V2.0.0 DEV
 - Hybrid C typography: gold serif instrument titles and wider tracking; platinum sans-serif controls.
 - Original GewitterRadar location dialog gold gradient and masked edge, enhanced highlights and layered blue active glass.
 - Outdoor climate humidity and dew point history on independent labeled axes, visible in detailed presets regardless of digital/spectrum mode.
