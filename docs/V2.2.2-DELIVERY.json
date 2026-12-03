@@ -1,9 +1,9 @@
 {
-  "source_commit": "a27ccc21f91ba1cf5cd357c1f4351cc1ec9d9d8c",
+  "source_commit": "bd46570f8896cd07cc4cb16ce598d8d898679245",
   "artifacts": {
     "Weather-Station-Premium-V2.2.2-DEV.zip": {
-      "sha256": "9625b11efa542cbe2badf4bfbf97314f8788b4342f4088bb71b57a0d77a3c7cb",
-      "bytes": 12709945
+      "sha256": "625dfd66c53664e60f8fb2b1baf33cb4a6db56bd08d9aca8d0cd01f953e3fd3e",
+      "bytes": 10365663
     },
     "Weather-Station-Premium-V2.2.2-DEV-Demo.html": {
       "sha256": "89da823966d4970590a58cf377c5f86520b43548fa50da6f2a902fa8991f2e3e",
@@ -14,20 +14,20 @@
       "bytes": 9534
     },
     "Weather-Station-Premium-V2.2.2-Previews.zip": {
-      "sha256": "dcbabe4ccf7a237c6dc824cd43acb21e6ccd092fd676d02025807c3203cab85a",
+      "sha256": "b3d77555a5682e5c066dbc7894219471184e472e955ee5c8aafe639e3848a267",
       "bytes": 18350564
     }
   },
   "date": "2026-12-03",
   "version": "2.2.2 DEV",
-  "public_delivery_complete": false,
+  "public_delivery_complete": true,
   "personal_delivery_complete": false,
   "personal_reference_status": "Tested personal PKG V2.1.1 not supplied",
   "real_HA_iPad_acceptance": "pending",
   "checks_passed": 33,
   "archive_verification": {
     "crc": true,
-    "payload_files": 131,
+    "payload_files": 126,
     "tested_runtime_hashes": 81,
     "packaged_heartbeat_templates": true,
     "packaged_runtime_assets": true,
@@ -38,5 +38,5 @@
     "archive": "Weather-Station-Premium-V2.2.1-rollback.zip",
     "sha256": "f3e69436bf76f0c94cb11c808662acedaae3db838c812cc26bc5fe6e8d36f58e"
   },
-  "build_status": "Final installation rebuild excludes legacy generated preview PNGs; separate preview ZIP retained."
+  "build_status": "Verified from clean source bd46570; generated previews excluded from installation and supplied separately. Later documentation-only commits record these final artifact hashes."
 }
