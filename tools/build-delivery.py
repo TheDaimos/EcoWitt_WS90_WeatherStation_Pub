@@ -51,7 +51,7 @@ def main():
     metadata={'product':'Weather Station Premium','version':VERSION+' DEV','source_commit':commit,
               'aie_pkg_version':PKG_VERSION,
               'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'feature/v1.3-premium-redesign',
-              'personal_configuration_included':False,'original_engine_sources_preserved':True,
+              'personal_configuration_included':False,'original_engine_sources_preserved':False,'original_engine_rendering_preserved':True,'engine_changes':'wipe eligibility and classic regrowth only',
               'source_tree_clean':not bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip()),
               'validation_checks':len(validation['tests']),'validation_passed':True,
               'golden_masters':'Preserved in repository and separate rollback, not copied into the HA runtime directory.'}
