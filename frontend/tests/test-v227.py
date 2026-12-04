@@ -46,7 +46,7 @@ try:
     page.reload();page.wait_for_function("window.demoCard && demoCard._coverageMask && demoCard._coverage==='instrument'")
     page.evaluate("""()=>{document.querySelector('.note').style.display='none';document.querySelector('main').style.cssText='width:100%;padding:0';demoCard._effectsEnabled=false;demoCard._updateEffects()}""")
     for engine in ['living','classic']:
-        page.evaluate("e=>demoCard._setWeatherEngine(e,false)",engine)
+        page.evaluate("e=>{demoCard._effectsEnabled=false;demoCard._setWeatherEngine(e,false);demoCard._updateEffects()}",engine)
         assert page.evaluate("demoCard._coverage==='instrument'")
         for preset in presets:
             page.evaluate("p=>demoCard._setPreset(p)",preset)
