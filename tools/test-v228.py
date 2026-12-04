@@ -1,0 +1,47 @@
+"""Run focused DEV checks, generate current evidence and build complete public installation."""
+import hashlib, json, os, subprocess, sys, time, zipfile
+from pathlib import Path
+from delivery_support import runtime_hashes
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'deliveries/V2.2.8'
+QA=OUT/'qa';QA.mkdir(parents=True,exist_ok=True)
+rows=[]
+checks=[('build-demo',[sys.executable,'tools/build-demo.py'])]
+checks += [('syntax-'+p.name,['node','--check',str(p)]) for p in sorted((ROOT/'frontend').glob('*.js'))]
+checks += [(n,['node','frontend/tests/'+n]) for n in ['test-aie-journal.mjs','test-effects-astronomy.mjs','test-sky-evidence.mjs','test-v224.mjs']]
+checks += [(n,[sys.executable,'frontend/tests/'+n]) for n in ['test-preserved-assets.py','test-aie-pkg.py','test-aie-heartbeat.py','test-v222-modules.py']]
+checks += [('gallery-'+b,[sys.executable,'frontend/tests/test-v226.py','--browser',b,'--out',str(QA/('ci-'+b))]) for b in ['chromium','webkit']]
+checks += [('coverage-'+b,[sys.executable,'frontend/tests/test-v227.py','--browser',b,'--out',str(QA/('ci-'+b)/'coverage')]) for b in ['chromium','webkit']]
+checks += [('spatial-wipe-'+b,[sys.executable,'frontend/tests/test-v228.py','--browser',b,'--out',str(QA/('ci-'+b)/'spatial-wipe')]) for b in ['chromium','webkit']]
+for name,cmd in checks:
+    print('RUN',name,flush=True)
+    t=time.monotonic();run=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,encoding='utf-8',errors='replace')
+    (QA/(name+'.log')).write_text(run.stdout+run.stderr,encoding='utf-8')
+    rows.append({'test':name,'passed':run.returncode==0,'exit_code':run.returncode,'seconds':round(time.monotonic()-t,2)})
+    print(('PASS' if run.returncode==0 else 'FAIL'),name,run.stdout[-1800:],run.stderr[-4000:],flush=True)
+    (QA/'results.json').write_text(json.dumps({'tests':rows,'runtime_hashes':runtime_hashes(ROOT)},indent=2)+'\n',encoding='utf-8')
+    if run.returncode:raise SystemExit(run.returncode)
+sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+base='234d4a1b529ef645bd1e35b3dcf04d744c8a1563'
+for name in ['ecowitt_ws90_pkg.yaml']:
+    current=(ROOT/'frontend'/name).read_bytes()
+    old=subprocess.check_output(['git','show',base+':frontend/'+name],cwd=ROOT)
+    assert current==old,name+' changed'
+report='# V2.2.8 DEV – executed remote tests\n\nSource: '+sha+'\n\n'+str(len(rows))+' focused checks passed. Simulated HA, actual Chromium and WebKit. Full-bleed geometry, tile gutters, pixel comparison of original vs clipped bezel, and all info buttons below both renderers tested. All eight presets, three coverage modes, both engines, actual alpha pixels, preview and persistent settings also tested. Real HA/device acceptance pending. Original renderer drawing algorithms preserved by exact normalized hash check; only wipe eligibility and classic regeneration changed. Generic PKG byte-identical to V2.2.7. Spatial modes and real wipe/clear interactions tested. Personal PKG not included or changed.\n\n'+'\n'.join('- PASS '+r['test'] for r in rows)+'\n'
+report_path=QA/'test-report.md';report_path.write_text(report,encoding='utf-8')
+assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip(),'Tracked checkout changed during tests'
+subprocess.run([sys.executable,'tools/build-delivery.py','--output',str(OUT),'--qa',str(QA),'--report',str(report_path)],cwd=ROOT,check=True)
+archive=OUT/'Weather-Station-Premium-V2.2.8-DEV.zip'
+unpacked=OUT/'unpacked'
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None
+    z.extractall(unpacked)
+f=unpacked/'weather_station_premium_card'
+manifest=json.loads((f/'SHA256SUMS.json').read_text())
+for name,record in manifest.items():
+    raw=(unpacked/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==record['sha256'],name
+subprocess.run([sys.executable,str(f/'tests/test-v222-modules.py'),str(f)],check=True)
+subprocess.run([sys.executable,str(f/'tests/test-preserved-assets.py')],check=True)
+(OUT/'PACKAGE-VERIFICATION.txt').write_text('Source '+sha+'\nCRC and '+str(len(manifest))+' payload hashes passed. Extracted HTTP ES modules and preserved assets tests passed.\n',encoding='utf-8')
+print('COMPLETE',sha,len(rows),'checks',len(manifest),'package hashes',flush=True)
