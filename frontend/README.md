@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.2.4 DEV
+# Weather Station Premium – V2.2.5 DEV
+
+## Installation V2.2.5
+
+Runtime-Dateien und Assets aus der aktuellen Installations-ZIP übernehmen, Ressource auf `weather-station-premium.js?v=2.2.5` setzen. Bestehende persönliche Karten-YAML und PKG V2.2.2 unverändert lassen. Hintergrund und Wetterglas laufen bis unter den unveränderten Rahmen; die Instrumente haben einen zur Kachelfuge passenden Innenabstand. Alle Info-i liegen unter der Wetterschicht und bleiben normal bedienbar (außer im ausdrücklich aktivierten Wischmodus). Rückfall: vollständige V2.2.4-Runtime und bisherige Ressourcen-URL.
 
 ## Installation V2.2.4
 
