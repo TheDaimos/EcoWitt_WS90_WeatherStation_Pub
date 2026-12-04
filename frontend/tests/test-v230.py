@@ -1,6 +1,7 @@
 """V2.3.0: Living+ tier, automatic tier, ice memory/dominance, thaw cycle, gradual transitions,
 Classic physical frost rule and cross-fade, preview tier switch and Living+ wipe. Simulated HA demo only."""
-import argparse, functools, http.server, json, threading
+import argparse, functools, http.server, io, json, threading
+from PIL import Image, ImageChops
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from browser_support import launch
@@ -14,6 +15,7 @@ url=f'http://127.0.0.1:{server.server_port}'
 results={}
 def check(name,cond,detail=None):
     results[name]=bool(cond)
+    if detail is not None and not cond:print('DETAIL',name,detail)
     assert cond,(name,detail)
 try:
  with sync_playwright() as pw:
@@ -43,8 +45,16 @@ try:
     page.evaluate("changeWeather('frost')");page.evaluate("demoCard._glass.warm(25);demoCard._glass.render()")
     s=page.evaluate("(()=>{const g=demoCard._glass;let r=0;for(const v of g.rime)r+=v;return {mode:g.mode,flowers:g.flowers.length,frost:g.frostLen,rime:r}})()")
     check('plus_frost_grows',s['mode']=='frost' and s['frost']>500 and s['rime']>20 and s['flowers']>0,s)
-    alpha=page.evaluate("(()=>{const c=demoCard._glass.canvas,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4*97)if(d[i]>8)n++;return n})()")
-    check('plus_frost_pixels',alpha>200,alpha)
+    # Visible pixels via real screenshots (canvas read-back is unreliable in headless WebKit).
+    page.evaluate("demoCard._glass.paused=true;demoCard._glass.render()")
+    card=page.locator('ha-card')
+    on=Image.open(io.BytesIO(card.screenshot())).convert('L')
+    page.evaluate("demoCard._glass.canvas.style.visibility='hidden'")
+    off=Image.open(io.BytesIO(card.screenshot())).convert('L')
+    page.evaluate("demoCard._glass.canvas.style.visibility='';demoCard._glass.paused=false;demoCard._glass.schedule()")
+    alpha=sum(ImageChops.subtract(on,off).point(lambda v:255 if v>24 else 0).histogram()[255:])
+    results['plus_frost_pixel_count']=alpha
+    check('plus_frost_pixels',alpha>5000,alpha)
     page.locator('ha-card').screenshot(path=str(OUT/'v230-livingplus-frost.png'))
     # 3. Ice memory and dominance: AIE switches to haze at -2.4 °C; the ice stays, haze adds on top.
     before=s['frost']
@@ -110,4 +120,4 @@ try:
 finally:
     server.shutdown();server.server_close()
 (OUT/'v230-results.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
-print('PASS V2.3.0 weather effects:',len(results),'checks')
+print('PASS V2.3.0 weather effects:',sum(1 for v in results.values() if isinstance(v,bool)),'checks')
