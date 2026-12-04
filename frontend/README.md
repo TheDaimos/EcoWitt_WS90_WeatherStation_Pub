@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.3.1 DEV
+# Weather Station Premium – V2.3.2 DEV
+
+## Smartphone-Header
+
+Nur bei Viewport ≤599 CSS-Pixel und Kartencontainer ≤590 CSS-Pixel: ein gemeinsamer Header mit linksbündigem Premium-Branding und Logo zwischen den Schriftzügen, Titel/Untertitel rechts neben dem Logo, originaler silberner Diagnostik-Trennlinie sowie Kondensator, Batterie, Empfang, Chevron und Zahnrad rechts. Responsive Breiten; bei schmalen Karten kompakter. Wettergalerie und alle Instrumente unverändert. Tablet/Desktop unverändert. Runtime aktualisieren und Ressource `?v=2.3.2` setzen; persönliche PKG V2.3.1 und Karten-YAML behalten.
 
 ## Optionale Gewittererkennung
 
