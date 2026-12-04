@@ -1,6 +1,8 @@
 {
-  "frontend_version": "2.4.0",
-  "source_commit": "841dc8b59c8e6af7f00e0497811e8bce7a5e7e6c",
+  "frontend_version": "3.0.1",
+  "meteorological_reference_version": "2.4.0",
+  "source_of_truth": "frontend/",
+  "golden_master_commit": "ba51dd16065685624babee04e18d0af2969af9d5",
   "files": {
     "AIE-assets.json": {
       "sha256": "5143133f2d2d63ef7bb9a7e403065f832843c30233ebac7cc8198e0578c21d7e",
@@ -11,8 +13,8 @@
       "bytes": 4247
     },
     "aie.js": {
-      "sha256": "1047cdd838651bb04361673c36fd13f7094f560c7a69c245f09f08c6ff0535db",
-      "bytes": 52330
+      "sha256": "93a36cc5871e468d5b81a74ccdb7cf3f5c1462eea8656d2b660739e65a0ddd15",
+      "bytes": 52364
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -279,8 +281,8 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "sha256": "7044fa08b0a84c8fd6c412f39bf59d41966d06d255f435ae6ebb16d91aa8079e",
-      "bytes": 20544
+      "sha256": "8d24e45885315d3f0fd01ae280868099d85d01f2ae5026cc8bed159d5591d0ee",
+      "bytes": 26301
     },
     "configuration-model.js": {
       "sha256": "d762824eee17f1e68a5818609fa9191b450c5b6550aa4ce50b6ecfe12c584f1d",
@@ -331,8 +333,8 @@
       "bytes": 50924
     },
     "weather-station-premium.js": {
-      "sha256": "9d69b216489d0b60cbbf26359f65a2a747ea3e210723e7e9e616eaa04ead29bb",
-      "bytes": 166356
+      "sha256": "9b466bbe5db64a6e05e9e7863713dcd2d7b71a7cedd007c2e6641901cc81c022",
+      "bytes": 166444
     }
   }
 }

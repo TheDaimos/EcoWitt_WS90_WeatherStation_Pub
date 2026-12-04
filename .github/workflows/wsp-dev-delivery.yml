@@ -11,13 +11,13 @@ on:
       - 'docs/V2.4.0-PRESERVATION.json'
       - 'docs/previews/v2_4_0/**'
       - 'docs/CLAUDE-WETTEREFFEKTE-AUFTRAG.md'
-      - 'docs/V3.0.0-DELIVERY.json'
-      - 'docs/V3.0.0-DEV-HANDOFF.md'
-      - 'docs/V3.0.0-TESTS.md'
-      - 'docs/V3.0.0-VALIDATION.json'
-      - 'docs/V3.0.0-PRESERVATION.json'
-      - 'docs/V3.0.0-DRA-REMOTE.json'
-      - 'docs/previews/v3_0_0/**'
+      - 'docs/V3.0.1-DELIVERY.json'
+      - 'docs/V3.0.1-DEV-HANDOFF.md'
+      - 'docs/V3.0.1-TESTS.md'
+      - 'docs/V3.0.1-VALIDATION.json'
+      - 'docs/V3.0.1-PRESERVATION.json'
+      - 'docs/V3.0.1-DRA-REMOTE.json'
+      - 'docs/previews/v3_0_1/**'
   workflow_dispatch:
     inputs:
       only:
@@ -68,7 +68,7 @@ jobs:
           RESUME_RUN: ${{ inputs.resume_run }}
         run: |
           [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
-          gh run download "$RESUME_RUN" --repo "$GITHUB_REPOSITORY" --name WSP-V3.0.0-QA --dir deliveries/V3.0.0/qa
+          gh run download "$RESUME_RUN" --repo "$GITHUB_REPOSITORY" --name WSP-V3.0.1-QA --dir deliveries/V3.0.1/qa
       - name: Validate source and build verified DEV delivery
         env:
           ONLY: ${{ inputs.only }}
@@ -76,42 +76,42 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "$ONLY" = package ]; then
-            mkdir -p deliveries/V3.0.0/qa/chromium
-            cp docs/V3.0.0-VALIDATION.json deliveries/V3.0.0/qa/results.json
-            cp docs/V3.0.0-PRESERVATION.json deliveries/V3.0.0/qa/preservation.json
-            cp docs/previews/v3_0_0/*.png deliveries/V3.0.0/qa/chromium/
+            mkdir -p deliveries/V3.0.1/qa/chromium
+            cp docs/V3.0.1-VALIDATION.json deliveries/V3.0.1/qa/results.json
+            cp docs/V3.0.1-PRESERVATION.json deliveries/V3.0.1/qa/preservation.json
+            cp docs/previews/v3_0_1/*.png deliveries/V3.0.1/qa/chromium/
           elif [ -n "$ONLY" ]; then
-            python tools/test-v300.py --only "$ONLY"
+            python tools/test-v301.py --only "$ONLY"
           else
-            python tools/test-v300.py
+            python tools/test-v301.py
           fi
-          if [ -z "$ONLY" ] || [ -n "$RESUME_RUN" ] || [ "$ONLY" = package ]; then
-            python tools/verify-v300-remote.py
-            python tools/build-v300-delivery.py
+          if [ -z "$ONLY" ] || [ "$ONLY" = package ]; then
+            python tools/verify-v301-remote.py
+            python tools/build-v301-delivery.py
           fi
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: WSP-V3.0.0-QA
-          path: deliveries/V3.0.0/qa/
+          name: WSP-V3.0.1-QA
+          path: deliveries/V3.0.1/qa/
           if-no-files-found: warn
           retention-days: 14
       - name: Upload complete delivery
-        if: inputs.only == '' || inputs.resume_run != '' || inputs.only == 'package'
+        if: inputs.only == '' || inputs.only == 'package'
         uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.0.0-DEV
+          name: Weather-Station-Premium-V3.0.1-DEV
           path: |
-            deliveries/V3.0.0/Weather-Station-Premium-V3.0.0-DEV.zip
-            deliveries/V3.0.0/Weather-Station-Premium-V3.0.0-DEV-Demo.html
-            deliveries/V3.0.0/Weather-Station-Premium-V3.0.0-Previews.zip
-            deliveries/V3.0.0/Configuration-Integration-V3.0.0.pdf
-            deliveries/V3.0.0/ecowitt_ws90_pkg_v2_4_0.yaml
-            deliveries/V3.0.0/V2.4.0-MIGRATION.md
-            deliveries/V3.0.0/V3.0.0-INSTALLATION.md
-            deliveries/V3.0.0/migrate-v240.py
-            deliveries/V3.0.0/V3.0.0-TESTS.md
-            deliveries/V3.0.0/SHA256SUMS.json
+            deliveries/V3.0.1/Weather-Station-Premium-V3.0.1-DEV.zip
+            deliveries/V3.0.1/Weather-Station-Premium-V3.0.1-DEV-Demo.html
+            deliveries/V3.0.1/Weather-Station-Premium-V3.0.1-Previews.zip
+            deliveries/V3.0.1/Configuration-Native-V3.0.1.pdf
+            deliveries/V3.0.1/ecowitt_ws90_pkg_v2_4_0_legacy.yaml
+            deliveries/V3.0.1/V2.4.0-MIGRATION.md
+            deliveries/V3.0.1/V3.0.1-INSTALLATION.md
+            deliveries/V3.0.1/migrate-v240.py
+            deliveries/V3.0.1/V3.0.1-TESTS.md
+            deliveries/V3.0.1/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90

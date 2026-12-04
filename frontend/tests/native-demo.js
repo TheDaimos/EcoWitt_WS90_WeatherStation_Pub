@@ -1,0 +1,24 @@
+/* Standalone-only simulation. Never included in the installed integration. */
+import {SOURCE_SPECS,initialConfiguration} from '../configuration-model.js?v=2.4.0';
+export function installNativeDemo(card,hass,entities,states){
+ const id='sensor.wetterstation_konfiguration',old=hass.callWS;
+ const configuration=initialConfiguration(card);
+ states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.0.1',setup:{ready:true,complete:false}}};
+ const status=()=>({backend:'native',backend_version:'3.0.1',ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
+ hass.callWS=async q=>{
+  if(q.type==='weather_station_premium/setup'){
+   if(!hass.user.is_admin)throw Error('unauthorized');
+   const sources=states[id].attributes.config.sources;
+   return {...status(),device_id:q.device_id||null,devices:[{id:'demo_station',name:'Simulierte Wetterstation',manufacturer:'Demo',model:'Simulation'}],suggestions:Object.fromEntries(Object.keys(SOURCE_SPECS).map(k=>[k,{source:structuredClone(sources[k]),confidence:sources[k].entity?'unique':'none',reason:sources[k].entity?'Simulierte Metadaten; keine echte Registry-Erkennung':'Optional / manuell oder berechnet',candidates:sources[k].entity?[sources[k].entity]:[],value:states[sources[k].entity]?.state,unit:states[sources[k].entity]?.attributes?.unit_of_measurement}]))};
+  }
+  if(q.type==='weather_station_premium/apply'){
+   if(!hass.user.is_admin)throw Error('unauthorized');
+   if(q.expected_revision!==Number(states[id].state))throw Error('Konflikt: Neu laden.');
+   await old({type:'fire_event',event_type:'wsp_configuration_apply',event_data:{configuration:q.configuration,expected_revision:q.expected_revision,previous:states[id].attributes.config,request:q.request}});
+   states[id].attributes.setup={ready:true,complete:q.complete!==false};card.hass={...hass,states:{...states}};return status();
+  }
+  return old(q);
+ };
+ card.hass={...hass,states:{...states}};
+ window.nativeDemo={simulated:true,status};
+}

@@ -1,0 +1,64 @@
+{
+  "tests": [
+    {
+      "test": "native-parity",
+      "passed": true,
+      "execution": "local Windows / existing Jinja fixture",
+      "cases": [
+        "fog-dew-valid",
+        "moderate-rain",
+        "counter-reset",
+        "real-window-gap",
+        "storm-priority",
+        "missing-temperature",
+        "confirmation/report/outage/recovery/restart/lightning"
+      ],
+      "sources": {
+        "custom_components/weather_station_premium/engine.py": "da6c093af2a2ecdd55b8f1fb969fd0d838bacf512f83a1f3ba418a97272af600",
+        "custom_components/weather_station_premium/model.py": "39cbe5c301c99cff95d335e0c5e10b15a62b267ceafff2a20bf1a2474b0639ad",
+        "frontend/tests/test-native-parity.py": "7c366291925988611198516e0cda16ecf919270ffd8b5be3f23e56b2c8cca194"
+      }
+    },
+    {
+      "test": "panel-chromium",
+      "passed": true,
+      "execution": "local Windows / simulated HA",
+      "result": {
+        "browser": "chromium",
+        "passed": true,
+        "desktop": "1180x820",
+        "mobile": "390x844",
+        "source": "existing WSP with native configuration adapter and 6-step wizard",
+        "transport": "simulated HA; not a VM/Companion acceptance",
+        "configuration": "wizard cancellation, native confirmation, sidebar/card reciprocal reads; same revisions 1/2",
+        "admin": "UI and simulated event rejection; actual PKG unchanged",
+        "lifecycle": "sensor update retains instance; detach/attach recreates cleanly",
+        "modules": 1,
+        "http_errors": 0,
+        "page_errors": 0,
+        "screenshots": 2
+      }
+    },
+    {
+      "test": "panel-webkit",
+      "passed": true,
+      "execution": "local Windows / simulated HA",
+      "result": {
+        "browser": "webkit",
+        "passed": true,
+        "desktop": "1180x820",
+        "mobile": "390x844",
+        "source": "existing WSP with native configuration adapter and 6-step wizard",
+        "transport": "simulated HA; not a VM/Companion acceptance",
+        "configuration": "wizard cancellation, native confirmation, sidebar/card reciprocal reads; same revisions 1/2",
+        "admin": "UI and simulated event rejection; actual PKG unchanged",
+        "lifecycle": "sensor update retains instance; detach/attach recreates cleanly",
+        "modules": 1,
+        "http_errors": 0,
+        "page_errors": 0,
+        "screenshots": 0
+      }
+    }
+  ],
+  "real_HA_installation": "not performed; operator approval required"
+}
