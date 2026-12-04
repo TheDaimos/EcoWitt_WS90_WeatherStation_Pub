@@ -3,16 +3,148 @@
   "config": {
     "step": {
       "user": {
-        "title": "Weather Station Premium",
-        "description": "Native Integrationshülle 3.0.0 DEV mit unverändertem Frontend und AIE-PKG 2.4.0. PKG-Status: {pkg_status}. Die bestehende persönliche PKG separat installieren/migrieren; die Integration erzeugt keine Wettersensoren. Die bisherige Karten-YAML einfügen, damit Titel, Ansichten, Icons und Darstellungsoptionen erhalten bleiben, oder ausdrücklich Standarddarstellung wählen. Quellen bleiben im bestehenden Configuration Center. [Installation](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/blob/feature/v1.3-premium-redesign/docs/V3.0.0-INSTALLATION.md).",
-        "data": {"show_sidebar_panel": "In der Seitenleiste anzeigen", "card_config": "Bisherige Karten-YAML / Darstellungs-Bootstrap", "acknowledge_pkg": "PKG 2.4.0 muss separat installiert/migriert werden; das ist mir bekannt", "use_default_display": "Standarddarstellung verwenden statt eine bestehende Karte zu übernehmen"}
+        "title": "Weather Station Premium · Native AIE",
+        "description": "PKG-freie native Integration. Nach Einrichtung startet der Premium-Assistent in der Wetterstation. Vorhandene Karten-YAML optional übernehmen, damit individuelle Darstellungsoptionen erhalten bleiben. Keine configuration.yaml-Änderung erforderlich.",
+        "data": {
+          "show_sidebar_panel": "In der Seitenleiste anzeigen",
+          "card_config": "Bisherige Karten-YAML / Darstellungsoptionen (optional)"
+        }
       }
     },
-    "error": {"pkg_required": "Separate PKG-Voraussetzung bestätigen. Eine persönliche PKG niemals mit dem allgemeinen Beispiel überschreiben.", "card_required": "Bisherige Karten-YAML übergeben oder ausdrücklich Standarddarstellung wählen.", "invalid_options": "Ungültige Paneloptionen.", "invalid_sidebar": "Die Seitenleistenoption muss wahr oder falsch sein.", "invalid_card": "Gültige Weather-Station-Premium-Kartenkonfiguration übergeben (höchstens 32000 Zeichen)."},
-    "abort": {"already_configured": "Es wird ein zentraler Stationskontext unterstützt.", "single_instance_allowed": "Weather Station Premium ist bereits eingerichtet."}
+    "error": {
+      "invalid_card": "Ungültige Kartendarstellung.",
+      "invalid_configuration": "Ungültige Konfiguration; Wertebereiche, Quellen und gekoppelte Schwellen prüfen.",
+      "confirmation_required": "Die kontrollierte Übernahme muss ausdrücklich bestätigt werden.",
+      "revision_conflict": "Konfiguration wurde zwischenzeitlich geändert. Neu laden; bisheriger Stand blieb erhalten.",
+      "not_ready": "Native Plattformen sind noch nicht vollständig eingerichtet.",
+      "invalid_device": "Gewähltes HA-Gerät ist nicht mehr vorhanden.",
+      "legacy_conflict": "Aktive Altproduzenten oder fremde Registry-Identitäten bestehen weiterhin. Kein Umschalten möglich."
+    },
+    "abort": {
+      "already_configured": "Ein zentraler Stationskontext ist bereits eingerichtet.",
+      "single_instance_allowed": "Weather Station Premium ist bereits eingerichtet."
+    }
   },
   "options": {
-    "step": {"init": {"title": "Seitenleiste und Darstellungs-Bootstrap", "description": "Hier liegen nur Seitenleisten-/Darstellungsoptionen. Das bestehende Configuration Center und alle PKG-Entitäten bleiben erhalten. Übergebene Sensorzuordnungen dienen nur dem ersten Bootstrap und werden nach zentraler Bestätigung entfernt. Andere gespeicherte Optionen bleiben erhalten.", "data": {"show_sidebar_panel": "In der Seitenleiste anzeigen", "card_config": "Darstellungsoptionen / erster Karten-Bootstrap", "use_default_display": "Standarddarstellung verwenden"}}},
-    "error": {"invalid_options": "Ungültige Paneloptionen.", "invalid_sidebar": "Die Seitenleistenoption muss wahr oder falsch sein.", "invalid_card": "Gültige Weather-Station-Premium-Kartenkonfiguration übergeben (höchstens 32000 Zeichen)."}
+    "step": {
+      "init": {
+        "title": "Weather Station Premium konfigurieren",
+        "menu_options": {
+          "wizard": "Einrichtungsassistent erneut starten",
+          "station": "Wetterstation wechseln",
+          "sources": "Alle Sensorzuordnungen manuell bearbeiten",
+          "parameters": "AIE-Parameter, Helfer und Effekte",
+          "system": "Native Systemdiagnose",
+          "display": "Sidebar und Darstellungsoptionen"
+        }
+      },
+      "wizard": {
+        "title": "Native Einrichtung · Systemprüfung",
+        "description": "{registered} native Entitäten registriert. Migration: {migration}. Keine separate PKG erforderlich. Der Assistent übernimmt zunächst einen Entwurf; Abbruch speichert keine Änderungen."
+      },
+      "station": {
+        "title": "Wetterstation auswählen oder manuell einrichten",
+        "description": "Ohne Gerät vollständig manuell zuordnen. Weitere Quellen dürfen aus anderen Geräten stammen. Eindeutige Metadaten werden vorgeschlagen, gleiche Treffer bleiben mehrdeutig.",
+        "data": {
+          "station_device": "HA-Wetterstationsgerät (optional)",
+          "replace_assignments": "Neue Vorschläge auch für bestehende Zuordnungen als Entwurf prüfen"
+        }
+      },
+      "sources": {
+        "title": "23 Sensorrollen bearbeiten",
+        "description": "Entitäten und Quellenmodi jederzeit manuell ändern. unavailable bleibt ein gültiger gespeicherter Verweis. Regenrate und Regenzähler unterscheiden; eigene abgeleitete Eingänge sind gesperrt.",
+        "data": {
+          "temperature": "Temperatur · HA-Entität",
+          "temperature_mode": "Temperatur · Quellenmodus",
+          "humidity": "Luftfeuchtigkeit · HA-Entität",
+          "humidity_mode": "Luftfeuchtigkeit · Quellenmodus",
+          "dew_point": "Taupunkt · HA-Entität",
+          "dew_point_mode": "Taupunkt · Quellenmodus",
+          "wind_speed": "Windgeschwindigkeit · HA-Entität",
+          "wind_speed_mode": "Windgeschwindigkeit · Quellenmodus",
+          "wind_gust": "Windböen · HA-Entität",
+          "wind_gust_mode": "Windböen · Quellenmodus",
+          "wind_direction": "Windrichtung · HA-Entität",
+          "wind_direction_mode": "Windrichtung · Quellenmodus",
+          "rain": "Niederschlag · kumulativer Zähler · HA-Entität",
+          "rain_mode": "Niederschlag · kumulativer Zähler · Quellenmodus",
+          "rain_total": "Bestehender Statistik-Regenzähler · HA-Entität",
+          "rain_total_mode": "Bestehender Statistik-Regenzähler · Quellenmodus",
+          "rain_rate": "Regenintensität · Anzeige · HA-Entität",
+          "rain_rate_mode": "Regenintensität · Anzeige · Quellenmodus",
+          "rain_detected": "Feuchtesignal · HA-Entität",
+          "rain_detected_mode": "Feuchtesignal · Quellenmodus",
+          "pressure": "Luftdruck · HA-Entität",
+          "pressure_mode": "Luftdruck · Quellenmodus",
+          "illuminance": "Beleuchtungsstärke · HA-Entität",
+          "illuminance_mode": "Beleuchtungsstärke · Quellenmodus",
+          "uv_index": "UV-Index · HA-Entität",
+          "uv_index_mode": "UV-Index · Quellenmodus",
+          "solar_radiation": "Solarstrahlung · HA-Entität",
+          "solar_radiation_mode": "Solarstrahlung · Quellenmodus",
+          "battery": "Batterie · HA-Entität",
+          "battery_mode": "Batterie · Quellenmodus",
+          "voltage": "Kondensator · HA-Entität",
+          "voltage_mode": "Kondensator · Quellenmodus",
+          "signal_strength": "Empfang · HA-Entität",
+          "signal_strength_mode": "Empfang · Quellenmodus",
+          "weather": "Wetterentität · Darstellungsalternative · HA-Entität",
+          "weather_mode": "Wetterentität · Darstellungsalternative · Quellenmodus",
+          "sun": "Sonne · HA-Entität",
+          "sun_mode": "Sonne · Quellenmodus",
+          "moon": "Mondphase · HA-Entität",
+          "moon_mode": "Mondphase · Quellenmodus",
+          "lightning_distance": "Blitzentfernung · HA-Entität",
+          "lightning_distance_mode": "Blitzentfernung · Quellenmodus",
+          "lightning_counter": "Blitzzähler · HA-Entität",
+          "lightning_counter_mode": "Blitzzähler · Quellenmodus",
+          "lightning_azimuth": "Blitzazimut · HA-Entität",
+          "lightning_azimuth_mode": "Blitzazimut · Quellenmodus"
+        }
+      },
+      "parameters": {
+        "title": "Zentrale AIE-Einstellungen",
+        "data": {
+          "parameters": "Parameter-Overrides",
+          "helpers": "Helferwerte und Zustandsfilter",
+          "effects": "Effektzuordnung",
+          "lightning": "Gewitterkonfiguration"
+        }
+      },
+      "summary": {
+        "title": "Zusammenfassung und Bestätigung",
+        "description": "{roles} konfigurierte/berechnete Rollen. Erwartete Revision {revision}. Die gesamte Konfiguration wird atomar validiert und mit vorheriger Sicherung übernommen. Kein HA-Neustart. Abbruch lässt den bisherigen Stand erhalten.",
+        "data": {
+          "confirm": "Geprüfte Konfiguration zentral übernehmen"
+        }
+      },
+      "display": {
+        "title": "Sidebar und vorhandene Kartendarstellung",
+        "data": {
+          "show_sidebar_panel": "In der Seitenleiste anzeigen",
+          "card_config": "Vollständige bisherige Karten-YAML / Darstellungsoptionen"
+        }
+      },
+      "migration": {
+        "title": "Kontrollierte Legacy-Übergabe",
+        "description": "{conflicts} aktive/fremde Identitätskonflikte. Original-PKG/HA-Backup und Entity-/Statistik-IDs sichern. WSP-PKG gezielt deaktivieren, niemals Registry/Recorder pauschal löschen. Plattformübergreifende Identitätsübergabe nur nach dokumentierter Prüfung; bei offenen Konflikten bleibt die Registrierung gesperrt. Siehe docs/V3.0.1-MIGRATION.md.",
+        "data": {
+          "legacy_disabled": "Alten WSP-Produzenten kontrolliert deaktiviert; Original und HA-Backup vorhanden",
+          "registry_verified": "Entitäts- und Statistik-Identitäten kontrolliert; keine konkurrierende Registry-Identität"
+        }
+      }
+    },
+    "error": {
+      "invalid_card": "Ungültige Kartendarstellung.",
+      "invalid_configuration": "Ungültige Konfiguration; Wertebereiche, Quellen und gekoppelte Schwellen prüfen.",
+      "confirmation_required": "Die kontrollierte Übernahme muss ausdrücklich bestätigt werden.",
+      "revision_conflict": "Konfiguration wurde zwischenzeitlich geändert. Neu laden; bisheriger Stand blieb erhalten.",
+      "not_ready": "Native Plattformen sind noch nicht vollständig eingerichtet.",
+      "invalid_device": "Gewähltes HA-Gerät ist nicht mehr vorhanden.",
+      "legacy_conflict": "Aktive Altproduzenten oder fremde Registry-Identitäten bestehen weiterhin. Kein Umschalten möglich."
+    },
+    "abort": {
+      "diagnostics_ready": "Native Plattformen: {registered}; bereit: {ready}; Revision: {revision}. Weitere Diagnose über Integrationsdiagnostik oder WSP-Zahnrad."
+    }
   }
 }

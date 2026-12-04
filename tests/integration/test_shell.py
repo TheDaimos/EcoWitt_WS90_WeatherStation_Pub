@@ -1,101 +1,114 @@
-"""Real HA Core setup/options/unload tests; no VM, recorder or device acceptance."""
+"""Focused real HA Core native installation/lifecycle/security/migration tests."""
+from copy import deepcopy
+from pathlib import Path
+from types import SimpleNamespace
+import pytest
 from homeassistant.components import frontend
-from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
+from homeassistant.config_entries import SOURCE_USER,ConfigEntryState
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import entity_registry as er,device_registry as dr
+from custom_components.weather_station_premium.const import DOMAIN,PANEL_PATH
+from custom_components.weather_station_premium.model import ENTITIES,defaults
 
-from custom_components.weather_station_premium.const import (
-    AIE_ENTITY, CONFIG_ENTITY, CONF_BOOTSTRAP, CONF_CARD, CONF_SIDEBAR, DOMAIN, PANEL_PATH,
-)
-
-
-def package(hass, configured=True):
-    hass.states.async_set(AIE_ENTITY, "unknown", {"version": "2.4.0"})
-    hass.states.async_set(CONFIG_ENTITY, "7", {"config": {"schema": 1} if configured else {}})
-
-
-async def create(hass, data=None):
-    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], {"use_default_display": True, **(data or {})})
+async def create(hass,options=None):
+    start=await hass.config_entries.flow.async_init(DOMAIN,context={'source':SOURCE_USER})
+    result=await hass.config_entries.flow.async_configure(start['flow_id'],{'show_sidebar_panel':True,**(options or {})})
     await hass.async_block_till_done()
-    assert result["type"] is FlowResultType.CREATE_ENTRY, result
-    assert result["result"].state is ConfigEntryState.LOADED
-    return result["result"]
+    assert result['type'] is FlowResultType.CREATE_ENTRY,result
+    entry=result['result'];assert entry.state is ConfigEntryState.LOADED
+    return entry
 
+async def test_fresh_native_install_no_package_helpers_or_yaml(hass,hass_client):
+    config=Path(hass.config.config_dir);old=(config/'configuration.yaml').read_bytes() if (config/'configuration.yaml').exists() else None
+    entry=await create(hass);rt=entry.runtime_data
+    assert rt.ready
+    assert set(ENTITIES)<=set(hass.states.async_entity_ids())
+    assert not any(e.startswith(('input_boolean.wsp_','input_number.wsp_','input_select.wsp_','input_text.wsp_')) for e in hass.states.async_entity_ids())
+    assert not list(config.glob('**/*pkg*.yaml')) and not (config/'packages').exists()
+    if old is not None:assert (config/'configuration.yaml').read_bytes()==old
+    assert hass.states.get('sensor.wetterstation_konfiguration').attributes['backend']=='native'
+    assert hass.states.get('sensor.wetterstation_wetterzustand').attributes['backend_version']=='3.0.1'
+    assert hass.states.get('sensor.wetterstation_regenzaehler').attributes['state_class']=='total_increasing'
+    assert not any(e.endswith('_2') for e in rt.registered)
+    client=await hass_client(hass)
+    response=await client.get('/api/brands/integration/weather_station_premium/icon.png?placeholder=no')
+    assert response.status==200 and (await response.read()).startswith(b'\x89PNG\r\n\x1a\n')
+    again=await hass.config_entries.flow.async_init(DOMAIN,context={'source':SOURCE_USER});assert again['type'] is FlowResultType.ABORT
 
-async def test_existing_configuration_and_single_entry(hass):
-    package(hass)
-    before = dict(hass.states.get(CONFIG_ENTITY).attributes)
-    entry = await create(hass, {CONF_SIDEBAR: True, CONF_CARD: {
-        "type": "custom:weather-station-premium", "title": "My station",
-        "view": {"preset": "one_pager"}, "weather_effects": {"engine": "living_plus"},
-        "entities": {"temperature": "sensor.synthetic_temperature"},
-    }})
-    assert frontend.async_panel_exists(hass, PANEL_PATH)
-    assert entry.options[CONF_CARD]["title"] == "My station"
-    assert entry.options[CONF_CARD]["weather_effects"]["engine"] == "living_plus"
-    assert CONF_BOOTSTRAP not in entry.options
-    assert dict(hass.states.get(CONFIG_ENTITY).attributes) == before
-    again = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
-    assert again["type"] is FlowResultType.ABORT
-    assert len(hass.config_entries.async_entries(DOMAIN)) == 1
+async def test_shared_writer_revision_backup_source_change_and_persistence(hass):
+    entry=await create(hass);rt=entry.runtime_data;cfg=deepcopy(entry.options['configuration'])
+    cfg['sources']['temperature']={'entity':'sensor.synthetic_temperature','mode':'entity'}
+    hass.states.async_set('sensor.synthetic_temperature','68',{'unit_of_measurement':'°F'})
+    rt.apply(cfg,0,request='one');await hass.async_block_till_done()
+    assert entry.options['revision']==1 and entry.data['setup_complete']
+    assert rt.engine.output['sensor.wetterstation_aie_eingangswerte'][1]['werte']['t']==20
+    assert entry.options['backup']==defaults()
+    with pytest.raises(Exception):rt.apply(cfg,0)
+    assert entry.options['revision']==1
+    saved=deepcopy(dict(entry.options));rt.engine.memory['since']={'cold':100}
+    assert await hass.config_entries.async_unload(entry.entry_id);await hass.async_block_till_done()
+    assert rt.closed and not rt.listeners and not rt.source_unsubs and not rt.unsubs
+    assert not frontend.async_panel_exists(hass,PANEL_PATH)
+    assert await hass.config_entries.async_setup(entry.entry_id);await hass.async_block_till_done()
+    assert dict(entry.options)==saved and entry.runtime_data.ready
+    assert entry.runtime_data.engine.memory['since']!={'cold':100} # current raw candidates own confirmation keys
+    assert entry.data['legacy_import_version']==1
 
+async def test_native_options_manual_23_roles_without_sidebar_and_abort(hass):
+    entry=await create(hass,{'show_sidebar_panel':False});assert not frontend.async_panel_exists(hass,PANEL_PATH)
+    flow=await hass.config_entries.options.async_init(entry.entry_id)
+    result=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'sources'})
+    assert result['step_id']=='sources' and len(result['data_schema'].schema)==46
+    result=await hass.config_entries.options.async_configure(result['flow_id'],{'temperature':'sensor.manual_temperature','temperature_mode':'entity'})
+    assert result['step_id']=='summary' and entry.options['revision']==0
+    result=await hass.config_entries.options.async_configure(result['flow_id'],{'confirm':True});await hass.async_block_till_done()
+    assert result['type'] is FlowResultType.CREATE_ENTRY and entry.options['configuration']['sources']['temperature']['entity']=='sensor.manual_temperature'
+    assert entry.options['revision']==1
+    flow=await hass.config_entries.options.async_init(entry.entry_id)
+    result=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'display'})
+    result=await hass.config_entries.options.async_configure(result['flow_id'],{'show_sidebar_panel':True,'card_config':{'title':'Preserved layout','view':{'preset':'one_pager'}}})
+    await hass.async_block_till_done();assert frontend.async_panel_exists(hass,PANEL_PATH)
+    assert entry.options['configuration']['sources']['temperature']['entity']=='sensor.manual_temperature'
 
-async def test_options_reload_unload_preserves_other_options_and_pkg(hass):
-    package(hass)
-    entry = await create(hass, {CONF_SIDEBAR: True})
-    hass.config_entries.async_update_entry(entry, options={**entry.options, "future_option": "keep"})
-    for visible in [False, True]:
-        flow = await hass.config_entries.options.async_init(entry.entry_id)
-        result = await hass.config_entries.options.async_configure(flow["flow_id"], {CONF_SIDEBAR: visible})
-        await hass.async_block_till_done()
-        assert result["type"] is FlowResultType.CREATE_ENTRY
-        assert entry.state is ConfigEntryState.LOADED
-        assert entry.options["future_option"] == "keep"
-        assert frontend.async_panel_exists(hass, PANEL_PATH) is visible
-    assert await hass.config_entries.async_unload(entry.entry_id)
-    await hass.async_block_till_done()
-    assert not frontend.async_panel_exists(hass, PANEL_PATH)
-    assert hass.states.get(CONFIG_ENTITY).state == "7"
-    assert hass.states.get(AIE_ENTITY).attributes["version"] == "2.4.0"
-    assert await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    assert frontend.async_panel_exists(hass, PANEL_PATH)
+async def test_registry_discovery_ambiguity_units_and_manual_precedence(hass):
+    entry=await create(hass);registry=er.async_get(hass);devices=dr.async_get(hass)
+    device=devices.async_get_or_create(config_entry_id=entry.entry_id,identifiers={('synthetic','station')},name='Synthetic device')
+    def add(uid,name,value,unit,dc=None,sc=None):
+        item=registry.async_get_or_create('sensor','synthetic',uid,device_id=device.id,original_name=name)
+        hass.states.async_set(item.entity_id,value,{'unit_of_measurement':unit,'device_class':dc,'state_class':sc});return item.entity_id
+    t=add('outdoor','Outdoor temperature','unavailable','°C','temperature')
+    add('wind_a','Windgeschwindigkeit','2','m/s','wind_speed');add('wind_b','Windgeschwindigkeit','3','m/s','wind_speed')
+    rain=add('counter','Niederschlag kumulativ','3','mm','precipitation','total_increasing')
+    add('rate','Regenrate','2','mm/h','precipitation_intensity')
+    from custom_components.weather_station_premium.discovery import inspect
+    report=inspect(hass,entry,device.id);s=report['suggestions']
+    assert s['temperature']['source']['entity']==t and s['temperature']['status']=='unavailable'
+    assert s['wind_speed']['confidence']=='ambiguous' and not s['wind_speed']['source']['entity']
+    assert s['rain']['source']['entity']==rain and s['rain_rate']['source']['entity']!=rain
+    cfg=deepcopy(entry.options['configuration']);cfg['sources']['temperature']={'entity':'sensor.manual_override','mode':'entity'};entry.runtime_data.apply(cfg,0)
+    assert inspect(hass,entry,device.id)['suggestions']['temperature']['source']['entity']=='sensor.manual_override'
 
+async def test_legacy_producer_blocks_before_native_registration(hass):
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    legacy=defaults();legacy['parameters']['heat']=31
+    hass.states.async_set('sensor.wetterstation_konfiguration','7',{'config':legacy,'backup':defaults()})
+    registry=er.async_get(hass);registry.async_get_or_create('sensor','template','wsp_aie_state',suggested_object_id='wetterstation_wetterzustand')
+    entry=MockConfigEntry(domain=DOMAIN,data={},options={'show_sidebar_panel':False},version=1);entry.add_to_hass(hass)
+    assert not await hass.config_entries.async_setup(entry.entry_id);await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_ERROR
+    assert entry.options['configuration']==legacy and entry.options['revision']==7
+    assert hass.states.get('sensor.wetterstation_konfiguration').state=='7'
+    assert not any(e.platform==DOMAIN for e in registry.entities.values())
+    assert entry.data['migration_status']=='handover_required'
 
-async def test_new_install_requires_explicit_pkg_acknowledgement(hass):
-    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], {CONF_SIDEBAR: True})
-    assert result["type"] is FlowResultType.FORM
-    assert result["errors"]["base"] == "pkg_required"
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_SIDEBAR: True, "acknowledge_pkg": True, "use_default_display": True})
-    await hass.async_block_till_done()
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["result"].state is ConfigEntryState.LOADED
-    assert hass.states.get(CONFIG_ENTITY) is None
-    assert hass.states.get(AIE_ENTITY) is None
-    assert frontend.async_panel_exists(hass, PANEL_PATH)
-
-
-async def test_bootstrap_discarded_only_after_central_confirmation(hass):
-    package(hass, configured=False)
-    entry = await create(hass, {CONF_SIDEBAR: True, CONF_CARD: {
-        "title": "Keep display title", "entities": {"temperature": "sensor.synthetic_temperature"},
-    }})
-    assert entry.options[CONF_BOOTSTRAP] == {"temperature": "sensor.synthetic_temperature"}
-    hass.states.async_set(CONFIG_ENTITY, "8", {"config": {"schema": 1}, "backup": {"schema": 1}})
-    await hass.async_block_till_done()
-    assert CONF_BOOTSTRAP not in entry.options
-    assert entry.options[CONF_CARD]["title"] == "Keep display title"
-    assert hass.states.get(CONFIG_ENTITY).state == "8"
-    assert hass.states.get(CONFIG_ENTITY).attributes["backup"] == {"schema": 1}
-
-
-async def test_conflicting_panel_is_not_removed(hass):
-    package(hass)
-    frontend.async_register_built_in_panel(hass, "custom", frontend_url_path=PANEL_PATH, config={"owner": "other"})
-    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
-    result = await hass.config_entries.flow.async_configure(flow["flow_id"], {CONF_SIDEBAR: True, "use_default_display": True})
-    await hass.async_block_till_done()
-    assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["result"].state is ConfigEntryState.SETUP_ERROR
-    assert frontend.async_panel_exists(hass, PANEL_PATH)
+async def test_admin_websocket_revision_and_native_helper_security(hass,hass_ws_client,hass_read_only_user):
+    entry=await create(hass);client=await hass_ws_client(hass)
+    await client.send_json({'id':1,'type':'weather_station_premium/setup'});response=await client.receive_json();assert response['success'] and response['result']['ready']
+    cfg=deepcopy(entry.options['configuration']);cfg['helpers']['heartbeat_warn']=130
+    await client.send_json({'id':2,'type':'weather_station_premium/apply','configuration':cfg,'expected_revision':0,'request':'admin-test'});response=await client.receive_json();assert response['success']
+    assert entry.options['revision']==1 and entry.options['configuration']['helpers']['heartbeat_warn']==130
+    readonly=await hass_ws_client(hass,user=hass_read_only_user)
+    await readonly.send_json({'id':1,'type':'weather_station_premium/apply','configuration':cfg,'expected_revision':1});response=await readonly.receive_json();assert not response['success']
+    from homeassistant.core import Context
+    with pytest.raises(Exception):await entry.runtime_data.set_helper('pause',True,Context(user_id=hass_read_only_user.id))
+    assert entry.options['revision']==1
