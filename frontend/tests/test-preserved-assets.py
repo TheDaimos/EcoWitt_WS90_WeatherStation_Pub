@@ -32,11 +32,15 @@ engines={'weather-effects.js':'e2f8452f43e7da2103fca85ce4a36602df4cc25fdbf625115
          'weather-effects-classic.js':'18aa0086a06bea39ab32cfdf5aabd56013c5b6bdd6964505abbddfb8e509ddef'}
 for name,digest in engines.items():
     # Git's text checkout can use CRLF on Windows; compare the exact Git/LF source.
-    assert sha((F/name).read_text(encoding='utf-8').encode('utf-8'))==digest,name
+    source=(F/name).read_text(encoding='utf-8')
+    # Only the approved wipe eligibility and classic freeze-drift argument
+    # may differ from the original engine. Reverse those exact edits.
+    source=source.replace("const WIPE_MODES=['rain','dew','frost','fog','snow'];","const WIPE_MODES=['rain','dew','frost'];").replace("['rain','dew','frost','fog','snow'].includes(this.mode)","['rain','dew','frost'].includes(this.mode)").replace("tick(freezeDrift=false){if(!freezeDrift&&","tick(){if(")
+    assert sha(source.encode('utf-8'))==digest,name
 for direction,blob in [('left','fce7231f597e8644e049d7aaf62f096c7aa81499'),('right','6b192ea51fb19948b3396a2a3cb9211b46d9b464')]:
     name=f'gewitterradar-chevron-{direction}-silver-hires.svg'
     raw=(F/'assets'/name).read_bytes()
     assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==blob,name
     master=R/'artwork/compass-chevron/hires'/name
     if master.exists():assert master.read_bytes()==raw
-print(f'PASS: 38 Retina runtime images, {masters_checked} available Golden Masters, all 61 baseline premium/runtime assets, both original engines, and exact upstream silver SVGs')
+print(f'PASS: 38 Retina runtime images, {masters_checked} available Golden Masters, all 61 baseline premium/runtime assets, original engine rendering (except approved wipe gates), and exact upstream silver SVGs')
