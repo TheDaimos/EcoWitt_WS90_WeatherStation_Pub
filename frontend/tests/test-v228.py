@@ -32,7 +32,7 @@ try:
         raise AssertionError((selector,'unstable'))
     page.goto(url+'/demo.html');page.wait_for_function('window.demoCard && demoCard._coverageMask')
     page.evaluate("document.querySelector('.note').style.display='none';document.querySelector('main').style.cssText='width:100%;padding:0'")
-    assert page.evaluate("demoCard._extent==='station' && demoCard._systemSnapshot().frontend==='2.2.8 DEV'")
+    assert page.evaluate("demoCard._extent==='station' && demoCard._systemSnapshot().frontend===demoCard.frontendVersion")
     tap('[data-diag-gear]');tap('[data-aie-tab=effects]')
     assert page.locator('[data-aie-extent]').count()==2
     page.evaluate("window.originalGlass=demoCard._glass")
