@@ -1,5 +1,10 @@
 # Changelog
 
+## V2.2.9 DEV — 2026-12-04
+
+- Animierte goldene und platin-silberne Horizontindikatoren für Sonne und Mond; ±0,5° Übergangsbereich mit Metallbalken und Bewegungsrichtung. Keine Änderung der Auf-/Untergangszeiten.
+
+
 ## V2.2.8 DEV — 2026-12-04
 
 - Zwei unabhängige räumliche Wettermodi: Gesamte Wetterstation / Header betont.
