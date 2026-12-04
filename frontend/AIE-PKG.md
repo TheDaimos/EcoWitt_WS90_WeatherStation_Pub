@@ -1,4 +1,10 @@
-# Weather Station Premium · V2.2.3 DEV / AIE-PKG V2.2.2
+# Weather Station Premium · V2.3.1 DEV / AIE-PKG V2.3.1
+
+## Optionale externe Blitzerkennung (neu)
+
+Im oberen Abschnitt `Wetterstation Blitzkonfiguration` der PKG `state: "{{ true }}"` zum Aktivieren oder `false` zum Deaktivieren setzen. Die öffentliche Vorlage ist standardmäßig deaktiviert. `distance_entity`, `counter_entity` und optional `azimuth_entity` auf die eigenen Sensoren setzen (YAML-Anker am Ende der beiden Pflichtschlüssel behalten). Entfernung muss eine gültige Einheit km, mi oder m haben; Zähler je Blitz ansteigen. Radius 10 km, Nachlauf 30 min (konfigurierbar: >0–1000 km, 1–180 min). Die Integration selbst muss den gewünschten Radius abdecken. Ein neuer bestätigter Blitz im Radius aktiviert `sensor.wetterstation_blitzaktivitaet` und AIE `thunderstorm`; weiter entfernte Meldungen verlängern nicht und löschen den Status nicht. Abstand/Zähler werden zeitlich korreliert (2 s, maximal 15 s alte Reports), Zeitfenster alle 10 s geprüft. Start/Reset/Wiederverbindung erzeugen keinen künstlichen Blitz; bei sehr schnellen Meldungsfolgen können die Sensor-Snapshots Ereignisse zusammenfassen. Kein Ersatz für Warnsysteme. Ohne Meldung ist Gewitterfreiheit nicht bewiesen. AIE-Offline/Pause und Ausblendung bleiben wirksam. Living/Living+ verwenden Claudes vorhandene illustrative Blitze (zusätzlich unmittelbare Meldungsimpulse); Classic bleibt statisch. Kein Regen wird durch den Blitzstatus erfunden.
+
+Persönliche PKG V2.2.2 sichern, nur die eigene aktualisierte PKG installieren (nicht zusätzlich die öffentliche Vorlage); Entitätsregister/IDs beibehalten, Konfiguration prüfen und HA neu starten. Die bisherigen WS90-, Regenzähler- und Heartbeat-Templates bleiben unverändert. Frontend allein ist rückwärtskompatibel, aktiviert aber keine neue Blitzerkennung ohne PKG. Folgende Abschnitte dokumentieren den historischen Stand V2.2.2/V2.2.3.
 ## Atmospheric Intelligence Engine — Installation und Betrieb
 
 Entwicklungsstand mit ausgeführten Jinja- und Browser-Regressionsprüfungen. Diese Prüfungen ersetzen keine reale Home-Assistant-Konfigurationsprüfung und keine Geräteabnahme. Die Wetterzustände sind lokale Indizien und Messwertauswertungen, kein Wetterwarnservice.
