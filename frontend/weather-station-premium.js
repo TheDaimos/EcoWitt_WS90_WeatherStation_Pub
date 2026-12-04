@@ -1,18 +1,18 @@
-/* Weather Station Premium 2.2.4 DEV — Home Assistant Lovelace */
-import {SpringCompass,compassSVG} from './compass.js?v=2.2.4';
-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=2.2.4';
-import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=2.2.4';
-import {celestial,phaseName,skySVG,moonSelection,moonHalo} from './astronomy.js?v=2.2.4';
-import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.2.4';
-import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.2.4';
-import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.2.4';
-import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=2.2.4';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,cycleWeatherIconSize} from './aie.js?v=2.2.4';
-import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,narrowProtection,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=2.2.4';
-import {moonMaterialCSS} from './moon-material.js?v=2.2.4';
-import {premiumButtonCSS} from './premium-buttons.js?v=2.2.4';
-import {skyInterpretation} from './sky-evidence.js?v=2.2.4';
-const TAG='weather-station-premium',VERSION='2.2.4',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+/* Weather Station Premium 2.2.5 DEV — Home Assistant Lovelace */
+import {SpringCompass,compassSVG} from './compass.js?v=2.2.5';
+import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=2.2.5';
+import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=2.2.5';
+import {celestial,phaseName,skySVG,moonSelection,moonHalo} from './astronomy.js?v=2.2.5';
+import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.2.5';
+import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.2.5';
+import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.2.5';
+import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=2.2.5';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,cycleWeatherIconSize} from './aie.js?v=2.2.5';
+import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,narrowProtection,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=2.2.5';
+import {moonMaterialCSS} from './moon-material.js?v=2.2.5';
+import {premiumButtonCSS} from './premium-buttons.js?v=2.2.5';
+import {skyInterpretation} from './sky-evidence.js?v=2.2.5';
+const TAG='weather-station-premium',VERSION='2.2.5',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
@@ -257,9 +257,16 @@ class WeatherStationPremium extends HTMLElement{
 .menu .menutitle [data-close-menu]:focus-visible .premium-close-icon{filter:drop-shadow(0 0 3px #f4d18b) drop-shadow(0 0 5px #f4d18b88)}
 .menu:focus{outline:none}
 ${stationCSS}${moonMaterialCSS}${detailRefinementCSS}${skyEvidenceCSS}${premiumButtonCSS}
-/* V2.2.4: shared inset, weather emblems float in front. */
-ha-card{padding:18px}
-.shell,.shell[data-preset=one_pager]{padding:0;border:0;border-radius:0}
+/* Weather emblems float in front. The full-bleed surface is separate from the bezel and content inset. */
+ha-card{--bezel-width:18px;--tile-gap:10px;padding:var(--bezel-width)}
+.shell,.shell[data-preset=one_pager]{margin:calc(-1 * var(--bezel-width));padding:calc(var(--bezel-width) + var(--tile-gap));border:0;border-radius:inherit}
+.shell[data-preset=one_pager]{--tile-gap:7px}
+.shell .grid,.shell .overview[data-preset=one_pager],.shell .overview[data-preset=one_pager] .grid{gap:var(--tile-gap)}
+.shell .overview:not([data-one-wide=true]):not([data-one-fit=true])>.sky-panel{margin-top:var(--tile-gap)}
+.shell .overview:is([data-one-wide=true],[data-one-fit=true])>.sky-panel{margin-top:0}
+/* All information buttons share secondary visual priority, below the glass;
+   the glass remains pointer-transparent except in explicit wipe mode. */
+.shell :is(.panel-header,.skytitle) button[data-info]{position:relative;z-index:1}
 .shell>header,.shell[data-preset=one_pager]>header{padding-inline:5px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand controls' 'weather weather';gap:4px;min-height:0;align-items:start;overflow:visible}
 .shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand controls'}
 .aie-brand,.aie-brand .brand{min-width:0;overflow:visible}
@@ -275,7 +282,7 @@ ha-card{padding:18px}
 .aie-center .aie-primary>small{display:none}
 .aie-size-options{display:flex;flex-wrap:wrap;gap:5px}.aie-size-options button{padding:7px 10px}
 @container station (max-width:1050px){.shell>header>.aie-center{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.5fr) repeat(2,minmax(0,1fr));max-width:760px}.aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(3 + var(--slot))}.aie-center button[data-aie-rank="5"],.aie-center button[data-aie-rank="6"]{display:none}}
-@container station (max-width:620px){ha-card{padding:18px}.shell,.shell[data-preset=one_pager]{padding:0}.shell>header,.shell[data-preset=one_pager]>header{padding-inline:5px}.shell>header>.aie-center{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);max-width:420px;--weather-diameter:88px}.shell>header>.aie-center[data-weather-size=small]{--weather-diameter:58px}.shell>header>.aie-center[data-weather-size=large]{--weather-diameter:112px}.shell>header>.aie-center[data-weather-size=maximized]{--weather-diameter:144px}.aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(2 + var(--slot))}.aie-center button[data-aie-rank="3"],.aie-center button[data-aie-rank="4"]{display:none}.aie-brand .title{font-size:clamp(13px,3.8cqw,18px)}}
+@container station (max-width:620px){.shell{--tile-gap:7px}.shell>header,.shell[data-preset=one_pager]>header{padding-inline:5px}.shell>header>.aie-center{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);max-width:420px;--weather-diameter:88px}.shell>header>.aie-center[data-weather-size=small]{--weather-diameter:58px}.shell>header>.aie-center[data-weather-size=large]{--weather-diameter:112px}.shell>header>.aie-center[data-weather-size=maximized]{--weather-diameter:144px}.aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(2 + var(--slot))}.aie-center button[data-aie-rank="3"],.aie-center button[data-aie-rank="4"]{display:none}.aie-brand .title{font-size:clamp(13px,3.8cqw,18px)}}
 @container station (max-width:440px){.shell>header,.shell[data-preset=one_pager]>header{grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'controls' 'weather'}.shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'controls'}.shell>header>.system-controls{justify-self:end}.aie-brand .brandimg{display:block;width:40px;height:40px;flex:0 0 40px}.aie-brand .eyebrow,.aie-brand .sub{display:block}.aie-brand .eyebrow{font-size:8px}.aie-brand .sub{font-size:10px}.aie-brand .title{font-size:17px}}
 .overview .wind-history-head,.overview[data-preset=one_pager] .wind-history-head{padding:5px 10px;gap:9px;min-height:24px}
 .aie-journal-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center}.aie-journal-row>.aie-journal-gap{width:38px;text-align:center;flex:none}.aie-journal-row>span{min-width:0}.aie-journal-row>small{white-space:nowrap}
