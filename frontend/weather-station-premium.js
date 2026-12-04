@@ -1,18 +1,18 @@
-/* Weather Station Premium 2.2.5 DEV — Home Assistant Lovelace */
-import {SpringCompass,compassSVG} from './compass.js?v=2.2.5';
-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=2.2.5';
-import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=2.2.5';
-import {celestial,phaseName,skySVG,moonSelection,moonHalo} from './astronomy.js?v=2.2.5';
-import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.2.5';
-import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.2.5';
-import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.2.5';
-import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=2.2.5';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,cycleWeatherIconSize} from './aie.js?v=2.2.5';
-import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,narrowProtection,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=2.2.5';
-import {moonMaterialCSS} from './moon-material.js?v=2.2.5';
-import {premiumButtonCSS} from './premium-buttons.js?v=2.2.5';
-import {skyInterpretation} from './sky-evidence.js?v=2.2.5';
-const TAG='weather-station-premium',VERSION='2.2.5',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+/* Weather Station Premium 2.2.6 DEV — Home Assistant Lovelace */
+import {SpringCompass,compassSVG} from './compass.js?v=2.2.6';
+import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=2.2.6';
+import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=2.2.6';
+import {celestial,phaseName,skySVG,moonSelection,moonHalo} from './astronomy.js?v=2.2.6';
+import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.2.6';
+import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.2.6';
+import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.2.6';
+import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=2.2.6';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,cycleWeatherIconSize} from './aie.js?v=2.2.6';
+import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,narrowProtection,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=2.2.6';
+import {moonMaterialCSS} from './moon-material.js?v=2.2.6';
+import {premiumButtonCSS} from './premium-buttons.js?v=2.2.6';
+import {skyInterpretation} from './sky-evidence.js?v=2.2.6';
+const TAG='weather-station-premium',VERSION='2.2.6',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
@@ -258,8 +258,12 @@ class WeatherStationPremium extends HTMLElement{
 .menu:focus{outline:none}
 ${stationCSS}${moonMaterialCSS}${detailRefinementCSS}${skyEvidenceCSS}${premiumButtonCSS}
 /* Weather emblems float in front. The full-bleed surface is separate from the bezel and content inset. */
-ha-card{--bezel-width:18px;--tile-gap:10px;padding:var(--bezel-width)}
-.shell,.shell[data-preset=one_pager]{margin:calc(-1 * var(--bezel-width));padding:calc(var(--bezel-width) + var(--tile-gap));border:0;border-radius:inherit}
+/* Keep the original nine-slice artwork at its original scale, but clip its
+   opaque inner backing. Measured source edge widths: top 82, right 38,
+   bottom 67, left 82 of the 125px slices (18 CSS px). */
+ha-card{--bezel-width:18px;--rim-top:12px;--rim-right:6px;--rim-bottom:10px;--rim-left:12px;--tile-gap:10px;padding:var(--bezel-width)}
+ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--rim-left) var(--rim-top),var(--rim-left) calc(100% - var(--rim-bottom)),calc(100% - var(--rim-right)) calc(100% - var(--rim-bottom)),calc(100% - var(--rim-right)) var(--rim-top),var(--rim-left) var(--rim-top),0 0)}
+.shell,.shell[data-preset=one_pager]{margin:calc(-1 * var(--bezel-width));padding:calc(var(--rim-top) + var(--tile-gap)) calc(var(--rim-right) + var(--tile-gap)) calc(var(--rim-bottom) + var(--tile-gap)) calc(var(--rim-left) + var(--tile-gap));border:0;border-radius:inherit}
 .shell[data-preset=one_pager]{--tile-gap:7px}
 .shell .grid,.shell .overview[data-preset=one_pager],.shell .overview[data-preset=one_pager] .grid{gap:var(--tile-gap)}
 .shell .overview:not([data-one-wide=true]):not([data-one-fit=true])>.sky-panel{margin-top:var(--tile-gap)}
