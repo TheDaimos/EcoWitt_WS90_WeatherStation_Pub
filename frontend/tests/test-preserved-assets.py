@@ -28,7 +28,8 @@ baseline=json.loads((F/'tests/preserved-assets-v221.json').read_text(encoding='u
 for path,digest in baseline.items():
     current=F/Path(path).relative_to('frontend')
     assert sha(current.read_bytes())==digest,path
-engines={'weather-effects.js':'e2f8452f43e7da2103fca85ce4a36602df4cc25fdbf62511546185987f26054a',
+# V2.3.0: Living core intentionally updated (ice memory, gradual retirement, preview tiers); Classic unchanged.
+engines={'weather-effects.js':'7d13c223f987c95b2e25bf1007833e7e4ff5b38704ec991567432c5ed7f0681f',
          'weather-effects-classic.js':'18aa0086a06bea39ab32cfdf5aabd56013c5b6bdd6964505abbddfb8e509ddef'}
 for name,digest in engines.items():
     # Git's text checkout can use CRLF on Windows; compare the exact Git/LF source.

@@ -4,8 +4,8 @@ on:
     branches:
       - feature/v1.3-premium-redesign
     paths-ignore:
-      - 'docs/V2.2.9-DELIVERY.json'
-      - 'docs/V2.2.9-DEV-HANDOFF.md'
+      - 'docs/V2.3.0-DELIVERY.json'
+      - 'docs/V2.3.0-DEV-HANDOFF.md'
       - 'docs/CLAUDE-WETTEREFFEKTE-AUFTRAG.md'
   workflow_dispatch:
 concurrency:
@@ -17,7 +17,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/feature/v1.3-premium-redesign'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,25 +33,25 @@ jobs:
           python -m pip install -r frontend/tests/requirements.txt
           python -m playwright install --with-deps chromium webkit
       - name: Validate source and build verified DEV delivery
-        run: python tools/test-v229.py
+        run: python tools/test-v230.py
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: WSP-V2.2.9-QA
-          path: deliveries/V2.2.9/qa/
+          name: WSP-V2.3.0-QA
+          path: deliveries/V2.3.0/qa/
           if-no-files-found: warn
           retention-days: 14
       - name: Upload complete delivery
         uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V2.2.9-DEV
+          name: Weather-Station-Premium-V2.3.0-DEV
           path: |
-            deliveries/V2.2.9/Weather-Station-Premium-V2.2.9-DEV.zip
-            deliveries/V2.2.9/Weather-Station-Premium-V2.2.9-DEV-Demo.html
-            deliveries/V2.2.9/Weather-Station-Premium-V2.2.9-Previews.zip
-            deliveries/V2.2.9/V2.2.9-TESTS.md
-            deliveries/V2.2.9/SHA256SUMS.json
-            deliveries/V2.2.9/PACKAGE-VERIFICATION.txt
+            deliveries/V2.3.0/Weather-Station-Premium-V2.3.0-DEV.zip
+            deliveries/V2.3.0/Weather-Station-Premium-V2.3.0-DEV-Demo.html
+            deliveries/V2.3.0/Weather-Station-Premium-V2.3.0-Previews.zip
+            deliveries/V2.3.0/V2.3.0-TESTS.md
+            deliveries/V2.3.0/SHA256SUMS.json
+            deliveries/V2.3.0/PACKAGE-VERIFICATION.txt
           if-no-files-found: error
           retention-days: 90

@@ -1,4 +1,4 @@
-/* Weather Station Premium · Wetterglas V2.2.0 — procedural glass and sky simulation.
+/* Weather Station Premium · Wetterglas V2.3.0 — procedural glass and sky simulation (shared core of Living and Living+).
    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -138,7 +138,7 @@ export class WeatherGlass{
   D.snow=m==='snow'?Math.max(1.2,rr,floor):0;
   D.condens=m==='dew'?Math.max(.65,cond):m==='fog'?Math.max(.45,cond*.8):m==='rain'?cond*.8:0;
   D.fogSky=m==='fog'?Math.max(.6,fogc):m==='dew'?fogc*.5:0;
-  D.freezing=m==='frost'||(m==='snow'&&T<=0);D.cold=clamp(-T/8,.2,1);
+  D.freezing=m==='frost'||(m==='snow'&&T<=0)||((m==='dew'||m==='fog')&&T<=0);D.iceHold=m!=='off'&&T<=.5;D.cold=clamp(-T/8,.2,1);
   const to=((fin(e.windDirection)?e.windDirection:270)+180)*Math.PI/180;D.wx=Math.sin(to)*clamp(ws/100,0,1.2);
   const a=e.atmosphere||'neutral',sun=e.sunAltitude;
   D.dark=fin(sun)?clamp(-sun/14,0,1):['night','stars'].includes(a)?1:a==='twilight'?.5:0;
@@ -199,7 +199,7 @@ export class WeatherGlass{
   const drying=D.rain===0&&D.condens<.3;
   for(const d of this.drops){if(d.dead)continue;
    if(D.freezing&&!d.fr&&Math.random()<dt*.35*D.cold){d.fr=true;d.mov=false;if(!D.snow&&Math.random()<.08&&!this.inZone(d.x,d.y))this.seedStar(d.x,d.y,d.r)}
-   if(!D.freezing&&d.fr&&Math.random()<dt*.4)d.fr=false;
+   if(!D.freezing&&!D.iceHold&&d.fr&&Math.random()<dt*.4)d.fr=false;
    if(d.fr)continue;
    if(d.grow&&!d.mov){d.r+=d.grow*dt;if(Math.random()<dt*2)this.absorb(d)}
    if(drying){d.r-=dt*(.05+Math.max(0,D.T)*.012)*(1.3-(fin(D.rh)?D.rh:80)/100);if(d.r<.6){d.dead=true;continue}}
@@ -230,7 +230,7 @@ export class WeatherGlass{
  seedStar(x,y,r){const a0=rand(6.3);for(let k=0;k<6;k++)this.tips.push({x:x+Math.cos(a0+k*1.047)*r,y:y+Math.sin(a0+k*1.047)*r,a:a0+k*1.047,life:rand(10,26)*(1+this.D.cold),dep:1,acc:0})}
  seedEdge(){const W=this.W,H=this.H,s=Math.random()*4|0,x=s===1?W:s===3?0:rand(W),y=s===0?0:s===2?H:rand(H),a=[Math.PI/2,Math.PI,-Math.PI/2,0][s]+rand(-.7,.7);this.tips.push({x,y,a,life:rand(40,140)*(.6+this.D.cold*.6),dep:0,acc:0})}
  stepFrost(dt){const D=this.D,W=this.W,H=this.H,c=this.fxs;
-  if(!D.freezing){if(this.frostLen>0){this.thawT+=dt;const a=Math.min(.3,dt*(.6+Math.max(0,D.T)*.15));c.save();c.globalCompositeOperation='destination-out';c.fillStyle=`rgba(0,0,0,${a})`;c.fillRect(0,0,W,H);c.restore();this.frostLen*=1-a;this.tips.length=0;if(this.thawT>6){c.clearRect(0,0,W,H);this.frostLen=0}}return}
+  if(!D.freezing){if(D.iceHold){this.tips.length=0;return}if(this.frostLen>0){this.thawT+=dt;const a=Math.min(.3,dt*(.6+Math.max(0,D.T)*.15));c.save();c.globalCompositeOperation='destination-out';c.fillStyle=`rgba(0,0,0,${a})`;c.fillRect(0,0,W,H);c.restore();this.frostLen*=1-a;this.tips.length=0;if(this.thawT>6){c.clearRect(0,0,W,H);this.frostLen=0}}return}
   this.thawT=0;const hum=clamp(1-D.spread/6,.25,1),rate=48*D.cold*hum*this.intensity,budget=(W*H/13)*D.cold*this.intensity;
   if(!(this.regrow===0&&this.wiped)&&this.tips.length<260&&this.frostLen<budget&&Math.random()<dt*(3+4*D.cold))this.seedEdge();
   c.lineCap='round';
@@ -248,13 +248,14 @@ export class WeatherGlass{
  stepSky(dt){const D=this.D,W=this.W,H=this.H,I=this.intensity;this.time+=dt;
   for(const c of this.clouds){c.x+=(D.wx>=0?1:-1)*(3+D.wind*.45)*c.v*dt;if(c.x>W+40)c.x=-380*c.s;if(c.x<-400*c.s)c.x=W+20}
   const want=D.rain>0&&this.sky?Math.min(420,Math.round((D.rain*20+30)*I*W/500*Math.min(2,H/650))):0;
-  while(this.streaks.length<want)this.streaks.push({x:rand(-W*.3,W*1.3),y:rand(-H,0),z:Math.random()});if(this.streaks.length>want)this.streaks.length=want;
-  for(const s of this.streaks){const v=650+s.z*650;s.y+=v*dt;s.x+=v*dt*D.wx*.8;if(s.y>H+30){s.y=rand(-80,-10);s.x=rand(-W*.3,W*1.3)}}
+  while(this.streaks.length<want)this.streaks.push({x:rand(-W*.3,W*1.3),y:rand(-H,0),z:Math.random()});let excess=this.streaks.length-want;
+  for(const s of this.streaks){const v=650+s.z*650;s.y+=v*dt;s.x+=v*dt*D.wx*.8;if(s.y>H+30){if(excess>0){s.dead=true;excess--;continue}s.y=rand(-80,-10);s.x=rand(-W*.3,W*1.3)}}if(this.streaks.some(s=>s.dead))this.streaks=this.streaks.filter(s=>!s.dead);
   const wantF=D.snow>0?Math.min(520,Math.round((D.snow*80+90)*I*W/500*Math.min(2,H/650))):0;
-  while(this.flakes.length<wantF)this.flakes.push({x:rand(-W*.2,W*1.2),y:rand(-H,0),z:Math.random()**1.6,ph:rand(6.3),k:Math.random()*6|0,rot:rand(6.3),spin:rand(-1.5,1.5)});if(this.flakes.length>wantF)this.flakes.length=wantF;
+  while(this.flakes.length<wantF)this.flakes.push({x:rand(-W*.2,W*1.2),y:rand(-H,0),z:Math.random()**1.6,ph:rand(6.3),k:Math.random()*6|0,rot:rand(6.3),spin:rand(-1.5,1.5)});let excessF=this.flakes.length-wantF;
   for(const f of this.flakes){const v=(20+f.z*60)*(1+Math.sin(this.time*2.1+f.ph)*.18);f.y+=v*dt;f.rot+=f.spin*dt;f.x+=(D.wx*90*(.4+f.z)+Math.sin(this.time*(.9+f.z)+f.ph)*(8+f.z*18))*dt;
    if(f.z>.55&&f.z<.85&&Math.random()<dt*.12&&!this.inZone(f.x,f.y)){this.stuck.push({x:f.x,y:f.y,s:rand(3.5,8),rot:rand(6.3),k:Math.random()*4|0,age:0});f.y=-10}
-   if(f.y>H+10){f.y=rand(-40,-5);f.x=rand(-W*.2,W*1.2)}if(f.x>W*1.25)f.x=-W*.2;if(f.x<-W*.25)f.x=W*1.2}
+   if(f.y>H+10){if(excessF>0){f.dead=true;excessF--;continue}f.y=rand(-40,-5);f.x=rand(-W*.2,W*1.2)}if(f.x>W*1.25)f.x=-W*.2;if(f.x<-W*.25)f.x=W*1.2}
+  if(this.flakes.some(f=>f.dead))this.flakes=this.flakes.filter(f=>!f.dead);
   if(D.stars>.45){this.nextShoot-=dt;if(this.nextShoot<0&&!this.shooting){this.shooting={x:rand(W*.1,W*.8),y:rand(20,Math.min(H*.35,320)),a:rand(.35,.75),t:0};this.nextShoot=rand(8,25)}}
   if(this.shooting){this.shooting.t+=dt;if(this.shooting.t>.9)this.shooting=null}
   if(D.storm){this.nextBolt-=dt;if(this.nextBolt<0){this.bolt=this.makeBolt();this.nextBolt=rand(3,11)}}
@@ -341,7 +342,12 @@ export const PREVIEW_PRESETS=[
  ['Nebel',{rain:0,wind:1,dir:90,t:3.5,td:3.3,sun:4,cloud:100,storm:false}],
  ['Frostmorgen',{rain:0,wind:3,dir:60,t:-6,td:-7.2,sun:3,cloud:0,storm:false}],
  ['Schneefall',{rain:3,wind:16,dir:300,t:-1.5,td:-2.4,sun:6,cloud:100,storm:false}],
- ['Sommersonne',{rain:0,wind:10,dir:200,t:29,td:13,sun:55,cloud:8,storm:false}]
+ ['Sommersonne',{rain:0,wind:10,dir:200,t:29,td:13,sun:55,cloud:8,storm:false}],
+ ['Leichter Frost',{rain:0,wind:2,dir:80,t:-1.5,td:-2.6,sun:6,cloud:20,storm:false}],
+ ['Starker Frost',{rain:0,wind:1,dir:60,t:-10,td:-11.2,sun:-8,cloud:0,storm:false}],
+ ['Reifnacht',{rain:0,wind:1,dir:90,t:-3,td:-3.4,sun:-25,cloud:5,storm:false}],
+ ['Dunst bei Frost',{rain:0,wind:3,dir:250,t:-2.4,td:-3,sun:4,cloud:70,storm:false}],
+ ['Starker Beschlag',{rain:0,wind:0,dir:90,t:7,td:6.85,sun:-12,cloud:60,storm:false}]
 ];
 const SLIDERS=[['rain','Regenrate',0,40,.1,'mm/h',1],['wind','Wind',0,120,1,'km/h',0],['dir','Windrichtung',0,359,1,'°',0],['t','Temperatur',-15,35,.1,'°C',1],['td','Taupunkt',-20,30,.1,'°C',1],['sun','Sonnenhöhe',-60,60,1,'°',0],['cloud','Bewölkung',0,100,1,'%',0]];
 /* Simulation-only, simplified mode choice for the visual preview (AIE thresholds for fog/dew; no AIE windows or hysteresis). */
@@ -355,7 +361,8 @@ export const previewCSS=`.wgp{display:grid;gap:12px}.wgp-note{margin:0;color:#c2
 .wgp-sl{display:grid;grid-template-columns:104px minmax(0,1fr) 70px;align-items:center;gap:8px}.wgp-sl label{font-size:12px;color:#aab8c7}.wgp-sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}.wgp-sl input{width:100%;accent-color:#d4b06a}
 .wgp-tags{display:flex;flex-wrap:wrap;gap:5px}.wgp-tags span{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid #24344f;color:#8d9bb2}.wgp-tags span.on{color:#cfe3ff;border-color:#3c6ea8;background:#11243f}.wgp-stats{font:11px/1.4 ui-monospace,monospace;color:#8d9bb2}
 @media(max-width:460px){.wgp-sl{grid-template-columns:88px minmax(0,1fr) 62px}}`;
-export function previewMarkup(){const f=(v,d)=>Number(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const TIER_LABELS={classic:'Classic',living:'Living',livingplus:'Living+'};
+export function previewMarkup(tiers=null,active='living'){const f=(v,d)=>Number(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
  return `<style>${previewCSS}</style><div class="wgp" data-wgp><p class="wgp-note">Simulierte Werte – keine Live-Messung und keine Wetterbestätigung. Die Vorschau nutzt dieselbe Engine wie die Karte; die Live-Effekte bleiben unverändert.</p>
 <div class="wgp-stage" data-wgp-stage><canvas class="weather-sky" aria-hidden="true"></canvas><div class="wgp-ui"><div class="wgp-protect"><div class="wgp-big"><span data-wgp-v="t">–</span><small>°C</small></div><div class="wgp-state" data-wgp-v="state"></div></div>
 <div class="wgp-row wgp-protect"><div><span>Luftfeuchte</span><b data-wgp-v="rh">–</b></div><div><span>Taupunkt</span><b data-wgp-v="td">–</b></div><div><span>Wind</span><b data-wgp-v="wind">–</b></div></div>
@@ -363,7 +370,7 @@ export function previewMarkup(){const f=(v,d)=>Number(v).toLocaleString('de-DE',
 <canvas class="weather-glass" aria-hidden="true"></canvas><span class="wgp-badge">Vorschau · simuliert</span><div class="wgp-tools"><button data-wgp-wipe aria-pressed="false">Wischen</button><button data-wgp-clear>Klar</button></div></div>
 <div class="wgp-chips">${PREVIEW_PRESETS.map((p,i)=>`<button data-wgp-preset="${i}" aria-pressed="${i===0}">${p[0]}</button>`).join('')}</div>
 <div>${SLIDERS.map(([k,l,mn,mx,st,u])=>`<div class="wgp-sl"><label for="wgp-${k}">${l}</label><input type="range" id="wgp-${k}" data-wgp-s="${k}" min="${mn}" max="${mx}" step="${st}"><output data-wgp-o="${k}"></output></div>`).join('')}</div>
-<div class="wgp-chips"><button data-wgp-storm aria-pressed="false">Gewitter</button><button data-wgp-fps aria-pressed="false">60 fps</button></div><div class="wgp-tags" data-wgp-tags></div><div class="wgp-stats" data-wgp-stats></div></div>`}
+${tiers?`<div class="wgp-chips" data-wgp-tiers role="group" aria-label="Darstellungsstufe der Vorschau">${tiers.map(t=>`<button data-wgp-tier="${t}" aria-pressed="${t===active}">${TIER_LABELS[t]||t}</button>`).join('')}</div>`:''}<div class="wgp-chips"><button data-wgp-storm aria-pressed="false">Gewitter</button><button data-wgp-fps aria-pressed="false">60 fps</button></div><div class="wgp-tags" data-wgp-tags></div><div class="wgp-stats" data-wgp-stats></div></div>`}
 const MODE_LABEL={off:'Aus',clear:'Klar',rain:'Regen',dew:'Kondensation',fog:'Nebel',snow:'Schnee',frost:'Eisblumen'};
 /* live: {t,td,rain,wind,dir,sun} from the card; missing values fall back to a neutral night. */
 export function mountPreview(root,live={},cfg={}){const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];const box=q('[data-wgp]');if(!box)return null;
@@ -371,13 +378,14 @@ export function mountPreview(root,live={},cfg={}){const q=s=>root.querySelector(
  const pick=(v,d)=>fin(v)?v:d;
  const fromLive=()=>({rain:pick(live.rain,0),wind:pick(live.wind,4),dir:pick(live.dir,250),t:pick(live.t,6.4),td:Math.min(pick(live.td,pick(live.t,6.4)-2),pick(live.t,6.4)),sun:pick(live.sun,-20),cloud:live.cloud??40,storm:false});
  const S=fromLive();
- const glass=new WeatherGlass(q('.wgp-stage canvas.weather-glass'),{...cfg,paint_sky:true,sky:true,fps:30,protect_selector:'.wgp-protect',sky_canvas:q('.wgp-stage canvas.weather-sky')});
+ const make=tier=>{const C=cfg.tiers?.[tier]||WeatherGlass,g=new C(q('.wgp-stage canvas.weather-glass'),{...cfg,paint_sky:true,sky:true,fps:30,protect_selector:'.wgp-protect',sky_canvas:q('.wgp-stage canvas.weather-sky')});g.previewTier=tier;return g};
+ let glass=make(cfg.tier||'living');const api={get glass(){return glass},state:S};
  const sync=()=>{if(S.td>S.t)S.td=S.t;for(const [k,,,,,u,d] of SLIDERS){const i=q(`[data-wgp-s="${k}"]`);if(i)i.value=S[k];const o=q(`[data-wgp-o="${k}"]`);if(o)o.textContent=fmt(+S[k],d)+' '+u}
   const mode=previewMode(S),rh=humidityFrom(S.t,S.td),set=(k,v)=>{const n=q(`[data-wgp-v="${k}"]`);if(n)n.textContent=v};
   set('t',fmt(S.t,1));set('rh',fmt(rh,0)+' %');set('td',fmt(S.td,1)+' °C');set('wind',fmt(S.wind,0)+' km/h');set('rain',fmt(S.rain,1)+' mm/h');set('spread',fmt(S.t-S.td,1)+' K');set('mode',MODE_LABEL[mode]);
   const atmo=S.sun<-6?(S.cloud<30?'stars':'night'):S.sun<0?'twilight':(S.cloud<35?'sunny':'daylight');
   glass.setMode(mode);glass.update({temperature:S.t,dewPoint:S.td,humidity:rh,rainRate:S.rain,windSpeed:S.wind,windDirection:S.dir,sunAltitude:S.sun,atmosphere:atmo,cloud:S.cloud/100,storm:S.storm});
-  const D=glass.D,tags=[['Regen',D.rain>0],['Schnee',D.snow>0],['Beschlag',D.condens>.25],['Frost',D.freezing],['Nebel',D.fogSky>.2],['Nacht',D.dark>.6],['Sterne',D.stars>.3],['Sturm',S.wind>=62],['Gewitter',S.storm]];
+  const D=glass.D||{},tags=[['Regen',D.rain>0],['Schnee',D.snow>0],['Beschlag',D.condens>.25],['Frost',D.freezing],['Nebel',D.fogSky>.2],['Nacht',D.dark>.6],['Sterne',D.stars>.3],['Sturm',S.wind>=62],['Gewitter',S.storm]];
   const tg=q('[data-wgp-tags]');if(tg)tg.innerHTML=tags.map(([n,on])=>`<span class="${on?'on':''}">${n}</span>`).join('');set('state',tags.filter(t=>t[1]).map(t=>t[0]).join(' · ')||'Trocken');
   q('[data-wgp-storm]')?.setAttribute('aria-pressed',String(S.storm));};
  const clearPresets=()=>qa('[data-wgp-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -387,9 +395,10 @@ export function mountPreview(root,live={},cfg={}){const q=s=>root.querySelector(
   else if(d.wgpStorm!==undefined){e.stopPropagation();S.storm=!S.storm;sync()}
   else if(d.wgpWipe!==undefined){e.stopPropagation();const on=b.getAttribute('aria-pressed')!=='true';glass.setWipe(on);b.setAttribute('aria-pressed',String(glass.active));b.textContent=glass.active?'Stopp':'Wischen'}
   else if(d.wgpClear!==undefined){e.stopPropagation();glass.clearAll()}
-  else if(d.wgpFps!==undefined){e.stopPropagation();glass.fps=glass.fps===60?30:60;b.setAttribute('aria-pressed',String(glass.fps===60))}};
+  else if(d.wgpFps!==undefined){e.stopPropagation();glass.fps=glass.fps===60?30:60;b.setAttribute('aria-pressed',String(glass.fps===60))}
+  else if(d.wgpTier!==undefined){e.stopPropagation();if(d.wgpTier===glass.previewTier)return;const fps=glass.fps;glass.destroy();glass=make(d.wgpTier);glass.fps=fps;qa('[data-wgp-tier]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sky=q('.wgp-stage canvas.weather-sky');if(sky)sky.hidden=d.wgpTier==='classic';const w=q('[data-wgp-wipe]');if(w){w.setAttribute('aria-pressed','false');w.textContent='Wischen'}glass.setMode('off');sync();glass.warm?.(3);glass.schedule?.()}};
  box.addEventListener('input',onInput);box.addEventListener('click',onClick);
- let n=0;const stats=setInterval(()=>{const st=q('[data-wgp-stats]');if(st)st.textContent=`${glass.drops.length} Tropfen · ${glass.drops.filter(d=>d.mov).length} laufen · Eisranken ${glass.tips.length} · Auflösung ×${fmt(glass.DPR,2)}`;if(++n%2===0)glass.tick()},1000);
- sync();glass.warm(3);glass.schedule();
- return {glass,state:S,destroy(){clearInterval(stats);box.removeEventListener('input',onInput);box.removeEventListener('click',onClick);glass.destroy()}};
+ let n=0;const stats=setInterval(()=>{const st=q('[data-wgp-stats]');if(st)st.textContent=glass.drops?`${TIER_LABELS[glass.previewTier]||''} · ${glass.drops.length} Tropfen · ${glass.drops.filter(d=>d.mov).length} laufen · Eis ${glass.fronds?glass.fronds.length+glass.flowers.length:glass.tips.length} · Auflösung ×${fmt(glass.DPR,2)}`:`${TIER_LABELS[glass.previewTier]||''} · Standbild`;if(++n%2===0)glass.tick()},1000);
+ sync();glass.warm?.(3);glass.schedule?.();
+ api.destroy=()=>{clearInterval(stats);box.removeEventListener('input',onInput);box.removeEventListener('click',onClick);glass.destroy()};return api;
 }

@@ -51,7 +51,7 @@ export function systemSnapshot(card){
   heartbeat:attrs.heartbeat||s('sensor.wetterstation_ws90_heartbeat')||'unbekannt',
   age:age!=null&&age!==''&&Number.isFinite(Number(age))?Math.max(0,Number(age))+' s':'unbekannt',
   quality:attrs.datenqualitaet||'unbekannt',aieVersion:attrs.version||'unbekannt',frontend:card.frontendVersion,
-  renderer:card._weatherEngine==='classic'?'Classic Weather':'Living Weather',
+  renderer:(({classic:'Classic Weather',livingplus:'Living+ Weather'})[card._weatherEngine]||'Living Weather')+(card._weatherChoice==='auto'?' (automatisch'+(card._autoDowngraded?', heruntergestuft':'')+')':''),
   requested:card._effectDiagnostic?.requested||'unbekannt',rendered:card._glass?.mode||'off',
   suppression:card._effectDiagnostic?.reason||'Keine',source:card._effectDiagnostic?.source||'unbekannt',animation:card._glass?.paused?'Pausiert (Vorschau)':card._weatherEngine==='classic'?'Standbild (Classic)':card._glass?.reduced?'Standbild (reduzierte Bewegung)':card._glass?.raf?'Animation aktiv':'Keine aktive Animation',
   inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/11 gültig':'siehe Messwertanalyse',

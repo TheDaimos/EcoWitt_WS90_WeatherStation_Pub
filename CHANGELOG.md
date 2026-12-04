@@ -1,5 +1,12 @@
 # Changelog
 
+## V2.3.0 DEV — 2026-12-04
+
+- Neue Wetterdarstellung Living+ (Claude): gewachsener Frost mit Reifband, Farnwedeln und Eisblumen in drei Reifestufen, Tauen zu Perlen; vierstufiger Beschlag mit Laufspuren, Höfen, Perlenketten, Dichtegradient und Wischschlieren.
+- Wetterdarstellung Automatisch mit Leistungsabstufung auf Living.
+- Alle Stufen: Eisgedächtnis bis +0,5 °C, Frostdominanz bei Tau/Dunst unter 0 °C, weiches Auslaufen von Regen/Schnee, Classic-Überblendung. Vorschau mit Stufenwahl und fünf neuen Szenen. Classic-Renderer, AIE und PKG unverändert.
+
+
 ## V2.2.9 DEV — 2026-12-04
 
 - Animierte goldene und platin-silberne Horizontindikatoren für Sonne und Mond; ±0,5° Übergangsbereich mit Metallbalken und Bewegungsrichtung. Keine Änderung der Auf-/Untergangszeiten.

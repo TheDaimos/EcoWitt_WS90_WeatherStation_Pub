@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.2.9 DEV
+# WEATHER STATION PREMIUM – V2.3.0 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -164,7 +164,14 @@ compass:
 # Kein Nachweis realer Kondensation, Eisbildung oder Wetterwarnungen.
 # Kurzform weather_effects: false deaktiviert den Startzustand ebenfalls.
 weather_effects:
-  # Wetterdarstellung: living (Lebendig, Standard) oder classic (Starr).
+  # Wetterdarstellung (Startwert, alle optional):
+  #   classic     = Starr (Classic Weather, statische Bilder)
+  #   living      = Lebendig (Living Weather, Standard)
+  #   living_plus = Lebendig+ (Living+ Weather: gewachsene Eisblumen und
+  #                 Farnfrost, Reifband, Beschlag mit Laufspuren; mehr Rechenlast)
+  #   auto        = Automatisch: Living+ auf leistungsstarken Geräten, Living bei
+  #                 reduzierter Bewegung/schwacher Hardware; bei dauerhaft zu
+  #                 niedriger Bildrate einmalig Abstufung auf Living.
   # Die Wahl im Zahnrad-Menü überschreibt diesen Startwert lokal pro Browser/Karte.
   engine: living
   # true = Effekte initial an; zuletzt gespeicherter Browserzustand gilt.

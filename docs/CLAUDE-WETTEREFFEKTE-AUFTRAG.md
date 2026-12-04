@@ -35,3 +35,7 @@ Schutzmasken: weich auslaufende Alpha-Kanten, natürliche Ovale/Kapseln an tats�
 
 ## Abschluss
 Gezielte Tests für beide Renderer, alle drei Überdeckungsmodi, alle Ansichten (repräsentative gezielte Prüfungen je Layout), stets freies Stationslogo und überdeckte Info-i, Vorschau/Live, Wischen/Klar, Zustandswechsel, Desktop/iPad/Mobile und Performance. Vollständiges Installations-ZIP und Demo erstellen, YAML/Dokumentation bei Bedarf kommentieren (true/false). Keine ausufernde Testmatrix. Tatsächlich durchgeführte Tests und Einschränkungen dokumentieren. DEV-Branch committen/pushen und Remote-HEAD prüfen; kein Main-Merge, kein Force-Push. Die Betreiberfreigabe für Stufe 1 liegt vor; zusätzlich muss die oben genannte Startbedingung erfüllt sein. Nach Abschluss V2.3.0 aktiv abgeben, damit ChatGPT erst nach erneuter Betreiberfreigabe übernimmt.
+
+## Stand V2.3.0 – Stufe 1 abgeschlossen (Claude, 2026-12-04)
+
+Living+, Automatisch, Eisgedächtnis/Frostdominanz in allen Stufen, weiche Übergänge, Classic-Überblendung, Vorschau-Stufenwahl und Desktop-Befund umgesetzt bzw. dokumentiert; siehe [V2.3.0-DEV-HANDOFF.md](V2.3.0-DEV-HANDOFF.md). Exklusive Phase beendet und aktiv zurückgegeben; ChatGPT übernimmt erst nach erneuter Betreiberfreigabe.
