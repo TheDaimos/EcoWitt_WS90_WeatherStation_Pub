@@ -156,8 +156,8 @@ export const skyEvidenceCSS=`.sky-evidence-note{color:#c6d9eb;font-size:10px;lin
 /* Shared weather-glass compositor. The original renderers remain byte-identical.
    Geometry is recalculated only after DOM/layout changes, never per weather frame. */
 const COVERAGE_MODES=['full','values','instrument'];
-const VALUE_TARGETS='[data-live],.reading,.hero-value,.statgrid b,.period-result>b,.companion-summary b,.event-item>b,[data-dew-distance],[data-absolute-humidity],.wgp-big,.wgp-row b';
-const HEAD_TARGETS='.instrument-heading .name,.panel-header .instrument-icon,.panel-header .medal,.skytitle>span,.hero-kicker,.wsp-preview-title,.wsp-preview-icon';
+const VALUE_TARGETS='[data-live],.reading,.hero-value,.statgrid b,.period-result>b,.companion-summary b,.event-item>b,[data-dew-distance],[data-absolute-humidity],[data-beaufort],.wgp-big,.wgp-row b';
+const HEAD_TARGETS='.instrument-heading .name,.panel-header .instrument-icon,.panel-header .medal,.skytitle>span,.hero-kicker,.mini-metric > ha-icon,.mini-metric .label,.extra button > .label,.wsp-preview-title,.wsp-preview-icon';
 const EXCLUDED='[hidden],dialog,.system-controls,.chart,.plotarea,[data-info],.premium-info-icon,.wgp-tools';
 const visibleRect=(el)=>{const cs=getComputedStyle(el),b=el.getBoundingClientRect();return b.width>0&&b.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&el.getClientRects().length?b:null};
 function textBounds(el){
@@ -178,7 +178,7 @@ export class WeatherCoverage {
  constructor(surface,scope,mode='values'){
   this.surface=surface;this.scope=scope;this.mode=mode;this.lastKey='';this.timer=null;this.dead=false;
   this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(surface);this.resize.observe(scope);
-  this.mutations=new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('canvas,.wgp-stats,.wgp-tags,.aie-center,.menu'))||scope.classList.contains('wgp-stage'))this.schedule()});
+  this.mutations=new MutationObserver(records=>{if(records.some(r=>!(r.target.nodeType===1?r.target:r.target.parentElement)?.closest?.('canvas,.wgp-stats,.wgp-tags,.aie-center,.menu'))||scope.classList.contains('wgp-stage'))this.schedule()});
   this.mutations.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-preset','data-icon-size','data-mode','data-view','data-size','data-one-fit','data-one-wide','data-one-dense','data-one-ultra','data-one-orientation','data-open']});
   this.onTransition=()=>this.schedule();scope.addEventListener('transitionend',this.onTransition);
   document.fonts?.ready.then(()=>this.schedule());this.setMode(mode);
@@ -196,7 +196,7 @@ export class WeatherCoverage {
    if(el.closest(preview?EXCLUDED.replace('dialog,',''):EXCLUDED)||!visibleRect(el))continue;
    // Prefer the outermost reading (value + unit), but never a whole tile.
    if(el.parentElement?.closest(VALUE_TARGETS)&&!el.matches(HEAD_TARGETS))continue;
-   const icon=el.matches('.instrument-icon,.medal,.wsp-preview-icon');
+   const icon=el.matches('.instrument-icon,.medal,.mini-metric > ha-icon,.wsp-preview-icon');
    const rects=icon?[el.getBoundingClientRect()]:textBounds(el);
    for(const r of rects){
     const rw=r.right-r.left,rh=r.bottom-r.top;if(rw<=0||rh<=0||rw>w*.9||rh>Math.max(150,h*.5))continue;
