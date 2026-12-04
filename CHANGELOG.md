@@ -1,3 +1,11 @@
+## V2.4.0 DEV - 2026-12-04
+
+- Configuration Center im bestehenden Einstellungsdialog: 23 suchbare Datenquellen, Zustandsprüfung, Info-i, modularer Betrieb, Quellenmodi, vorhandene Gewittererkennung und sechs Einrichtungsschritte.
+- Zentrale, wiederherstellbare HA-Konfiguration mit atomarer Übernahme, Admin-Event, Revision-Konflikten und vorheriger Sicherung; keine input_text-Trunkierung oder Dateischreibzugriffe aus dem Browser.
+- Dynamische AIE-/Heartbeat-/Blitzquellen, gekennzeichnete Taupunktberechnung, Teilbetrieb und unveränderte Offline-/Ereignissicherungen. Bestehende Entitäts-/Unique-IDs und Helfer erhalten.
+- Lokale idempotente PKG-Migration, validierter YAML-/JSON-Datenimport, Export und Wiederherstellungsentwurf. Vollständige aktuelle PKG und sechsseitige PDF-Anleitung.
+- Alle drei Renderer, Original-/Runtime-Assets, eingebettete vorhandene Layout-CSS und Materialmodule unverändert. Gezielte Prüfung statt vollständiger historischer Rendererabnahme; reale HA-/Geräteabnahme offen.
+
 # Changelog
 
 ## V2.3.2 DEV — 2026-12-04

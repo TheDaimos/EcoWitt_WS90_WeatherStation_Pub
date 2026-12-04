@@ -1,3 +1,7 @@
+# V2.4.0 DEV · Configuration Center
+
+Zentrale HA-Konfiguration für Quellen, AIE-Parameter, Gewitter, Prüfung, Import/Export und Wiederherstellung. [Analyse-Einstieg](docs/V2.4.0-DEV-HANDOFF.md) · [Migration](docs/V2.4.0-MIGRATION.md) · [Bedienung](frontend/CONFIGURATION.md) · [PDF](frontend/Configuration-Center-V2.4.0.pdf).
+
 # Weather Station Premium
 
 Premium, manufacturer-independent local Home Assistant weather station card, starting with Ecowitt WS90 and Shelly/BTHome. YAML entity mapping.

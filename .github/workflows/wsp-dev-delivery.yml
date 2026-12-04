@@ -4,8 +4,12 @@ on:
     branches:
       - feature/v1.3-premium-redesign
     paths-ignore:
-      - 'docs/V2.3.2-DELIVERY.json'
-      - 'docs/V2.3.2-DEV-HANDOFF.md'
+      - 'docs/V2.4.0-DELIVERY.json'
+      - 'docs/V2.4.0-DEV-HANDOFF.md'
+      - 'docs/V2.4.0-TESTS.md'
+      - 'docs/V2.4.0-VALIDATION.json'
+      - 'docs/V2.4.0-PRESERVATION.json'
+      - 'docs/previews/v2_4_0/**'
       - 'docs/CLAUDE-WETTEREFFEKTE-AUFTRAG.md'
   workflow_dispatch:
 concurrency:
@@ -33,25 +37,31 @@ jobs:
           python -m pip install -r frontend/tests/requirements.txt
           python -m playwright install --with-deps chromium webkit
       - name: Validate source and build verified DEV delivery
-        run: python tools/test-v232.py
+        run: |
+          python tools/test-v240.py
+          python tools/build-delivery.py --output deliveries/V2.4.0 --qa deliveries/V2.4.0/qa --report deliveries/V2.4.0/qa/test-report.md
+          python tools/verify-v240-delivery.py
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: WSP-V2.3.2-QA
-          path: deliveries/V2.3.2/qa/
+          name: WSP-V2.4.0-QA
+          path: deliveries/V2.4.0/qa/
           if-no-files-found: warn
           retention-days: 14
       - name: Upload complete delivery
         uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V2.3.2-DEV
+          name: Weather-Station-Premium-V2.4.0-DEV
           path: |
-            deliveries/V2.3.2/Weather-Station-Premium-V2.3.2-DEV.zip
-            deliveries/V2.3.2/Weather-Station-Premium-V2.3.2-DEV-Demo.html
-            deliveries/V2.3.2/Weather-Station-Premium-V2.3.2-Previews.zip
-            deliveries/V2.3.2/V2.3.2-TESTS.md
-            deliveries/V2.3.2/SHA256SUMS.json
-            deliveries/V2.3.2/PACKAGE-VERIFICATION.txt
+            deliveries/V2.4.0/Weather-Station-Premium-V2.4.0-DEV.zip
+            deliveries/V2.4.0/Weather-Station-Premium-V2.4.0-DEV-Demo.html
+            deliveries/V2.4.0/Weather-Station-Premium-V2.4.0-Previews.zip
+            deliveries/V2.4.0/Weather-Station-Premium-V2.4.0-Konfiguration.pdf
+            deliveries/V2.4.0/ecowitt_ws90_pkg_v2_4_0.yaml
+            deliveries/V2.4.0/V2.4.0-MIGRATION.md
+            deliveries/V2.4.0/V2.4.0-TESTS.md
+            deliveries/V2.4.0/SHA256SUMS.json
+            deliveries/V2.4.0/PACKAGE-VERIFICATION.json
           if-no-files-found: error
           retention-days: 90

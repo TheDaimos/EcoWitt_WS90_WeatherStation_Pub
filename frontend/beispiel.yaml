@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.3.2 DEV
+# WEATHER STATION PREMIUM – V2.4.0 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -15,10 +15,15 @@ type: custom:weather-station-premium
 title: Wetterstation
 subtitle: Lokale Wetterdaten
 
-# AIE-PKG V2.3.1: optionale externe Blitzerkennung (standardmäßig aus). Aktivierung,
-# Entfernung/Zähler/Richtung, Radius und Nachlauf ausschließlich in der PKG.
-# Ältere PKG bleibt mit dem Frontend kompatibel, jedoch ohne neuen Gewitterzustand.
-# Die ursprünglichen Sensor-Zuordnungen bleiben bestehen.
+# AIE-PKG V2.4.0: Quellen, Gewitter und AIE-Parameter zentral im Configuration Center.
+# Einmalig PKG installieren bzw. persönliche Datei migrieren, anschließend in HA konfigurieren.
+# Ältere PKG bleibt mit dem Frontend kompatibel; zentrales Speichern benötigt V2.4.0.
+# Bestehende PKG migrieren (tools/migrate-v240.py), nicht durch das öffentliche Beispiel ersetzen.
+# Keine zweite PKG parallel laden, Helfer/Statistiken/Entity Registry erhalten.
+# Anleitung: CONFIGURATION.md und Configuration-Center-V2.4.0.pdf.
+# Neue Karte ohne YAML-Quellen möglich: type genügt; nach zentraler Einrichtung erscheinen die Instrumente.
+# Zentrale aktive Quellzuordnungen haben Vorrang. Deaktivierte Quellen behalten ihre Zuordnung.
+# Kein neuer Kartenparameter nötig: sensor.wetterstation_konfiguration gehört zur PKG.
 aie:
   enabled: true
   entity: sensor.wetterstation_wetterzustand

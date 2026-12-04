@@ -8,7 +8,8 @@ C='sensor.wetterstation_blitzkonfiguration';A='sensor.wetterstation_blitzaktivit
 D='sensor.lightning_distance';N='sensor.lightning_counter';Z='sensor.lightning_azimuth'
 block=next(b for b in f.package['template'] if any(s.get('unique_id')=='wsp_lightning_activity' for s in b.get('sensor',[])))
 snapshot=block['actions'][0]['variables']['lightning_snapshot']
-assert D in block['triggers'][1]['entity_id'] and N in block['triggers'][1]['entity_id']
+assert block['triggers'][1]=={'trigger':'event','event_type':'state_changed'}
+assert 'distance_entity' in block['conditions'][0]['value_template'] and 'counter_entity' in block['conditions'][0]['value_template']
 def config(on=True,radius=10,timeout=30):
     f.put(C,'True' if on else 'False',dict(distance_entity=D,counter_entity=N,azimuth_entity=Z,radius_km=radius,timeout_minutes=timeout))
 def run(platform='state'):

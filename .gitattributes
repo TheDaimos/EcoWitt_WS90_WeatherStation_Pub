@@ -1,3 +1,4 @@
 # Keep the imported upstream SVG masters and their runtime copies byte-for-byte.
 artwork/compass-chevron/hires/*.svg -text
 frontend/assets/gewitterradar-chevron-*-silver-hires.svg -text
+*.pdf binary

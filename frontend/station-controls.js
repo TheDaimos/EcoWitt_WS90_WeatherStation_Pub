@@ -54,7 +54,7 @@ export function systemSnapshot(card){
   renderer:(({classic:'Classic Weather',livingplus:'Living+ Weather'})[card._weatherEngine]||'Living Weather')+(card._weatherChoice==='auto'?' (automatisch'+(card._autoDowngraded?', heruntergestuft':'')+')':''),
   requested:card._effectDiagnostic?.requested||'unbekannt',rendered:card._glass?.mode||'off',
   suppression:card._effectDiagnostic?.reason||'Keine',source:card._effectDiagnostic?.source||'unbekannt',animation:card._glass?.paused?'Pausiert (Vorschau)':card._weatherEngine==='classic'?'Standbild (Classic)':card._glass?.reduced?'Standbild (reduzierte Bewegung)':card._glass?.raf?'Animation aktiv':'Keine aktive Animation',
-  inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/11 gültig':'siehe Messwertanalyse',
+  inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/'+(attrs.messwerte.input_expected??11)+' gültig':'siehe Messwertanalyse',
   windows:windows.length?windows.map(([k,ready])=>`${k}: ${ready?'bereit':'Aufbau / Lücke'}`).join(' · '):'unbekannt',
   light:attrs.licht||'astronomischer Fallback',skySource:card._skyEvidence?.label||'Noch nicht bewertet',skyReason:card._skyEvidence?.reason||'Noch nicht bewertet'
  };

@@ -59,6 +59,8 @@ class PackageFixture:
         root = Path(__file__).resolve().parents[1]
         package = root / 'ecowitt_ws90_pkg.yaml'
         if not package.exists():
+            package = root / 'ecowitt_ws90_pkg_v2_4_0.yaml'
+        if not package.exists():
             package = root / 'ecowitt_ws90_pkg_v2_3_1.yaml'
         if not package.exists():
             package = root / 'ecowitt_ws90_pkg_v2_2_2.yaml'
@@ -69,12 +71,13 @@ class PackageFixture:
         self.delays = {}
         self.templates = {}
         self.env = jinja2.Environment(undefined=jinja2.StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-        self.env.filters.update(from_json=from_json, float=as_float)
+        self.env.filters.update(from_json=from_json, float=as_float, to_json=json.dumps,
+            regex_match=lambda value,pattern: __import__('re').match(pattern,str(value)) is not None)
         self.env.globals.update(states=self.states, state_attr=self.attr, is_number=number,
             is_state=lambda eid, state: self.states(eid) == state,
             now=lambda: datetime.fromtimestamp(self.time, timezone.utc), as_timestamp=timestamp,
             as_datetime=lambda value: datetime.fromtimestamp(float(value), timezone.utc),
-            atan=math.atan, sin=math.sin, sqrt=math.sqrt, pi=math.pi)
+            atan=math.atan, sin=math.sin, sqrt=math.sqrt, log=math.log, pi=math.pi)
         for entity in self.entities.values():
             for value in [entity.get('state'), entity.get('availability'), *entity.get('attributes', {}).values()]:
                 if isinstance(value, str) and ('{{' in value or '{%' in value):
@@ -145,6 +148,8 @@ class PackageFixture:
         self.put('sensor.ws90_signalstarke', -70, {'unit_of_measurement': 'dBm'})
 
     def tick(self, sample=False, pressure=False):
+        if 'sensor.wetterstation_konfiguration_quellen' in self.entities:
+            self.evaluate('sensor.wetterstation_konfiguration_quellen')
         for eid in ['sensor.wetterstation_ws90_heartbeat', 'sensor.wetterstation_aie_datenalter',
                     'sensor.wetterstation_ws90_kommunikation', 'binary_sensor.wetterstation_ws90_online',
                     'sensor.wetterstation_aie_eingangswerte', 'sensor.wetterstation_aie_parameter']:

@@ -3,8 +3,8 @@ from aie_fixture import PackageFixture
 
 f=PackageFixture();f.seed_real();f.tick(sample=True,pressure=True)
 D=f.package
-assert D['template'][0]['sensor'][0]['unique_id']=='weather_station_premium_rain_total'
-assert D['template'][0]['sensor'][0]['state_class']=='total_increasing'
+assert any(s.get('unique_id')=='weather_station_premium_rain_total' for b in D['template'] for s in b.get('sensor',[]))
+assert next(s for b in D['template'] for s in b.get('sensor',[]) if s.get('unique_id')=='weather_station_premium_rain_total')['state_class']=='total_increasing'
 f.put('input_select.wsp_aie_sensitivity','Normal');f.evaluate('sensor.wetterstation_aie_parameter')
 p=f.attr('sensor.wetterstation_aie_parameter','werte');assert p['rh']==95 and p['hold']==10
 f.put('input_select.wsp_aie_sensitivity','Hoch');f.evaluate('sensor.wetterstation_aie_parameter');assert f.attr('sensor.wetterstation_aie_parameter','werte')['rh']==93

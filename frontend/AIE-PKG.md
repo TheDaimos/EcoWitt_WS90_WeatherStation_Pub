@@ -1,3 +1,7 @@
+# V2.4.0 DEV · zentrale Konfiguration
+
+Die aktuelle Anleitung ist [CONFIGURATION.md](CONFIGURATION.md), die aktualisierte [PDF-Konfigurationsanleitung](Configuration-Center-V2.4.0.pdf). Frontend und PKG sind V2.4.0. Vorhandene persönliche PKG migrieren und ihre Identitäten erhalten; keine allgemeine Beispieldatei darüberkopieren. Die folgenden älteren Abschnitte dokumentieren den bisherigen Funktionsumfang und die YAML-Rückfallbasis.
+
 # Weather Station Premium · V2.3.1 DEV / AIE-PKG V2.3.1
 
 ## Optionale externe Blitzerkennung (neu)

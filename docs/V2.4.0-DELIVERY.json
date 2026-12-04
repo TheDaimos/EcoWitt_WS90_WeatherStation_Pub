@@ -1,0 +1,19 @@
+{
+  "version": "2.4.0 DEV",
+  "date": "2026-12-04",
+  "branch": "feature/v1.3-premium-redesign",
+  "source_commit": null,
+  "public_delivery_complete": false,
+  "checks_passed": 15,
+  "runtime_files_validated": 87,
+  "protected_files_unchanged": 122,
+  "real_HA_device_acceptance": "pending",
+  "ci": "Focused checks executed locally; existing workflow updated, duplicate remote run intentionally skipped.",
+  "rollback": {
+    "source_commit": "d256fdafb4b8725df7bba7bb21901dd5d8f2e0ef",
+    "archive": "Weather-Station-Premium-V2.3.2-source.zip",
+    "sha256": "dd0a116072e33e3a52fcdda512473958eec968c52816db8bf3c336593b7f4986",
+    "bytes": 141590179
+  },
+  "personal_configurations_published": false
+}
