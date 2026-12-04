@@ -119,7 +119,7 @@ try:
         # Compare actual pixels against the unmasked ORIGINAL and against the
         # exact same surface without a bezel. No renderer or artwork changes.
         card=page.locator('ha-card')
-        page.evaluate("demoCard._glass.pause?.(true)")
+        page.evaluate("demoCard._glass.pause?.(true);demoCard._stopAdaptive();demoCard._stopSkyResize();clearInterval(demoCard._effectsTimer)")
         normal=Image.open(io.BytesIO(card.screenshot())).convert('RGB')
         page.evaluate("""()=>{const st=document.createElement('style');st.id='rim-pixel-probe';st.textContent='ha-card::before{clip-path:none!important}';demoCard.shadowRoot.append(st)}""")
         original=Image.open(io.BytesIO(card.screenshot())).convert('RGB')
