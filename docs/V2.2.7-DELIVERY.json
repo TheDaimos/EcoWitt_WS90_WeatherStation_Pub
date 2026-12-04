@@ -1,0 +1,55 @@
+{
+  "version": "2.2.7 DEV",
+  "date": "2026-12-04",
+  "branch": "feature/v1.3-premium-redesign",
+  "source_commit": "234d4a1b529ef645bd1e35b3dcf04d744c8a1563",
+  "source_tree_clean": true,
+  "runner": {
+    "run_id": 47308900249,
+    "job_id": 144958875071,
+    "conclusion": "success",
+    "delivery_artifact_id": 15828038368,
+    "qa_artifact_id": 15827742197,
+    "delivery_artifact_sha256": "c88a0bcf75fcf96971dcff3b13cf4c3d5d5d9050a33abe8b6501e8c2aa79a6c7"
+  },
+  "checks_passed": 27,
+  "coverage_combinations": 96,
+  "responsive_gallery_combinations": 48,
+  "preview_count": 28,
+  "runtime_files_validated": 84,
+  "installation_files": 141,
+  "payload_sha256_entries": 140,
+  "zip_crc": "passed",
+  "download_and_payload_hashes": "independently verified",
+  "personal_identifier_scan": "station prefix absent in public text files",
+  "both_weather_engines_unchanged": true,
+  "generic_pkg_unchanged": true,
+  "personal_pkg_unchanged": true,
+  "real_device_acceptance": "pending",
+  "preview_scope": "Existing Living effect preview; both live renderers",
+  "visual_review": "Chromium Living instrument mode and WebKit Living full mode reviewed; actual alpha pixels verified by both browser tests. Temperature tile retains its pre-existing lighter background.",
+  "artifacts": {
+    "Weather-Station-Premium-V2.2.7-DEV.zip": {
+      "sha256": "6e7033ca113a0f519186ee8eceab113d45c38124959a78d436ad4e0aa850d5f8",
+      "bytes": 10441791
+    },
+    "Weather-Station-Premium-V2.2.7-DEV-Demo.html": {
+      "sha256": "1f708f1a5a896f2c40b13b574b59f95374f202fc380253d79ed5c919def7b914",
+      "bytes": 7069855
+    },
+    "V2.2.7-TESTS.md": {
+      "sha256": "bc8dcf5fd8b3e184bfe6084054b1b4bb4f73662ffa99ab1438fecc3348188877",
+      "bytes": 1304
+    },
+    "Weather-Station-Premium-V2.2.7-Previews.zip": {
+      "sha256": "b3801a7e8a08dee6d7e824a4e2cbbffb2e99f62faeb0a4d4c434a1e26b17114b",
+      "bytes": 22114225
+    }
+  },
+  "rollback": {
+    "source_commit": "6e0f63ee2868b86368399770d654316b6cb93a15",
+    "personal_pkg": "retain installed 2.2.2"
+  },
+  "main_merged": false,
+  "force_push": false
+}
