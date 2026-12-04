@@ -358,7 +358,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   .shell>header>.system-controls .system-mini .diag-meters{gap:1px!important}
   .shell>header>.system-controls .system-mini .diag-meters[hidden]{display:none!important}
   .shell>header>.system-controls .system-mini .diag-button{width:clamp(27px,9.7cqw,42px);min-height:44px}
-  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:clamp(34px,11cqw,48px)}
+  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:clamp(39px,12.2cqw,50px)}
   .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=signal_strength]{width:clamp(34px,10.6cqw,46px)}
   .shell>header>.system-controls .system-mini .diag-name{font-size:clamp(6px,1.9cqw,8px);line-height:1.3}
   .shell>header>.system-controls .system-mini .diag-value{font-size:clamp(7px,2.2cqw,10px);line-height:1.2}
@@ -371,7 +371,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   .shell>header>.aie-brand .title{font-size:10px}
   .shell>header>.aie-brand .sub{font-size:6.6px}
   .shell>header>.system-controls .system-mini .diag-button{width:26px}
-  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:31px}
+  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:37px}
   .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=signal_strength]{width:32px}
   .shell>header>.system-controls .system-chevron,.shell>header>.system-controls .system-gear-slot .diag-gear{width:27px}
  }
