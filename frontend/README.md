@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.2.8 DEV
+# Weather Station Premium – V2.2.9 DEV
+
+## Horizontanzeige
+
+Sonne mit Messing-Gold, Mond mit Platin-Silber. Aufwärts = über Horizont, abwärts = unter Horizont. Im geometrischen Höhenbereich ±0,5° erscheint der waagerechte Metallbalken; Richtung anhand lokaler Höhenentwicklung. 420-ms-Drehung, reduzierte Bewegung respektiert, Tooltip/Screenreader, alle astronomischen Ansichten. Ereigniszeiten und deren Schwellen bleiben unverändert. Persönliche YAML/PKG behalten, Runtime aktualisieren, Ressource ?v=2.2.9.
 
 ## Räumliche Wetterdarstellung und Wischfunktion
 
