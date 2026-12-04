@@ -1,0 +1,18 @@
+{
+  "title": "Weather Station Premium",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weather Station Premium",
+        "description": "Native integration shell 3.0.0 DEV with unchanged frontend and AIE-PKG 2.4.0. Package status: {pkg_status}. Install/migrate the existing personal PKG separately; this integration creates no weather entities. Paste your existing card configuration to retain titles, views, icons and display options, or explicitly choose defaults. Sources remain in the existing Configuration Center. [Installation](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/blob/feature/v1.3-premium-redesign/docs/V3.0.0-INSTALLATION.md).",
+        "data": {"show_sidebar_panel": "Show in sidebar", "card_config": "Existing card YAML / display bootstrap", "acknowledge_pkg": "I understand that PKG 2.4.0 must be installed/migrated separately", "use_default_display": "Use default display instead of importing an existing card"}
+      }
+    },
+    "error": {"pkg_required": "Confirm the separate PKG prerequisite. Never overwrite a personal PKG with the generic example.", "card_required": "Provide the existing card configuration or explicitly choose default display settings.", "invalid_options": "Invalid panel options.", "invalid_sidebar": "Sidebar setting must be true or false.", "invalid_card": "Provide a valid Weather Station Premium card mapping (maximum 32000 characters)."},
+    "abort": {"already_configured": "Only one central station is supported.", "single_instance_allowed": "Weather Station Premium is already configured."}
+  },
+  "options": {
+    "step": {"init": {"title": "Sidebar and display bootstrap", "description": "Only sidebar/display options are stored here. Existing Configuration Center settings and PKG entities are retained. Sensor mappings supplied here are initial bootstrap only and are discarded after central confirmation. Unrelated options are preserved.", "data": {"show_sidebar_panel": "Show in sidebar", "card_config": "Card display options / initial bootstrap", "use_default_display": "Use default display"}}},
+    "error": {"invalid_options": "Invalid panel options.", "invalid_sidebar": "Sidebar setting must be true or false.", "invalid_card": "Provide a valid Weather Station Premium card mapping (maximum 32000 characters)."}
+  }
+}

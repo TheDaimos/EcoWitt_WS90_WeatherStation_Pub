@@ -1,0 +1,18 @@
+{
+  "title": "Weather Station Premium",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Weather Station Premium",
+        "description": "Native Integrationshülle 3.0.0 DEV mit unverändertem Frontend und AIE-PKG 2.4.0. PKG-Status: {pkg_status}. Die bestehende persönliche PKG separat installieren/migrieren; die Integration erzeugt keine Wettersensoren. Die bisherige Karten-YAML einfügen, damit Titel, Ansichten, Icons und Darstellungsoptionen erhalten bleiben, oder ausdrücklich Standarddarstellung wählen. Quellen bleiben im bestehenden Configuration Center. [Installation](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/blob/feature/v1.3-premium-redesign/docs/V3.0.0-INSTALLATION.md).",
+        "data": {"show_sidebar_panel": "In der Seitenleiste anzeigen", "card_config": "Bisherige Karten-YAML / Darstellungs-Bootstrap", "acknowledge_pkg": "PKG 2.4.0 muss separat installiert/migriert werden; das ist mir bekannt", "use_default_display": "Standarddarstellung verwenden statt eine bestehende Karte zu übernehmen"}
+      }
+    },
+    "error": {"pkg_required": "Separate PKG-Voraussetzung bestätigen. Eine persönliche PKG niemals mit dem allgemeinen Beispiel überschreiben.", "card_required": "Bisherige Karten-YAML übergeben oder ausdrücklich Standarddarstellung wählen.", "invalid_options": "Ungültige Paneloptionen.", "invalid_sidebar": "Die Seitenleistenoption muss wahr oder falsch sein.", "invalid_card": "Gültige Weather-Station-Premium-Kartenkonfiguration übergeben (höchstens 32000 Zeichen)."},
+    "abort": {"already_configured": "Es wird ein zentraler Stationskontext unterstützt.", "single_instance_allowed": "Weather Station Premium ist bereits eingerichtet."}
+  },
+  "options": {
+    "step": {"init": {"title": "Seitenleiste und Darstellungs-Bootstrap", "description": "Hier liegen nur Seitenleisten-/Darstellungsoptionen. Das bestehende Configuration Center und alle PKG-Entitäten bleiben erhalten. Übergebene Sensorzuordnungen dienen nur dem ersten Bootstrap und werden nach zentraler Bestätigung entfernt. Andere gespeicherte Optionen bleiben erhalten.", "data": {"show_sidebar_panel": "In der Seitenleiste anzeigen", "card_config": "Darstellungsoptionen / erster Karten-Bootstrap", "use_default_display": "Standarddarstellung verwenden"}}},
+    "error": {"invalid_options": "Ungültige Paneloptionen.", "invalid_sidebar": "Die Seitenleistenoption muss wahr oder falsch sein.", "invalid_card": "Gültige Weather-Station-Premium-Kartenkonfiguration übergeben (höchstens 32000 Zeichen)."}
+  }
+}

@@ -2,3 +2,5 @@
 artwork/compass-chevron/hires/*.svg -text
 frontend/assets/gewitterradar-chevron-*-silver-hires.svg -text
 *.pdf binary
+# Generated DRA payload uses the exact V2.4.0 distribution bytes, including text.
+custom_components/weather_station_premium/www/runtime/** -text

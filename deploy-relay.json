@@ -1,0 +1,24 @@
+{
+  "schema": "deploy-relay.deployment.v1",
+  "project": {
+    "id": "ecowitt_ws90_weatherstation_pub",
+    "name": "Weather Station Premium"
+  },
+  "source": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+    "mode": "repository_contents"
+  },
+  "deployment": {
+    "root": "/config",
+    "groups": [
+      {
+        "id": "integration",
+        "source": "custom_components/weather_station_premium",
+        "target": "custom_components/weather_station_premium",
+        "mode": "replace_directory"
+      }
+    ]
+  },
+  "lifecycle": {"after_install": "home_assistant_restart"},
+  "policy": {"allow_symlinks": false, "max_files": 180, "max_uncompressed_bytes": 16777216}
+}

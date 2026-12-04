@@ -1,3 +1,10 @@
+## V3.0.0 DEV - 2026-12-04
+
+- Native HA-Integrationshülle, Config-/OptionsFlow, sauberes Panel-Setup/Unload und gemeinsame Sidebar-/Lovelace-Laufzeit. Keine neue AIE oder Sensorentitäten.
+- Frontend, PKG, drei Renderer, Layout/CSS sowie sämtliche Original-/Runtime-Grafiken unverändert V2.4.0. Expliziter Karten-Bootstrap bewahrt bestehende Darstellung; zentrale PKG bleibt einziger fachlicher Speicher.
+- Tatsächlicher DRA-DEV-Vertrag mit repository_contents, vorhandenem Katalogvorschlag, Commit-/Versionsentdeckung, Staging/Backup/Restore. Keine DRA-/GR-/WR-Änderungen und keine Main-Veröffentlichung.
+- Gezielte HA-Core-/DRA-/Browserprüfung im vorhandenen Einzeljob, Installationsvariante, separate unveränderte PKG, Demo, Integrationsanhang zur bestehenden PDF und dokumentierter Rückfall. Reale VM109-/Geräteabnahme nach Betreiberfreigabe offen.
+
 ## V2.4.0 DEV - 2026-12-04
 
 - Configuration Center im bestehenden Einstellungsdialog: 23 suchbare Datenquellen, Zustandsprüfung, Info-i, modularer Betrieb, Quellenmodi, vorhandene Gewittererkennung und sechs Einrichtungsschritte.

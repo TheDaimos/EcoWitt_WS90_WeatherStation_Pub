@@ -1,0 +1,5 @@
+{
+  "schema": "deploy-relay.channel.v1",
+  "project_id": "ecowitt_ws90_weatherstation_pub",
+  "recommended": {"channel": "dev", "kind": "branch", "ref": "feature/v1.3-premium-redesign"}
+}
