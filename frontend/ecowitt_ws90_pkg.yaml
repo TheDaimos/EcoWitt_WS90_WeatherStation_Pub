@@ -92,7 +92,7 @@ template:
           {% endif %}
         {% endif %}
         {% set active=configured and last>0 and 0<=now_s-last<timeout*60 %}
-        {{ dict(configured=configured,active=active,distance_entity=de,counter_entity=ce,radius_km=radius,timeout_minutes=timeout,counter=count if valid_count else none,pending=pending,used_distance=used,last_near=last,last_near_km=last_km,last_near_azimuth=last_az,source_status='disabled' if not enabled else 'invalid_config' if not configured else 'unavailable' if not valid_count or states(de)=='unavailable' else 'ready' if km is not none or states(de)=='unknown' else 'invalid_distance') }}
+        {{ dict(configured=configured,active=active,distance_entity=de,counter_entity=ce,radius_km=radius,timeout_minutes=timeout,counter=count if valid_count else none,pending=pending,used_distance=used,last_near=last,last_near_km=last_km,last_near_azimuth=last_az,source_status='disabled' if not enabled else 'invalid_config' if not configured else 'unavailable' if ds is none or cs is none or not valid_count or states(de)=='unavailable' else 'ready' if km is not none or states(de)=='unknown' else 'invalid_distance') }}
   sensor:
   - name: Wetterstation Blitzaktivitaet
     unique_id: wsp_lightning_activity
