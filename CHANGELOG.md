@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.2.8 DEV — 2026-12-04
+
+- Zwei unabhängige räumliche Wettermodi: Gesamte Wetterstation / Header betont.
+- Wischen und Klar auch bei Nebel/Schnee freigeben, Classic-Regeneration bei unverändert statischer Darstellung; echte Frontend-Versionsanzeige.
+
+
 ## V2.2.7 DEV — 2026-12-04
 
 - Drei globale Wetterglas-Überdeckungsmodi in allen Ansichten, gemeinsame weiche Alpha-Maskierung für beide Renderer, auch in Living-Vorschau. Stationslogo immer vor dem Glas, Info-i immer darunter. Original-Renderer unverändert.
