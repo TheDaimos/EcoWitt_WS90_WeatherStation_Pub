@@ -36,7 +36,13 @@ try:
         for module in ['station-controls.js','moon-material.js','premium-buttons.js','sky-evidence.js','weather-effects.js','weather-effects-classic.js','aie.js']:
             assert any(module+'?v='+VERSION in url for url in loaded),module
         assert any('system-chevron-silver.webp' in url for url in loaded)
-        assert all(page.locator('[data-aie-icon] img').evaluate_all('(images)=>images.map(im=>im.complete&&im.naturalWidth===512)'))
+        # A fixed 200ms delay is not sufficient on a cold remote runner. Keep the
+        # exact image count and native dimension assertion, but wait for decoding.
+        images=page.locator('[data-aie-icon] img')
+        assert images.count()==38
+        page.wait_for_function("""()=>{const imgs=[...demoCard.shadowRoot.querySelectorAll('[data-aie-icon] img')];return imgs.length===38&&imgs.every(im=>im.complete)}""",timeout=30000)
+        results=images.evaluate_all('(images)=>images.map(im=>({src:im.getAttribute("src"),width:im.naturalWidth,complete:im.complete}))')
+        assert all(im['complete'] and im['width']==512 for im in results),results
         page.locator('[data-aie-tab=sources]').click()
         assert page.locator('[data-aie-copy]').first.evaluate("el=>getComputedStyle(el).textTransform")=='none','Technical identifiers must retain literal case'
         browser.close()
