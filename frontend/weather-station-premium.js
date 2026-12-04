@@ -7,7 +7,7 @@ import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.2.3';
 import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.2.3';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.2.3';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=2.2.3';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,cycleWeatherIconSize} from './aie.js?v=2.2.4';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,cycleWeatherIconSize} from './aie.js?v=2.2.4.1';
 import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,narrowProtection,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=2.2.3';
 import {moonMaterialCSS} from './moon-material.js?v=2.2.3';
 import {premiumButtonCSS} from './premium-buttons.js?v=2.2.3';
@@ -258,24 +258,24 @@ class WeatherStationPremium extends HTMLElement{
 .menu:focus{outline:none}
 ${stationCSS}${moonMaterialCSS}${detailRefinementCSS}${skyEvidenceCSS}${premiumButtonCSS}
 /* V2.2.4: shared inset, weather emblems float in front. */
-ha-card{padding:10px}
-.shell,.shell[data-preset=one_pager]{padding-inline:7px;border:0}
+ha-card{padding:8px}
+.shell,.shell[data-preset=one_pager]{padding-inline:3px;border:0}
 .shell>header,.shell[data-preset=one_pager]>header{padding-inline:5px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand controls' 'weather weather';gap:4px;min-height:0;align-items:start;overflow:visible}
 .shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand controls'}
 .aie-brand,.aie-brand .brand{min-width:0;overflow:visible}
 .aie-brand .title{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:clamp(14px,2.4cqw,26px);line-height:1.25}
-.shell>header>.aie-center{--weather-diameter:100px;--weather-overhang:8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;max-width:980px;gap:2px;align-items:start;justify-items:center;position:relative;z-index:11;margin-bottom:calc(-1 * var(--weather-overhang));pointer-events:none}
+.shell>header>.aie-center{--weather-diameter:100px;--weather-overhang:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr) repeat(3,minmax(0,1fr));width:100%;max-width:980px;gap:2px;align-items:start;justify-items:center;position:relative;z-index:11;margin-bottom:calc(-1 * var(--weather-overhang));pointer-events:none}
 .shell>header>.aie-center[data-weather-size=small]{--weather-diameter:66px;--weather-overhang:0px}
 .shell>header>.aie-center[data-weather-size=large]{--weather-diameter:132px;--weather-overhang:12px}
 .shell>header>.aie-center[data-weather-size=maximized]{--weather-diameter:164px;--weather-overhang:16px}
 .aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(4 + var(--slot));grid-row:1;width:100%;max-width:none;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;align-self:start;gap:3px;padding:0;pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
 .aie-center button>span.name{display:block;width:100%;min-height:0;max-height:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Georgia,'Times New Roman',serif;color:#f1d395;font-size:clamp(9px,1.3cqw,13px);line-height:1.3;letter-spacing:0;text-shadow:0 2px 3px #000}
-.aie-center .aie-primary>span.name{font-size:clamp(11px,1.6cqw,16px);overflow:visible}
+.aie-center .aie-primary>span.name{font-size:clamp(11px,1.6cqw,16px);overflow:visible;position:relative;z-index:1}.aie-center button.aie-primary{align-self:end}
 .aie-center button.aie-primary img,.aie-center button.aie-secondary img{width:min(calc(var(--weather-diameter)*var(--weight)),100%);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 4px #0009);transition:width .24s ease,filter .15s,transform .15s}
 .aie-center .aie-primary>small{display:none}
 .aie-size-options{display:flex;flex-wrap:wrap;gap:5px}.aie-size-options button{padding:7px 10px}
-@container station (max-width:1050px){.shell>header>.aie-center{grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px}.aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(3 + var(--slot))}.aie-center button[data-aie-rank="5"],.aie-center button[data-aie-rank="6"]{display:none}}
-@container station (max-width:620px){ha-card{padding:8px}.shell,.shell[data-preset=one_pager]{padding-inline:6px}.shell>header,.shell[data-preset=one_pager]>header{padding-inline:5px}.shell>header>.aie-center{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);max-width:420px;--weather-diameter:88px}.shell>header>.aie-center[data-weather-size=small]{--weather-diameter:58px}.shell>header>.aie-center[data-weather-size=large]{--weather-diameter:112px}.shell>header>.aie-center[data-weather-size=maximized]{--weather-diameter:144px}.aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(2 + var(--slot))}.aie-center button[data-aie-rank="3"],.aie-center button[data-aie-rank="4"]{display:none}.aie-brand .title{font-size:clamp(13px,3.8cqw,18px)}}
+@container station (max-width:1050px){.shell>header>.aie-center{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.5fr) repeat(2,minmax(0,1fr));max-width:760px}.aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(3 + var(--slot))}.aie-center button[data-aie-rank="5"],.aie-center button[data-aie-rank="6"]{display:none}}
+@container station (max-width:620px){ha-card{padding:8px}.shell,.shell[data-preset=one_pager]{padding-inline:2px}.shell>header,.shell[data-preset=one_pager]>header{padding-inline:5px}.shell>header>.aie-center{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);max-width:420px;--weather-diameter:88px}.shell>header>.aie-center[data-weather-size=small]{--weather-diameter:58px}.shell>header>.aie-center[data-weather-size=large]{--weather-diameter:112px}.shell>header>.aie-center[data-weather-size=maximized]{--weather-diameter:144px}.aie-center button.aie-primary,.aie-center button.aie-secondary{grid-column:calc(2 + var(--slot))}.aie-center button[data-aie-rank="3"],.aie-center button[data-aie-rank="4"]{display:none}.aie-brand .title{font-size:clamp(13px,3.8cqw,18px)}}
 @container station (max-width:340px){.shell>header,.shell[data-preset=one_pager]>header{grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'controls' 'weather'}.shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'controls'}.shell>header>.system-controls{justify-self:end}}
 .overview .wind-history-head,.overview[data-preset=one_pager] .wind-history-head{padding:5px 10px;gap:9px;min-height:24px}
 .aie-journal-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center}.aie-journal-row>.aie-journal-gap{width:38px;text-align:center;flex:none}.aie-journal-row>span{min-width:0}.aie-journal-row>small{white-space:nowrap}
