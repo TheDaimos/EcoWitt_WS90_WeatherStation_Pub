@@ -97,3 +97,9 @@ Das AIC zeigt AIE-/Frontend-Version, Kommunikationsstatus, Lebenszeichen, Alter,
 ## Prüfung vor Ort
 
 In einer echten HA-Installation noch zu prüfen: Konfiguration, Entity Registry/Unique-IDs, Startreihenfolge und Restore State, echte RSSI-/BTHome-Reports, Ausfall/Wiederkehr, Recorder-Lücken und Sensorsemantik. Auf echtem iPad/Safari/Companion-App: Glas, Touch, Menü, Ausrichtung, Zoom und Lesbarkeit. Die Browser-Simulation ist dafür keine Abnahme.
+
+## V2.2.4 DEV: persönliche Zuordnung und Entitätsregister
+
+Die öffentliche `ecowitt_ws90_pkg.yaml` ist eine **allgemeine Beispielvorlage**, keine persönliche Ersatzdatei. Bei einem reinen Frontend-Upgrade bleibt die funktionierende persönliche V2.2.2-PKG installiert. Keine zweite Wetterstations-PKG parallel laden. Die Konfigurationsprüfung allein bestätigt nicht, dass die referenzierten Entitäten existieren.
+
+Wenn der Heartbeat einen gültigen Zeitstempel liefert, aber `sensor.wetterstation_aie_datenalter` nicht verfügbar ist, prüfen, ob eine aktive Entität mit Suffix `_2` existiert und die ursprüngliche Entität als `restored` markiert ist. Die Systemdiagnose weist auf diesen Konflikt hin. Die ursprüngliche ID nach Sicherung und Prüfung des Registers der aktiven Entität zuweisen; keine automatische Löschung. Anschließend Kommunikation, Online-Status und Eingangsvalidität prüfen. Keine persönlichen Zuordnungen veröffentlichen.
