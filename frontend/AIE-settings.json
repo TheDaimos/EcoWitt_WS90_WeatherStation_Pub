@@ -1,5 +1,6 @@
 {
   "labels": {
+    "thunderstorm": "Gewitter im Radius",
     "fog_possible": "Nebelverdacht",
     "mist_possible": "Dunstpotenzial",
     "dew_possible": "Tau wahrscheinlich",
