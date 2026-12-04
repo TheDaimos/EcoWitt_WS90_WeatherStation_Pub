@@ -25,6 +25,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=ROOT/('deliveries/V'+VERSION))
     parser.add_argument('--qa',type=Path,help='Directory containing the current complete regression results')
+    parser.add_argument('--report',type=Path,help='Generated test report to embed without modifying tracked source')
     args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     qa=(args.qa or out/'qa').resolve()
@@ -43,6 +44,7 @@ def main():
         if path.suffix.lower() not in {'.js','.mjs','.py','.json','.md','.yaml','.html','.webp','.svg','.txt','.png','.jpg','.jpeg','.gif','.woff','.woff2','.css','.jinja'}:continue
         if any(word in relative.lower() for word in ('personal','private','.local.','secret')):raise SystemExit('Unexpected private path: '+relative)
         entries[prefix+relative]=canonical_bytes(path)
+    if args.report:entries[prefix+'TESTS.md']=canonical_bytes(args.report)
     entries[prefix+'ecowitt_ws90_card.yaml']=entries[prefix+'beispiel.yaml']
     diagnostic=ROOT/'docs/diagnostics/ws90_heartbeat_diagnose.jinja'
     if diagnostic.exists():entries[prefix+'diagnostics/ws90_heartbeat_diagnose.jinja']=canonical_bytes(diagnostic)
