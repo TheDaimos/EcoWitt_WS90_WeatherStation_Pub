@@ -59,6 +59,8 @@ class PackageFixture:
         root = Path(__file__).resolve().parents[1]
         package = root / 'ecowitt_ws90_pkg.yaml'
         if not package.exists():
+            package = root / 'ecowitt_ws90_pkg_v2_3_1.yaml'
+        if not package.exists():
             package = root / 'ecowitt_ws90_pkg_v2_2_2.yaml'
         self.package = yaml.safe_load(package.read_text(encoding='utf-8'))
         self.entities = {e['default_entity_id']: e for b in self.package['template'] for kind in ('sensor', 'binary_sensor') for e in b.get(kind, []) if 'default_entity_id' in e}
