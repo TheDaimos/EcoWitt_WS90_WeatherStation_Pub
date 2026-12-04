@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.2.3 DEV · Premium-CI und responsive Details
+# Weather Station Premium – V2.2.4 DEV
+
+## Installation V2.2.4
+
+Alle Runtime-Dateien und Assets aus dem DEV-Installationspaket in das bestehende Kartenverzeichnis kopieren; Ressource auf `weather-station-premium.js?v=2.2.4` aktualisieren. Persönliche V2.2.2-PKG und persönliche Karten-YAML unverändert lassen. Die allgemeine PKG in der ZIP ist keine persönliche Ersatzdatei. Rollback: vollständiger bisheriger V2.2.3-Runtime-Satz und ursprüngliche Ressourcen-URL. Wetter-Icon-Größe im Zahnrad → Allgemein oder per Langdruck; beide Wetter-Engines unverändert.
 
 ## Installation V2.2.3
 
