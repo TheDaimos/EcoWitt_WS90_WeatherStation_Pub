@@ -31,7 +31,10 @@ try:
             assert page.evaluate("body=>window.originalHorizon===demoCard.shadowRoot.querySelector('[data-horizon-body='+body+']')",body),'recreated indicator'
             assert loc.get_attribute('role')=='img' and 'Horizont' in loc.get_attribute('aria-label')
             assert loc.locator('.horizon-arrow').evaluate("e=>getComputedStyle(e).transitionDuration")=='0.42s'
-            page.wait_for_timeout(470)
+            # WebKit may defer the first animation frame on a busy runner.
+            # Keep the 420ms CSS assertion above and wait for the real end state.
+            expected=-1 if state in ['below','setting'] else 1
+            page.wait_for_function("""([body,expected,line])=>{const el=demoCard.shadowRoot.querySelector('[data-horizon-body='+body+']');const m=new DOMMatrix(getComputedStyle(el.querySelector('.horizon-arrow')).transform);return Math.abs(m.a-expected)<.02&&Math.abs(Number(getComputedStyle(el.querySelector('.horizon-line')).opacity)-line)<.02}""",arg=[body,expected,1 if state in ['rising','setting'] else 0],timeout=5000)
             angle=loc.locator('.horizon-arrow').evaluate("e=>new DOMMatrix(getComputedStyle(e).transform).a")
             assert abs(angle-(-1 if state in ['below','setting'] else 1))<.02,(body,state,angle)
             opacity=float(loc.locator('.horizon-line').evaluate("e=>getComputedStyle(e).opacity"))
