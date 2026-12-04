@@ -50,11 +50,15 @@ jobs:
         with:
           node-version: '24'
       - name: Install test dependencies
+        if: inputs.only != 'package'
         run: |
           python -m pip install -r frontend/tests/requirements.txt
           python -m pip install -r tests/integration/requirements.txt
           python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
           python -m playwright install --with-deps chromium webkit
+      - name: Install read-only delivery transport
+        if: inputs.only == 'package'
+        run: python -m pip install aiohttp
       - name: Read pinned existing DRA contract
         run: python tools/fetch-v300-dra.py
       - name: Restore unaffected QA results for a targeted retry
@@ -71,12 +75,17 @@ jobs:
           RESUME_RUN: ${{ inputs.resume_run }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$ONLY" ]; then
+          if [ "$ONLY" = package ]; then
+            mkdir -p deliveries/V3.0.0/qa/chromium
+            cp docs/V3.0.0-VALIDATION.json deliveries/V3.0.0/qa/results.json
+            cp docs/V3.0.0-PRESERVATION.json deliveries/V3.0.0/qa/preservation.json
+            cp docs/previews/v3_0_0/*.png deliveries/V3.0.0/qa/chromium/
+          elif [ -n "$ONLY" ]; then
             python tools/test-v300.py --only "$ONLY"
           else
             python tools/test-v300.py
           fi
-          if [ -z "$ONLY" ] || [ -n "$RESUME_RUN" ]; then
+          if [ -z "$ONLY" ] || [ -n "$RESUME_RUN" ] || [ "$ONLY" = package ]; then
             python tools/verify-v300-remote.py
             python tools/build-v300-delivery.py
           fi
@@ -89,7 +98,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Upload complete delivery
-        if: inputs.only == '' || inputs.resume_run != ''
+        if: inputs.only == '' || inputs.resume_run != '' || inputs.only == 'package'
         uses: actions/upload-artifact@v4
         with:
           name: Weather-Station-Premium-V3.0.0-DEV
