@@ -1,5 +1,10 @@
 # Changelog
 
+## V2.2.6 DEV — 2026-12-04
+
+- Opaken Innenbalken der vorhandenen Metallrahmengrafik beim Rendern ausblenden; ursprüngliche metallische Struktur, Originaldatei und Wetter-Engines unverändert. Kachelfugen an sichtbarer Rahmenkante ausgerichtet.
+
+
 ## V2.2.5 DEV — 2026-12-04
 
 - Vollflächiger Hintergrund und Wetterglas bis hinter den unveränderten Metallrahmen; Innenabstand der Kacheln entspricht der Fuge zwischen Kacheln.
