@@ -151,3 +151,71 @@ export const detailRefinementCSS=`
 `;
 
 export const skyEvidenceCSS=`.sky-evidence-note{color:#c6d9eb;font-size:10px;line-height:1.3}.sky-evidence-note[hidden]{display:none!important}`;
+
+
+/* Shared weather-glass compositor. The original renderers remain byte-identical.
+   Geometry is recalculated only after DOM/layout changes, never per weather frame. */
+const COVERAGE_MODES=['full','values','instrument'];
+const VALUE_TARGETS='[data-live],.reading,.hero-value,.statgrid b,.period-result>b,.companion-summary b,.event-item>b,[data-dew-distance],[data-absolute-humidity],.wgp-big,.wgp-row b';
+const HEAD_TARGETS='.instrument-heading .name,.panel-header .instrument-icon,.panel-header .medal,.skytitle>span,.hero-kicker,.wsp-preview-title,.wsp-preview-icon';
+const EXCLUDED='[hidden],dialog,.system-controls,.chart,.plotarea,[data-info],.premium-info-icon,.wgp-tools';
+const visibleRect=(el)=>{const cs=getComputedStyle(el),b=el.getBoundingClientRect();return b.width>0&&b.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&el.getClientRects().length?b:null};
+function textBounds(el){
+ const out=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode,p=node.parentElement;if(!node.textContent.trim()||!p||p.closest('[hidden],[data-info],.chart,.plotarea')||!visibleRect(p))continue;
+  const range=document.createRange();range.selectNodeContents(node);
+  for(const r of range.getClientRects()){
+   if(!r.width||!r.height)continue;
+   const line=out.find(q=>Math.min(q.bottom,r.bottom)-Math.max(q.top,r.top)>Math.min(q.bottom-q.top,r.height)*.35&&r.left<=q.right+9&&q.left<=r.right+9);
+   if(line){line.left=Math.min(line.left,r.left);line.right=Math.max(line.right,r.right);line.top=Math.min(line.top,r.top);line.bottom=Math.max(line.bottom,r.bottom);}
+   else out.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom});
+  }
+ }
+ return out;
+}
+export class WeatherCoverage {
+ constructor(surface,scope,mode='values'){
+  this.surface=surface;this.scope=scope;this.mode=mode;this.lastKey='';this.timer=null;this.dead=false;
+  this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(surface);this.resize.observe(scope);
+  this.mutations=new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('canvas,.wgp-stats,.wgp-tags,.aie-center,.menu'))||scope.classList.contains('wgp-stage'))this.schedule()});
+  this.mutations.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-preset','data-icon-size','data-mode','data-view','data-size','data-one-fit','data-one-wide','data-one-dense','data-one-ultra','data-one-orientation','data-open']});
+  this.onTransition=()=>this.schedule();scope.addEventListener('transitionend',this.onTransition);
+  document.fonts?.ready.then(()=>this.schedule());this.setMode(mode);
+ }
+ schedule(){if(this.dead||this.mode==='full'||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
+ setMode(mode){this.mode=COVERAGE_MODES.includes(mode)?mode:'values';this.scope.dataset.weatherCoverage=this.mode;this.lastKey='';clearTimeout(this.timer);this.timer=null;this.refresh();}
+ clear(){this.surface.style.removeProperty('mask-image');this.surface.style.removeProperty('-webkit-mask-image');this.surface.style.removeProperty('mask-size');this.surface.style.removeProperty('-webkit-mask-size');}
+ refresh(){
+  if(this.dead)return;
+  if(this.mode==='full'){this.clear();return;}
+  const origin=this.surface.getBoundingClientRect(),w=origin.width,h=origin.height;if(!w||!h)return;
+  const preview=this.scope.classList.contains('wgp-stage'),selector=VALUE_TARGETS+(this.mode==='instrument'?','+HEAD_TARGETS:'');
+  const shapes=[],seen=new Set();
+  for(const el of this.scope.querySelectorAll(selector)){
+   if(el.closest(preview?EXCLUDED.replace('dialog,',''):EXCLUDED)||!visibleRect(el))continue;
+   // Prefer the outermost reading (value + unit), but never a whole tile.
+   if(el.parentElement?.closest(VALUE_TARGETS)&&!el.matches(HEAD_TARGETS))continue;
+   const icon=el.matches('.instrument-icon,.medal,.wsp-preview-icon');
+   const rects=icon?[el.getBoundingClientRect()]:textBounds(el);
+   for(const r of rects){
+    const rw=r.right-r.left,rh=r.bottom-r.top;if(rw<=0||rh<=0||rw>w*.9||rh>Math.max(150,h*.5))continue;
+    const cx=(r.left+r.right)/2-origin.left,cy=(r.top+r.bottom)/2-origin.top;
+    if(cx<0||cy<0||cx>w||cy>h)continue;
+    const f=n=>Math.round(n*2)/2,rx=icon?rw*.69+3:rw*.72+7,ry=icon?rh*.69+3:rh*.95+5;
+    const key=[f(cx),f(cy),f(rx),f(ry)].join(',');if(seen.has(key))continue;seen.add(key);shapes.push(key.split(',').map(Number));
+   }
+  }
+  // Info-i is never protected, even if a nearby title's soft halo reaches it.
+  const unprotected=[...this.scope.querySelectorAll('[data-info],.wsp-preview-info')].filter(e=>!e.closest('[hidden]')&&visibleRect(e)).map(e=>{const b=e.getBoundingClientRect();return [Math.round(b.left-origin.left),Math.round(b.top-origin.top),Math.round(b.width),Math.round(b.height)]});
+  const key=JSON.stringify([this.mode,Math.round(w),Math.round(h),shapes,unprotected]);if(key===this.lastKey)return;this.lastKey=key;
+  if(!shapes.length){this.clear();return;}
+  // SVG alpha image with a luminance mask: white = full weather, dark core =
+  // locally reduced opacity, continuous elliptical falloff, no painted boxes.
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs><radialGradient id="soft"><stop offset="0" stop-color="#292929"/><stop offset=".48" stop-color="#393939"/><stop offset=".76" stop-color="#b3b3b3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" style="mask-type:luminance"><rect width="'+w+'" height="'+h+'" fill="white"/>'+shapes.map(([cx,cy,rx,ry])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#soft)"/>').join('')+unprotected.map(([x,y,width,height])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="white"/>').join('')+'</mask></defs><rect width="'+w+'" height="'+h+'" fill="white" mask="url(#cut)"/></svg>';
+  const image='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+  this.surface.style.setProperty('-webkit-mask-image',image);this.surface.style.setProperty('mask-image',image);
+  this.surface.style.setProperty('-webkit-mask-size','100% 100%');this.surface.style.setProperty('mask-size','100% 100%');
+ }
+ destroy(){this.dead=true;clearTimeout(this.timer);this.mutations.disconnect();this.resize.disconnect();this.scope.removeEventListener('transitionend',this.onTransition);this.clear();}
+}
