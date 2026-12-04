@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.3.0 DEV
+# Weather Station Premium – V2.3.1 DEV
+
+## Optionale Gewittererkennung
+
+PKG V2.3.1 erkennt externe Blitzmeldungen im konfigurierten Radius (Standard 10 km, 30 min Nachlauf, öffentlich standardmäßig aus). Siehe AIE-PKG.md. AIE-Zustand `thunderstorm` unabhängig von Regen/Sturm; Living/Living+ verwenden die vorhandenen Blitze. Keine Änderung der drei Renderer. Classic bleibt statisch; reduzierte Bewegung respektiert. Runtime aktualisieren, Ressource `?v=2.3.1`. Wer die Funktion verwenden will, muss die eigene PKG aktualisieren, Konfiguration prüfen und HA neu starten; generische Vorlage nicht über persönliche Entitätszuordnungen kopieren. Karten-YAML bleibt unverändert. Alle älteren Abschnitte sind Versionshistorie.
 
 ## Wetterglas Stufe 1 – Living+ und robuste Übergänge
 
