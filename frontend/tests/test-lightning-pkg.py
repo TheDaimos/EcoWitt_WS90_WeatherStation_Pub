@@ -3,7 +3,7 @@ This does not simulate HA's event scheduler or guarantee per-strike delivery."""
 from types import SimpleNamespace
 from aie_fixture import PackageFixture
 
-f=PackageFixture();f.seed_real();f.tick()
+f=PackageFixture();f.seed_real();f.report();f.tick()
 C='sensor.wetterstation_blitzkonfiguration';A='sensor.wetterstation_blitzaktivitaet'
 D='sensor.lightning_distance';N='sensor.lightning_counter';Z='sensor.lightning_azimuth'
 block=next(b for b in f.package['template'] if any(s.get('unique_id')=='wsp_lightning_activity' for s in b.get('sensor',[])))
@@ -31,7 +31,7 @@ assert not has(run('homeassistant')),'old data at startup'
 assert not has(run()),'no new count'
 v=strike(21,10);assert has(v) and v['last_near_km']==10
 first=v['last_near']
-f.tick();assert f.attr('sensor.wetterstation_aie_bewertung','zustaende')[0]=='thunderstorm'
+f.report();f.tick();assert f.attr('sensor.wetterstation_aie_bewertung','zustaende')[0]=='thunderstorm'
 assert f.states('sensor.wetterstation_wetterzustand')=='thunderstorm'
 assert f.attr('sensor.wetterstation_wetterzustand','blitzaktivitaet')['last_near']==first
 v=strike(22,25);assert has(v) and v['last_near']==first,'far must not extend or clear'
@@ -51,12 +51,12 @@ last=v['last_near'];f.put(N,'unavailable');assert run()['last_near']==last
 f.put(N,100);assert run()['last_near']==last,'restore only establishes baseline'
 f.time+=20;assert run('homeassistant')['last_near']==last,'restart preserves only known accepted event'
 config(False);assert not has(run())
-f.tick();assert 'thunderstorm' not in f.attr('sensor.wetterstation_aie_bewertung','zustaende')
+f.report();f.tick();assert 'thunderstorm' not in f.attr('sensor.wetterstation_aie_bewertung','zustaende')
 config();assert not has(run()),'enable does not replay'
 v=strike(101,4);assert has(v)
-f.put('input_boolean.wsp_aie_hide_thunderstorm','on');f.tick()
+f.put('input_boolean.wsp_aie_hide_thunderstorm','on');f.report();f.tick()
 assert 'thunderstorm' not in f.attr('sensor.wetterstation_aie_bewertung','zustaende')
-f.put('input_boolean.wsp_aie_hide_thunderstorm','off');f.put('input_boolean.wsp_aie_pause','on');f.tick()
+f.put('input_boolean.wsp_aie_hide_thunderstorm','off');f.put('input_boolean.wsp_aie_pause','on');f.report();f.tick()
 assert f.states('sensor.wetterstation_wetterzustand')=='disabled'
 config(True,0);assert not has(run()) and run()['source_status']=='invalid_config'
 print('PASS: actual Jinja snapshot, startup baseline, boundary, both report orders, far, timeout, reset, units, invalid/stale, real zero, reconnect, disable, hide, pause.')
