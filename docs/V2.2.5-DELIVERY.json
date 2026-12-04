@@ -1,0 +1,57 @@
+{
+  "version": "2.2.5 DEV",
+  "date": "2026-12-04",
+  "branch": "feature/v1.3-premium-redesign",
+  "source_commit": "747be4372cb12372825d8657050b9267194b70dc",
+  "source_tree_clean": true,
+  "runner": {
+    "run_id": 47303247678,
+    "job_id": 144939769135,
+    "conclusion": "success",
+    "delivery_artifact_id": 15825627765,
+    "qa_artifact_id": 15825498232,
+    "delivery_artifact_sha256": "3d5b6109056d80af948f85d453670021520ec765640602d311bedb7ef8b0ee18"
+  },
+  "checks_passed": 25,
+  "responsive_combinations": 48,
+  "info_dialog_interactions": 28,
+  "runtime_files_validated": 84,
+  "installation_files": 139,
+  "payload_sha256_entries": 138,
+  "zip_crc": "passed",
+  "downloaded_artifact_and_inner_hashes": "independently verified",
+  "extracted_HTTP_modules_and_assets": "passed",
+  "personal_identifier_scan": "passed for personal station prefix in text files",
+  "aie_pkg_version": "2.2.2",
+  "both_weather_engines_unchanged": true,
+  "generic_pkg_unchanged": true,
+  "personal_pkg_unchanged": true,
+  "real_device_acceptance": "pending",
+  "preview_count": 12,
+  "visual_review": "Chromium and WebKit 1024px living fog previews visually checked; full surface to inner bezel, matching 7px gutters, preserved original dark metal rim. Prior desktop wind-curve observation remains separate.",
+  "artifacts": {
+    "Weather-Station-Premium-V2.2.5-DEV.zip": {
+      "sha256": "2cec9c94974b41740273562b28f159812c97bd1da439ee6b42c255ecd7005676",
+      "bytes": 10424820
+    },
+    "Weather-Station-Premium-V2.2.5-DEV-Demo.html": {
+      "sha256": "ac9104c3ec6fc1aa8c0006140bb5a70a530baa1d5751448bdcf7ab7e583f9531",
+      "bytes": 7057967
+    },
+    "V2.2.5-TESTS.md": {
+      "sha256": "7e68c9d33495d59161fb8d35f908f7c30943049a2bbe672161832dad30f299b5",
+      "bytes": 1087
+    },
+    "Weather-Station-Premium-V2.2.5-Previews.zip": {
+      "sha256": "4d43b53082dd47d33b8984fcbf2929204a06d79de8385c768bc4d8ac30ca2a91",
+      "bytes": 9524743
+    }
+  },
+  "rollback": {
+    "source_commit": "d3130d76cd2547ddb01e7f0a7ff5040e5652332f",
+    "personal_pkg": "retain installed 2.2.2"
+  },
+  "main_merged": false,
+  "force_push": false,
+  "claude_assignment": "saved; starts only after owner visual acceptance"
+}
