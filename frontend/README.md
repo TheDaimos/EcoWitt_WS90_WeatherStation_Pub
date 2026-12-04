@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.2.6 DEV
+# Weather Station Premium – V2.2.7 DEV
+
+## Wetterglas-Überdeckung
+
+Einstellungen → Effekte: Vollflächig, Messwerte freihalten (Standard), Messwerte & Instrumentenkopf freihalten. Eine gemeinsame lokale Einstellung pro Browser und Karte, für alle Ansichten und beide Live-Renderer. Stationslogo bleibt vorne, Info-i unter dem Glas. Weiche ovale Alpha-Schutzbereiche statt rechteckiger Aussparungen. Die bestehende Living-Effektvorschau demonstriert dieselbe Auswahl; Änderungen dort gelten auch live. Keine Änderung der Renderer oder AIE/PKG. Bei bisherigem YAML `protect_readings: false` ist Vollflächig der Anfangswert, bis eine Auswahl gespeichert wird. `protect_selector` wird für diese standardisierten Modi nicht ausgewertet. Runtime aktualisieren und Ressource auf `?v=2.2.7` setzen; persönliche PKG und Karten-YAML behalten.
 
 ## Installation V2.2.6
 
