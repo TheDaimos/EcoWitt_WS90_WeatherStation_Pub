@@ -43,3 +43,6 @@
 - Provide a versioned ChatGPT analysis handoff linking the source commit, changes, relevant modules/assets, tests/results, known limitations, installation notes and artifact SHA-256 delivery evidence.
 - Final delivery must link the actual generated installation ZIP, standalone demo, browser previews and technical report through working URLs or absolute local paths. A normal GitHub source archive is not the installation ZIP; retain versioned rollbacks separately.
 - Separate simulated browser/template evidence from real HA/device results. Preserve established entity identities and settings, and deliver a new private PKG only when a demonstrated functional package change requires it.
+
+## Remote DEV build fallback
+- On local DNS/Git/CLI failure use the GitHub connector and push-triggered GitHub Actions for builds, tests and artifacts. Check actual run and artifact metadata for the exact source SHA. Never treat missing local DNS as a GitHub permission error. No main merge or public DEV release. See GewitterRadar FINALIZATION_RUNBOOK for the underlying fallback, not its FINAL promotion procedure.
