@@ -44,6 +44,7 @@ try:
         page.goto(url+'/demo.html');page.wait_for_function('window.demoCard && demoCard._glass')
         page.evaluate("""()=>{document.querySelector('.note').style.display='none';const s=demoHass.states['sensor.wetterstation_wetterzustand'];s.state='ice';s.attributes.nebenzustaende=['mist_possible','hoarfrost_possible','cold','night','wet_unknown','dark'];Object.assign(s.attributes.messwerte,{temperature:-2.4,humidity:97,dew_delta:.4,wind10:0});demoCard.hass={...demoHass,states:{...demoHass.states}};demoCard._effectsEnabled=true;demoCard._updateEffects()}""")
         assert page.evaluate("demoCard._glass.mode==='frost'"),'ice must select existing frost renderer'
+        assert page.evaluate("""()=>{const r=demoCard.shadowRoot,b=r.querySelector('.aie-primary');demoHass.states['sensor.wetterstation_wetterzustand'].attributes.messwerte.humidity=96;demoCard.hass={...demoHass,states:{...demoHass.states}};return b===r.querySelector('.aie-primary')}"""),'live measurement update must preserve the weather button'
         page.evaluate("demoCard._effectsEnabled=false;demoCard._updateEffects()")
         for w,h in [(360,800),(390,844),(480,900),(768,1024),(1024,768),(1440,1000)]:
             page.set_viewport_size({'width':w,'height':h})
@@ -76,7 +77,11 @@ try:
         b=page.locator('.aie-primary img').bounding_box();page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2);page.mouse.down();page.wait_for_timeout(700);page.mouse.up()
         assert page.locator('.aie-center').get_attribute('data-weather-size')=='large'
         assert not page.locator('.menu').is_visible(),'hold must not open details'
+        page.evaluate("""()=>{const old=demoCard._hass.callApi;demoCard._hass.callApi=(method,url)=>url.includes('wetterstation_wetterzustand')?Promise.resolve([[{state:'unknown',last_changed:new Date(Date.now()-95000).toISOString()},{state:'ice',last_changed:new Date(Date.now()-60000).toISOString()}]]):old(method,url)}""")
         click('.aie-primary img');assert page.locator('.menu').is_visible(),'normal tap must open details'
+        page.locator('.aie-journal-gap').wait_for(state='visible')
+        assert '< 1 min' in page.locator('.aie-journal-gap').locator('..').text_content()
+        assert abs(page.locator('.aie-journal-gap').bounding_box()['width']-page.locator('.aie-journal-row img').first.bounding_box()['width'])<=1,'journal icon column alignment'
         click('[data-close-menu]')
         page.reload();page.wait_for_function('window.demoCard && demoCard._glass')
         assert page.locator('.aie-center').get_attribute('data-weather-size')=='large','persisted independent icon size'
