@@ -69,8 +69,10 @@ try:
             assert page.locator('[data-wipe]').is_enabled() and page.locator('[data-clear-glass]').is_enabled(),(engine,mode)
             tap('[data-wipe]');assert page.evaluate("demoCard._glass.active")
             tap('[data-system-toggle]')
+            page.locator('.shell > header').scroll_into_view_if_needed();page.wait_for_timeout(500)
             b=page.locator('.shell>.weather-glass').bounding_box()
             x=b['x']+b['width']*.45;y=b['y']+90
+            assert page.evaluate('([x,y])=>demoCard.shadowRoot.elementFromPoint(x,y)===demoCard._glass.canvas',[x,y]),(engine,mode,'header wipe hit target',x,y)
             page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+50,y+25,steps=6);page.mouse.up()
             assert page.evaluate("demoCard._glass.wiped"),(engine,mode,'wipe')
             tap('[data-system-toggle]');tap('[data-wipe]');assert not page.evaluate("demoCard._glass.active")
