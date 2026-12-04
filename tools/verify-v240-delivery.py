@@ -14,7 +14,7 @@ def main():
         assert m,'Private source contract not recognized; do not silently skip privacy scan'
         specs=ast.literal_eval(m.group(1));markers.update(row[0].encode() for row in specs.values())
     prefix='weather_station_premium_card/'
-    extracted=(out/'verified-installation').resolve();assert extracted.is_relative_to(out) and not extracted.exists(),'Use a new delivery directory or preserve the previous verification separately'
+    extracted=(out/('verified-installation-'+sums['source_commit'][:7])).resolve();assert extracted.is_relative_to(out) and not extracted.exists(),'Use a new delivery directory or preserve the previous verification separately'
     with zipfile.ZipFile(out/'Weather-Station-Premium-V2.4.0-DEV.zip') as z:
         names=z.namelist();assert z.testzip() is None and len(names)==len(set(names))
         for name in names:

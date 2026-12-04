@@ -6,6 +6,9 @@ const c={_hass:hass,_config:{entities:{temperature:'sensor.example_temperature'}
 hass.states['input_text.wsp_aie_effects']={state:'{"fog":"frost"}'};
 const v=initialConfiguration(c);assert.equal(Object.keys(v.sources).length,23);assert.deepEqual(validateConfiguration(v),[]);
 assert.deepEqual(v.effects,{fog:'frost'});
+const profileCase=structuredClone(v);profileCase.helpers.sensitivity='Gering';profileCase.parameters.light_low=.6;
+assert.deepEqual(validateConfiguration(profileCase),[]);
+profileCase.helpers.sensitivity='Hoch';assert(validateConfiguration(profileCase).length);
 assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),v);
 assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),v);
 for(const bad of ['automation:\n  action: !include x','sources:\n  temperature: &x sensor.a','schema: 1\nschema: 2','__proto__:\n  x: true','schema:\n   x: 1','x: [a, b]'])assert.throws(()=>parseConfigurationYAML(bad));

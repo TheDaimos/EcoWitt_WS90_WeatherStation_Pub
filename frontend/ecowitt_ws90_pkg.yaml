@@ -49,7 +49,7 @@ template:
         {% elif k=='sensitivity' %}{% if n not in ['Normal','Gering','Hoch'] %}{% set ns.errors=ns.errors+['Ungültige Empfindlichkeit.'] %}{% endif %}
         {% elif n is not boolean %}{% set ns.errors=ns.errors+['Ungültiger Schalter: '+k] %}{% endif %}{% endfor %}
         {% set p=candidate.parameters %}{% set h=candidate.helpers %}{% set l=candidate.lightning %}
-        {% if not ns.errors and (p.get('light_high',0.65)<p.get('light_low',0.25)+0.1-0.00000001 or p.get('rain_high',10)<p.get('rain_mod',2.5)+0.5 or p.get('dark_exit',30)<p.get('dark_enter',10)+5 or h.get('heartbeat_offline',300)<h.get('heartbeat_warn',120)+10) %}{% set ns.errors=ns.errors+['Schwellenabstand ungültig.'] %}{% endif %}
+        {% if not ns.errors and (p.get('light_high',0.8 if h.get('sensitivity')=='Gering' else 0.55 if h.get('sensitivity')=='Hoch' else 0.65)<p.get('light_low',0.2 if h.get('sensitivity')=='Gering' else 0.3 if h.get('sensitivity')=='Hoch' else 0.25)+0.1-0.00000001 or p.get('rain_high',10)<p.get('rain_mod',2.5)+0.5 or p.get('dark_exit',30)<p.get('dark_enter',10)+5 or h.get('heartbeat_offline',300)<h.get('heartbeat_warn',120)+10) %}{% set ns.errors=ns.errors+['Schwellenabstand ungültig.'] %}{% endif %}
         {% if l.keys()|reject('in',['enabled','radius_km','timeout_minutes'])|list or l.get('enabled') is not boolean or l.get('radius_km') is not number or l.get('radius_km') is boolean or not 0<l.get('radius_km',0)<=1000 or l.get('timeout_minutes') is not number or l.get('timeout_minutes') is boolean or not 1<=l.get('timeout_minutes',0)<=180 %}{% set ns.errors=ns.errors+['Ungültige Gewitterparameter.'] %}
         {% elif l.enabled %}{% for k in ['lightning_distance','lightning_counter'] %}{% if not candidate.sources.get(k,{}).get('entity') or candidate.sources.get(k,{}).get('mode')!='entity' %}{% set ns.errors=ns.errors+['Gewitter benötigt Entfernung und Zähler.'] %}{% endif %}{% endfor %}{% endif %}
         {% if candidate.get('effects') is not none %}
@@ -396,8 +396,9 @@ template:
   - name: Wetterstation AIE Parameter
     unique_id: wsp_aie_parameters
     default_entity_id: sensor.wetterstation_aie_parameter
-    state: '{{ states(''input_select.wsp_aie_sensitivity'') if states(''input_select.wsp_aie_sensitivity'') in [''Gering'',''Normal'',''Hoch'']
-      else ''Normal'' }}'
+    state: >-
+      {% set p=(state_attr('sensor.wetterstation_konfiguration','config') or {}).get('helpers',{}).get('sensitivity',states('input_select.wsp_aie_sensitivity')) %}
+      {{ p if p in ['Gering','Normal','Hoch'] else 'Normal' }}
     attributes:
       werte: |-
         {% set cfg=state_attr('sensor.wetterstation_konfiguration','config') or {} %}{% set preset = cfg.get('helpers',{}).get('sensitivity',states('input_select.wsp_aie_sensitivity')) %}
@@ -691,7 +692,8 @@ template:
   - name: Wetterstation AIE Bewertung
     unique_id: wsp_aie_candidates
     default_entity_id: sensor.wetterstation_aie_bewertung
-    state: '{{ ''pausiert'' if is_state(''input_boolean.wsp_aie_pause'',''on'') else ''aktiv'' }}'
+    state: >-
+      {{ 'pausiert' if (state_attr('sensor.wetterstation_konfiguration','config') or {}).get('helpers',{}).get('pause',is_state('input_boolean.wsp_aie_pause','on')) else 'aktiv' }}
     attributes:
       zustaende: |-
         {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}

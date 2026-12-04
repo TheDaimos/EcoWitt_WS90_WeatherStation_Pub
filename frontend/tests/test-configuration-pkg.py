@@ -36,11 +36,19 @@ assert f.attr(C,'error')
 assert apply(v,1).state=='2' and 'Konflikt' in f.attr(C,'error')
 apply({},platform='homeassistant');assert f.attr(C,'config')==v and f.states(C)=='2'
 assert f.attr('sensor.wetterstation_aie_parameter','werte')['heat']==32
+f.put('input_select.wsp_aie_sensitivity','Hoch');f.put('input_boolean.wsp_aie_pause','on');f.tick()
+assert f.states('sensor.wetterstation_aie_parameter')=='Normal'
+assert f.states('sensor.wetterstation_aie_bewertung')=='aktiv'
+f.put('input_select.wsp_aie_sensitivity','Normal');f.put('input_boolean.wsp_aie_pause','off')
 for value in [dict(v,automation={}),dict(v,helpers={'pause':'on'}),dict(v,sources={'bad':{}}),dict(v,parameters={'heat':float('nan')}),dict(v,lightning={'enabled':True,'radius_km':0,'timeout_minutes':30})]:
     assert apply(value).state=='2' and f.attr(C,'config')==v
 print('PASS: accepted/rejected/conflicting transactions, backup, startup preservation, schema/ranges, malformed inputs and parameters; no 255-character truncation')
 derived=copy.deepcopy(v);derived['sources']['rain']={'entity':'sensor.wetterstation_regenzaehler','mode':'entity'}
 assert apply(derived).state=='2' and f.attr(C,'config')==v
+profile_case=copy.deepcopy(v);profile_case['helpers']['sensitivity']='Gering';profile_case['parameters']['light_low']=.6
+assert apply(profile_case).state=='3'
+assert f.attr('sensor.wetterstation_aie_parameter','werte')['light_high']==.8
+apply(v)
 
 # Renamed raw source and unchanged valid reports; optional failures stay local.
 v['sources']['temperature']={'entity':'sensor.station_new_temperature','mode':'entity'}

@@ -3,12 +3,12 @@
     {
       "test": "build-demo",
       "passed": true,
-      "seconds": 0.3
+      "seconds": 0.36
     },
     {
       "test": "syntax-configuration-model.js",
       "passed": true,
-      "seconds": 0.06
+      "seconds": 0.09
     },
     {
       "test": "syntax-configuration-center.js",
@@ -28,7 +28,7 @@
     {
       "test": "test-configuration-model.mjs",
       "passed": true,
-      "seconds": 0.11
+      "seconds": 0.09
     },
     {
       "test": "test-lightning.mjs",
@@ -38,7 +38,7 @@
     {
       "test": "test-configuration-pkg.py",
       "passed": true,
-      "seconds": 1.48
+      "seconds": 1.44
     },
     {
       "test": "test-configuration-migration.py",
@@ -48,7 +48,7 @@
     {
       "test": "test-aie-pkg.py",
       "passed": true,
-      "seconds": 1.16
+      "seconds": 1.09
     },
     {
       "test": "test-aie-heartbeat.py",
@@ -63,7 +63,7 @@
     {
       "test": "test-v222-modules.py",
       "passed": true,
-      "seconds": 7.05
+      "seconds": 6.98
     },
     {
       "test": "configuration-chromium",
@@ -148,10 +148,10 @@
     "frontend/beispiel.yaml": "30a55085607bee170c245c19a3669dffcaf447e3a1e686cefeb6547a3d317020",
     "frontend/compass.js": "691702d5f259819ac4b329e05002a8d89bb48ad76cf33c6cde8f79376dae7795",
     "frontend/configuration-center.js": "7044fa08b0a84c8fd6c412f39bf59d41966d06d255f435ae6ebb16d91aa8079e",
-    "frontend/configuration-model.js": "06de2bc0fb16f2c06302cfa5ad0ec7e42958fd82eeaa9391dc3e36eac20c72cf",
+    "frontend/configuration-model.js": "d762824eee17f1e68a5818609fa9191b450c5b6550aa4ce50b6ecfe12c584f1d",
     "frontend/demo.html": "597cd18a8657994ff1c5d4860a4db64df9c87a869cae01f6ec7972f7becaa5f0",
     "frontend/diagnostics.js": "7a6104cd2395b2ff3956cc21fa5506cc36e5aececf14251ac7d77d3b56c69808",
-    "frontend/ecowitt_ws90_pkg.yaml": "703befc0ed98572bdbc0d7253c57237b43477c7a49bff634e5077048b574a39d",
+    "frontend/ecowitt_ws90_pkg.yaml": "9df5650fde3118f193efdd38468306b5bf77f19d12785415816d68b417113af2",
     "frontend/history.js": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
     "frontend/moon-material.js": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8",
     "frontend/premium-buttons.js": "46ec69c6405fa7307934297865bac99d4481fc1e2cf538a3e97636546b69830a",

@@ -79,7 +79,8 @@ export function validateConfiguration(v){
  for(const k of Object.keys(SOURCE_SPECS))if(!v.sources[k])err('Datenquelle fehlt: '+k);
  for(const [k,n] of Object.entries(v.parameters)){const s=PARAMETER_SPECS[k];if(!s||typeof n!=='number'||!Number.isFinite(n)||n<s.min||n>s.max)err('Parameter außerhalb des Bereichs: '+k);}
  for(const [k,n] of Object.entries(v.helpers)){const s=HELPER_SPECS[k];if(k.startsWith('hide_')){if(!/^hide_[a-z_]+$/.test(k)||typeof n!=='boolean')err('Ungültiger Zustandsschalter.');}else if(!s)err('Unbekannter Helfer: '+k);else if(s.min!=null){if(typeof n!=='number'||!Number.isFinite(n)||n<s.min||n>s.max)err('Ungültiger Helfer: '+k);}else if(k==='sensitivity'?!['Gering','Normal','Hoch'].includes(n):typeof n!=='boolean')err('Ungültiger Helfer: '+k);}
- const p=k=>v.parameters[k]??PARAMETER_SPECS[k].default,h=k=>v.helpers[k]??HELPER_SPECS[k].default;
+ const profile=['Gering','Normal','Hoch'].indexOf(v.helpers.sensitivity||'Normal');
+ const p=k=>v.parameters[k]??(k==='light_low'?[.2,.25,.3][profile]:k==='light_high'?[.8,.65,.55][profile]:PARAMETER_SPECS[k].default),h=k=>v.helpers[k]??HELPER_SPECS[k].default;
  if(p('light_high')<p('light_low')+.1-1e-8||p('rain_high')<p('rain_mod')+.5||p('dark_exit')<p('dark_enter')+5||h('heartbeat_offline')<h('heartbeat_warn')+10)err('Obere Schwellen müssen den erforderlichen Abstand zur unteren Schwelle einhalten.');
  const l=v.lightning;if(Object.keys(l).some(k=>!['enabled','radius_km','timeout_minutes'].includes(k))||typeof l.enabled!=='boolean'||typeof l.radius_km!=='number'||!(l.radius_km>0&&l.radius_km<=1000)||typeof l.timeout_minutes!=='number'||!(l.timeout_minutes>=1&&l.timeout_minutes<=180))err('Ungültige Gewitterparameter.');
  if(l.enabled&&['lightning_distance','lightning_counter'].some(k=>!v.sources[k]?.entity||v.sources[k]?.mode!=='entity'))err('Gewittererkennung benötigt aktive Entfernung und Zähler.');
