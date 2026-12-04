@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.2.5 DEV
+# Weather Station Premium – V2.2.6 DEV
+
+## Installation V2.2.6
+
+Runtime-Dateien und Assets übernehmen, Ressource auf `weather-station-premium.js?v=2.2.6` setzen. Persönliche PKG und Karten-YAML behalten. Der schwarze Innenbalken der Original-Rahmengrafik wird ausschließlich durch CSS ausgeblendet; Originalgrafik und beide Engines unverändert. Rückfall V2.2.5.
 
 ## Installation V2.2.5
 
