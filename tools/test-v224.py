@@ -27,8 +27,9 @@ for name in ['weather-effects.js','weather-effects-classic.js','ecowitt_ws90_pkg
     old=subprocess.check_output(['git','show',base+':frontend/'+name],cwd=ROOT)
     assert current==old,name+' changed'
 report='# V2.2.4 DEV – executed remote tests\n\nSource: '+sha+'\n\n'+str(len(rows))+' focused checks passed. Simulated HA, actual Chromium and WebKit. Real HA/device acceptance pending. Both renderer files and generic PKG byte-identical to V2.2.3. Personal PKG not included or changed.\n\n'+'\n'.join('- PASS '+r['test'] for r in rows)+'\n'
-(ROOT/'frontend/TESTS.md').write_text(report,encoding='utf-8')
-subprocess.run([sys.executable,'tools/build-delivery.py','--output',str(OUT),'--qa',str(QA)],cwd=ROOT,check=True)
+report_path=QA/'test-report.md';report_path.write_text(report,encoding='utf-8')
+assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip(),'Tracked checkout changed during tests'
+subprocess.run([sys.executable,'tools/build-delivery.py','--output',str(OUT),'--qa',str(QA),'--report',str(report_path)],cwd=ROOT,check=True)
 archive=OUT/'Weather-Station-Premium-V2.2.4-DEV.zip'
 unpacked=OUT/'unpacked'
 with zipfile.ZipFile(archive) as z:
