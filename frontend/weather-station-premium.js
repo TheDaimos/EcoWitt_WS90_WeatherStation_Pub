@@ -348,7 +348,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   .shell>header>.aie-brand .eyebrow{grid-row:1;margin-bottom:3px}
   .shell>header>.aie-brand .view-edition{grid-row:4;margin-top:3px}
   .shell>header>.aie-brand .brandimg{grid-column:1;grid-row:2/4;width:100%;height:auto;max-height:42px;aspect-ratio:1;align-self:center;justify-self:start}
-  .shell>header>.aie-brand .title{grid-column:2;grid-row:2;align-self:end;font-size:clamp(10px,4.5cqw,20px);line-height:1.12;letter-spacing:-.035em;white-space:nowrap}
+  .shell>header>.aie-brand .title{grid-column:2;grid-row:2;align-self:end;font-size:clamp(10px,4.2cqw,20px);line-height:1.12;letter-spacing:-.035em;white-space:normal;overflow-wrap:anywhere}
   .shell>header>.aie-brand .sub{display:block;grid-column:2;grid-row:3;align-self:start;font-size:clamp(6.6px,2.6cqw,11px);line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:normal}
   .shell>header>.aie-brand .mobile-brand-divider{display:block;position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:5px;height:94%;max-height:64px;min-height:36px;margin:0}
   .shell>header>.system-controls{align-self:center;justify-self:end}
@@ -358,21 +358,27 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   .shell>header>.system-controls .system-mini .diag-meters{gap:1px!important}
   .shell>header>.system-controls .system-mini .diag-meters[hidden]{display:none!important}
   .shell>header>.system-controls .system-mini .diag-button{width:clamp(27px,9.7cqw,42px);min-height:44px}
-  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:clamp(39px,12.2cqw,50px)}
-  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=signal_strength]{width:clamp(34px,10.6cqw,46px)}
-  .shell>header>.system-controls .system-mini .diag-name{font-size:clamp(6px,1.9cqw,8px);line-height:1.3}
+  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:clamp(42px,13cqw,54px)}
+  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=signal_strength]{width:clamp(37px,11cqw,48px)}
+  .shell>header>.system-controls .system-mini .diag-name{font-size:clamp(5.5px,1.8cqw,7.4px);line-height:1.3}
   .shell>header>.system-controls .system-mini .diag-value{font-size:clamp(7px,2.2cqw,10px);line-height:1.2}
   .shell>header>.system-controls .system-chevron,.shell>header>.system-controls .system-gear-slot .diag-gear{width:clamp(29px,9.8cqw,42px);min-width:0;height:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none}
   .shell>header>.system-controls .system-chevron img,.shell>header>.system-controls .system-gear-slot .diag-gear img{width:100%;height:auto;max-height:42px;object-fit:contain}
   .shell>header>.system-controls[data-open=true] .system-mini{display:none}
   .shell>header>.system-controls .system-drawer{top:calc(100% + 4px);right:0;width:min(460px,calc(100cqw - 2px));max-width:calc(100vw - 42px)}
- } @container station (max-width:270px){
-  .shell>header>.aie-brand{grid-template-columns:23px minmax(0,1fr);column-gap:2px}
-  .shell>header>.aie-brand .title{font-size:10px}
+ }
+ @container station (max-width:320px){
+  .shell>header>.aie-brand{grid-template-columns:24px minmax(0,1fr);column-gap:3px}
+  .shell>header>.aie-brand .title{font-size:clamp(9.5px,3.55cqw,11.5px)}
+ }
+ @container station (max-width:270px){
+  .shell>header>.aie-brand{grid-template-columns:20px minmax(0,1fr);column-gap:2px}
+  .shell>header>.aie-brand .title{font-size:9.3px}
   .shell>header>.aie-brand .sub{font-size:6.6px}
   .shell>header>.system-controls .system-mini .diag-button{width:26px}
-  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:37px}
-  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=signal_strength]{width:32px}
+  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=voltage]{width:36px}
+  .shell>header>.system-controls .system-mini .diag-name{font-size:5px}
+  .shell>header>.system-controls .system-mini .diag-button[data-diagnostic=signal_strength]{width:35px}
   .shell>header>.system-controls .system-chevron,.shell>header>.system-controls .system-gear-slot .diag-gear{width:27px}
  }
 }
