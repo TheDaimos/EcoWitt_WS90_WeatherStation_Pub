@@ -35,3 +35,11 @@ async def ws_apply(hass,connection,msg):
 
 def register(hass):
     websocket_api.async_register_command(hass,ws_setup);websocket_api.async_register_command(hass,ws_apply)
+    async def apply_service(call):
+        from homeassistant.exceptions import ServiceValidationError
+        if call.context.user_id:
+            user=await hass.auth.async_get_user(call.context.user_id)
+            if user is None or not user.is_admin:raise ServiceValidationError('Nur HA-Administratoren können konfigurieren.')
+        rt=runtime(hass)
+        rt.apply(call.data['configuration'],call.data['expected_revision'],request=call.data.get('request','automation'),complete=rt.entry.data.get('setup_complete',False))
+    hass.services.async_register(DOMAIN,'apply_configuration',apply_service,schema=vol.Schema({vol.Required('configuration'):dict,vol.Required('expected_revision'):vol.All(int,vol.Range(min=0)),vol.Optional('request',default='automation'):str}))

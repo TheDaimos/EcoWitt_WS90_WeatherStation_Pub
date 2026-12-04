@@ -41,4 +41,14 @@ cfg['lightning']['enabled']=True;cfg['sources']['lightning_distance']={'entity':
 f.put('sensor.synthetic_distance',6,{'unit_of_measurement':'km'});f.put('sensor.synthetic_counter',1);assert not e.step(f.states,f.time)['sensor.wetterstation_blitzaktivitaet'][1]['ereignis']['active']
 f.time+=1;f.put('sensor.synthetic_counter',2);f.put('sensor.synthetic_distance',5,{'unit_of_measurement':'km'});assert e.step(f.states,f.time)['sensor.wetterstation_blitzaktivitaet'][1]['ereignis']['active']
 saved=e.persist();e3=Engine(cfg,saved);f.time+=1;f.put('sensor.synthetic_counter',3);f.put('sensor.synthetic_distance',4,{'unit_of_measurement':'km'});assert e3.step(f.states,f.time)['sensor.wetterstation_blitzaktivitaet'][1]['ereignis']['last_near_km']==5
+# Availability loss clears HA binary delay/hysteresis state; it must not replay
+# an old 'on' after reconnect merely because the exit thresholds are satisfied.
+f=PackageFixture();f.seed_real();f.tick();cfg=model.defaults();cfg['sources'].update(f.attr('sensor.wetterstation_konfiguration_quellen','sources'));f.put('sensor.wetterstation_konfiguration','1',{'config':cfg})
+f.put('sun.sun','below_horizon',{'elevation':-2});f.put('sensor.ws90_beleuchtungsstarke',20,{'unit_of_measurement':'lx'});f.put('binary_sensor.wetterstation_lokale_dunkelheit','on')
+e=Engine(cfg,{'dark':{'value':True},'fog':{'value':True}})
+assert e.step(f.states,f.time)['binary_sensor.wetterstation_lokale_dunkelheit'][0] is True
+f.time+=400;f.tick();assert e.step(f.states,f.time)['binary_sensor.wetterstation_lokale_dunkelheit'][0] is None
+f.report();f.tick();out=e.step(f.states,f.time)
+assert f.states('binary_sensor.wetterstation_lokale_dunkelheit')=='off' and out['binary_sensor.wetterstation_lokale_dunkelheit'][0] is False
+assert e.memory['fog']['value'] is False
 print(json.dumps({'comparisons':cases,'timing_report_outage_recovery_restart_lightning':'passed','reference':'unmodified PKG 2.4.0 via existing PackageFixture'}))

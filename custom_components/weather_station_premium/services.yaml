@@ -1,0 +1,20 @@
+apply_configuration:
+  name: Native Konfiguration übernehmen
+  description: Vollständige Konfiguration atomar mit erwarteter Revision und Sicherung übernehmen. Benutzer benötigen HA-Administratorrechte; lokale HA-Automationen sind vertrauenswürdige Serveraktionen. Keine Dateizugriffe.
+  fields:
+    configuration:
+      name: Konfiguration
+      required: true
+      selector:
+        object:
+    expected_revision:
+      name: Erwartete Revision
+      required: true
+      selector:
+        number:
+          min: 0
+          mode: box
+    request:
+      name: Anfragekennung
+      selector:
+        text:

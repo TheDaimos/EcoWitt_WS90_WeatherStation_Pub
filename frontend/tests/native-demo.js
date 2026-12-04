@@ -9,7 +9,7 @@ export function installNativeDemo(card,hass,entities,states){
   if(q.type==='weather_station_premium/setup'){
    if(!hass.user.is_admin)throw Error('unauthorized');
    const sources=states[id].attributes.config.sources;
-   return {...status(),device_id:q.device_id||null,devices:[{id:'demo_station',name:'Simulierte Wetterstation',manufacturer:'Demo',model:'Simulation'}],suggestions:Object.fromEntries(Object.keys(SOURCE_SPECS).map(k=>[k,{source:structuredClone(sources[k]),confidence:sources[k].entity?'unique':'none',reason:sources[k].entity?'Simulierte Metadaten; keine echte Registry-Erkennung':'Optional / manuell oder berechnet',candidates:sources[k].entity?[sources[k].entity]:[],value:states[sources[k].entity]?.state,unit:states[sources[k].entity]?.attributes?.unit_of_measurement}]))};
+   return {...status(),device_id:q.device_id||null,devices:[{id:'demo_station',name:'Simulierte Wetterstation',manufacturer:'Demo',model:'Simulation'}],suggestions:Object.fromEntries(Object.keys(SOURCE_SPECS).map(k=>[k,{source:structuredClone(q.replace&&!q.device_id?{entity:'',mode:k==='sun'||k==='moon'?'calculated':k==='dew_point'?'auto':'disabled'}:sources[k]),confidence:sources[k].entity?'unique':'none',reason:sources[k].entity?'Simulierte Metadaten; keine echte Registry-Erkennung':'Optional / manuell oder berechnet',candidates:sources[k].entity?[sources[k].entity]:[],value:states[sources[k].entity]?.state,unit:states[sources[k].entity]?.attributes?.unit_of_measurement}]))};
   }
   if(q.type==='weather_station_premium/apply'){
    if(!hass.user.is_admin)throw Error('unauthorized');

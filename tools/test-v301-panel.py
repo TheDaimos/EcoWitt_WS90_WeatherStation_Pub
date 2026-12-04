@@ -33,7 +33,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--browser',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser();p.add_argument('--browser',required=True);p.add_argument('--only-new',action='store_true');p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT)));threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
@@ -49,6 +49,17 @@ def main():
             assert page.evaluate('nativePanel._card._yamlConfig.title===demoCard._yamlConfig.title')
             page.wait_for_function("nativePanel._card._ccNativeWizard===1 && !!nativePanel._card._nativeSetup")
             assert '32 / 32' in card.locator('[data-cc-root]').inner_text()
+            if a.only_new:
+                card.locator('[data-cc-action=native-next]').click();card.locator('[data-cc-native-mode=new]').click()
+                card.locator('[data-cc-native-device]').select_option('');card.locator('[data-cc-action=native-next]').click()
+                assert card.locator('[data-cc-mode=temperature]').input_value()=='disabled'
+                assert card.locator('[data-cc-entity=temperature]').input_value()==''
+                card.locator('[data-cc-action=native-cancel]').click()
+                assert page.evaluate("demoHass.states['sensor.wetterstation_konfiguration'].state")=='0'
+                assert page.evaluate("demoHass.states['sensor.wetterstation_konfiguration'].attributes.config.sources.temperature.entity")=='sensor.demo_temperature'
+                assert not errors,errors
+                browser.close();(a.out/'new-manual-mode.json').write_text(json.dumps({'passed':True,'scenario':'explicit new/manual starts with no physical proposal, cancellation preserves native state','transport':'simulated HA','screenshots':0})+'\n');print('PASS: new/manual setup and cancellation');return
+
             card.locator('[data-cc-action=native-next]').click()
             card.locator('[data-cc-native-mode=keep]').click()
             card.locator('[data-cc-native-device]').select_option('demo_station')

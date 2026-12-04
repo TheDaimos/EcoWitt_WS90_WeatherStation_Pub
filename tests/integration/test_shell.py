@@ -107,8 +107,13 @@ async def test_admin_websocket_revision_and_native_helper_security(hass,hass_ws_
     cfg=deepcopy(entry.options['configuration']);cfg['helpers']['heartbeat_warn']=130
     await client.send_json({'id':2,'type':'weather_station_premium/apply','configuration':cfg,'expected_revision':0,'request':'admin-test'});response=await client.receive_json();assert response['success']
     assert entry.options['revision']==1 and entry.options['configuration']['helpers']['heartbeat_warn']==130
-    readonly=await hass_ws_client(hass,user=hass_read_only_user)
-    await readonly.send_json({'id':1,'type':'weather_station_premium/apply','configuration':cfg,'expected_revision':1});response=await readonly.receive_json();assert not response['success']
+    cfg['helpers']['heartbeat_warn']=140
+    await hass.services.async_call(DOMAIN,'apply_configuration',{'configuration':cfg,'expected_revision':1},blocking=True)
+    assert entry.options['revision']==2
+    refresh=await hass.auth.async_create_refresh_token(hass_read_only_user,"https://wsp-test.invalid")
+    readonly=await hass_ws_client(hass,access_token=hass.auth.async_create_access_token(refresh))
+    await readonly.send_json({'id':1,'type':'weather_station_premium/apply','configuration':cfg,'expected_revision':2});response=await readonly.receive_json();assert not response['success']
     from homeassistant.core import Context
     with pytest.raises(Exception):await entry.runtime_data.set_helper('pause',True,Context(user_id=hass_read_only_user.id))
-    assert entry.options['revision']==1
+    with pytest.raises(Exception):await hass.services.async_call(DOMAIN,'apply_configuration',{'configuration':cfg,'expected_revision':2},blocking=True,context=Context(user_id=hass_read_only_user.id))
+    assert entry.options['revision']==2

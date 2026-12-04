@@ -137,10 +137,12 @@ class Engine:
         t=f['temperature'];rh=f['humidity'];d=f['dew_delta'];w=f['wind10'];g=f['gust10'];tw=f['wet_bulb'];rain=f['rain5'];rate=f['rain_rate'];light=f['light15'];lrange=f['light_range'];sun=f['sun_elevation'];wet=f['wet']
         fog_valid=rh is not None and d is not None and w is not None;was_fog=self.memory.get('fog',{}).get('value',False)
         fog_raw=fog_valid and (f['fog_persistent'] or was_fog and rh>=p['rh']-3 and d<=p['td']+.5 and w<=p['wind']+2)
-        fog=self.hold('fog',bool(fog_raw),now,delay_off=300) if fog_valid else self.hold('fog',False,now,delay_off=300)
+        if fog_valid:fog=self.hold('fog',bool(fog_raw),now,delay_off=300)
+        else:self.memory['fog']={'value':False};fog=False
         dark_before=self.memory.get('dark',{}).get('value',False)
         dark_raw=sun is not None and f['lux'] is not None and f['uv'] is not None and sun<0 and f['uv']<=.1 and (f['lux']<p['dark_exit'] if dark_before else f['lux']<=p['dark_enter'])
-        dark=self.hold('dark',bool(dark_raw),now,120,120)
+        if online:dark=self.hold('dark',bool(dark_raw),now,120,120)
+        else:self.memory['dark']={'value':False};dark=False
         ice_valid=t is not None and (wet is not None or rain is not None or d is not None and rh is not None)
         ice=t is not None and t<=p['ice'] and (wet==1 or rain is not None and rain>=.05 or d is not None and rh is not None and rh>=95 and d<=1)
         raining=rain is not None and rain>=.05 or f['rain_observed'];dry=rain is not None and rain<.05;cs=[]

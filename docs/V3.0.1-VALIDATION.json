@@ -11,12 +11,13 @@
         "real-window-gap",
         "storm-priority",
         "missing-temperature",
-        "confirmation/report/outage/recovery/restart/lightning"
+        "confirmation/report/outage/recovery/restart/lightning",
+        "availability loss clears darkness delay/hysteresis; direct Jinja comparison"
       ],
       "sources": {
-        "custom_components/weather_station_premium/engine.py": "da6c093af2a2ecdd55b8f1fb969fd0d838bacf512f83a1f3ba418a97272af600",
+        "custom_components/weather_station_premium/engine.py": "2b72b3351b0d25dabbee1bdc257b65c4d28791916f0231ecc21a7d53ec9bf91a",
         "custom_components/weather_station_premium/model.py": "39cbe5c301c99cff95d335e0c5e10b15a62b267ceafff2a20bf1a2474b0639ad",
-        "frontend/tests/test-native-parity.py": "7c366291925988611198516e0cda16ecf919270ffd8b5be3f23e56b2c8cca194"
+        "frontend/tests/test-native-parity.py": "a70f13a5654bf221f6271da74396ce4676d6dbf37a25160a4df04d6673d8b5e0"
       }
     },
     {
@@ -56,6 +57,17 @@
         "modules": 1,
         "http_errors": 0,
         "page_errors": 0,
+        "screenshots": 0
+      }
+    },
+    {
+      "test": "wizard-new-manual",
+      "passed": true,
+      "execution": "local Chromium / simulated HA",
+      "result": {
+        "passed": true,
+        "scenario": "explicit new/manual starts with no physical proposal, cancellation preserves native state",
+        "transport": "simulated HA",
         "screenshots": 0
       }
     }
