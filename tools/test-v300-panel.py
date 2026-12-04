@@ -16,7 +16,7 @@ document.querySelector('main').append(host);host.hass={states:{}};
 await customElements.whenDefined('weather-station-premium');window.nativePanel=host;
 """)
     return html.replace('</script>', """
-hass.connection={connected:true};host.panel={config:{card_config:card._yamlConfig}};
+hass.connection={connected:true};card.id='lovelace-fixture';host.panel={config:{card_config:card._yamlConfig}};
 const transport=hass.callWS;hass.callWS=async q=>{const r=await transport(q);host.hass={...hass,states:{...states}};return r};
 host.hass={...hass,states:{...states}};
 card.style.display='none';document.querySelector('.note').style.display='none';
@@ -26,6 +26,8 @@ document.body.style.display='block';document.querySelector('main').style.cssText
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
     def do_GET(self):
+        if self.path=='/favicon.ico':
+            self.send_response(204);self.end_headers();return
         if self.path=='/panel-test.html':
             raw=fixture().encode();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw);return
         if self.path.startswith('/weather_station_premium/'):
@@ -54,7 +56,7 @@ def main():
             assert page.evaluate("demoCard._id('voltage')===nativePanel._card._id('voltage') && demoCard._id('voltage')===''")
             # Reverse direction: the existing Lovelace card writes the same state.
             page.evaluate("demoCard.style.display='block';nativePanel.style.display='none'")
-            old=page.locator('main > weather-station-premium');old.locator('[data-diag-gear]').click();old.locator('[data-aie-tab=configuration]').click()
+            old=page.locator('#lovelace-fixture');old.locator('[data-diag-gear]').click();old.locator('[data-aie-tab=configuration]').click()
             old.locator('[data-cc-mode=voltage]').select_option('entity');old.locator('[data-cc-action=save]').click()
             page.wait_for_function("demoHass.states['sensor.wetterstation_konfiguration'].state==='2'")
             assert page.evaluate("nativePanel._card._id('voltage')==='sensor.demo_voltage' && demoCard._id('voltage')==='sensor.demo_voltage'")
