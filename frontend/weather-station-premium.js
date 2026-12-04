@@ -295,6 +295,12 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
 /* The complete instrument surface stays below glass, including every title,
    chart, info button and lunar control. Dialogs remain in the native top layer. */
 .shell>.overview,.shell>.detail{z-index:1}
+/* Header artwork stays in front visually, but must not intercept wiping.
+   System controls remain usable to stop wiping and clear the glass. */
+.shell:has(>.weather-glass.wiping)>header{pointer-events:none}
+.shell:has(>.weather-glass.wiping)>header .aie-center button{pointer-events:none}
+.shell:has(>.weather-glass.wiping)>header .system-controls{pointer-events:auto}
+
 .shell>header>.aie-brand .brandimg{display:block;position:relative;z-index:12;flex-shrink:0}
 @container station (max-width:720px){.shell>header>.aie-brand .brandimg{width:40px;height:40px;flex-basis:40px}}
 @container station (max-width:590px){.shell>header,.shell[data-preset=one_pager]>header{grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'controls' 'weather'}.shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:'brand' 'controls'}.shell>header>.system-controls{justify-self:end}}
