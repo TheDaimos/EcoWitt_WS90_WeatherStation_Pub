@@ -1,0 +1,57 @@
+{
+  "version": "2.2.4 DEV",
+  "date": "2026-12-04",
+  "branch": "feature/v1.3-premium-redesign",
+  "source_commit": "4c259cc228046c2f09c471233d0d9a4705f7fb1a",
+  "source_tree_clean": true,
+  "public_delivery_complete": true,
+  "runner": {
+    "run_id": 47296686742,
+    "job_id": 144917856526,
+    "conclusion": "success",
+    "delivery_artifact_id": 15821259232,
+    "qa_artifact_id": 15822711699,
+    "delivery_artifact_sha256": "3c35e7c498eff91635fa24898203e4b7b60937acf5769952192605f5093b544c"
+  },
+  "checks_passed": 25,
+  "responsive_combinations": 48,
+  "runtime_files_validated": 84,
+  "installation_files": 138,
+  "payload_sha256_entries": 137,
+  "zip_crc": "passed",
+  "downloaded_artifact_and_inner_hashes": "independently verified",
+  "extracted_HTTP_modules_and_assets": "passed",
+  "personal_identifier_scan": "passed for personal station prefix in text files",
+  "aie_pkg_version": "2.2.2",
+  "both_weather_engines_unchanged": true,
+  "generic_pkg_unchanged": true,
+  "personal_pkg_unchanged": true,
+  "real_device_acceptance": "pending",
+  "weather_weights": "heuristic, not calibrated probabilities",
+  "known_visual_observation": "Desktop 1440px One-Pager preview shows wind chart axes and statistics without visible plotted line; investigate separately, not claimed fixed.",
+  "artifacts": {
+    "Weather-Station-Premium-V2.2.4-DEV.zip": {
+      "sha256": "f681d3671fe5509c4e8651fdd728cb3a26e534e8093827f939655cc63f656eee",
+      "bytes": 10419727
+    },
+    "Weather-Station-Premium-V2.2.4-DEV-Demo.html": {
+      "sha256": "2016588a04da730c65a5f9829f1ea26eb3d912259d607a74623112a344cd3731",
+      "bytes": 7057239
+    },
+    "V2.2.4-TESTS.md": {
+      "sha256": "c32f7d3ff0bd52e8f13ba0d48b0f35e02fd50d5a9eca9589f9961c22ee114c15",
+      "bytes": 1003
+    },
+    "Weather-Station-Premium-V2.2.4-Previews.zip": {
+      "sha256": "3daebb7d9139045d8f4b770711684eb37a41a244e37873aaa8305ac62034145d",
+      "bytes": 4535833
+    }
+  },
+  "rollback": {
+    "source_commit": "98d392384b9724867e7261b376da417fd59086a5",
+    "personal_pkg": "retain installed 2.2.2"
+  },
+  "main_merged": false,
+  "force_push": false,
+  "claude_assignment": "saved; starts only after owner visual acceptance"
+}
