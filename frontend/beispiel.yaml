@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.2.3 DEV
+# WEATHER STATION PREMIUM – V2.2.4 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -20,6 +20,9 @@ subtitle: Lokale Wetterdaten
 aie:
   enabled: true
   entity: sensor.wetterstation_wetterzustand
+# Wetter-Icon-Größe separat im Zahnrad → Allgemein oder per Langdruck.
+# Klein / Mittel (Standard) / Groß / Maximal; lokal pro Browser und Karte.
+# Die Größe ist unabhängig von den Instrumenten-Icons. Keine YAML-Pflicht.
 
 
 # Anzeigeeinheit für Windgeschwindigkeit, Böen und Historie:
