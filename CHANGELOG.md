@@ -1,5 +1,10 @@
 # Changelog
 
+## V2.3.2 DEV — 2026-12-04
+
+- Kompakter Smartphone-Header: Branding, Stationslogo, Titel/Untertitel, ursprünglicher silberner Diagnostik-Separator und Systemsteuerung in einer Zeile; Wettergalerie darunter. Tablet/Desktop und Wetter-Engines, AIE, PKG unverändert.
+
+
 ## V2.3.1 DEV — 2026-12-04
 
 - Optionale externe Blitzerkennung in der PKG (Radius 10 km, Nachlauf 30 min), bestätigte Zähleranstiege mit zeitnaher Entfernung, neue AIE-Gewitterlage und Diagnose. Vorhandene Living/Living+-Blitzanimationen angesteuert, Regen/Frost unabhängig; alle Rendererdateien unverändert.
