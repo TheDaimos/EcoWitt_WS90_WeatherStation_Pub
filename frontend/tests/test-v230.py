@@ -81,9 +81,11 @@ try:
     page.evaluate("demoCard._setWeatherEngine('classic',false)")
     page.evaluate("const g=demoCard._glass;g.update({temperature:-2.4,dewPoint:-3});g.setMode('dew')")
     check('classic_physical_frost',page.evaluate("demoCard._glass.mode==='frost'&&demoCard._glass.requested==='dew'"))
-    page.evaluate("const g=demoCard._glass;g.update({temperature:6,dewPoint:5});")
-    check('classic_back_to_dew',page.evaluate("demoCard._glass.mode==='dew'"))
-    check('classic_crossfade',page.evaluate("!!demoCard.shadowRoot.querySelector('.weather-glass-fade')"))
+    # Capture the synchronous 1.1s-lived overlay in the same browser call.
+    # A busy WebKit runner can consume the entire interval between RPCs.
+    transition=page.evaluate("()=>{const g=demoCard._glass;g.update({temperature:6,dewPoint:5});return {mode:g.mode,fade:!!demoCard.shadowRoot.querySelector('.weather-glass-fade')}}")
+    check('classic_back_to_dew',transition['mode']=='dew')
+    check('classic_crossfade',transition['fade'])
     page.wait_for_timeout(1300)
     check('classic_crossfade_removed',page.evaluate("!demoCard.shadowRoot.querySelector('.weather-glass-fade')"))
     # 8. Preview: tier switch without touching the live choice; new presets.
