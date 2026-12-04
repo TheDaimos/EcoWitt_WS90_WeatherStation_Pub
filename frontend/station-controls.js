@@ -153,7 +153,7 @@ export const detailRefinementCSS=`
 export const skyEvidenceCSS=`.sky-evidence-note{color:#c6d9eb;font-size:10px;line-height:1.3}.sky-evidence-note[hidden]{display:none!important}`;
 
 
-/* Shared weather-glass compositor. The original renderers remain byte-identical.
+/* Shared weather-glass compositor. Rendering algorithms remain in the original engines.
    Geometry is recalculated only after DOM/layout changes, never per weather frame. */
 const COVERAGE_MODES=['full','values','instrument'];
 const VALUE_TARGETS='[data-live],.reading,.hero-value,.statgrid b,.period-result>b,.companion-summary b,.event-item>b,[data-dew-distance],[data-absolute-humidity],[data-beaufort],.wgp-big,.wgp-row b';
@@ -177,7 +177,7 @@ function textBounds(el){
 export class WeatherCoverage {
  constructor(surface,scope,mode='values',extent='station'){
   this.surface=surface;this.scope=scope;this.mode=mode;this.extent=extent;this.lastKey='';this.timer=null;this.dead=false;
-  this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(surface);this.resize.observe(scope);
+  this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(surface);this.resize.observe(scope);const head=scope.querySelector(scope.classList.contains('wgp-stage')?'.wsp-preview-head':':scope > header');if(head)this.resize.observe(head);
   this.mutations=new MutationObserver(records=>{if(records.some(r=>!(r.target.nodeType===1?r.target:r.target.parentElement)?.closest?.('canvas,.wgp-stats,.wgp-tags,.aie-center,.menu'))||scope.classList.contains('wgp-stage'))this.schedule()});
   this.mutations.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-preset','data-icon-size','data-mode','data-view','data-size','data-one-fit','data-one-wide','data-one-dense','data-one-ultra','data-one-orientation','data-open']});
   this.onTransition=()=>this.schedule();scope.addEventListener('transitionend',this.onTransition);
