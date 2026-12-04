@@ -1,12 +1,14 @@
 # Claude – separater Entwicklungsauftrag Wettereffekte
 
-Status: GESICHERT, NICHT FREIGEGEBEN. Erst nach visueller Abnahme und vollständiger Synchronisation unserer aktuellen DEV-Iteration (V2.2.6 oder neuer) beginnen. Dann aktuellen Remote-HEAD als Basis verwenden; keine parallelen Änderungen. Referenz bei Erstellung: a6309b278c8cecd3bec458be435d77a2a973b723.
+Status: GESICHERT, NICHT FREIGEGEBEN. Erst nach visueller Abnahme und vollständiger Synchronisation unserer aktuellen DEV-Iteration (V2.2.7 oder neuer) beginnen. Dann aktuellen Remote-HEAD als Basis verwenden; keine parallelen Änderungen. Referenz bei Erstellung: a6309b278c8cecd3bec458be435d77a2a973b723.
 
 ## Abgrenzung
 Claude verantwortet die visuelle Darstellung, Rendering, Animationen und Performance der Wettereffekte. ChatGPT verantwortet AIE, Zustandsgewichtung und Effektzuweisung sowie UI außerhalb der Wettereffekte. Die bestehende hochwertige Darstellung ist Referenz; keine unnötigen Stiländerungen. AIE- und Heartbeat-Logik, persönliche PKG, Icon-Galerie und Instrumentenlayout nicht verändern. Keine persönlichen Zuordnungen veröffentlichen.
 
 ## Auftrag
 ### Globale Wetterglas-Überdeckung – drei Modi (ersetzt AN/AUS)
+
+**Stand V2.2.7: von ChatGPT auf ausdrücklichen Betreiberauftrag bereits implementiert und automatisiert geprüft.** Die nachfolgenden Regeln bleiben Abnahmekriterien, kein erneuter Implementierungsauftrag. Gemeinsamer CSS/SVG-Kompositor in station-controls.js, Menü und Live/Vorschau-Anbindung vorhanden; beide ursprünglichen Renderer unverändert. Nur bestätigte verbleibende visuelle Probleme nach Freigabe bearbeiten. Siehe V2.2.7-DEV-HANDOFF.md und V2.2.7-DELIVERY.json.
 
 Einstellungen → Effekte → Wetterglas-Überdeckung. Eine gemeinsame Einstellung für **alle Ansichten/Presets**, sämtliche Instrumentenkacheln einschließlich Sonne & Mond sowie Detailansichten mit entsprechenden Instrumenten. Keine Sonderbehandlung der Temperaturkachel. Gilt für Desktop, Tablet, Smartphone, Classic und Living, Live und Vorschau. In vorhandener lokaler Einstellungsspeicherung persistieren und unmittelbar anwenden, ohne Neustart des Renderers.
 
