@@ -1,4 +1,4 @@
-# Atmospheric Intelligence Engine (AIE) · Zustandskatalog V2.2.2 DEV
+# Atmospheric Intelligence Engine (AIE) · Zustandskatalog V2.3.1 DEV
 
 Der Hauptzustand ist der erste erlaubte und bestätigte Kandidat in der nachstehenden Priorität. Weitere Kandidaten bleiben in `nebenzustaende`; der Header zeigt die beiden höchstpriorisierten Neben-Zustände. Die Zustandsbezeichnungen sind absichtlich qualifiziert, wenn keine direkte Messung möglich ist. Keine Prozentwahrscheinlichkeiten.
 
@@ -6,6 +6,7 @@ Der Hauptzustand ist der erste erlaubte und bestätigte Kandidat in der nachsteh
 
 | Schlüssel | Anzeige | Kategorie | Regel (Normalprofil; nur bei gültigen Daten) |
 |---|---|---|---|
+| `thunderstorm` | Gewitter im Radius | Externe Blitzmeldung | Neuer validierter Zähleranstieg mit zeitnaher Entfernung ≤ konfigurierter Radius; Nachlauf ab letzter relevanter Meldung. Keine Aussage über lokalen Regen. |
 | `freezing_rain_possible` | Gefrierender Regen möglich | Indiz | Validierte jüngste Zählerzunahme, −2 bis +1 °C und Feuchtesignal; Niederschlagsphase/Oberfläche unbekannt |
 | `heavy_rain` | Starker Niederschlag | Zählerauswertung | Jüngste Zunahme und ca. 15-min-Hochrechnung ≥10 mm/h |
 | `storm` | Sturm | Windmittel | 10-min-Stichprobenmittel ≥75 km/h |
