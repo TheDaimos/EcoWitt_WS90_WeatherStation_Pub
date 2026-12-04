@@ -1,5 +1,5 @@
 # =====================================================================
-# WEATHER STATION PREMIUM – V2.3.0 DEV
+# WEATHER STATION PREMIUM – V2.3.1 DEV
 # Vollständige Karten-YAML / Konfigurationsreferenz (Deutsch)
 # =====================================================================
 # In Lovelace als manuelle Karte einfügen, NICHT als HA-Package.
@@ -15,7 +15,9 @@ type: custom:weather-station-premium
 title: Wetterstation
 subtitle: Lokale Wetterdaten
 
-# AIE-PKG V2.2.2: serverseitige Auswertung, gegenüber dem V2.2.2-Stand unverändert.
+# AIE-PKG V2.3.1: optionale externe Blitzerkennung (standardmäßig aus). Aktivierung,
+# Entfernung/Zähler/Richtung, Radius und Nachlauf ausschließlich in der PKG.
+# Ältere PKG bleibt mit dem Frontend kompatibel, jedoch ohne neuen Gewitterzustand.
 # Die ursprünglichen Sensor-Zuordnungen bleiben bestehen.
 aie:
   enabled: true
@@ -196,9 +198,10 @@ weather_effects:
   sky: true
   # Dezente Linsenreflexe bei Sonne; false schaltet sie ab.
   flare: true
-  # Optional: Zähler-Entität für Blitze (z. B. Blitzortung). Jede Zunahme
-  # löst einen Blitz aus. Ohne Zuordnung gibt es keine Blitze.
-  # lightning_entity: sensor.blitzortung_lightning_counter
+  # Altkompatibilität (nur ohne AIE-PKG-Blitzattribut): optionaler Zähler für
+  # direkte einzelne Illustrationsblitze ohne Radiusprüfung. Bei PKG V2.3.1
+  # ausschließlich deren validierte Blitzmeldungen; false dort deaktiviert sie.
+  # lightning_entity: sensor.lightning_counter
   # true = immer Standbild statt Animation (zusätzlich zur Systemeinstellung).
   reduced_motion: false
 
