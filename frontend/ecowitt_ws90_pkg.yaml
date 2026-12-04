@@ -1,4 +1,4 @@
-# Weather Station Premium · V2.2.2 DEV / Atmospheric Intelligence Engine
+# Weather Station Premium · V2.3.1 DEV / Atmospheric Intelligence Engine
 # Allgemeine Beispiel-WS90-Entitäten; vor Installation passend zuordnen.
 # Bestehende PKG ersetzen, nicht parallel installieren. Original-Regenzähler semantisch unverändert.
 # Zentrale Kommunikation: last_reported (RSSI und WS90-Reports), 120 s Warnung / 300 s Offline.
@@ -19,6 +19,88 @@ template:
          and state_attr(entity, 'unit_of_measurement') == 'mm'
          and states(entity) | float(0) >= 0 }}
     state: '{{ states(''sensor.ws90_niederschlagsmenge'') | float(none) }}'
+# Optionale externe Blitzerkennung. Nur hier konfigurieren.
+# true = aktiv, false = aus. Entitäten sind allgemeine Platzhalter.
+# Entfernung in km (oder mi, m); Zähler muss je Blitz steigen.
+# Radius und Nachlauf sind Darstellungskriterien, keine Sicherheitsgrenzen.
+- sensor:
+  - name: Wetterstation Blitzkonfiguration
+    unique_id: wsp_lightning_config
+    default_entity_id: sensor.wetterstation_blitzkonfiguration
+    state: "{{ false }}" # true = Blitzerkennung aktivieren
+    attributes:
+      distance_entity: &wsp_lightning_distance sensor.lightning_distance
+      counter_entity: &wsp_lightning_counter sensor.lightning_counter
+      azimuth_entity: sensor.lightning_azimuth # optional; nur Information
+      radius_km: 10 # > 0, bis 1000 km
+      timeout_minutes: 30 # 1–180 min seit letztem Blitz im Radius
+- triggers:
+  - trigger: homeassistant
+    event: start
+  - trigger: state
+    entity_id:
+    - *wsp_lightning_distance
+    - *wsp_lightning_counter
+  - trigger: state
+    entity_id: sensor.wetterstation_blitzkonfiguration
+  - trigger: time_pattern
+    seconds: /10
+  actions:
+  - variables:
+      lightning_snapshot: |-
+        {% set cfg='sensor.wetterstation_blitzkonfiguration' %}
+        {% set eid='sensor.wetterstation_blitzaktivitaet' %}
+        {% set enabled=states(cfg)|lower in ['true','on'] %}
+        {% set de=state_attr(cfg,'distance_entity') or '' %}
+        {% set ce=state_attr(cfg,'counter_entity') or '' %}
+        {% set ae=state_attr(cfg,'azimuth_entity') or '' %}
+        {% set radius=state_attr(cfg,'radius_km')|float(0) %}
+        {% set timeout=state_attr(cfg,'timeout_minutes')|float(0) %}
+        {% set configured=enabled and de!='' and ce!='' and 0<radius<=1000 and 1<=timeout<=180 %}
+        {% set old=state_attr(eid,'ereignis') or {} %}
+        {% set old=old if old is mapping else {} %}
+        {% set now_s=as_timestamp(now()) %}
+        {% set d=states(de)|float(none) if de else none %}
+        {% set count=states(ce)|float(none) if ce else none %}
+        {% set unit=state_attr(de,'unit_of_measurement') if de else none %}
+        {% set km=d*(1.609344 if unit=='mi' else 0.001 if unit=='m' else 1) if d is not none and is_number(d) and d>=0 and unit in ['km','mi','m'] else none %}
+        {% set ds=states[de] if de else none %}
+        {% set cs=states[ce] if ce else none %}
+        {% set dt=as_timestamp(ds.last_reported,0) if ds is not none else 0 %}
+        {% set ct=as_timestamp(cs.last_changed,0) if cs is not none else 0 %}
+        {% set valid_count=count is not none and is_number(count) and count>=0 and count==count|int %}
+        {% set same=old.get('configured',false) and configured and old.get('distance_entity')==de and old.get('counter_entity')==ce and old.get('radius_km')==radius and old.get('timeout_minutes')==timeout %}
+        {% set startup=trigger is defined and trigger.platform=='homeassistant' %}
+        {% set previous=old.get('counter') if same and not startup else none %}
+        {% set last=old.get('last_near',0)|float(0) if same else 0 %}
+        {% set last_km=old.get('last_near_km') if same else none %}
+        {% set last_az=old.get('last_near_azimuth') if same else none %}
+        {% set used=old.get('used_distance',0)|float(0) if same else 0 %}
+        {% set pending=old.get('pending',0)|float(0) if same and not startup else 0 %}
+        {% if not configured or not valid_count or previous is none or count<previous %}
+          {% set pending=0 %}{% set used=dt %}
+        {% elif count>previous and 0<=now_s-ct<=15 %}
+          {% set pending=ct %}
+        {% endif %}
+        {% if pending>0 and now_s-pending>15 %}{% set pending=0 %}{% endif %}
+        {% if configured and valid_count and count>0 and pending>0 and km is not none and dt>used and 0<=now_s-dt<=15 and (dt-pending)|abs<=2 %}
+          {% set used=dt %}{% set pending=0 %}
+          {% if km<=radius %}
+            {% set last=dt %}{% set last_km=km %}
+            {% set az=states(ae)|float(none) if ae else none %}
+            {% set last_az=az if az is not none and is_number(az) and 0<=az<=360 else none %}
+          {% endif %}
+        {% endif %}
+        {% set active=configured and last>0 and 0<=now_s-last<timeout*60 %}
+        {{ dict(configured=configured,active=active,distance_entity=de,counter_entity=ce,radius_km=radius,timeout_minutes=timeout,counter=count if valid_count else none,pending=pending,used_distance=used,last_near=last,last_near_km=last_km,last_near_azimuth=last_az,source_status='disabled' if not enabled else 'invalid_config' if not configured else 'unavailable' if not valid_count or states(de)=='unavailable' else 'ready' if km is not none or states(de)=='unknown' else 'invalid_distance') }}
+  sensor:
+  - name: Wetterstation Blitzaktivitaet
+    unique_id: wsp_lightning_activity
+    default_entity_id: sensor.wetterstation_blitzaktivitaet
+    icon: mdi:weather-lightning
+    state: "{{ 'active' if lightning_snapshot.active else 'idle' if lightning_snapshot.configured else 'disabled' }}"
+    attributes:
+      ereignis: "{{ lightning_snapshot }}"
 - triggers:
   - trigger: time_pattern
     seconds: /10
@@ -433,6 +515,7 @@ template:
         {% set raining=(rain is not none and rain>=0.05) or f.get('rain_observed',false) %}{% set dry_window=rain is not none and rain<0.05 %}
         {% set ns=namespace(c=[]) %}
         {# Hazard candidates before routine conditions, no phase asserted as measured. #}
+        {% if is_state('sensor.wetterstation_blitzaktivitaet','active') %}{% set ns.c=ns.c+['thunderstorm'] %}{% endif %}
         {% if raining and t is not none and -2<=t<=1 and wet==1 %}{% set ns.c=ns.c+['freezing_rain_possible'] %}{% endif %}
         {% if rate is not none and raining and rate>=p.get('rain_high',10) %}{% set ns.c=ns.c+['heavy_rain'] %}{% endif %}
         {% if w is not none and w>=75 %}{% set ns.c=ns.c+['storm'] %}{% endif %}
@@ -488,7 +571,8 @@ template:
         {% set f=state_attr('sensor.wetterstation_aie_merkmale','werte') or {} %}
         {{ f }}
       parameter: '{{ state_attr(''sensor.wetterstation_aie_parameter'',''werte'') or {} }}'
-      version: 2.2.2
+      blitzaktivitaet: "{{ state_attr('sensor.wetterstation_blitzaktivitaet','ereignis') or {} }}"
+      version: 2.3.1
       kommunikation: '{{ states(''sensor.wetterstation_ws90_kommunikation'') }}'
       heartbeat: '{{ states(''sensor.wetterstation_ws90_heartbeat'') }}'
       kommunikationsalter: '{{ states(''sensor.wetterstation_aie_datenalter'')|float(none) }}'
@@ -530,7 +614,7 @@ template:
       {% set now_s=as_timestamp(now()) %}
       {% set previous=this.attributes.seit|default({},true) if this is not none and this.attributes is defined else {} %}
       {% set previous=previous if previous is mapping else {} %}
-      {% set immediate=['unavailable','unknown','disabled','freezing_rain_possible','heavy_rain','storm','storm_gust','stormy','ice','severe_frost','extreme_heat','light_rain','moderate_rain','drizzle_possible','precip_recent','snow_possible','sleet_possible','fog_possible','dark'] %}
+      {% set immediate=['unavailable','unknown','disabled','thunderstorm','freezing_rain_possible','heavy_rain','storm','storm_gust','stormy','ice','severe_frost','extreme_heat','light_rain','moderate_rain','drizzle_possible','precip_recent','snow_possible','sleet_possible','fog_possible','dark'] %}
       {% set out=namespace(states=[],since={}) %}
       {% for k in raw %}
         {% set since=previous.get(k,now_s)|float(now_s) %}
@@ -547,7 +631,7 @@ template:
         {% set now_s=as_timestamp(now()) %}
         {% set previous=this.attributes.seit|default({},true) if this is not none and this.attributes is defined else {} %}
         {% set previous=previous if previous is mapping else {} %}
-        {% set immediate=['unavailable','unknown','disabled','freezing_rain_possible','heavy_rain','storm','storm_gust','stormy','ice','severe_frost','extreme_heat','light_rain','moderate_rain','drizzle_possible','precip_recent','snow_possible','sleet_possible','fog_possible','dark'] %}
+        {% set immediate=['unavailable','unknown','disabled','thunderstorm','freezing_rain_possible','heavy_rain','storm','storm_gust','stormy','ice','severe_frost','extreme_heat','light_rain','moderate_rain','drizzle_possible','precip_recent','snow_possible','sleet_possible','fog_possible','dark'] %}
         {% set out=namespace(states=[],since={}) %}
         {% for k in raw %}
           {% set since=previous.get(k,now_s)|float(now_s) %}
@@ -563,7 +647,7 @@ template:
         {% set now_s=as_timestamp(now()) %}
         {% set previous=this.attributes.seit|default({},true) if this is not none and this.attributes is defined else {} %}
         {% set previous=previous if previous is mapping else {} %}
-        {% set immediate=['unavailable','unknown','disabled','freezing_rain_possible','heavy_rain','storm','storm_gust','stormy','ice','severe_frost','extreme_heat','light_rain','moderate_rain','drizzle_possible','precip_recent','snow_possible','sleet_possible','fog_possible','dark'] %}
+        {% set immediate=['unavailable','unknown','disabled','thunderstorm','freezing_rain_possible','heavy_rain','storm','storm_gust','stormy','ice','severe_frost','extreme_heat','light_rain','moderate_rain','drizzle_possible','precip_recent','snow_possible','sleet_possible','fog_possible','dark'] %}
         {% set out=namespace(states=[],since={}) %}
         {% for k in raw %}
           {% set since=previous.get(k,now_s)|float(now_s) %}
@@ -574,6 +658,8 @@ template:
         {% endfor %}
         {{ out.states }}
 input_boolean:
+  wsp_aie_hide_thunderstorm:
+    name: 'WSP Zustand ausblenden: Gewitter im Radius'
   wsp_aie_pause:
     name: WSP AIE pausieren
   wsp_aie_effects_off:
