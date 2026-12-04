@@ -26,7 +26,7 @@ export function atmosphereMode({enabled=true,glass='clear',condition='',sunAltit
  return 'neutral';
 }
 export const GLASS_MODES=['off','clear','rain','dew','fog','snow','frost'];
-const WIPE_MODES=['rain','dew','frost'];
+const WIPE_MODES=['rain','dew','frost','fog','snow'];
 const DEFAULT_PROTECT='[data-live],.reading,.hero-value,.windread,.statgrid b,.wgp-protect';
 export const dewPointFrom=(t,rh)=>{if(!fin(t)||!fin(rh)||rh<=0)return NaN;const a=17.625,b=243.04,g=Math.log(Math.min(rh,100)/100)+a*t/(b+t);return b*g/(a-g)};
 export const humidityFrom=(t,td)=>fin(t)&&fin(td)?clamp(100*Math.exp(17.625*td/(243.04+td))/Math.exp(17.625*t/(243.04+t)),0,100):NaN;
