@@ -265,7 +265,7 @@ ha-card{--bezel-width:18px;--rim-top:12px;--rim-right:6px;--rim-bottom:10px;--ri
 ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--rim-left) var(--rim-top),var(--rim-left) calc(100% - var(--rim-bottom)),calc(100% - var(--rim-right)) calc(100% - var(--rim-bottom)),calc(100% - var(--rim-right)) var(--rim-top),var(--rim-left) var(--rim-top),0 0)}
 .shell,.shell[data-preset=one_pager]{margin:calc(-1 * var(--bezel-width));padding:calc(var(--rim-top) + var(--tile-gap)) calc(var(--rim-right) + var(--tile-gap)) calc(var(--rim-bottom) + var(--tile-gap)) calc(var(--rim-left) + var(--tile-gap));border:0;border-radius:inherit}
 .shell[data-preset=one_pager]{--tile-gap:7px}
-.shell .grid,.shell .overview[data-preset=one_pager],.shell .overview[data-preset=one_pager] .grid{gap:var(--tile-gap)}
+.shell .grid,.shell .overview[data-preset=one_pager],.shell .overview[data-preset=one_pager] .grid{gap:var(--tile-gap)}.shell .overview[data-preset=one_pager][data-one-dense=true][data-one-orientation=portrait] .grid{gap:var(--tile-gap)}
 .shell .overview:not([data-one-wide=true]):not([data-one-fit=true])>.sky-panel{margin-top:var(--tile-gap)}
 .shell .overview:is([data-one-wide=true],[data-one-fit=true])>.sky-panel{margin-top:0}
 /* All information buttons share secondary visual priority, below the glass;
