@@ -2,8 +2,8 @@
   "version": "2.4.0 DEV",
   "date": "2026-12-04",
   "branch": "feature/v1.3-premium-redesign",
-  "source_commit": null,
-  "public_delivery_complete": false,
+  "source_commit": "841dc8b59c8e6af7f00e0497811e8bce7a5e7e6c",
+  "public_delivery_complete": true,
   "checks_passed": 15,
   "runtime_files_validated": 87,
   "protected_files_unchanged": 122,
@@ -15,5 +15,57 @@
     "sha256": "dd0a116072e33e3a52fcdda512473958eec968c52816db8bf3c336593b7f4986",
     "bytes": 141590179
   },
-  "personal_configurations_published": false
+  "personal_configurations_published": false,
+  "artifacts": {
+    "Weather-Station-Premium-V2.4.0-DEV.zip": {
+      "sha256": "12e9ddf4f4a2d5333e9dda3cd273a1146a738239f91b9bdf1bcbc47414d654e9",
+      "bytes": 10555983
+    },
+    "Weather-Station-Premium-V2.4.0-DEV-Demo.html": {
+      "sha256": "e5a744c3a00aad985c900c3aed0aeadfa4581f06851af39e938043861c3efab0",
+      "bytes": 7151513
+    },
+    "V2.4.0-TESTS.md": {
+      "sha256": "a8442d9147fa9a5c2d06ee258e08c80f65e5055f410b479d3bb657c5687ebd4f",
+      "bytes": 2603
+    },
+    "Weather-Station-Premium-V2.4.0-Previews.zip": {
+      "sha256": "5ae6bfd98afca54662b286657c4d80ba9f55daa2323e6224c6f0582e098a3b77",
+      "bytes": 1720991
+    },
+    "ecowitt_ws90_pkg_v2_4_0.yaml": {
+      "sha256": "9df5650fde3118f193efdd38468306b5bf77f19d12785415816d68b417113af2",
+      "bytes": 86038
+    },
+    "Weather-Station-Premium-V2.4.0-Konfiguration.pdf": {
+      "sha256": "2a74082429512b13ea623dca1d621cc98b2678e847e27d4e7efb4092b1f26d87",
+      "bytes": 15466
+    },
+    "V2.4.0-MIGRATION.md": {
+      "sha256": "440066580e24736c825bb575df1e298e656cc40f78259a010650b1fad318216b",
+      "bytes": 3538
+    }
+  },
+  "package_verification": {
+    "source_commit": "841dc8b59c8e6af7f00e0497811e8bce7a5e7e6c",
+    "source_tree_clean": true,
+    "installation_files": 159,
+    "payload_hashes": 158,
+    "validated_runtime_files": 87,
+    "zip_crc": "passed",
+    "artifact_hashes": "passed",
+    "private_reference_scan": true,
+    "packaged_HTTP_imports": "passed",
+    "screenshots": 4,
+    "real_HA_device_acceptance": "pending"
+  },
+  "active_development_phase": "complete; handed over for owner acceptance",
+  "artifact_location": "Local ignored deliveries/V2.4.0; absolute working links supplied in completion reply.",
+  "repository_synchronization": {
+    "branch": "feature/v1.3-premium-redesign",
+    "final_verification": "Final documentation commit is pushed with the source commits; remote HEAD is fetched and compared after push. Exact final HEAD is supplied in the completion reply.",
+    "main_merged": false,
+    "force_push": false
+  },
+  "build_status": "Complete installation built from clean source 841dc8b59c8e6af7f00e0497811e8bce7a5e7e6c; 159 installation files, 158 payload hashes, 87 tested runtime hashes, CRC/artifact hashes and private source scan passed. Actual HTTP imports from extracted installation passed. Later delivery-only documentation does not change these runtime bytes."
 }
