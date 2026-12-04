@@ -1,4 +1,8 @@
-# Weather Station Premium – V2.2.7 DEV
+# Weather Station Premium – V2.2.8 DEV
+
+## Räumliche Wetterdarstellung und Wischfunktion
+
+Unter Einstellungen → Effekte stehen Gesamte Wetterstation (bisheriger Standard) und Header betont zur Auswahl. Header betont lässt die Vordergrundeffekte über den Kacheln weich auf 15% auslaufen; die Himmelsebene bleibt unverändert. Unabhängig von den drei Schutzmaskenmodi, gilt für alle Ansichten und beide Renderer. Wischen/Klar auch bei Nebel und Schnee verfügbar; entfernt Glasscheibenbelag, nicht die atmosphärische Himmelsebene oder weiter fallende Partikel. Bei ausgeschalteten Effekten oder klarer Scheibe deaktiviert. Runtime aktualisieren, Ressource ?v=2.2.8; persönliche YAML/PKG behalten.
 
 ## Wetterglas-Überdeckung
 
