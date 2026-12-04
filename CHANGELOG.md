@@ -1,5 +1,10 @@
 # Changelog
 
+## V2.3.1 DEV — 2026-12-04
+
+- Optionale externe Blitzerkennung in der PKG (Radius 10 km, Nachlauf 30 min), bestätigte Zähleranstiege mit zeitnaher Entfernung, neue AIE-Gewitterlage und Diagnose. Vorhandene Living/Living+-Blitzanimationen angesteuert, Regen/Frost unabhängig; alle Rendererdateien unverändert.
+
+
 ## V2.3.0 DEV — 2026-12-04
 
 - Neue Wetterdarstellung Living+ (Claude): gewachsener Frost mit Reifband, Farnwedeln und Eisblumen in drei Reifestufen, Tauen zu Perlen; vierstufiger Beschlag mit Laufspuren, Höfen, Perlenketten, Dichtegradient und Wischschlieren.
