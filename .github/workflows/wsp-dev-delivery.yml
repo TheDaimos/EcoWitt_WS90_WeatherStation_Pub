@@ -24,11 +24,16 @@ on:
         description: 'Optional: affected check names, comma-separated; empty runs integrated QA'
         required: false
         default: ''
+      resume_run:
+        description: 'Optional: prior QA artifact run ID; preserves unaffected executed results'
+        required: false
+        default: ''
 concurrency:
   group: wsp-dev-delivery-${{ github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
+  actions: read
 jobs:
   build:
     if: github.ref == 'refs/heads/feature/v1.3-premium-redesign'
@@ -52,15 +57,26 @@ jobs:
           python -m playwright install --with-deps chromium webkit
       - name: Read pinned existing DRA contract
         run: python tools/fetch-v300-dra.py
+      - name: Restore unaffected QA results for a targeted retry
+        if: inputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME_RUN: ${{ inputs.resume_run }}
+        run: |
+          [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$RESUME_RUN" --repo "$GITHUB_REPOSITORY" --name WSP-V3.0.0-QA --dir deliveries/V3.0.0/qa
       - name: Validate source and build verified DEV delivery
         env:
           ONLY: ${{ inputs.only }}
+          RESUME_RUN: ${{ inputs.resume_run }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$ONLY" ]; then
             python tools/test-v300.py --only "$ONLY"
           else
             python tools/test-v300.py
+          fi
+          if [ -z "$ONLY" ] || [ -n "$RESUME_RUN" ]; then
             python tools/verify-v300-remote.py
             python tools/build-v300-delivery.py
           fi
@@ -73,7 +89,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Upload complete delivery
-        if: inputs.only == ''
+        if: inputs.only == '' || inputs.resume_run != ''
         uses: actions/upload-artifact@v4
         with:
           name: Weather-Station-Premium-V3.0.0-DEV

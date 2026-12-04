@@ -2,3 +2,5 @@
 # Install harness first, then replace its beta core with the tested final wheel:
 # pip install --no-deps --force-reinstall homeassistant==2026.9.0
 pytest-homeassistant-custom-component==0.13.362
+# HA 2026.9.0 frontend manifest requirement (harness skips dynamic installs).
+home-assistant-frontend==20260826.4
