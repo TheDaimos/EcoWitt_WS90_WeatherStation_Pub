@@ -1,5 +1,11 @@
 # Changelog
 
+## V2.2.5 DEV — 2026-12-04
+
+- Vollflächiger Hintergrund und Wetterglas bis hinter den unveränderten Metallrahmen; Innenabstand der Kacheln entspricht der Fuge zwischen Kacheln.
+- Alle Info-i unter dem Wetterglas, normal bedienbar; keine Änderung der beiden Wetter-Engines oder der PKG.
+
+
 ## V2.2.4 DEV — 2026-12-04
 
 - Eigenständige Wetter-Icon-Größen, Langdruck, Beschriftung oberhalb, gewichtete Galerie und Gefahrenpriorisierung; Gewichte sind keine kalibrierten Wahrscheinlichkeiten.
