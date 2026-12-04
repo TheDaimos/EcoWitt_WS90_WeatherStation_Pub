@@ -1,5 +1,13 @@
 # Changelog
 
+## V2.2.4 DEV — 2026-12-04
+
+- Eigenständige Wetter-Icon-Größen, Langdruck, Beschriftung oberhalb, gewichtete Galerie und Gefahrenpriorisierung; Gewichte sind keine kalibrierten Wahrscheinlichkeiten.
+- Effektzuordnung für Frost/Glätte und Niederschlag; beide Renderer und PKG unverändert.
+- Reduzierte seitliche Einrückung, Branding, Windverlauf-Button, Journal-Datenlücken und lesender Hinweis auf Datenalter-Entitätskonflikt.
+- Remote-DEV-Build mit zielgerichteten Browserprüfungen, ohne Main-Merge. Reale Geräteabnahme bleibt offen.
+
+
 ## V2.2.3 DEV — 2026-12-03
 
 - Ursprüngliches V2.2.1-Buttonmaterial einschließlich blauem Active-State, Goldkontur und Reflexionen zentral in `premium-buttons.js`; gemeinsame CI für Drawer, sämtliche AIC-/Einstellungs-Untermenüs, Dialoge, Historien und Effekt-Prototyp. AN/AUS bildet den tatsächlichen Aktivierungszustand zugänglich ab.
