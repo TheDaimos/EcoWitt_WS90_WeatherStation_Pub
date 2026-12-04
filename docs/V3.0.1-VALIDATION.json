@@ -70,6 +70,15 @@
         "transport": "simulated HA",
         "screenshots": 0
       }
+    },
+    {
+      "test": "native-helper-adapter",
+      "passed": true,
+      "execution": "local Node.js / real configuration-center exports",
+      "scenario": "quick helper write preserves unconfirmed setup; native apply request with expected revision",
+      "sources": {
+        "frontend/configuration-center.js": "433a8bc22945d21565e5d0a563d7334eaab3847f3da3682411e1d81d5be1c379"
+      }
     }
   ],
   "real_HA_installation": "not performed; operator approval required"

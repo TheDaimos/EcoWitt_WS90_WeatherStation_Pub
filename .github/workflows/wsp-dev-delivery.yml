@@ -55,7 +55,6 @@ jobs:
           python -m pip install -r frontend/tests/requirements.txt
           python -m pip install -r tests/integration/requirements.txt
           python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
-          python -m playwright install --with-deps chromium webkit
       - name: Install read-only delivery transport
         if: inputs.only == 'package'
         run: python -m pip install aiohttp

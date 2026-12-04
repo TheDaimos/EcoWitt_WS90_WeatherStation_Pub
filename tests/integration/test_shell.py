@@ -30,7 +30,7 @@ async def test_fresh_native_install_no_package_helpers_or_yaml(hass,hass_client)
     assert hass.states.get('sensor.wetterstation_wetterzustand').attributes['backend_version']=='3.0.1'
     assert hass.states.get('sensor.wetterstation_regenzaehler').attributes['state_class']=='total_increasing'
     assert not any(e.endswith('_2') for e in rt.registered)
-    client=await hass_client(hass)
+    client=await hass_client()
     response=await client.get('/api/brands/integration/weather_station_premium/icon.png?placeholder=no')
     assert response.status==200 and (await response.read()).startswith(b'\x89PNG\r\n\x1a\n')
     again=await hass.config_entries.flow.async_init(DOMAIN,context={'source':SOURCE_USER});assert again['type'] is FlowResultType.ABORT

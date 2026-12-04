@@ -35,6 +35,8 @@ def main():
     for f in [R/'custom_components/weather_station_premium/manifest.json',R/'custom_components/weather_station_premium/strings.json',*(R/'custom_components/weather_station_premium/translations').glob('*.json')]:json.loads(f.read_text(encoding='utf-8'))
     checks=[('ha-core',[sys.executable,'-m','pytest','-q','--junitxml='+str(Q/'ha-core.xml')]),('dra-consumer',[sys.executable,'tools/test-v301-dra.py'])]
     selected=set(a.only.split(',')) if a.only else None
+    if selected and 'ha-brand' in selected:
+        checks.insert(0,('ha-brand',[sys.executable,'-m','pytest','-q','tests/integration/test_shell.py::test_fresh_native_install_no_package_helpers_or_yaml','--junitxml='+str(Q/'ha-brand.xml')]))
     for name,cmd in checks:
         if selected and name not in selected:continue
         print('RUN',name,flush=True);start=time.monotonic();run=subprocess.run(cmd,cwd=R,capture_output=True,text=True,encoding='utf-8',errors='replace',env={**os.environ,'PYTHONIOENCODING':'utf-8'})
