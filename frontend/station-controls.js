@@ -202,7 +202,11 @@ export class WeatherCoverage {
     const rw=r.right-r.left,rh=r.bottom-r.top;if(rw<=0||rh<=0||rw>w*.9||rh>Math.max(150,h*.5))continue;
     const cx=(r.left+r.right)/2-origin.left,cy=(r.top+r.bottom)/2-origin.top;
     if(cx<0||cy<0||cx>w||cy>h)continue;
-    const f=n=>Math.round(n*2)/2,rx=icon?rw*.69+3:rw*.72+7,ry=icon?rh*.69+3:rh*.95+5;
+    const f=n=>Math.round(n*2)/2,tile=el.closest('.panel,.mini-metric,.view-hero,.extra>button')?.getBoundingClientRect();
+    let rx=icon?rw*.69+3:rw*.72+7,ry=icon?rh*.69+3:rh*.95+5;
+    // Keep the soft mask inside each instrument, never in the gutter.
+    if(tile){rx=Math.min(rx,cx-(tile.left-origin.left),(tile.right-origin.left)-cx);ry=Math.min(ry,cy-(tile.top-origin.top),(tile.bottom-origin.top)-cy);}
+    if(rx<1||ry<1)continue;
     const key=[f(cx),f(cy),f(rx),f(ry)].join(',');if(seen.has(key))continue;seen.add(key);shapes.push(key.split(',').map(Number));
    }
   }
