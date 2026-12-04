@@ -3,7 +3,14 @@ on:
   push:
     branches:
       - feature/v1.3-premium-redesign
+    paths-ignore:
+      - 'docs/V2.2.4-DELIVERY.json'
+      - 'docs/V2.2.4-DEV-HANDOFF.md'
+      - 'docs/CLAUDE-WETTEREFFEKTE-AUFTRAG.md'
   workflow_dispatch:
+concurrency:
+  group: wsp-dev-delivery-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
