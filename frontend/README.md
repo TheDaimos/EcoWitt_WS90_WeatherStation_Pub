@@ -2,6 +2,8 @@
 
 ## Wetterglas Stufe 1 – Living+ und robuste Übergänge
 
+Ausführliche Beschreibung aller Effekte: `docs/WETTEREFFEKTE.md`; technische Referenz zum Nachbau: `docs/Claude_ai_weather_effects.md`.
+
 Zahnrad → Einstellungen → Allgemein → **Wetterdarstellung**: Starr (Classic), Lebendig (Living), **Lebendig+ (Living+)** und **Automatisch**. Classic und Living behalten ihre Optik. Living+ ergänzt wachsenden Frost (Reifband am Rand, gebogene Farnwedel vom Rahmen, frei stehende Eisblumen in drei Reifestufen, viele bleiben klein) und mehrstufigen Beschlag (dauerhafte Laufspuren, Höfe um große Tropfen, Perlenketten, dichter nach unten, Wischschlieren mit Tropfenrand). Automatisch wählt Living+ auf leistungsfähigen Geräten und stuft bei dauerhaft niedriger Bildrate einmalig auf Living ab.
 
 Alle Stufen: Eis bleibt bis +0,5 °C erhalten (physikalisches Gedächtnis), Tau/Dunst unter 0 °C wird als Eis dargestellt (Frost dominiert, Dunst kommt hinzu), über 0 °C tauen Kristalle zu Perlen. Regen und Schnee laufen beim Wechsel weich aus statt schlagartig zu verschwinden; Classic blendet Szenenwechsel über. Die Vorschau kann alle drei Stufen zeigen, ohne die Live-Wahl zu ändern, und enthält fünf neue Szenen (Leichter Frost, Starker Frost, Reifnacht, Dunst bei Frost, Starker Beschlag). YAML optional `weather_effects.engine: living_plus` oder `auto`. Runtime inklusive neuer Datei `weather-effects-plus.js` kopieren, Ressource `?v=2.3.0`; persönliche YAML/PKG behalten. AIE und PKG unverändert.
