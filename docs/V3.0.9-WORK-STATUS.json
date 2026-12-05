@@ -1,6 +1,6 @@
 {
   "version": "3.0.9 DEV",
-  "state": "WIP not installable",
+  "state": "WIP: D complete, A/B/C and final E awaiting verified source archive",
   "brief_commit": "b55da865e9be8b8aeda6443523996b17acbfb52f",
   "baseline_head": "cab1ef900897dc91769c8ccbd97e9f8f5e152585",
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
@@ -8,13 +8,14 @@
     "A": "partial: original-theme input table parsed, archive missing",
     "B": "not started",
     "C": "not started",
-    "D": "partial: aie, lightning",
-    "E": "not started"
+    "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
+    "E": "partial: protected-code/write-handler proof passed; full installed V309/DRA delivery blocked by archive"
   },
   "archive": {
     "expected_path": "C:/Users/ckoeh/Downloads/WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
     "expected_sha256": "cb8a32e5552f12723cb0134cf8ff03a276aa4918a04e223d53740f5d84dff8d5",
-    "exists": false
+    "exists": false,
+    "expected_bytes": 198687138
   },
   "payload_budget": {
     "current_managed_files": 141,
@@ -24,7 +25,21 @@
       "max_files": 180,
       "max_uncompressed_bytes": 16777216
     },
-    "new_payload": "not measurable until archive available; check both max_files and byte limit before activation"
+    "new_payload": "not measurable until archive available; check both max_files and byte limit before activation",
+    "compatible_transport_probe": {
+      "reference_commit": "acd3bab4d87411cbdec6f1e76ea4f132ea98465e",
+      "existing_protocol": "repository_contents / replace_directory unchanged",
+      "current_declared_files": 180,
+      "current_declared_bytes": 16777216,
+      "manifest_parser_proposal_passed": true,
+      "proposal_files": 512,
+      "proposal_bytes": 134217728,
+      "preflight_hard_files": 1000,
+      "preflight_hard_bytes": 157286400,
+      "manifest_changed": false,
+      "full_payload_measured": false,
+      "next": "Measure verified archive/runtime candidates, then select bounded limits within unchanged real DRA consumer; execute actual install/backup/restore at final E."
+    }
   },
   "inputs": [
     {
@@ -1540,7 +1555,7 @@
       "asset_id": null
     }
   ],
-  "next": "Continue remaining premium forms: effects",
+  "next": "Provide/verify exact ZIP at expected Downloads path; complete A manifest/hash join, then B sunrise first and each remaining owner theme with per-category checkpoint. Do not redo D or unchanged tests.",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",
@@ -1617,6 +1632,50 @@
         "frontend/configuration-center.js",
         "frontend/menu-elegance.js"
       ]
+    },
+    "effects": {
+      "status": "implemented and focused browser checks passed",
+      "tests": [
+        {
+          "passed": true,
+          "dialog": "effects",
+          "phase": "after",
+          "browser": "chromium",
+          "execution": "canonical ESM / existing simulated HA; no installed V309 artifact yet",
+          "results": [
+            "U-layout widths320..1440, portrait/landscape, touch44, no overflow",
+            "U04 shared listbox, Escape/focus, no native select",
+            "U04 keyboard choice, outside touch and no immediate write",
+            "U05 unchanged effects writer"
+          ],
+          "real_device": false
+        },
+        {
+          "passed": true,
+          "dialog": "effects",
+          "phase": "after",
+          "browser": "webkit",
+          "execution": "canonical ESM / existing simulated HA; no installed V309 artifact yet",
+          "results": [
+            "U-layout widths320..1440, portrait/landscape, touch44, no overflow",
+            "U04 shared listbox, Escape/focus, no native select",
+            "U04 keyboard choice, outside touch and no immediate write",
+            "U05 unchanged effects writer"
+          ],
+          "real_device": false
+        }
+      ],
+      "source_at_recording": "65f8d2a414e854852d578f5080e3235d01a2f141",
+      "source_files": [
+        "frontend/aie.js",
+        "frontend/menu-elegance.js"
+      ]
     }
-  }
+  },
+  "tests_report": "docs/V3.0.9-FORM-TESTS.json",
+  "blockers": [
+    "Exact source ZIP absent at expected path; 124 sources cannot be honestly activated or hash-verified without it."
+  ],
+  "processed_graphics": [],
+  "active_new_asset_ids": []
 }

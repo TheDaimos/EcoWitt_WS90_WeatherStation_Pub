@@ -1,0 +1,14 @@
+{
+  "reference_commit": "acd3bab4d87411cbdec6f1e76ea4f132ea98465e",
+  "existing_protocol": "repository_contents / replace_directory unchanged",
+  "current_declared_files": 180,
+  "current_declared_bytes": 16777216,
+  "manifest_parser_proposal_passed": true,
+  "proposal_files": 512,
+  "proposal_bytes": 134217728,
+  "preflight_hard_files": 1000,
+  "preflight_hard_bytes": 157286400,
+  "manifest_changed": false,
+  "full_payload_measured": false,
+  "next": "Measure verified archive/runtime candidates, then select bounded limits within unchanged real DRA consumer; execute actual install/backup/restore at final E."
+}
