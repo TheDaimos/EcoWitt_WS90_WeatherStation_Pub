@@ -1,5 +1,5 @@
-# V3.0.1 DEV: native Integration, keine separate PKG erforderlich.
-# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.1
+# V3.0.2 DEV: native Integration, keine separate PKG erforderlich.
+# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.2
 # Quellen bevorzugt im nativen Assistenten/Configuration Center pflegen.
 # Entity-IDs unten sind allgemeine Platzhalter oder ein optionaler Erst-Bootstrap;
 # eine bestätigte native Konfiguration hat Vorrang. Unbearbeitete Platzhalter
