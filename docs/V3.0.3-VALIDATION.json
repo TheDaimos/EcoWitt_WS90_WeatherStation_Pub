@@ -138,6 +138,26 @@
         "other_products_and_personal_pkg": "unchanged",
         "real_HA_installation": "not performed"
       }
+    },
+    {
+      "test": "delivered-demo",
+      "passed": true,
+      "execution": "local Chromium / actual downloaded standalone HTML, no screenshots",
+      "result": {
+        "passed": true,
+        "browser": "Chromium",
+        "artifact": "Weather-Station-Premium-V3.0.3-DEV-Demo.html",
+        "transport": "actual downloaded standalone HTML with simulated HA",
+        "cases": [
+          "31 roles / original four engine tiles",
+          "final literal edit typography",
+          "contextual help Back preserves search",
+          "outside Save cancels role without revision/write",
+          "direct management reinitialization / cancel without changes"
+        ],
+        "screenshots": 0
+      },
+      "sha256": "379bb221a91a6419480183e50869eee2fffab92041ddcb568f948d0e6d07097c"
     }
   ],
   "real_V3.0.3_acceptance": "open; VM109 deployment/restart and actual Android/iPad/recorder require operator approval",
