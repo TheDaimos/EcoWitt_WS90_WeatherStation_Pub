@@ -1,0 +1,1103 @@
+{
+  "source_root_hint": "owner Downloads",
+  "originals_preserved": true,
+  "algorithm": "SHA256 / decoded RGBA / 1024-bit dHash + owner-frame-aware visual review; unlike frames never merged",
+  "records": [
+    {
+      "source": "Eisglasiertes Geäst im Bronzekreis-1.png",
+      "original": "artwork/aie/v308/originals/eisglasiertes-geast-im-bronzekreis-1.png",
+      "sha256": "94904f94e57e528eaed527cf7ee76d4a52b2b8cffaf72281003018255d1af2aa",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "73433e084fe0e5bde189bb729ab219111a35b7c9a6c01bf04a231f55687098aa",
+      "dhash": "008004000113e10006c3e08009cfe720167863102ee090b06380e42853606234a6c19292a44904566d1068cddb0e93cd9bc8131cbb94ad24b3f00586bf780386bcb80622b87c4e00dc3d2800de759862b9711872ba5980e15cb1a0119cc401b2b3e08c6a53e06cc42bcc6e2815d94e500af15ca005387c400258390000844600",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-eisglasiertes-geast-im-bronzekreis-1",
+      "category": "freezing_rain_possible",
+      "frame": "bronze",
+      "changed_alpha_pixels": 6187,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "54638981c6e8a4a33ea8ad45d2cfeba4b80d06293b7966c5219a1f63b27bb66f",
+      "runtime_sha256": "739ae382a11f11065c79db354b6bf353fdd59d60c7252219962556a02d514882",
+      "runtime_bytes": 310686,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x898636727d4673a4",
+      "perceptual_candidates": []
+    },
+    {
+      "source": "Eisregen im bronzenen Rahmen-1.png",
+      "original": "artwork/aie/v308/originals/eisregen-im-bronzenen-rahmen-1.png",
+      "sha256": "2608be0356a0d38fcfef203db0e93b366dd02e6b0998c2ddaa8d72a05ca269b2",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "3fdc69a0eac24d2593474afb10f68862e9465e5ec3f290eb9099074108529971",
+      "dhash": "ae05f81a4e03f83dc610e81ccf18e08c3e0870933c0090833790e19237e0626ebec192e63e49056a3b10489a3d1a9ada3bc89b1a6994ad2273b005c26b7803827cb80662387c4e6a3c3d28063e759866b9711836385982f638b1a18a3cc601a23de18cb239e064d2bbcc6656dbd9cad4cd991cfc8e0a7e346e007e09be007e12",
+      "status": "excluded-damaged-frame",
+      "near_candidates": [],
+      "reason": "top contour clipped; intact same-family version 3 preferred, no speculative motif reconstruction",
+      "phash": "0x85966732680a7776",
+      "perceptual_candidates": [
+        {
+          "file": "Eisregen im bronzenen Rahmen-3.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Eisregen im bronzenen Rahmen-3.png",
+      "original": "artwork/aie/v308/originals/eisregen-im-bronzenen-rahmen-3.png",
+      "sha256": "0769c189ac8b27f0a6a29fbce6aab58c5842ab65158dbd1043a7504acb5deff7",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "aa34a0b383a6cb03fbeabfe90e627fd1e40330de9507e9c8c44277b32d6b7804",
+      "dhash": "910170f26703f83de707f839cf09e0981c08612538489263b7c0e18697e06246bec192d6be4904563f1068b3311e9ad173c893137b94ad3533f005843f7803069cb80666987c4e669c3d28043e6d98657d701831727c80e13cb1a1113cc40111b9c08c3491e06c7699cc66567cd949cce5d159d84780fc194780fc1d9780fc12",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-eisregen-im-bronzenen-rahmen-3",
+      "category": "freezing_rain_possible",
+      "frame": "bronze",
+      "changed_alpha_pixels": 5654,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "54a126e58ba907ece8d917101dca051fa3cdcf572795cc4fc3be0dba355674c0",
+      "runtime_sha256": "df56b36f19f92a75cf8b0c9ac9342c6f9a1d5d3f0baf7bb76959caf83f7c5052",
+      "runtime_bytes": 316992,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x85c266707c5a2776",
+      "perceptual_candidates": [
+        {
+          "file": "Eisregen im bronzenen Rahmen-1.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Eisregen im silbernen Rahmen-2.png",
+      "original": "artwork/aie/v308/originals/eisregen-im-silbernen-rahmen-2.png",
+      "sha256": "323d1d7cae11d251dd6e8a6a0128ad1ef15a43d557772a98ff29464429595272",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "5ea2e41209a5cce42fd8df25395c1ace1c22636cb0e3dbb5e507f5179e36abae",
+      "dhash": "008004000133e10004c1e0800bcf7f20163863102ec2c9885184e2ecb322a924b66733326469c4da6d31088dcb8c3b4c9e2a731cbf035b2c3f44eac43f21a4c43fa1981096649a40d9b05190d49c09b2d69e1332ae97699276b66cb1b2c48eb2bbc1946a598e8cc42c9c0d2815e46e100be1fc2005381c4002783880010c2200",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-eisregen-im-silbernen-rahmen-2",
+      "category": "freezing_rain_possible",
+      "frame": "silver",
+      "changed_alpha_pixels": 6942,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "35f4a8e9f1e6321f7ff3a00cd57e3b849b495c4c3489a9935469f9948157119f",
+      "runtime_sha256": "4c21a47b88e496c8219699358fcb2ac822b47eb200aefc3c2e184eb94897d389",
+      "runtime_bytes": 370368,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x8b862c328dc675bc",
+      "perceptual_candidates": []
+    },
+    {
+      "source": "Eisverhüllte Beeren im Winternebel-4.png",
+      "original": "artwork/aie/v308/originals/eisverhullte-beeren-im-winternebel-4.png",
+      "sha256": "d57bee7e43735b1d18387ac05e6bbc2fef984d5f89abdbf0ce60d9f18c9d0957",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "57af41aee16ad3c3ebaea78b405d8a72d5c5bd314b70a4350b2f98ee835727dc",
+      "dhash": "b3b221163639870c6e5889637feac969539e187bf398e2b1f684a54ce7c3d198b784d181df815e64efc239a4a7c0652de7844659e7804461efc04e29adc01439cdc0cd33cbc12131b9c1a3293bc4894ca6c09d30edc1de2691e0ea29b4c0ca316ec0da71af58ca6163c0fe1139f0fe397af0da19ead05a1d5ef01a1d37745a1d",
+      "status": "excluded-unframed-design-reference",
+      "near_candidates": [],
+      "phash": "0x8d921572186dd57c",
+      "perceptual_candidates": []
+    },
+    {
+      "source": "Gefrorener Regen im Winterlicht-3.png",
+      "original": "artwork/aie/v308/originals/gefrorener-regen-im-winterlicht-3.png",
+      "sha256": "7b47670111b3912b6ab071d30c8fc25a90223be9f58705a8efd23c8199e6dbfd",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "8e38e8d93ce5c17f23030b4a8b792a95debd82eea9374f77609eb300cddeb0d4",
+      "dhash": "3d8d72b5249bd2c6eb3e0b4ceb6f2b3a9cfdc85a9cbe82ec8c7f90d9a9e969d261396976a33fc564331fc21d3c7fc20b2c7dc9b3a5b9d11d151996893369e69233616a923d49ea4258e9ee9ac9fbc492a5dbc6121ed3c45a875bc01cf5d9c44c79658e71e98b80f3dc4bc0626c3fc2c2aa43c34c7a498b435b6d90e1c96780c4",
+      "status": "excluded-unframed-design-reference",
+      "near_candidates": [],
+      "phash": "0x3379d38ccf8331a0",
+      "perceptual_candidates": []
+    },
+    {
+      "source": "Glänzendes Gewitter-Wettermedaillon-1.png",
+      "original": "artwork/aie/v308/originals/glanzendes-gewitter-wettermedaillon-1.png",
+      "sha256": "d74dd84a268f3a8d2c1c03aef0e66e6d1049c82299956d979b48ac89996c3181",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "623dd0a2519fcdec4acf5ad9fa74acfbd1c486a936439b25da8c3111339d1e3e",
+      "dhash": "00c30200022f790004c0f0400b83f620161fe3102e60f1e85980b86451a1f874b27ccc32267f0e1a64678e19cc4c388ccab9f1cccfa5edac9e0bc94e18a787c45c30b60c8c1e4034ce0e1f04cbf43838c7d78068277b0319733f3231bbcf0532d9c72bc4587f39842f391b28158f9e500be17ca004e71c400237110000868400",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+      "category": "thunderstorm",
+      "frame": "silver",
+      "changed_alpha_pixels": 6446,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "ab53289cb101eec3a41772fda4bfda726ee3fc07096a39dab1a3f3b5bb2fe433",
+      "runtime_sha256": "2543e3f840f9c00c55c4738983c86abdf528242d115d056a838a5dee9bbd1a35",
+      "runtime_bytes": 356176,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x23e685029e783dbc",
+      "perceptual_candidates": [
+        {
+          "file": "Goldener Sturmregen mit Wasserreflexionen-6.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Silberner Rahmen mit Gewitterlandschaft-4.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Stürmischer Regen über spiegelndem Wasser-2.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Goldener Sturmregen im Kreis-5.png",
+      "original": "artwork/aie/v308/originals/goldener-sturmregen-im-kreis-5.png",
+      "sha256": "bed49620ca115c8c2cbacea8dc89276197583380686c5735c9d9f0114600f3de",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "e0a79aa817e947873e46589d105c5102066e4de91b40ca0b4c2d2c085eed6051",
+      "dhash": "00400600011fe1000260e0800dc3e6401b1fe3203463f89069c738e8510e8f24b271e434a671f05a65e3cd994db39b0dcd5b9e0d9a75706c91b5e02c9853550c967313cc9e393e4c9d19664ec89703caebb212d976e5e05176c96032bb9b6032d9bb70c450f961982b31e3201593ec500ae1792005b0b2800231390000820600",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-goldener-sturmregen-im-kreis-5",
+      "category": "thunderstorm",
+      "frame": "gold",
+      "changed_alpha_pixels": 15790,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "b83001e3850d7cd67af6e2fdbba67aad1ccea6400ff4f7bda1aa224bce2c14b0",
+      "runtime_sha256": "59ee1ca997c93424583669dfb035f5578a9be93db21f36ced5004bea1d560a44",
+      "runtime_bytes": 338472,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x27a627029c55dcec",
+      "perceptual_candidates": [
+        {
+          "file": "artwork/aie/golden-master/03-hygrometer-2048.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "frontend/assets/aie-03-hygrometer.webp",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Goldener Sturmregen mit Wasserreflexionen-6.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Stürmischer Regen über spiegelndem Wasser-2.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Goldener Sturmregen mit Wasserreflexionen-6.png",
+      "original": "artwork/aie/v308/originals/goldener-sturmregen-mit-wasserreflexionen-6.png",
+      "sha256": "3529d9d611df57ff0dcc4ca082c1392a16f72a35539ec0241b105fb574a754e5",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "d9b05e6202170d9d3da5acb502c8f317a1dad8c7a674286b181f5d38b2b2b0f8",
+      "dhash": "00c70600033f818004c1f8400b8fe6a01737c3102cc6f0c85188e860b37c6464a47b861265cb9c59c9867849cb4ce08d96c7c38c1c8b870c13e4ff2c3cf05d14b851923493cd6264986525cc9a5b3d8ace55641aaff5c411a7c3c43272d1c332b3cfc044d0cfc1885276c3282d14ce5016c1dca00970cc4002701900018cc400",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+      "category": "thunderstorm",
+      "frame": "gold",
+      "changed_alpha_pixels": 20407,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "51b46b1aa70876c257b29c8adbdad2658ca7cf961ca14642ba61b3113520e2e9",
+      "runtime_sha256": "c3f5e993e3d0cd187f26f825e578ab1d83f8df39d083012581733aed27debd02",
+      "runtime_bytes": 367648,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x232685829c735efc",
+      "perceptual_candidates": [
+        {
+          "file": "artwork/aie/golden-master/03-hygrometer-2048.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "frontend/assets/aie-03-hygrometer.webp",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Glänzendes Gewitter-Wettermedaillon-1.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Goldener Sturmregen im Kreis-5.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Stürmischer Regen über spiegelndem Wasser-2.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_2048.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_Original.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Polierter Silberrahmen mit Gewitterwolken-3.png",
+      "original": "artwork/aie/v308/originals/polierter-silberrahmen-mit-gewitterwolken-3.png",
+      "sha256": "398877cd1e32390b89d383a965b06c010a9145b838b55365eb1a7361eab52af2",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "689f648813bec760da6a05947c206fcaae91075b836d6f42e1c7b40202be9bfb",
+      "dhash": "00c00400011fc10004c1e08009c3ee201513e3102c63e8c850c8d668913cbe24b25ccf32668fe41a67ce7099cc6c718cc878218c9cfc236c85fe1e4c5f4e4e045e42cc0c5d49b22cca2e82accdac35acc73c648ca6534c995552d8b19353b3f2b1be61c458b969842b70932815c43e500af1f6a005b98e400238990000c30400",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-polierter-silberrahmen-mit-gewitterwolken-3",
+      "category": "thunderstorm",
+      "frame": "silver",
+      "changed_alpha_pixels": 15831,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "fde15b8238b67def1321c6567665f2ac6f792581bebc285bf2a0ba9b1627b8e2",
+      "runtime_sha256": "d4b0cd503a77f0041f01b747a395a690278cf684f1ac3544f56492ca018c7885",
+      "runtime_bytes": 313060,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x2fa624429f1ed5a4",
+      "perceptual_candidates": [
+        {
+          "file": "frontend/assets/aie-04-wolke-tropfen.webp",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Silberner Rahmen mit Gewitterlandschaft-4.png",
+      "original": "artwork/aie/v308/originals/silberner-rahmen-mit-gewitterlandschaft-4.png",
+      "sha256": "39bbb9f4aebbfca1b6327eb4ae207bc453d4f73cac1268feaf1687d298f21c6f",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "e6115248b8e0f265d7d2e6155c71c418cfcb97eaaa39bc88447454f4052e802f",
+      "dhash": "00c004000133f10004e1f0c00bc1e6201641f3502cc768d05db9c46c9370c264b2f3ee326303fd1a6363f909c3f9d019cddd933c8c7c296c934e0d5c0ece9b0c7a04f60c97a94e60c782fc58c9777118a7132419b78beaf976f2f0b2b2b9b062b144f0e4586a71a8299b73701589fc200a60f94004f038800130630000c00800",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-silberner-rahmen-mit-gewitterlandschaft-4",
+      "category": "thunderstorm",
+      "frame": "silver",
+      "changed_alpha_pixels": 12232,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "799c8cd4f693ac0fc668d0d2e21ae92681b69c846082978ce04a3bd788f947d2",
+      "runtime_sha256": "150986bc791ecf192c74239b19091b5a66c397adda16fdab40cdfd2f8b782c96",
+      "runtime_bytes": 342312,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x272685929d7c7d24",
+      "perceptual_candidates": [
+        {
+          "file": "Glänzendes Gewitter-Wettermedaillon-1.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Stürmischer Regen über spiegelndem Wasser-2.png",
+      "original": "artwork/aie/v308/originals/sturmischer-regen-uber-spiegelndem-wasser-2.png",
+      "sha256": "f1e2c9876d918533db90630d26259a240cb7cf567cf330b542a37418b8f03a79",
+      "size": [
+        1254,
+        1254
+      ],
+      "pixel_sha256": "56783919a997768ba07df43f96b555e1cc1f96e2fe8270ec9c929e677fe10225",
+      "dhash": "008702000337e0800481f8400b8fe6201537e1d028c7c4e859867464b36679ba26f07a1c45c0fc4dcdf3f0cdce98e10c9ebec5a4989b8d649e97955e9677c5168f33ef0659c8ea74965e4c4496b6308cc9efc328e7b3c25ab5b9811173598332b399836258f984c46e5987882f3b8e5013d19c2005f18f4002730880010f2200",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-sturmischer-regen-uber-spiegelndem-wasser-2",
+      "category": "thunderstorm",
+      "frame": "silver",
+      "changed_alpha_pixels": 21008,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "fc13fd57a12a6e42dd712c024a1d7306632e241fbe846d2c77d16926e207fddf",
+      "runtime_sha256": "d33e947068ad4edb5a6042b299443157157b8c2dee450dc0447afbcbf3b0412a",
+      "runtime_bytes": 341800,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 1254,
+      "upscaled_source": false,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x23e6a1821c5f3cec",
+      "perceptual_candidates": [
+        {
+          "file": "frontend/assets/aie-03-hygrometer.webp",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Glänzendes Gewitter-Wettermedaillon-1.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Goldener Sturmregen im Kreis-5.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Goldener Sturmregen mit Wasserreflexionen-6.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_Original.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Vier metallische Eisregen-Wettersymbole-2.png",
+      "original": "artwork/aie/v308/originals/vier-metallische-eisregen-wettersymbole-2.png",
+      "sha256": "320912a6b1aaaeddfacb9f27a76e479dfe7af4b260af2d29ef77d3927917d215",
+      "size": [
+        1536,
+        1024
+      ],
+      "pixel_sha256": "990dc06013231ae72b9d23afc54fd8c32c65bffa3795662d94179b98470a8f24",
+      "dhash": "0a7453a0182ca1e01b0ad8502a0550682e0550685602b0605f12b8b45d16e8b455868c3453c69e301f817c682f0d58682b2d49e01722b9100b24d920261b70d0321991c8520690345e26b0345402a0345c08b0745e10f0b45d1ae8f45d968cb455c68e345f0298345d00f8345f06b0345336993457249b702e3171881632b190",
+      "status": "excluded-contact-sheet",
+      "near_candidates": [],
+      "phash": "0x23e46fa2a84c4fd2",
+      "perceptual_candidates": []
+    },
+    {
+      "source": "Starkregen/01_Platin_Silber_Berglandschaft_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-01-platin-silber-berglandschaft-2048.png",
+      "sha256": "74b7e92bc0b2de1e427d9173179123e38bd9806b8be967aaeeb1ca4f3497ecea",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "df0774bff12e8fffe4c6825d26e4406dada3b72c8a5384590f75fd0a7c35c4da",
+      "dhash": "01976100024cf0400980f8b0158ff3a82a39f0c454cfc87aa1bc6d3aa3303f9d66713d8d64f1f98cca65f184c945f1c692efe6f6137c85261e598c661e022f133c63870b307c18f3930f88769b038df6ce70fd25cf9cfa2de4cfa22852e7c359d9f04331b9d053625c4a5dc42c1af9081643fc1009787c20049c1c40012c3100",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-01-platin-silber-berglandschaft-2048",
+      "category": "heavy_rain",
+      "frame": "silver",
+      "changed_alpha_pixels": 90240,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "b969b7093634117280b4a9dbfac5d2c0b5df902d33e83a9bc31ca606efeec967",
+      "runtime_sha256": "ce24cbd19b9daf05550e4da1f385ea5aa40c969ed888dd0afd345d30d9fef020",
+      "runtime_bytes": 250162,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x272e239296523dec",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_Original.png",
+          "distance": 2,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_2048.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_Original.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/01_Platin_Silber_Berglandschaft_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-01-platin-silber-berglandschaft-original.png",
+      "sha256": "47a660e4baf3f0b4f90538aec7ed4231b8a99f41d31a7278185abc49248bfc7e",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "461c529b3857d8fed5351bba7ff65113eb2efb70240506662edcedd4e12ff862",
+      "dhash": "0197e100024cf0400980f8a0158ff3a82a39f0c454cfc87aa1bc6d3aa3303f9d66713d8d64f1f98cca6df184c945f1c692efe6f6137c85661e198c661e026f133c63870b307c18f3930f88769b038df6ce70fd25cd9cfa2de4cfa22852efc359d9f04331b9d052625c4a5dc42e1af9081643fc1009787c20049c1c40012c3100",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_2048.png",
+          "kind": "visual-review",
+          "distance": 10
+        }
+      ],
+      "preferred": "Starkregen/01_Platin_Silber_Berglandschaft_2048.png",
+      "phash": "0x272ea38296523dec",
+      "perceptual_candidates": [
+        {
+          "file": "Stürmischer Regen über spiegelndem Wasser-2.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_2048.png",
+          "distance": 2,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_2048.png",
+          "distance": 8,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_Original.png",
+          "distance": 8,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/02_Platin_Silber_Regennasse_Blaetter_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-02-platin-silber-regennasse-blaetter-2048.png",
+      "sha256": "52cdf9d18e2c82da901f9ff288e5cbffa1a6a40968d7387752d07b163d94d813",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "013e218bf53ab579a61a8d8cfd603f49e9dec78cbfc590dc5ea5f1796d9cedd1",
+      "dhash": "011fe10006c8f0400981fda0171cf3902a3a71c850893cf4a18d977a431cccbe64eac8d9ccf6ebcccaa263c48bd8a734914a263611ad3f9218e61f021c639f631ae1cff21ad34ff2933a4ff6997c6be58cdc4acdcfa74bc8c5a11d1851d9f8399a5d7372b87524625cb5cd842c1ccb0816873c500b787c20049c2840022c6100",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-02-platin-silber-regennasse-blaetter-2048",
+      "category": "heavy_rain",
+      "frame": "silver",
+      "changed_alpha_pixels": 118244,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "99e1d7c74df70a24b1edbce27b7f0dcbd456af401d465389c38474ac8c0a7983",
+      "runtime_sha256": "4dfb64c8ca7d6c688267345ebe1ce138350ef161aac473275d22d7ae00d92df7",
+      "runtime_bytes": 234946,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x2b8e81862f233eb6",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/02_Platin_Silber_Regennasse_Blaetter_Original.png",
+          "distance": 2,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/02_Platin_Silber_Regennasse_Blaetter_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-02-platin-silber-regennasse-blaetter-original.png",
+      "sha256": "037bd2cc33b57b866c135cd0721cfd1b4f0b6244e199accc5ea620575d1d706c",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "39c76771f4f604a8c0188fbb1a49ef413d0cee3b6b10ff7813ad1d7fc51baef8",
+      "dhash": "011fe10006c8f0400981fda0171cf3902a3a71c850893cf4a18d977a431cccbe64eac9d9ccf6ebcccaa667c48bdca734914a263611ad3f9218e61f021c6397631ae1cff21ad34ff2933a4ff6997c6be58cfc4bcdcf874bc8c5a11d1855d9f8399a5d7373b87524625cb5cd842c1ccb0816873c500b787c20049c284002287100",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/02_Platin_Silber_Regennasse_Blaetter_2048.png",
+          "kind": "visual-review",
+          "distance": 12
+        }
+      ],
+      "preferred": "Starkregen/02_Platin_Silber_Regennasse_Blaetter_2048.png",
+      "phash": "0x2b8e81862f239eb6",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/02_Platin_Silber_Regennasse_Blaetter_2048.png",
+          "distance": 2,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/03_Platin_Silber_Aufspritzendes_Regenwasser_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-03-platin-silber-aufspritzendes-regenwasser-2048.png",
+      "sha256": "23898dc1cb37e224a19a7363af8f56ac7370551a9cde4f35ac57c001b9876eca",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "9b2deb773af19eff616516f7edffe63c8bf44b6794c9fa367bbf74126957b9ed",
+      "dhash": "023fe18004c1e0400b80f920170f73902e6731885187dc74a337cc3a466b983c649dcc19cdf15c1cca7270ac976cc4ac952f05a6157f8906116aa7461b2d66c7196ee4873a4eed96995de9979957b1259b94e50ccb277708cf07ef197635ff195326ff32b9279a645c66e1842c3583081687bc100b78782004bc1840022c2100",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-03-platin-silber-aufspritzendes-regenwasser-2048",
+      "category": "heavy_rain",
+      "frame": "silver",
+      "changed_alpha_pixels": 85326,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "4fba55c3f762f4b687f73dc42417e0fbe744d631c3903a83cc51ffbffdc9f434",
+      "runtime_sha256": "d3f44f6bdbff3b21969bc66120f7fb3b1beb90b8b0eed8a0e11ea596b3708565",
+      "runtime_bytes": 268112,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x2737a12a9c599f90",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/03_Platin_Silber_Aufspritzendes_Regenwasser_Original.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/03_Platin_Silber_Aufspritzendes_Regenwasser_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-03-platin-silber-aufspritzendes-regenwasser-original.png",
+      "sha256": "8586e59259237fbcf8542864ca0f9ae2553ebac8aa0018a1f57194fe630ed5af",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "561762b2aa735ce518058bbabb4dcc23377071912baf26cdf60b36bc7171d724",
+      "dhash": "023fe10004c9e0400b80f920170f73902e67b1885187dc74a337cc3a066b983c648dcc19cdf15c1cca7270ac976cc4ac952f05a6157f8906116aa7461b2d66c7196ee4863aceed96995de997995731259b94e50ccb277708cf07ef197635ff115326ff32b9279a645c66e1842c3583081687bc500b7878a004bc1840022c2100",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/03_Platin_Silber_Aufspritzendes_Regenwasser_2048.png",
+          "kind": "visual-review",
+          "distance": 11
+        }
+      ],
+      "preferred": "Starkregen/03_Platin_Silber_Aufspritzendes_Regenwasser_2048.png",
+      "phash": "0x2737a12a9c599f90",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/03_Platin_Silber_Aufspritzendes_Regenwasser_2048.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/04_Platin_Silber_Hausdach_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-04-platin-silber-hausdach-2048.png",
+      "sha256": "ad62a81bb02fbd69a00346a25496a2d3e6933ee6d246f852edc0813a4b3cbf77",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "b7d15e350828045531cedebf5eb26487473accb063634ecc352c46ec40ea37b3",
+      "dhash": "033fc18004c8e0400b81f9202713e3904c79b1885198ccf4a31e427a4637053c4cd984d9c87985c9db2c976c9720b3cc93c037c432cc67863e4c4f363c00d6372115f0b3398ff0361d7f8c3d9a3e303d9a7e664c8fc5da88cf877419244fe071503f0272b9781ee458c0de844c0e7c08268e7c100a72782005383880022c6100",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-04-platin-silber-hausdach-2048",
+      "category": "heavy_rain",
+      "frame": "silver",
+      "changed_alpha_pixels": 101439,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "0ba40857bfd44caa8e57dc3b7b4ac521eff0cf8909c23ed9bbc9cf9a543237ad",
+      "runtime_sha256": "5c93e664bf3c60ec7f801465b04f821380cd4be504105cc55720a3969d382c60",
+      "runtime_bytes": 268806,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0xa7e3a132254d1e3c",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/04_Platin_Silber_Hausdach_Original.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/04_Platin_Silber_Hausdach_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-04-platin-silber-hausdach-original.png",
+      "sha256": "d2287a5d7bedb925d43cf71347a08d24f64ae547e68113158edc43f501f23c5e",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "1e93bb44fde320e1e724f5eef1a27f803a3d665b77a4d06f1b2cef6103337fdb",
+      "dhash": "033fc10004c8e0400b81f9202713e3904c79b1885198ccf4a31e427a4637053c4cd984d9c87985c9db2c976c9724b3cc93c036c432cc47863e4c4f363c02d6372315f0b3318ff036197f8c3d9a7e303d9a7e664c8fc5fa88cf877419244fe071503f0272b9781ee458c0de846c0e7c08268e7c100a72782005383880022c6100",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/04_Platin_Silber_Hausdach_2048.png",
+          "kind": "visual-review",
+          "distance": 11
+        }
+      ],
+      "preferred": "Starkregen/04_Platin_Silber_Hausdach_2048.png",
+      "phash": "0xa7e3a132254d1e3c",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/04_Platin_Silber_Hausdach_2048.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/05_Bronze_Gold_Berglandschaft_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-05-bronze-gold-berglandschaft-2048.png",
+      "sha256": "92f7a9a9b55755db25e43c4e0c82e73e0d840f729020fb3a97d46e62254b4d47",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "a8c6ec76eba85768d3198060f9cee37c9d316ff771d7bf7feffb57e6b67e1b49",
+      "dhash": "033fe08004c0f0200b83f290171ff1a82e64c0d4519ce07ab31e699c264c378d64e13f8ccdb0dd84cab0f98699b7f186912f8306304fa6423e19ce821f881f821ff61c2130ff8131b02ee1d29863fdd0ce81df91cfbd3c9865cffc9853b3e499b97804b24de0b4e25c27a5842e1e2f2813c43c5009787c20029c0c40011c4100",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-05-bronze-gold-berglandschaft-2048",
+      "category": "heavy_rain",
+      "frame": "gold",
+      "changed_alpha_pixels": 95621,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "7f1adfd10ff141e9c5d31241cba1560e237c590801be792d9a8651495a24edbd",
+      "runtime_sha256": "5211eaf0e8b9efd86e685e22cc44a378c71db3aa980d36eb85d78536c8f34b1d",
+      "runtime_bytes": 248504,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x2b26878296467dec",
+      "perceptual_candidates": [
+        {
+          "file": "Goldener Sturmregen mit Wasserreflexionen-6.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_2048.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_Original.png",
+          "distance": 8,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_Original.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/05_Bronze_Gold_Berglandschaft_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-05-bronze-gold-berglandschaft-original.png",
+      "sha256": "2017c0134ac3afc6c3709acc5cedbbfebb16d1a39db8259d52f896cbaf96e4c1",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "9fc024fc0ff176e0d9afc43a14b8919519027ea0bb0f3a4134bd53b752a22199",
+      "dhash": "033fe08004c0f0200b83f290171ff1a82e64c0d4519ce07ab31e699c264c378d64e13f8ccdb0dd84cab0f98699b7f186916f8306304fa6523e18ce821f881f821ff21c2130ff8131b02ee1f29863fdd0ce81df91cfbd3c9865cffc9853b3e499b97804b24de0b4e25c27a5842e1e2f2813c43c5009787c20029c0c40011c4100",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_2048.png",
+          "kind": "visual-review",
+          "distance": 5
+        }
+      ],
+      "preferred": "Starkregen/05_Bronze_Gold_Berglandschaft_2048.png",
+      "phash": "0x2b26878296467dec",
+      "perceptual_candidates": [
+        {
+          "file": "Goldener Sturmregen mit Wasserreflexionen-6.png",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_2048.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/01_Platin_Silber_Berglandschaft_Original.png",
+          "distance": 8,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/05_Bronze_Gold_Berglandschaft_2048.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/06_Bronze_Gold_Regennasse_Blaetter_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-06-bronze-gold-regennasse-blaetter-2048.png",
+      "sha256": "fc9e90afb96fe2b7271b5b4ba86dddf34af62c883fa6717aac82d328e41645a2",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "8980f2e8903418767cf2ef220d0bd75d2cd5999700ba9e57bce8c32ed63e7c3a",
+      "dhash": "033fe08004c0f0400b8376a0171e73982cc2f0c851825a74b3334b3a66db671d64f864d9cefc35acc67e37e492de26c491cf1c46199d3c06199db026399cd0b22d5890868f4c9a869e4c36269da555658ccd5dcccec15b88e4651bb9718770f19b936172a85990625c6cb9842c1eef0816c1bc100978f820049c0880011c7300",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-06-bronze-gold-regennasse-blaetter-2048",
+      "category": "heavy_rain",
+      "frame": "gold",
+      "changed_alpha_pixels": 114905,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "058aa0a811ac46a739e34d28994c197ed36f87b77fe5e8bc243ff578fce1309f",
+      "runtime_sha256": "5ed615c50ac89f8e3f89cb5badb1d3f17b5f828e78ab1511460020a32a1f885d",
+      "runtime_bytes": 235820,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x23e6a2c225345fbc",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/06_Bronze_Gold_Regennasse_Blaetter_Original.png",
+          "distance": 4,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/06_Bronze_Gold_Regennasse_Blaetter_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-06-bronze-gold-regennasse-blaetter-original.png",
+      "sha256": "8f33526e1a60645c3b16095f00b40dcc4f168c68ed1adc507f848fdbb70ed766",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "73124910823686eb4eee017020aa4d8b3606a5b097d4ac793072bdf0009300ff",
+      "dhash": "033fe08004c0f0400b8376a0171e73982cc2f0c851825a74b33b4b3a66db671d64f865d9cefc35ecc67e37e492de26c491cf1c46199d3c06199db026399cd0b22d5890868f4c9a869e4c36269da555658ccd5dcccec15b88e4651bb9758770f19b936172a85990625c6cb9842c1eef0816c1bc100978f820049c0880011c7300",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/06_Bronze_Gold_Regennasse_Blaetter_2048.png",
+          "kind": "visual-review",
+          "distance": 4
+        }
+      ],
+      "preferred": "Starkregen/06_Bronze_Gold_Regennasse_Blaetter_2048.png",
+      "phash": "0x23e2a2c22530ffbc",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/06_Bronze_Gold_Regennasse_Blaetter_2048.png",
+          "distance": 4,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/07_Bronze_Gold_Aufspritzendes_Regenwasser_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-07-bronze-gold-aufspritzendes-regenwasser-2048.png",
+      "sha256": "c226d2e4e2de44a56ac54a7f4a58bccbc93273fb69723dea480c298ca97eb118",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "d26fe33da5a761364ffee8b30e361d3ee4c9287c3298854d7af4f6d2c4ee1b66",
+      "dhash": "023fe0800580f0401381f7a02b3ff39054c5f0c8c18dd474a32bf43a6616ac9d4cc6aa99cae2ea8c9b6cdb4c916c7914146eb9063646ad2632ddbe26175bfc0213abfe02b71ffa0693957e1093976e049c5f2608cb9f4e18eedf9e1972f63c319a6f7c32b8af5e445c6b24802c1bee0816c7fc100b78f80004bc1880011c6200",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-07-bronze-gold-aufspritzendes-regenwasser-2048",
+      "category": "heavy_rain",
+      "frame": "gold",
+      "changed_alpha_pixels": 71857,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "0d459c95ab21f629f03a30e980d7759261bdd7030c9d9e6aab84a92deecbbded",
+      "runtime_sha256": "66311984856320a9b0f09c1b95ef1fdef7bfbcdb29c7960c42775c870a620bfe",
+      "runtime_bytes": 273608,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0x27ee83220e169fb4",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/07_Bronze_Gold_Aufspritzendes_Regenwasser_Original.png",
+          "distance": 4,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/07_Bronze_Gold_Aufspritzendes_Regenwasser_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-07-bronze-gold-aufspritzendes-regenwasser-original.png",
+      "sha256": "f34904354314e610df2ca4b32fb8e8ea68eff8a35457bc8540688bc5c771d318",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "abd7dba2e23023be6bff91223ca88e736510ac7fd00fd900106004be1c40c46c",
+      "dhash": "023fe0800580f0401383f7a02b3ff39054c5f0c8c18dd474a32bf43a6616ac9d4cc6aa99cae2ea8c936cdb4c916c7914146eb1063666ad3632ddbe2617dbfc021babfe02b71ffe0693957e1093972e049c572608cb9f4e08efdf9e1972f63c319a2f7c32b8af5e445c6b24802c1bee0816c7bc100b78f800049c1880011c6200",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/07_Bronze_Gold_Aufspritzendes_Regenwasser_2048.png",
+          "kind": "visual-review",
+          "distance": 15
+        }
+      ],
+      "preferred": "Starkregen/07_Bronze_Gold_Aufspritzendes_Regenwasser_2048.png",
+      "phash": "0x27ce83221e149fbc",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/07_Bronze_Gold_Aufspritzendes_Regenwasser_2048.png",
+          "distance": 4,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/08_Bronze_Gold_Hausdach_2048.png",
+      "original": "artwork/aie/v308/originals/starkregen-08-bronze-gold-hausdach-2048.png",
+      "sha256": "3ccd0a8f0e8095b566dcfd8c9a64e2394621249d5c58e4e4ec74ea69665bb007",
+      "size": [
+        2048,
+        2048
+      ],
+      "pixel_sha256": "438e0ad9ec0c8d14cc9c733507880472cae34667190e8627290d7857a94f7ceb",
+      "dhash": "027fe1000981f0401704f5a02e3ef39054c771c8c1934474c33d503a6692061ecdd20599cad0c30c92fd206c9bad30641f606c3637697c362d617c323d5770323a57c6663e338e0696e7687496acc0ed94fb0f28cef83b68cdc1e7b9b70f9f9152197b72b8a9e9445c59e9802c2968081689e8100b78f80004b81880033c6300",
+      "status": "active",
+      "near_candidates": [],
+      "asset": "aie-v308-08-bronze-gold-hausdach-2048",
+      "category": "heavy_rain",
+      "frame": "gold",
+      "changed_alpha_pixels": 98497,
+      "interior_rgb_unchanged": true,
+      "prepared_sha256": "7cbd960bbce4d6a4c46b5dbe460ed078320ed7114537d5269626671b57d3ffa7",
+      "runtime_sha256": "27a5fe20d2d2464d82cf962f4af2770247d15c67426732761d8c03dd889bd25d",
+      "runtime_bytes": 274214,
+      "runtime_size": [
+        1024,
+        1024
+      ],
+      "native_resolution": 444,
+      "upscaled_source": true,
+      "retina_max_css_px": 256,
+      "repair": "outside-alpha-only; no frame or motif repaint",
+      "phash": "0xa796a06295259fb4",
+      "perceptual_candidates": [
+        {
+          "file": "frontend/assets/settings-gear.webp",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/08_Bronze_Gold_Hausdach_Original.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/08_Bronze_Gold_Hausdach_Original.png",
+      "original": "artwork/aie/v308/originals/starkregen-08-bronze-gold-hausdach-original.png",
+      "sha256": "eb1d73b9e439ad05c36d8520bc40a96a9a2fd1ec58743bbaf8583327d60056fa",
+      "size": [
+        444,
+        444
+      ],
+      "pixel_sha256": "299a81711a0ce67676f9ce56986bce0c1a54f9bdc23e50bf232e90a68fc6411d",
+      "dhash": "027fe1000981f0401704f5a02e3ef39054c771c8c1934474c33d523a6692021e4dd20599cad0c30c92fd206c9bad30641f606c3637696c362d697c323d5770723a57c6263e338e0696e7687496acc0ec94fb0f28cef83b68cdc1e7b9b70f1f915219fb72b8a9e9445c59e9802c2968081689e8100b78f80004b81880033c6300",
+      "status": "excluded-resolution-variant",
+      "near_candidates": [
+        {
+          "file": "Starkregen/08_Bronze_Gold_Hausdach_2048.png",
+          "kind": "visual-review",
+          "distance": 10
+        }
+      ],
+      "preferred": "Starkregen/08_Bronze_Gold_Hausdach_2048.png",
+      "phash": "0xa796a06295259fb4",
+      "perceptual_candidates": [
+        {
+          "file": "frontend/assets/settings-gear.webp",
+          "distance": 12,
+          "decision": "review only; no deletion by hash alone"
+        },
+        {
+          "file": "Starkregen/08_Bronze_Gold_Hausdach_2048.png",
+          "distance": 0,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/Original_Sammelgrafik.png",
+      "original": "artwork/aie/v308/originals/starkregen-original-sammelgrafik.png",
+      "sha256": "619351a10d7472bc0b170d56cb51016afc2dd5fe30b1499fc9d24ddd9e4c9c62",
+      "size": [
+        1774,
+        887
+      ],
+      "pixel_sha256": "6ea21cc959b30ddbf5d1a5a8eb0dba75bcb794e058ddd5b6efb303be50f7d20d",
+      "dhash": "5a5d4d2d99894a4f9296989a6c9698932d3319131b273b2733343167cf342d45e04e7d091767793959256d3d322f4d1b26b29e939c9c9c84a909694d6264b6355c5d4d2d99994a4e92dadaca6d12c9412d232d217d372731b27d6d69cc797d6970617c7c1d474c394d07393232063f66e6b29c8d8c989c8ca9a9696d6222a6b5",
+      "status": "excluded-contact-sheet",
+      "near_candidates": [],
+      "phash": "0x61a825cb1d254bf6",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/Vorschau.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    },
+    {
+      "source": "Starkregen/Vorschau.png",
+      "original": "artwork/aie/v308/originals/starkregen-vorschau.png",
+      "sha256": "cadc2c58fae790e9ac9d91d7a7984c1455e31e2c9b7d481747c2643a78303f3d",
+      "size": [
+        1024,
+        560
+      ],
+      "pixel_sha256": "9cce3a026ba5aa4c836889ac83fc4ad135abd747d58c159a76b34d7f634b03c9",
+      "dhash": "72723139d9494968d0d4d8daa89298d218a6aa863e343327cb343565e06e3c191d26b8b938aceca8a6b68cd28c94dcc4d9d9496d623031b1858592ce848496d672737939d9d94868f0d8c8caada288a03da6a6b03a3c2769cc793969706178799d458cb97806b8a626b6becec498d8cce9d95969622030b18d85d3ce80a0b0d0",
+      "status": "excluded-contact-sheet",
+      "near_candidates": [],
+      "phash": "0xe1a8a5c08f274b76",
+      "perceptual_candidates": [
+        {
+          "file": "Starkregen/Original_Sammelgrafik.png",
+          "distance": 10,
+          "decision": "review only; no deletion by hash alone"
+        }
+      ]
+    }
+  ],
+  "active": 17,
+  "missing": [
+    "No dedicated sunrise-ice artwork identified; original existing glatteis motif is explicit system fallback."
+  ],
+  "rights": "Owner-supplied project artwork reused at explicit owner request; no external stock assets.",
+  "visual_review": "Light/dark/neutral contact sheets reviewed. Six thunderstorm drawings have distinct cloud/rain/reflection contours, retained; eight rain pairs differ in metal color and four motifs. Original/upscaled copies excluded as one motif. No identical new active RGBA detected. Branding files ChatGPT-Bild 5 Dec excluded from weather scope."
+}
