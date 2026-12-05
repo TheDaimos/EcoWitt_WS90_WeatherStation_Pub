@@ -42,6 +42,13 @@ with runtime_server(target/'custom_components/weather_station_premium') as url,s
   c.locator('[data-cc-source=temperature] .cc-gear').tap()
   assert c.locator('.sv-line [data-sensor-visibility]').get_attribute('aria-pressed')=='false'
   c.locator('[data-cc-picker-back]').tap();assert p.evaluate('JSON.stringify(nativeDemo.status())')==before
+  home(c);c.locator('[data-aie-tab=icons]').tap()
+  def choose(card,selector,label):
+   card.locator(selector).locator('..').locator('.pd-trigger').tap();card.locator('[role=option]').filter(has_text=label).last.tap()
+  choose(c,'[data-icon-filter]','Nach Rubriken gruppiert');assert c.locator('[data-icon-group]').count()>5
+  choose(c,'[data-aie-target]','Blitzeis bei Sonnenaufgang möglich')
+  choose(c,'[data-icon-method]','Automatisch nach Rubrik');assert c.locator('[data-icon-method]').input_value()=='auto'
+  assert c.locator('.icon-current img').get_attribute('src').endswith('/aie-02-glatteis.webp')
   assert not errors,errors;p.close()
   d=b.new_page(has_touch=True);d.goto((O/'Weather-Station-Premium-V3.0.8-DEV-Demo.html').as_uri())
   d.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.0.8 DEV'")
@@ -49,7 +56,11 @@ with runtime_server(target/'custom_components/weather_station_premium') as url,s
   if card.locator('dialog[open]').count():card.locator('[data-close-menu]').tap()
   settings(card);sources(card)
   card.locator('[data-me-row=temperature] [data-sensor-visibility]').tap()
-  assert card.locator('[data-panel=temperature]').first.is_hidden();b.close()
-  results.append({'browser':name,'installed_esm':True,'standalone':True,'three_controls':True,'no_backend_write':True})
+  assert card.locator('[data-panel=temperature]').first.is_hidden()
+  card.locator('[data-close-menu]').tap();d.evaluate("changeWeather('sunrise_ice')")
+  assert card.locator('[data-aie-open=sunrise_ice_possible]').is_visible()
+  settings(card);card.locator('[data-aie-tab=icons]').tap();choose(card,'[data-icon-filter]','Nach Rubriken gruppiert')
+  assert card.locator('[data-icon-group]').count()>5;b.close()
+  results.append({'browser':name,'installed_esm':True,'standalone':True,'three_controls':True,'no_backend_write':True,'actual_artifact_icon_groups_and_auto_mode':True,'standalone_sunrise_simulation':True})
 report={'source_commit':proof['source_commit'],'passed':True,'managed_files':len(payload),'all_external_and_internal_hashes':True,'remote_payload_identical':True,'browsers':results,'real_device':False}
 (O/'ci-qa/delivered-smoke.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

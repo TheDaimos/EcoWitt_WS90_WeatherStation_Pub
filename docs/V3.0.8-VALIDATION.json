@@ -786,8 +786,37 @@
     },
     {
       "test": "dra-consumer",
-      "passed": false,
-      "execution": "pending existing isolated Linux delivery job"
+      "passed": true,
+      "execution": "GitHub Actions / existing real DRA consumer"
+    },
+    {
+      "test": "downloaded-delivery",
+      "source_commit": "b967819159d75748d1fbd36386fe890b69168f41",
+      "passed": true,
+      "managed_files": 141,
+      "all_external_and_internal_hashes": true,
+      "remote_payload_identical": true,
+      "browsers": [
+        {
+          "browser": "chromium",
+          "installed_esm": true,
+          "standalone": true,
+          "three_controls": true,
+          "no_backend_write": true,
+          "actual_artifact_icon_groups_and_auto_mode": true,
+          "standalone_sunrise_simulation": true
+        },
+        {
+          "browser": "webkit",
+          "installed_esm": true,
+          "standalone": true,
+          "three_controls": true,
+          "no_backend_write": true,
+          "actual_artifact_icon_groups_and_auto_mode": true,
+          "standalone_sunrise_simulation": true
+        }
+      ],
+      "real_device": false
     }
   ],
   "required_cases": [
@@ -821,5 +850,21 @@
   "real_device_acceptance": "open",
   "screenshots": 7,
   "graphics_contact_sheets": 3,
-  "delivery_status": "pending actual DRA build and downloaded artifact verification; original sunrise artwork unavailable, explicit legacy fallback"
+  "delivery_status": "verified DEV delivery of all available source artwork; missing sunrise originals documented as open",
+  "source_commit": "b967819159d75748d1fbd36386fe890b69168f41",
+  "delivery_run": 47552212026,
+  "dra_consumer": {
+    "dra_commit": "acd3bab4d87411cbdec6f1e76ea4f132ea98465e",
+    "project_id": "ecowitt_ws90_weatherstation_pub",
+    "domain": "weather_station_premium",
+    "mode": "repository_contents",
+    "managed_files": 141,
+    "catalog_proposal": "passed",
+    "manifest_and_tree": "passed",
+    "version_discovery": "3.0.8",
+    "staging_install_backup_restore": "real V3.0.7 payload to V3.0.8 and back; isolated directory with local byte transport",
+    "previous_source_commit": "cdfbf8042a841a6ce4154934f9fe6991d57fbf38",
+    "other_products_and_personal_pkg": "unchanged",
+    "real_HA_installation": "not performed"
+  }
 }
