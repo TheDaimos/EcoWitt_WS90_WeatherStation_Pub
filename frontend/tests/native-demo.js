@@ -1,10 +1,10 @@
 /* Standalone-only simulation. Never included in the installed integration. */
 import {SOURCE_SPECS,initialConfiguration} from '../configuration-model.js?v=3.0.3';
-export function installNativeDemo(card,hass,entities,states){
+export function installNativeDemo(card,hass,entities,states,sync=()=>{}){
  const id='sensor.wetterstation_konfiguration',old=hass.callWS;
  const configuration=initialConfiguration(card);
- states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.0.3',setup:{ready:true,complete:false}}};
- const status=()=>({backend:'native',backend_version:'3.0.3',ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
+ states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.0.4',setup:{ready:true,complete:false}}};
+ const status=()=>({backend:'native',backend_version:'3.0.4',ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
  hass.callWS=async q=>{
   if(q.type==='weather_station_premium/setup'){
    if(!hass.user.is_admin)throw Error('unauthorized');
@@ -15,7 +15,7 @@ export function installNativeDemo(card,hass,entities,states){
    if(!hass.user.is_admin)throw Error('unauthorized');
    if(q.expected_revision!==Number(states[id].state))throw Error('Konflikt: Neu laden.');
    await old({type:'fire_event',event_type:'wsp_configuration_apply',event_data:{configuration:q.configuration,expected_revision:q.expected_revision,previous:states[id].attributes.config,request:q.request}});
-   states[id].attributes.setup={ready:true,complete:q.complete!==false};card.hass={...hass,states:{...states}};return status();
+   for(const [k,value] of Object.entries(q.configuration.helpers)){const eid=k==='sensitivity'?'input_select.wsp_aie_sensitivity':k.startsWith('heartbeat_')?'input_number.wsp_'+k:'input_boolean.wsp_aie_'+k;if(states[eid])states[eid].state=typeof value==='boolean'?(value?'on':'off'):String(value);}sync();states[id].attributes.setup={ready:true,complete:q.complete!==false};card.hass={...hass,states:{...states}};return status();
   }
   return old(q);
  };

@@ -1,3 +1,7 @@
+# V3.0.4 DEV · Menu Refinement & Interaction
+
+Menüfeedback, dynamische Titel, kompaktere Dialogprofile und synchronisierte Demo-Helfer. Backend und Claude-Renderer unverändert. [Analyse-Einstieg](docs/V3.0.4-DEV-HANDOFF.md).
+
 # V3.0.3 DEV · Menu Elegance & Intelligent Configuration
 
 Aufgabenbezogene Menüs, direkte Sensorbearbeitung und acht optionale Innen-/Luftqualitätsquellen. Native PKG-freie Integration, 32 interne Entitäten; Wetterstation und alle Claude-Effekte geschützt. [Installation](docs/V3.0.3-INSTALLATION.md) · [Analyse-Einstieg](docs/V3.0.3-DEV-HANDOFF.md) · [Liefernachweis](docs/V3.0.3-DELIVERY.json). Im bestehenden DRA ausdrücklich DEV-Branch wählen. Neue Rollen erfordern für Rückfall ein separates passendes HA-Konfigurationsbackup. Reale Betreiberabnahme separat.

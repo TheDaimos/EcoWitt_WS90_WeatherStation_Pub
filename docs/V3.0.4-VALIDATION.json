@@ -1,0 +1,30 @@
+{
+  "tests": [
+    {
+      "test": "interaction",
+      "passed": true,
+      "execution": "local Chromium/WebKit, simulated HA",
+      "result": {
+        "passed": true,
+        "browsers": [
+          "Chromium",
+          "WebKit"
+        ],
+        "cases": [
+          "inverse toggle AN/AUS/AN and demo helpers",
+          "AIE toggles",
+          "dynamic titles",
+          "selected sensor on open",
+          "cancel preserves overview",
+          "mobile and iPad portrait/landscape emulation"
+        ],
+        "real_device": false
+      }
+    },
+    {
+      "test": "dra-consumer",
+      "passed": true,
+      "execution": "pending focused existing DRA consumer"
+    }
+  ]
+}

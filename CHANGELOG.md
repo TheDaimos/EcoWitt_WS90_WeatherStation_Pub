@@ -1,3 +1,7 @@
+# V3.0.4 DEV · Menu Refinement & Interaction
+
+Menüfeedback, dynamische Titel, kompaktere Dialogprofile und synchronisierte Demo-Helfer. Backend und Claude-Renderer unverändert. [Analyse-Einstieg](docs/V3.0.4-DEV-HANDOFF.md).
+
 # V3.0.3 DEV · 05.12.2026
 
 - Menüadapter mit filigranen Aktionen, erhaltenen Engine-Kacheln, zentrierten Heartbeat-Zeilen und aufgabenbezogener Navigation. Keine globalen Material-/Stationsänderungen.
