@@ -76,4 +76,7 @@ export const menuEleganceCSS=`
 .menu[data-aie-dialog=configuration] [data-cc-root]:has([data-form=lightning])>.cc-actions>[data-cc-action=review]{opacity:.85}
 @container premium-form (max-width:280px){.menu[data-aie-dialog] .premium-form .pf-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0}.menu[data-aie-dialog] .premium-form .pf-control{justify-self:start}.menu[data-aie-dialog] .premium-form .pf-row>button{justify-self:start;max-width:180px}.menu[data-aie-dialog] .premium-form .pf-actions{justify-content:flex-start}}
 @media(max-width:380px){.menu[data-aie-dialog=configuration] [data-cc-root]:has([data-form=lightning])>.cc-actions{flex-direction:column;align-items:stretch}}
+.menu[data-aie-dialog=configuration]:has([data-form=lightning]) .menubox{height:auto;max-height:calc(100dvh - 24px)}
+.menu[data-aie-dialog=configuration] [data-cc-root]:has([data-form=lightning])>.cc-actions>[data-cc-action=save]{font-weight:600!important}
+.menu[data-aie-dialog=configuration]:has([data-form=lightning]){width:min(650px,calc(100vw - 16px))}
 `;

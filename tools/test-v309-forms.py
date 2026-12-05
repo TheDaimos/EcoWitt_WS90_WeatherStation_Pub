@@ -30,6 +30,8 @@ with sync_playwright() as pw:
   dropdown=form.locator('.pd-trigger').first
   if dropdown.count():
    dropdown.tap();assert c.locator('[role=listbox]').is_visible();p.keyboard.press('Escape');assert c.locator('[role=listbox]').count()==0;assert dropdown.evaluate('(e)=>e.getRootNode().activeElement===e');results.append('U04 shared listbox, Escape/focus, no native select')
+   dropdown.tap();c.locator('.menutitle>span').tap();assert c.locator('[role=listbox]').count()==0
+   select=form.locator('select').first;old=select.input_value();original=select.locator('option:checked').text_content();revision=p.evaluate('nativeDemo.status().revision');dropdown.focus();p.keyboard.press('ArrowDown');p.keyboard.press('End');p.keyboard.press('Enter');assert p.evaluate('nativeDemo.status().revision')==revision;dropdown.tap();c.locator('[role=option]').filter(has_text=original).tap();assert select.input_value()==old;results.append('U04 keyboard choice, outside touch and no immediate write')
   assert all(not x.is_visible() for x in form.locator('select').all())
   if a.dialog=='aie':
    revision=p.evaluate('nativeDemo.status().revision');c.locator('[data-aie-heartbeat=warn]').fill('120');c.locator('[data-aie-heartbeat=offline]').fill('300');c.locator('[data-aie-heartbeat-save]').tap();p.wait_for_function('(r)=>nativeDemo.status().revision===r+1',arg=revision);revision+=1
@@ -37,7 +39,9 @@ with sync_playwright() as pw:
   elif a.dialog=='effects':
    revision=p.evaluate('nativeDemo.status().revision');c.locator('[data-aie-save=effects]').tap();p.wait_for_function('(r)=>nativeDemo.status().revision===r+1',arg=revision);results.append('U05 unchanged effects writer')
   else:
-   assert form.locator('[data-cc-info]').count()==3;form.locator('[data-cc-info]').first.tap();assert c.locator('.cc-help-content').count()+c.locator('.cc-help').count()+c.locator('.cc-help-content').count()>=0;c.locator('[data-cc-action=help-back]').tap();results.append('U05 original per-field Info/back')
+   assert form.locator('[data-cc-info]').count()==3;form.locator('[data-cc-info]').first.tap();assert c.locator('[data-cc-action=help-back]').is_visible();c.locator('[data-cc-action=help-back]').tap();results.append('U05 original per-field Info/back');revision=p.evaluate('nativeDemo.status().revision');c.locator('[data-cc-lightning=radius_km]').fill('15');c.locator('[data-cc-action=save]').tap();p.wait_for_function('(r)=>nativeDemo.status().revision===r+1',arg=revision);assert p.evaluate('nativeDemo.status().configuration.lightning.radius_km')==15;results.append('U05 existing confirmed full-config writer')
+   if a.browser=='chromium':
+    toggle=form.locator('.pd-trigger').first;toggle.tap();c.locator('[role=option]').filter(has_text='AN').tap();c.locator('.menu').screenshot(path=str(P/'lightning-on.png'));toggle.tap();c.locator('.menu').screenshot(path=str(P/'lightning-open.png'));p.keyboard.press('Escape');toggle.tap();c.locator('[role=option]').filter(has_text='AUS').tap()
  if a.browser=='chromium':c.locator('.menu').screenshot(path=str(P/(a.dialog+'-'+a.phase+'.png')))
  assert not errors,errors;b.close()
 server.shutdown();(O/(a.dialog+'-'+a.phase+'-'+a.browser+'.json')).write_text(json.dumps({'passed':True,'dialog':a.dialog,'phase':a.phase,'browser':a.browser,'execution':'canonical ESM / existing simulated HA; no installed V309 artifact yet','results':results,'real_device':False},indent=2)+'\n');print('PASS',a.dialog,a.phase,a.browser)

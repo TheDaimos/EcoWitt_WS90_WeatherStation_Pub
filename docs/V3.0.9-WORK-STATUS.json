@@ -8,7 +8,7 @@
     "A": "partial: original-theme input table parsed, archive missing",
     "B": "not started",
     "C": "not started",
-    "D": "partial: aie",
+    "D": "partial: aie, lightning",
     "E": "not started"
   },
   "archive": {
@@ -1540,7 +1540,7 @@
       "asset_id": null
     }
   ],
-  "next": "Continue remaining premium forms: lightning, effects",
+  "next": "Continue remaining premium forms: effects",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",
@@ -1575,6 +1575,46 @@
       "source_at_recording": "ce1e4b5328e2401b36d92b3909c04dce5f633fd9",
       "source_files": [
         "frontend/aie.js",
+        "frontend/menu-elegance.js"
+      ]
+    },
+    "lightning": {
+      "status": "implemented and focused browser checks passed",
+      "tests": [
+        {
+          "passed": true,
+          "dialog": "lightning",
+          "phase": "after",
+          "browser": "chromium",
+          "execution": "canonical ESM / existing simulated HA; no installed V309 artifact yet",
+          "results": [
+            "U-layout widths320..1440, portrait/landscape, touch44, no overflow",
+            "U04 shared listbox, Escape/focus, no native select",
+            "U04 keyboard choice, outside touch and no immediate write",
+            "U05 original per-field Info/back",
+            "U05 existing confirmed full-config writer"
+          ],
+          "real_device": false
+        },
+        {
+          "passed": true,
+          "dialog": "lightning",
+          "phase": "after",
+          "browser": "webkit",
+          "execution": "canonical ESM / existing simulated HA; no installed V309 artifact yet",
+          "results": [
+            "U-layout widths320..1440, portrait/landscape, touch44, no overflow",
+            "U04 shared listbox, Escape/focus, no native select",
+            "U04 keyboard choice, outside touch and no immediate write",
+            "U05 original per-field Info/back",
+            "U05 existing confirmed full-config writer"
+          ],
+          "real_device": false
+        }
+      ],
+      "source_at_recording": "da9d82b15a8363ffea25461a1662a68003d2997a",
+      "source_files": [
+        "frontend/configuration-center.js",
         "frontend/menu-elegance.js"
       ]
     }
