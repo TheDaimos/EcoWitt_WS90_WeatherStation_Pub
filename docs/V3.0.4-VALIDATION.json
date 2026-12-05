@@ -35,6 +35,22 @@
         "four browser previews",
         "selected sensor on open"
       ]
+    },
+    {
+      "test": "delivered-demo",
+      "passed": true,
+      "result": {
+        "passed": true,
+        "actual_downloaded_demo": true,
+        "cases": [
+          "reject no false active state, pending released",
+          "AN/AUS/AN",
+          "persistent icon choice in menu",
+          "selected picker, visible footer, compact info position",
+          "cancel returns 31-role overview"
+        ],
+        "screenshots": 0
+      }
     }
   ]
 }

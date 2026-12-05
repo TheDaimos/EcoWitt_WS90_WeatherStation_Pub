@@ -108,5 +108,6 @@
   "files_unchanged": 104,
   "meteorological_features_and_candidates_unchanged": true,
   "runtime_copy_files": 85,
-  "backend_unchanged": true
+  "backend_unchanged": true,
+  "instrument_layout_css_unchanged": true
 }
