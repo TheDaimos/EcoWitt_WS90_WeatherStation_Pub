@@ -19,8 +19,10 @@ class Engine:
         self.config=deepcopy(configuration);self.memory=deepcopy(saved or {})
         self.output={};self.next_due=None;self.startup=True
 
+    def weather_sources(self,sources):return {k:v for k,v in sources.items() if not SOURCES[k].get('optional_group')}
+
     def reconfigure(self,configuration):
-        if self.config['sources']!=configuration['sources']:
+        if self.weather_sources(self.config['sources'])!=self.weather_sources(configuration['sources']):
             self.memory.pop('short',None);self.memory.pop('pressure',None)
         self.config=deepcopy(configuration)
 
@@ -57,7 +59,7 @@ class Engine:
             if d<=radius:
                 last=dt;last_km=d;az=states.get(ae);az=numeric(az.state) if az else None;last_az=az if az is not None and 0<=az<=360 else None
         active=configured and last>0 and 0<=now-last<timeout*60
-        status='disabled' if not cfg['enabled'] else 'invalid_config' if not configured else 'unavailable' if ds is None or cs is None or not valid or ds.state=='unavailable' else 'ready' if d is not None or ds.state=='unknown' else 'invalid_distance'
+        status='disabled' if not cfg['enabled'] else 'invalid_config' if not configured else 'unavailable' if ds is None or cs is None or ds.state=='unavailable' or cs.state=='unavailable' else 'no_event' if cs.state=='unknown' or ds.state=='unknown' else 'invalid_counter' if not valid else 'ready' if d is not None else 'invalid_distance'
         result=dict(configured=configured,active=active,distance_entity=de,counter_entity=ce,radius_km=radius,timeout_minutes=timeout,counter=count if valid else None,pending=pending,used_distance=used,last_near=last,last_near_km=last_km,last_near_azimuth=last_az,source_status=status)
         self.memory['lightning']=result;return result
 
@@ -125,8 +127,8 @@ class Engine:
             if v['t'] is not None and v['rh'] is not None and -45<=v['t']<=60 and 0<v['rh']<=100:
                 a=math.log(v['rh']/100)+17.625*v['t']/(243.04+v['t']);v['d']=round(243.04*a/(17.625-a),4)
         if v['t'] is not None and v['d'] is not None and v['d']>v['t']+.5:v['d']=None
-        if self.memory.get('source_signature',src)!=src:self.memory['short']=[];self.memory['pressure']=[]
-        self.memory['source_signature']=deepcopy(src)
+        if self.weather_sources(self.memory.get('source_signature',src))!=self.weather_sources(src):self.memory['short']=[];self.memory['pressure']=[]
+        self.memory['source_signature']=deepcopy(self.weather_sources(src))
         for take,key,length,retention,maximum in [(sample,'short',12,3660,62),(pressure,'pressure',2,11100,38)]:
             if not take:continue
             old=self.memory.get(key,[]);live=online and age is not None and 0<=age<=90 and reported>0 and (not old or reported>old[-1][0])
@@ -135,6 +137,15 @@ class Engine:
             self.memory[key]=(old+[row])[-maximum:]
         f=self.features(v,p,int(now),age,communication);lightning=self.lightning(states,now)
         t=f['temperature'];rh=f['humidity'];d=f['dew_delta'];w=f['wind10'];g=f['gust10'];tw=f['wet_bulb'];rain=f['rain5'];rate=f['rain_rate'];light=f['light15'];lrange=f['light_range'];sun=f['sun_elevation'];wet=f['wet']
+        # Additive explanation only. Never veto an authentic correlated strike.
+        evidence=[]
+        if sun is not None and sun>10 and light is not None and light<=p['light_low']:evidence.append('bedeckte lokale Lichtlage')
+        if rain is not None and rain>=.05:evidence.append('gemessener Niederschlag')
+        if rh is not None and rh>=p['rh']:evidence.append('hohe lokale Feuchte')
+        if f['pressure180'] is not None and f['pressure180']<0:evidence.append('fallender gemessener Drucktrend')
+        if w is not None and w>=29 or g is not None and g>=75:evidence.append('Wind-/Böenindikator')
+        sunny=sun is not None and sun>10 and light is not None and light>=p['light_high']
+        lightning['context']={'status':'inactive' if not lightning['active'] else 'contradictory' if sunny else 'supporting' if evidence else 'undetermined','indicators':evidence,'sunny_local':sunny,'reason':'Bestätigter Blitz im Radius bei sonnigen lokalen Indikatoren; Umfeld ist nicht Messpunkt' if lightning['active'] and sunny else 'Lokale Indikatoren stützen die externe Meldung' if lightning['active'] and evidence else 'Lokaler Kontext fehlt oder ist uneindeutig; externe Meldung bleibt gültig' if lightning['active'] else 'Keine bestätigte Aktivität; normale lokale Auswertung'}
         fog_valid=rh is not None and d is not None and w is not None;was_fog=self.memory.get('fog',{}).get('value',False)
         fog_raw=fog_valid and (f['fog_persistent'] or was_fog and rh>=p['rh']-3 and d<=p['td']+.5 and w<=p['wind']+2)
         if fog_valid:fog=self.hold('fog',bool(fog_raw),now,delay_off=300)

@@ -20,7 +20,11 @@ def conflicts(hass,entry):
 
 def capture(hass,entry):
     """Preserve native values; collect a validated legacy candidate only once."""
-    if entry.data.get('legacy_import_version')==1:return dict(entry.options),dict(entry.data)
+    if entry.data.get('legacy_import_version')==1:
+        options=dict(entry.options);data={**entry.data,'source_model_version':2}
+        if options.get('configuration') is not None:options['configuration']=validate(options['configuration'])
+        if options.get('backup',{}).get('schema')==1:options['backup']=validate(options['backup'])
+        return options,data
     options=dict(entry.options);data={**entry.data,'legacy_import_version':1};native=options.get('configuration')
     state=hass.states.get('sensor.wetterstation_konfiguration');legacy=deepcopy(dict(state.attributes)) if state else {}
     if native is None:
@@ -65,6 +69,7 @@ def capture(hass,entry):
             # overwrite a native model. A local operator can review the snapshot.
             options['configuration']=defaults();options.setdefault('revision',0);options.setdefault('backup',{})
             data.update(legacy_capture='invalid_requires_review',setup_complete=False)
-    else:validate(native)
+    else:options['configuration']=validate(native)
+    data['source_model_version']=2
     data.setdefault('setup_complete',False)
     return options,data

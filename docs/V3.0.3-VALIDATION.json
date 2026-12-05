@@ -1,0 +1,79 @@
+{
+  "tests": [
+    {
+      "test": "panel-chromium",
+      "passed": true,
+      "execution": "local browser / simulated HA, emulated touch and controlled clipboard stub",
+      "result": {
+        "passed": true,
+        "browser": "chromium",
+        "transport": "simulated HA / touchscreen emulation, no real Android or iPad",
+        "cases": [
+          "menu inventory / four original engine tiles",
+          "centered heartbeat labels / invariant toggle height",
+          "31 German source rows, clipboard exact value and failure feedback",
+          "existing role selector / draft cancellation / single-role proposal / explicit save",
+          "contextual help query/focus preservation, live updates",
+          "four-step wizard / optional indoor and air groups",
+          "390x844 and 1180x820 without horizontal page overflow"
+        ],
+        "screenshots": 2
+      }
+    },
+    {
+      "test": "panel-webkit",
+      "passed": true,
+      "execution": "local browser / simulated HA, emulated touch and controlled clipboard stub",
+      "result": {
+        "passed": true,
+        "browser": "webkit",
+        "transport": "simulated HA / touchscreen emulation, no real Android or iPad",
+        "cases": [
+          "menu inventory / four original engine tiles",
+          "centered heartbeat labels / invariant toggle height",
+          "31 German source rows, clipboard exact value and failure feedback",
+          "existing role selector / draft cancellation / single-role proposal / explicit save",
+          "contextual help query/focus preservation, live updates",
+          "four-step wizard / optional indoor and air groups",
+          "390x844 and 1180x820 without horizontal page overflow"
+        ],
+        "screenshots": 0
+      }
+    },
+    {
+      "test": "lightning-context",
+      "passed": true,
+      "execution": "local Windows / existing PackageFixture and actual V3.0.2 engine",
+      "cases": [
+        "bedeckt ohne Regen",
+        "sonniger Widerspruch",
+        "fehlender Kontext",
+        "stale/reset/radius/timeout/startup baseline parity",
+        "optional sources preserve windows/heartbeat/quota",
+        "offline/pause unchanged",
+        "unknown vs unavailable/invalid, counter zero"
+      ],
+      "sources": {
+        "custom_components/weather_station_premium/engine.py": "b90f4b5ec085010e0a186d7388fa08ed247cce75e1a4170095607a6343fdc31d",
+        "custom_components/weather_station_premium/model.py": "b8a47cb73cececc3d282c4ff95f25feb588bc872c2ca15152a29199f2fd23a3d",
+        "frontend/tests/test-v303-context.py": "b6297653c135f07310dcc5444f5e13bbcf2b57b13ce440e2d37f8a65c7301599"
+      }
+    },
+    {
+      "test": "configuration-model",
+      "passed": true,
+      "execution": "local Node.js / actual shared exports",
+      "cases": [
+        "23\u219231 non-destructive normalization",
+        "old YAML/JSON import/export",
+        "optional defaults",
+        "event-specific source statuses and concentration units"
+      ],
+      "sources": {
+        "frontend/configuration-model.js": "76a8709a47ca010514a3e526a82c416d997005ce65e7e268b12a8f2be1e212df",
+        "tools/test-v303-model.mjs": "11f631d0c5424774d3c984a107930127d2f792dd3b8d9d9c9e994982388188b2"
+      }
+    }
+  ],
+  "real_V3.0.3_acceptance": "open; VM109 deployment/restart and actual Android/iPad/recorder require operator approval"
+}

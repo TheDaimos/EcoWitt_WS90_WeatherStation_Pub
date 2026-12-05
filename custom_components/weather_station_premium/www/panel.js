@@ -1,6 +1,6 @@
-/* V3.0.2 DEV: host only. The V2.4.0 application and all its CSS stay unchanged. */
+/* V3.0.3 DEV: host only. The V2.4.0 application and all its CSS stay unchanged. */
 const TAG='weather-station-premium',PANEL='weather-station-premium-panel';
-const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.0.2',import.meta.url).href;
+const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.0.3',import.meta.url).href;
 let loaded;
 function ensureCard(){return loaded??=(customElements.get(TAG)?Promise.resolve():import(RESOURCE)).then(()=>customElements.whenDefined(TAG));}
 class WeatherStationPremiumPanel extends HTMLElement{

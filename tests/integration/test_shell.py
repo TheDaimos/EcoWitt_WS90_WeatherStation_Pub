@@ -27,7 +27,7 @@ async def test_fresh_native_install_no_package_helpers_or_yaml(hass,hass_client)
     assert not list(config.glob('**/*pkg*.yaml')) and not (config/'packages').exists()
     if old is not None:assert (config/'configuration.yaml').read_bytes()==old
     assert hass.states.get('sensor.wetterstation_konfiguration').attributes['backend']=='native'
-    assert hass.states.get('sensor.wetterstation_wetterzustand').attributes['backend_version']=='3.0.2'
+    assert hass.states.get('sensor.wetterstation_wetterzustand').attributes['backend_version']=='3.0.3'
     assert hass.states.get('sensor.wetterstation_regenzaehler').attributes['state_class']=='total_increasing'
     assert not any(e.endswith('_2') for e in rt.registered)
     client=await hass_client()
@@ -61,7 +61,7 @@ async def test_native_options_manual_23_roles_without_sidebar_and_abort(hass):
     hass.states.async_set('sensor.manual_temperature','12',{'unit_of_measurement':'°C','device_class':'temperature'})
     flow=await hass.config_entries.options.async_init(entry.entry_id)
     result=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'sources'})
-    assert result['step_id']=='sources' and len(result['data_schema'].schema)==46
+    assert result['step_id']=='sources' and len(result['data_schema'].schema)==62
     result=await hass.config_entries.options.async_configure(result['flow_id'],{'temperature':'sensor.manual_temperature','temperature_mode':'entity'})
     assert result['step_id']=='summary' and entry.options['revision']==0
     result=await hass.config_entries.options.async_configure(result['flow_id'],{'confirm':True});await hass.async_block_till_done()
@@ -165,3 +165,48 @@ async def test_admin_websocket_revision_and_native_helper_security(hass,hass_ws_
     with pytest.raises(Exception):await entry.runtime_data.set_helper('pause',True,Context(user_id=hass_read_only_user.id))
     with pytest.raises(Exception):await hass.services.async_call(DOMAIN,'apply_configuration',{'configuration':cfg,'expected_revision':2},blocking=True,context=Context(user_id=hass_read_only_user.id))
     assert entry.options['revision']==2
+
+async def test_optional_roles_upgrade_and_shared_discovery(hass):
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from custom_components.weather_station_premium.model import SOURCES,validate
+    from custom_components.weather_station_premium.discovery import inspect
+    legacy=defaults()
+    for k,spec in SOURCES.items():
+        if spec.get('optional_group'):legacy['sources'].pop(k)
+    assert len(legacy['sources'])==23
+    legacy['parameters']['heat']=31
+    entry=MockConfigEntry(domain=DOMAIN,data={'legacy_import_version':1,'setup_complete':True},options={'configuration':deepcopy(legacy),'backup':deepcopy(legacy),'revision':8,'show_sidebar_panel':False,'compatible_extra':{'preserved':True}},version=1)
+    entry.add_to_hass(hass);assert await hass.config_entries.async_setup(entry.entry_id);await hass.async_block_till_done()
+    assert len(entry.options['configuration']['sources'])==len(entry.options['backup']['sources'])==31
+    assert entry.options['revision']==8 and entry.data['source_model_version']==2 and entry.data['setup_complete']
+    assert entry.options['compatible_extra']=={'preserved':True}
+    assert all(entry.options['configuration']['sources'][k]==v for k,v in legacy['sources'].items())
+    assert len(entry.runtime_data.registered)==32
+    registry=er.async_get(hass)
+    def add(uid,name,value,unit,dc):
+        item=registry.async_get_or_create('sensor','synthetic',uid,original_name=name)
+        hass.states.async_set(item.entity_id,value,{'unit_of_measurement':unit,'device_class':dc});return item.entity_id
+    co=add('co','Carbon monoxide','0','ppm','carbon_monoxide')
+    co2=add('co2','Carbon dioxide','800','ppm','carbon_dioxide')
+    voc=add('voc','VOC concentration','25','ppb','volatile_organic_compounds_parts')
+    index=add('voc_index','VOC Index','90',None,None)
+    mass=add('tvoc_mass','TVOC mass','30','µg/m³','volatile_organic_compounds')
+    pm=add('pm25','PM2.5','3','µg/m³','pm25')
+    indoor=add('inside','Indoor temperature','unavailable','°C','temperature')
+    outdoor=add('outside','Outdoor temperature','5','°C','temperature')
+    found=inspect(hass,entry);ids=lambda k:{x['id'] for x in found['candidates'][k]}
+    assert co in ids('co') and co2 not in ids('co') and co2 in ids('co2') and co not in ids('co2')
+    assert voc in ids('voc') and index not in ids('voc') and mass not in ids('voc')
+    assert pm in ids('pm25') and pm not in ids('pm10')
+    assert indoor in ids('indoor_temperature') and outdoor not in ids('indoor_temperature') and indoor not in ids('temperature')
+    old=deepcopy(dict(entry.options));cfg=deepcopy(entry.options['configuration']);cfg['sources']['co2']={'entity':co2,'mode':'entity'}
+    entry.runtime_data.apply(cfg,8,complete=True);await hass.async_block_till_done()
+    assert entry.options['revision']==9 and entry.options['backup']==old['configuration']
+    assert entry.runtime_data.engine.output['sensor.wetterstation_ws90_kommunikation'][0]=='deaktiviert'
+    assert entry.runtime_data.engine.output['sensor.wetterstation_aie_merkmale'][1]['werte']['input_expected']==2 # existing sun/dew auto defaults only
+    flow=await hass.config_entries.options.async_init(entry.entry_id)
+    result=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'sources'})
+    assert len(result['data_schema'].schema)==62
+    for k in ['indoor_temperature','indoor_humidity','indoor_dew_point','co','co2','voc','pm25','pm10']:assert k in {str(x) for x in result['data_schema'].schema}
+    hass.config_entries.options.async_abort(result['flow_id'])
+    assert entry.options['revision']==9

@@ -193,6 +193,78 @@
       "max": 360,
       "unit": "° / deg",
       "uses": "Optionale Richtungsinformation; Entfernung und Zähler bleiben erforderlich"
+    },
+    "indoor_temperature": {
+      "label": "Innentemperatur",
+      "kind": "temp",
+      "min": -60,
+      "max": 70,
+      "unit": "°C / °F",
+      "uses": "Optionale Innenraumquelle; keine Außenwetter- oder Lüftungsbewertung",
+      "optional_group": "indoor"
+    },
+    "indoor_humidity": {
+      "label": "Luftfeuchtigkeit innen",
+      "kind": "pct",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "uses": "Optionale Innenraumfeuchte; keine Außenstationsquelle",
+      "optional_group": "indoor"
+    },
+    "indoor_dew_point": {
+      "label": "Taupunkt innen",
+      "kind": "temp",
+      "min": -90,
+      "max": 70,
+      "unit": "°C / °F",
+      "uses": "Optional gemessener Taupunkt innen; keine neue Berechnung",
+      "optional_group": "indoor"
+    },
+    "co2": {
+      "label": "Kohlendioxid (CO₂)",
+      "kind": "co2",
+      "min": 0,
+      "max": 1000000,
+      "unit": "ppm",
+      "uses": "Zusätzliche Rohwertinformation, keine Gesundheitsbewertung",
+      "optional_group": "air"
+    },
+    "co": {
+      "label": "Kohlenmonoxid (CO)",
+      "kind": "co",
+      "min": 0,
+      "max": 1000000,
+      "unit": "ppm",
+      "uses": "Nur Zusatzinformation; niemals Entwarnung oder Ersatz eines zertifizierten CO-Warnmelders",
+      "optional_group": "air"
+    },
+    "voc": {
+      "label": "VOC-Konzentration",
+      "kind": "voc",
+      "min": 0,
+      "max": 1000000000,
+      "unit": "ppm / ppb",
+      "uses": "Nur Volumenkonzentration; kein VOC-Index, keine TVOC-Massenkonzentration und keine pauschale Umrechnung",
+      "optional_group": "air"
+    },
+    "pm25": {
+      "label": "Feinstaub PM2,5",
+      "kind": "pm",
+      "min": 0,
+      "max": 1000000000,
+      "unit": "µg/m³ / μg/m³",
+      "uses": "Optionale PM2,5-Massenkonzentration; keine Warnlogik",
+      "optional_group": "air"
+    },
+    "pm10": {
+      "label": "Feinstaub PM10",
+      "kind": "pm",
+      "min": 0,
+      "max": 1000000000,
+      "unit": "µg/m³ / μg/m³",
+      "uses": "Optionale PM10-Massenkonzentration; keine Warnlogik",
+      "optional_group": "air"
     }
   },
   "parameter_specs": {

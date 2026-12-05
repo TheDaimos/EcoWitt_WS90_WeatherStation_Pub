@@ -1,3 +1,7 @@
+# V3.0.3 DEV · Menu Elegance & Intelligent Configuration
+
+Aufgabenbezogene Menüs, direkte Sensorbearbeitung und acht optionale Innen-/Luftqualitätsquellen. Native PKG-freie Integration, 32 interne Entitäten; Wetterstation und alle Claude-Effekte geschützt. [Installation](docs/V3.0.3-INSTALLATION.md) · [Analyse-Einstieg](docs/V3.0.3-DEV-HANDOFF.md) · [Liefernachweis](docs/V3.0.3-DELIVERY.json). Im bestehenden DRA ausdrücklich DEV-Branch wählen. Neue Rollen erfordern für Rückfall ein separates passendes HA-Konfigurationsbackup. Reale Betreiberabnahme separat.
+
 # V3.0.2 DEV · Einrichtung und Sensorzuordnung
 
 Native PKG-freie Integration mit vierstufigem Premium-Assistenten, rollenspezifischer Suchauswahl und sicherem Quellenentwurf. [Installation](docs/V3.0.2-INSTALLATION.md) · [Analyse-Einstieg](docs/V3.0.2-DEV-HANDOFF.md) · [Liefernachweis](docs/V3.0.2-DELIVERY.json). Im bestehenden DRA ausdrücklich DEV-Branch `feature/v1.3-premium-redesign` auswählen. Meteorologische AIE, Renderer, Originalgrafiken und Instrumente unverändert. Reale V3.0.2-Geräteabnahme separat.

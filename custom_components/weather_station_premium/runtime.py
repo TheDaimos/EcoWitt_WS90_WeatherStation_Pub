@@ -49,7 +49,7 @@ class RuntimeData:
     def subscribe(self):
         for remove in self.source_unsubs:remove()
         self.source_unsubs=[];sources=self.entry.options['configuration']['sources']
-        ids={s['entity'] for s in sources.values() if s['entity'] and s['mode'] in ['entity','auto']}
+        ids={s['entity'] for k,s in sources.items() if not SOURCES[k].get('optional_group') and s['entity'] and s['mode'] in ['entity','auto']}
         if sources['sun']['mode'] in ['calculated','auto']:ids.add('sun.sun')
         ids-=set(ENTITIES)
         if ids:

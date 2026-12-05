@@ -8,7 +8,25 @@ from .model import SOURCES,ENTITIES,UNITS
 
 EXTERNAL={'sun','moon','weather','lightning_distance','lightning_counter','lightning_azimuth'}
 
-def score(role,entry,state):
+def score(role,entry,state,*,inside=False):
+    attrs=state.attributes if state else {}
+    name=' '.join(str(x or '') for x in [entry.entity_id,getattr(entry,'name',None),getattr(entry,'original_name',None),attrs.get('friendly_name')]).lower()
+    indoor=bool(re.search(r'indoor|innen|wohn|zimmer|bedroom|living.room|office',name))
+    outdoor=bool(re.search(r'outdoor|außen|aussen|outside|exterior',name))
+    if role.startswith('indoor_'):
+        if outdoor:return 0,''
+        rank,reason=score(role.removeprefix('indoor_'),entry,state,inside=True)
+        return (rank,reason+' · Innenraumindiz') if indoor and rank else (min(rank,60),reason+' · Innenraumzugehörigkeit manuell prüfen') if rank else (0,'')
+    if not inside and role in {'temperature','humidity','dew_point'} and indoor:return 0,''
+    if SOURCES[role].get('optional_group')=='air':
+        dc=attrs.get('device_class') or getattr(entry,'device_class',None) or getattr(entry,'original_device_class',None)
+        unit=attrs.get('unit_of_measurement',getattr(entry,'unit_of_measurement',None))
+        expected={'co':'carbon_monoxide','co2':'carbon_dioxide','voc':'volatile_organic_compounds_parts','pm25':'pm25','pm10':'pm10'}[role]
+        if entry.entity_id.split('.')[0]!='sensor' or unit not in UNITS[SOURCES[role]['kind']] or dc and dc!=expected:return 0,''
+        words={'co':r'\bco\b|carbon.monoxide|kohlenmonoxid','co2':r'co2|co₂|carbon.dioxide|kohlendioxid','voc':r'voc|volatile|flüchtig','pm25':r'pm.?2[.,_]?5','pm10':r'pm.?10'}[role]
+        if role=='co' and re.search(r'co2|co₂|dioxide|dioxid',name):return 0,''
+        if role=='voc' and re.search(r'index|iaq|mass',name):return 0,''
+        return (95,'Eindeutige Geräteklasse und Konzentrationseinheit') if dc==expected else (60,'Konzentrationseinheit und Bezeichnung; Messgröße prüfen') if re.search(words,name.replace('_',' ')) else (0,'')
     attrs=state.attributes if state else {}
     dc=attrs.get('device_class') or getattr(entry,'device_class',None) or getattr(entry,'original_device_class',None)
     classes={'temperature':{'temperature'},'dew_point':{'temperature'},'humidity':{'humidity'},'battery':{'battery'},'wind_speed':{'wind_speed','speed'},'wind_gust':{'wind_speed','speed'},'wind_direction':{'wind_direction'},'rain':{'precipitation'},'rain_total':{'precipitation'},'rain_rate':{'precipitation_intensity'},'pressure':{'pressure','atmospheric_pressure'},'illuminance':{'illuminance'},'solar_radiation':{'irradiance'},'voltage':{'voltage'},'signal_strength':{'signal_strength'},'lightning_distance':{'distance'},'rain_detected':{'moisture'}}

@@ -1,3 +1,11 @@
+# V3.0.3 DEV · 05.12.2026
+
+- Menüadapter mit filigranen Aktionen, erhaltenen Engine-Kacheln, zentrierten Heartbeat-Zeilen und aufgabenbezogener Navigation. Keine globalen Material-/Stationsänderungen.
+- Deutsche Sensorübersicht mit unverfälschten IDs, originaler GR-Copy-Schriftrolle, kontrolliertem Fehlerfeedback und dezentem Text-Edit. Derselbe Rollen-Selektor mit Einzelvorschlag, Entwurf/Abbruch/Bestätigung und kontextueller Hilfe.
+- 31 Rollen: acht optionale Innenklima-/Luftqualitätseingänge, nichtdestruktive Erweiterung alter Importe/Backups. Kein Einfluss auf Außenwetter, Heartbeat, Quoten oder Fenster. Keine neue Stationskachel/Entität oder Gesundheits-/Lüftungslogik.
+- Neutraler Blitz-Ereignisstatus und additiver lokaler Kontext; bestätigte Meldung bleibt bei Sonnenschein/fehlenden Indikatoren gültig. Korrelation, Radius/Nachlauf/Replay/Priorität/Offline/Pause unverändert.
+- Fokussierte HA-/Browser-/Modell-/Kontext-/DRA-Nachweise und tatsächliche Installationsvariante; V3.0.2-Rückfall benötigt passenden HA-Konfigurationsstand. Keine Live-Installation/FINAL-Freigabe.
+
 # V3.0.2 DEV · 05.12.2026
 
 - Explizite sichtbare Suchauswahl statt datalist; Rollenfilter, Teilstringsuche, A–Z/numerisch, Wettergeräte/alle Geräte, externe Quellen und markierte Metadatenlücken. Eine serverseitige Kandidatenlogik für WSP und native Optionen.

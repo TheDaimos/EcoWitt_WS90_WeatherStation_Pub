@@ -12,7 +12,7 @@ PARAMETERS = CATALOG['parameter_specs']
 HELPERS = CATALOG['helper_specs']
 ENTITIES = CATALOG['entities']
 HIDES = ('thunderstorm fog_possible mist_possible dew_possible wet_unknown drizzle_possible light_rain moderate_rain heavy_rain precip_recent snow_possible sleet_possible freezing_rain_possible frost hoarfrost_possible ice cold heat extreme_heat severe_frost windy stormy storm storm_gust calm night twilight sunny_possible overcast_possible partly_cloudy_possible low_sun dark').split()
-UNITS = {'temp':['°C','°F'],'wind':['km/h','m/s','mph','kn','kt','knots'],'pressure':['hPa','mbar','Pa'],'pct':['%'],'rain':['mm'],'rate':['mm/h'],'lux':['lx'],'uv':[None,'','UVI','UV index','UV-Index'],'angle':['°','deg'],'radiation':['W/m²','W/m2'],'voltage':['V'],'rssi':['dBm'],'distance':['km','mi','m']}
+UNITS = {'temp':['°C','°F'],'wind':['km/h','m/s','mph','kn','kt','knots'],'pressure':['hPa','mbar','Pa'],'pct':['%'],'rain':['mm'],'rate':['mm/h'],'lux':['lx'],'uv':[None,'','UVI','UV index','UV-Index'],'angle':['°','deg'],'radiation':['W/m²','W/m2'],'voltage':['V'],'rssi':['dBm'],'distance':['km','mi','m'],'co':['ppm'],'co2':['ppm'],'voc':['ppm','ppb'],'pm':['µg/m³','μg/m³']}
 
 def number(value):
     return type(value) in (int,float) and math.isfinite(value)
@@ -31,7 +31,15 @@ def defaults():
     sources['dew_point'] = {'entity':'','mode':'auto'}
     return {'schema':1,'sources':sources,'parameters':{},'helpers':{**{k:v['default'] for k,v in HELPERS.items()},**{'hide_'+k:False for k in HIDES}},'effects':{},'lightning':{'enabled':False,'radius_km':10,'timeout_minutes':30}}
 
+def expand_configuration(value):
+    value=deepcopy(value)
+    if isinstance(value,dict) and value.get('schema')==1 and isinstance(value.get('sources'),dict):
+        for key,spec in SOURCES.items():
+            if spec.get('optional_group'):value['sources'].setdefault(key,{'entity':'','mode':'disabled'})
+    return value
+
 def validate(value, own_entities=()):
+    value=expand_configuration(value)
     if type(value) is not dict or type(value.get('schema')) is not int or value.get('schema') != 1 or any(type(value.get(k)) is not dict for k in ('sources','parameters','helpers','lightning')):
         raise ValueError('Konfigurationsformat schema 1 erforderlich.')
     try:
@@ -41,7 +49,7 @@ def validate(value, own_entities=()):
     if size>24000 or set(value)-{'schema','sources','parameters','helpers','lightning','effects'}:
         raise ValueError('Unbekannter Abschnitt oder Konfiguration zu groß.')
     if set(value['sources'])!=set(SOURCES):
-        raise ValueError('Alle 23 Quellrollen müssen vorhanden sein.')
+        raise ValueError('Alle 31 Quellrollen müssen vorhanden sein.')
     owned=set(ENTITIES)|set(own_entities)
     for role,source in value['sources'].items():
         modes={'entity','disabled','auto','calculated'} if SOURCES[role].get('computed') else {'entity','disabled'}

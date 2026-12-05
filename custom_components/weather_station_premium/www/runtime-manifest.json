@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.0.2",
+  "frontend_version": "3.0.3",
   "meteorological_reference_version": "2.4.0",
   "source_of_truth": "frontend/",
   "golden_master_commit": "ba51dd16065685624babee04e18d0af2969af9d5",
@@ -13,8 +13,8 @@
       "bytes": 4247
     },
     "aie.js": {
-      "sha256": "6a69f5893e213b2f9195724a103de10f7111334627fbd43223e40e5f2219c873",
-      "bytes": 52398
+      "sha256": "9f6173d8afcaff9fa02ce482a25e25cd4034ddd02dbf9223a64b2338ce487c7c",
+      "bytes": 53676
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -196,6 +196,10 @@
       "sha256": "29d2d0b054d2d579dbcbceb9e1ef1316207c3d6cc49480850228191f98109d3b",
       "bytes": 172430
     },
+    "assets/menu-copy-scroll.webp": {
+      "sha256": "d269784528e9da0aa2fdfee8252300e709c7415a76a57291071085342cf192c4",
+      "bytes": 63802
+    },
     "assets/moon-0.webp": {
       "sha256": "8799435a2aaccec41ecb4db5a5ef16c4b6edcd2c05be1aa8058649ca55224362",
       "bytes": 14540
@@ -281,12 +285,12 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "sha256": "e4182bc1848009446e05909883d1b865589a67a539b91414bd49dc4601360d85",
-      "bytes": 39187
+      "sha256": "5a84f91d7dc5826af21de30938ba490fc114e3c9672bf5138fb35114ec60741f",
+      "bytes": 42168
     },
     "configuration-model.js": {
-      "sha256": "f6f495016e9722113a2c69bdc6bfacd93bb098a318db428ae5897763e3233bf1",
-      "bytes": 19005
+      "sha256": "76a8709a47ca010514a3e526a82c416d997005ce65e7e268b12a8f2be1e212df",
+      "bytes": 22675
     },
     "diagnostics.js": {
       "sha256": "7a6104cd2395b2ff3956cc21fa5506cc36e5aececf14251ac7d77d3b56c69808",
@@ -295,6 +299,10 @@
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
       "bytes": 7181
+    },
+    "menu-elegance.js": {
+      "sha256": "dc93976c391c63ab23eaf1f82ab1af2a94c327c0e86aa04ee479411059d47246",
+      "bytes": 12692
     },
     "moon-material.js": {
       "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8",
@@ -333,8 +341,8 @@
       "bytes": 50924
     },
     "weather-station-premium.js": {
-      "sha256": "51577c1a2e026dd64c73c70fc5c1334572c94c3e7365bf81037b872bd301c028",
-      "bytes": 166492
+      "sha256": "ab569e20b70b69b48d98e09ad7fcfc06a31205178a766e50525269f354e570d7",
+      "bytes": 166502
     }
   }
 }
