@@ -27,6 +27,8 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
     _revision=None
     _device=None
     _wizard=False
+    _all_devices=False
+    _fresh=False
     def draft(self):
         if self._draft is None:
             self._draft=deepcopy(dict(self.config_entry.options['configuration']));self._revision=self.config_entry.options.get('revision',0);self._device=self.config_entry.options.get('station_device')
@@ -34,7 +36,18 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
     async def async_step_init(self,user_input=None):
         if self.config_entry.data.get('migration_status')=='handover_required' and not self.config_entry.data.get('legacy_handover_confirmed'):
             return await self.async_step_migration()
-        return self.async_show_menu(step_id='init',menu_options=['wizard','station','sources','parameters','system','display'])
+        return self.async_show_menu(step_id='init',menu_options=['wizard','reinitialize','station','sources','restore','parameters','system','display'])
+    async def async_step_reinitialize(self,user_input=None):
+        self.draft()
+        from .model import defaults
+        self._draft['sources']=defaults()['sources'];self._device=None;self._wizard=True;self._fresh=True
+        return await self.async_step_wizard(user_input)
+    async def async_step_restore(self,user_input=None):
+        self.draft()
+        backup=self.config_entry.options.get('backup')
+        if not backup:return self.async_abort(reason='no_backup')
+        self._draft=deepcopy(backup)
+        return await self.async_step_summary()
     async def async_step_wizard(self,user_input=None):
         rt=self.config_entry.runtime_data
         if not rt.ready:return self.async_show_form(step_id='wizard',errors={'base':'not_ready'})
@@ -43,15 +56,21 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
         return self.async_show_form(step_id='wizard',data_schema=vol.Schema({}),description_placeholders={'registered':str(len(rt.registered)),'migration':self.config_entry.data.get('legacy_capture','native')})
     async def async_step_station(self,user_input=None):
         self.draft();errors={}
+        if user_input is not None and bool(user_input.get('all_devices'))!=self._all_devices:
+            self._all_devices=bool(user_input.get('all_devices'));user_input=None
         if user_input is not None:
             try:
                 from .discovery import inspect
                 self._device=user_input.get('station_device') or None
-                found=inspect(self.hass,self.config_entry,self._device,replace=user_input.get('replace_assignments',False))
+                found=inspect(self.hass,self.config_entry,self._device,replace=self._fresh or user_input.get('replace_assignments',False))
                 self._draft['sources']={k:x['source'] for k,x in found['suggestions'].items()}
             except ValueError:errors['base']='invalid_device'
             else:return await self.async_step_sources()
-        schema=vol.Schema({vol.Optional('station_device'):selector.DeviceSelector(),vol.Optional('replace_assignments',default=False):bool})
+        from .discovery import inspect
+        available=inspect(self.hass,self.config_entry)['devices']
+        show_all=self._all_devices
+        choices=[{'value':'','label':'Kein Gerät · vollständig manuell'}]+[{'value':d['id'],'label':' · '.join(str(x) for x in [d['name'],d['manufacturer'],d['model'],d['id'][:8]] if x)} for d in available if show_all or d['weather'] or d['id']==self._device]
+        schema=vol.Schema({vol.Optional('station_device',default=self._device or ''):selector.SelectSelector(selector.SelectSelectorConfig(options=choices,mode=selector.SelectSelectorMode.DROPDOWN)),vol.Optional('all_devices',default=show_all):bool,vol.Optional('replace_assignments',default=False):bool})
         return self.async_show_form(step_id='station',data_schema=self.add_suggested_values_to_schema(schema,{'station_device':self._device} if self._device else {}),errors=errors)
     async def async_step_sources(self,user_input=None):
         cfg=self.draft();errors={}
@@ -60,15 +79,23 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
             for k,source in candidate['sources'].items():
                 if k in user_input:source['entity']=user_input[k]
                 if k+'_mode' in user_input:source['mode']=user_input[k+'_mode']
-            try:validate(candidate)
+            try:
+                validate(candidate)
+                from .discovery import validate_assignments
+                validate_assignments(self.hass,self.config_entry,candidate)
             except ValueError as err:errors['base']='invalid_configuration'
             else:self._draft=candidate;return await self.async_step_summary()
+        from .discovery import inspect
+        report=inspect(self.hass,self.config_entry)
         fields={};suggested={}
         for k,spec in SOURCES.items():
-            excluded=list(ENTITIES) if k!='rain_total' else [x for x in ENTITIES if x!='sensor.wetterstation_regenzaehler']
-            fields[vol.Optional(k)]=selector.EntitySelector(selector.EntitySelectorConfig(domain=['sensor','binary_sensor','weather','sun'],exclude_entities=excluded))
+            hits=report['candidates'][k]
+            choices=[{'value':'','label':'Keine externe Quelle'}]+[{'value':x['id'],'label':x['name']+' · '+x['id']+(' · Weitere mögliche Quelle: '+x['reason'] if x['possible'] else '')+(' · temporär unavailable' if x['status']=='unavailable' else '')} for x in hits]
+            existing=cfg['sources'][k]['entity']
+            if existing and existing not in ENTITIES and not any(x['id']==existing for x in hits):choices.insert(1,{'value':existing,'label':'Aktuelle Quelle · Metadaten prüfen · '+existing})
+            fields[vol.Optional(k)]=selector.SelectSelector(selector.SelectSelectorConfig(options=choices,mode=selector.SelectSelectorMode.DROPDOWN,custom_value=False))
             fields[vol.Required(k+'_mode',default=cfg['sources'][k]['mode'])]=selector.SelectSelector(selector.SelectSelectorConfig(options=['entity','disabled','auto','calculated'] if spec.get('computed') else ['entity','disabled'],mode=selector.SelectSelectorMode.DROPDOWN))
-            if cfg['sources'][k]['entity']:suggested[k]=cfg['sources'][k]['entity']
+            if existing and existing not in ENTITIES:suggested[k]=existing
         return self.async_show_form(step_id='sources',data_schema=self.add_suggested_values_to_schema(vol.Schema(fields),suggested),errors=errors)
     async def async_step_parameters(self,user_input=None):
         cfg=self.draft();errors={}

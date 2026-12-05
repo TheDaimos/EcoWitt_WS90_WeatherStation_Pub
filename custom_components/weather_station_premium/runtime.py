@@ -84,6 +84,7 @@ class RuntimeData:
         if eid=='sensor.wetterstation_konfiguration':
             return self.entry.options.get('revision',0),{'config':deepcopy(self.entry.options['configuration']),'backup':deepcopy(self.entry.options.get('backup',{})),'revision':self.entry.options.get('revision',0),'request':self.request,'error':self.error,'backend':'native','backend_version':VERSION,'setup':{'ready':self.ready,'complete':bool(self.entry.data.get('setup_complete'))},'legacy':{}}
         value,attrs=self.engine.output.get(eid,(None,{}))
+        if eid=='sensor.wetterstation_wetterzustand':attrs={**attrs,'backend_version':VERSION}
         if eid=='sensor.wetterstation_konfiguration_quellen':value=self.entry.options.get('revision',0)
         return value,attrs
 
@@ -92,7 +93,10 @@ class RuntimeData:
         if type(expected) is not int or expected!=self.entry.options.get('revision',0):raise ServiceValidationError('Konflikt: Konfiguration wurde geändert. Neu laden.')
         from homeassistant.helpers import entity_registry as er
         owned={x.entity_id for x in er.async_get(self.hass).entities.values() if x.config_entry_id==self.entry.entry_id}
-        try:candidate=validate(configuration,owned)
+        try:
+            candidate=validate(configuration,owned)
+            from .discovery import validate_assignments
+            validate_assignments(self.hass,self.entry,candidate)
         except ValueError as err:raise ServiceValidationError(str(err)) from err
         old=self.entry.options['configuration'];options={**self.entry.options,'configuration':candidate,'revision':expected+1,'backup':deepcopy(old)}
         if device_id is not None:options['station_device']=device_id or None

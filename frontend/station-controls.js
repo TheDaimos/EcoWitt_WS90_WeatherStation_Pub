@@ -44,17 +44,19 @@ export function compactAstronomy(card){
 export function systemSnapshot(card){
  const attrs=card._hass?.states?.[card._config.aie?.entity||'sensor.wetterstation_wetterzustand']?.attributes||{};
  const s=eid=>card._hass?.states?.[eid]?.state;
+ const raw=attrs.heartbeat||s('sensor.wetterstation_ws90_heartbeat');const parsed=raw?new Date(raw):null;
+ const heartbeat=parsed&&Number.isFinite(parsed.getTime())?new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'medium'}).format(parsed):'unbekannt';
  const age=attrs.kommunikationsalter??s('sensor.wetterstation_aie_datenalter');
  const windows=attrs.fenster&&typeof attrs.fenster==='object'?Object.entries(attrs.fenster):[];
  return {
   communication:attrs.kommunikation||s('sensor.wetterstation_ws90_kommunikation')||'unbekannt',
-  heartbeat:attrs.heartbeat||s('sensor.wetterstation_ws90_heartbeat')||'unbekannt',
+  heartbeat,heartbeatRaw:raw||'unbekannt',
   age:age!=null&&age!==''&&Number.isFinite(Number(age))?Math.max(0,Number(age))+' s':'unbekannt',
-  quality:attrs.datenqualitaet||'unbekannt',aieVersion:attrs.version||'unbekannt',frontend:card.frontendVersion,
+  quality:attrs.datenqualitaet||'unbekannt',aieVersion:attrs.backend==='native'?'native '+attrs.backend_version+' · Referenz '+attrs.version:attrs.version||'unbekannt',frontend:card.frontendVersion,
   renderer:(({classic:'Classic Weather',livingplus:'Living+ Weather'})[card._weatherEngine]||'Living Weather')+(card._weatherChoice==='auto'?' (automatisch'+(card._autoDowngraded?', heruntergestuft':'')+')':''),
   requested:card._effectDiagnostic?.requested||'unbekannt',rendered:card._glass?.mode||'off',
   suppression:card._effectDiagnostic?.reason||'Keine',source:card._effectDiagnostic?.source||'unbekannt',animation:card._glass?.paused?'Pausiert (Vorschau)':card._weatherEngine==='classic'?'Standbild (Classic)':card._glass?.reduced?'Standbild (reduzierte Bewegung)':card._glass?.raf?'Animation aktiv':'Keine aktive Animation',
-  inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/'+(attrs.messwerte.input_expected??11)+' gültig':'siehe Messwertanalyse',
+  inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/'+(attrs.messwerte.input_expected??11)+' aktivierte Eingänge gültig (nicht alle 23 Rollen)':'siehe Messwertanalyse',
   windows:windows.length?windows.map(([k,ready])=>`${k}: ${ready?'bereit':'Aufbau / Lücke'}`).join(' · '):'unbekannt',
   light:attrs.licht||'astronomischer Fallback',skySource:card._skyEvidence?.label||'Noch nicht bewertet',skyReason:card._skyEvidence?.reason||'Noch nicht bewertet'
  };

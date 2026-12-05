@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {SOURCE_SPECS,effectiveCardConfig,CONFIG_ENTITY} from '../frontend/configuration-model.js';
+const config={schema:1,sources:Object.fromEntries(Object.keys(SOURCE_SPECS).map(k=>[k,{entity:'',mode:'disabled'}]))};
+config.sources.rain={entity:'sensor.external_rain',mode:'entity'};
+const hass={states:{[CONFIG_ENTITY]:{attributes:{backend:'native',config}}}};
+assert.equal(effectiveCardConfig({entities:{}},hass).entities.rain_total,'sensor.wetterstation_regenzaehler');
+config.sources.rain_total={entity:'sensor.external_statistics',mode:'entity'};
+assert.equal(effectiveCardConfig({entities:{}},hass).entities.rain_total,'sensor.external_statistics');
+config.sources.rain_total={entity:'',mode:'disabled'};config.sources.rain.mode='disabled';
+assert.equal(effectiveCardConfig({entities:{}},hass).entities.rain_total,'');
+console.log('PASS native automatic rain statistics and explicit external alternative; no configuration mutation');

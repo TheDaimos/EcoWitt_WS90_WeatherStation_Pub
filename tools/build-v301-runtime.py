@@ -13,7 +13,7 @@ def build():
         relative=p.relative_to(source).as_posix();raw=canonical_bytes(p);out=target/relative;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(raw)
         records[relative]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
     assert {p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_file()}==set(records),'Unexpected generated file; inspect rather than delete'
-    (target.parent/'runtime-manifest.json').write_text(json.dumps({'frontend_version':'3.0.1','meteorological_reference_version':'2.4.0','source_of_truth':'frontend/','golden_master_commit':'ba51dd16065685624babee04e18d0af2969af9d5','files':records},indent=2)+'\n')
+    (target.parent/'runtime-manifest.json').write_text(json.dumps({'frontend_version':'3.0.2','meteorological_reference_version':'2.4.0','source_of_truth':'frontend/','golden_master_commit':'ba51dd16065685624babee04e18d0af2969af9d5','files':records},indent=2)+'\n')
     print('Prepared',len(records),'runtime files; simulation/legacy YAML excluded')
 
 if __name__=='__main__':build()

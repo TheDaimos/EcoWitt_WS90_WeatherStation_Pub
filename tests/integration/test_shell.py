@@ -27,7 +27,7 @@ async def test_fresh_native_install_no_package_helpers_or_yaml(hass,hass_client)
     assert not list(config.glob('**/*pkg*.yaml')) and not (config/'packages').exists()
     if old is not None:assert (config/'configuration.yaml').read_bytes()==old
     assert hass.states.get('sensor.wetterstation_konfiguration').attributes['backend']=='native'
-    assert hass.states.get('sensor.wetterstation_wetterzustand').attributes['backend_version']=='3.0.1'
+    assert hass.states.get('sensor.wetterstation_wetterzustand').attributes['backend_version']=='3.0.2'
     assert hass.states.get('sensor.wetterstation_regenzaehler').attributes['state_class']=='total_increasing'
     assert not any(e.endswith('_2') for e in rt.registered)
     client=await hass_client()
@@ -38,7 +38,8 @@ async def test_fresh_native_install_no_package_helpers_or_yaml(hass,hass_client)
 async def test_shared_writer_revision_backup_source_change_and_persistence(hass):
     entry=await create(hass);rt=entry.runtime_data;cfg=deepcopy(entry.options['configuration'])
     cfg['sources']['temperature']={'entity':'sensor.synthetic_temperature','mode':'entity'}
-    hass.states.async_set('sensor.synthetic_temperature','68',{'unit_of_measurement':'°F'})
+    er.async_get(hass).async_get_or_create('sensor','synthetic','temperature',suggested_object_id='synthetic_temperature',original_name='Temperature')
+    hass.states.async_set('sensor.synthetic_temperature','68',{'unit_of_measurement':'°F','device_class':'temperature'})
     rt.apply(cfg,0,request='one');await hass.async_block_till_done()
     assert entry.options['revision']==1 and entry.data['setup_complete']
     assert rt.engine.output['sensor.wetterstation_aie_eingangswerte'][1]['werte']['t']==20
@@ -56,6 +57,8 @@ async def test_shared_writer_revision_backup_source_change_and_persistence(hass)
 
 async def test_native_options_manual_23_roles_without_sidebar_and_abort(hass):
     entry=await create(hass,{'show_sidebar_panel':False});assert not frontend.async_panel_exists(hass,PANEL_PATH)
+    er.async_get(hass).async_get_or_create('sensor','synthetic','manual',suggested_object_id='manual_temperature',original_name='Temperature')
+    hass.states.async_set('sensor.manual_temperature','12',{'unit_of_measurement':'°C','device_class':'temperature'})
     flow=await hass.config_entries.options.async_init(entry.entry_id)
     result=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'sources'})
     assert result['step_id']=='sources' and len(result['data_schema'].schema)==46
@@ -64,6 +67,15 @@ async def test_native_options_manual_23_roles_without_sidebar_and_abort(hass):
     result=await hass.config_entries.options.async_configure(result['flow_id'],{'confirm':True});await hass.async_block_till_done()
     assert result['type'] is FlowResultType.CREATE_ENTRY and entry.options['configuration']['sources']['temperature']['entity']=='sensor.manual_temperature'
     assert entry.options['revision']==1
+    before=deepcopy(dict(entry.options));complete=entry.data['setup_complete']
+    abandoned=await hass.config_entries.options.async_init(entry.entry_id)
+    abandoned=await hass.config_entries.options.async_configure(abandoned['flow_id'],{'next_step_id':'reinitialize'})
+    assert abandoned['step_id']=='wizard' and dict(entry.options)==before and entry.data['setup_complete']==complete
+    hass.config_entries.options.async_abort(abandoned['flow_id'])
+    flow=await hass.config_entries.options.async_init(entry.entry_id)
+    restored=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'restore'})
+    assert restored['step_id']=='summary' and dict(entry.options)==before
+    hass.config_entries.options.async_abort(restored['flow_id'])
     flow=await hass.config_entries.options.async_init(entry.entry_id)
     result=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'display'})
     result=await hass.config_entries.options.async_configure(result['flow_id'],{'show_sidebar_panel':True,'card_config':{'title':'Preserved layout','view':{'preset':'one_pager'}}})
@@ -93,6 +105,32 @@ async def test_registry_discovery_ambiguity_units_and_manual_precedence(hass,has
     assert s['rain']['source']['entity']==rain and s['rain_rate']['source']['entity']!=rain
     assert s['voltage']['source']['entity']==capacitor and s['battery']['source']['entity']==battery
     assert s['humidity']['source']['entity']==humidity and s['uv_index']['source']['entity']==uv and s['illuminance']['source']['entity']==lux
+    er.async_get(hass).async_get_or_create('sensor','synthetic','override',suggested_object_id='manual_override',original_name='Temperature')
+    hass.states.async_set('sensor.manual_override','5',{'unit_of_measurement':'°C','device_class':'temperature'})
+    # Missing BTHome state_class is a cautious alternative, not a rate or a guessed _2.
+    raw_rain=add('bthome_rain','Rain counter F582','7','mm','precipitation')
+    generic_wind=add('bthome_speed','Speed F582','1','m/s')
+    pressure=add('barometer','Pressure','1013','hPa','atmospheric_pressure')
+    dew=add('dew','Dew point','4','°C','temperature')
+    wet=add('wet','Wet bulb temperature','4','°C','temperature')
+    light_dist=add('lightning_distance','Lightning distance','4','km','distance')
+    foreign_dist=add('distance','Car distance','4','km','distance')
+    report=inspect(hass,entry,device.id)
+    ids=lambda k:{x['id'] for x in report['candidates'][k]}
+    assert pressure in ids('pressure') and t not in ids('pressure')
+    assert humidity in ids('humidity') and battery not in ids('humidity')
+    assert dew in ids('dew_point') and dew not in ids('temperature') and wet not in ids('temperature')
+    assert raw_rain in ids('rain') and raw_rain not in ids('rain_rate')
+    assert generic_wind in ids('wind_speed') and generic_wind in ids('wind_gust')
+    assert light_dist in ids('lightning_distance') and foreign_dist not in ids('lightning_distance')
+    assert not any(x['id'] in ENTITIES for hits in report['candidates'].values() for x in hits)
+    # Other-device candidates are manually accessible, never limited to selected station.
+    external=registry.async_get_or_create('sensor','synthetic','other_pressure',original_name='Barometer 2')
+    hass.states.async_set(external.entity_id,'1000',{'unit_of_measurement':'hPa','device_class':'atmospheric_pressure'})
+    assert external.entity_id in {x['id'] for x in inspect(hass,entry,device.id)['candidates']['pressure']}
+    bad=deepcopy(entry.options['configuration']);bad['sources']['pressure']={'entity':t,'mode':'entity'}
+    with pytest.raises(Exception):entry.runtime_data.apply(bad,0)
+    assert entry.options['revision']==0
     cfg=deepcopy(entry.options['configuration']);cfg['sources']['temperature']={'entity':'sensor.manual_override','mode':'entity'};entry.runtime_data.apply(cfg,0,device_id=device.id)
     assert inspect(hass,entry,device.id)['suggestions']['temperature']['source']['entity']=='sensor.manual_override'
     client=await hass_ws_client(hass);await client.send_json({'id':1,'type':'weather_station_premium/setup'})

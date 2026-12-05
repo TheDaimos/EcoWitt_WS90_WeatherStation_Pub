@@ -1,3 +1,11 @@
+# V3.0.2 DEV · 05.12.2026
+
+- Explizite sichtbare Suchauswahl statt datalist; Rollenfilter, Teilstringsuche, A–Z/numerisch, Wettergeräte/alle Geräte, externe Quellen und markierte Metadatenlücken. Eine serverseitige Kandidatenlogik für WSP und native Optionen.
+- Vierstufiger Premium-Wizard mit gruppierten Rollen, festem Header/Footer und internem Scrollen; automatische AIE-Ergebnisse und fehlende Grundlagen statt manueller interner Quellen.
+- Erneute Einrichtung, frischer Quellenentwurf und Backup über beide Zugänge; Bestätigung/Revision/Admin-Grenze erhalten. Native Regenstatistik automatisch auflösen; externe Alternative bleibt möglich.
+- Lokalzeit-Lebenszeichen/Rohzeitstempel und native Backend-/Referenzversion getrennt. AIE-Engine/Regeln, Renderer, Assets, Legacy-PKG und Instrumenten-CSS unverändert. Keine zusätzliche PKG, Abhängigkeit oder CI-Job.
+- Fokussierte HA-Core-/Browser-/DRA-Nachweise und tatsächliche Installationsvariante; reale VM109-/Android-/iPad-/Recorder-Abnahme bleibt separat.
+
 ## V3.0.1 DEV - 2026-12-05
 
 - Native Python-AIE statt PKG-Laufzeit: 32 abgeleitete Sensor-/Binary-Sensor-Verträge, vorhandene Messwert-/Attributstruktur, echte Reports, Zeitfenster, Prioritäten und Bestätigungen nach V2.4.0-Referenz. Keine Package-/Helfer-YAML-Installation.

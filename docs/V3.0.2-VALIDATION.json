@@ -1,0 +1,64 @@
+{
+  "tests": [
+    {
+      "test": "panel-chromium",
+      "passed": true,
+      "execution": "local browser / simulated HA",
+      "result": {
+        "browser": "chromium",
+        "passed": true,
+        "desktop": "1180x820",
+        "mobile": "390x844",
+        "source": "existing WSP with native configuration adapter and 4-step wizard",
+        "transport": "simulated HA; not a VM/Companion acceptance",
+        "configuration": "role/device substring selection, empty/current values, candidate changes, native confirmation; draft cancellation, explicit revision 1",
+        "admin": "actual authorization covered by focused HA Core tests, not this browser fixture",
+        "lifecycle": "sensor update retains instance, search/focus and draft",
+        "modules": 1,
+        "http_errors": 0,
+        "page_errors": 0,
+        "screenshots": 2
+      }
+    },
+    {
+      "test": "panel-webkit",
+      "passed": true,
+      "execution": "local browser / simulated HA",
+      "result": {
+        "browser": "webkit",
+        "passed": true,
+        "desktop": "1180x820",
+        "mobile": "390x844",
+        "source": "existing WSP with native configuration adapter and 4-step wizard",
+        "transport": "simulated HA; not a VM/Companion acceptance",
+        "configuration": "role/device substring selection, empty/current values, candidate changes, native confirmation; draft cancellation, explicit revision 1",
+        "admin": "actual authorization covered by focused HA Core tests, not this browser fixture",
+        "lifecycle": "sensor update retains instance, search/focus and draft",
+        "modules": 1,
+        "http_errors": 0,
+        "page_errors": 0,
+        "screenshots": 0
+      }
+    },
+    {
+      "test": "touch-manual",
+      "passed": true,
+      "execution": "local Chromium touchscreen emulation / no real Android device",
+      "result": {
+        "passed": true,
+        "scenario": "Chromium touchscreen emulation; fresh manual draft, visible source choice by tap, explicit confirmation and backup",
+        "real_Android": false,
+        "screenshots": 0
+      }
+    },
+    {
+      "test": "native-statistics-adapter",
+      "passed": true,
+      "execution": "local Node.js / real configuration-model exports",
+      "scenario": "automatic native rain statistic, explicit external alternative, disabled rain",
+      "sha256": "155564b9a06306efd3a7b065d7d25d1b36de57ba0ab12e550a53e03c709b8707"
+    }
+  ],
+  "real_V3.0.1_owner_acceptance": "Basic PKG-free operation, 32 native entities, measurements, heartbeat, temperature history and effects; not full platform/recorder acceptance",
+  "real_V3.0.2_acceptance": "open; VM109 deployment/restart and actual Android/iPad require operator approval"
+}

@@ -35,7 +35,9 @@
           "sources": "Alle Sensorzuordnungen manuell bearbeiten",
           "parameters": "AIE-Parameter, Helfer und Effekte",
           "system": "Native Systemdiagnose",
-          "display": "Sidebar und Darstellungsoptionen"
+          "display": "Sidebar und Darstellungsoptionen",
+          "reinitialize": "Quellen neu initialisieren (Entwurf)",
+          "restore": "Vorherige Konfiguration wiederherstellen (Entwurf)"
         }
       },
       "wizard": {
@@ -47,12 +49,13 @@
         "description": "Ohne Gerät vollständig manuell zuordnen. Weitere Quellen dürfen aus anderen Geräten stammen. Eindeutige Metadaten werden vorgeschlagen, gleiche Treffer bleiben mehrdeutig.",
         "data": {
           "station_device": "HA-Wetterstationsgerät (optional)",
-          "replace_assignments": "Neue Vorschläge auch für bestehende Zuordnungen als Entwurf prüfen"
+          "replace_assignments": "Neue Vorschläge auch für bestehende Zuordnungen als Entwurf prüfen",
+          "all_devices": "Alle HA-Geräte statt Wetterstationskandidaten (Liste aktualisieren)"
         }
       },
       "sources": {
         "title": "23 Sensorrollen bearbeiten",
-        "description": "Entitäten und Quellenmodi jederzeit manuell ändern. unavailable bleibt ein gültiger gespeicherter Verweis. Regenrate und Regenzähler unterscheiden; eigene abgeleitete Eingänge sind gesperrt.",
+        "description": "Alle 23 Rollen bleiben erhalten. Die alphabetischen, durchsuchbaren Kandidatenlisten stammen aus derselben Rollenprüfung wie im WSP-Zahnrad. Keine interne Ergebnisentität zuweisen. Bei Berechnet ist die externe Quelle unbenutzt. Metadaten-Lücken sind gekennzeichnet; vorhandene Zuordnungen bleiben erhalten.",
         "data": {
           "temperature": "Temperatur · HA-Entität",
           "temperature_mode": "Temperatur · Quellenmodus",
@@ -144,7 +147,8 @@
       "legacy_conflict": "Aktive Altproduzenten oder fremde Registry-Identitäten bestehen weiterhin. Kein Umschalten möglich."
     },
     "abort": {
-      "diagnostics_ready": "Native Plattformen: {registered}; bereit: {ready}; Revision: {revision}. Weitere Diagnose über Integrationsdiagnostik oder WSP-Zahnrad."
+      "diagnostics_ready": "Native Plattformen: {registered}; bereit: {ready}; Revision: {revision}. Weitere Diagnose über Integrationsdiagnostik oder WSP-Zahnrad.",
+      "no_backup": "Noch keine vorherige Konfiguration gesichert."
     }
   }
 }

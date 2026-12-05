@@ -1,3 +1,7 @@
+# V3.0.2 DEV · Einrichtung und Sensorzuordnung
+
+Native PKG-freie Integration mit vierstufigem Premium-Assistenten, rollenspezifischer Suchauswahl und sicherem Quellenentwurf. [Installation](docs/V3.0.2-INSTALLATION.md) · [Analyse-Einstieg](docs/V3.0.2-DEV-HANDOFF.md) · [Liefernachweis](docs/V3.0.2-DELIVERY.json). Im bestehenden DRA ausdrücklich DEV-Branch `feature/v1.3-premium-redesign` auswählen. Meteorologische AIE, Renderer, Originalgrafiken und Instrumente unverändert. Reale V3.0.2-Geräteabnahme separat.
+
 # V3.0.1 DEV · Native AIE und Intelligent Setup
 
 **PKG-freier nativer Erststart**, bestehende Wetterlogik und Premium-Oberfläche erhalten. Assistent, Geräte-/Sensorvorschläge und manuelle 23-Rollen-Verwaltung im WSP-Zahnrad sowie nativen Integrationsoptionen. Eine gemeinsame Konfiguration, Sidebar und Lovelace-Laufzeit. [Analyse-Einstieg](docs/V3.0.1-DEV-HANDOFF.md) · [Installation / DRA](docs/V3.0.1-INSTALLATION.md) · [Kontrollierte Legacy-Migration / Rückfall](docs/V3.0.1-MIGRATION.md) · [Bedienungsreferenz](frontend/CONFIGURATION.md) · [Native PDF-Ergänzung](docs/Configuration-Native-V3.0.1.pdf). DEV-Vorabstand: reale Geräte-/Recorder-Abnahme offen; aktive Legacy-Registry-Konflikte sperren einen ungeprüften Cutover.
