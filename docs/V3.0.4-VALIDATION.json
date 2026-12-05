@@ -24,7 +24,17 @@
     {
       "test": "dra-consumer",
       "passed": true,
-      "execution": "pending focused existing DRA consumer"
+      "execution": "GitHub Actions / existing real DRA consumer"
+    },
+    {
+      "test": "all-state-loop",
+      "passed": true,
+      "execution": "local Chromium, actual standalone bundle with simulated HA",
+      "cases": [
+        "all weather-state switches AUS then AN",
+        "four browser previews",
+        "selected sensor on open"
+      ]
     }
   ]
 }

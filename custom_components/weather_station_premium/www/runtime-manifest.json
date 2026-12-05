@@ -13,8 +13,8 @@
       "bytes": 4247
     },
     "aie.js": {
-      "sha256": "3b5eeac4aea382b7f59888906d143f2210c9e263e2a0dcce47c6b8da7785fa92",
-      "bytes": 54602
+      "sha256": "67bca4dfbe073469746e172e2cb1af99d700c3d2dd39498baa18398654a6fd9e",
+      "bytes": 54637
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -285,8 +285,8 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "sha256": "fc71e18dea8c19940a3d458a9d36d04f3a19329e57785b3067c5c0279b332e16",
-      "bytes": 43327
+      "sha256": "271a71c96630ce4aa87ddf6bc0f90d264a5c976e3200845fe22460d3aa55b510",
+      "bytes": 43622
     },
     "configuration-model.js": {
       "sha256": "76a8709a47ca010514a3e526a82c416d997005ce65e7e268b12a8f2be1e212df",
@@ -301,8 +301,8 @@
       "bytes": 7181
     },
     "menu-elegance.js": {
-      "sha256": "0533c165f52c14d096a068ff71da2c5b6963d3e4dfeff653d904c4a33d30ec6c",
-      "bytes": 15990
+      "sha256": "66129730ba95f5931662ca618529da5f385bcdf0db9215b1cf01654fa68db3cf",
+      "bytes": 17767
     },
     "moon-material.js": {
       "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8",
