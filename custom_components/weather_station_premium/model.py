@@ -11,7 +11,7 @@ SOURCES = CATALOG['source_specs']
 PARAMETERS = CATALOG['parameter_specs']
 HELPERS = CATALOG['helper_specs']
 ENTITIES = CATALOG['entities']
-HIDES = ('thunderstorm fog_possible mist_possible dew_possible wet_unknown drizzle_possible light_rain moderate_rain heavy_rain precip_recent snow_possible sleet_possible freezing_rain_possible frost hoarfrost_possible ice cold heat extreme_heat severe_frost windy stormy storm storm_gust calm night twilight sunny_possible overcast_possible partly_cloudy_possible low_sun dark').split()
+HIDES = ('sunrise_ice_possible thunderstorm fog_possible mist_possible dew_possible wet_unknown drizzle_possible light_rain moderate_rain heavy_rain precip_recent snow_possible sleet_possible freezing_rain_possible frost hoarfrost_possible ice cold heat extreme_heat severe_frost windy stormy storm storm_gust calm night twilight sunny_possible overcast_possible partly_cloudy_possible low_sun dark').split()
 UNITS = {'temp':['°C','°F'],'wind':['km/h','m/s','mph','kn','kt','knots'],'pressure':['hPa','mbar','Pa'],'pct':['%'],'rain':['mm'],'rate':['mm/h'],'lux':['lx'],'uv':[None,'','UVI','UV index','UV-Index'],'angle':['°','deg'],'radiation':['W/m²','W/m2'],'voltage':['V'],'rssi':['dBm'],'distance':['km','mi','m'],'co':['ppm'],'co2':['ppm'],'voc':['ppm','ppb'],'pm':['µg/m³','μg/m³']}
 
 def number(value):
@@ -34,6 +34,7 @@ def defaults():
 def expand_configuration(value):
     value=deepcopy(value)
     if isinstance(value,dict) and value.get('schema')==1 and isinstance(value.get('sources'),dict):
+        if isinstance(value.get('helpers'),dict):value['helpers'].setdefault('hide_sunrise_ice_possible',False)
         for key,spec in SOURCES.items():
             if spec.get('optional_group'):value['sources'].setdefault(key,{'entity':'','mode':'disabled'})
     return value
@@ -49,7 +50,7 @@ def validate(value, own_entities=()):
     if size>24000 or set(value)-{'schema','sources','parameters','helpers','lightning','effects'}:
         raise ValueError('Unbekannter Abschnitt oder Konfiguration zu groß.')
     if set(value['sources'])!=set(SOURCES):
-        raise ValueError('Alle 31 Quellrollen müssen vorhanden sein.')
+        raise ValueError('Alle definierten Quellrollen müssen vorhanden sein.')
     owned=set(ENTITIES)|set(own_entities)
     for role,source in value['sources'].items():
         modes={'entity','disabled','auto','calculated'} if SOURCES[role].get('computed') else {'entity','disabled'}

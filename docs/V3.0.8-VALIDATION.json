@@ -1,0 +1,825 @@
+{
+  "tests": [
+    {
+      "test": "interaction",
+      "passed": true,
+      "execution": "actual installed ESM runtime / existing simulated HA over HTTP; focused affected groups after fixes",
+      "groups": [
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D01",
+              "passed": true
+            },
+            {
+              "case": "D02",
+              "passed": true
+            },
+            {
+              "case": "D03",
+              "passed": true
+            },
+            {
+              "case": "D04",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C01",
+              "passed": true
+            },
+            {
+              "case": "C02",
+              "passed": true
+            },
+            {
+              "case": "C03",
+              "passed": true
+            },
+            {
+              "case": "C04",
+              "passed": true
+            },
+            {
+              "case": "C05",
+              "passed": true
+            },
+            {
+              "case": "C06",
+              "passed": true
+            },
+            {
+              "case": "C07",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V01",
+              "passed": true
+            },
+            {
+              "case": "V02",
+              "passed": true
+            },
+            {
+              "case": "V08",
+              "passed": true
+            },
+            {
+              "case": "V07",
+              "passed": true
+            },
+            {
+              "case": "V03",
+              "passed": true
+            },
+            {
+              "case": "V04",
+              "passed": true
+            },
+            {
+              "case": "V05",
+              "passed": true
+            },
+            {
+              "case": "V06",
+              "passed": true
+            },
+            {
+              "case": "V09",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "L01",
+              "passed": true
+            },
+            {
+              "case": "L02",
+              "passed": true
+            },
+            {
+              "case": "L03",
+              "passed": true
+            },
+            {
+              "case": "L04",
+              "passed": true
+            },
+            {
+              "case": "L05",
+              "passed": true
+            },
+            {
+              "case": "L06",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D04-registered-class",
+              "passed": true
+            },
+            {
+              "case": "C05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V01-wizard-immediate",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C05-migration-and-key-stability",
+              "passed": true
+            },
+            {
+              "case": "V05-new-role-default",
+              "passed": true
+            },
+            {
+              "case": "V09-default-gates",
+              "passed": true
+            },
+            {
+              "case": "responsive-sections-card",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V08-independent-history-periods",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        }
+      ]
+    },
+    {
+      "test": "webkit",
+      "passed": true,
+      "execution": "actual installed ESM runtime / existing simulated HA over HTTP; focused affected groups after fixes",
+      "groups": [
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D01",
+              "passed": true
+            },
+            {
+              "case": "D02",
+              "passed": true
+            },
+            {
+              "case": "D03",
+              "passed": true
+            },
+            {
+              "case": "D04",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C01",
+              "passed": true
+            },
+            {
+              "case": "C02",
+              "passed": true
+            },
+            {
+              "case": "C03",
+              "passed": true
+            },
+            {
+              "case": "C04",
+              "passed": true
+            },
+            {
+              "case": "C05",
+              "passed": true
+            },
+            {
+              "case": "C06",
+              "passed": true
+            },
+            {
+              "case": "C07",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V01",
+              "passed": true
+            },
+            {
+              "case": "V02",
+              "passed": true
+            },
+            {
+              "case": "V08",
+              "passed": true
+            },
+            {
+              "case": "V07",
+              "passed": true
+            },
+            {
+              "case": "V03",
+              "passed": true
+            },
+            {
+              "case": "V04",
+              "passed": true
+            },
+            {
+              "case": "V05",
+              "passed": true
+            },
+            {
+              "case": "V06",
+              "passed": true
+            },
+            {
+              "case": "V09",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "L01",
+              "passed": true
+            },
+            {
+              "case": "L02",
+              "passed": true
+            },
+            {
+              "case": "L03",
+              "passed": true
+            },
+            {
+              "case": "L04",
+              "passed": true
+            },
+            {
+              "case": "L05",
+              "passed": true
+            },
+            {
+              "case": "L06",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D04-registered-class",
+              "passed": true
+            },
+            {
+              "case": "C05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V01-wizard-immediate",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C05-migration-and-key-stability",
+              "passed": true
+            },
+            {
+              "case": "V05-new-role-default",
+              "passed": true
+            },
+            {
+              "case": "V09-default-gates",
+              "passed": true
+            },
+            {
+              "case": "responsive-sections-card",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V08-independent-history-periods",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        }
+      ]
+    },
+    {
+      "test": "aie",
+      "passed": true,
+      "real_HA": false,
+      "results": [
+        {
+          "case": "A01",
+          "passed": true
+        },
+        {
+          "case": "A02",
+          "passed": true
+        },
+        {
+          "case": "A03",
+          "passed": true
+        },
+        {
+          "case": "A04",
+          "passed": true
+        },
+        {
+          "case": "A05",
+          "passed": true
+        },
+        {
+          "case": "A05-warm-air-measured-cold-road",
+          "passed": true
+        },
+        {
+          "case": "A06",
+          "passed": true
+        },
+        {
+          "case": "A07",
+          "passed": true
+        },
+        {
+          "case": "A08",
+          "passed": true
+        },
+        {
+          "case": "A09",
+          "passed": true
+        },
+        {
+          "case": "A10",
+          "passed": true
+        },
+        {
+          "case": "A13",
+          "passed": true
+        },
+        {
+          "case": "A14",
+          "passed": true
+        },
+        {
+          "case": "A11",
+          "passed": true
+        },
+        {
+          "case": "A12",
+          "passed": true
+        },
+        {
+          "case": "A16",
+          "passed": true
+        },
+        {
+          "case": "A17",
+          "passed": true
+        },
+        {
+          "case": "fresh-sunrise-required",
+          "passed": true
+        },
+        {
+          "case": "outside-window",
+          "passed": true
+        },
+        {
+          "case": "cold-surface-negative-evidence",
+          "passed": true
+        },
+        {
+          "case": "offline",
+          "passed": true
+        },
+        {
+          "case": "migration-and-backup",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test": "graphics",
+      "passed": true,
+      "results": [
+        {
+          "case": "G01",
+          "passed": true
+        },
+        {
+          "case": "G02",
+          "passed": true
+        },
+        {
+          "case": "G03",
+          "passed": true
+        },
+        {
+          "case": "G04",
+          "passed": true
+        },
+        {
+          "case": "G05",
+          "passed": true
+        },
+        {
+          "case": "G06",
+          "passed": true
+        },
+        {
+          "case": "G07",
+          "passed": true
+        },
+        {
+          "case": "G08",
+          "passed": true
+        },
+        {
+          "case": "G09",
+          "passed": true
+        },
+        {
+          "case": "G10",
+          "passed": true
+        },
+        {
+          "case": "G11",
+          "passed": true
+        },
+        {
+          "case": "G12",
+          "passed": true
+        }
+      ],
+      "visual_inspection": "three actual contact sheets; no imaginary native detail in upscales"
+    },
+    {
+      "test": "writer",
+      "passed": true,
+      "execution": "actual unchanged RuntimeData.apply + actual model/discovery, synthetic HA registry/entry shim",
+      "cases": [
+        "single revision and real prior backup",
+        "station_device and setup_complete retained",
+        "stale revision cannot duplicate or overwrite",
+        "invalid external mapping rejected atomically"
+      ],
+      "real_HA_Core": false
+    },
+    {
+      "test": "icons-chromium",
+      "passed": true,
+      "browser": "chromium",
+      "results": [
+        {
+          "case": "I01",
+          "passed": true
+        },
+        {
+          "case": "I02",
+          "passed": true
+        },
+        {
+          "case": "I05",
+          "passed": true
+        },
+        {
+          "case": "I04",
+          "passed": true
+        },
+        {
+          "case": "I05-reopen",
+          "passed": true
+        },
+        {
+          "case": "I03",
+          "passed": true
+        },
+        {
+          "case": "I06",
+          "passed": true
+        },
+        {
+          "case": "I07",
+          "passed": true
+        },
+        {
+          "case": "I08",
+          "passed": true
+        },
+        {
+          "case": "I09",
+          "passed": true
+        },
+        {
+          "case": "I10",
+          "passed": true
+        },
+        {
+          "case": "I11",
+          "passed": true
+        },
+        {
+          "case": "I12",
+          "passed": true
+        },
+        {
+          "case": "I13",
+          "passed": true
+        },
+        {
+          "case": "I14",
+          "passed": true
+        },
+        {
+          "case": "I15",
+          "passed": true
+        },
+        {
+          "case": "A15",
+          "passed": true
+        },
+        {
+          "case": "responsive-320",
+          "passed": true
+        },
+        {
+          "case": "responsive-360",
+          "passed": true
+        },
+        {
+          "case": "responsive-390",
+          "passed": true
+        },
+        {
+          "case": "responsive-480",
+          "passed": true
+        },
+        {
+          "case": "responsive-768",
+          "passed": true
+        },
+        {
+          "case": "responsive-900",
+          "passed": true
+        },
+        {
+          "case": "responsive-1024",
+          "passed": true
+        },
+        {
+          "case": "responsive-1440",
+          "passed": true
+        }
+      ],
+      "real_device": false
+    },
+    {
+      "test": "icons-webkit",
+      "passed": true,
+      "browser": "webkit",
+      "results": [
+        {
+          "case": "I01",
+          "passed": true
+        },
+        {
+          "case": "I02",
+          "passed": true
+        },
+        {
+          "case": "I05",
+          "passed": true
+        },
+        {
+          "case": "I04",
+          "passed": true
+        },
+        {
+          "case": "I05-reopen",
+          "passed": true
+        },
+        {
+          "case": "I03",
+          "passed": true
+        },
+        {
+          "case": "I06",
+          "passed": true
+        },
+        {
+          "case": "I07",
+          "passed": true
+        },
+        {
+          "case": "I08",
+          "passed": true
+        },
+        {
+          "case": "I09",
+          "passed": true
+        },
+        {
+          "case": "I10",
+          "passed": true
+        },
+        {
+          "case": "I11",
+          "passed": true
+        },
+        {
+          "case": "I12",
+          "passed": true
+        },
+        {
+          "case": "I13",
+          "passed": true
+        },
+        {
+          "case": "I14",
+          "passed": true
+        },
+        {
+          "case": "I15",
+          "passed": true
+        },
+        {
+          "case": "A15",
+          "passed": true
+        },
+        {
+          "case": "responsive-320",
+          "passed": true
+        },
+        {
+          "case": "responsive-360",
+          "passed": true
+        },
+        {
+          "case": "responsive-390",
+          "passed": true
+        },
+        {
+          "case": "responsive-480",
+          "passed": true
+        },
+        {
+          "case": "responsive-768",
+          "passed": true
+        },
+        {
+          "case": "responsive-900",
+          "passed": true
+        },
+        {
+          "case": "responsive-1024",
+          "passed": true
+        },
+        {
+          "case": "responsive-1440",
+          "passed": true
+        }
+      ],
+      "real_device": false
+    },
+    {
+      "test": "dra-consumer",
+      "passed": false,
+      "execution": "pending existing isolated Linux delivery job"
+    }
+  ],
+  "required_cases": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09"
+  ],
+  "real_device_acceptance": "open",
+  "screenshots": 7,
+  "graphics_contact_sheets": 3,
+  "delivery_status": "incomplete: awaiting two original sunrise ice graphics; DRA and artifact verification not executed yet"
+}

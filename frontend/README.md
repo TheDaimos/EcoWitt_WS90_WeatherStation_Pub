@@ -1,4 +1,6 @@
-# Weather Station Premium · V3.0.7 DEV
+V3.0.8: zusätzliche transparente 1024px-Wettergrafiken; lokale Icon-Präferenzen und native optionale Oberflächenquellen. Details in ../docs/V3.0.8-DEV-PROGRESS.md.
+
+# Weather Station Premium · V3.0.8 DEV
 
 Aktuelle native Installation: [Installationsanleitung](../docs/V3.0.7-INSTALLATION.md), [Migration](../docs/V3.0.7-MIGRATION.md), [Analyse-Einstieg und Liefernachweis](../docs/V3.0.7-DEV-HANDOFF.md). Kein separates PKG nötig. Die lokale Augen-Präferenz wirkt sofort an allen drei Sensor-Bedienorten, lässt Quellen und Fachverarbeitung aktiv und respektiert ausdrücklich deaktivierte Module/Diagnostik. Pro Karte/HA-Benutzer im Browser; keine Cloud-/Gerätesynchronisation. Standard sichtbar, Rollen ohne eigene Anzeige sind gekennzeichnet. Ältere Hinweise darunter bleiben historische Referenz.
 

@@ -1,3 +1,7 @@
+# V3.0.8 DEV
+
+Zusätzliche Wettergrafiken mit erhaltenen Originalen und Import-/Qualitätsnachweisen. Iconfilter Alle/gruppiert/einzeln; aktuelle Vorschau, System/manuell/stabile Rubrik-Automatik, lokaler Sicherungsexport/-import. Native additive sunrise_ice_possible-Risikoerkennung mit Frische, Feuchte-/Auskühlungsnachweisen und Hysterese; zwei optionale Oberflächenrollen. Bestehende 31 Rollen, 32 interne Entitäten und Premium-Stationsoptik erhalten. Reale Betreiberabnahme offen.
+
 # V3.0.7 DEV · Hardwarediagnostik & Sensor Visibility
 
 Aktive Hardwaremeter bei fehlendem Diagnoseflag wieder sichtbar, explizites false bleibt aus. Kategorieentscheidungen synchron und mit Laufzeit-Fallback speichern; vorhandene Präferenzen migrieren. Lokales Premium-Auge an allen drei Bedienorten mit unabhängigen Rollenpräferenzen. Abschnitt 5.1: Name/Aktionen oben, vollständige Entity-ID darunter ohne Aktionsspalte. Originale GewitterRadar-Augen unverändert, freigegebene rote Zustandsmarkierung als CSS-Overlay. Minimal erforderliche Anzeigefilter für Kombiinstrumente/Serien, ohne Quellen-, AIE-, Historien- oder Rendereränderung. [Analyse-Einstieg](docs/V3.0.7-DEV-HANDOFF.md).

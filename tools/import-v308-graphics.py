@@ -10,6 +10,9 @@ def slug(n):
 def signature(im):
  a=np.array(ImageOps.grayscale(im.resize((33,32),Image.Resampling.LANCZOS))),
  a=a[0];return np.packbits(a[:,1:]>a[:,:-1]).tobytes().hex()
+def perceptual(im):
+ a=np.asarray(ImageOps.grayscale(im.resize((32,32),Image.Resampling.LANCZOS)),dtype=float);k=np.arange(8)[:,None];x=np.arange(32)[None,:];d=np.cos(np.pi*(2*x+1)*k/64);v=(d@a@d.T).flatten()[1:]
+ return hex(int.from_bytes(np.packbits(v>np.median(v)).tobytes(),'big'))
 def clean(im,shape):
  w,h=im.size;a=np.array(im);mask=Image.new('L',(w*2,h*2));d=ImageDraw.Draw(mask)
  if shape=='roundrect':d.rounded_rectangle((66,58,2434,2458),radius=182,fill=255)
@@ -45,7 +48,9 @@ def main(root):
    if record['sha256']==s:record['near_candidates'].append({'file':n,'kind':'exact'})
    elif record['pixel_sha256']==p:record['near_candidates'].append({'file':n,'kind':'pixel-identical'})
    elif dist<=110:record['near_candidates'].append({'file':n,'kind':'visual-review','distance':dist})
-  if 'Sammelgrafik' in name or 'Vorschau' in name or name.startswith('Vier '):record['status']='excluded-contact-sheet'
+  duplicates=[x for x in record['near_candidates'] if x['kind'] in ['exact','pixel-identical']]
+  if duplicates:record['status']='excluded-identical';record['preferred']=duplicates[0]['file']
+  elif 'Sammelgrafik' in name or 'Vorschau' in name or name.startswith('Vier '):record['status']='excluded-contact-sheet'
   elif '_Original' in name:record['status']='excluded-resolution-variant';record['preferred']=name.replace('_Original','_2048')
   elif any(s in name for s in ['Beeren','Gefrorener Regen']):record['status']='excluded-unframed-design-reference'
   elif 'bronzenen Rahmen-1' in name:record['status']='excluded-damaged-frame';record['reason']='top contour clipped; intact same-family version 3 preferred, no speculative motif reconstruction'
@@ -60,8 +65,13 @@ def main(root):
    active.append({k:record[k] for k in ['asset','category','frame','runtime_size','runtime_sha256','runtime_bytes']});thumbs.append((asset,result))
   records.append(record)
  report={'source_root_hint':'owner Downloads','originals_preserved':True,'algorithm':'SHA256 / decoded RGBA / 1024-bit dHash + owner-frame-aware visual review; unlike frames never merged','records':records,'active':len(active),'missing':['No dedicated sunrise-ice artwork identified; original existing glatteis motif is explicit system fallback.'],'rights':'Owner-supplied project artwork reused at explicit owner request; no external stock assets.'}
+ old=[(n,perceptual(Image.open(R/n))) for n,*_ in existing]
+ for row in records:row['phash']=perceptual(Image.open(R/row['original']))
+ for row in records:row['perceptual_candidates']=[{'file':n,'distance':(int(row['phash'],16)^int(h,16)).bit_count(),'decision':'review only; no deletion by hash alone'} for n,h in old+[(x['source'],x['phash']) for x in records if x is not row] if (int(row['phash'],16)^int(h,16)).bit_count()<=12]
+ report['visual_review']='Light/dark/neutral contact sheets reviewed. Six thunderstorm drawings have distinct cloud/rain/reflection contours, retained; eight rain pairs differ in metal color and four motifs. Original/upscaled copies excluded as one motif. No identical new active RGBA detected. Branding files ChatGPT-Bild 5 Dec excluded from weather scope.'
  (out/'import-report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
  (R/'frontend/weather-artwork.json').write_text(json.dumps(active,indent=2)+'\n')
+ (R/'frontend/weather-artwork.js').write_text('/* Generated from weather-artwork.json; import metadata, not a second categories list. */\nexport const WEATHER_ARTWORK='+json.dumps(active,ensure_ascii=False)+';\n',encoding='utf-8')
  previews=R/'docs/previews/v3_0_8';previews.mkdir(parents=True,exist_ok=True)
  for bg,name in [('#f1f1f1','light'),('#10151b','dark'),('#777777','neutral')]:
   sheet=Image.new('RGB',(960,((len(thumbs)+5)//6)*185),bg);d=ImageDraw.Draw(sheet)

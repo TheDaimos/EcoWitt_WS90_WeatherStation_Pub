@@ -3,10 +3,11 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import datetime,timezone
 import math
+from .sunrise_ice import assess
 from .model import SOURCES,ENTITIES,PARAMETERS,UNITS,converted,numeric,number
 
 MAP={'t':'temperature','rh':'humidity','d':'dew_point','w':'wind_speed','g':'wind_gust','r':'rain','lx':'illuminance','p':'pressure','uv':'uv_index','wet':'rain_detected'}
-IMMEDIATE=set('unavailable unknown disabled thunderstorm freezing_rain_possible heavy_rain storm storm_gust stormy ice severe_frost extreme_heat light_rain moderate_rain drizzle_possible precip_recent snow_possible sleet_possible fog_possible dark'.split())
+IMMEDIATE=set('sunrise_ice_possible unavailable unknown disabled thunderstorm freezing_rain_possible heavy_rain storm storm_gust stormy ice severe_frost extreme_heat light_rain moderate_rain drizzle_possible precip_recent snow_possible sleet_possible fog_possible dark'.split())
 PROFILES={'rh':[97,95,93],'td':[.7,1,1.5],'wind':[3,5,8],'hold':[20,10,5],'light_low':[.2,.25,.3],'light_high':[.8,.65,.55],'ice':[1,2,3]}
 
 def stamp(state,field,default=0):
@@ -23,7 +24,9 @@ class Engine:
 
     def reconfigure(self,configuration):
         if self.weather_sources(self.config['sources'])!=self.weather_sources(configuration['sources']):
-            self.memory.pop('short',None);self.memory.pop('pressure',None)
+            self.memory.pop('short',None);self.memory.pop('pressure',None);self.memory.pop('sunrise_context',None);self.memory.pop('sunrise_hold',None)
+        if any(self.config['sources'].get(k)!=configuration['sources'].get(k) for k in ['surface_temperature','surface_moisture']):
+            self.memory.pop('sunrise_context',None);self.memory.pop('sunrise_hold',None)
         self.config=deepcopy(configuration)
 
     def persist(self):return deepcopy(self.memory)
@@ -102,7 +105,7 @@ class Engine:
         f['rain_observed']=seen and at is not None and 0<=now-at<=100
         return f
 
-    def step(self,states,now,*,sample=False,pressure=False):
+    def step(self,states,now,*,sample=False,pressure=False,sunrise=None):
         self.next_due=None;c=self.config;src=c['sources'];h=c['helpers'];p={};profile=h.get('sensitivity','Normal');index=0 if profile=='Gering' else 2 if profile=='Hoch' else 1
         for k,spec in PARAMETERS.items():p[k]=c['parameters'].get(k,PROFILES[k][index] if k in PROFILES else spec['default'])
         p.update(light_high=max(p['light_high'],p['light_low']+.1),rain_high=max(p['rain_high'],p['rain_mod']+.5),dark_exit=max(p['dark_exit'],p['dark_enter']+5))
@@ -162,6 +165,11 @@ class Engine:
         add('thunderstorm',lightning['active']);add('freezing_rain_possible',raining and t is not None and -2<=t<=1 and wet==1)
         add('heavy_rain',rate is not None and raining and rate>=p['rain_high']);add('storm',w is not None and w>=75)
         add('storm_gust',g is not None and g>=75 or f['gust_now'] is not None and f['gust_now']>=75);add('ice',ice_valid and ice)
+        sunrise_context=assess(c,states,f,now,sunrise,self.memory.setdefault('sunrise_context',{}),online)
+        if sunrise_context['hard_clear']:self.memory['sunrise_hold']={'value':False};sunrise_risk=False
+        else:sunrise_risk=self.hold('sunrise_hold',sunrise_context['raw'],now,180,300)
+        sunrise_context['active']=sunrise_risk;f['sunrise_ice']=sunrise_context
+        add('sunrise_ice_possible',sunrise_risk)
         if raining:
             add('snow_possible',tw is not None and t is not None and tw<=0 and t<=2)
             add('sleet_possible',tw is not None and t is not None and 0<tw<=2 and t<=4)
@@ -205,6 +213,7 @@ class Engine:
             s=src[role];obj=states.get(s['entity']);raw=obj.state if obj else 'unknown';mode=s['mode'];val=v[key]
             status[role]='disabled' if mode=='disabled' else 'computed' if mode in ['auto','calculated'] and val is not None and (mode=='calculated' or raw in ['unknown','unavailable','none','None','']) else 'unconfigured' if not s['entity'] else 'unavailable' if raw in ['unknown','unavailable','none','None',''] else 'unit' if SOURCES[role]['kind'] in ['temp','pct','wind','rain','lux','pressure','uv'] and obj.attributes.get('unit_of_measurement') not in UNITS[SOURCES[role]['kind']] else 'ready' if val is not None else 'invalid'
         missing=[label for label,keys in {'Temperatur / Frost / Hitze':['temperature'],'Nebel / Dunst':['humidity','dew_delta','wind10'],'Niederschlagsfenster':['rain5'],'Windmittel':['wind10'],'Lichtindex':['light15','sun_elevation'],'Lokale Dunkelheit':['lux','sun_elevation','uv']}.items() if any(f.get(k) is None for k in keys)]
+        if not sunrise_context['usable']:missing.append('Blitzeis bei Sonnenaufgang (Zeit-/Temperatur-/Windgrundlage fehlt)')
         if not c['lightning']['enabled']:missing.append('Gewitter (deaktiviert oder nicht eingerichtet)')
         heartbeat=datetime.fromtimestamp(reported,timezone.utc).isoformat() if reported else None
         out={}
@@ -225,5 +234,5 @@ class Engine:
         put('nebelverdacht',fog if fog_valid else None);put('niederschlag_aktiv',bool(raining) if rain is not None or f['rain_observed'] else None)
         put('frostpotenzial',t<=3 if t is not None else None);put('glatteispotenzial',bool(ice) if ice_valid else None);put('lokale_dunkelheit',dark if online else None)
         put('aie_bewertung','pausiert' if h.get('pause') else 'aktiv',{'zustaende':cs});put('aie_bestaetigung',confirmed[0] if confirmed else 'unknown',{'seit':since,'zustaende':confirmed})
-        put('wetterzustand',confirmed[0] if confirmed else 'unknown',{'nebenzustaende':confirmed[1:],'datenqualitaet':quality,'nebel':fog_level,'kondensation':dew_level,'messwerte':f,'parameter':p,'blitzaktivitaet':lightning,'quellenstatus':status,'nicht_bewertbar':missing,'version':'2.4.0','backend':'native','backend_version':'3.0.1','kommunikation':communication,'heartbeat':heartbeat or 'unknown','kommunikationsalter':age,'licht':'dark' if dark and online else 'night' if sun is not None and sun<-6 else 'twilight' if sun is not None and sun<0 else 'daylight','fenster':{k:f.get(k) is not None for k in ['rain5','rain15','wind10','light15','temp60','pressure180']}})
+        put('wetterzustand',confirmed[0] if confirmed else 'unknown',{'nebenzustaende':confirmed[1:],'datenqualitaet':quality,'nebel':fog_level,'kondensation':dew_level,'messwerte':f,'parameter':p,'blitzaktivitaet':lightning,'quellenstatus':status,'nicht_bewertbar':missing,'version':'2.4.0','backend':'native','backend_version':'3.0.8','sunrise_context_version':'3.0.8','kommunikation':communication,'heartbeat':heartbeat or 'unknown','kommunikationsalter':age,'licht':'dark' if dark and online else 'night' if sun is not None and sun<-6 else 'twilight' if sun is not None and sun<0 else 'daylight','fenster':{k:f.get(k) is not None for k in ['rain5','rain15','wind10','light15','temp60','pressure180']}})
         self.output=out;self.startup=False;return out

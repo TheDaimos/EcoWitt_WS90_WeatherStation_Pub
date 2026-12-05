@@ -1,6 +1,7 @@
 {
-  "frontend_version": "3.0.7",
+  "frontend_version": "3.0.8",
   "meteorological_reference_version": "2.4.0",
+  "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
   "golden_master_commit": "ba51dd16065685624babee04e18d0af2969af9d5",
   "files": {
@@ -13,8 +14,8 @@
       "bytes": 4247
     },
     "aie.js": {
-      "sha256": "89a1c2c172836366995e85f8151acd252639bca52a3b1dd63d01cb1ea2923a6b",
-      "bytes": 54732
+      "sha256": "b89fe4360c6ea6e22dde6183399e4220c2004f101588826d80e044397c0c3ac8",
+      "bytes": 53125
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -168,6 +169,74 @@
       "sha256": "47bafb4e6a0a9f7081508170bb4f8d909d4f9069e01927a3be6e645c410d0cf4",
       "bytes": 82700
     },
+    "assets/aie-v308-01-platin-silber-berglandschaft-2048.webp": {
+      "sha256": "ce24cbd19b9daf05550e4da1f385ea5aa40c969ed888dd0afd345d30d9fef020",
+      "bytes": 250162
+    },
+    "assets/aie-v308-02-platin-silber-regennasse-blaetter-2048.webp": {
+      "sha256": "4dfb64c8ca7d6c688267345ebe1ce138350ef161aac473275d22d7ae00d92df7",
+      "bytes": 234946
+    },
+    "assets/aie-v308-03-platin-silber-aufspritzendes-regenwasser-2048.webp": {
+      "sha256": "d3f44f6bdbff3b21969bc66120f7fb3b1beb90b8b0eed8a0e11ea596b3708565",
+      "bytes": 268112
+    },
+    "assets/aie-v308-04-platin-silber-hausdach-2048.webp": {
+      "sha256": "5c93e664bf3c60ec7f801465b04f821380cd4be504105cc55720a3969d382c60",
+      "bytes": 268806
+    },
+    "assets/aie-v308-05-bronze-gold-berglandschaft-2048.webp": {
+      "sha256": "5211eaf0e8b9efd86e685e22cc44a378c71db3aa980d36eb85d78536c8f34b1d",
+      "bytes": 248504
+    },
+    "assets/aie-v308-06-bronze-gold-regennasse-blaetter-2048.webp": {
+      "sha256": "5ed615c50ac89f8e3f89cb5badb1d3f17b5f828e78ab1511460020a32a1f885d",
+      "bytes": 235820
+    },
+    "assets/aie-v308-07-bronze-gold-aufspritzendes-regenwasser-2048.webp": {
+      "sha256": "66311984856320a9b0f09c1b95ef1fdef7bfbcdb29c7960c42775c870a620bfe",
+      "bytes": 273608
+    },
+    "assets/aie-v308-08-bronze-gold-hausdach-2048.webp": {
+      "sha256": "27a5fe20d2d2464d82cf962f4af2770247d15c67426732761d8c03dd889bd25d",
+      "bytes": 274214
+    },
+    "assets/aie-v308-eisglasiertes-geast-im-bronzekreis-1.webp": {
+      "sha256": "739ae382a11f11065c79db354b6bf353fdd59d60c7252219962556a02d514882",
+      "bytes": 310686
+    },
+    "assets/aie-v308-eisregen-im-bronzenen-rahmen-3.webp": {
+      "sha256": "df56b36f19f92a75cf8b0c9ac9342c6f9a1d5d3f0baf7bb76959caf83f7c5052",
+      "bytes": 316992
+    },
+    "assets/aie-v308-eisregen-im-silbernen-rahmen-2.webp": {
+      "sha256": "4c21a47b88e496c8219699358fcb2ac822b47eb200aefc3c2e184eb94897d389",
+      "bytes": 370368
+    },
+    "assets/aie-v308-glanzendes-gewitter-wettermedaillon-1.webp": {
+      "sha256": "2543e3f840f9c00c55c4738983c86abdf528242d115d056a838a5dee9bbd1a35",
+      "bytes": 356176
+    },
+    "assets/aie-v308-goldener-sturmregen-im-kreis-5.webp": {
+      "sha256": "59ee1ca997c93424583669dfb035f5578a9be93db21f36ced5004bea1d560a44",
+      "bytes": 338472
+    },
+    "assets/aie-v308-goldener-sturmregen-mit-wasserreflexionen-6.webp": {
+      "sha256": "c3f5e993e3d0cd187f26f825e578ab1d83f8df39d083012581733aed27debd02",
+      "bytes": 367648
+    },
+    "assets/aie-v308-polierter-silberrahmen-mit-gewitterwolken-3.webp": {
+      "sha256": "d4b0cd503a77f0041f01b747a395a690278cf684f1ac3544f56492ca018c7885",
+      "bytes": 313060
+    },
+    "assets/aie-v308-silberner-rahmen-mit-gewitterlandschaft-4.webp": {
+      "sha256": "150986bc791ecf192c74239b19091b5a66c397adda16fdab40cdfd2f8b782c96",
+      "bytes": 342312
+    },
+    "assets/aie-v308-sturmischer-regen-uber-spiegelndem-wasser-2.webp": {
+      "sha256": "d33e947068ad4edb5a6042b299443157157b8c2dee450dc0447afbcbf3b0412a",
+      "bytes": 341800
+    },
     "assets/close-premium.webp": {
       "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6",
       "bytes": 162246
@@ -293,12 +362,12 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "sha256": "c11eb780fb05c7d1a521b2c28e2723953aa65354b0c4bc6e3b1a642e30680f1f",
-      "bytes": 48688
+      "sha256": "576ebbcf14cf64cf176bb4bafdd429ba72ec80222e69691c5a2c119b9dd47046",
+      "bytes": 48769
     },
     "configuration-model.js": {
-      "sha256": "76a8709a47ca010514a3e526a82c416d997005ce65e7e268b12a8f2be1e212df",
-      "bytes": 22675
+      "sha256": "00077b304130125535e8d59b02a932fa8fe148d3303d2e81e94595da48f0aa92",
+      "bytes": 23317
     },
     "diagnostics.js": {
       "sha256": "c0020e9adeb605ce308c72eb4d6e97d75e064e3f7315984145b19a44acb1a609",
@@ -308,12 +377,16 @@
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
       "bytes": 7181
     },
+    "icon-library.js": {
+      "sha256": "02ae15ef618e2862f5333e55b0fb0b342f7d1f4ec8efa674aa03288e7cf743f9",
+      "bytes": 9965
+    },
     "lunar-refinement.js": {
       "sha256": "665db4d704acdaa47bf73aff4d1b723c157b462f109ab617a306c7a8b99c5a6e",
       "bytes": 2648
     },
     "menu-elegance.js": {
-      "sha256": "3175f27a7022db80612654bf28e0fc331e211151af54df56e6d4e0ff88cf517b",
+      "sha256": "d57e317512426473cc9e61e1e7a878bfe8a0e89c873d1f8dcbedf518c3999fb3",
       "bytes": 22431
     },
     "moon-material.js": {
@@ -333,11 +406,11 @@
       "bytes": 2285
     },
     "sensor-ui.js": {
-      "sha256": "31f25cfba8b68b2c6f642b8c0e88f473947a0b61b70dba4dbf85190221e438e5",
+      "sha256": "5191358703de52b1957945b565b923ee3ed6df5e5157bf95f6fe87b10fde596a",
       "bytes": 4900
     },
     "sensor-visibility.js": {
-      "sha256": "4fad7f0cd5622c2c9c7502552dff510953dcded83c9dd791ae89f0add022969f",
+      "sha256": "c5672869922bb8ce1bb20fdc0bd0a00205aa01a252ff7d233684beac6351d2f1",
       "bytes": 12416
     },
     "sky-evidence.js": {
@@ -352,6 +425,18 @@
       "sha256": "ff45e9545ee58d281e0943c7227134436f9ae6fc5d60c7ab38267f4ef90e79e8",
       "bytes": 43790
     },
+    "weather-artwork.js": {
+      "sha256": "17c1fd7a63af8e38cf713d56ad6a3c5a7a7c7773a10b16c1486e5f4aeeeae23d",
+      "bytes": 4362
+    },
+    "weather-artwork.json": {
+      "sha256": "1ff718552b9585a90d43449c2ab17b56a428b90d780e8257885ff3ebb6180fa4",
+      "bytes": 5060
+    },
+    "weather-catalog.js": {
+      "sha256": "73218cc697f83ceaf831295264777f5db404e99a4d14c3d6fe918e666cadcea9",
+      "bytes": 2651
+    },
     "weather-effects-classic.js": {
       "sha256": "39694df79a669a6f36340ee376a6f8ed1fd1bce4ffb62ab9c649129632b69b53",
       "bytes": 9412
@@ -365,8 +450,8 @@
       "bytes": 50924
     },
     "weather-station-premium.js": {
-      "sha256": "e0a056136c29ef299deb4cd29d159e24a19187fd8dac5901a86eb4e4e6bc54a1",
-      "bytes": 168119
+      "sha256": "b68adb01095cc3798deef0b9498de3e661eb5293f4c88dfabaccd34b122f48c7",
+      "bytes": 168365
     }
   }
 }

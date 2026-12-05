@@ -1,4 +1,4 @@
-# V3.0.7: zusätzliche optionale Eingänge nur in nativer Konfiguration verwalten:
+# V3.0.8: zusätzliche optionale Eingänge nur in nativer Konfiguration verwalten:
 # indoor_temperature (°C/°F), indoor_humidity (%), indoor_dew_point (gemessen, °C/°F).
 # co2 (ppm), co (ppm, kein Ersatz/keine Entwarnung für CO-Warnmelder), voc (ppm/ppb),
 # pm25 und pm10 (µg/m³). Kein VOC-Index, keine TVOC-Massenumrechnung.
@@ -6,8 +6,8 @@
 # Keine Innenraum-Berechnung, zusätzliche Stationskachel oder Gesundheits-/Lüftungslogik.
 # Sie zählen nicht zu Außenstations-Heartbeat, Messfenstern oder Datenqualitätsquote.
 # Alte 23-Rollen-Importe/Backups werden nichtdestruktiv auf 31 ergänzt; Revision bleibt.
-# V3.0.7 DEV: native Integration, keine separate PKG erforderlich.
-# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.7
+# V3.0.8 DEV: native Integration, keine separate PKG erforderlich.
+# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.8
 # Quellen bevorzugt im nativen Assistenten/Configuration Center pflegen.
 # Entity-IDs unten sind allgemeine Platzhalter oder ein optionaler Erst-Bootstrap;
 # eine bestätigte native Konfiguration hat Vorrang. Unbearbeitete Platzhalter
@@ -349,7 +349,7 @@ icons:
 # Die Wahl Classic/Living und alle bestehenden lokalen Einstellungen bleiben
 # browser-/kartenbezogen erhalten. Siehe AIE-PKG.md und TESTS.md.
 
-# V3.0.7 lokale Darstellungspräferenz (keine neue YAML-Option):
+# V3.0.8 lokale Darstellungspräferenz (keine neue YAML-Option):
 # Auge in Sensorübersicht, Sensorzuordnung und Sensoren & Einrichtung wirkt sofort.
 # Default sichtbar; ausgeblendet verarbeitet Quellen/AIE/Heartbeat/Recorder weiter.
 # Lokal je Karte/HA-Benutzer und Browser, kein geräteübergreifender Sync.
@@ -359,3 +359,18 @@ icons:
 # storage_key: "station_wohnzimmer"
 # Ohne Angabe: Kartenposition im HA-Kontext; beim Verschieben ggf. neue lokale Präferenz.
 # X/Escape verwirft nur den Quellenentwurf, nicht die lokale Sichtbarkeitsentscheidung.
+
+# V3.0.8 · Icon-Bibliothek (keine neue YAML-Option)
+# Systembedingt: bisheriges Standardmotiv; ohne neue Einstellung unverändert.
+# Manuell: bisherige Motivauswahl bleibt pro Karte/HA-Benutzer in diesem Browser erhalten.
+# Automatisch nach Rubrik: nur passende Motive, stabile Auswahl bei gleicher Wetterlage.
+# Filter Alle/gruppiert/einzeln und Gruppenöffnungen werden lokal gespeichert.
+# Rahmenfilter begrenzt die automatische Auswahl; ohne passenden Kandidaten Systemfallback.
+# Icon-Sicherung separat über Icons & Symbole exportieren/importieren; HA-Quellensicherung
+# enthält keine Browserpräferenzen. DRA-Update ändert diese lokalen Daten nicht.
+# Zwei optionale native Quellen unter Sensoren & Einrichtung → Oberflächen:
+# surface_temperature: echte Oberflächentemperatur in °C/°F, extern oder deaktiviert (Default).
+# surface_moisture: echte binäre Oberflächennässe on/off, extern oder deaktiviert (Default).
+# Keine Pflichtquelle, kein neues WS90-Lebenszeichen, keine zusätzliche interne Entität.
+# sunrise_ice_possible: möglicher Risikokontext, keine bestätigte Straßenvereisung.
+# Bestehende persönliche PKG unverändert; die neue Erkennung ist ausschließlich nativ.

@@ -13,6 +13,10 @@ def score(role,entry,state,*,inside=False):
     name=' '.join(str(x or '') for x in [entry.entity_id,getattr(entry,'name',None),getattr(entry,'original_name',None),attrs.get('friendly_name')]).lower()
     indoor=bool(re.search(r'indoor|innen|wohn|zimmer|bedroom|living.room|office',name))
     outdoor=bool(re.search(r'outdoor|außen|aussen|outside|exterior',name))
+    if role in {'surface_temperature','surface_moisture'}:
+        if not re.search(r'surface|oberfl|road|strasse|straße|pavement',name):return 0,''
+        if role=='surface_temperature':return score('temperature',entry,state,inside=True)
+        return (90,'Explizite binäre Oberflächennässe') if entry.entity_id.startswith('binary_sensor.') and attrs.get('device_class')=='moisture' else (0,'')
     if role.startswith('indoor_'):
         if outdoor:return 0,''
         rank,reason=score(role.removeprefix('indoor_'),entry,state,inside=True)

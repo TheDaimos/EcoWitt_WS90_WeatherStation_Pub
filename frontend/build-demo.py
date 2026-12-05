@@ -8,6 +8,8 @@ mods['menu-elegance.js']='menuEleganceCSS,menuHome,menuBack,sensorOverview'
 mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k not in {'aie.js','menu-elegance.js'}],('menu-elegance.js',mods['menu-elegance.js']),('aie.js',mods['aie.js'])]}
 mods['premium-dropdown.js']='mountPremiumDropdowns'
 mods['tests/native-demo.js']='installNativeDemo'
+mods={'weather-catalog.js':'WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_EN','weather-artwork.js':'WEATHER_ARTWORK',**mods}
+mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k!='aie.js'],('icon-library.js','iconPreferenceKey,iconPreferences,writeIconPreferences,iconMode,iconValid,iconPool,resolveWeatherIcon,iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback'),('aie.js',mods['aie.js'])]}
 for fn,names in mods.items():
  s=(p/fn).read_text(encoding='utf-8')
  if fn=='station-controls.js':

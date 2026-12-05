@@ -267,6 +267,24 @@ export const SOURCE_SPECS={
     "unit": "µg/m³ / μg/m³",
     "uses": "Optionale PM10-Massenkonzentration; keine Warnlogik",
     "optional_group": "air"
+  },
+  "surface_temperature": {
+    "label": "Oberflächentemperatur (optional)",
+    "kind": "temp",
+    "min": -60,
+    "max": 80,
+    "unit": "°C / °F",
+    "uses": "Zusätzlicher Risikokontext Blitzeis bei Sonnenaufgang, keine Pflichtquelle",
+    "physical": false,
+    "optional_group": "surface"
+  },
+  "surface_moisture": {
+    "label": "Oberflächen-/Straßennässe (optional)",
+    "kind": "binary",
+    "unit": "on / off",
+    "uses": "Tatsächlich gemessene Oberflächennässe, keine geschätzte Bodenfeuchte",
+    "physical": false,
+    "optional_group": "surface"
   }
 };
 export const PARAMETER_SPECS={
@@ -315,7 +333,7 @@ export function sourceStatus(source,spec,hass){
 }
 export function normalizeConfiguration(value){
  if(!value||value.schema!==1||!value.sources)return value;
- const next=structuredClone(value);for(const [k,s] of Object.entries(SOURCE_SPECS))if(s.optional_group&&!Object.hasOwn(next.sources,k))next.sources[k]={entity:'',mode:'disabled'};return next;
+ const next=structuredClone(value);if(next.helpers)next.helpers.hide_sunrise_ice_possible??=false;for(const [k,s] of Object.entries(SOURCE_SPECS))if(s.optional_group&&!Object.hasOwn(next.sources,k))next.sources[k]={entity:'',mode:'disabled'};return next;
 }
 export function validateConfiguration(v){
  v=normalizeConfiguration(v);

@@ -265,6 +265,24 @@
       "unit": "µg/m³ / μg/m³",
       "uses": "Optionale PM10-Massenkonzentration; keine Warnlogik",
       "optional_group": "air"
+    },
+    "surface_temperature": {
+      "label": "Oberflächentemperatur (optional)",
+      "kind": "temp",
+      "min": -60,
+      "max": 80,
+      "unit": "°C / °F",
+      "uses": "Zusätzlicher Risikokontext Blitzeis bei Sonnenaufgang, keine Pflichtquelle",
+      "physical": false,
+      "optional_group": "surface"
+    },
+    "surface_moisture": {
+      "label": "Oberflächen-/Straßennässe (optional)",
+      "kind": "binary",
+      "unit": "on / off",
+      "uses": "Tatsächlich gemessene Oberflächennässe, keine geschätzte Bodenfeuchte",
+      "physical": false,
+      "optional_group": "surface"
     }
   },
   "parameter_specs": {

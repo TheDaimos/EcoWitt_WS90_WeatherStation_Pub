@@ -49,7 +49,7 @@ class RuntimeData:
     def subscribe(self):
         for remove in self.source_unsubs:remove()
         self.source_unsubs=[];sources=self.entry.options['configuration']['sources']
-        ids={s['entity'] for k,s in sources.items() if not SOURCES[k].get('optional_group') and s['entity'] and s['mode'] in ['entity','auto']}
+        ids={s['entity'] for k,s in sources.items() if (not SOURCES[k].get('optional_group') or SOURCES[k].get('optional_group')=='surface') and s['entity'] and s['mode'] in ['entity','auto']}
         if sources['sun']['mode'] in ['calculated','auto']:ids.add('sun.sun')
         ids-=set(ENTITIES)
         if ids:
@@ -69,7 +69,14 @@ class RuntimeData:
     def refresh(self,*_,now=None,sample=False,pressure=False):
         if self.closed or self.engine is None:return
         from homeassistant.util import dt as dt_util
-        self.engine.step(StateLookup(self.hass),dt_util.utcnow().timestamp() if now is None else now,sample=sample,pressure=pressure)
+        instant=dt_util.utcnow() if now is None else datetime.fromtimestamp(now,dt_util.UTC)
+        # HA's existing astronomy helper handles local date, DST and polar no-event.
+        day=dt_util.as_local(instant).date()
+        if getattr(self,'_sunrise_day',None)!=day:
+            from homeassistant.helpers.sun import get_astral_event_date
+            event=get_astral_event_date(self.hass,'sunrise',day)
+            self._sunrise_day=day;self._sunrise_timestamp=event.timestamp() if event else None
+        self.engine.step(StateLookup(self.hass),instant.timestamp(),sample=sample,pressure=pressure,sunrise=self._sunrise_timestamp)
         if self.pending:self.pending();self.pending=None
         if self.engine.next_due is not None:
             delay=max(.01,self.engine.next_due-dt_util.utcnow().timestamp())
