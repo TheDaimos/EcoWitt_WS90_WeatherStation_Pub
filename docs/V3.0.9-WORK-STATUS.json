@@ -15,7 +15,14 @@
     "expected_path": "C:/Users/ckoeh/Downloads/WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
     "expected_sha256": "cb8a32e5552f12723cb0134cf8ff03a276aa4918a04e223d53740f5d84dff8d5",
     "exists": false,
-    "expected_bytes": 198687138
+    "expected_bytes": 198687138,
+    "last_verification": {
+      "date": "2026-12-06",
+      "exact_path_exists_sandbox": false,
+      "exact_path_exists_outside_sandbox": false,
+      "sha256_verified": false,
+      "result": "Get-Item and Get-FileHash report file not found; no similar archive in targeted Downloads name check"
+    }
   },
   "payload_budget": {
     "current_managed_files": 141,
@@ -1555,7 +1562,7 @@
       "asset_id": null
     }
   ],
-  "next": "Provide/verify exact ZIP at expected Downloads path; complete A manifest/hash join, then B sunrise first and each remaining owner theme with per-category checkpoint. Do not redo D or unchanged tests.",
+  "next": "Make exact archive accessible (direct attachment or actual existing path), then verify SHA and resume A/B/C. D remains completed; do not rework or retest unchanged forms.",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",
