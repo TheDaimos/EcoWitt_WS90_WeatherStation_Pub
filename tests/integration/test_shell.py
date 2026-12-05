@@ -181,7 +181,8 @@ async def test_optional_roles_upgrade_and_shared_discovery(hass):
     assert entry.options['revision']==8 and entry.data['source_model_version']==2 and entry.data['setup_complete']
     assert entry.options['compatible_extra']=={'preserved':True}
     assert all(entry.options['configuration']['sources'][k]==v for k,v in legacy['sources'].items())
-    assert len(entry.runtime_data.registered)==32
+    assert len(set(ENTITIES)&entry.runtime_data.registered)==32
+    assert len(entry.runtime_data.registered)==37 # 32 outputs plus five existing configuration entities
     registry=er.async_get(hass)
     def add(uid,name,value,unit,dc):
         item=registry.async_get_or_create('sensor','synthetic',uid,original_name=name)
