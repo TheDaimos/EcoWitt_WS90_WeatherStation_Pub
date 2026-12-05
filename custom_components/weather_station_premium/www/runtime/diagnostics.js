@@ -1,3 +1,4 @@
+import {roleVisible} from './sensor-visibility.js?v=3.0.7';
 /* Weather Station Premium — read-only system diagnostics, V2.1.0. */
 const KEYS=['voltage','battery','signal_strength'];
 const LABEL={voltage:'Kondensator',battery:'Batterie',signal_strength:'Empfang',availability:'Verfügbarkeit'};
@@ -59,7 +60,7 @@ export function updateDiagnostics(card){
  if(card._solarEvidenceKey!==key){card._solarEvidence=null;card._solarEvidenceKey=key;}
  const explicit=hass?.states?.[cfg.solar_charging_entity]?.state;
  card._solarEvidence=solarEvidence(cfg,card._solarEvidence,card._n('illuminance'),card._u('illuminance'),voltage(card._n('voltage'),card._u('voltage')),Date.now(),explicit);
- const show=card._config.show_diagnostics===true&&!!header.querySelector('[data-diagnostic]');header.hidden=false;header.querySelector('.diag-meters').hidden=!show;for(const sep of header.querySelectorAll('.diag-separator'))sep.hidden=!show;
+ const show=card._config.show_diagnostics!==false&&[...header.querySelectorAll('[data-diagnostic]')].some(b=>roleVisible(card,b.dataset.diagnostic));header.hidden=false;header.querySelector('.diag-meters').hidden=!show;for(const sep of header.querySelectorAll('.diag-separator'))sep.hidden=!show;
  const footer=root.querySelector('.foot');if(footer)footer.dataset.hasDiagnostics=String(show);
  for(const b of header.querySelectorAll('[data-diagnostic]')){
    const k=b.dataset.diagnostic,s=snapshot(card,k),sun=k==='voltage'?card._solarEvidence:null;
@@ -108,6 +109,8 @@ export function openDiagnostic(card,k,fetchHistory,asset){
  if(k==='availability')m.querySelector('[data-diag-content]')._wspAvailability=availabilityContent(card);if(!m.open)m.showModal();if(k!=='availability')diagnosticPeriod(card,k,'24h',fetchHistory);
 }
 export const diagnosticCSS=`
+[data-system-controls] .diag-meters[hidden],[data-system-controls] .diag-separator[hidden]{display:none!important}
+
 .diag-header{display:none!important}.diag-header:not([hidden]){display:flex!important;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex-wrap:nowrap;white-space:nowrap}
 .effect-controls>.status{display:none}
 .status-row{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:4px;min-width:0}.status-row>.effect-state{flex:0 0 auto;min-width:0;width:100%;text-align:right}.status-row>.status{margin:0;white-space:nowrap;cursor:pointer;color:#a8c9b4;border:0;background:none;min-height:25px;padding:2px;box-shadow:none;text-transform:none;letter-spacing:0;font-size:10px;width:auto;height:auto;max-height:none;flex:none}.status-row>.status:before,.status-row>.status:after{display:none}

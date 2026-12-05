@@ -1,6 +1,10 @@
+# Weather Station Premium · V3.0.7 DEV
+
+Aktuelle native Installation: [Installationsanleitung](../docs/V3.0.7-INSTALLATION.md), [Migration](../docs/V3.0.7-MIGRATION.md), [Analyse-Einstieg und Liefernachweis](../docs/V3.0.7-DEV-HANDOFF.md). Kein separates PKG nötig. Die lokale Augen-Präferenz wirkt sofort an allen drei Sensor-Bedienorten, lässt Quellen und Fachverarbeitung aktiv und respektiert ausdrücklich deaktivierte Module/Diagnostik. Pro Karte/HA-Benutzer im Browser; keine Cloud-/Gerätesynchronisation. Standard sichtbar, Rollen ohne eigene Anzeige sind gekennzeichnet. Ältere Hinweise darunter bleiben historische Referenz.
+
 # V2.4.0 DEV · zentrale Konfiguration
 
-Die aktuelle Anleitung ist [CONFIGURATION.md](CONFIGURATION.md), die aktualisierte [PDF-Konfigurationsanleitung](Configuration-Center-V2.4.0.pdf). Frontend und PKG sind V2.4.0. Vorhandene persönliche PKG migrieren und ihre Identitäten erhalten; keine allgemeine Beispieldatei darüberkopieren. Die folgenden älteren Abschnitte dokumentieren den bisherigen Funktionsumfang und die YAML-Rückfallbasis.
+Die damalige Anleitung ist [CONFIGURATION.md](CONFIGURATION.md), die aktualisierte [PDF-Konfigurationsanleitung](Configuration-Center-V2.4.0.pdf). Dieser historische Stand nutzte Frontend und PKG V2.4.0. Vorhandene persönliche PKG migrieren und ihre Identitäten erhalten; keine allgemeine Beispieldatei darüberkopieren. Die folgenden älteren Abschnitte dokumentieren den bisherigen Funktionsumfang und die YAML-Rückfallbasis.
 
 # Weather Station Premium – V2.3.2 DEV
 

@@ -1,0 +1,17 @@
+{
+  "runtime": "1eb6e5534ae78a86bbac2831abc8b6d46e3dd1a5",
+  "execution": "actual installed V3.0.6 modules over HTTP; simulated HA",
+  "diagnostics": {
+    "version": "3.0.6 DEV",
+    "show": null,
+    "battery": "sensor.synthetic_battery",
+    "voltage": "sensor.synthetic_voltage",
+    "meterHidden": true,
+    "display": "none"
+  },
+  "immediate_group_reopen": {
+    "reopened": true,
+    "stored": null
+  },
+  "live_HA": false
+}

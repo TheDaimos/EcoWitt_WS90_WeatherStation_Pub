@@ -1,0 +1,15 @@
+{
+  "repository": "TheDaimos/gewitterradar",
+  "commit": "e994212c1becf0f60d9b559e61eb7e8f057bee89",
+  "authorization": "Owner explicitly requested reuse in V3.0.7; accepted Nr.4 pair in upstream manifest; upstream repository GPL-3.0",
+  "files": {
+    "frontend/assets/sensor-eye-open.png": {
+      "source": "artwork/help-icons/runtime/help-display-eye-open-512.png",
+      "sha256": "7b9d451df1354bedc8a6e196411c787c2f767cb912098b91722ec84a5c42a2b8"
+    },
+    "frontend/assets/sensor-eye-closed.png": {
+      "source": "artwork/help-icons/runtime/help-display-eye-closed-512.png",
+      "sha256": "cef4ac18ad2adbc249515f6b366b83b411c46816e6231df037b341122b6917aa"
+    }
+  }
+}

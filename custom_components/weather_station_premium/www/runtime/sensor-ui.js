@@ -1,14 +1,16 @@
 /* Local menu preferences and presentation of the existing sourceStatus contract. */
 import {SOURCE_SPECS,SOURCE_STATES,sourceStatus} from './configuration-model.js?v=3.0.3';
 export const sensorContext=c=>c._ccNativeWizard||c._ccWizard?'wizard':'sources';
-const key=c=>{const v=c._yamlConfig||c._config;return 'wsp.sensor-ui:'+JSON.stringify([c._hass?.user?.id||'local',v.storage_key||v.title||'Wetterstation',v.entities?.temperature||'']);};
-function preferences(c){try{const p=JSON.parse(localStorage.getItem(key(c)));return p&&typeof p==='object'&&!Array.isArray(p)?p:{};}catch{return {};}}
+const legacyKey=c=>{const v=c._yamlConfig||c._config;return 'wsp.sensor-ui:'+JSON.stringify([c._hass?.user?.id||'local',v.storage_key||v.title||'Wetterstation',v.entities?.temperature||'']);};
+export function localCardIdentity(c){const v=c._yamlConfig||c._config,user=c._hass?.user?.id||'local';if(v.storage_key)return [user,'key',v.storage_key];let path=c._localCardPath;if(!path){const parts=[];for(let n=c;n&&n!==document.documentElement;n=n.parentElement||n.getRootNode()?.host){parts.push(n.localName+':'+(n.parentElement?[...n.parentElement.children].filter(x=>x.localName===n.localName).indexOf(n):0));}path=location.pathname+'|'+parts.reverse().join('/');if(c.isConnected)c._localCardPath=path;}return [user,v.title||'Wetterstation',path];}
+const key=c=>'wsp.sensor-ui:v307:'+JSON.stringify(localCardIdentity(c));
+const runtimePreferences=new WeakMap();
+function preferences(c){const id=key(c);let memory=runtimePreferences.get(c);if(!memory){memory=new Map();runtimePreferences.set(c,memory);}if(!memory.has(id)){let p={};try{p=JSON.parse(localStorage.getItem(id)??localStorage.getItem(legacyKey(c)))||{};}catch{}memory.set(id,p&&typeof p==='object'&&!Array.isArray(p)?p:{});}return memory.get(id);}
 export function groupOpen(c,id,fallback=false){return preferences(c)[sensorContext(c)]?.[id]??fallback;}
 export function bindSensorGroups(c,root){
  for(const d of root.querySelectorAll('details[data-cc-group]')){
   if(d._sensorBound)continue;d._sensorBound=true;
-  d.addEventListener('click',e=>{if(e.target.closest('summary'))d._userToggle=true;});
-  d.addEventListener('toggle',()=>{if(!d._userToggle)return;d._userToggle=false;if(!d.isConnected||root.classList.contains('cc-picking'))return;const p=preferences(c),context=sensorContext(c);p[context]={...p[context],[d.dataset.ccGroup]:d.open};try{localStorage.setItem(key(c),JSON.stringify(p));}catch{}});
+  d.addEventListener('click',e=>{if(e.defaultPrevented||!e.target.closest('summary'))return;const p=preferences(c),context=sensorContext(c);p[context]={...p[context],[d.dataset.ccGroup]:!d.open};try{localStorage.setItem(key(c),JSON.stringify(p));}catch{}});
  }
 }
 export function captureSensorView(c,role){

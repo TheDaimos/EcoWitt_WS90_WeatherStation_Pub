@@ -1,3 +1,7 @@
+# V3.0.7 DEV · Hardwarediagnostik & Sensor Visibility
+
+Aktive Hardwaremeter bei fehlendem Diagnoseflag wieder sichtbar, explizites false bleibt aus. Kategorieentscheidungen synchron und mit Laufzeit-Fallback speichern; vorhandene Präferenzen migrieren. Lokales Premium-Auge an allen drei Bedienorten mit unabhängigen Rollenpräferenzen. Abschnitt 5.1: Name/Aktionen oben, vollständige Entity-ID darunter ohne Aktionsspalte. Originale GewitterRadar-Augen unverändert, freigegebene rote Zustandsmarkierung als CSS-Overlay. Minimal erforderliche Anzeigefilter für Kombiinstrumente/Serien, ohne Quellen-, AIE-, Historien- oder Rendereränderung. [Analyse-Einstieg](docs/V3.0.7-DEV-HANDOFF.md).
+
 # V3.0.6 DEV · Intelligent Sensor Workflow & Lunar Refinement
 
 Bewusstes Zurück speichert über den vorhandenen Writer ausschließlich eine geänderte Sensorrolle. Kategorien, Scroll-/Fokusanker lokal erhalten; Warnzahl aus bestehendem Quellenstatus. Symmetrisches Info-i/Zahnrad. Mondphasen in bisherigen Astronomieansichten einklappbar, persistent und containerabhängig mit zweizeiligen Labels. Backend, Meteorologie, Renderer und Originalgrafiken unverändert. [Analyse-Einstieg](docs/V3.0.6-DEV-HANDOFF.md).
