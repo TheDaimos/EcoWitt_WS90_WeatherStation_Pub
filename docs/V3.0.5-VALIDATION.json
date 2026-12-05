@@ -57,8 +57,26 @@
     },
     {
       "test": "dra-consumer",
-      "passed": false,
-      "execution": "pending existing Linux delivery job"
+      "passed": true,
+      "execution": "GitHub Actions / existing real DRA consumer"
+    },
+    {
+      "test": "delivered-demo",
+      "passed": true,
+      "result": {
+        "passed": true,
+        "actual_downloaded_demo": true,
+        "browser": "chromium",
+        "real_device": false,
+        "screenshots": 0,
+        "cases": [
+          "no change on repeated choice",
+          "explicit save / simulated rejection / retry",
+          "live helper update and reopen",
+          "existing full reset reflected by premium control",
+          "role draft cancel preserves backend revision and mapping"
+        ]
+      }
     }
   ]
 }
