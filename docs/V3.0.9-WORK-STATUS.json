@@ -8,7 +8,7 @@
     "A": "partial: original-theme input table parsed, archive missing",
     "B": "not started",
     "C": "not started",
-    "D": "next independent work",
+    "D": "partial: aie",
     "E": "not started"
   },
   "archive": {
@@ -1540,5 +1540,43 @@
       "asset_id": null
     }
   ],
-  "next": "Read required references; implement and validate the three scoped premium forms while awaiting the exact archive."
+  "next": "Continue remaining premium forms: lightning, effects",
+  "forms": {
+    "aie": {
+      "status": "implemented and focused browser checks passed",
+      "tests": [
+        {
+          "passed": true,
+          "dialog": "aie",
+          "phase": "after",
+          "browser": "chromium",
+          "execution": "canonical ESM / existing simulated HA; no installed V309 artifact yet",
+          "results": [
+            "U-layout widths320..1440, portrait/landscape, touch44, no overflow",
+            "U04 shared listbox, Escape/focus, no native select",
+            "U05 heartbeat grouped write and rejected invalid range"
+          ],
+          "real_device": false
+        },
+        {
+          "passed": true,
+          "dialog": "aie",
+          "phase": "after",
+          "browser": "webkit",
+          "execution": "canonical ESM / existing simulated HA; no installed V309 artifact yet",
+          "results": [
+            "U-layout widths320..1440, portrait/landscape, touch44, no overflow",
+            "U04 shared listbox, Escape/focus, no native select",
+            "U05 heartbeat grouped write and rejected invalid range"
+          ],
+          "real_device": false
+        }
+      ],
+      "source_at_recording": "ce1e4b5328e2401b36d92b3909c04dce5f633fd9",
+      "source_files": [
+        "frontend/aie.js",
+        "frontend/menu-elegance.js"
+      ]
+    }
+  }
 }
