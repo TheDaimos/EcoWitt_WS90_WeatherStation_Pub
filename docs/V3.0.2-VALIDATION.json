@@ -111,6 +111,19 @@
         "other_products_and_personal_pkg": "unchanged",
         "real_HA_installation": "not performed"
       }
+    },
+    {
+      "test": "delivered-demo",
+      "passed": true,
+      "execution": "local Chromium / actual downloaded standalone HTML",
+      "result": {
+        "passed": true,
+        "artifact": "Weather-Station-Premium-V3.0.2-DEV-Demo.html",
+        "browser": "Chromium",
+        "scenario": "actual bundled HTML opens native simulated wizard and device search; no JS errors",
+        "screenshots": 0
+      },
+      "sha256": "3531e4129209b91d9e740069b1762a8396b9a97dd0918ebce0ffb3cea1ddbf10"
     }
   ],
   "real_V3.0.1_owner_acceptance": "Basic PKG-free operation, 32 native entities, measurements, heartbeat, temperature history and effects; not full platform/recorder acceptance",

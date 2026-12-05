@@ -1,0 +1,535 @@
+{
+  "source_commit": "157bdf9d6c288c6df310b884acc2ccd46cbaba80",
+  "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+  "branch": "feature/v1.3-premium-redesign",
+  "integration_version": "3.0.2 DEV",
+  "frontend_version": "3.0.2",
+  "backend_version": "3.0.2",
+  "meteorological_reference_version": "2.4.0",
+  "requires_pkg": false,
+  "dra_mode": "repository_contents",
+  "dra_project_id": "ecowitt_ws90_weatherstation_pub",
+  "domain": "weather_station_premium",
+  "personal_configuration_included": false,
+  "real_HA_installation": "not performed; V3.0.1 basic operation accepted by owner, new Android/VM109 acceptance remains open",
+  "real_device_acceptance": "open",
+  "artifacts": {
+    "V3.0.2-TESTS.md": {
+      "sha256": "620d7cf32461ba0adcdfa76287b750359a4de0f83d432fe53788ebe5b626a401",
+      "bytes": 3120
+    },
+    "Weather-Station-Premium-V3.0.2-Previews.zip": {
+      "sha256": "4726e177a5ec9b3f26627a98ba048caa3cb7245c2621097d510fb0f554d10dfd",
+      "bytes": 1169680
+    },
+    "V3.0.2-INSTALLATION.md": {
+      "sha256": "42296387ac4d203aa51545a4dc7a09cf68efa686e219cf9632a8051ac0b6fce8",
+      "bytes": 5733
+    },
+    "Weather-Station-Premium-V3.0.2-DEV.zip": {
+      "sha256": "3a7957880aae7e41992d6bf227d3698ec534d336163c1280254d586d84086550",
+      "bytes": 5456214
+    },
+    "Weather-Station-Premium-V3.0.2-DEV-Demo.html": {
+      "sha256": "3531e4129209b91d9e740069b1762a8396b9a97dd0918ebce0ffb3cea1ddbf10",
+      "bytes": 7173922
+    },
+    "V3.0.2-MIGRATION.md": {
+      "sha256": "a89c542a65d77f6a7805bc8de893527e74d56783b3c94810157412c4ac5b4321",
+      "bytes": 8016
+    }
+  },
+  "managed_files": 111,
+  "managed_sha256": {
+    "custom_components/weather_station_premium/diagnostics.py": {
+      "sha256": "17c59d4551754b57c13ad331433f86ac10176c52c36d2c7682a33be5b3267244",
+      "bytes": 718
+    },
+    "custom_components/weather_station_premium/bootstrap.py": {
+      "sha256": "cd66a10aef9a8232156417cf1d6a6a2a8e2f37b70b73ef7f064cdd434caa12b7",
+      "bytes": 2519
+    },
+    "custom_components/weather_station_premium/discovery.py": {
+      "sha256": "62415f1d0eb5d11cf7af25439581c8cebd0d27d1541ac4f890c0d906c8efd3aa",
+      "bytes": 11317
+    },
+    "custom_components/weather_station_premium/entity.py": {
+      "sha256": "796f2bb56ed99049ae210c336aa2fd2c68df87f79b3b3dfb804a87a9cd360b32",
+      "bytes": 1199
+    },
+    "custom_components/weather_station_premium/strings.json": {
+      "sha256": "f34ec0c261cc25c60c08bf941b94dd1375911abef41f35bc32eb19354bd762fb",
+      "bytes": 8979
+    },
+    "custom_components/weather_station_premium/build_info.py": {
+      "sha256": "9e1ea1422b024ee632ed914ef80ea5734d27d4bf9bebaeeaa1a2013733169e72",
+      "bytes": 179
+    },
+    "custom_components/weather_station_premium/migration.py": {
+      "sha256": "65eb04d772ab905d80011bfbe4087baa924bacbd0b551518618a9a89ed17d751",
+      "bytes": 4555
+    },
+    "custom_components/weather_station_premium/catalog.json": {
+      "sha256": "f0a1ab24223bf8a01c055341dd599b6b1fe467036094584415c0a0dd7841daad",
+      "bytes": 17324
+    },
+    "custom_components/weather_station_premium/number.py": {
+      "sha256": "37e1b7d9d752505e44981e60dc76cd29f7bd9c043b01844c684a032b493409a0",
+      "bytes": 1212
+    },
+    "custom_components/weather_station_premium/const.py": {
+      "sha256": "a22e36608b49cacbff01f58cc499e44d5b7c1929b8c93842c4549567769bdd20",
+      "bytes": 631
+    },
+    "custom_components/weather_station_premium/select.py": {
+      "sha256": "9432670e024e958cfcf81b2dd01aa19ffca3b89d65164b6e550690f36743738a",
+      "bytes": 914
+    },
+    "custom_components/weather_station_premium/binary_sensor.py": {
+      "sha256": "df6a5d6c2a4819e2120257d09067659e8afd1532488ba6b77aadc60a53a3e593",
+      "bytes": 646
+    },
+    "custom_components/weather_station_premium/engine.py": {
+      "sha256": "2b72b3351b0d25dabbee1bdc257b65c4d28791916f0231ecc21a7d53ec9bf91a",
+      "bytes": 21635
+    },
+    "custom_components/weather_station_premium/manifest.json": {
+      "sha256": "5b60172b2f73fff83700553bd8671697b6d0c013a8264b3529e0aba7847a201d",
+      "bytes": 581
+    },
+    "custom_components/weather_station_premium/__init__.py": {
+      "sha256": "6587b33f567768080bae481dcc00d180c2f50f8056c5224bbeb06411fc07a23e",
+      "bytes": 4344
+    },
+    "custom_components/weather_station_premium/model.py": {
+      "sha256": "27cfdddba33af2943e1f38e639088d6d5c97a049340696bdf443a6b5cd7622d5",
+      "bytes": 6198
+    },
+    "custom_components/weather_station_premium/runtime.py": {
+      "sha256": "a71d0d85a6b3369810df35e4a72140c1180a63ccc4bff0b1ce19a1a1808c6ef7",
+      "bytes": 6808
+    },
+    "custom_components/weather_station_premium/sensor.py": {
+      "sha256": "9d5d668e0685036dcd67ad1300973b54c28088d77018caf48e8f3093132c9eb1",
+      "bytes": 947
+    },
+    "custom_components/weather_station_premium/switch.py": {
+      "sha256": "e6dacb971f9777b8f30874a60d319c6012d59f4ecb93dfbb2d65b288c83dbe6e",
+      "bytes": 1024
+    },
+    "custom_components/weather_station_premium/config_flow.py": {
+      "sha256": "cfcc131dd467c9483c88490e5de61dd5292f01b6df06ab31b314f654ddc9b49e",
+      "bytes": 10387
+    },
+    "custom_components/weather_station_premium/services.yaml": {
+      "sha256": "dd8aa35e5304b8b1f329b9eaccac8b05a0423924c7acc80ea11e60ce646db396",
+      "bytes": 613
+    },
+    "custom_components/weather_station_premium/api.py": {
+      "sha256": "e05f698f6c07ddd114d99ad6bb2b37f618096b561742a22439468be35942fd4f",
+      "bytes": 3337
+    },
+    "custom_components/weather_station_premium/www/panel.js": {
+      "sha256": "d5ddc6c1f9918d930dc336f6899145bd227c9667e9f52600a728d8ce41a7ddfa",
+      "bytes": 3428
+    },
+    "custom_components/weather_station_premium/www/runtime-manifest.json": {
+      "sha256": "7768855e061d975cccd8fe5f900f65799431e38181db1da354950b9fcf60b313",
+      "bytes": 12635
+    },
+    "custom_components/weather_station_premium/brand/icon@2x.png": {
+      "sha256": "a6a5d10d91d9831ab62ee579620898826eaf880e259758db3268930bfaf0ca97",
+      "bytes": 173345
+    },
+    "custom_components/weather_station_premium/brand/icon.png": {
+      "sha256": "fcb8ae4265f77d5e77c3a37abb8124067766a9d9b185c5ba777f6629aa8846be",
+      "bytes": 50808
+    },
+    "custom_components/weather_station_premium/translations/de.json": {
+      "sha256": "f34ec0c261cc25c60c08bf941b94dd1375911abef41f35bc32eb19354bd762fb",
+      "bytes": 8979
+    },
+    "custom_components/weather_station_premium/translations/en.json": {
+      "sha256": "f34ec0c261cc25c60c08bf941b94dd1375911abef41f35bc32eb19354bd762fb",
+      "bytes": 8979
+    },
+    "custom_components/weather_station_premium/www/runtime/station-controls.js": {
+      "sha256": "f1e6c7ad5efd9e61635bc77948c515a1890b6f6c9598b6a9a5e7aa12b4f949c2",
+      "bytes": 30385
+    },
+    "custom_components/weather_station_premium/www/runtime/weather-effects-plus.js": {
+      "sha256": "3d8681cd94ec8161527e37492890f6bd53d2939adf307379e284ed24b09296b1",
+      "bytes": 16811
+    },
+    "custom_components/weather_station_premium/www/runtime/sky-evidence.js": {
+      "sha256": "5ee08e3a12bc43be603aec62065c2444abfcf335d224129e3b7ebd25f31f1254",
+      "bytes": 948
+    },
+    "custom_components/weather_station_premium/www/runtime/diagnostics.js": {
+      "sha256": "7a6104cd2395b2ff3956cc21fa5506cc36e5aececf14251ac7d77d3b56c69808",
+      "bytes": 27712
+    },
+    "custom_components/weather_station_premium/www/runtime/weather-effects-classic.js": {
+      "sha256": "39694df79a669a6f36340ee376a6f8ed1fd1bce4ffb62ab9c649129632b69b53",
+      "bytes": 9412
+    },
+    "custom_components/weather_station_premium/www/runtime/compass.js": {
+      "sha256": "691702d5f259819ac4b329e05002a8d89bb48ad76cf33c6cde8f79376dae7795",
+      "bytes": 15085
+    },
+    "custom_components/weather_station_premium/www/runtime/astronomy.js": {
+      "sha256": "72762d1632a3fd26eda2e479ae9ed0a30583d08617f874fe71e933fa549d6104",
+      "bytes": 12007
+    },
+    "custom_components/weather_station_premium/www/runtime/rain-setup.js": {
+      "sha256": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af",
+      "bytes": 2285
+    },
+    "custom_components/weather_station_premium/www/runtime/history.js": {
+      "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
+      "bytes": 7181
+    },
+    "custom_components/weather_station_premium/www/runtime/configuration-model.js": {
+      "sha256": "f6f495016e9722113a2c69bdc6bfacd93bb098a318db428ae5897763e3233bf1",
+      "bytes": 19005
+    },
+    "custom_components/weather_station_premium/www/runtime/views.js": {
+      "sha256": "ff45e9545ee58d281e0943c7227134436f9ae6fc5d60c7ab38267f4ef90e79e8",
+      "bytes": 43790
+    },
+    "custom_components/weather_station_premium/www/runtime/aie.js": {
+      "sha256": "6a69f5893e213b2f9195724a103de10f7111334627fbd43223e40e5f2219c873",
+      "bytes": 52398
+    },
+    "custom_components/weather_station_premium/www/runtime/weather-effects.js": {
+      "sha256": "46b03bc241a7aefb47e8d94616ebc07144e414c3927d3fc539476817386fb315",
+      "bytes": 50924
+    },
+    "custom_components/weather_station_premium/www/runtime/premium-buttons.js": {
+      "sha256": "46ec69c6405fa7307934297865bac99d4481fc1e2cf538a3e97636546b69830a",
+      "bytes": 6438
+    },
+    "custom_components/weather_station_premium/www/runtime/AIE-assets.json": {
+      "sha256": "5143133f2d2d63ef7bb9a7e403065f832843c30233ebac7cc8198e0578c21d7e",
+      "bytes": 14437
+    },
+    "custom_components/weather_station_premium/www/runtime/configuration-center.js": {
+      "sha256": "e4182bc1848009446e05909883d1b865589a67a539b91414bd49dc4601360d85",
+      "bytes": 39187
+    },
+    "custom_components/weather_station_premium/www/runtime/moon-material.js": {
+      "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8",
+      "bytes": 4650
+    },
+    "custom_components/weather_station_premium/www/runtime/AIE-settings.json": {
+      "sha256": "92d60fdf3b07619e76998281f7658000883ee32d9873811808abccc24c338c68",
+      "bytes": 4247
+    },
+    "custom_components/weather_station_premium/www/runtime/weather-station-premium.js": {
+      "sha256": "51577c1a2e026dd64c73c70fc5c1334572c94c3e7365bf81037b872bd301c028",
+      "bytes": 166492
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/wind-emblem.webp": {
+      "sha256": "eb9a7cc637748a13fb41070f8db85f2161db5c95d8f51e65b86f66c1a52e466a",
+      "bytes": 82758
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-02-schneefall-intensitaet.webp": {
+      "sha256": "ad2a6fa6a1397ab7b985258f19553583bfe4934227c3b6c64ada522a42c7d067",
+      "bytes": 89604
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-04-lux-anzeige.webp": {
+      "sha256": "fe47e6ef0c76d85ab1c959fd7e151a0f9d0d9027247303ae996621a2bc0f048b",
+      "bytes": 79004
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-3.webp": {
+      "sha256": "b4cb0c6915bd9b696efe1db35b821c4037b9dbab983ab4ab41c4fd644b14d5bd",
+      "bytes": 34258
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-07-vorherige-auswahl-04-solarstrahlung-watt-pro-quadratmeter.webp": {
+      "sha256": "47bafb4e6a0a9f7081508170bb4f8d909d4f9069e01927a3be6e645c410d0cf4",
+      "bytes": 82700
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/system-chevron-silver.webp": {
+      "sha256": "5d33f353ac0c3310d50e4b137a0e0eab297d765350522e5fdd93989feb0c9623",
+      "bytes": 8588
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/weather.webp": {
+      "sha256": "cb8403d4a1b3927e23e04cfb577d38889584846324d1c62bbf5e8cd0b4a6360c",
+      "bytes": 155972
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-04-temperatur-extreme.webp": {
+      "sha256": "65de749f955b8b4a2169b3ce2ef4ea5b3817fdb9cd2f6cc617b72f257cb62c12",
+      "bytes": 90368
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/wind.webp": {
+      "sha256": "1ab221299a32c1658922297cef622e5e9ba314b55d8ade597aa580b99c54df6b",
+      "bytes": 234576
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-04-helligkeitsskala.webp": {
+      "sha256": "8bbbd81e17acc3690c68c7dd09fb01d94191e309121899130c78e26f16f7fbc1",
+      "bytes": 94212
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-0.webp": {
+      "sha256": "8799435a2aaccec41ecb4db5a5ef16c4b6edcd2c05be1aa8058649ca55224362",
+      "bytes": 14540
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/illuminance.webp": {
+      "sha256": "5efb05c5c027f2ee3ed49f0f94cb8655f91e7abd1dff191954d76e8f16d40345",
+      "bytes": 70058
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/precipitation.webp": {
+      "sha256": "3ff07a987067ee27853db2e0d8bb02cd8d3b5d990df6d0270e635e88d8221307",
+      "bytes": 98320
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-6.webp": {
+      "sha256": "46f7740353d010686f0c2a4f84c5f27413ff9120b92d73f6f00d5334c1360697",
+      "bytes": 27254
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-02-gluehbirne.webp": {
+      "sha256": "3ca3d581683931632432eca0687927b2efd45d0df1ee6c8772513742bcd6760e",
+      "bytes": 93454
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/gewitterradar-chevron-left-silver-hires.svg": {
+      "sha256": "2b66743479a6ca2f712341f0f0a945b4c94bca2fc27682884bb6a8955182728f",
+      "bytes": 4910
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/steel-bezel.webp": {
+      "sha256": "7ff849b2b6c27e3014df1ca09485083ba4438456de594c9a28018a2fbe9518ce",
+      "bytes": 75138
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-03-schnee-glaettewarnung.webp": {
+      "sha256": "09076c8534bdaf392d23c1173641abf6a85f19e527a8b2676048ae5388c71b6c",
+      "bytes": 101946
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/gewitterradar-chevron-right-silver-hires.svg": {
+      "sha256": "0d6760f3a7f7e20d013d5bd13f11ce39df911580cc999f3e17155190f54c2b1e",
+      "bytes": 4913
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-5.webp": {
+      "sha256": "02e7d4ce90c5d1129339201722781e8682cbc1c1ffc2c8216bffced468585406",
+      "bytes": 34688
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-03-quecksilberbarometer-wettertrend.webp": {
+      "sha256": "f54c774fd174cc3ef54ea2ed7e8d4595fca4619986b87c5ef3def65dd4d48368",
+      "bytes": 76166
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-01-winterlandschaft.webp": {
+      "sha256": "ce11c73649848b91347356c5f6f81a90cf9d134b90520f702be8987a5513e3b4",
+      "bytes": 101326
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-01-barometer-analog-hpa.webp": {
+      "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
+      "bytes": 85832
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/lunar-chevron.webp": {
+      "sha256": "29d2d0b054d2d579dbcbceb9e1ef1316207c3d6cc49480850228191f98109d3b",
+      "bytes": 172430
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-02-tropfen-prozent.webp": {
+      "sha256": "9d97de397d70b1f2d1ac064f2f16eb4760629b87fa8eebf017b57c7cc980dcca",
+      "bytes": 69724
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/close-premium.webp": {
+      "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6",
+      "bytes": 162246
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-05-feuchte-luftstroemung.webp": {
+      "sha256": "2f70d62f14c2ce6d4689239384c59cd0fa8596d5f9b35ecfa62572c0dcecc11e",
+      "bytes": 68280
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-04-hpa-trenddiagramm.webp": {
+      "sha256": "169e5a8c5e2d68ace1730960bb4ed5e05935fe7330ef711d56f6768e1567aeba",
+      "bytes": 69370
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-02-glatteis.webp": {
+      "sha256": "bc44cb56ce6a56e72ff3d48a3cc9953de69c289786d189cfc8416bf47e706f64",
+      "bytes": 95500
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-03-nebel-strassenverkehr.webp": {
+      "sha256": "0459f2229dbae962b0d2e2e41b6327d714b97e6b4c9dfb65aef57574161b8109",
+      "bytes": 77130
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-05-schneefallwahrscheinlichkeit.webp": {
+      "sha256": "4b9b71677443fa9be25bd407efa28946eedfce7cbf7fda58d0e5d49019d8b737",
+      "bytes": 87740
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-06-schnee-frost.webp": {
+      "sha256": "92cd80517d689d1fca102861e8772b34ac4324619870382bb39ca1a15e2fd66e",
+      "bytes": 93814
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/humidity.webp": {
+      "sha256": "e4e16bb92098ad81c28a122b60e7620c9492409509c01085446332125aa14700",
+      "bytes": 57884
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-04-schneehoehe.webp": {
+      "sha256": "de1756831072866d126110630d0b18a5009bc003ab2bfc2aefc1c41e09b161cf",
+      "bytes": 88440
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-03-temperaturtrend.webp": {
+      "sha256": "cb976f2f8e1b031670dded34aefbb34a16621283f6c9f3d651b7a999a6614371",
+      "bytes": 83352
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-03-hygrometer.webp": {
+      "sha256": "1024c04ed7f35e4fb5e7c3dd0f4bb98e094717c0754500fb4915f3530cd614fc",
+      "bytes": 68298
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-01-sonne-helligkeitsregler.webp": {
+      "sha256": "d504f2796b5445f7d9e66f2d04fc53b6abf0ecd2e2cb221c259931d256ec589b",
+      "bytes": 92080
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-05-tag-nacht.webp": {
+      "sha256": "08ef83976b94ce0088c3dc79834c9940c26f4b1d5376696f3a37e2b857a14deb",
+      "bytes": 96576
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-06-temperaturanzeige.webp": {
+      "sha256": "1b49beba12f7f2d3ccda23ec230c78e95e3e1493a5ad6691cd27a177b9c1f641",
+      "bytes": 85382
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-01-tropfen-nebel.webp": {
+      "sha256": "6df3dc3dbb792243917477eb6428df6783cb654e5fc54037ea656ee6d96fe314",
+      "bytes": 63088
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-02-wetterfronten.webp": {
+      "sha256": "9da7a8262103f29cf5f6ad27b586de2282592db107f40d00b60690304c0dda11",
+      "bytes": 64900
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/temperature.webp": {
+      "sha256": "ef43ef7a76b89029c0d39564dcc5810ba88f299f9307f1bc97068116771042d6",
+      "bytes": 79194
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-02-sonnenstrahlen-durch-wolken.webp": {
+      "sha256": "b184bbd4743a3fe34e014957eb2b692d4e132f1bb885116fa9290a0c8845cc48",
+      "bytes": 77906
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-1.webp": {
+      "sha256": "426fe6183d14d131ba6bc358d834fdc80dd8a6bbb5d7061a21833cfef149bc17",
+      "bytes": 20486
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-01-waerme.webp": {
+      "sha256": "1704d22d717a8408d3b409bbe87abeb67941a4673c9ffde7a2c190fddc70d260",
+      "bytes": 79144
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-06-nebel-windsack.webp": {
+      "sha256": "21dd9000a6b81e6b53a13ee6701eb8e8f02a8d1aa5084f02b679c600a3234ba4",
+      "bytes": 69662
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-06-tauperle.webp": {
+      "sha256": "3dacb1a33f73c27e59388a49b50eb170f21fa117e59a4a14458faf0323b6bf35",
+      "bytes": 65618
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-05-uv-schutz.webp": {
+      "sha256": "b59169970b78f669e85c2ce44c975748fda2c35adfe310a58cf983f656dc24d6",
+      "bytes": 74808
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-7.webp": {
+      "sha256": "dde7083d726da512471342ae1026ab1e6263cd6e496eec07a0facda4205444de",
+      "bytes": 20380
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/pressure.webp": {
+      "sha256": "5328bc8e5b8b246ea5614aead05dbe1a68240a744520cd03405d53663fb7dbc5",
+      "bytes": 76590
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/rain-emblem.webp": {
+      "sha256": "a8186272dfa85b9b9cb37aeb3a16667ca8e9197a05501a79757d7f02e7dbe70a",
+      "bytes": 60176
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/settings-gear.webp": {
+      "sha256": "a65478ca84ecfa55786e61f6b1892a2824450918e04be3738109d529878d628f",
+      "bytes": 86686
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-2.webp": {
+      "sha256": "7288f45d6d5230ef321607829b86b6a6d35db63b96c01e7a292bc30aa3d5f4c2",
+      "bytes": 27128
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-03-sonneneinstrahlung-solarpanel.webp": {
+      "sha256": "4444cb92a8cbea6b71996c1dd808270b4e7b4e55d50b01744aaf4ae77d2684fe",
+      "bytes": 82936
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-06-sonnenintensitaet-balken.webp": {
+      "sha256": "59dbd34aa3a10186fae0d186e27eefa53c1511c0b96ffaa594d75ce6f2dc3f46",
+      "bytes": 71224
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-05-gefrorener-see.webp": {
+      "sha256": "b71ec80b3a42b8b279f472617f28e5ca2c3bd0b33783f5c8037415a72c46d416",
+      "bytes": 100034
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/moon-4.webp": {
+      "sha256": "8970fe0b7ea26aa4d8c522044067ac320216b45fbc72509c4c2d3abf666942d2",
+      "bytes": 45232
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-01-bodennebel-sonnenaufgang.webp": {
+      "sha256": "ff3a0d9de844ea7e66f50a2d62293a6481185d9c2573cb3ecb01b6d64ada514d",
+      "bytes": 80702
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-04-tau-kondensation.webp": {
+      "sha256": "2eadff719db17a1d0fa8337f6ec91a98d1d074ed8d90af83862f1e3b64382a56",
+      "bytes": 83290
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-02-kaelte.webp": {
+      "sha256": "8acb664ef800de5427d90679e2b5be85ce0d7e93c0205988294cc002d9a5a168",
+      "bytes": 102596
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/info.webp": {
+      "sha256": "22527a7260449ad83cb38e0b6b34035cb86e65d1bcd9fe259fd8c76c4020095a",
+      "bytes": 42436
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-04-wolke-tropfen.webp": {
+      "sha256": "7a87fbf57453bd75f13012fd684b3bbf6aa881c98af915a512ad5b10c329548f",
+      "bytes": 67156
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/aie-06-segmentanzeige-hpa-wetter.webp": {
+      "sha256": "4d9b60bc634c874d1b4c5e19ddd264b7e71e25aabd0fe12085e45a4b1c40f688",
+      "bytes": 76666
+    },
+    "custom_components/weather_station_premium/www/runtime/assets/overview.webp": {
+      "sha256": "e090d022517998bb8dd49f46aa8f7d1bf08ddbfad080af9170290cc2a74967a2",
+      "bytes": 163188
+    }
+  },
+  "zip_validation": "All entries read back and verified; true manual installation variant, not a source archive",
+  "delivery_artifact": {
+    "id": 15922756702,
+    "name": "Weather-Station-Premium-V3.0.2-DEV",
+    "size_in_bytes": 11788106,
+    "url": "https://api.github.com/repos/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/artifacts/15922756702",
+    "archive_download_url": "https://api.github.com/repos/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/artifacts/15922756702/zip",
+    "expired": false,
+    "created_at": "2026-12-05T07:50:08Z",
+    "expires_at": "2027-03-05T07:49:30Z",
+    "updated_at": "2026-12-05T07:50:08Z",
+    "digest": "sha256:f7fb048b6b1f89043ba8bdcd72fc9e66dc4380b0149b87c8d73bd81a96ff6631",
+    "workflow_run": {
+      "id": 47495971210,
+      "repository_id": 1480887145,
+      "head_repository_id": 1480887145,
+      "head_branch": "feature/v1.3-premium-redesign",
+      "head_sha": "157bdf9d6c288c6df310b884acc2ccd46cbaba80"
+    },
+    "browser_download_url": "https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47495971210/artifacts/15922756702",
+    "workflow_conclusion": "success"
+  },
+  "downloaded_artifacts_verified": true,
+  "zip_entries_verified": 118,
+  "dra_remote_proof": "docs/V3.0.2-DRA-REMOTE.json",
+  "validation": "docs/V3.0.2-VALIDATION.json",
+  "bundled_demo_verification": {
+    "passed": true,
+    "artifact": "Weather-Station-Premium-V3.0.2-DEV-Demo.html",
+    "browser": "Chromium",
+    "scenario": "actual bundled HTML opens native simulated wizard and device search; no JS errors",
+    "screenshots": 0
+  },
+  "known_limits": [
+    "Actual Android WebView/iPad/Companion and VM109 deployment/restart/recorder acceptance remain open and require operator approval; VM101 unchanged.",
+    "datalist was a plausible cause, not proven on real Android; personal wind/rain source metadata not diagnosed without live registry data.",
+    "Native HA selectors own native search behavior; WSP provides full normalized cross-metadata substring search.",
+    "Legacy registry/recorder cutover remains blocked on foreign producer/identity conflict.",
+    "DRA file rollback does not restore config entries/registry/recorder; retain full HA backup. Select existing DEV branch explicitly; main untouched."
+  ],
+  "rollback": {
+    "source_commit": "23ddfd5ed0d77aaa896a0d41bfdc7c8492cda005",
+    "installation_zip": "deliveries/V3.0.1/Weather-Station-Premium-V3.0.1-DEV.zip",
+    "sha256": "b33b3753a95f9810b7a318a9c0ecf2647bb048b071499c508d0d45d13509c19c",
+    "preserved_unchanged": true
+  }
+}
