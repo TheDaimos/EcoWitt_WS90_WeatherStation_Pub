@@ -1,3 +1,7 @@
+# V3.0.5 DEV · Premium Dropdowns & Mobile Consistency
+
+Gemeinsame menügekapselte Premium-Optionsliste ersetzt native WSP-Auswahlfenster. Bestehende Werte und Handler bleiben erhalten. Original-Zahnrad und Info-i als getrennte Sensoraktionen, eingerückte Gruppenköpfe, Quellenmodus-Abstand und vier einzeilige Hauptreiter auch bei 320 CSS-px. Wetterstation, Renderer, Backend und Originalgrafiken unverändert. [Analyse-Einstieg](docs/V3.0.5-DEV-HANDOFF.md).
+
 # V3.0.4 DEV · Menu Refinement & Interaction
 
 Menüfeedback, dynamische Titel, kompaktere Dialogprofile und synchronisierte Demo-Helfer. Backend und Claude-Renderer unverändert. [Analyse-Einstieg](docs/V3.0.4-DEV-HANDOFF.md).

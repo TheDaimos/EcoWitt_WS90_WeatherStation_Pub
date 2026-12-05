@@ -5,6 +5,7 @@ mods={'compass.js':'SpringCompass,compassSVG','history.js':'PERIODS,fetchHistory
 mods['menu-elegance.js']='menuEleganceCSS,menuHome,menuBack,sensorOverview'
 # Adapter must be defined before aie.js consumes it.
 mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k not in {'aie.js','menu-elegance.js'}],('menu-elegance.js',mods['menu-elegance.js']),('aie.js',mods['aie.js'])]}
+mods['premium-dropdown.js']='mountPremiumDropdowns'
 mods['tests/native-demo.js']='installNativeDemo'
 for fn,names in mods.items():
  s=(p/fn).read_text(encoding='utf-8')

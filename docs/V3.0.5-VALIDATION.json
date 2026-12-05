@@ -1,0 +1,64 @@
+{
+  "tests": [
+    {
+      "test": "interaction",
+      "passed": true,
+      "execution": "local Chromium/WebKit, actual standalone bundle, simulated HA / touch / viewport emulation",
+      "browsers": [
+        {
+          "passed": true,
+          "browser": "chromium",
+          "transport": "standalone with simulated HA, emulated touch",
+          "cases": [
+            "320/360/390/430/768/1024/1180 navigation one row and visible",
+            "inert native select",
+            "premium options inside modal",
+            "single change / existing value bridge",
+            "keyboard arrows/Home/End/Enter/Escape/Tab",
+            "31 original gear actions and independent info",
+            "source mode draft does not advance HA revision",
+            "outside dismissal and controlled resize",
+            "helper/lightning/import/effect/icon selection paths",
+            "disabled options and upward placement",
+            "dynamic adapter cleanup",
+            "V3.0.4 state toggle AN/AUS/AN and four engine tiles",
+            "preview controls remain menu-adapted"
+          ],
+          "screenshots": 3
+        },
+        {
+          "passed": true,
+          "browser": "webkit",
+          "transport": "standalone with simulated HA, emulated touch",
+          "cases": [
+            "320/360/390/430/768/1024/1180 navigation one row and visible",
+            "inert native select",
+            "premium options inside modal",
+            "single change / existing value bridge",
+            "keyboard arrows/Home/End/Enter/Escape/Tab",
+            "31 original gear actions and independent info",
+            "source mode draft does not advance HA revision",
+            "outside dismissal and controlled resize",
+            "helper/lightning/import/effect/icon selection paths",
+            "disabled options and upward placement",
+            "dynamic adapter cleanup",
+            "V3.0.4 state toggle AN/AUS/AN and four engine tiles",
+            "preview controls remain menu-adapted"
+          ],
+          "screenshots": 0
+        }
+      ],
+      "real_device": false
+    },
+    {
+      "test": "navigation-final",
+      "passed": true,
+      "execution": "targeted Chromium/WebKit after pseudo-element stacking correction; 320px geometry and readable active label"
+    },
+    {
+      "test": "dra-consumer",
+      "passed": false,
+      "execution": "pending existing Linux delivery job"
+    }
+  ]
+}
