@@ -1,4 +1,4 @@
-# V3.0.5: zusätzliche optionale Eingänge nur in nativer Konfiguration verwalten:
+# V3.0.6: zusätzliche optionale Eingänge nur in nativer Konfiguration verwalten:
 # indoor_temperature (°C/°F), indoor_humidity (%), indoor_dew_point (gemessen, °C/°F).
 # co2 (ppm), co (ppm, kein Ersatz/keine Entwarnung für CO-Warnmelder), voc (ppm/ppb),
 # pm25 und pm10 (µg/m³). Kein VOC-Index, keine TVOC-Massenumrechnung.
@@ -6,8 +6,8 @@
 # Keine Innenraum-Berechnung, zusätzliche Stationskachel oder Gesundheits-/Lüftungslogik.
 # Sie zählen nicht zu Außenstations-Heartbeat, Messfenstern oder Datenqualitätsquote.
 # Alte 23-Rollen-Importe/Backups werden nichtdestruktiv auf 31 ergänzt; Revision bleibt.
-# V3.0.5 DEV: native Integration, keine separate PKG erforderlich.
-# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.5
+# V3.0.6 DEV: native Integration, keine separate PKG erforderlich.
+# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.6
 # Quellen bevorzugt im nativen Assistenten/Configuration Center pflegen.
 # Entity-IDs unten sind allgemeine Platzhalter oder ein optionaler Erst-Bootstrap;
 # eine bestätigte native Konfiguration hat Vorrang. Unbearbeitete Platzhalter
@@ -293,9 +293,10 @@ one_pager:
   show_history: true
   # true = Sonne/Mond anzeigen, sofern astronomy aktiv; false = ausblenden.
   show_astronomy: true
-  # true = Mondphasen per Chevron einblendbar; false = kein Panel.
+  # true = Mondphasen per Chevron in allen Astronomieansichten einblendbar; false = kein Panel.
   show_moon_phases: true
-  # true = zuletzt gewählten Mondpanel-Zustand lokal speichern; false = initial geschlossen.
+  # true = Öffnungszustand lokal pro Karte/HA-Benutzer und über Profile hinweg speichern.
+  # false = keine Speicherung; nach Re-Render initial geschlossen. Gilt für alle Astronomieansichten.
   remember_moon: true
 
 # =====================================================================

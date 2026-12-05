@@ -1,0 +1,180 @@
+{
+  "tests": [
+    {
+      "test": "interaction",
+      "passed": true,
+      "execution": "local Chromium/WebKit, standalone bundle, simulated HA and emulated touch/container sizes; only affected checks repeated after fixes",
+      "results": [
+        {
+          "passed": true,
+          "browser": "chromium",
+          "simulated_HA": true,
+          "real_device": false,
+          "cases": [
+            "persistent all-closed/mixed groups",
+            "separate gear/info",
+            "candidate draft; Back single-role payload",
+            "no-op and explicit cancel",
+            "unrelated helper/device/complete preservation",
+            "warning count",
+            "wizard no write",
+            "lunar profiles / eight phases / reload",
+            "no horizontal overflow"
+          ]
+        },
+        {
+          "passed": true,
+          "browser": "webkit",
+          "simulated_HA": true,
+          "real_device": false,
+          "cases": [
+            "persistent all-closed/mixed groups",
+            "separate gear/info",
+            "candidate draft; Back single-role payload",
+            "no-op and explicit cancel",
+            "unrelated helper/device/complete preservation",
+            "warning count",
+            "wizard no write",
+            "lunar profiles / eight phases / reload",
+            "no horizontal overflow"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "safety",
+      "passed": true,
+      "execution": "local Chromium/WebKit, standalone bundle, simulated HA and emulated touch/container sizes; only affected checks repeated after fixes",
+      "results": [
+        {
+          "passed": true,
+          "browser": "chromium",
+          "simulated_HA": true,
+          "cases": [
+            "rejection preserves draft",
+            "same-role revision conflict no overwrite",
+            "bounded timeout",
+            "pending double activation prevented",
+            "other-field update rebased; device/complete retained",
+            "missing admin permission"
+          ]
+        },
+        {
+          "passed": true,
+          "browser": "webkit",
+          "simulated_HA": true,
+          "cases": [
+            "rejection preserves draft",
+            "same-role revision conflict no overwrite",
+            "bounded timeout",
+            "pending double activation prevented",
+            "other-field update rebased; device/complete retained",
+            "missing admin permission"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "ui-state",
+      "passed": true,
+      "execution": "local Chromium/WebKit, standalone bundle, simulated HA and emulated touch/container sizes; only affected checks repeated after fixes",
+      "results": [
+        {
+          "passed": true,
+          "browser": "chromium",
+          "simulated_HA": true,
+          "cases": [
+            "scroll/role focus restored after cancel and info",
+            "mixed categories survive reload",
+            "unit warning / neutral optional / no-event / valid zero",
+            "single-row navigation and four engine tiles",
+            "demo AN/AUS/AN regression"
+          ]
+        },
+        {
+          "passed": true,
+          "browser": "webkit",
+          "simulated_HA": true,
+          "cases": [
+            "scroll/role focus restored after cancel and info",
+            "mixed categories survive reload",
+            "unit warning / neutral optional / no-event / valid zero",
+            "single-row navigation and four engine tiles",
+            "demo AN/AUS/AN regression"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "lunar",
+      "passed": true,
+      "execution": "local Chromium/WebKit, standalone bundle, simulated HA and emulated touch/container sizes; only affected checks repeated after fixes",
+      "results": [
+        {
+          "passed": true,
+          "browser": "chromium",
+          "simulated_HA": true,
+          "cases": [
+            "open survives rebuild/reload/profiles",
+            "320/390/768/1024/1180 label bounds",
+            "One-Pager dimensions invariant",
+            "original info interaction restored",
+            "remember_moon false",
+            "show_moon_phases false / astronomy false",
+            "header original mapping-dependent markup"
+          ]
+        },
+        {
+          "passed": true,
+          "browser": "webkit",
+          "simulated_HA": true,
+          "cases": [
+            "open survives rebuild/reload/profiles",
+            "320/390/768/1024/1180 label bounds",
+            "One-Pager dimensions invariant",
+            "original info interaction restored",
+            "remember_moon false",
+            "show_moon_phases false / astronomy false",
+            "header original mapping-dependent markup"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "writer",
+      "passed": true,
+      "result": {
+        "passed": true,
+        "execution": "actual unchanged RuntimeData.apply + actual model/discovery, synthetic HA registry/entry shim",
+        "cases": [
+          "single revision and real prior backup",
+          "station_device and setup_complete retained",
+          "stale revision cannot duplicate or overwrite",
+          "invalid external mapping rejected atomically"
+        ],
+        "real_HA_Core": false
+      }
+    },
+    {
+      "test": "uncertain",
+      "passed": true,
+      "result": {
+        "passed": true,
+        "simulated_HA": true,
+        "browser": "chromium",
+        "cases": [
+          "server commits but acknowledgement lost",
+          "draft/pending survives source-driven DOM rebuild",
+          "retry reads confirmed source and revision; no second write or backup"
+        ]
+      }
+    },
+    {
+      "test": "dra-consumer",
+      "passed": false,
+      "execution": "pending existing Linux DEV delivery job"
+    }
+  ],
+  "real_device_acceptance": "open",
+  "screenshots": 4
+}

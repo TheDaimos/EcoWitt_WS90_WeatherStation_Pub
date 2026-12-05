@@ -1,3 +1,7 @@
+# V3.0.6 DEV · Intelligent Sensor Workflow & Lunar Refinement
+
+Bewusstes Zurück speichert über den vorhandenen Writer ausschließlich eine geänderte Sensorrolle. Kategorien, Scroll-/Fokusanker lokal erhalten; Warnzahl aus bestehendem Quellenstatus. Symmetrisches Info-i/Zahnrad. Mondphasen in bisherigen Astronomieansichten einklappbar, persistent und containerabhängig mit zweizeiligen Labels. Backend, Meteorologie, Renderer und Originalgrafiken unverändert. [Analyse-Einstieg](docs/V3.0.6-DEV-HANDOFF.md).
+
 # V3.0.5 DEV · Premium Dropdowns & Mobile Consistency
 
 Gemeinsame menügekapselte Premium-Optionsliste ersetzt native WSP-Auswahlfenster. Bestehende Werte und Handler bleiben erhalten. Original-Zahnrad und Info-i als getrennte Sensoraktionen, eingerückte Gruppenköpfe, Quellenmodus-Abstand und vier einzeilige Hauptreiter auch bei 320 CSS-px. Wetterstation, Renderer, Backend und Originalgrafiken unverändert. [Analyse-Einstieg](docs/V3.0.5-DEV-HANDOFF.md).

@@ -6,7 +6,7 @@ export function mountPremiumDropdowns(owner,asset){
  function close(focus=false){if(!opened)return;const {list,button,lifecycle}=opened;opened=null;lifecycle.abort();button.setAttribute('aria-expanded','false');list.remove();if(focus&&button.isConnected)button.focus({preventScroll:true});}
  function sync(){
   if(opened&&(!opened.select.isConnected||!menu?.open||opened.select.disabled))close();
-  for(const [select,item] of controls){if(!select.isConnected){item.lifecycle.abort();controls.delete(select);continue;}const value=select.selectedOptions[0]?.label||'Auswählen';if(item.text.textContent!==value)item.text.textContent=value;if(item.button.disabled!==select.disabled)item.button.disabled=select.disabled;}
+  for(const [select,item] of controls){if(!select.isConnected){item.lifecycle.abort();item.button.remove();item.shell.replaceWith(select);controls.delete(select);continue;}const value=select.selectedOptions[0]?.label||'Auswählen';if(item.text.textContent!==value)item.text.textContent=value;if(item.button.disabled!==select.disabled)item.button.disabled=select.disabled;}
  }
  function scan(){
   for(const select of menu?.querySelectorAll('select')||[]){

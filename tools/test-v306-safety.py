@@ -1,0 +1,30 @@
+"""Target only role transaction failures/concurrency and explicit draft contexts."""
+from pathlib import Path
+import json,sys,argparse
+R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'frontend/tests'))
+from browser_support import launch
+from playwright.sync_api import sync_playwright
+args=argparse.ArgumentParser();args.add_argument('--browser',default='chromium');a=args.parse_args();O=R/'deliveries/V3.0.6/qa'/a.browser;O.mkdir(parents=True,exist_ok=True)
+with sync_playwright() as pw:
+ b=launch(getattr(pw,a.browser));p=b.new_page(viewport={'width':1024,'height':768},has_touch=True);p.goto((R/'frontend/demo-standalone.html').as_uri());p.wait_for_function('window.demoCard?._nativeSetup?.ready');c=p.locator('weather-station-premium');c.locator('[data-close-menu]').tap();c.locator('[data-diag-gear]').tap();c.locator('[data-aie-tab=sources]').tap();c.locator('[data-aie-source-edit=temperature]').tap()
+ p.evaluate('''()=>{window.calls=[];window.realWS=demoHass.callWS;window.behavior='reject';demoHass.callWS=async q=>{if(q.type==='weather_station_premium/setup'){const r=await realWS(q);if(behavior==='conflict')r.configuration.sources.temperature={entity:'sensor.other_temperature',mode:'entity'};if(behavior==='other'){r.configuration.helpers.sensitivity='Hoch';r.device_id='demo_station';r.setup_complete=true}return r;}if(q.type==='weather_station_premium/apply'){calls.push(structuredClone(q));if(behavior==='reject')throw Error('simulated reject');if(behavior==='timeout')return new Promise(()=>{});if(behavior==='pending')await new Promise(r=>window.release=r);}return realWS(q)};demoCard.hass={...demoHass,states:{...demoHass.states}}}''')
+ mode=c.locator('[data-cc-mode]');mode.locator('..').locator('.pd-trigger').tap();c.locator('[role=option]').filter(has_text='Deaktiviert').tap();c.locator('[data-cc-picker-back]').tap();p.wait_for_function("demoCard.shadowRoot.querySelector('[data-cc-feedback]').textContent.includes('simulated reject')")
+ if a.browser=='chromium':
+  D=R/'docs/previews/v3_0_6';D.mkdir(parents=True,exist_ok=True);c.locator('.menu').screenshot(path=str(D/'role-picker.png'))
+ assert c.locator('.cc-picker').is_visible();assert mode.input_value()=='disabled';assert p.evaluate('calls.length')==1
+ p.evaluate("behavior='conflict'");c.locator('[data-cc-picker-back]').tap();p.wait_for_function("demoCard.shadowRoot.querySelector('[data-cc-feedback]').textContent.includes('inzwischen')");assert p.evaluate('calls.length')==1
+ p.evaluate("behavior='timeout'");c.locator('[data-cc-picker-back]').tap();p.wait_for_function("demoCard.shadowRoot.querySelector('[data-cc-feedback]').textContent.includes('Keine HA-Bestätigung')",timeout=12000);assert mode.input_value()=='disabled'
+ # Explicit retry reads latest state; distinct other-field update is retained.
+ p.evaluate("behavior='pending'");c.locator('[data-cc-picker-back]').tap();p.wait_for_function('!!window.release');assert c.locator('[data-cc-picker-back]').is_disabled();p.evaluate("demoCard.shadowRoot.querySelector('[data-cc-picker-back]').click()");assert p.evaluate('calls.length')==3
+ p.evaluate('demoCard._ccReopen()');p.wait_for_function("demoCard.shadowRoot.querySelector('.cc-picker')?.getAttribute('aria-busy')==='true'");assert c.locator('[data-cc-picker-back]').is_disabled();p.evaluate('release()');p.wait_for_function('!demoCard._ccRoleEdit');assert c.locator('[data-me-row]').count()==31
+ # Delayed uncertain completion is reconciled, rather than written twice.
+ c.locator('[data-aie-source-edit=temperature]').tap();mode=c.locator('[data-cc-mode]');mode.locator('..').locator('.pd-trigger').tap();c.locator('[role=option]').filter(has_text='Externe Entität').tap();p.evaluate("behavior='other'");c.locator('[data-cc-picker-back]').tap();p.wait_for_function('!demoCard._ccRoleEdit');payload=p.evaluate('calls.at(-1)');assert payload['configuration']['helpers']['sensitivity']=='Hoch';assert payload['device_id']=='demo_station';assert payload['complete'] is True
+ # Read-only admin guard / unchanged local draft on failure.
+ c.locator('[data-aie-source-edit=temperature]').tap();mode=c.locator('[data-cc-mode]');mode.locator('..').locator('.pd-trigger').tap();c.locator('[role=option]').filter(has_text='Deaktiviert').tap();count=p.evaluate('calls.length');p.evaluate('demoCard._hass={...demoCard._hass,user:{...demoCard._hass.user,is_admin:false}}');c.locator('[data-cc-picker-back]').tap();p.wait_for_function("demoCard.shadowRoot.querySelector('[data-cc-feedback]').textContent.includes('Administrator')");assert p.evaluate('calls.length')==count;assert mode.input_value()=='disabled'
+ p.evaluate('demoCard._hass={...demoCard._hass,user:{...demoCard._hass.user,is_admin:true}}');c.locator('[data-cc-action=role-cancel]').tap()
+ # Actual import -> sources -> role Back stays a whole draft, not a partial write.
+ c.locator('[data-aie-tab=settings]').tap();c.locator('[data-aie-tab=configuration]').tap();p.evaluate("demoCard._ccSection='yaml';demoCard._ccReopen()");draft=p.evaluate('nativeDemo.status().configuration');draft['helpers']['sensitivity']='Gering';c.locator('[data-cc-yaml]').fill(json.dumps(draft));c.locator('[data-cc-action=import]').tap();assert p.evaluate('!!demoCard._ccWholeDraft');p.evaluate("demoCard._ccSection='sources';demoCard._ccReopen()");c.locator('.cc-gear').first.tap();assert not p.evaluate('!!demoCard._ccRoleEdit');c.locator('[data-cc-picker-back]').tap();assert p.evaluate('calls.length')==count
+ # Restore enters that same explicitly confirmed context.
+ p.evaluate("demoCard._ccSection='backup';demoCard._ccReopen()");c.locator('[data-cc-action=backup]').tap();assert p.evaluate('!!demoCard._ccWholeDraft');assert p.evaluate('calls.length')==count
+ b.close()
+(O/'safety.json').write_text(json.dumps({'passed':True,'browser':a.browser,'simulated_HA':True,'cases':['rejection preserves draft','same-role revision conflict no overwrite','bounded timeout','pending double activation prevented','other-field update rebased; device/complete retained','missing admin permission']},indent=2)+'\n');print('PASS safety',a.browser)

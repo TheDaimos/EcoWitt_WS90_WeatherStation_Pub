@@ -1,0 +1,33 @@
+/* Local menu preferences and presentation of the existing sourceStatus contract. */
+import {SOURCE_SPECS,SOURCE_STATES,sourceStatus} from './configuration-model.js?v=3.0.3';
+export const sensorContext=c=>c._ccNativeWizard||c._ccWizard?'wizard':'sources';
+const key=c=>{const v=c._yamlConfig||c._config;return 'wsp.sensor-ui:'+JSON.stringify([c._hass?.user?.id||'local',v.storage_key||v.title||'Wetterstation',v.entities?.temperature||'']);};
+function preferences(c){try{const p=JSON.parse(localStorage.getItem(key(c)));return p&&typeof p==='object'&&!Array.isArray(p)?p:{};}catch{return {};}}
+export function groupOpen(c,id,fallback=false){return preferences(c)[sensorContext(c)]?.[id]??fallback;}
+export function bindSensorGroups(c,root){
+ for(const d of root.querySelectorAll('details[data-cc-group]')){
+  if(d._sensorBound)continue;d._sensorBound=true;
+  d.addEventListener('click',e=>{if(e.target.closest('summary'))d._userToggle=true;});
+  d.addEventListener('toggle',()=>{if(!d._userToggle)return;d._userToggle=false;if(!d.isConnected||root.classList.contains('cc-picking'))return;const p=preferences(c),context=sensorContext(c);p[context]={...p[context],[d.dataset.ccGroup]:d.open};try{localStorage.setItem(key(c),JSON.stringify(p));}catch{}});
+ }
+}
+export function captureSensorView(c,role){
+ const root=c.shadowRoot,context=sensorContext(c),row=role?root.querySelector('[data-cc-source="'+role+'"],[data-me-row="'+role+'"]'):root.activeElement?.closest('[data-cc-source],[data-me-row]');
+ const containers=[...root.querySelectorAll('.menubox,[data-cc-root],.cc-content')];
+ const state={role:role||row?.dataset.ccSource||row?.dataset.meRow,focus:root.activeElement?.className,scroll:containers.map(e=>({selector:e.matches('.menubox')?'.menubox':e.matches('.cc-content')?'.cc-content':'[data-cc-root]',top:e.scrollTop,offset:row?row.getBoundingClientRect().top-e.getBoundingClientRect().top:null}))};
+ c._sensorViews??={};c._sensorViews[context]=state;return state;
+}
+export function restoreSensorView(c,state=c._sensorViews?.[sensorContext(c)]){
+ if(!state)return;requestAnimationFrame(()=>{if(c._ccPicker||c._ccHelpState)return;const root=c.shadowRoot,row=state.role?root.querySelector('[data-cc-source="'+state.role+'"],[data-me-row="'+state.role+'"]'):null;
+  for(const s of state.scroll){const el=root.querySelector(s.selector);if(!el)continue;el.scrollTop=s.top;if(row&&s.offset!==null&&el.scrollHeight>el.clientHeight)el.scrollTop+=row.getBoundingClientRect().top-el.getBoundingClientRect().top-s.offset;}
+  const action=state.focus?.includes('cc-info')?row?.querySelector('[data-cc-info]'):row?.querySelector('.cc-gear,.me-edit')||row?.querySelector('button');action?.focus({preventScroll:true});
+ });
+}
+export function sourceReady(c,v,k){const h=c._rawHass||c._hass,s=sourceStatus(v.sources[k],SOURCE_SPECS[k],h);if(s.status==='computed'&&k==='dew_point'){const t=sourceStatus(v.sources.temperature,SOURCE_SPECS.temperature,h),rh=sourceStatus(v.sources.humidity,SOURCE_SPECS.humidity,h);return t.status==='ready'&&rh.status==='ready'&&t.value>=-45&&t.value<=60&&rh.value>0;}if(s.status==='computed'&&k==='sun')return Number.isFinite(h?.states?.['sun.sun']?.attributes?.elevation);return ['ready','computed'].includes(s.status);}
+export function sensorStatus(c,k,v){
+ if(k==='rain_total'&&v.sources.rain.mode!=='disabled'&&(!v.sources[k].entity||v.sources[k].entity==='sensor.wetterstation_regenzaehler')&&(c._rawHass||c._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.backend==='native')return {status:'computed',warn:false,kind:'computed',text:'Intern automatisch · externer Statistikzähler optional'};
+ const source=v.sources[k],s=sourceStatus(source,SOURCE_SPECS[k],c._rawHass||c._hass);
+ const warn=['unconfigured','unavailable','invalid','unit'].includes(s.status)&&source?.mode!=='disabled';
+ const text=s.status==='disabled'?(source.entity?'Bewusst deaktiviert':'Nicht zugeordnet / deaktiviert · optional'):s.status==='computed'&&!sourceReady(c,v,k)?'Berechnet · Grundlagen fehlen':SOURCE_STATES[s.status];
+ return {...s,warn,kind:warn?'warning':s.status==='computed'?'computed':'neutral',text:(warn?'! ':'')+text};
+}
