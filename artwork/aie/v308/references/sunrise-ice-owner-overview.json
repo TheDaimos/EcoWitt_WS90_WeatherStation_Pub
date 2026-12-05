@@ -1,0 +1,76 @@
+{
+  "category": "sunrise_ice_possible",
+  "label": "Blitzeis bei Sonnenaufgang",
+  "owner_confirmed": true,
+  "source": "sunrise-ice-owner-overview.png",
+  "sha256": "a1720320adea0ab5719c1899fcead70fa99a0b0d92cd7bf489991adfce7d0671",
+  "size": [
+    1116,
+    1201
+  ],
+  "motifs": 15,
+  "active_runtime_assets": false,
+  "reason": "Owner category reference; individual images approximately 200–240px, not native 1024px/4x sources. No screenshot upscale added to active catalogue.",
+  "positions": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ]
+}
