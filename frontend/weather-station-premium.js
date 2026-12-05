@@ -1,4 +1,4 @@
-/* Weather Station Premium 2.4.0 DEV — Home Assistant Lovelace */
+/* Weather Station Premium 3.0.1 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
 import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=2.4.0';
 import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=2.4.0';

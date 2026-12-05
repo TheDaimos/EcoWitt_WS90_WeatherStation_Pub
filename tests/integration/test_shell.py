@@ -70,7 +70,7 @@ async def test_native_options_manual_23_roles_without_sidebar_and_abort(hass):
     await hass.async_block_till_done();assert frontend.async_panel_exists(hass,PANEL_PATH)
     assert entry.options['configuration']['sources']['temperature']['entity']=='sensor.manual_temperature'
 
-async def test_registry_discovery_ambiguity_units_and_manual_precedence(hass):
+async def test_registry_discovery_ambiguity_units_and_manual_precedence(hass,hass_ws_client):
     entry=await create(hass);registry=er.async_get(hass);devices=dr.async_get(hass)
     device=devices.async_get_or_create(config_entry_id=entry.entry_id,identifiers={('synthetic','station')},name='Synthetic device')
     def add(uid,name,value,unit,dc=None,sc=None):
@@ -80,13 +80,23 @@ async def test_registry_discovery_ambiguity_units_and_manual_precedence(hass):
     add('wind_a','Windgeschwindigkeit','2','m/s','wind_speed');add('wind_b','Windgeschwindigkeit','3','m/s','wind_speed')
     rain=add('counter','Niederschlag kumulativ','3','mm','precipitation','total_increasing')
     add('rate','Regenrate','2','mm/h','precipitation_intensity')
+    add('battery_voltage','Battery voltage','3.1','V','voltage')
+    capacitor=add('capacitor','Capacitor voltage','4.5','V','voltage')
+    battery=add('battery_percent','Battery','80','%','battery')
+    humidity=add('humidity_percent','Humidity','95','%','humidity')
+    uv=add('uv','UV Index','1.2','UVI')
+    lux=add('lux','Illuminance','6000','lx','illuminance')
     from custom_components.weather_station_premium.discovery import inspect
     report=inspect(hass,entry,device.id);s=report['suggestions']
     assert s['temperature']['source']['entity']==t and s['temperature']['status']=='unavailable'
     assert s['wind_speed']['confidence']=='ambiguous' and not s['wind_speed']['source']['entity']
     assert s['rain']['source']['entity']==rain and s['rain_rate']['source']['entity']!=rain
-    cfg=deepcopy(entry.options['configuration']);cfg['sources']['temperature']={'entity':'sensor.manual_override','mode':'entity'};entry.runtime_data.apply(cfg,0)
+    assert s['voltage']['source']['entity']==capacitor and s['battery']['source']['entity']==battery
+    assert s['humidity']['source']['entity']==humidity and s['uv_index']['source']['entity']==uv and s['illuminance']['source']['entity']==lux
+    cfg=deepcopy(entry.options['configuration']);cfg['sources']['temperature']={'entity':'sensor.manual_override','mode':'entity'};entry.runtime_data.apply(cfg,0,device_id=device.id)
     assert inspect(hass,entry,device.id)['suggestions']['temperature']['source']['entity']=='sensor.manual_override'
+    client=await hass_ws_client(hass);await client.send_json({'id':1,'type':'weather_station_premium/setup'})
+    response=await client.receive_json();assert response['success'] and response['result']['device_id']==device.id
 
 async def test_legacy_producer_blocks_before_native_registration(hass):
     from pytest_homeassistant_custom_component.common import MockConfigEntry

@@ -32,7 +32,7 @@ def defaults():
     return {'schema':1,'sources':sources,'parameters':{},'helpers':{**{k:v['default'] for k,v in HELPERS.items()},**{'hide_'+k:False for k in HIDES}},'effects':{},'lightning':{'enabled':False,'radius_km':10,'timeout_minutes':30}}
 
 def validate(value, own_entities=()):
-    if type(value) is not dict or value.get('schema') != 1 or any(type(value.get(k)) is not dict for k in ('sources','parameters','helpers','lightning')):
+    if type(value) is not dict or type(value.get('schema')) is not int or value.get('schema') != 1 or any(type(value.get(k)) is not dict for k in ('sources','parameters','helpers','lightning')):
         raise ValueError('Konfigurationsformat schema 1 erforderlich.')
     try:
         size = len(json.dumps(value,ensure_ascii=False,allow_nan=False))

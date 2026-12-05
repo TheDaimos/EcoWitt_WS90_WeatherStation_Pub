@@ -107,7 +107,7 @@ jobs:
             deliveries/V3.0.1/Weather-Station-Premium-V3.0.1-Previews.zip
             deliveries/V3.0.1/Configuration-Native-V3.0.1.pdf
             deliveries/V3.0.1/ecowitt_ws90_pkg_v2_4_0_legacy.yaml
-            deliveries/V3.0.1/V2.4.0-MIGRATION.md
+            deliveries/V3.0.1/V3.0.1-MIGRATION.md
             deliveries/V3.0.1/V3.0.1-INSTALLATION.md
             deliveries/V3.0.1/migrate-v240.py
             deliveries/V3.0.1/V3.0.1-TESTS.md

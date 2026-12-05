@@ -15,7 +15,12 @@ def runtime(hass):
 async def ws_setup(hass,connection,msg):
     try:
         from .discovery import inspect
-        rt=runtime(hass);result={**rt.status(),**inspect(hass,rt.entry,msg.get('device_id'),replace=msg.get('replace',False))}
+        rt=runtime(hass)
+        selected=msg.get('device_id',rt.entry.options.get('station_device'))
+        if 'device_id' not in msg and selected:
+            from homeassistant.helpers import device_registry as dr
+            if dr.async_get(hass).async_get(selected) is None:selected=None
+        result={**rt.status(),**inspect(hass,rt.entry,selected,replace=msg.get('replace',False))}
     except ValueError as err:connection.send_error(msg['id'],'not_ready',str(err));return
     connection.send_result(msg['id'],result)
 

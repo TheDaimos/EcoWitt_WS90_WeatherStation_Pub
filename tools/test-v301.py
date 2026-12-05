@@ -37,6 +37,8 @@ def main():
     selected=set(a.only.split(',')) if a.only else None
     if selected and 'ha-brand' in selected:
         checks.insert(0,('ha-brand',[sys.executable,'-m','pytest','-q','tests/integration/test_shell.py::test_fresh_native_install_no_package_helpers_or_yaml','--junitxml='+str(Q/'ha-brand.xml')]))
+    if selected and 'ha-discovery' in selected:
+        checks.insert(0,('ha-discovery',[sys.executable,'-m','pytest','-q','tests/integration/test_shell.py::test_registry_discovery_ambiguity_units_and_manual_precedence','--junitxml='+str(Q/'ha-discovery.xml')]))
     for name,cmd in checks:
         if selected and name not in selected:continue
         print('RUN',name,flush=True);start=time.monotonic();run=subprocess.run(cmd,cwd=R,capture_output=True,text=True,encoding='utf-8',errors='replace',env={**os.environ,'PYTHONIOENCODING':'utf-8'})

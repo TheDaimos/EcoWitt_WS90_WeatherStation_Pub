@@ -23,14 +23,17 @@ def score(role,entry,state):
     if role=='battery':return (90,'Batterieklasse / Prozent') if dc=='battery' or match('battery|batterie') else (0,'')
     if role=='wind_speed':return (90,'Windgeschwindigkeit; keine Böe') if not match('gust|bö|boe') and (dc=='wind_speed' or match('wind|geschwindigkeit')) else (0,'')
     if role=='wind_gust':return (100,'Explizite Böenbezeichnung') if match('gust|bö|boe') else (0,'')
-    if role=='wind_direction':return (90,'Windrichtung / Winkel') if match('direction|richtung|azimut') and match('wind') else (0,'')
+    if role=='wind_direction':return (95,'Windrichtungsklasse / Winkel') if dc=='wind_direction' else (90,'Windrichtung / Winkel') if match('direction|richtung|azimut|bearing') and match('wind') else (0,'')
     if role in {'rain','rain_total'}:return (95,'Kumulativer Niederschlag / total_increasing') if sc in {'total','total_increasing'} and (dc=='precipitation' or match('rain|regen|niederschlag')) and not match('rate|intens') else (0,'')
     if role=='rain_rate':return (90,'Niederschlagsintensität / mm pro Stunde')
     if role=='pressure':return (90,'Druckeinheit und Druckmetadaten') if dc in {'pressure','atmospheric_pressure'} or match('pressure|druck|barom') else (0,'')
     if role=='illuminance':return (95,'Beleuchtungsstärke in Lux')
     if role=='uv_index':return (95,'Expliziter UV-Index') if match('uv') else (0,'')
     if role=='solar_radiation':return (95,'Solarstrahlung in W/m²')
-    if role=='voltage':return (90,'Kondensator-/Spannungsmetadaten') if dc=='voltage' or match('voltage|spannung|kondens|capacitor') else (0,'')
+    if role=='voltage':
+        if match('capacitor|kondens|condens'):return (100,'Explizite Kondensatorspannung')
+        if match('battery|batterie|batt_'):return (0,'Batteriespannung ist kein Kondensatornachweis')
+        return (80,'Allgemeine Spannung; Kondensatorzuordnung prüfen') if dc=='voltage' or match('voltage|spannung') else (0,'')
     if role=='signal_strength':return (95,'Signalstärke in dBm')
     if role.startswith('lightning_'):
         if not match('lightning|blitz'):return 0,''

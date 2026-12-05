@@ -281,8 +281,8 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "sha256": "433a8bc22945d21565e5d0a563d7334eaab3847f3da3682411e1d81d5be1c379",
-      "bytes": 26464
+      "sha256": "a3b98a4195f3ae9c183120bd0af009892bba842e99ed1275988a675034e87641",
+      "bytes": 27593
     },
     "configuration-model.js": {
       "sha256": "d762824eee17f1e68a5818609fa9191b450c5b6550aa4ce50b6ecfe12c584f1d",
@@ -333,7 +333,7 @@
       "bytes": 50924
     },
     "weather-station-premium.js": {
-      "sha256": "9b466bbe5db64a6e05e9e7863713dcd2d7b71a7cedd007c2e6641901cc81c022",
+      "sha256": "c2033b5b4ca2a50220861c1d45619b47bb42b2455857d25fc9c78a5a5fa0f737",
       "bytes": 166444
     }
   }

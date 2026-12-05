@@ -1,3 +1,11 @@
+## V3.0.1 DEV - 2026-12-05
+
+- Native Python-AIE statt PKG-Laufzeit: 32 abgeleitete Sensor-/Binary-Sensor-Verträge, vorhandene Messwert-/Attributstruktur, echte Reports, Zeitfenster, Prioritäten und Bestätigungen nach V2.4.0-Referenz. Keine Package-/Helfer-YAML-Installation.
+- Ein zentraler ConfigEntry-Schreibweg mit Revision, Backup, Admin-WebSocket-/Service-Grenze; notwendige Laufzeitdaten über HA Store, gefilterte Ereignisse und sauberer Unload. Native Werte gewinnen; Legacy-Import einmalig, Registry-/Produzentenkonflikte vor Registrierung gesperrt.
+- Premium-Assistent, Geräte-/Entity-Registry-Vorschläge, Mehrdeutigkeiten und manuelle 23-Rollen-Bearbeitung über beide Zugänge. Kein HA-Neustart nach Sensoränderung; bisherige Sidebar-/Darstellungsoptionen erhalten.
+- Lokales 256/512-Branding aus bestehendem WSP-Logo im vollständigen DRA-Payload. Drei Renderer, Original-/Runtime-Assets, Legacy-PKG und Instrumenten-/Layout-CSS unverändert.
+- Gezielte native HA-/Paritäts-/Browser-/DRA-Nachweise, Installations-/Migrationsmatrix, native PDF-Ergänzung und tatsächliche DEV-Lieferung. Reale Betreiber-/Recorder-Abnahme und nicht belegte plattformübergreifende Legacy-Identitätsübernahme bleiben explizit offen.
+
 ## V3.0.0 DEV - 2026-12-04
 
 - Native HA-Integrationshülle, Config-/OptionsFlow, sauberes Panel-Setup/Unload und gemeinsame Sidebar-/Lovelace-Laufzeit. Keine neue AIE oder Sensorentitäten.

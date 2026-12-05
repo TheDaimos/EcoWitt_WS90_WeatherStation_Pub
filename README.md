@@ -1,12 +1,12 @@
-# V3.0.0 DEV · Native HA-Integration und Sidebar
+# V3.0.1 DEV · Native AIE und Intelligent Setup
 
-Integrationshülle 3.0.0 mit **unveränderter Wetterstation und PKG 2.4.0**. Native Einrichtung, Sidebar und bestehende Lovelace Card teilen dieselbe Laufzeit und zentrale Konfiguration. [Analyse-Einstieg](docs/V3.0.0-DEV-HANDOFF.md) · [Installation / DRA / Rückfall](docs/V3.0.0-INSTALLATION.md) · [PKG-Migration](docs/V2.4.0-MIGRATION.md) · [Bedienung](frontend/CONFIGURATION.md) · [PDF mit Integrationsanhang](docs/Configuration-Integration-V3.0.0.pdf). DEV-Vorabstand; echte HA-/Geräteabnahme steht aus.
+**PKG-freier nativer Erststart**, bestehende Wetterlogik und Premium-Oberfläche erhalten. Assistent, Geräte-/Sensorvorschläge und manuelle 23-Rollen-Verwaltung im WSP-Zahnrad sowie nativen Integrationsoptionen. Eine gemeinsame Konfiguration, Sidebar und Lovelace-Laufzeit. [Analyse-Einstieg](docs/V3.0.1-DEV-HANDOFF.md) · [Installation / DRA](docs/V3.0.1-INSTALLATION.md) · [Kontrollierte Legacy-Migration / Rückfall](docs/V3.0.1-MIGRATION.md) · [Bedienungsreferenz](frontend/CONFIGURATION.md) · [Native PDF-Ergänzung](docs/Configuration-Native-V3.0.1.pdf). DEV-Vorabstand: reale Geräte-/Recorder-Abnahme offen; aktive Legacy-Registry-Konflikte sperren einen ungeprüften Cutover.
 
 # Weather Station Premium
 
 Premium, manufacturer-independent local Home Assistant weather station card, starting with Ecowitt WS90 and Shelly/BTHome. YAML entity mapping.
 
-**Development branch: feature/v1.3-premium-redesign, integration V3.0.0 DEV.** [V2.4.0 frontend baseline](docs/V2.4.0-DEV-HANDOFF.md). Runtime source of truth: [frontend/](frontend/); byte-identical build copies for DRA: [integration](custom_components/weather_station_premium/). See [AIE Package](frontend/AIE-PKG.md), [weather states](frontend/AIE-Zustaende.md), [design](docs/DESIGN.md), and [immutable AIE Golden Masters](artwork/aie/golden-master/). Build the existing simulated demo with `python frontend/build-demo.py`.
+**Development branch: feature/v1.3-premium-redesign, native backend/UI V3.0.1 DEV.** [V3.0.0 rollback baseline](docs/V3.0.0-DEV-HANDOFF.md). Frontend source of truth: [frontend/](frontend/); identical build copies plus native backend: [integration](custom_components/weather_station_premium/). All three renderer engines, original/runtime artwork and [legacy PKG reference](frontend/ecowitt_ws90_pkg.yaml) remain unchanged. See [weather states](frontend/AIE-Zustaende.md), [design](docs/DESIGN.md), and [immutable AIE Golden Masters](artwork/aie/golden-master/). Build the explicitly simulated native-setup demo with `python frontend/build-demo.py`.
 
 For ChatGPT/code review, start with the [V2.2.3 analysis handoff](docs/V2.2.3-CHATGPT-HANDOFF.md). It links the current sources, original design references, actual before/after screenshots, 41 test runs, the real HA heartbeat findings, installation and delivery hashes. Anonymized V2.1.1/V2.2.2 package snapshots remain available; personal device mappings stay local.
 

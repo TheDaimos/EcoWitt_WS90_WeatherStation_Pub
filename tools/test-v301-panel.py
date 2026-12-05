@@ -65,6 +65,7 @@ def main():
             card.locator('[data-cc-native-device]').select_option('demo_station')
             card.locator('[data-cc-action=native-next]').click()
             assert card.locator('[data-cc-source]').count()==23
+            assert card.locator('[data-cc-reason]').count()==23
             card.locator('[data-cc-mode=voltage]').select_option('disabled')
             card.locator('[data-cc-action=native-cancel]').click()
             assert page.evaluate("demoHass.states['sensor.wetterstation_konfiguration'].state")=='0'

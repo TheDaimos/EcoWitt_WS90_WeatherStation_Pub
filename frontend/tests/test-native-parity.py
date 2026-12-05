@@ -8,7 +8,7 @@ model=importlib.import_module('_wsp_native.model');Engine=importlib.import_modul
 
 def compare(name,t=5,rh=96,d=4.4,w=1.8,g=2.5,lux=6500,elev=15,wet=1,increase=0,gap=False,reset=False,missing=False):
     f=PackageFixture();f.seed_real();f.tick();cfg=model.defaults();cfg['sources'].update(f.attr('sensor.wetterstation_konfiguration_quellen','sources'))
-    f.put('sensor.wetterstation_konfiguration','1',{'config':cfg});f.tick()
+    cfg=model.validate(cfg);f.put('sensor.wetterstation_konfiguration','1',{'config':cfg});f.tick()
     for k,value,unit in [('temperatur',t,'°C'),('luftfeuchtigkeit',rh,'%'),('taupunkt',d,'°C'),('geschwindigkeit',w,'km/h'),('geschwindigkeit_2',g,'km/h'),('niederschlagsmenge',42.6,'mm'),('beleuchtungsstarke',lux,'lx'),('druck',1033.1,'hPa'),('uv_index',0,'')]:f.put('sensor.ws90_'+k,value,{'unit_of_measurement':unit},age=700)
     f.put('binary_sensor.ws90_feuchte','on' if wet else 'off',age=700);f.put('sun.sun','above_horizon',{'elevation':elev});f.report()
     if missing:f.put('sensor.ws90_temperatur','unavailable',{'unit_of_measurement':'°C'})
@@ -51,4 +51,8 @@ f.time+=400;f.tick();assert e.step(f.states,f.time)['binary_sensor.wetterstation
 f.report();f.tick();out=e.step(f.states,f.time)
 assert f.states('binary_sensor.wetterstation_lokale_dunkelheit')=='off' and out['binary_sensor.wetterstation_lokale_dunkelheit'][0] is False
 assert e.memory['fog']['value'] is False
+bad=model.defaults();bad['schema']=True
+try:model.validate(bad)
+except ValueError:pass
+else:raise AssertionError('Boolean schema accepted at native write boundary')
 print(json.dumps({'comparisons':cases,'timing_report_outage_recovery_restart_lightning':'passed','reference':'unmodified PKG 2.4.0 via existing PackageFixture'}))
