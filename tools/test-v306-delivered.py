@@ -1,0 +1,11 @@
+"""Smoke the actual downloaded standalone delivery; no new screenshots."""
+from pathlib import Path
+import json,sys
+R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.0.6';sys.path.insert(0,str(R/'frontend/tests'))
+from browser_support import launch
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=launch(pw.chromium);p=b.new_page(viewport={'width':390,'height':844},has_touch=True);errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto((O/'Weather-Station-Premium-V3.0.6-DEV-Demo.html').as_uri());p.wait_for_function('window.demoCard?._nativeSetup?.ready');c=p.locator('weather-station-premium');c.locator('[data-close-menu]').tap();c.locator('[data-diag-gear]').tap();c.locator('[data-aie-tab=sources]').tap();before=p.evaluate('nativeDemo.status()');c.locator('[data-aie-source-edit=temperature]').tap();c.locator('[data-cc-mode]').locator('..').locator('.pd-trigger').tap();assert c.locator('.pd-options').is_visible();c.locator('[role=option]').filter(has_text='Deaktiviert').tap();assert p.evaluate('nativeDemo.status().revision')==before['revision'];c.locator('[data-cc-picker-back]').tap();p.wait_for_function('!demoCard._ccRoleEdit');after=p.evaluate('nativeDemo.status()');assert after['revision']==before['revision']+1
+ assert [k for k in before['configuration']['sources'] if before['configuration']['sources'][k]!=after['configuration']['sources'][k]]==['temperature'];assert before['configuration']['helpers']==after['configuration']['helpers'];assert c.locator('[data-me-row]').count()==31
+ c.locator('[data-close-menu]').tap();p.evaluate("demoCard._setPreset('master')");toggle=c.locator('[data-lunar-toggle]');toggle.tap();assert toggle.get_attribute('aria-expanded')=='true';assert c.locator('[data-moon-index]').count()==8;assert not errors,errors;b.close()
+(O/'DEMO-VERIFIED.json').write_text(json.dumps({'passed':True,'actual_downloaded_demo':True,'browser':'chromium','simulated_HA':True,'cases':['premium dropdown present in actual artifact','candidate no immediate write','Back confirms exactly one role and one revision','overview return / 31 roles','lunar toggle / eight original phases'],'screenshots':0},indent=2)+'\n');print('PASS downloaded V3.0.6 demo')

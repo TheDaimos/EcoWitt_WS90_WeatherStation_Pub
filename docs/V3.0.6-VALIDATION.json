@@ -171,8 +171,26 @@
     },
     {
       "test": "dra-consumer",
-      "passed": false,
-      "execution": "pending existing Linux DEV delivery job"
+      "passed": true,
+      "execution": "GitHub Actions / existing real DRA consumer"
+    },
+    {
+      "test": "delivered-demo",
+      "passed": true,
+      "result": {
+        "passed": true,
+        "actual_downloaded_demo": true,
+        "browser": "chromium",
+        "simulated_HA": true,
+        "cases": [
+          "premium dropdown present in actual artifact",
+          "candidate no immediate write",
+          "Back confirms exactly one role and one revision",
+          "overview return / 31 roles",
+          "lunar toggle / eight original phases"
+        ],
+        "screenshots": 0
+      }
     }
   ],
   "real_device_acceptance": "open",
