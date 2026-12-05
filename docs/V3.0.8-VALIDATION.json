@@ -821,5 +821,5 @@
   "real_device_acceptance": "open",
   "screenshots": 7,
   "graphics_contact_sheets": 3,
-  "delivery_status": "incomplete: awaiting two original sunrise ice graphics; DRA and artifact verification not executed yet"
+  "delivery_status": "pending actual DRA build and downloaded artifact verification; original sunrise artwork unavailable, explicit legacy fallback"
 }
