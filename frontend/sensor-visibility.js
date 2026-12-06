@@ -7,7 +7,7 @@ const identity=c=>'wsp.sensor-visibility:'+JSON.stringify(localCardIdentity(c));
 function preferences(c){const id=identity(c);let memory=states.get(c);if(!memory){memory=new Map();states.set(c,memory);}if(!memory.has(id)){let value={};try{value=JSON.parse(localStorage.getItem(id))||{};}catch{}memory.set(id,value&&typeof value==='object'&&!Array.isArray(value)?value:{});}return memory.get(id);}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const supportsVisibility=k=>direct.has(k);
-const visibilityConfig=c=>configurationState(c._rawHass||c._hass).config||initialConfiguration(c);
+const visibilityConfig=c=>{const v=configurationState(c._rawHass||c._hass).config;return v?.schema===1&&v.sources?v:initialConfiguration(c);};
 // Effective visibility is not the stored preference. Restoring a source restores its independent user preference.
 function displayState(c,k,v){
  if(!supportsVisibility(k))return {on:preferences(c)[k]!==false,blocked:false};

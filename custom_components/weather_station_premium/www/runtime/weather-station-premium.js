@@ -1,9 +1,9 @@
 import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.9';
 import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
-import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.7';
+import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.10';
 import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.7';
-/* Weather Station Premium 3.0.9 DEV — Home Assistant Lovelace */
+/* Weather Station Premium 3.0.10 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
 import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=2.4.0';
 import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=2.4.0';
@@ -13,14 +13,14 @@ import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
 import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.4.0';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.7';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.0.9';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.0.10';
 import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.0.2';
 import {moonMaterialCSS} from './moon-material.js?v=2.4.0';
 import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
-import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.9';
+import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.10';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity} from './configuration-model.js?v=3.0.9';
-const TAG='weather-station-premium',VERSION='3.0.9',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+const TAG='weather-station-premium',VERSION='3.0.10',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
@@ -229,7 +229,7 @@ class WeatherStationPremium extends HTMLElement{
  _systemSnapshot(){return systemSnapshot(this);}
  _id(k){const id=this._config?.entities?.[k];return k==='dew_point'?dewSourceEntity(this._rawHass||this._hass,id):id;}_state(k){return this._hass?.states?.[this._id(k)];}_n(k){return num(this._state(k)?.state);}_u(k){return this._state(k)?.attributes?.unit_of_measurement||'';}
  _wind(k){let f={'m/s':3.6,'km/h':1,mph:1.609344,kn:1.852,kt:1.852,knots:1.852,'ft/s':1.09728}[this._u(k).toLowerCase()];return Number.isFinite(f)?this._n(k)*f:NaN;}
- _reading(k){let v=this._n(k),u=this._u(k);if(k==='wind_speed'||k==='wind_gust'){let w=this._wind(k);if(Number.isFinite(w)){u=this._config.wind_unit;v=u==='m/s'?w/3.6:w;}}const direction=k==='wind_speed'&&Number.isFinite(this._wind(k))?(this._wind(k)>0?cardinal(this._n('wind_direction')):''):'';const reading=`${fmt(v,defs[k]?.[3]??1)}${u&&Number.isFinite(v)?`<small>${esc(u)}</small>`:''}`;return `${['wind_speed','wind_gust'].includes(k)?`<span class="wind-measure">${reading}</span>`:reading}${k==='dew_point'&&this._id(k)==='sensor.wsp_configuration_dew_point'?'<small>berechnet</small>':''}${direction&&direction!=='—'?`<span class="wind-separator" aria-hidden="true">·</span><span class="wind-cardinal metal-gold">${direction}</span>`:''}`;}
+ _reading(k){let v=this._n(k),u=this._u(k);if(k==='wind_speed'||k==='wind_gust'){let w=this._wind(k);if(Number.isFinite(w)){u=this._config.wind_unit;v=u==='m/s'?w/3.6:w;}}const direction=k==='wind_speed'&&Number.isFinite(this._wind(k))?(this._wind(k)>0?cardinal(this._n('wind_direction')):''):'';const reading=`${fmt(v,defs[k]?.[3]??1)}${u&&Number.isFinite(v)?`<small>${esc(u)}</small>`:''}`;return `${['wind_speed','wind_gust'].includes(k)?`<span class="wind-measure">${reading}</span>`:reading}${k==='dew_point'&&this._id(k)==='sensor.wsp_configuration_dew_point'?'<small class="metal-blue-computed">berechnet</small>':''}${direction&&direction!=='—'?`<span class="wind-separator" aria-hidden="true">·</span><span class="wind-cardinal metal-gold">${direction}</span>`:''}`;}
  _icon(k){let d=defs[k];return d[4]?`<img class="instrument-icon" src="${asset(aieIcon(this,k,d[4]))}" alt="">`:`<span class="medal"><ha-icon icon="mdi:${d[1]}"></ha-icon></span>`;}
  _head(k,title){return `<div class="panel-header"><div class="instrument-heading"><button data-icon-size-toggle="${k}" aria-label="Instrumentengröße wechseln" title="Instrumentengröße wechseln">${this._icon(k)}</button><button data-open="${k}" aria-label="${esc(title||defs[k][0])} Details"><span class="name">${esc(title||defs[k][0])}</span></button></div><button data-info="${k}" title="${k==='rain'?'Niederschlag einrichten':'Messwert-Informationen'}" aria-label="${k==='rain'?'Niederschlag einrichten':'Messwert-Informationen'}"><img class="premium-info-icon" src="${asset('info')}" alt=""></button></div>`;}
  _hist(k){return `<div class="chart" data-chart="${k}" role="button" tabindex="0" aria-label="Historie öffnen"><span class="hint">Verlauf wird geladen …</span></div><div class="statgrid" data-stats="${k}"></div><div class="summary" data-summary="${k}"></div><button class="period" data-period="${k}" title="Tap: nächster Zeitraum · Halten: Auswahl"><span data-period-label="${k}">Heute</span><ha-icon icon="mdi:chevron-down"></ha-icon></button>`;}
@@ -276,6 +276,7 @@ class WeatherStationPremium extends HTMLElement{
 .menu .menutitle [data-close-menu]:focus-visible .premium-close-icon{filter:drop-shadow(0 0 3px #f4d18b) drop-shadow(0 0 5px #f4d18b88)}
 .menu:focus{outline:none}
 ${stationCSS}${moonMaterialCSS}${detailRefinementCSS}${skyEvidenceCSS}${premiumButtonCSS}${lunarRefinementCSS}${visibilityCSS}
+.metal-blue-computed{color:#a7d5ff!important;font-weight:650;filter:drop-shadow(0 1px 1px #000b)}@supports(background-clip:text){.metal-blue-computed{background:linear-gradient(180deg,#e1f7ff 4%,#83cfff 28%,#307cae 52%,#c6ebff 76%,#5794cf 96%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
 /* Weather emblems float in front. The full-bleed surface is separate from the bezel and content inset. */
 /* Keep the original nine-slice artwork at its original scale, but clip its
    opaque inner backing. Measured source edge widths: top 82, right 38,

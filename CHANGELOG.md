@@ -1,3 +1,10 @@
+# V3.0.10 DEV
+
+- Alle nicht zugeordneten Sensorrollen erhalten roten Status und Kategorie-Warndreieck mit Zähler; keine doppelte Statusmeldung.
+- Auge zeigt effektive Sichtbarkeit; fehlende/deaktivierte Quelle erzwingt Ausblendung, persönliche Präferenz bleibt unverändert. Temporär nicht verfügbare Quellen bleiben entsprechend der Benutzerwahl sichtbar.
+- Berechnet-Status und Taupunkt-Markierung metallisch blau; bei fehlender Berechnungsgrundlage Warnstatus.
+- Initialisierung ohne gültige native Konfiguration korrigiert; keine neue PKG, keine Änderung der AIE-Fachlogik, Grafikbibliothek oder Writer.
+
 # V3.0.9 DEV
 
 - Alle 126 Eingänge/124 eindeutigen Grafikquellen nachvollzogen; Rahmenvarianten und bestehende IDs erhalten. Drei dokumentierte Zuordnungskonflikte bleiben archiviert.

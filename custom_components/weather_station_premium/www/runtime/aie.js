@@ -1,8 +1,8 @@
 import {WEATHER_LABELS,WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.9';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.9';
-import {bindSensorGroups} from './sensor-ui.js?v=3.0.7';
-import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.9';
-import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.9';
+import {bindSensorGroups} from './sensor-ui.js?v=3.0.10';
+import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.10';
+import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.10';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
 const LABELS=WEATHER_LABELS;
 const ICONS=WEATHER_DEFAULTS;

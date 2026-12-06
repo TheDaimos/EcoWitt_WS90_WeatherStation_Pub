@@ -3,7 +3,7 @@ import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
 import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.10';
 import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.7';
-/* Weather Station Premium 3.0.9 DEV — Home Assistant Lovelace */
+/* Weather Station Premium 3.0.10 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
 import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=2.4.0';
 import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=2.4.0';
@@ -20,7 +20,7 @@ import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
 import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.10';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity} from './configuration-model.js?v=3.0.9';
-const TAG='weather-station-premium',VERSION='3.0.9',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+const TAG='weather-station-premium',VERSION='3.0.10',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
