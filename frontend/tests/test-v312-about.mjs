@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {LICENSE_TEXT,PRODUCT_NAME,displayStationTitle,aboutContent,projectHubContent} from '../about.js';
+import {LICENSE_TEXT,PRODUCT_NAME,displayStationTitle,aboutContent,projectHubContent,aboutNavigation,licenseContent} from '../about.js';
 const root=new URL('../../',import.meta.url),read=p=>readFileSync(new URL(p,root));
 assert.equal(PRODUCT_NAME,'Weather Station Premium');
 for(const v of [undefined,'','Wetter Station Premium','Wetterstation Premium','Weather Station Premium'])assert.equal(displayStationTitle(v),PRODUCT_NAME);
@@ -14,7 +14,11 @@ assert.match(read('README.md').toString('utf8').slice(0,200),/Originalentwicklun
 assert.match(LICENSE_TEXT,/ausnahmslos an erster Stelle/);
 assert.match(LICENSE_TEXT,/keine OSI-anerkannte/);
 const logo=read('frontend/assets/ck-logo.webp');assert.equal(logo.length,44912);assert.equal(createHash('sha256').update(logo).digest('hex'),'06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51');assert.deepEqual(logo,read('custom_components/weather_station_premium/www/runtime/assets/ck-logo.webp'));
-const output=aboutContent({frontendVersion:'3.0.12 DEV',_hass:{states:{sensor:{}}}},x=>x+'.webp');assert.match(output,/data-wsp-author/);assert(output.indexOf('class="wsp-ck-logo"')<output.indexOf('data-wsp-author'));assert.match(output,/Konzept &amp; Entwicklung: Christian Köhler/);assert.match(output,/Christian Köhler/);assert.match(output,/ck-logo.webp/);assert.match(output,/3.0.12 DEV/);assert.equal((output.match(/<h4>/g)||[]).length,7);assert(!output.includes('data-aie-save'));assert(!output.includes('data-aie-toggle'));
-const hub=projectHubContent(n=>'local/'+n+'.webp');assert.equal((hub.match(/data-project=&quot;/g)||[]).length,6);assert(hub.includes('project-hub-wsp.png'));assert(hub.includes('weather-router-pub'));assert(hub.includes('aurora-borealis-pub'));assert(hub.includes('deploy-relay-agent-pub'));assert(hub.includes('GitHub · privat'));assert(!hub.includes('gps-cat-and-dog-tracker-dev'));assert(!hub.includes('&lt;script'));assert(hub.includes('sandbox="allow-popups allow-popups-to-escape-sandbox"'));
+const c={frontendVersion:'3.0.12 DEV',_hass:{states:{sensor:{}}}},asset=x=>'local/'+x+'.webp';
+const output=aboutContent(c,asset),nav=aboutNavigation(asset),legal=licenseContent(c);
+assert.equal(output,projectHubContent(asset));assert.equal((output.match(/data-project=&quot;/g)||[]).length,6);
+assert(output.includes('project-hub-wsp.png'));assert(output.includes('weather-router-pub'));assert(output.includes('aurora-borealis-pub'));assert(output.includes('deploy-relay-agent-pub'));assert(output.includes('GitHub · privat'));assert(!output.includes('gps-cat-and-dog-tracker-dev'));assert(!output.includes('&lt;script'));assert(output.includes('sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"'));assert(!output.includes('allow-scripts'));
+assert(output.includes('Mit &lt;strong&gt;Weather Station Premium&lt;/strong&gt; werden lokale Wetterdaten verständlich erlebbar.'));assert(output.includes('Konzept und Entwicklung: Christian Köhler'));assert(!output.includes('Vollständige Lizenzbedingungen'));assert(nav.includes('data-aie-tab="license"'));assert(nav.includes('info.webp'));assert(nav.includes('close-premium.webp'));
+assert.match(legal,/data-wsp-author/);assert.match(legal,/Der ursprüngliche Urheber muss in allen projektbezogenen Urheber- und Mitwirkendenlisten an erster Stelle genannt werden\./);assert.match(legal,/3.0.12 DEV/);assert.equal((legal.match(/<h4>/g)||[]).length,7);assert(!legal.includes('data-aie-save'));assert(!legal.includes('data-aie-toggle'));
 for(const [name,digest] of [['project-hub-icons.webp','28c1f3e5d6d8ee1d335fff677361dc4b9cbad9abb19dc06e7d469d5066d63271'],['project-hub-wsp.png','a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c']]){const raw=read('frontend/assets/'+name);assert.equal(createHash('sha256').update(raw).digest('hex'),digest);assert.deepEqual(raw,read('custom_components/weather_station_premium/www/runtime/assets/'+name));}
 console.log('PASS license/author/brand parity, 7 license sections, exact original logo and custom title preservation');

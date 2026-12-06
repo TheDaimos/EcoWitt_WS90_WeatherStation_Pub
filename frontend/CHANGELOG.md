@@ -124,3 +124,6 @@
 - Sieben Ansichten, responsive Windansicht, Astronomie und Wettereffekte.
 
 Weitere historische Änderungen und Installationshinweise: README.md.
+
+
+**About-Darstellung (freigegebene Demo V2):** Direkter Project Hub aus den Einstellungen, Rechtliches hinter goldenem Info-i, dezenter Entwicklervermerk, vollständige Lizenz unverändert.

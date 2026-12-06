@@ -252,3 +252,6 @@ Menüfeedback, dynamische Titel, kompaktere Dialogprofile und synchronisierte De
 
 ## V1.2.0
 - Wipeable weather effects, astronomy and historical instruments. Exact rollback ZIP remains local; not imported as a release.
+
+
+**About-Darstellung (freigegebene Demo V2):** Direkter Project Hub aus den Einstellungen, Rechtliches hinter goldenem Info-i, dezenter Entwicklervermerk, vollständige Lizenz unverändert.

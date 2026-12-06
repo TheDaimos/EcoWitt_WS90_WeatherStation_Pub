@@ -49,3 +49,6 @@ Premium, manufacturer-independent local Home Assistant weather station card, sta
 For ChatGPT/code review, start with the [V2.2.3 analysis handoff](docs/V2.2.3-CHATGPT-HANDOFF.md). It links the current sources, original design references, actual before/after screenshots, 41 test runs, the real HA heartbeat findings, installation and delivery hashes. Anonymized V2.1.1/V2.2.2 package snapshots remain available; personal device mappings stay local.
 
 Development snapshot, not a released or visually approved final version. Real-device validation remains pending. The 38 original AIE graphics are immutable; runtime variants are stored separately. Personal entity IDs, locations, credentials, personal installation YAML and private screenshots must remain local.
+
+
+**About-Darstellung (freigegebene Demo V2):** Direkter Project Hub aus den Einstellungen, Rechtliches hinter goldenem Info-i, dezenter Entwicklervermerk, vollständige Lizenz unverändert.
