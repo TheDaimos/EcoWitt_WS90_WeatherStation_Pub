@@ -1610,5 +1610,275 @@
     ],
     "runtime_sha256": "e4b46b250b033ea2dbaf7e1295be476bb1b0c4a7cf5c0c60177a86c01c27e75a",
     "runtime_bytes": 362278
+  },
+  {
+    "asset": "aie-v309-frost_01",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Bronze-Ikone mit frostigen Blättern im Morgenglühen-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "f4304fa6be6aef6f55aa0fa8ef052655e71a525bcbd674b10c30fa26e5e78aa8",
+    "runtime_bytes": 387756
+  },
+  {
+    "asset": "aie-v309-frost_02",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Bronzegerahmte Winterfrost-Landschaft-8.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "dcde81b6d0cffdd7eb035505f403e8dac78c11be5784e3a687e134c8086f1e1d",
+    "runtime_bytes": 658702
+  },
+  {
+    "asset": "aie-v309-frost_03",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Bronzener Frostblatt-Kreis-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "2a5c46688dda8329e03af2dbcb812dc5f4304efbc4598803b8b21fabf6acd172",
+    "runtime_bytes": 382156
+  },
+  {
+    "asset": "aie-v309-frost_04",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostglitzer im Sonnenaufgang-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "3db423d4007bd63e0c0c664feb836a17b370a412e5bbb184db99241909fb2f50",
+    "runtime_bytes": 463518
+  },
+  {
+    "asset": "aie-v309-frost_05",
+    "category": "hoarfrost_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostige Berglandschaft im Silberrahmen-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "d59fcc0db3e5cf097d30127cef5d05d359a18938eb5db6eeb2616d46d1bcabf6",
+    "runtime_bytes": 446270
+  },
+  {
+    "asset": "aie-v309-frost_06",
+    "category": "hoarfrost_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostige Blätter im Bronze-Goldrahmen-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "681278055f7e453d3a2bfabc61fe6a84c5af5589e22bb7b5193452d627cab196",
+    "runtime_bytes": 389338
+  },
+  {
+    "asset": "aie-v309-frost_07",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostige Blätter im Bronze-Rahmen-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "b764b27e7075cce05f4c8b6a7ff8a95ec04cb09e16853e87add7e5343cb49687",
+    "runtime_bytes": 636052
+  },
+  {
+    "asset": "aie-v309-frost_08",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostige Flusslandschaft im Bronzerahmen-6.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "34b092d91e7b4df76cc3078da14dff90134b86053799d8be878a26f3a6e649d4",
+    "runtime_bytes": 614952
+  },
+  {
+    "asset": "aie-v309-frost_09",
+    "category": "hoarfrost_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostige Gräser im Goldrahmen-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "2b3480313ea759c45dcae1542f58110250595ab47ac389c9557475e9fca9395d",
+    "runtime_bytes": 404376
+  },
+  {
+    "asset": "aie-v309-frost_10",
+    "category": "hoarfrost_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostige Herbstblätter im Silberrahmen-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "edcb345766e33502f333ac654331a9d59570f8af6d8fde10959689d257d4e987",
+    "runtime_bytes": 392048
+  },
+  {
+    "asset": "aie-v309-frost_11",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostige Winterlandschaft im Bronzerahmen-2.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "931d7195ea6bcb9ee55039ecffe92591b9a56e08d571182528ed0b940c1163a4",
+    "runtime_bytes": 618536
+  },
+  {
+    "asset": "aie-v309-frost_12",
+    "category": "hoarfrost_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostiger Dachwinkel im Morgenlicht-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "3fa1bec6a79894a2a971e817b3e4f79d63e0160af8f52431b3dfb897d193e608",
+    "runtime_bytes": 396512
+  },
+  {
+    "asset": "aie-v309-frost_13",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Frostiger Sonnenaufgang am Winterfluss-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "dfcc78a8fa71c89524bea23138b0148dc09d0fecacb0a60c6b7576d364a34349",
+    "runtime_bytes": 694150
+  },
+  {
+    "asset": "aie-v309-frost_14",
+    "category": "hoarfrost_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Glänzendes Frostgras im Chrome-Medaillon-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "53d924c0c9983603cef99c5353aa09d94b9bc3a6ede7de414bdcc7b12d794e03",
+    "runtime_bytes": 432666
+  },
+  {
+    "asset": "aie-v309-frost_15",
+    "category": "hoarfrost_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Goldener Frostmorgen im Bergmedaillon-5.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "f96af6f364f87e0a9c9be1be7e82450c198181d5ade1b1104d831c3fb2fe4b8d",
+    "runtime_bytes": 415310
+  },
+  {
+    "asset": "aie-v309-frost_16",
+    "category": "hoarfrost_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Goldrahmen mit frostbedeckten Blättern-6.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "6c31d7c697c6980741b4568e6bbdf5c2abd29fcd7cd4ededa4d6d6b17631a2fd",
+    "runtime_bytes": 422652
+  },
+  {
+    "asset": "aie-v309-frost_17",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Winterfrost im Bronze-Rahmen-7.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ad1671e9aa6ad295627de39053a22ea6778a2d85467afc2f362230f7be094ef0",
+    "runtime_bytes": 540828
+  },
+  {
+    "asset": "aie-v309-frost_18",
+    "category": "hoarfrost_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Reif",
+    "source_group": 12,
+    "source_filename": "Winterfrost im bronzenen Rahmen-5.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "c605085dec779d3fab9da4a3f166b1abbfcbf661721d27225e2fbef6f3a9f955",
+    "runtime_bytes": 544230
   }
 ]
