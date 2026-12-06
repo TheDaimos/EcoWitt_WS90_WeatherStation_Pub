@@ -815,5 +815,65 @@
     ],
     "runtime_sha256": "4fb8eaf8e1763d823e365ada0e47ba1d20246aca299b78cf6c58a3e6d69db52c",
     "runtime_bytes": 414278
+  },
+  {
+    "asset": "aie-v309-stormy_01",
+    "category": "stormy",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Stürmisch",
+    "source_group": 17,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_34-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "59d9c8d23ad0e0f9a8097ad6bdf2827c0e6ec8dd6449cd298080e3e4137ac973",
+    "runtime_bytes": 402658
+  },
+  {
+    "asset": "aie-v309-stormy_02",
+    "category": "stormy",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Stürmisch",
+    "source_group": 17,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_36-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ff6653abf35ccbf45dc9ac425887aa9f1694d451f429f4ef30956ac02725b2fa",
+    "runtime_bytes": 407824
+  },
+  {
+    "asset": "aie-v309-stormy_03",
+    "category": "stormy",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Stürmisch",
+    "source_group": 17,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_38-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "b1e5c8468a8244053f2e2985beb7f69aa3f6b405d89d13962d5da5f7579908bc",
+    "runtime_bytes": 489942
+  },
+  {
+    "asset": "aie-v309-stormy_04",
+    "category": "stormy",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Stürmisch",
+    "source_group": 17,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_40-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "9a98753bdb50a1634300f4d43454f3eccb7519e5c05dcd1aa1bff1e7186227e1",
+    "runtime_bytes": 475284
   }
 ]
