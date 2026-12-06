@@ -29,7 +29,10 @@ export function sourceReady(c,v,k){const h=c._rawHass||c._hass,s=sourceStatus(v.
 export function sensorStatus(c,k,v){
  if(k==='rain_total'&&v.sources.rain.mode!=='disabled'&&(!v.sources[k].entity||v.sources[k].entity==='sensor.wetterstation_regenzaehler')&&(c._rawHass||c._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.backend==='native')return {status:'computed',warn:false,kind:'computed',text:'Intern automatisch · externer Statistikzähler optional'};
  const source=v.sources[k],s=sourceStatus(source,SOURCE_SPECS[k],c._rawHass||c._hass);
- const warn=['unconfigured','unavailable','invalid','unit'].includes(s.status)&&source?.mode!=='disabled';
- const text=s.status==='disabled'?(source.entity?'Bewusst deaktiviert':'Nicht zugeordnet / deaktiviert · optional'):s.status==='computed'&&!sourceReady(c,v,k)?'Berechnet · Grundlagen fehlen':SOURCE_STATES[s.status];
- return {...s,warn,kind:warn?'warning':s.status==='computed'?'computed':'neutral',text:(warn?'! ':'')+text};
+ const unassigned=s.status==='unconfigured'||s.status==='disabled'&&!source?.entity;
+ const disabled=s.status==='disabled'&&!unassigned;
+ const computedMissing=s.status==='computed'&&!sourceReady(c,v,k);
+ const warn=unassigned||computedMissing||['unavailable','invalid','unit'].includes(s.status);
+ const text=unassigned?'Nicht zugeordnet / deaktiviert':disabled?'Bewusst deaktiviert':computedMissing?'Berechnet · Grundlagen fehlen':SOURCE_STATES[s.status];
+ return {...s,warn,kind:unassigned?'unassigned':warn?'warning':s.status==='computed'?'computed':'neutral',text};
 }
