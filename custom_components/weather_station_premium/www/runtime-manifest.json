@@ -14,12 +14,12 @@
       "bytes": 4208
     },
     "about.js": {
-      "sha256": "60e71b97f122921be55c96667cb65c29d175ab8742acd569cccc718ef26e9fc6",
-      "bytes": 9275
+      "sha256": "fcfb20ad0d0c36d06d8542fd8e175406a9d7ee198cb262b407f357232eb04b46",
+      "bytes": 34389
     },
     "aie.js": {
-      "sha256": "69c5e9a7e607777ecdbac2d127f9835e73fd36df0f15f2eece6af4aa76928f99",
-      "bytes": 55320
+      "sha256": "5853644946bba1b260678db93cd0b845e3f59479fc9880363d26fbcac8cba8a0",
+      "bytes": 55487
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -772,6 +772,14 @@
     "assets/pressure.webp": {
       "sha256": "5328bc8e5b8b246ea5614aead05dbe1a68240a744520cd03405d53663fb7dbc5",
       "bytes": 76590
+    },
+    "assets/project-hub-icons.webp": {
+      "sha256": "28c1f3e5d6d8ee1d335fff677361dc4b9cbad9abb19dc06e7d469d5066d63271",
+      "bytes": 62474
+    },
+    "assets/project-hub-wsp.png": {
+      "sha256": "a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c",
+      "bytes": 373981
     },
     "assets/rain-emblem.webp": {
       "sha256": "a8186272dfa85b9b9cb37aeb3a16667ca8e9197a05501a79757d7f02e7dbe70a",
