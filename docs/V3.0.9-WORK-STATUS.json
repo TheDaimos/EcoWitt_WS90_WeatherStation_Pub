@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "not started",
+    "B": "1/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "partial: protected-code/write-handler proof passed; full installed V309/DRA delivery blocked by archive"
@@ -271,9 +271,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "9c9fecb63bff93dd267173d11ce9c30e68fdbe8be7a229a6f5108216382c5351",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_10",
       "pixel_sha256": "137042c2578a9f25c146c0ef69a8a69fc3e8ea36a15ae1925b6a1668f0dcd57a",
       "original_dimensions": [
         1254,
@@ -287,7 +287,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-04-wolke-tropfen",
+          "phash_distance": 10,
+          "rgba_mae_128": 25.096
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_10.webp",
+      "provided_retina_sha256": "1485b7d384db038554a7a998ab968926db82a92574dd93bdcaba135f6e465de4",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "46bf075e52f486154f6d1910e0bd3339348e54ceb0bd98306afe54dac0547415",
+      "original_alpha_changes": 2451,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "a959b69eb71ee253960ab8586cc0472baa3728b5a4ecf3e0c9fea944277516d4",
+      "runtime_bytes": 419172,
+      "changed_alpha_pixels_at_1024": 1731,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Vereiste Straße im goldenen Morgengrauen-3.webp",
@@ -297,9 +319,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "d6e7abca7d4a12589cb3b284b205786cc8b4efe91432ee62c7a6470a686fa5fa",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_11",
       "pixel_sha256": "5ada3eff2c4cc1f98bde1f5b86a0c319e2fae2c6ac09b492d791fbd0e1770fc0",
       "original_dimensions": [
         1254,
@@ -313,7 +335,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_11.webp",
+      "provided_retina_sha256": "162c442553cc1efdc0ba7074eecfe7cb500b5239c2f2a3a74ca83a2ad14c170c",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "096b2918a2302a93539395db29a52f15d83461de6f7382c612309858b3d20ab3",
+      "original_alpha_changes": 114,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "cda7a605efc06836c52a4a6f1dfdcc516e87f721f86d52e5e6196004c142579f",
+      "runtime_bytes": 595714,
+      "changed_alpha_pixels_at_1024": 86,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Vereiste Straße im goldenen Morgenlicht-5.png",
@@ -323,9 +361,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "f702f0b7c41d64e446a48da33853bf00dcb5565b944baec01770c329ad9d4423",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_12",
       "pixel_sha256": "21d14a3118279fbde6bdfc0adfa0764b2c13ede29d3dc6b749f49a80a6aa84f5",
       "original_dimensions": [
         1254,
@@ -339,7 +377,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_12.png",
+      "provided_retina_sha256": "5348f5d1bf9cb95d0806ea8095fb9238bea78ce63a5e722f42f1a10e4d694570",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "edcef6b927d9cd8d42f25b71eb6125f2ccdd58b688f75759e663737343df5bc9",
+      "original_alpha_changes": 13078,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "5205cb4c31fdbc3c1d57e5633ed820a63a5e8c7bf1f5350117e6e31fc1b5aadd",
+      "runtime_bytes": 386026,
+      "changed_alpha_pixels_at_1024": 8883,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Vergoldetes Winterstraßen-Abzeichen im Sonnenaufgang-1.png",
@@ -349,9 +403,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "ca3edba627d41cc85bd487df353889c793524a8aced3f2ccd6fddb35916914d3",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_13",
       "pixel_sha256": "1d7b0e762da9edb0da682776d31f6e8924dedf7456bfce229a51cb97fbfd8ddf",
       "original_dimensions": [
         1254,
@@ -365,7 +419,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_13.png",
+      "provided_retina_sha256": "3cb3532ebb7945c5d074c537d5598309409b8d7740fe03a3c3f8106652d42d81",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "c9a1946097eb51121e0a216c9bb8092c1005eeade9922c2c226bea813011238f",
+      "original_alpha_changes": 5950,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "542346be156ff9239c73693ce7a159c2e16319854b3b055871ec695437b3eaba",
+      "runtime_bytes": 438764,
+      "changed_alpha_pixels_at_1024": 4148,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Wintersonne über vereister Straße-4.png",
@@ -375,9 +445,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "73078bd0e6f5a71a50c04cd74dd6cb117426e27139727eec4e593c74890a2528",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_14",
       "pixel_sha256": "1b47b122a9a63d0e8ec746a2611b4bdd9480a9fc65955f035cb45e84335935ed",
       "original_dimensions": [
         1254,
@@ -391,7 +461,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_14.png",
+      "provided_retina_sha256": "9fa1c650a130501a226b9404bc48805d992b1c96146fe4131125b32abe26fd07",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "11532b5a1a07d60019426dd842d1fcce7d2ef1c58174918027766a4699e415f4",
+      "original_alpha_changes": 1018,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "ac2af7cf1c927ab43f3952bfb53414b75cae791bd0f0d30f71148d85b4bd4f1d",
+      "runtime_bytes": 587090,
+      "changed_alpha_pixels_at_1024": 893,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Wintersonnenaufgang am Eisweg-2.webp",
@@ -401,9 +487,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "a448c4d90e5f466e19da462b9f844e8f1739313e51d2469d8088bfb94acfbe23",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_15",
       "pixel_sha256": "f17bd995f9be87cd8aee12eb76127874f491c7c99e2c87d456698499ff10c51c",
       "original_dimensions": [
         1254,
@@ -417,7 +503,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_15.webp",
+      "provided_retina_sha256": "80da5267ce9c3ea2010c9f5de6aadec402c1c55828ca86b314c8360354aa8f9a",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "7b01287099135b32d5d3c631b5cd2bdf2511ea98c450521c879c38f44aee6713",
+      "original_alpha_changes": 2678,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "5c89520b07f04d246b5fa1468ed52144a8e10f33aba4f4692ebd77b00f283eaa",
+      "runtime_bytes": 388674,
+      "changed_alpha_pixels_at_1024": 1925,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Bronzener Rahmen mit eisiger Winterstraße-1.webp",
@@ -427,9 +529,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "6e4fc42646645eb008d1759d614955958c16c2c3604865d5f0d30ab0bc264218",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_01",
       "pixel_sha256": "f19dfcf7eb808f48d4b176dad7644786b54f37a6dd5903b737fe340e28681f75",
       "original_dimensions": [
         1254,
@@ -443,7 +545,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_01.webp",
+      "provided_retina_sha256": "1e70c217a8def8e17a88bec0c4c1957f36c56724972b3ef92be241432433cc88",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "0951993f0e620cb34037f6aea4704e2d74df91e1c0237e1cad69acc171b2441f",
+      "original_alpha_changes": 7378,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "3c4796784fa3e5aa78df11cfe0851e861f14d2440c0279a1cca04e673c375bf7",
+      "runtime_bytes": 455548,
+      "changed_alpha_pixels_at_1024": 5107,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Eisglatte Straße im goldenen Morgenlicht-1.png",
@@ -453,9 +571,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "89d722cb381b1310bb14089ddcb55e72340b4c0780a7fcaf6fa19253708b6e40",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_02",
       "pixel_sha256": "823acf148085f5091e2df355e3bd6a382fa6833163ce69a80c713ced64de3eb6",
       "original_dimensions": [
         1254,
@@ -469,7 +587,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_02.png",
+      "provided_retina_sha256": "ffb7ab8c3e8f1c248c1b16440d74829c36e30f0fbfd4aa8013f0c5411e8ed2d0",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "1e2fb87250ed8e1645d0618fe7a5606ccd512c80dcffd5029b911ff5bb2e558c",
+      "original_alpha_changes": 1612,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "fcbddfce26e8d997d4d6d3aaff0b0ccb57a396f0efdded48cfd42b814bc4265d",
+      "runtime_bytes": 413134,
+      "changed_alpha_pixels_at_1024": 1180,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Eisige Straße im Sonnenaufgang-2.webp",
@@ -479,9 +613,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "ba963645c3d0784dcf9c10ad797eb0fb6a85e6dc3c75b3aa8e9345b7b316e0c4",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_03",
       "pixel_sha256": "b0283e4096cce22989b87e5fe6746bb9dcdc76759046cf3d444cbb0975a031ee",
       "original_dimensions": [
         1254,
@@ -495,7 +629,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_03.webp",
+      "provided_retina_sha256": "2ddbaf34b0370dfa8e8b12c7a08303fa5e32601d0295c2b639c2afe50e5959d7",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "2b3a7535d020686c627c6ae3fa238a11f149e81de6c22e71a090b72d5a432a6d",
+      "original_alpha_changes": 1682,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "8fc6343ddd6ced951b72c83cdf739315109727ab1d268e6fbea7ae25ce4639de",
+      "runtime_bytes": 431868,
+      "changed_alpha_pixels_at_1024": 1188,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Eisige Winterstraße im Sonnenaufgang-3.png",
@@ -505,9 +655,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "0ceecb7d3ab3c40f071339fced2cec6c090399e34920d6d4c6010900093c422e",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_04",
       "pixel_sha256": "1aaf8d2ffd5af4786c8e4fca6de05caed66df494524c327c048641f4d60d26fd",
       "original_dimensions": [
         1254,
@@ -521,7 +671,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_04.png",
+      "provided_retina_sha256": "4cb32172cfbaee6305821059ff705ef636fb054541f0a6d2f1a77cc02ed574eb",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "3d6a89accba26e85cde5b8983bdc4cf216b564e28dba9dab34f76a679fb2759c",
+      "original_alpha_changes": 139,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "850b46a794c8bd4909adb8a9115e886ece7437b138e6a2180d988a52e0c7b0ba",
+      "runtime_bytes": 566570,
+      "changed_alpha_pixels_at_1024": 98,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Eisiger Sonnenaufgang auf spiegelnder Straße-4.png",
@@ -531,9 +697,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "b0e43f8742fa938a056581ffd8805840a2c3d6dd74b8c260c7191d9488759016",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_05",
       "pixel_sha256": "d7c49995730fb21e76833158c7a482ce4c1fe64af775cdbf761ed58239dcf4c6",
       "original_dimensions": [
         1254,
@@ -547,7 +713,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_05.png",
+      "provided_retina_sha256": "1745f71580f0111207b63def9b2cf6b882fbf0d10eb80a9f0b83f8b253d3a775",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "c41a877884a9706d169a20fe9cce8dd07c94a4da8897b04472f5ab53141ed6af",
+      "original_alpha_changes": 285,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "5aebae17c072cd25feb6a10eacc0421dde30ffb5157480341ca70b01d6541e4a",
+      "runtime_bytes": 608756,
+      "changed_alpha_pixels_at_1024": 185,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Frostige Blitz-Eis-Straße im Sonnenaufgang-2.png",
@@ -557,9 +739,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "38980da3452dc83ccc7207448548a4aee13e80cb1612c569038e2755fc2677a2",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_06",
       "pixel_sha256": "b468b1003ceb8a4377ff4dd24fa42ac072837235f4cb6880e76b45122a8fda3b",
       "original_dimensions": [
         1254,
@@ -573,7 +755,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-goldener-sturmregen-im-kreis-5",
+          "phash_distance": 10,
+          "rgba_mae_128": 29.224
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_06.png",
+      "provided_retina_sha256": "a3a569a61deddc1b03328c3093670e94fdcbaf9b8ccc886d62ede2174c298207",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "a391b9ac304e5426364c095f80d09a64d8ecf72fca66b4585cbe5d48bdc2df1b",
+      "original_alpha_changes": 3263,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "1b05dd72d493197c5e1c760bd132830620fdd2cd44560d5a7c1e6154efaeba9e",
+      "runtime_bytes": 386604,
+      "changed_alpha_pixels_at_1024": 2352,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Frostiger Wintersonnenaufgang am Eisweg-3.png",
@@ -583,9 +787,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "dcd29d0e612110280aace6508034d837e0154034fad194853fa01870e423a34e",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_07",
       "pixel_sha256": "e6c690ad4939a73dd18caae9df1616d1036334870a20abc47b9f10565ee52c83",
       "original_dimensions": [
         1254,
@@ -599,7 +803,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_07.png",
+      "provided_retina_sha256": "ce93090093966d8adcaccdd5e7f91fe11239d2dbd969298eba5e6ca61dcbb8d3",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "4f7a16f681493e0c1fb6276c10a69acc446733565c653ab11611d6f2a8e53678",
+      "original_alpha_changes": 184,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "84c268dde9b44fc807b03107b0fa74c490ab3da328c1f287c31998d067a0938d",
+      "runtime_bytes": 655028,
+      "changed_alpha_pixels_at_1024": 129,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Glatteis-Warnemblem im Wintermorgen-4.png",
@@ -609,9 +829,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "e7e363c0eedc7caaeaa6f26b183b4bb5c98ec4cd4c1e34c346a0b2a6750aafaa",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_08",
       "pixel_sha256": "036cb068230aa12d8f76179cdd3ba2dbfc22f8a16fa4919fdd8ef9017f9867eb",
       "original_dimensions": [
         1254,
@@ -625,7 +845,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_08.png",
+      "provided_retina_sha256": "426c3196683b4942d75d7b597593f8c897d356b809f98ba94e2f579fa0c72ee6",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "ba2936fb1e1826af519f7e278e34cba1ba6a3b2d22fa842d8dc82586e127a87b",
+      "original_alpha_changes": 7880,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "6c9c1398dd481bef838982dc71c9392d677a7749499249680fca6c39bad2c911",
+      "runtime_bytes": 371780,
+      "changed_alpha_pixels_at_1024": 5402,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Goldenes Eisstraßen-Emblem-1.png",
@@ -635,9 +871,9 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "e13943b59113cdf353d4c516b405e52427324f8b26a0afb0af9ff46b92b0da7b",
-      "asset_id": null,
+      "asset_id": "aie-v309-flash_ice_09",
       "pixel_sha256": "bc0bce1ac0476a324a3e3cdbc3ac15ff1974d1d95290360360a1de0feb6f1c95",
       "original_dimensions": [
         1254,
@@ -651,7 +887,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/flash_ice/flash_ice_09.png",
+      "provided_retina_sha256": "22233fb28406f2334fc1bc0b54092dbae75d5b35305c27fb964d0af0e23fe697",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "3fe1cf34e66f4c6c934eb3169092d8600365fd723dca75500f6df4db19266111",
+      "original_alpha_changes": 3177,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "5b58b395e923a68e0f19e9ba1f9247f94013253b0bb72d0d1202b03f077b8714",
+      "runtime_bytes": 427256,
+      "changed_alpha_pixels_at_1024": 2248,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Platinrahmen mit goldenem Nebelsee-4.webp",
@@ -3332,7 +3584,7 @@
       "duplicate_evidence": null
     }
   ],
-  "next": "B: sunrise first, then remaining 12 categories; preserve owner labels and three conflicts.",
+  "next": "Inspect current category light/dark/neutral contacts, commit and push it; continue remaining categories without reconversion",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",
@@ -3451,6 +3703,65 @@
   },
   "tests_report": "docs/V3.0.9-FORM-TESTS.json",
   "blockers": [],
-  "processed_graphics": [],
-  "active_new_asset_ids": []
+  "processed_graphics": [
+    "flash_ice_10",
+    "flash_ice_11",
+    "flash_ice_12",
+    "flash_ice_13",
+    "flash_ice_14",
+    "flash_ice_15",
+    "flash_ice_01",
+    "flash_ice_02",
+    "flash_ice_03",
+    "flash_ice_04",
+    "flash_ice_05",
+    "flash_ice_06",
+    "flash_ice_07",
+    "flash_ice_08",
+    "flash_ice_09"
+  ],
+  "active_new_asset_ids": [
+    "aie-v309-flash_ice_10",
+    "aie-v309-flash_ice_11",
+    "aie-v309-flash_ice_12",
+    "aie-v309-flash_ice_13",
+    "aie-v309-flash_ice_14",
+    "aie-v309-flash_ice_15",
+    "aie-v309-flash_ice_01",
+    "aie-v309-flash_ice_02",
+    "aie-v309-flash_ice_03",
+    "aie-v309-flash_ice_04",
+    "aie-v309-flash_ice_05",
+    "aie-v309-flash_ice_06",
+    "aie-v309-flash_ice_07",
+    "aie-v309-flash_ice_08",
+    "aie-v309-flash_ice_09"
+  ],
+  "categories": {
+    "flash_ice": {
+      "complete": true,
+      "ids": [
+        "flash_ice_01",
+        "flash_ice_02",
+        "flash_ice_03",
+        "flash_ice_04",
+        "flash_ice_05",
+        "flash_ice_06",
+        "flash_ice_07",
+        "flash_ice_08",
+        "flash_ice_09",
+        "flash_ice_10",
+        "flash_ice_11",
+        "flash_ice_12",
+        "flash_ice_13",
+        "flash_ice_14",
+        "flash_ice_15"
+      ],
+      "unique_candidates": 15,
+      "new_active": 15,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    }
+  }
 }

@@ -185,5 +185,230 @@
     ],
     "runtime_sha256": "27a5fe20d2d2464d82cf962f4af2770247d15c67426732761d8c03dd889bd25d",
     "runtime_bytes": 274214
+  },
+  {
+    "asset": "aie-v309-flash_ice_01",
+    "category": "sunrise_ice_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Bronzener Rahmen mit eisiger Winterstraße-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "3c4796784fa3e5aa78df11cfe0851e861f14d2440c0279a1cca04e673c375bf7",
+    "runtime_bytes": 455548
+  },
+  {
+    "asset": "aie-v309-flash_ice_02",
+    "category": "sunrise_ice_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Eisglatte Straße im goldenen Morgenlicht-1.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "fcbddfce26e8d997d4d6d3aaff0b0ccb57a396f0efdded48cfd42b814bc4265d",
+    "runtime_bytes": 413134
+  },
+  {
+    "asset": "aie-v309-flash_ice_03",
+    "category": "sunrise_ice_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Eisige Straße im Sonnenaufgang-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "8fc6343ddd6ced951b72c83cdf739315109727ab1d268e6fbea7ae25ce4639de",
+    "runtime_bytes": 431868
+  },
+  {
+    "asset": "aie-v309-flash_ice_04",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Eisige Winterstraße im Sonnenaufgang-3.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "850b46a794c8bd4909adb8a9115e886ece7437b138e6a2180d988a52e0c7b0ba",
+    "runtime_bytes": 566570
+  },
+  {
+    "asset": "aie-v309-flash_ice_05",
+    "category": "sunrise_ice_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Eisiger Sonnenaufgang auf spiegelnder Straße-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "5aebae17c072cd25feb6a10eacc0421dde30ffb5157480341ca70b01d6541e4a",
+    "runtime_bytes": 608756
+  },
+  {
+    "asset": "aie-v309-flash_ice_06",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Frostige Blitz-Eis-Straße im Sonnenaufgang-2.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "1b05dd72d493197c5e1c760bd132830620fdd2cd44560d5a7c1e6154efaeba9e",
+    "runtime_bytes": 386604
+  },
+  {
+    "asset": "aie-v309-flash_ice_07",
+    "category": "sunrise_ice_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Frostiger Wintersonnenaufgang am Eisweg-3.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "84c268dde9b44fc807b03107b0fa74c490ab3da328c1f287c31998d067a0938d",
+    "runtime_bytes": 655028
+  },
+  {
+    "asset": "aie-v309-flash_ice_08",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Glatteis-Warnemblem im Wintermorgen-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "6c9c1398dd481bef838982dc71c9392d677a7749499249680fca6c39bad2c911",
+    "runtime_bytes": 371780
+  },
+  {
+    "asset": "aie-v309-flash_ice_09",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Goldenes Eisstraßen-Emblem-1.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "5b58b395e923a68e0f19e9ba1f9247f94013253b0bb72d0d1202b03f077b8714",
+    "runtime_bytes": 427256
+  },
+  {
+    "asset": "aie-v309-flash_ice_10",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Goldgerahmte Winterstraße im Morgenlicht-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "a959b69eb71ee253960ab8586cc0472baa3728b5a4ecf3e0c9fea944277516d4",
+    "runtime_bytes": 419172
+  },
+  {
+    "asset": "aie-v309-flash_ice_11",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Vereiste Straße im goldenen Morgengrauen-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "cda7a605efc06836c52a4a6f1dfdcc516e87f721f86d52e5e6196004c142579f",
+    "runtime_bytes": 595714
+  },
+  {
+    "asset": "aie-v309-flash_ice_12",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Vereiste Straße im goldenen Morgenlicht-5.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "5205cb4c31fdbc3c1d57e5633ed820a63a5e8c7bf1f5350117e6e31fc1b5aadd",
+    "runtime_bytes": 386026
+  },
+  {
+    "asset": "aie-v309-flash_ice_13",
+    "category": "sunrise_ice_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Vergoldetes Winterstraßen-Abzeichen im Sonnenaufgang-1.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "542346be156ff9239c73693ce7a159c2e16319854b3b055871ec695437b3eaba",
+    "runtime_bytes": 438764
+  },
+  {
+    "asset": "aie-v309-flash_ice_14",
+    "category": "sunrise_ice_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Wintersonne über vereister Straße-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ac2af7cf1c927ab43f3952bfb53414b75cae791bd0f0d30f71148d85b4bd4f1d",
+    "runtime_bytes": 587090
+  },
+  {
+    "asset": "aie-v309-flash_ice_15",
+    "category": "sunrise_ice_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Blitzeis",
+    "source_group": 7,
+    "source_filename": "Wintersonnenaufgang am Eisweg-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "5c89520b07f04d246b5fa1468ed52144a8e10f33aba4f4692ebd77b00f283eaa",
+    "runtime_bytes": 388674
   }
 ]
