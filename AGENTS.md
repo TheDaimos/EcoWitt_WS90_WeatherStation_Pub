@@ -46,3 +46,7 @@
 
 ## Remote DEV build fallback
 - On local DNS/Git/CLI failure use the GitHub connector and push-triggered GitHub Actions for builds, tests and artifacts. Check actual run and artifact metadata for the exact source SHA. Never treat missing local DNS as a GitHub permission error. No main merge or public DEV release. See GewitterRadar FINALIZATION_RUNBOOK for the underlying fallback, not its FINAL promotion procedure.
+
+## UI terminology standard (V3.0.11 onward)
+- Prefer understandable everyday labels throughout the main view, icon assignment, category filters, AIE, effects, journal and diagnostics. Technical terms belong in smaller secondary text or the existing premium info dialog; retain both aliases in search. Preserve stable state/asset IDs and storage keys. Do not turn possible weather states into confirmed observations.
+- Astronomy: display understandable event names and a current calculated light phase separately; distinguish astronomical reference times from measured local brightness. Show actual solar elevation, azimuth and cardinal direction dynamically in details; no fixed azimuth thresholds, no invented positions for missing or historical observations. Preserve the AIE's existing meteorological logic, ephemeris and graphics.

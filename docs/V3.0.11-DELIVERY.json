@@ -1,0 +1,60 @@
+{
+  "version": "3.0.11 DEV",
+  "source_commit": "bf69314808c5c4a8a466c264a9e97f9552577da4",
+  "baseline": "7b24756548d144e8ee22dd8150dec1f8f3541e86",
+  "branch": "feature/v1.3-premium-redesign",
+  "run_id": 47644636957,
+  "run_conclusion": "success",
+  "delivery": {
+    "artifact_id": 15985364048,
+    "sha256": "6d8c1a761c3563b623e811672488bcf87b78d6a39cbb94a7b7729b83a8cadd68",
+    "bytes": 114450624,
+    "expires_utc": "2027-03-06T11:35:35Z"
+  },
+  "qa": {
+    "artifact_id": 15985727489,
+    "sha256": "b77be7486533d4c2864811e37b39aba41363aa2b4165f81d3d30bd089d267447",
+    "expires_utc": "2027-01-05T11:40:59Z",
+    "groups_passed": 14,
+    "chromium_checks": 52,
+    "webkit_checks": 52,
+    "ha_core_tests": 7,
+    "managed_files_verified": 254
+  },
+  "artifacts": {
+    "Weather-Station-Premium-V3.0.11-DEV.zip": {
+      "sha256": "1e8342ed2bba17fc02734baf47e07a75628b568e8427581f334b36bf97ebaa84",
+      "bytes": 55308036
+    },
+    "Weather-Station-Premium-V3.0.11-DEV-Demo.html": {
+      "sha256": "4f27ff1bf770c7fea16240e26edce7843b8e41af6d7b513879294235775bd915",
+      "bytes": 73340995
+    },
+    "Weather-Station-Premium-V3.0.11-Previews.zip": {
+      "sha256": "1ee1e44e5c6c858d5c9de742bcefc5f95a011fb6ad64c1b5d976cadeb9cba8c9",
+      "bytes": 4258211
+    },
+    "INSTALLATION.md": {
+      "sha256": "571b524ee7e78881d7967e22a2e3ee505cebb238b3b46a12985bafa36ddcead5",
+      "bytes": 1082
+    },
+    "BEISPIEL.yaml": {
+      "sha256": "305b75e3e8f1256833f36bfeb1e650bdb7ec488aaba3eee33eb01b1bd29f369d",
+      "bytes": 21882
+    },
+    "TESTS.md": {
+      "sha256": "88024d3dc8ada27189a0584d4decfcc51e919727bfc30938e2833671d3d19233",
+      "bytes": 573
+    }
+  },
+  "independent_download_check": {
+    "outer_sha256_verified": true,
+    "all_six_artifact_hashes_verified": true,
+    "install_zip_crc_ok": true,
+    "install_entries_verified": 261,
+    "managed_manifest_parity": 254
+  },
+  "real_device_acceptance": "open",
+  "final_release": false,
+  "requires_new_pkg": false
+}

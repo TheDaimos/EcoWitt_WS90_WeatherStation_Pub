@@ -2,7 +2,7 @@
   <img src="docs/assets/branding/emblem-1024.png" width="280" alt="Weather Station Premium – offizielles EcoWitt WS90 Emblem">
 </p>
 
-V3.0.11 DEV: verständliche Wetterbegriffe in Hauptansicht, Icon-Auswahl, AIE und Journal; Sonnenhöhe, Azimut und Fachbegriffe in den Details. [Übergabe](docs/V3.0.11-DEV-HANDOFF.md) · [Installation](docs/V3.0.11-INSTALLATION.md).
+V3.0.11 DEV: verständliche Wetterbegriffe in Hauptansicht, Icon-Auswahl, AIE und Journal; Sonnenhöhe, Azimut und Fachbegriffe in den Details. [Übergabe](docs/V3.0.11-DEV-HANDOFF.md) · [Installation](docs/V3.0.11-INSTALLATION.md) · [Prüfbericht](docs/V3.0.11-TESTS.md) · [Liefernachweis](docs/V3.0.11-DELIVERY.json).
 
 V3.0.10 DEV: gezielte Sensorstatus-/Sichtbarkeitskorrektur und metallisch-blauer Berechnungsstatus. [Übergabe und gezielte Prüfungen](docs/V3.0.10-DEV-HANDOFF.md), [Installation](docs/V3.0.10-INSTALLATION.md). Reale HA-/WebKit-/erneute DRA-Abnahme offen. V3.0.9 bleibt geprüfte Rückfallreferenz.
 
