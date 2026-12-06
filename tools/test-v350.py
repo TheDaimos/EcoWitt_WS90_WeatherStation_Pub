@@ -23,10 +23,13 @@ def check():
     # Version step only: everything else must stay byte-identical apart from version/cache markers.
     prev='cf52186bf2ba8b680f61ad6e73d737830a734e45'
     changed=set(git('diff','--name-only',prev,'HEAD','--','frontend',P).decode().splitlines())
+    # V3.5.0 may only ADD the operator's blood-moon artwork (frontend/assets/astronomy/blood-moon/); every existing asset stays byte-identical.
+    astro_assets={prefix+'astronomy/blood-moon/'+n for prefix in ('frontend/assets/',P+'www/runtime/assets/') for n in ('blood-moon-01-partial-half.webp','blood-moon-02-partial-crescent.webp','blood-moon-03-total-early.webp','blood-moon-04-total-bright.webp','blood-moon-05-total-deep.webp','blood-moon-06-total-late.webp','blood-moon-07-egress-crescent.webp','blood-moon-08-egress-half.webp')}
     runtime_allowed={P+x for x in ['build_info.py','const.py','manifest.json','www/panel.js','www/card-loader.js','www/runtime-manifest.json','www/runtime/aie.js','www/runtime/weather-station-premium.js','www/runtime/weather-effects.js','www/runtime/weather-effects-plus.js','www/runtime/weather-effects-extras.js','www/runtime/glass-window.js','www/runtime/astro-catalog.js','www/runtime/weather-astro.js']}
     frontend_allowed={'frontend/aie.js','frontend/weather-station-premium.js','frontend/demo.html','frontend/beispiel.yaml','frontend/CHANGELOG.md','frontend/tests/native-demo.js','frontend/tests/v350_support.py','frontend/tests/test-v350-about.mjs','frontend/weather-effects.js','frontend/weather-effects-plus.js','frontend/weather-effects-extras.js','frontend/build-demo.py','frontend/tests/test-v350-effects.py','frontend/glass-window.js','frontend/astro-catalog.js','frontend/weather-astro.js'}
-    assert changed<=runtime_allowed|frontend_allowed,changed-(runtime_allowed|frontend_allowed)
-    assert not git('diff','--name-only',prev,'HEAD','--','frontend/assets',P+'www/runtime/assets',P+'brand').strip()
+    assert changed<=runtime_allowed|frontend_allowed|astro_assets,changed-(runtime_allowed|frontend_allowed|astro_assets)
+    assert set(git('diff','--name-only',prev,'HEAD','--','frontend/assets',P+'www/runtime/assets',P+'brand').decode().splitlines())==astro_assets
+    assert set(git('diff','--name-only','--diff-filter=A',prev,'HEAD','--','frontend/assets',P+'www/runtime/assets').decode().splitlines())==astro_assets
     # Card: version markers plus exactly the documented V3.5.0 wiring (effect module cache markers, AIE states in the effect context, glass window CSS, moon image/position for the sky).
     card=git('show',prev+':frontend/weather-station-premium.js').replace(b'3.0.17',b'3.5.0')
     for a,b in [("from './weather-effects.js?v=2.4.0';", "from './weather-effects.js?v=3.5.0';"), ("from './weather-effects-classic.js?v=2.4.0';", "from './weather-effects-classic.js?v=3.5.0';"), ("from './weather-effects-plus.js?v=2.4.0';", "from './weather-effects-plus.js?v=3.5.0';"), ('moonPhase:c?.phase,storm:this._effectsEnabled&&aieLightning(this).active}', "moonPhase:c?.phase,storm:this._effectsEnabled&&aieLightning(this).active,aieStates:[main,...(Array.isArray(side)?side:[])].filter(k=>typeof k==='string').join(','),moonImage:this.shadowRoot.querySelector('.moon-cycle-item.is-current .moon-cycle-img')?.src||'',moonAltitude:c?.moon?.alt,moonAzimuth:c?.moon?.az,moonFraction:c?.fraction,latitude:this._hass?.config?.latitude,longitude:this._hass?.config?.longitude}"), ("import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';", "import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';\nimport {glassWindowCSS} from './glass-window.js?v=3.5.0';"), ('${premiumButtonCSS}${lunarRefinementCSS}${visibilityCSS}', '${premiumButtonCSS}${lunarRefinementCSS}${visibilityCSS}${glassWindowCSS}'), ('sun:e.sunAltitude},', 'sun:e.sunAltitude,lat:e.latitude,lon:e.longitude},')]:
@@ -36,7 +39,7 @@ def check():
         assert (R/name).read_bytes()==git('show',prev+':'+name).replace(b'3.0.17',b'3.5.0'),'Changed beyond version/cache markers: '+name
     assert (R/'frontend/about.js').read_bytes()==git('show',prev+':frontend/about.js'),'About changed'
     paths=['frontend/assets','artwork','frontend/weather-artwork.js','frontend/weather-artwork.json','frontend/AIE-assets.json',P+'brand',P+'www/runtime/assets',P+'engine.py',P+'sunrise_ice.py',P+'runtime.py',P+'model.py','frontend/ecowitt_ws90_pkg.yaml','deploy-relay.json','deploy-relay-channel.json']
-    allowed={prefix+name for prefix in ('frontend/assets/',P+'www/runtime/assets/') for name in ('ck-logo.webp','project-hub-icons.webp','project-hub-wsp.png','wsp-header-emblem.webp')}
+    allowed={prefix+name for prefix in ('frontend/assets/',P+'www/runtime/assets/') for name in ('ck-logo.webp','project-hub-icons.webp','project-hub-wsp.png','wsp-header-emblem.webp')}|astro_assets
     for path in paths:
         changed=set(git('diff','--name-only',BASE,'HEAD','--',path).decode().splitlines())
         assert changed<=allowed,(path,changed)

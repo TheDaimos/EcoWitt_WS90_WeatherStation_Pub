@@ -270,8 +270,9 @@ export class WeatherGlass{
   this.flash=env*I;this.extras?.stepSky(dt);}
  makeBolt(){const segs=[],W=this.W,H=Math.min(this.H,700),x0=rand(W*.15,W*.85);const br=(x,y,a,len,w,d)=>{let cx=x,cy=y;const n=Math.round(len/14);for(let i=0;i<n;i++){const nx=cx+Math.cos(a)*14+rand(-9,9),ny=cy+Math.sin(a)*14;segs.push([cx,cy,nx,ny,w]);cx=nx;cy=ny;if(d<2&&Math.random()<.09)br(cx,cy,a+rand(-.9,.9),len*rand(.2,.45),w*.5,d+1)}};
   br(x0,-5,Math.PI/2+rand(-.25,.25),H*rand(.5,.95),2.2,0);return{segs,t:0}}
- drawMoon(c,x,y,R,p){const D=this.D;const g=c.createRadialGradient(x,y,R*.8,x,y,R*5);g.addColorStop(0,`rgba(200,215,240,${.18*D.dark})`);g.addColorStop(1,'rgba(200,215,240,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,R*5,0,7);c.fill();
+ drawMoon(c,x,y,R,p){const D=this.D,A=this.extras?.astro;if(A?.ownsMoon())return;const g=c.createRadialGradient(x,y,R*.8,x,y,R*5);g.addColorStop(0,`rgba(200,215,240,${.18*D.dark})`);g.addColorStop(1,'rgba(200,215,240,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,R*5,0,7);c.fill();
   if(fin(D.rh)&&D.rh>85&&fin(D.cloud)&&D.cloud>.2&&D.cloud<.85){c.strokeStyle=`rgba(210,220,240,${.07*D.dark})`;c.lineWidth=6;c.beginPath();c.arc(x,y,R*6.5,0,7);c.stroke()}
+  if(A?.phaseMoon(c,x,y,R,p))return;
   c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();c.fillStyle='#e9ecf2';c.fillRect(x-R,y-R,2*R,2*R);c.fillStyle='rgba(120,130,150,.25)';
   for(const [a,b,s] of [[-.3,-.2,.28],[.25,.15,.22],[-.1,.4,.16],[.4,-.35,.12],[-.45,.2,.1]]){c.beginPath();c.arc(x+a*R,y+b*R,s*R,0,7);c.fill()}
   const k=Math.cos(p*2*Math.PI),wax=p<.5;c.fillStyle='rgba(10,16,30,.93)';c.beginPath();c.arc(x,y,R,-Math.PI/2,Math.PI/2,wax);c.ellipse(x,y,Math.abs(k)*R,R,0,Math.PI/2,-Math.PI/2,(k>0)===wax);c.fill();c.restore()}

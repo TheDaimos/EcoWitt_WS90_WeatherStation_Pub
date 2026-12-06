@@ -14,6 +14,15 @@ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const TAU=Math.PI*2,D2R=Math.PI/180;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+/* Original artwork: the hi-res lunar phase images of the moon window and the operator's blood-moon series. */
+export const ASTRO_ASSET=n=>new URL('./assets/'+n,import.meta.url).href;
+export const BLOOD_MOON=['blood-moon-01-partial-half','blood-moon-02-partial-crescent','blood-moon-03-total-early','blood-moon-04-total-bright','blood-moon-05-total-deep','blood-moon-06-total-late','blood-moon-07-egress-crescent','blood-moon-08-egress-half'];
+const PHASE_DISC=.803,BLOOD_DISC=.92;
+/* Keyframes of the lunar-eclipse loops: [time, frame, moon light, red] – frame 'full' = phase image moon-4, numbers = blood-moon series. */
+const ECLIPSE_KEYS={
+ total:[[0,'full',1,0],[.07,'full',1,0],[.17,1,.45,.35],[.25,2,.25,.55],[.33,3,.14,.9],[.42,4,.16,1],[.5,5,.07,.85],[.58,4,.16,1],[.66,6,.14,.9],[.74,7,.25,.55],[.82,8,.45,.35],[.92,'full',1,0],[1,'full',1,0]],
+ partial:[[0,'full',1,0],[.12,'full',1,0],[.3,1,.45,.35],[.44,2,.25,.55],[.56,2,.25,.55],[.7,1,.45,.35],[.88,'full',1,0],[1,'full',1,0]],
+ penumbral:[[0,'full',1,0],[1,'full',1,0]]};
 /* ---------- preferences (menu switches) ---------- */
 export const SKY_PREFS_KEY='wsp.sky.prefs';
 export function readSkyPrefs(){try{const v=JSON.parse(localStorage.getItem(SKY_PREFS_KEY)||'{}');return {astro:v.astro!==false,fun:v.fun===true}}catch{return {astro:true,fun:false}}}
@@ -110,24 +119,37 @@ export class SkyShow{
   c.restore()}
  renderFront(c){if(!this.ufos.length)return;for(const u of this.ufos)this.drawUfoFlight(c,u)}
  /* Preview moon: the full-moon artwork (from the card's lunar window) at the painted moon position, with eclipse shading. */
- moonArt(){if(this.mArt!==undefined)return this.mArt;const root=this.g.canvas.getRootNode?.(),img=root?.querySelector?.('.moon-cycle-item[data-moon-index="4"] .moon-cycle-img');if(img&&img.complete&&img.naturalWidth){this.mArt=img;return img}return null}
- previewMoon(c){const g=this.g,W=this.W,H=this.H,R=Math.min(W,H)*.045*1.08*(this.preview.startsWith('moon.')?this.moonScale():1),x=W*.8,y=Math.min(H*.13,90)+(this.preview.startsWith('moon.')?R*.4:0);
-  const art=this.moonArt(),T=28,p=(this.pt%T)/T;let type=this.preview.slice(6);if(this.preview.startsWith('moon.'))type='';
-  const halo=c.createRadialGradient(x,y,R*.9,x,y,R*(type==='total'?2.6:3.2));halo.addColorStop(0,type==='total'?`rgba(200,110,80,${.16*this.coverage(type,p)})`:'rgba(215,228,255,.18)');halo.addColorStop(1,'rgba(200,215,255,0)');c.fillStyle=halo;c.beginPath();c.arc(x,y,R*3.2,0,TAU);c.fill();
-  this.drawShadedMoon(c,x,y,R,art,type,p)}
- coverage(type,p){if(!type)return 0;const k=p<.35?ease(p/.35):p<.65?1:ease((1-p)/.35);return k}
- shadowCenter(type,p,R){const Ru=2.7*R,dmin=type==='total'?.32*R:type==='partial'?Ru+R*.25-R*1.2:4.6*R-R*.55,k=this.coverage(type,p),travel=(1-k)*(Ru+3.2*R)*(p<.5?-1:1);return {dx:travel,dy:dmin}}
- drawShadedMoon(c,x,y,R,art,type,p){const S=Math.ceil(R*2+4),off=this._moonC&&this._moonC.width===S?this._moonC:(this._moonC=mk(S,S)),m=off.getContext('2d'),o=S/2;m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='source-over';m.clearRect(0,0,S,S);
-  if(art)m.drawImage(art,o-R,o-R,R*2,R*2);else{const q=m.createRadialGradient(o-R*.3,o-R*.3,R*.1,o,o,R);q.addColorStop(0,'#f4f6fa');q.addColorStop(1,'#9aa4b2');m.fillStyle=q;m.beginPath();m.arc(o,o,R,0,TAU);m.fill()}
-  if(type){const sc=this.shadowCenter(type,p,R),cx=o+sc.dx,cy=o+sc.dy,Ru=2.7*R,Rp=4.6*R,k=this.coverage(type,p);m.globalCompositeOperation='source-atop';
-   const pen=m.createRadialGradient(cx,cy,Ru*.95,cx,cy,Rp);pen.addColorStop(0,`rgba(16,18,26,${type==='penumbral'?.42:.55})`);pen.addColorStop(1,'rgba(16,18,26,0)');m.fillStyle=pen;m.fillRect(0,0,S,S);
-   if(type!=='penumbral'){const tot=type==='total'&&k>.97,u=m.createRadialGradient(cx,cy,0,cx,cy,Ru);
-    if(tot){u.addColorStop(0,'rgba(71,27,25,.9)');u.addColorStop(.72,'rgba(120,48,34,.84)');u.addColorStop(.9,'rgba(167,76,49,.78)');u.addColorStop(1,'rgba(216,139,82,.62)')}
-    else{u.addColorStop(0,'rgba(40,16,14,.92)');u.addColorStop(.86,'rgba(60,24,20,.9)');u.addColorStop(.97,'rgba(110,52,38,.75)');u.addColorStop(1,'rgba(110,52,38,0)')}
-    m.fillStyle=u;m.beginPath();m.arc(cx,cy,Ru,0,TAU);m.fill();
-    if(type==='total'&&k>.6&&!tot){m.globalAlpha=(k-.6)/.4;const u2=m.createRadialGradient(cx,cy,0,cx,cy,Ru);u2.addColorStop(0,'rgba(71,27,25,.9)');u2.addColorStop(.9,'rgba(167,76,49,.8)');u2.addColorStop(1,'rgba(216,139,82,.6)');m.fillStyle=u2;m.beginPath();m.arc(cx,cy,Ru,0,TAU);m.fill();m.globalAlpha=1}}}
-  c.drawImage(off,x-o,y-o)}
- /* Solar eclipses (preview): partial without corona, annular ring of fire, total with Baily's beads, corona and dusk ring. */
+ img(n){this.imgs||(this.imgs={});let im=this.imgs[n];if(!im){im=this.imgs[n]=new Image();im.decoding='async';im.onload=()=>{this.g.refresh?.()};im.src=ASTRO_ASSET(n)}return im.complete&&im.naturalWidth?im:null}
+ phaseImg(p){const i=((Math.round((fin(p)?p:.5)*8)%8)+8)%8;return this.img('moon-'+i+'.webp')}
+ bloodImg(k){return this.img('astronomy/blood-moon/'+BLOOD_MOON[k-1]+'.webp')}
+ /* The astronomy preview draws its own moon for eclipses, super/micro moon and the conjunction. */
+ ownsMoon(){const v=this.preview;return v.startsWith('lunar.')||v.startsWith('moon.')||v==='planets.conjunction'}
+ previewScale(){return this.preview.startsWith('moon.')?this.moonScale():1}
+ /* Preview sky (painted mode): the core calls this instead of painting the disc – the phase artwork is used. */
+ phaseMoon(c,x,y,R,p){const im=this.phaseImg(p);if(!im)return false;const S=2*R/PHASE_DISC;c.drawImage(im,x-S/2,y-S/2,S,S);return true}
+ coverage(type,p){if(!type)return 0;return p<.35?ease(p/.35):p<.65?1:ease((1-p)/.35)}
+ eclipseState(type,p){const K=ECLIPSE_KEYS[type]||ECLIPSE_KEYS.penumbral;let a=K[0],b=K[K.length-1];for(let i=1;i<K.length;i++)if(p<=K[i][0]){a=K[i-1];b=K[i];break}
+  const t=ease(clamp((p-a[0])/Math.max(1e-6,b[0]-a[0]),0,1)),bump=(c0,c1)=>p<c0||p>c1?0:Math.sin((p-c0)/(c1-c0)*Math.PI);
+  const pen=type==='penumbral'?bump(.12,.88):type==='total'?Math.max(bump(.02,.2),bump(.8,.98)):Math.max(bump(.04,.32),bump(.68,.94))*.8;
+  return {a:a[1],b:b[1],t,light:(a[2]+(b[2]-a[2])*t)*(1-.32*pen),red:a[3]+(b[3]-a[3])*t,pen}}
+ /* Glass and sky corona follow the eclipsed moon: dimmer and blood red in totality. */
+ moonTint(){const st=this.ecl;if(!st||!this.preview.startsWith('lunar.'))return {l:this.preview==='moon.super'?1.12:this.preview==='moon.micro'?.92:1,r:0};return {l:clamp(st.light,0,1),r:st.red}}
+ drawMoonFrame(c,f,x,y,R,alpha){if(alpha<=.003)return true;const im=f==='full'?this.img('moon-4.webp'):this.bloodImg(f);if(!im)return false;const S=2*R/(f==='full'?PHASE_DISC:BLOOD_DISC);c.globalAlpha=alpha;c.drawImage(im,x-S/2,y-S/2,S,S);c.globalAlpha=1;return true}
+ eclipseStars(c,k){if(k<.03)return;const W=this.W,hh=Math.min(this.H,700);if(!this.eStars||this.eStars.w!==W){const r=Math.random;this.eStars={w:W,list:Array.from({length:90},()=>({x:r()*W,y:r()*hh*.75,s:.4+r()*.9,ph:r()*9}))}}
+  c.save();for(const st of this.eStars.list){const a=k*.55*(.6+.4*Math.sin(this.pt*1.7+st.ph));c.fillStyle=`rgba(235,235,255,${a})`;c.fillRect(st.x,st.y,st.s,st.s)}c.restore()}
+ previewMoon(c){const W=this.W,H=this.H,pv=this.preview,sup=pv.startsWith('moon.'),R=Math.min(W,H)*.045*(sup?this.moonScale():1),x=W*.8,y=Math.min(H*.13,90);
+  const type=sup?'':pv.slice(6),T=36,p=(this.pt%T)/T,st=sup?{a:'full',b:'full',t:0,light:1,red:0,pen:0}:this.eclipseState(type,p);this.ecl=st;
+  // Totality darkens the sky: fainter stars appear, the moon's own glow turns from silver to copper.
+  this.eclipseStars(c,clamp((st.red-.6)/.4,0,1)*(1-st.light));
+  const L=st.light*(sup?this.moonTint().l:1),hq=c.createRadialGradient(x,y,R*.85,x,y,R*4.2);hq.addColorStop(0,`rgba(214,228,255,${.24*L})`);hq.addColorStop(.35,`rgba(170,195,240,${.08*L})`);hq.addColorStop(1,'rgba(170,195,240,0)');c.fillStyle=hq;c.beginPath();c.arc(x,y,R*4.2,0,TAU);c.fill();
+  if(st.red>.02){const rq=c.createRadialGradient(x,y,R*.9,x,y,R*3.2);rq.addColorStop(0,`rgba(190,70,40,${.3*st.red})`);rq.addColorStop(.4,`rgba(140,45,35,${.1*st.red})`);rq.addColorStop(1,'rgba(120,40,30,0)');c.fillStyle=rq;c.beginPath();c.arc(x,y,R*3.2,0,TAU);c.fill()}
+  const okA=this.drawMoonFrame(c,st.a,x,y,R,1),okB=st.b===st.a?true:this.drawMoonFrame(c,st.b,x,y,R,st.t);
+  if(!okA&&!okB){c.fillStyle=st.red>.3?'#7a2e1c':'#dfe3ea';c.beginPath();c.arc(x,y,R,0,TAU);c.fill()}
+  // Penumbra: soft smoky dimming from the shadow side (east/left), clipped to the disc.
+  if(st.pen>.01){c.save();c.beginPath();c.arc(x,y,R*1.002,0,TAU);c.clip();const q=c.createLinearGradient(x-R*1.1,y,x+R*1.1,y);q.addColorStop(0,`rgba(40,22,16,${.62*st.pen})`);q.addColorStop(.55,`rgba(40,26,20,${.3*st.pen})`);q.addColorStop(1,`rgba(40,26,20,${.08*st.pen})`);c.fillStyle=q;c.fillRect(x-R,y-R,R*2,R*2);c.restore()}
+  // Rim light: the earth's refracted sunset light glows faintly on the limb during totality.
+  if(st.red>.5){c.save();c.globalCompositeOperation='lighter';c.strokeStyle=`rgba(255,140,90,${.18*(st.red-.5)*2})`;c.lineWidth=Math.max(1,R*.06);c.beginPath();c.arc(x,y,R*.98,0,TAU);c.stroke();c.restore()}
+  if(sup){const n=Math.min(W,H)*.045;c.save();c.setLineDash([3,4]);c.strokeStyle='rgba(220,230,255,.45)';c.lineWidth=1;c.beginPath();c.arc(x,y,n,0,TAU);c.stroke();c.setLineDash([]);c.fillStyle='rgba(235,240,255,.7)';c.font='11px system-ui,sans-serif';c.textAlign='center';const pc=Math.round((this.moonScale()-1)*100);c.textAlign='right';c.fillText((pc>0?'+':'')+pc+' % Durchmesser · gestrichelt: mittlere Größe',x+R*1.6,y+Math.max(R,n)+16);c.textAlign='start';c.restore()}}
  solar(c,type){const W=this.W,H=this.H,hh=Math.min(H,700),T=30,p=(this.pt%T)/T;if(type==='mercury')return this.mercury(c,p);
   const sx=W*.22,sy=hh*.82-clamp(this.g.D.sun,-6,60)/60*hh*.72,Rs=clamp(Math.min(W,H)*.05,18,48),Rm=type==='annular'?Rs*.93:Rs*1.035,dmin=type==='partial'?Rs*.62:type==='annular'?Rs*.02:Rs*.015,k=this.coverage('x',p),dx=(1-k)*(Rs+Rm)*1.15*(p<.5?-1:1),mx=sx+dx,my=sy+dmin*(1-k*0)+(-dx*.18);
   const d=Math.hypot(mx-sx,my-sy),cov=this.overlap(Rs,Rm,d)/(Math.PI*Rs*Rs),totality=type==='total'&&d<=Rm-Rs+.5;
@@ -174,7 +196,7 @@ export class SkyShow{
   const off=(this.pt*3)%(nw-W);c.save();c.globalCompositeOperation='lighter';c.drawImage(this.nlc,-off,y0);c.restore()}
  planets(c,parade){const W=this.W,hh=Math.min(this.H,700),pts=parade?[['Merkur',.12,'235,225,210',1.2],['Venus',.28,'255,248,232',2.8],['Mars',.47,'232,140,100',1.6],['Jupiter',.66,'250,240,215',2.2],['Saturn',.84,'235,215,165',1.7]].map(([n,f,col,r])=>[n,W*f,hh*(.62-.35*Math.sin(f*Math.PI)),col,r]):[['Venus',W*.8-34,Math.min(this.H*.13,90)+30,'255,248,232',2.8],['Jupiter',W*.8+44,Math.min(this.H*.13,90)+52,'250,240,215',2]];
   if(!parade)this.previewMoonCrescent(c);for(const [,x,y,col,r] of pts){const q=c.createRadialGradient(x,y,0,x,y,r*5);q.addColorStop(0,`rgba(${col},.95)`);q.addColorStop(.25,`rgba(${col},.4)`);q.addColorStop(1,`rgba(${col},0)`);c.fillStyle=q;c.beginPath();c.arc(x,y,r*5,0,TAU);c.fill()}}
- previewMoonCrescent(c){const W=this.W,R=Math.min(W,this.H)*.045,x=W*.8,y=Math.min(this.H*.13,90);c.fillStyle='rgba(245,240,225,.95)';c.beginPath();c.arc(x,y,R,-1.4,1.4);c.arc(x-R*.35,y,R*.95,1.25,-1.25,true);c.fill()}
+ previewMoonCrescent(c){const W=this.W,R=Math.min(W,this.H)*.045,x=W*.8,y=Math.min(this.H*.13,90),im=this.img('moon-1.webp');if(im){const S=2*R/PHASE_DISC;c.drawImage(im,x-S/2,y-S/2,S,S);return}c.fillStyle='rgba(245,240,225,.95)';c.beginPath();c.arc(x,y,R,-1.4,1.4);c.arc(x-R*.35,y,R*.95,1.25,-1.25,true);c.fill()}
  iss(c){const W=this.W,hh=Math.min(this.H,700),T=40,p=(this.pt%T)/T,x=-20+(W+40)*p,y=hh*(.55-.35*Math.sin(p*Math.PI)),a=p>.78?clamp(1-(p-.78)/.08,0,1):1;if(a<=0)return;const q=c.createRadialGradient(x,y,0,x,y,9);q.addColorStop(0,`rgba(255,252,240,${a})`);q.addColorStop(.3,`rgba(255,248,225,${.35*a})`);q.addColorStop(1,'rgba(255,248,225,0)');c.fillStyle=q;c.beginPath();c.arc(x,y,9,0,TAU);c.fill()}
  starlink(c){const W=this.W,hh=Math.min(this.H,700),T=34,p=(this.pt%T)/T;for(let i=0;i<24;i++){const f=p-i*.012;if(f<0||f>1)continue;const x=W*1.05-(W*1.1)*f,y=hh*(.18+.25*f);c.fillStyle='rgba(235,240,255,.85)';c.beginPath();c.arc(x,y,1.3,0,TAU);c.fill()}}
  apophis(c){const W=this.W,hh=Math.min(this.H,700),p=(this.pt%60)/60,x=W*(.35+.3*p),y=hh*(.3+.05*p);c.fillStyle='rgba(240,240,235,.8)';c.beginPath();c.arc(x,y,1.4,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.4)';c.font='10px system-ui,sans-serif';c.fillText('(99942) Apophis · Vorschau',x+8,y-6)}

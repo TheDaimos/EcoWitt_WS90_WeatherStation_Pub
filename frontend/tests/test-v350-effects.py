@@ -191,6 +191,18 @@ try:
         r=page.evaluate("id=>{const g=demoCard._effectsPreview.glass;for(let k=0;k<40;k++){g.stepSky(.05);g.stepGlass(.05)}g.renderSky();g.render();return g.extras.astro.preview===id}",i)
         if not r:bad.append(i)
     check('astro_preview_all_ids',off==1 and len(ids)==len(am['ids']) and set(ids)==set(am['ids']) and not bad,{'missing':sorted(set(am['ids'])^set(ids)),'bad':bad})
+    # Moon artwork: phase images in the preview sky, the operator's blood-moon series for lunar eclipses, corona follows the eclipse.
+    card.locator('[data-wgp-sky-id="lunar.total"]').click()
+    page.wait_for_function("(()=>{const A=demoCard._effectsPreview.glass.extras.astro;A.bloodImg(1);for(let k=1;k<=8;k++)A.bloodImg(k);A.img('moon-4.webp');return [1,2,3,4,5,6,7,8].every(k=>A.bloodImg(k))&&!!A.img('moon-4.webp')})()",timeout=20000)
+    bm=page.evaluate("""(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro,r={};for(const t of [1,15,18,33]){A.pt=t;g.renderSky();r[t]={a:A.ecl.a,b:A.ecl.b,red:+A.ecl.red.toFixed(2),tint:A.moonTint(),own:A.ownsMoon()}}
+      r.src=A.bloodImg(4).src;r.w=A.bloodImg(4).naturalWidth;return r})()""")
+    check('blood_moon_artwork_loaded',bm['w']>=1000 and 'astronomy/blood-moon/blood-moon-04' in bm['src'],bm['src'][:120])
+    check('blood_moon_totality_frames',bm['15']['a'] in (3,4,5) and bm['15']['red']>.8 and bm['15']['tint']['r']>.8 and bm['15']['tint']['l']<.3 and bm['15']['own'],bm)
+    check('blood_moon_starts_with_phase_image',bm['1']['a']=='full' and bm['1']['tint']['l']>.9 and bm['1']['tint']['r']==0,bm['1'])
+    card.locator('.wgp-stage').screenshot(path=str(OUT/'v350-preview-blutmond.png'))
+    card.locator('[data-wgp-sky-id="aurora.high"]').click()
+    ph=page.evaluate("""(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro;A.phaseImg(g.D.moon);return new Promise(res=>setTimeout(()=>{g.renderSky();const k=Object.keys(A.imgs||{}).filter(n=>/^moon-[0-7]\\.webp$/.test(n));res({own:A.ownsMoon(),phase:k,ok:!!A.phaseImg(g.D.moon)})},400))})()""")
+    check('preview_sky_uses_phase_artwork',not ph['own'] and ph['ok'] and len(ph['phase'])>=1,ph)
     card.locator('[data-wgp-sky-id="solar.total"]').click()
     tags=page.evaluate("demoCard.shadowRoot.querySelector('[data-wgp-v=state]').textContent")
     check('astro_solar_safety_hint','Sonnenfilter' in tags,tags)

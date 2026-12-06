@@ -15,6 +15,9 @@ for fn,names in mods.items():
  s=(p/fn).read_text(encoding='utf-8')
  if fn=='station-controls.js':
   s=s.replace("new URL('./assets/system-chevron-silver.webp',import.meta.url).href",repr('data:image/webp;base64,'+base64.b64encode((p/'assets/system-chevron-silver.webp').read_bytes()).decode()))
+ if fn=='weather-astro.js':
+  amap={n:'data:image/webp;base64,'+base64.b64encode((p/'assets'/n).read_bytes()).decode() for n in [f'moon-{i}.webp' for i in range(8)]+['astronomy/blood-moon/'+x.name for x in sorted((p/'assets/astronomy/blood-moon').glob('*.webp'))]}
+  t="n=>new URL('./assets/'+n,import.meta.url).href";assert s.count(t)==1;s=s.replace(t,'n=>('+json.dumps(amap)+')[n]')
  s=re.sub(r'^import .*?;\n','',s,flags=re.M)
  s=re.sub(r'\bexport (?=(?:async )?(?:class|function|const)\b)','',s)
  chunks.append('const {'+names+'}=(()=>{'+s+';return {'+names+'};})();')
