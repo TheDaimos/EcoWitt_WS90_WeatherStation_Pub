@@ -211,3 +211,21 @@ async def test_optional_roles_upgrade_and_shared_discovery(hass):
     for k in ['indoor_temperature','indoor_humidity','indoor_dew_point','co','co2','voc','pm25','pm10']:assert k in {str(x) for x in result['data_schema'].schema}
     hass.config_entries.options.async_abort(result['flow_id'])
     assert entry.options['revision']==9
+
+async def test_native_dashboard_auto_module_without_sidebar(hass,hass_client):
+    from custom_components.weather_station_premium.const import CARD_LOADER_URL
+    entry=await create(hass,{'show_sidebar_panel':False})
+    assert not frontend.async_panel_exists(hass,PANEL_PATH)
+    manager=hass.data[frontend.DATA_EXTRA_MODULE_URL]
+    assert CARD_LOADER_URL in manager.urls
+    assert sum(url==CARD_LOADER_URL for url in manager.urls)==1
+    client=await hass_client()
+    response=await client.get(CARD_LOADER_URL)
+    assert response.status==200 and b"customElements.get('home-assistant')" in await response.read()
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert CARD_LOADER_URL not in manager.urls
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert CARD_LOADER_URL in manager.urls
+    assert not frontend.async_panel_exists(hass,PANEL_PATH)

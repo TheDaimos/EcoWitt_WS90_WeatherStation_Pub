@@ -1,3 +1,9 @@
+# V3.0.15 DEV
+
+- Dashboard-Tipps auf die native Integration reduziert: Einzelkarte, Panel-View und vollständiges Dashboard, drei goldene Copy-Schriftrollen. Hinweise zur manuellen JavaScript-/YAML-Ressourcenregistrierung entfernt.
+- Native Integration registriert den versionierten Kartenloader selbst, unabhängig vom optionalen Seitenpanel. Loader wartet auf die HA-Frontend-Registry; keine Änderung an Dashboard-Speicher oder configuration.yaml. Browser nach Update neu laden.
+- Wetterlogik, Zuordnungen, Projektansicht, Lizenz und alle Grafiken bleiben erhalten. Reale Kaltstart- und Clipboard-Abnahme offen.
+
 # V3.0.14 DEV
 
 - Über Weather Station Premium: eigener, standardmäßig eingeklappter Bereich „Home Assistant · Dashboard-Tipps“ im bewährten GewitterRadar-Stil. Fünf kopierbare Beispiele (Ressourcen-URL, optionale YAML-Ressourcenverwaltung, Einzelkarte, Panel-View, vollständiges Dashboard) mit dynamischer Versionskennung, Original-Schriftrolle, Codezeilen und Rückmeldung.

@@ -1,4 +1,4 @@
-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.0.14';
+import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.0.15';
 import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
