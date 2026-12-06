@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.0.17",
+  "frontend_version": "3.5.0",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,8 +18,8 @@
       "bytes": 37413
     },
     "aie.js": {
-      "sha256": "e9bba0a7539addde5ec4e27f8f411a778974b02dbe79ede2e173ccec13560f88",
-      "bytes": 56167
+      "sha256": "23babd97b202fc48d15e0501f30ef9eff0de99df8921242abf5eec11708067a6",
+      "bytes": 56166
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -922,8 +922,8 @@
       "bytes": 50924
     },
     "weather-station-premium.js": {
-      "sha256": "941a3278e8d7e3ace11c55a88b3735d077fecae1548c13f0e964129eab221cf9",
-      "bytes": 172687
+      "sha256": "914f16aea856c9cef8a4bf879b2fbccccc173ccc58aeb6b0d12b8893a85b0e30",
+      "bytes": 172683
     }
   }
 }

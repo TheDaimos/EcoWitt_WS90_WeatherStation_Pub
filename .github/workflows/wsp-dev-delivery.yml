@@ -1,10 +1,10 @@
-name: WSP V3.0.17 DEV delivery
+name: WSP V3.5.0 DEV delivery
 on:
   push:
-    branches: [feature/v1.3-premium-redesign]
+    branches: [develop/v3.5]
     paths-ignore:
-      - 'docs/V3.0.17-DELIVERY.json'
-      - 'docs/V3.0.17-TESTS.md'
+      - 'docs/V3.5.0-DELIVERY.json'
+      - 'docs/V3.5.0-TESTS.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/feature/v1.3-premium-redesign'
+    if: github.ref == 'refs/heads/develop/v3.5'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -38,26 +38,26 @@ jobs:
       - name: Execute actual versioned QA
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -B tools/test-v317.py
+        run: python -B tools/test-v350.py
       - name: Package exact verified commit
-        run: python -B tools/build-v317-delivery.py
+        run: python -B tools/build-v350-delivery.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: WSP-V3.0.17-QA
-          path: deliveries/V3.0.17/qa/
+          name: WSP-V3.5.0-QA
+          path: deliveries/V3.5.0/qa/
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.0.17-DEV
+          name: Weather-Station-Premium-V3.5.0-DEV
           path: |
-            deliveries/V3.0.17/Weather-Station-Premium-V3.0.17-DEV.zip
-            deliveries/V3.0.17/Weather-Station-Premium-V3.0.17-DEV-Demo.html
-            deliveries/V3.0.17/Weather-Station-Premium-V3.0.17-Previews.zip
-            deliveries/V3.0.17/INSTALLATION.md
-            deliveries/V3.0.17/BEISPIEL.yaml
-            deliveries/V3.0.17/TESTS.md
-            deliveries/V3.0.17/SHA256SUMS.json
+            deliveries/V3.5.0/Weather-Station-Premium-V3.5.0-DEV.zip
+            deliveries/V3.5.0/Weather-Station-Premium-V3.5.0-DEV-Demo.html
+            deliveries/V3.5.0/Weather-Station-Premium-V3.5.0-Previews.zip
+            deliveries/V3.5.0/INSTALLATION.md
+            deliveries/V3.5.0/BEISPIEL.yaml
+            deliveries/V3.5.0/TESTS.md
+            deliveries/V3.5.0/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90

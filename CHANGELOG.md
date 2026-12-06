@@ -1,3 +1,9 @@
+# V3.5.0 DEV · Beginn der 3.5-Reihe
+
+- Versionssprung von V3.0.17 auf V3.5.0. Die 3.0-Reihe ist abgeschlossen und eingefroren (Branch `frozen/v3.0`, cf52186 = FINAL v3.0.17 abgesehen von Release-Kennzeichnung).
+- Neue Entwicklungsphase auf `develop/v3.5` (Claude, exklusiv) mit Schwerpunkt Wettereffekte, Wetterglas und atmosphärische Darstellung.
+- Dieser Stand ändert ausschließlich Versions-/Cache-Marker und den Dokumentationslink im Manifest. Funktion, Design, AIE, Sensorlogik und Wettereffekte unverändert.
+
 # V3.0.17 DEV · FINAL quality gate
 
 - Ausschließlich Kompatibilitätskorrektur für die Kopierfunktionen im Über-Dialog: WebKit Bug 218086, restriktive CSP verhindert eingebettete Skripte und externe Verbindungen, sandbox ermöglicht vertrauenswürdige Host-Listener. Chromium und WebKit je 162 Prüfungen am isolierten V3.0.16-Gegenversuch erfolgreich. Vollständige versionierte QA steht separat aus.
