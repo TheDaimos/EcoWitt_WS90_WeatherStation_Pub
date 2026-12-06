@@ -47,6 +47,10 @@ def main(category):
   destination=R/source['original'];destination.parent.mkdir(parents=True,exist_ok=True)
   if destination.exists():assert destination.read_bytes()==origin.read_bytes()
   else:shutil.copyfile(origin,destination)
+  if row.get('status') in ['new-active','already-existing','archived-conflict-awaiting-owner']:
+   if row.get('asset_id'):
+    target=R/'frontend/assets'/f'{row["asset_id"]}.webp';assert sha(target.read_bytes())==row['runtime_sha256'];images.append((source['id'],Image.open(target).convert('RGBA')))
+   processed.append(source['id']);continue
   im=Image.open(origin).convert('RGBA');runtime=Image.open(provided).convert('RGBA');p=phash(runtime);nearest=[]
   small=np.array(runtime.resize((128,128)),dtype=float)
   for x in existing:
@@ -67,13 +71,17 @@ def main(category):
     cleaned,changed=exterior_cleanup(runtime);asset='aie-v309-'+source['id'];target=R/'frontend/assets'/f'{asset}.webp'
     if changed:
      # Process original, not an already compressed derivative; preserve all original RGB.
-     master,original_changes=exterior_cleanup(im);prepared=R/'artwork/weather-states/prepared'/f'{source["id"]}.png';prepared.parent.mkdir(parents=True,exist_ok=True);master.save(prepared,optimize=True);ImageOps.pad(master,(1024,1024),method=Image.Resampling.LANCZOS,color=(0,0,0,0)).save(target,'WEBP',quality=94,method=6,alpha_quality=100,exact=True)
+     master,original_changes=exterior_cleanup(im);prepared=R/'artwork/weather-states/prepared'/f'{source["id"]}.png';prepared.parent.mkdir(parents=True,exist_ok=True);master.save(prepared,compress_level=6);ImageOps.pad(master,(1024,1024),method=Image.Resampling.LANCZOS,color=(0,0,0,0)).save(target,'WEBP',quality=94,method=4,alpha_quality=100,exact=True)
      row['prepared_png_sha256']=sha(prepared.read_bytes());row['original_alpha_changes']=original_changes;row['alpha_status']='detached exterior islands removed; original motif RGB untouched'
     else:shutil.copyfile(provided,target);row['alpha_status']='provided transparent AA silhouette retained byte-for-byte; no extra compression'
     final=Image.open(target).convert('RGBA');assert final.size==(1024,1024);assert final.getextrema()[3][0]==0
     row.update(status='new-active',asset_id=asset,automatic_eligible=True,runtime_dimensions=[1024,1024],runtime_sha256=sha(target.read_bytes()),runtime_bytes=target.stat().st_size,changed_alpha_pixels_at_1024=changed,exclusion_reason=None)
     library.append({'asset':asset,'category':row['target_state'],'frame':row['frame'],'shape':row['frame_shape'],'owner_theme':row['owner_theme'],'source_group':row['source_group'],'source_filename':row['source_filename'],'runtime_size':[1024,1024],'runtime_sha256':row['runtime_sha256'],'runtime_bytes':target.stat().st_size});images.append((source['id'],final))
   processed.append(source['id'])
+  # Durable per-image journal: a limit interruption never requires reconversion.
+  STATUS.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  (R/'frontend/weather-artwork.json').write_text(json.dumps(library,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  print('Prepared',source['id'],row['status'],flush=True)
  # Duplicate input aliases carry kept-source provenance, never an additional runtime.
  for row in state['inputs']:
   if row.get('duplicate_of') and any(x['source_filename']==row['duplicate_of'] for x in assets):

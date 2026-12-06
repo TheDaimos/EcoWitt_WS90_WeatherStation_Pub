@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "2/13 categories processed",
+    "B": "3/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "partial: protected-code/write-handler proof passed; full installed V309/DRA delivery blocked by archive"
@@ -2005,9 +2005,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "5d8c40f3c0479c690ba801e7fb27479ca23c8fb2e94ea1a16aeda3dc1a4b5373",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_02",
       "pixel_sha256": "6156d113df05b0a3cec964b1e27802655776f46c4b9cbf628dea32516e6f54c5",
       "original_dimensions": [
         1254,
@@ -2021,7 +2021,34 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+          "phash_distance": 10,
+          "rgba_mae_128": 28.469
+        },
+        {
+          "asset": "aie-v308-goldener-sturmregen-im-kreis-5",
+          "phash_distance": 12,
+          "rgba_mae_128": 23.32
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_02.webp",
+      "provided_retina_sha256": "a95b9d5be0dedcfcdf58dd103f48141b542b0d2a438126ee013838d8c8360660",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "64a620baa25626ae25f36c0f2af3285961c2a507f98ec1c07b9a4cd055f21b15",
+      "original_alpha_changes": 1759,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "42f308a6af5d2ee3065e35f7e5426c47e4cf16b92ab58457a59a5dc2b4034a7c",
+      "runtime_bytes": 323476,
+      "changed_alpha_pixels_at_1024": 1256,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_20-5.webp",
@@ -2031,9 +2058,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "e96b6963cc6dc3765407c64829192cb1c435b6d6d39cec0affd040d692123cb2",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_03",
       "pixel_sha256": "427941d4456e43abd764889d39f55b539973e1cadc1cca101eb39a15ed2fa177",
       "original_dimensions": [
         1254,
@@ -2047,7 +2074,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_03.webp",
+      "provided_retina_sha256": "2141fdb7add70d0721a1a1875888e5d051031c57b5ed765bbe228155e00af5ca",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "dcc2fed480e04c881efebde1b2fca8bd4bebfa03f4ad54f92e98d8385d708285",
+      "original_alpha_changes": 1126,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "7e3d819a00edf62d5bf69c2caae3f70ef66bc84f71e7d8ac0a818ddac0f6cc75",
+      "runtime_bytes": 365956,
+      "changed_alpha_pixels_at_1024": 827,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_21-6.webp",
@@ -2057,9 +2100,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "da5cfdd037cfdad4e60c7b0d28be140f9f1dacfc79ab30601568d93db9236d21",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_04",
       "pixel_sha256": "99f4d97aebf7ba66c1a59d834029f606f9b5eb83805fcdaef74fba6096f44df4",
       "original_dimensions": [
         1254,
@@ -2073,7 +2116,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_04.webp",
+      "provided_retina_sha256": "07e3d42e5f35ef7b8a3ad6dca1174a9bc31e3f3fce575d160b1a3848952ca90e",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "90c5df438e577641d909eaad3e60ff0e314442876897080a61a0925a78e6a373",
+      "original_alpha_changes": 297,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "f36b3b5c3f225d0543bf4432c1e54672dc86b872ea447a5fb369994417baeaff",
+      "runtime_bytes": 375284,
+      "changed_alpha_pixels_at_1024": 216,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_28-9.png",
@@ -2083,9 +2142,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "4d888d574fae9a92fc8385f0d71b424a0da1b7452585459240884342ff7ae1c1",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_05",
       "pixel_sha256": "f48a7193eb2a63928d8665865547faae5c59d332ddf5cd8e4645ddf90bcffe22",
       "original_dimensions": [
         1254,
@@ -2099,7 +2158,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-04-wolke-tropfen",
+          "phash_distance": 12,
+          "rgba_mae_128": 30.992
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_05.png",
+      "provided_retina_sha256": "9a32ef9f1d491dfa0fde588aed6b8086400cbcee2fb8cfe3f12f0967f81acf1d",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "fef18d52fd7e96980713f01c774d7442801f5c93cfc8461b0a4d7dd0c7e534c3",
+      "original_alpha_changes": 5618,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "d5b920b4ed3c5aae06470e19832d13720ce5af6832774bfc4ada94727b2e7733",
+      "runtime_bytes": 365568,
+      "changed_alpha_pixels_at_1024": 3972,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_30-10.webp",
@@ -2109,9 +2190,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "014b4c578ee69d3230d29f36dc6dc7df2c273f8e45c603ed921c707bdad32d69",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_06",
       "pixel_sha256": "99db071d0f47bd96f16806fab799cc879fcc1d6b1aa9a491f3e80d703c2fe820",
       "original_dimensions": [
         1254,
@@ -2125,7 +2206,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_06.webp",
+      "provided_retina_sha256": "a9f6e37a0d934feef65aa03ec7f9ec46dc940cb6c713db7395c012e8eebd9ae2",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "c5a653564cace55358fb16c1557a1cf636bb4c8356de49150cfd7db5a109f253",
+      "original_alpha_changes": 2581,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "96a3d56da90118c72dacb26dd35d62ae523f462a4b66fe3ffa6ba1e0f6b8b461",
+      "runtime_bytes": 374338,
+      "changed_alpha_pixels_at_1024": 1856,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_25-1.webp",
@@ -2135,9 +2232,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "b6811239b5d51355cd72f77cf40ebc90bb4b47402ae30af816e5c1bb0b3b6766",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_07",
       "pixel_sha256": "30437a914c004fa0f650b52648158ad72dcecefeb82b2deaf6fbc8e9ced2281c",
       "original_dimensions": [
         1254,
@@ -2151,7 +2248,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+          "phash_distance": 12,
+          "rgba_mae_128": 26.941
+        }
+      ],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_07.webp",
+      "provided_retina_sha256": "4ce9f78f7294b334a525acb2349160c0b9916ace23406f91fbca69dfd4bb786b",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "637ca7d628902ae31b5e4169b852969985c4eb49248ce4f7d7bd2ebc4761d523",
+      "original_alpha_changes": 7919,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "598ebe60d84b0c95a0fcb2fe0edee6691826c51f777884e60dfaaf416eb97731",
+      "runtime_bytes": 337570,
+      "changed_alpha_pixels_at_1024": 5453,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_29-2.webp",
@@ -2161,9 +2280,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "d774df6648f810deb68c09b60fe3e08589d9bf755af9228ba9d1256a998aa6bb",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_08",
       "pixel_sha256": "041dce1249690fafaa134b1c848d5734d28ba2f2b3f5be793f1ca79f30a39a35",
       "original_dimensions": [
         1254,
@@ -2177,7 +2296,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_08.webp",
+      "provided_retina_sha256": "d288e172dd9daa39639a727cb2cb7347788472b3773ab08d97d2c04cd2b6b276",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "9d5a57f2c003fc92b52827d2fe2b116dc3b96b51b7329f7be0a48e43ceeac99c",
+      "original_alpha_changes": 400,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "fd82dc653c9fd1a2e15d1c166956b004126b17944d3c2abd1451717650a9be58",
+      "runtime_bytes": 337544,
+      "changed_alpha_pixels_at_1024": 266,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_31-3.webp",
@@ -2187,9 +2322,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "1d1e9a09dedc4c83cde9823905fb6eb478018b92cf70a10e7da78a9ce7409187",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_09",
       "pixel_sha256": "d82ac94e919552f2dc770d49dbc2d01ca17fe99935595f4e2422df51afb6b421",
       "original_dimensions": [
         1254,
@@ -2203,7 +2338,39 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-eisregen-im-silbernen-rahmen-2",
+          "phash_distance": 10,
+          "rgba_mae_128": 39.19
+        },
+        {
+          "asset": "aie-v308-polierter-silberrahmen-mit-gewitterwolken-3",
+          "phash_distance": 12,
+          "rgba_mae_128": 29.282
+        },
+        {
+          "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+          "phash_distance": 12,
+          "rgba_mae_128": 30.364
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_09.webp",
+      "provided_retina_sha256": "3d92221b29b0a9f9c9f2d87ee483f5dba02ffe7154b8700f1f622d08195c206a",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "6eaf3610e955422aaedd00e4de46a9ea5c77c1df08ffc0f7872ab482aa42d45f",
+      "original_alpha_changes": 434,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "78bde6757dbb5002f36f0e408284142364b999cec70acb61a92876963cde8d70",
+      "runtime_bytes": 371440,
+      "changed_alpha_pixels_at_1024": 319,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_32-4.webp",
@@ -2213,9 +2380,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "fe5743e3ed982be2c26a02b28a94af61e81210ab48a46df5d54709aef4f788bf",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_10",
       "pixel_sha256": "deaec624e28ba36ed72181e7d4e8bd9be93388ec93d7c6c10d4ab84ce4eee224",
       "original_dimensions": [
         1254,
@@ -2229,7 +2396,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_10.webp",
+      "provided_retina_sha256": "1d94dc45d2ece2a01b94c7615610ad1719b9b832d16717b6713c896fbba01764",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "d11fe80fdbc072ceb19dc50a6a7deb620a64139bbdffbc9b6816054f9c4fb813",
+      "original_alpha_changes": 97,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "ef4ff459318dae032a8f459edcd67048be1aecffff7dc2dd38415675257094ab",
+      "runtime_bytes": 335234,
+      "changed_alpha_pixels_at_1024": 83,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_34-5.webp",
@@ -2239,9 +2422,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "e57d378a26344bbbd34afeade68847e0cd945a7b93761eade71cf7a8c468046b",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_11",
       "pixel_sha256": "996a449f955ccfd8410eccfe5c84344817bef22595f1a1be0e7a17f5486b46da",
       "original_dimensions": [
         1254,
@@ -2255,7 +2438,34 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+          "phash_distance": 12,
+          "rgba_mae_128": 23.049
+        },
+        {
+          "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+          "phash_distance": 12,
+          "rgba_mae_128": 27.743
+        }
+      ],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_11.webp",
+      "provided_retina_sha256": "9d6ae6e324f14563b8d839b689b1e23cc0ecc7a5e1d7446e375bffa631548e63",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "f0096ead8aae3f1fc20c81e27ddd8a1308fdb8b7207e28fff03e6ab740a278eb",
+      "original_alpha_changes": 8345,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "3e39ccc8dcf539e33f5b2c60ce0b6eedd27e6b887c3197cbe3f262e6ad43f8c1",
+      "runtime_bytes": 288678,
+      "changed_alpha_pixels_at_1024": 5780,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_36-6.webp",
@@ -2265,9 +2475,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "bf8d4aba513d579ec93beecdab7a93069d5ef222f9274259d7f2f8bbfe029527",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_12",
       "pixel_sha256": "1de336767425a0f69e2a228eaa1ae2203263005a7d1c3b2cd6d7a0b19dca9f93",
       "original_dimensions": [
         1254,
@@ -2281,7 +2491,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+          "phash_distance": 12,
+          "rgba_mae_128": 27.634
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_12.webp",
+      "provided_retina_sha256": "ed3a93e7daad5bb24354fcf9689b9fdffba98d4366d0f7c35ecdcb8563e2dffb",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "53700e55d038a4eb39dfbd47ea47d4b13b0c98c251ee22374c984b54fd4925a6",
+      "original_alpha_changes": 29,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "911d22bfc04158d3c12f8efb50d47b7ab3c334f0b47a329011e68bcea8e02989",
+      "runtime_bytes": 315402,
+      "changed_alpha_pixels_at_1024": 24,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_37-7.webp",
@@ -2291,9 +2523,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "6168d7f167f47518f5a47c3d213c488c304b3ca446b77fe09c33d75114233faa",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_13",
       "pixel_sha256": "b18bca22fdfc6e95a4880ea8bf4510a9d2f0f7f45f4f397fbdb1facd424338c8",
       "original_dimensions": [
         1254,
@@ -2307,7 +2539,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+          "phash_distance": 10,
+          "rgba_mae_128": 27.401
+        }
+      ],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_13.webp",
+      "provided_retina_sha256": "8a205868012cdb9d351fabb842af9bc2ffa83f43ce872f84dd326d0e1394964d",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "71012961d7252980d0d67187f89c3cf0b481cf3abf8937ed72ded50dbea9ac01",
+      "original_alpha_changes": 3459,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "dcbb602d984a8f7fb823ba904ccf1ed8aa4c5daf51de7f301e351b3938b48ef6",
+      "runtime_bytes": 353408,
+      "changed_alpha_pixels_at_1024": 2452,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_16-2.webp",
@@ -2317,9 +2571,9 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "90ceb4b57a4843f1f266b3da65385d4658256398d1793d55438ebdcf527a7c83",
-      "asset_id": null,
+      "asset_id": "aie-v309-moderate_rain_01",
       "pixel_sha256": "9d877df461f920f049745a966d8ab60f174c48da63fd4e9f8da45b49b470bf01",
       "original_dimensions": [
         1254,
@@ -2333,7 +2587,44 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-polierter-silberrahmen-mit-gewitterwolken-3",
+          "phash_distance": 8,
+          "rgba_mae_128": 28.576
+        },
+        {
+          "asset": "aie-v308-silberner-rahmen-mit-gewitterlandschaft-4",
+          "phash_distance": 12,
+          "rgba_mae_128": 27.08
+        },
+        {
+          "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+          "phash_distance": 12,
+          "rgba_mae_128": 28.363
+        },
+        {
+          "asset": "aie-v308-05-bronze-gold-berglandschaft-2048",
+          "phash_distance": 12,
+          "rgba_mae_128": 38.945
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/moderate_rain/moderate_rain_01.webp",
+      "provided_retina_sha256": "91243225f5ea21f7f791a147763c5c5b92ff83897ffb4ef7190aa5b40fdb1e87",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "ae1596a459758eb5536e2ec2db637d8b2a333633f27b3208a8324a8824e5a608",
+      "original_alpha_changes": 2846,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "eafa87bd3408d82a1fbe4799be5ff109f56ca4850dbe7c7c2c3a034fb19a05e8",
+      "runtime_bytes": 393166,
+      "changed_alpha_pixels_at_1024": 1992,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Frostige Gräser im Goldrahmen-2.webp",
@@ -3896,6 +4187,19 @@
     "flash_ice_07",
     "flash_ice_08",
     "flash_ice_09",
+    "moderate_rain_02",
+    "moderate_rain_03",
+    "moderate_rain_04",
+    "moderate_rain_05",
+    "moderate_rain_06",
+    "moderate_rain_07",
+    "moderate_rain_08",
+    "moderate_rain_09",
+    "moderate_rain_10",
+    "moderate_rain_11",
+    "moderate_rain_12",
+    "moderate_rain_13",
+    "moderate_rain_01",
     "heavy_rain_07",
     "heavy_rain_08",
     "heavy_rain_01",
@@ -3920,7 +4224,20 @@
     "aie-v309-flash_ice_06",
     "aie-v309-flash_ice_07",
     "aie-v309-flash_ice_08",
-    "aie-v309-flash_ice_09"
+    "aie-v309-flash_ice_09",
+    "aie-v309-moderate_rain_02",
+    "aie-v309-moderate_rain_03",
+    "aie-v309-moderate_rain_04",
+    "aie-v309-moderate_rain_05",
+    "aie-v309-moderate_rain_06",
+    "aie-v309-moderate_rain_07",
+    "aie-v309-moderate_rain_08",
+    "aie-v309-moderate_rain_09",
+    "aie-v309-moderate_rain_10",
+    "aie-v309-moderate_rain_11",
+    "aie-v309-moderate_rain_12",
+    "aie-v309-moderate_rain_13",
+    "aie-v309-moderate_rain_01"
   ],
   "categories": {
     "flash_ice": {
@@ -3965,7 +4282,30 @@
       "already_existing": 8,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "moderate_rain": {
+      "complete": true,
+      "ids": [
+        "moderate_rain_01",
+        "moderate_rain_02",
+        "moderate_rain_03",
+        "moderate_rain_04",
+        "moderate_rain_05",
+        "moderate_rain_06",
+        "moderate_rain_07",
+        "moderate_rain_08",
+        "moderate_rain_09",
+        "moderate_rain_10",
+        "moderate_rain_11",
+        "moderate_rain_12",
+        "moderate_rain_13"
+      ],
+      "unique_candidates": 13,
+      "new_active": 13,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "9649dded0412bb131e12a66cc18412f10751172f"
+  "last_verified_commit_before_checkpoint": "6c5227fc9c40f469515311af2e61f94f401340a5"
 }

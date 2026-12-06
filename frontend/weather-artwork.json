@@ -410,5 +410,200 @@
     ],
     "runtime_sha256": "5c89520b07f04d246b5fa1468ed52144a8e10f33aba4f4692ebd77b00f283eaa",
     "runtime_bytes": 388674
+  },
+  {
+    "asset": "aie-v309-moderate_rain_01",
+    "category": "moderate_rain",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_16-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "eafa87bd3408d82a1fbe4799be5ff109f56ca4850dbe7c7c2c3a034fb19a05e8",
+    "runtime_bytes": 393166
+  },
+  {
+    "asset": "aie-v309-moderate_rain_02",
+    "category": "moderate_rain",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_19-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "42f308a6af5d2ee3065e35f7e5426c47e4cf16b92ab58457a59a5dc2b4034a7c",
+    "runtime_bytes": 323476
+  },
+  {
+    "asset": "aie-v309-moderate_rain_03",
+    "category": "moderate_rain",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_20-5.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "7e3d819a00edf62d5bf69c2caae3f70ef66bc84f71e7d8ac0a818ddac0f6cc75",
+    "runtime_bytes": 365956
+  },
+  {
+    "asset": "aie-v309-moderate_rain_04",
+    "category": "moderate_rain",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_21-6.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "f36b3b5c3f225d0543bf4432c1e54672dc86b872ea447a5fb369994417baeaff",
+    "runtime_bytes": 375284
+  },
+  {
+    "asset": "aie-v309-moderate_rain_05",
+    "category": "moderate_rain",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_28-9.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "d5b920b4ed3c5aae06470e19832d13720ce5af6832774bfc4ada94727b2e7733",
+    "runtime_bytes": 365568
+  },
+  {
+    "asset": "aie-v309-moderate_rain_06",
+    "category": "moderate_rain",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_30-10.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "96a3d56da90118c72dacb26dd35d62ae523f462a4b66fe3ffa6ba1e0f6b8b461",
+    "runtime_bytes": 374338
+  },
+  {
+    "asset": "aie-v309-moderate_rain_07",
+    "category": "moderate_rain",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_25-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "598ebe60d84b0c95a0fcb2fe0edee6691826c51f777884e60dfaaf416eb97731",
+    "runtime_bytes": 337570
+  },
+  {
+    "asset": "aie-v309-moderate_rain_08",
+    "category": "moderate_rain",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_29-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "fd82dc653c9fd1a2e15d1c166956b004126b17944d3c2abd1451717650a9be58",
+    "runtime_bytes": 337544
+  },
+  {
+    "asset": "aie-v309-moderate_rain_09",
+    "category": "moderate_rain",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_31-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "78bde6757dbb5002f36f0e408284142364b999cec70acb61a92876963cde8d70",
+    "runtime_bytes": 371440
+  },
+  {
+    "asset": "aie-v309-moderate_rain_10",
+    "category": "moderate_rain",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_32-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ef4ff459318dae032a8f459edcd67048be1aecffff7dc2dd38415675257094ab",
+    "runtime_bytes": 335234
+  },
+  {
+    "asset": "aie-v309-moderate_rain_11",
+    "category": "moderate_rain",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_34-5.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "3e39ccc8dcf539e33f5b2c60ce0b6eedd27e6b887c3197cbe3f262e6ad43f8c1",
+    "runtime_bytes": 288678
+  },
+  {
+    "asset": "aie-v309-moderate_rain_12",
+    "category": "moderate_rain",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_36-6.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "911d22bfc04158d3c12f8efb50d47b7ab3c334f0b47a329011e68bcea8e02989",
+    "runtime_bytes": 315402
+  },
+  {
+    "asset": "aie-v309-moderate_rain_13",
+    "category": "moderate_rain",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Mäßiger Regen",
+    "source_group": 11,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_37-7.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "dcbb602d984a8f7fb823ba904ccf1ed8aa4c5daf51de7f301e351b3938b48ef6",
+    "runtime_bytes": 353408
   }
 ]
