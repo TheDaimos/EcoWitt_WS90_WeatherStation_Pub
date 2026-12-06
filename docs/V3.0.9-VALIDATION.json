@@ -1,0 +1,715 @@
+{
+  "version": "3.0.9 DEV",
+  "real_HA_device_acceptance": "open; simulated HA browser evidence only",
+  "tests": [
+    {
+      "test": "interaction",
+      "passed": true,
+      "execution": "Executed installed canonical V309 ESM, existing HA simulation, Chromium/WebKit; no redundant completed form rerun",
+      "groups": [
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D01",
+              "passed": true
+            },
+            {
+              "case": "D02",
+              "passed": true
+            },
+            {
+              "case": "D03",
+              "passed": true
+            },
+            {
+              "case": "D04",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C01",
+              "passed": true
+            },
+            {
+              "case": "C02",
+              "passed": true
+            },
+            {
+              "case": "C03",
+              "passed": true
+            },
+            {
+              "case": "C04",
+              "passed": true
+            },
+            {
+              "case": "C05",
+              "passed": true
+            },
+            {
+              "case": "C06",
+              "passed": true
+            },
+            {
+              "case": "C07",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V01",
+              "passed": true
+            },
+            {
+              "case": "V02",
+              "passed": true
+            },
+            {
+              "case": "V08",
+              "passed": true
+            },
+            {
+              "case": "V07",
+              "passed": true
+            },
+            {
+              "case": "V03",
+              "passed": true
+            },
+            {
+              "case": "V04",
+              "passed": true
+            },
+            {
+              "case": "V05",
+              "passed": true
+            },
+            {
+              "case": "V06",
+              "passed": true
+            },
+            {
+              "case": "V09",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "L01",
+              "passed": true
+            },
+            {
+              "case": "L02",
+              "passed": true
+            },
+            {
+              "case": "L03",
+              "passed": true
+            },
+            {
+              "case": "L04",
+              "passed": true
+            },
+            {
+              "case": "L05",
+              "passed": true
+            },
+            {
+              "case": "L06",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D04-registered-class",
+              "passed": true
+            },
+            {
+              "case": "C05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V01-wizard-immediate",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C05-migration-and-key-stability",
+              "passed": true
+            },
+            {
+              "case": "V05-new-role-default",
+              "passed": true
+            },
+            {
+              "case": "V09-default-gates",
+              "passed": true
+            },
+            {
+              "case": "responsive-sections-card",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "chromium",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V08-independent-history-periods",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "passed": true,
+          "browser": "chromium",
+          "results": [
+            {
+              "case": "I01",
+              "passed": true
+            },
+            {
+              "case": "I02",
+              "passed": true
+            },
+            {
+              "case": "I05",
+              "passed": true
+            },
+            {
+              "case": "I04",
+              "passed": true
+            },
+            {
+              "case": "I05-reopen",
+              "passed": true
+            },
+            {
+              "case": "I03",
+              "passed": true
+            },
+            {
+              "case": "I06",
+              "passed": true
+            },
+            {
+              "case": "I07",
+              "passed": true
+            },
+            {
+              "case": "I08",
+              "passed": true
+            },
+            {
+              "case": "I09",
+              "passed": true
+            },
+            {
+              "case": "I10",
+              "passed": true
+            },
+            {
+              "case": "I11",
+              "passed": true
+            },
+            {
+              "case": "I12",
+              "passed": true
+            },
+            {
+              "case": "I13",
+              "passed": true
+            },
+            {
+              "case": "I14",
+              "passed": true
+            },
+            {
+              "case": "I15",
+              "passed": true
+            },
+            {
+              "case": "A15",
+              "passed": true
+            },
+            {
+              "case": "B03-all-imported-category-pools",
+              "passed": true
+            },
+            {
+              "case": "B02-rendered-4x",
+              "passed": true
+            },
+            {
+              "case": "responsive-320",
+              "passed": true
+            },
+            {
+              "case": "responsive-360",
+              "passed": true
+            },
+            {
+              "case": "responsive-390",
+              "passed": true
+            },
+            {
+              "case": "responsive-480",
+              "passed": true
+            },
+            {
+              "case": "responsive-768",
+              "passed": true
+            },
+            {
+              "case": "responsive-900",
+              "passed": true
+            },
+            {
+              "case": "responsive-1024",
+              "passed": true
+            },
+            {
+              "case": "responsive-1440",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D01",
+              "passed": true
+            },
+            {
+              "case": "D02",
+              "passed": true
+            },
+            {
+              "case": "D03",
+              "passed": true
+            },
+            {
+              "case": "D04",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C01",
+              "passed": true
+            },
+            {
+              "case": "C02",
+              "passed": true
+            },
+            {
+              "case": "C03",
+              "passed": true
+            },
+            {
+              "case": "C04",
+              "passed": true
+            },
+            {
+              "case": "C05",
+              "passed": true
+            },
+            {
+              "case": "C06",
+              "passed": true
+            },
+            {
+              "case": "C07",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V01",
+              "passed": true
+            },
+            {
+              "case": "V02",
+              "passed": true
+            },
+            {
+              "case": "V08",
+              "passed": true
+            },
+            {
+              "case": "V07",
+              "passed": true
+            },
+            {
+              "case": "V03",
+              "passed": true
+            },
+            {
+              "case": "V04",
+              "passed": true
+            },
+            {
+              "case": "V05",
+              "passed": true
+            },
+            {
+              "case": "V06",
+              "passed": true
+            },
+            {
+              "case": "V09",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "L01",
+              "passed": true
+            },
+            {
+              "case": "L02",
+              "passed": true
+            },
+            {
+              "case": "L03",
+              "passed": true
+            },
+            {
+              "case": "L04",
+              "passed": true
+            },
+            {
+              "case": "L05",
+              "passed": true
+            },
+            {
+              "case": "L06",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "D04-registered-class",
+              "passed": true
+            },
+            {
+              "case": "C05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V05-isolation",
+              "passed": true
+            },
+            {
+              "case": "V01-wizard-immediate",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "C05-migration-and-key-stability",
+              "passed": true
+            },
+            {
+              "case": "V05-new-role-default",
+              "passed": true
+            },
+            {
+              "case": "V09-default-gates",
+              "passed": true
+            },
+            {
+              "case": "responsive-sections-card",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "browser": "webkit",
+          "passed": true,
+          "execution": "actual installed ESM runtime over HTTP, simulated HA/touch",
+          "results": [
+            {
+              "case": "V08-independent-history-periods",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        },
+        {
+          "passed": true,
+          "browser": "webkit",
+          "results": [
+            {
+              "case": "I01",
+              "passed": true
+            },
+            {
+              "case": "I02",
+              "passed": true
+            },
+            {
+              "case": "I05",
+              "passed": true
+            },
+            {
+              "case": "I04",
+              "passed": true
+            },
+            {
+              "case": "I05-reopen",
+              "passed": true
+            },
+            {
+              "case": "I03",
+              "passed": true
+            },
+            {
+              "case": "I06",
+              "passed": true
+            },
+            {
+              "case": "I07",
+              "passed": true
+            },
+            {
+              "case": "I08",
+              "passed": true
+            },
+            {
+              "case": "I09",
+              "passed": true
+            },
+            {
+              "case": "I10",
+              "passed": true
+            },
+            {
+              "case": "I11",
+              "passed": true
+            },
+            {
+              "case": "I12",
+              "passed": true
+            },
+            {
+              "case": "I13",
+              "passed": true
+            },
+            {
+              "case": "I14",
+              "passed": true
+            },
+            {
+              "case": "I15",
+              "passed": true
+            },
+            {
+              "case": "A15",
+              "passed": true
+            },
+            {
+              "case": "B03-all-imported-category-pools",
+              "passed": true
+            },
+            {
+              "case": "B02-rendered-4x",
+              "passed": true
+            },
+            {
+              "case": "responsive-320",
+              "passed": true
+            },
+            {
+              "case": "responsive-360",
+              "passed": true
+            },
+            {
+              "case": "responsive-390",
+              "passed": true
+            },
+            {
+              "case": "responsive-480",
+              "passed": true
+            },
+            {
+              "case": "responsive-768",
+              "passed": true
+            },
+            {
+              "case": "responsive-900",
+              "passed": true
+            },
+            {
+              "case": "responsive-1024",
+              "passed": true
+            },
+            {
+              "case": "responsive-1440",
+              "passed": true
+            }
+          ],
+          "real_device": false
+        }
+      ]
+    },
+    {
+      "test": "graphics",
+      "passed": true,
+      "execution": "124 original and active runtime hashes/decoded pixels in library audit; 39 background contacts and six pair reviews; no speculative frame reconstruction",
+      "counts": {
+        "new-active": 113,
+        "archived-conflict-awaiting-owner": 3,
+        "already-existing": 8
+      },
+      "results": [
+        {
+          "case": "G01",
+          "passed": true
+        },
+        {
+          "case": "G02",
+          "passed": true
+        },
+        {
+          "case": "G03",
+          "passed": true
+        },
+        {
+          "case": "G04",
+          "passed": true
+        },
+        {
+          "case": "G05",
+          "passed": true
+        },
+        {
+          "case": "G06",
+          "passed": true
+        },
+        {
+          "case": "G07",
+          "passed": true
+        },
+        {
+          "case": "G08",
+          "passed": true
+        },
+        {
+          "case": "G09",
+          "passed": true
+        },
+        {
+          "case": "G10",
+          "passed": true
+        },
+        {
+          "case": "G11",
+          "passed": true
+        },
+        {
+          "case": "G12",
+          "passed": true
+        }
+      ],
+      "native_detail_limitation": "8 legacy heavy-rain motifs derive from 444px sources; not claimed as native hi-res"
+    },
+    {
+      "test": "premium-forms",
+      "passed": true,
+      "execution": "Previously executed V309 block D; exact form source preserved against f250fdb and installed runtime copies verified",
+      "evidence": "docs/V3.0.9-FORM-TESTS.json"
+    },
+    {
+      "test": "preservation",
+      "passed": true,
+      "execution": "127 protected original/native files, complete block D and 225 generated canonical runtime copies",
+      "evidence": "docs/V3.0.9-PRESERVATION.json"
+    },
+    {
+      "test": "native-meteorology",
+      "passed": true,
+      "execution_status": "inherited_not_rerun",
+      "execution": "V308 successful AIE results remain applicable: engine, sunrise context, heartbeat and data-quality code byte-unchanged; only version constants updated",
+      "reference": "docs/V3.0.8-VALIDATION.json"
+    }
+  ]
+}

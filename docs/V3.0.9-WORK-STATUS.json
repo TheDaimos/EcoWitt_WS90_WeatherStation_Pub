@@ -9,7 +9,7 @@
     "B": "complete: all 13 categories reviewed on three backgrounds; 113 new + 8 existing + 3 archived conflicts",
     "C": "complete: catalogue covers all eligible owner variants; SI01 system standard with legacy fallback; Chromium/WebKit icons passed",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
-    "E": "in progress: preservation + graphics + Chromium regression passed; WebKit regression running, then one existing DRA delivery job"
+    "E": "124 browser checks/16 groups and G01-G12 passed; original-DRA CI delivery and actual artifact smoke pending"
   },
   "archive": {
     "expected_path": "C:/Users/ckoeh/Downloads/WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
@@ -5765,7 +5765,7 @@
       "runtime_4x_at_256_css": true
     }
   ],
-  "next": "Finish WebKit D/C/V/L/I/M/P, assemble final docs/validation; commit runtime and trigger existing DEV delivery; verify actual downloaded artifacts",
+  "next": "Push final source commit to existing DEV delivery workflow; inspect run, download delivery+QA, run tools/test-v309-delivered.py; finalize handoff and remote HEAD",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "execution": "124 original and active runtime hashes/decoded pixels in library audit; 39 background contacts and six pair reviews; no speculative frame reconstruction",
+  "counts": {
+    "new-active": 113,
+    "archived-conflict-awaiting-owner": 3,
+    "already-existing": 8
+  },
+  "results": [
+    {
+      "case": "G01",
+      "passed": true
+    },
+    {
+      "case": "G02",
+      "passed": true
+    },
+    {
+      "case": "G03",
+      "passed": true
+    },
+    {
+      "case": "G04",
+      "passed": true
+    },
+    {
+      "case": "G05",
+      "passed": true
+    },
+    {
+      "case": "G06",
+      "passed": true
+    },
+    {
+      "case": "G07",
+      "passed": true
+    },
+    {
+      "case": "G08",
+      "passed": true
+    },
+    {
+      "case": "G09",
+      "passed": true
+    },
+    {
+      "case": "G10",
+      "passed": true
+    },
+    {
+      "case": "G11",
+      "passed": true
+    },
+    {
+      "case": "G12",
+      "passed": true
+    }
+  ],
+  "native_detail_limitation": "8 legacy heavy-rain motifs derive from 444px sources; not claimed as native hi-res"
+}

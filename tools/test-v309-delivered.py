@@ -49,6 +49,17 @@ with runtime_server(target/'custom_components/weather_station_premium') as url,s
   choose(c,'[data-aie-target]','Blitzeis bei Sonnenaufgang möglich')
   choose(c,'[data-icon-method]','Automatisch nach Rubrik');assert c.locator('[data-icon-method]').input_value()=='auto'
   assert '/aie-v309-flash_ice_' in c.locator('.icon-current img').get_attribute('src')
+  # Actual delivered artifact: largest weather-icon step in all supported major layouts.
+  c.locator('[data-close-menu]').tap()
+  maximum=0
+  for width in [320,390,768,1024,1440]:
+   p.set_viewport_size({'width':width,'height':1024})
+   for profile in ['one_pager','master','clean','astronomy']:
+    p.evaluate('(x)=>demoCard._setPreset(x)',profile)
+    value=p.evaluate("""async()=>{const m=await import('/custom_components/weather_station_premium/www/runtime/aie.js?v=3.0.9');let n=0;for(const size of ['small','medium','large','maximized']){m.setWeatherIconSize(demoCard,id=>'/custom_components/weather_station_premium/www/runtime/assets/'+id+'.webp',size);for(const img of demoCard.shadowRoot.querySelectorAll('[data-aie-open] img')){const b=img.getBoundingClientRect();n=Math.max(n,b.width,b.height)}}return n}""")
+    maximum=max(maximum,value)
+  assert 0<maximum<=256,maximum
+  if name=='chromium':c.screenshot(path=str(R/'docs/previews/v3_0_9/delivered-runtime.png'))
   assert not errors,errors;p.close()
   d=b.new_page(has_touch=True);d.goto((O/'Weather-Station-Premium-V3.0.9-DEV-Demo.html').as_uri())
   d.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.0.9 DEV'")
@@ -61,6 +72,6 @@ with runtime_server(target/'custom_components/weather_station_premium') as url,s
   assert card.locator('[data-aie-open=sunrise_ice_possible]').is_visible()
   settings(card);card.locator('[data-aie-tab=icons]').tap();choose(card,'[data-icon-filter]','Nach Rubriken gruppiert')
   assert card.locator('[data-icon-group]').count()>5;b.close()
-  results.append({'browser':name,'installed_esm':True,'standalone':True,'three_controls':True,'no_backend_write':True,'actual_artifact_icon_groups_and_auto_mode':True,'standalone_sunrise_simulation':True})
+  results.append({'browser':name,'installed_esm':True,'standalone':True,'three_controls':True,'no_backend_write':True,'actual_artifact_icon_groups_and_auto_mode':True,'standalone_sunrise_simulation':True,'largest_weather_icon_css':maximum,'minimum_retina_factor':1024/maximum})
 report={'source_commit':proof['source_commit'],'passed':True,'managed_files':len(payload),'all_external_and_internal_hashes':True,'remote_payload_identical':True,'browsers':results,'real_device':False}
 (O/'ci-qa/delivered-smoke.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
