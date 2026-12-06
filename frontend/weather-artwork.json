@@ -935,5 +935,125 @@
     ],
     "runtime_sha256": "812e86f05767d7a3a4e495ce8d4eaddd85e4b89d50125772e5f2482699591491",
     "runtime_bytes": 545594
+  },
+  {
+    "asset": "aie-v309-overcast_01",
+    "category": "overcast_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "Bronzener Wetteremblem mit Gewitterwolken-1.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "cd7d35679bdbee4d9f2fd83bf5559aac7884a4777a44f2f6f8c1229b8c77ae12",
+    "runtime_bytes": 271236
+  },
+  {
+    "asset": "aie-v309-overcast_02",
+    "category": "overcast_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "Bronzering mit düsteren Gewitterwolken-3.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "619913a9f8fee8c8014517443bfa44a8be3fb9c861d0d2853631f30cc38c3aa6",
+    "runtime_bytes": 248038
+  },
+  {
+    "asset": "aie-v309-overcast_03",
+    "category": "overcast_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_04-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ce51f8583bfdd3e8d7c7d7d5f30ce9926eceb6f94a8d3b388800e317a6563053",
+    "runtime_bytes": 188234
+  },
+  {
+    "asset": "aie-v309-overcast_04",
+    "category": "overcast_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_05-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "380f817734b4f1487345c2ca969cffe7e38cd17c2d5fbaf126a3856cc527e98c",
+    "runtime_bytes": 178662
+  },
+  {
+    "asset": "aie-v309-overcast_05",
+    "category": "overcast_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "Dramatisches Gewitterwolken-Symbol-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "e48e93dd0a10701d4eae700aa5ac97cb48aacc8f73c2d3e428ab56fdd820b720",
+    "runtime_bytes": 188100
+  },
+  {
+    "asset": "aie-v309-overcast_06",
+    "category": "overcast_possible",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "Glänzendes Gewitterwolken-Icon-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "06a87495785147e6173f58999aebe492aa146eafd3d3579635b5d6de7641e29a",
+    "runtime_bytes": 215730
+  },
+  {
+    "asset": "aie-v309-overcast_07",
+    "category": "overcast_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "Sturmwolken über nebliger Berglandschaft-5.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "c8c00200a0df99476aba76d5020d7be56c5316b82ca279c1fcae27fca8996b3e",
+    "runtime_bytes": 197030
+  },
+  {
+    "asset": "aie-v309-overcast_08",
+    "category": "overcast_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Bedeckt",
+    "source_group": 6,
+    "source_filename": "Stürmischer Wolkenhimmel im Metallrahmen-2.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ebc28bbe81a107e4b5b69da94d19510cf7ce4980903dae5f1c6016accf0ed651",
+    "runtime_bytes": 225686
   }
 ]

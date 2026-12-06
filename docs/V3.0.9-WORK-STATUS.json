@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "8/13 categories processed",
+    "B": "9/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "pending: final installed V309/DRA delivery after B/C"
@@ -71,9 +71,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "974dc6faac74d51e8475bb8b2a4e2f306490634e96d28ebd813b9a50b6532692",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_08",
       "pixel_sha256": "d569337bf7c76a5d769e97f5a9daf89aee93cbf7673251b8cfe75d8b240a5a7d",
       "original_dimensions": [
         1254,
@@ -87,7 +87,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_08.png",
+      "provided_retina_sha256": "f964201c1b3b8c406cba2bd6da43a323ad22ca463fcb828aa32d1150ed24174a",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "93cddd68232bc6124bd63c475cc1d8bec13f22250f418fdcd2ad3a254d5cb7e7",
+      "original_alpha_changes": 52,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "ebc28bbe81a107e4b5b69da94d19510cf7ce4980903dae5f1c6016accf0ed651",
+      "runtime_bytes": 225686,
+      "changed_alpha_pixels_at_1024": 38,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Sturmwolken über nebliger Berglandschaft-5.webp",
@@ -97,9 +113,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "4a54ce31916ae14c4c75875c693172e388a62c17474aa06ce62b48c82bc03684",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_07",
       "pixel_sha256": "4e39a50585f5fd482df6261504892f278a4dfcbc186845810df68f32ac89db11",
       "original_dimensions": [
         1254,
@@ -113,7 +129,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_07.webp",
+      "provided_retina_sha256": "951d4956169fd0aab6d7744d3370ecc7c3a28edca764caa0b2d74b0540cf7488",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "b6d0f13862822616f42e84342893ca7ae87b0b52b0db7aa0705187d638eb4a9f",
+      "original_alpha_changes": 9,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "c8c00200a0df99476aba76d5020d7be56c5316b82ca279c1fcae27fca8996b3e",
+      "runtime_bytes": 197030,
+      "changed_alpha_pixels_at_1024": 7,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Bronzener Wetteremblem mit Gewitterwolken-1.png",
@@ -123,9 +155,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "1a101744b3faa4cc98af79e4fc942fe792841d16e3d2b040103dee8abdd5e12d",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_01",
       "pixel_sha256": "87d12391bdd59093cf0dabe7f150a6d07cbd9ced512a92cf144f609f162191c9",
       "original_dimensions": [
         1254,
@@ -139,7 +171,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "pressure",
+          "phash_distance": 12,
+          "rgba_mae_128": 43.105
+        }
+      ],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_01.png",
+      "provided_retina_sha256": "8fab5cec8151ad864eaa23ec162fe0fb14203f98a48f4fa0c1600c8efe7b3873",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "8414b3c7fb843fd710408e588194b627b7e1dc54f9e824e4d1a0a4a65d1e73b1",
+      "original_alpha_changes": 12608,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "cd7d35679bdbee4d9f2fd83bf5559aac7884a4777a44f2f6f8c1229b8c77ae12",
+      "runtime_bytes": 271236,
+      "changed_alpha_pixels_at_1024": 8690,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Bronzering mit düsteren Gewitterwolken-3.png",
@@ -149,9 +203,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "dd4765e41de2ce678cff153651a073711ed250ded5582a5739d6e7092ad443cd",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_02",
       "pixel_sha256": "2449d7c588d7078b9a2323557eddbac1645f855f4966c709aaba4edb43158acf",
       "original_dimensions": [
         1254,
@@ -165,7 +219,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_02.png",
+      "provided_retina_sha256": "193f87d48b12ad51a3a86aaf469bf5fda0daa218162e1bf63c7390b195246288",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "16f7969927c0af8c5453840179681e397e005c68d82c0159351e1e5a6c97237c",
+      "original_alpha_changes": 5701,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "619913a9f8fee8c8014517443bfa44a8be3fb9c861d0d2853631f30cc38c3aa6",
+      "runtime_bytes": 248038,
+      "changed_alpha_pixels_at_1024": 3912,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_04-1.webp",
@@ -175,9 +245,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "ecfb5971272a876ec920509a103974475f793d5e0f1e0016cea1fff63a01452e",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_03",
       "pixel_sha256": "79713c2381644b4bf9861cf8bbf7594ddce9aeece4627e0d324758824dd4f3cc",
       "original_dimensions": [
         1254,
@@ -191,7 +261,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_03.webp",
+      "provided_retina_sha256": "410ccb2d00a5508a277b03c7ed20f5346a9748d0561aac7f8b418a07f71501e6",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "18f2651fa3b45cae0dee2ae4cd90c962cd27c7a562342f8b6ad1a7b099019110",
+      "original_alpha_changes": 18383,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "ce51f8583bfdd3e8d7c7d7d5f30ce9926eceb6f94a8d3b388800e317a6563053",
+      "runtime_bytes": 188234,
+      "changed_alpha_pixels_at_1024": 12545,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_05-2.webp",
@@ -201,9 +287,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "04225ef4bf2a7c0285f3f71a064ddeabd942052b7de246214248f2dbc2a42097",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_04",
       "pixel_sha256": "829b955a579ae74f38f7186276c87e0fe7c4136bfb3708364abb05a280f9a257",
       "original_dimensions": [
         1254,
@@ -217,7 +303,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_04.webp",
+      "provided_retina_sha256": "3244f51c8f7a1dd5bd25854004af491e30e2a3085078a9f77463832d1da3f152",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "08e75061dffa1429cb1a219a3de68405faf02a9f5c983a2f1867ecab4af14326",
+      "original_alpha_changes": 1971,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "380f817734b4f1487345c2ca969cffe7e38cd17c2d5fbaf126a3856cc527e98c",
+      "runtime_bytes": 178662,
+      "changed_alpha_pixels_at_1024": 1419,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Dramatisches Gewitterwolken-Symbol-4.png",
@@ -227,9 +329,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "281327a5c88278f23669c6eb13473365977d6b5f4f949a8438690f705545493e",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_05",
       "pixel_sha256": "feea08b3b48a966e6be74a7f24e92ed59b41b42e22bf86a8eaf1b2ae4c456c0d",
       "original_dimensions": [
         1254,
@@ -243,7 +345,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_05.png",
+      "provided_retina_sha256": "14380dc794b1ada3a3dd6f9806ce3c5fdfacca7025dd1c7689846e25a8d8a1a7",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "1675a761cbdd0d017cc4adb192ae50733d74f6563663f2957d6decabe906c627",
+      "original_alpha_changes": 4831,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "e48e93dd0a10701d4eae700aa5ac97cb48aacc8f73c2d3e428ab56fdd820b720",
+      "runtime_bytes": 188100,
+      "changed_alpha_pixels_at_1024": 3412,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Glänzendes Gewitterwolken-Icon-4.webp",
@@ -253,9 +371,9 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "481f714ec3f7d5784f33dd7bdabc5ce28ca019403b9e738212ac230cd4d9e27e",
-      "asset_id": null,
+      "asset_id": "aie-v309-overcast_06",
       "pixel_sha256": "57be43f456fa65e9a541042b89890ac73183dccaa757514f68cbfd7d792ead49",
       "original_dimensions": [
         1254,
@@ -269,7 +387,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/overcast/overcast_06.webp",
+      "provided_retina_sha256": "076f0317c38c20b5cbe89f189682c5275ae37b341604e6e9080d2c6981ad6e5d",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "bac811ce8a20ec0a26b3abbeb9337f44a82a9ef8be94f04134aea862d041077d",
+      "original_alpha_changes": 312,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "06a87495785147e6173f58999aebe492aa146eafd3d3579635b5d6de7641e29a",
+      "runtime_bytes": 215730,
+      "changed_alpha_pixels_at_1024": 231,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Goldgerahmte Winterstraße im Morgenlicht-3.webp",
@@ -4544,6 +4678,14 @@
   "tests_report": "docs/V3.0.9-FORM-TESTS.json",
   "blockers": [],
   "processed_graphics": [
+    "overcast_08",
+    "overcast_07",
+    "overcast_01",
+    "overcast_02",
+    "overcast_03",
+    "overcast_04",
+    "overcast_05",
+    "overcast_06",
     "flash_ice_10",
     "flash_ice_11",
     "flash_ice_12",
@@ -4604,6 +4746,14 @@
     "wind_calm_04"
   ],
   "active_new_asset_ids": [
+    "aie-v309-overcast_08",
+    "aie-v309-overcast_07",
+    "aie-v309-overcast_01",
+    "aie-v309-overcast_02",
+    "aie-v309-overcast_03",
+    "aie-v309-overcast_04",
+    "aie-v309-overcast_05",
+    "aie-v309-overcast_06",
     "aie-v309-flash_ice_10",
     "aie-v309-flash_ice_11",
     "aie-v309-flash_ice_12",
@@ -4793,7 +4943,25 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "overcast": {
+      "complete": true,
+      "ids": [
+        "overcast_01",
+        "overcast_02",
+        "overcast_03",
+        "overcast_04",
+        "overcast_05",
+        "overcast_06",
+        "overcast_07",
+        "overcast_08"
+      ],
+      "unique_candidates": 8,
+      "new_active": 8,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "8571da42de753caccf886ec175e425474a7d9986"
+  "last_verified_commit_before_checkpoint": "d050b9740da1d6b77ed60e9579790c5a10b281e5"
 }
