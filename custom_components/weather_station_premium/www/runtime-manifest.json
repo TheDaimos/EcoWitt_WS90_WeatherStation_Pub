@@ -845,6 +845,10 @@
       "bytes": 27944,
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
+    "glass-window.js": {
+      "sha256": "fd83fd17caeac8ef83e76cc4d30e73d40dfadb6e530e0be5a57dcf614ea14b76",
+      "bytes": 6809
+    },
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
       "bytes": 7181
@@ -926,8 +930,8 @@
       "bytes": 54441
     },
     "weather-station-premium.js": {
-      "sha256": "62b37562b8f1324b6275b97c9de2128b1bce08986c3702b638ea71450cf5a671",
-      "bytes": 172774
+      "sha256": "131f0297a60564f388678e2c90523cb7fbcfd1c0c0304a3be6792a35f1aefdf9",
+      "bytes": 172849
     }
   }
 }

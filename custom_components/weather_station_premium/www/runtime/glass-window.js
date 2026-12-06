@@ -1,0 +1,57 @@
+/* Weather Station Premium · Glasfenster V3.5.0 (Claude)
+   Premium glass window for the lunar phase window (chevron in the astronomy tile): luminous silver rim with
+   light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
+   glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
+   only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
+const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
+const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
+export const glassWindowCSS=`
+${S}{position:relative;isolation:isolate;overflow:visible;border-radius:22px;border:2px solid transparent;background-clip:padding-box;outline:1px solid rgba(225,236,255,.07);outline-offset:-7px;
+ background:linear-gradient(116deg,transparent 16%,rgba(255,255,255,.075) 25%,rgba(255,255,255,.02) 33%,transparent 40%) padding-box,
+  linear-gradient(116deg,transparent 53%,rgba(255,255,255,.035) 57%,transparent 62%) padding-box,
+  radial-gradient(140% 50% at 50% 0%,rgba(255,255,255,.085),transparent 58%) padding-box,
+  linear-gradient(0deg,rgba(186,208,255,.07),transparent 24%) padding-box,
+  radial-gradient(120% 75% at 50% -12%,rgba(150,176,228,.14),transparent 62%) padding-box,
+  radial-gradient(80% 60% at 18% 30%,rgba(120,146,200,.08),transparent 70%) padding-box,
+  linear-gradient(160deg,rgba(22,30,48,.86),rgba(8,12,24,.9) 52%,rgba(18,25,42,.88)) padding-box;
+ -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
+ box-shadow:0 0 1px rgba(255,255,255,.7),0 0 6px rgba(226,236,255,.38),0 0 20px rgba(172,198,255,.3),0 0 64px rgba(120,152,226,.13),0 22px 48px rgba(0,0,0,.58),
+  inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 36px rgba(160,186,255,.09)}
+/* Luminous silver rim as its own masked ring, so the pane stays clear. */
+${S}::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:${RIM};
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* Light caught by the rim: star glints in the corners, hot streaks on the top and bottom edges. */
+${S}::after{content:"";position:absolute;inset:-7px;border-radius:29px;pointer-events:none;z-index:3;
+ background:radial-gradient(circle at 4.2% 7%,#fff 0 1.6px,rgba(232,240,255,.7) 3px,rgba(190,212,255,.25) 11px,transparent 30px),
+  radial-gradient(ellipse 52px 1.2px at 4.2% 7%,rgba(255,255,255,.9),transparent 100%),
+  radial-gradient(ellipse 1.2px 42px at 4.2% 7%,rgba(255,255,255,.8),transparent 100%),
+  radial-gradient(ellipse 14px .8px at 96.6% 6.5%,rgba(236,243,255,.55),transparent 100%),
+  radial-gradient(ellipse 19% 1.6px at 24% 7px,rgba(255,255,255,.9),transparent 72%),
+  radial-gradient(ellipse 30% 2.2px at 50% calc(100% - 7px),rgba(255,255,255,.95),transparent 72%),
+  radial-gradient(circle at 50% calc(100% - 7px),rgba(255,255,255,.85) 0 1px,rgba(215,230,255,.3) 3px,transparent 16px),
+  radial-gradient(circle at 96.6% 6.5%,rgba(236,243,255,.6) 0 1px,rgba(200,218,255,.18) 4px,transparent 14px),
+  radial-gradient(ellipse 1.6px 15% at 7px 46%,rgba(222,234,255,.55),transparent 72%),
+  radial-gradient(ellipse 1.6px 12% at calc(100% - 7px) 62%,rgba(222,234,255,.4),transparent 72%);
+ animation:wspGlint 7s ease-in-out infinite}
+@keyframes wspGlint{0%,100%{opacity:.82}45%{opacity:1}60%{opacity:.9}}
+/* Header: engraved light line instead of a hard border, one sheen sweep when the window opens. */
+${S}>.moon-cycle-head{position:relative;overflow:hidden;border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(90deg,transparent 2%,rgba(226,236,255,.42) 50%,transparent 98%) bottom/100% 1px no-repeat}
+${S}>.moon-cycle-head::after{content:"";position:absolute;inset:-40% auto -40% 0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16) 45%,rgba(255,255,255,.05) 60%,transparent);transform:translateX(-140%) skewX(-12deg);animation:wspSheen 1.7s .15s cubic-bezier(.3,.6,.2,1) 1 both}
+@keyframes wspSheen{to{transform:translateX(330%) skewX(-12deg)}}
+${S} .moon-cycle-title{text-shadow:0 0 10px rgba(190,212,255,.35)}
+${S} .moon-cycle-title img{filter:drop-shadow(0 0 5px rgba(214,230,255,.55))}
+${S} .moon-cycle-length{color:#c5d3e4}
+/* Current phase: its own small glass tile with rim light and a glowing floor line. */
+${S} .moon-cycle-item.is-current{position:relative;border:1px solid transparent;
+ background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 55%,rgba(170,196,255,.05)) padding-box,rgba(14,20,34,.55) padding-box;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 14px rgba(170,200,255,.12),0 0 13px 3px rgba(173,208,255,calc(var(--lunar-halo,0)*.62)),0 0 27px 7px rgba(137,181,240,calc(var(--lunar-halo,0)*.35)),0 8px 16px rgba(0,0,0,.35)}
+${S} .moon-cycle-item.is-current::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(170,192,228,.3) 38%,rgba(118,140,180,.22) 62%,rgba(236,243,255,.75));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+${S} .moon-cycle-item.is-current::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;border-radius:2px;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.95),rgba(200,222,255,.35) 45%,transparent 75%)}
+${S} .moon-cycle-img{filter:drop-shadow(0 0 7px rgba(205,225,255,.28)) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+${S} .moon-cycle-item.is-current .moon-cycle-img{filter:drop-shadow(0 0 10px rgba(214,232,255,calc(.35 + var(--lunar-halo,0)*.4))) drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+${S} .moon-cycle-current{text-shadow:0 0 8px rgba(190,214,255,.25)}
+@media (prefers-reduced-motion:reduce){${S}::after{animation:none}${S}>.moon-cycle-head::after{animation:none;display:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){${S}{background:linear-gradient(116deg,transparent 16%,rgba(255,255,255,.07) 25%,transparent 40%) padding-box,linear-gradient(160deg,rgba(22,30,48,.97),rgba(8,12,24,.98) 52%,rgba(18,25,42,.97)) padding-box}}
+`;

@@ -3,6 +3,7 @@ import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.11';
 import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
 import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.11';
 import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
+import {glassWindowCSS} from './glass-window.js?v=3.5.0';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
 /* Weather Station Premium 3.5.0 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
@@ -276,7 +277,7 @@ class WeatherStationPremium extends HTMLElement{
 .menu .menutitle [data-close-menu]{-webkit-tap-highlight-color:transparent;outline:none!important}
 .menu .menutitle [data-close-menu]:focus-visible .premium-close-icon{filter:drop-shadow(0 0 3px #f4d18b) drop-shadow(0 0 5px #f4d18b88)}
 .menu:focus{outline:none}
-${stationCSS}${moonMaterialCSS}${detailRefinementCSS}${skyEvidenceCSS}${premiumButtonCSS}${lunarRefinementCSS}${visibilityCSS}
+${stationCSS}${moonMaterialCSS}${detailRefinementCSS}${skyEvidenceCSS}${premiumButtonCSS}${lunarRefinementCSS}${visibilityCSS}${glassWindowCSS}
 .metal-blue-computed{color:#a7d5ff!important;font-weight:650;filter:drop-shadow(0 1px 1px #000b)}@supports(background-clip:text){.metal-blue-computed{background:linear-gradient(180deg,#e1f7ff 4%,#83cfff 28%,#307cae 52%,#c6ebff 76%,#5794cf 96%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
 /* Weather emblems float in front. The full-bleed surface is separate from the bezel and content inset. */
 /* Keep the original nine-slice artwork at its original scale, but clip its
