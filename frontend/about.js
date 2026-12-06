@@ -42,14 +42,14 @@ export function bindDashboardTips(menu){
  const frame=menu.querySelector('[data-wsp-project-hub]');if(!frame)return;
  let bound;
  const bind=()=>{const doc=frame.contentDocument;if(!doc||bound===doc||!doc.getElementById('dashboard-tips'))return;bound=doc;
- doc.addEventListener('click',async event=>{const button=event.target?.closest?.('button[data-wsp-copy]');if(!button)return;const id=button.dataset.wspCopy;if(!['card','view','dashboard'].includes(id))return;const code=doc.getElementById('wsp-code-'+id),status=doc.getElementById('wsp-copy-status-'+id);if(!code||!status)return;const value=code.textContent;let ok=false;
+ const copy=async button=>{const id=button.dataset.wspCopy;if(!['card','view','dashboard'].includes(id))return;const code=doc.getElementById('wsp-code-'+id),status=doc.getElementById('wsp-copy-status-'+id);if(!code||!status)return;const value=code.textContent;let ok=false;
  try{await navigator.clipboard.writeText(value);ok=true;}catch{
   const area=document.createElement('textarea');area.value=value;area.readOnly=true;Object.assign(area.style,{position:'fixed',left:'0',top:'0',width:'1px',height:'1px',opacity:'0',pointerEvents:'none'});menu.querySelector('.menubox').append(area);
   try{area.focus({preventScroll:true});area.select();area.setSelectionRange(0,value.length);ok=document.execCommand('copy');}catch{}finally{area.remove();button.focus({preventScroll:true});}
  }
  if(!ok){try{const selection=doc.getSelection(),range=doc.createRange();range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);}catch{}}
  status.toggleAttribute('data-failed',!ok);status.textContent=ok?'Kopiert ✓':'Kopieren nicht verfügbar – Code markieren und manuell kopieren.';
- });};frame.addEventListener('load',bind);bind();
+ };for(const button of doc.querySelectorAll('button[data-wsp-copy]')){let touch=null,lastTouch=-Infinity;button.addEventListener('touchstart',event=>{const p=event.touches[0];touch=p?{x:p.clientX,y:p.clientY}:null;},{passive:true});button.addEventListener('touchcancel',()=>{touch=null;},{passive:true});button.addEventListener('touchend',event=>{const p=event.changedTouches[0],start=touch;touch=null;if(!p||!start||Math.hypot(p.clientX-start.x,p.clientY-start.y)>10)return;if(event.cancelable)event.preventDefault();lastTouch=performance.now();void copy(button);},{passive:false});button.addEventListener('click',event=>{if(performance.now()-lastTouch<650){event.preventDefault();return;}void copy(button);});}};frame.addEventListener('load',bind);bind();
 }
 
 export function projectHubContent(asset,version){const png=asset('project-hub-wsp');const local=PROJECT_HUB_HTML.replace('</style>',DASHBOARD_TIPS_CSS+'</style>').replace('<div class="projects-section" id="projects">',dashboardTips(asset)+'<div class="projects-section" id="projects">').replaceAll('assets/ck-logo.webp',asset('ck-logo')).replaceAll('assets/project-icons.webp',asset('project-hub-icons')).replaceAll('assets/project-hub-wsp.png',png.startsWith('data:')?png:png.replace(/\.webp$/,'.png'));return `<iframe class="wsp-project-hub" data-wsp-project-hub title="DAIMOS · Meine Projekte" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="${esc(local)}"></iframe>`;}

@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.0.15",
+  "frontend_version": "3.0.16",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -14,11 +14,11 @@
       "bytes": 4208
     },
     "about.js": {
-      "sha256": "d247391aae69605a80642455734df3ed0fdcf6298effa3ebbbcfa3a6a7111ad5",
-      "bytes": 36527
+      "sha256": "960684dfb3603d1ab21c453121b0847466b85a89e8285232188b0c75cfdfe224",
+      "bytes": 37138
     },
     "aie.js": {
-      "sha256": "ca13819e952fe0db359a0a8fd975259a0f419364df39f2af57117a0334825322",
+      "sha256": "b3bb28eee335d43d0fad2c841c85e641d2b3ffae1c7bc75190a3ef57fdd55ab4",
       "bytes": 56167
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
@@ -821,6 +821,10 @@
       "sha256": "1ab221299a32c1658922297cef622e5e9ba314b55d8ade597aa580b99c54df6b",
       "bytes": 234576
     },
+    "assets/wsp-header-emblem.webp": {
+      "sha256": "c84ed7f40c05eae2ec7ce20c90487f962581689e6054b587d250443672de287f",
+      "bytes": 5444
+    },
     "astronomy.js": {
       "sha256": "ace5a822398797091fccc21137e76afb980a77e86a445087c9eaeee3fbda85ee",
       "bytes": 14580
@@ -918,8 +922,8 @@
       "bytes": 50924
     },
     "weather-station-premium.js": {
-      "sha256": "405b0188a319155e0985609288c58bd88ba8170cbe5e7111e6ae2ae7b70de257",
-      "bytes": 170330
+      "sha256": "0d8fe632af3d51d0d903900975277a6c8b06f4ef94b3843784f1e5125b4ccc10",
+      "bytes": 172687
     }
   }
 }

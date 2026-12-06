@@ -1,3 +1,9 @@
+# V3.0.16 DEV
+
+- Kompakte Wortmarke WEATHER STATION, transparentes Emblem nach freigegebener Vorlage statt Wolke, dezente seitliche Goldakzente. Editionsbezeichnung in feiner serifenloser Bronze-Schrift (#d0ba89, 400), weiterhin abhängig von gewählter Ansicht. Keine zusätzliche Kopfzeile. Diagnoseanzeigen und Originalgrafiken rechts bleiben unverändert.
+- Native Dashboard-Tipps weiterhin ausschließlich drei Karten-/View-/Dashboard-Beispiele. Kopiersteuerung um abgesicherte Touch-Aktivierung ergänzt; erneut auf WebKit zu testen. Versionsmeldung im nativen Panel präzisiert.
+- Keine Änderung an AIE, Sensorzuordnungen und Wettereffekten. Reale Geräteabnahme und vollständige QA offen.
+
 # V3.0.15 DEV
 
 - Dashboard-Tipps auf die native Integration reduziert: Einzelkarte, Panel-View und vollständiges Dashboard, drei goldene Copy-Schriftrollen. Hinweise zur manuellen JavaScript-/YAML-Ressourcenregistrierung entfernt.
