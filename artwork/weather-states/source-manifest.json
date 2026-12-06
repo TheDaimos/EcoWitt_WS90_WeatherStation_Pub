@@ -1,0 +1,2527 @@
+{
+  "reference_commit": "fb11ce23d319726a555a95eea2d4da153993510e",
+  "input_files": 131,
+  "non_asset_screenshots": [
+    "81489.webp",
+    "81490.webp",
+    "81491.webp",
+    "81492.webp",
+    "81493.webp"
+  ],
+  "asset_input_count": 126,
+  "unique_count": 124,
+  "duplicates": [
+    {
+      "excluded": "Gefrierregen über vereister Landschaft-7.webp",
+      "kept": "Gefrierregen über vereister Landschaft-4.webp",
+      "sha256": "fde804649242cd2edc9e94066d8a8affa180b76a26e3539d7524b5e14459deea",
+      "reason": "byte- und pixelidentisch"
+    },
+    {
+      "excluded": "Gefrorener Regen im Sturmring-3.webp",
+      "kept": "Gefrorener Regen im Sturmring-2.webp",
+      "sha256": "3439c1900148ab857c60de1121b36c47797ff3bc6c79c150657e85c67f5d71ee",
+      "reason": "byte- und pixelidentisch"
+    }
+  ],
+  "category_counts": {
+    "heavy_rain": 8,
+    "moderate_rain": 13,
+    "sleet": 2,
+    "clear_day": 8,
+    "wind_calm": 4,
+    "stormy": 4,
+    "storm": 4,
+    "overcast": 8,
+    "mist": 14,
+    "freezing_rain": 14,
+    "black_ice_no_snow": 12,
+    "frost": 18,
+    "flash_ice": 15
+  },
+  "category_note": "Zuordnung aus Dateinamen, Motivsichtung und vorhandenen Chat-Kategorien; Grenzfälle Glatteis/Blitzeis/Dunst vor Aktivierung fachlich prüfen.",
+  "retina": "1024 x 1024 px; 4x at <=256 CSS px; no claim of new native detail. Transparent padding for non-square sources.",
+  "repo_comparison": "No 12-hex Git blob SHA-1 prefix matches in complete reference tree (231 image paths); cross-repo visual comparison not performed.",
+  "assets": [
+    {
+      "id": "heavy_rain_01",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "01_Platin_Silber_Berglandschaft_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "3b8d0ed183cd0036e3e4acd6a702d612cd1f260fbda25be026dc52dac9a00c60",
+      "source_git_blob_sha1": "a153e4252e7ef321a36f04bdb6560dd14b5867bb",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_01.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "9e905a4b265b642c1698b7d545be1bb707aca5fed05454eccf3eda9dc11c35c2",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "heavy_rain_02",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "02_Platin_Silber_Regennasse_Blaetter_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "c5f03db33d96d2776e8a8d6aa0e1ce0e8da4a748d32a420fdbfc17f11cf636cf",
+      "source_git_blob_sha1": "0aaa8c7204785a0dbe0215f76d520097ad0925c4",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_02.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "18637303a31ecbd73a9018abe375edd0478ce1a4f37323ff4d5106e07639be5c",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "heavy_rain_03",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "03_Platin_Silber_Aufspritzendes_Regenwasser_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "e68974e0ad62659cd5568188e55a436c281171069307037924441da6cce20762",
+      "source_git_blob_sha1": "731d7cf3b8436b0469e77d581a6d43cbaaf9400e",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_03.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "f249c6db029f09b47e2edd71e95ca782703adfb9d968ceee5e5cf4a2529dd899",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "heavy_rain_04",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "04_Platin_Silber_Hausdach_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "42675701cce7da20b8189b2b178bce94a58b78b71392dd4cca0dbc9da4a783f6",
+      "source_git_blob_sha1": "9e467db13e4a90f8c721be94e4a9ee84a2f9c787",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_04.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "8eed6fcf686b12d235ad94fc8dde4f70ed3abbcb7eac00bc0568073224828109",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "heavy_rain_05",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "05_Bronze_Gold_Berglandschaft_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "fae594a46db10fab39a932c0245dd302b66e066f84835a8a454b319884bd5371",
+      "source_git_blob_sha1": "baaf9c490f3f0e34cf56cf607e1cdfe254f345dd",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_05.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "fd18ad2883ac28fb9e6645e34e2cd699e294d88c1617b33b670f9188f713ea87",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "heavy_rain_06",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "06_Bronze_Gold_Regennasse_Blaetter_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "c54ad2e8073a2cd791f9d77d55268278a0ad0f62e9ad94c9c76ccfb2469ea762",
+      "source_git_blob_sha1": "cc66385fac4fcf4f7d3f635e65c27c0d242b0ff4",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_06.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1f17558d819f1aea1e885308f39b60ad879c812fa286b5412dd8f9b91de9c995",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "heavy_rain_07",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "07_Bronze_Gold_Aufspritzendes_Regenwasser_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "66f9b419e9ca8bd4025672f34784db2d45adfff0f80c75609fce9ffb26f28a43",
+      "source_git_blob_sha1": "8c6aa20024fb3966a393dd802d52fa4ccf9717c7",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_07.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "0429122fd797fce17c2aac5c467225e7ae2ca2fc429b7ed2b688966ac1929a3f",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "heavy_rain_08",
+      "category": "heavy_rain",
+      "label": "Starkregen",
+      "source_filename": "08_Bronze_Gold_Hausdach_2048.png",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_sha256": "f13fee868ab13ba18e4bdd2e7780c9f67057681488cfc295b3228f91888d36f1",
+      "source_git_blob_sha1": "9827d741cb638a4a5f53c9a5d25403f398cc2e6d",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_08.png",
+      "retina4x": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "02e1db3623eb53bf5116d748397e4dce77879d436d65206fa2c5b69e97d9b48f",
+      "source_note": "Available pre-existing 2048px derivative; earlier source not mounted"
+    },
+    {
+      "id": "moderate_rain_01",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_16-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "90ceb4b57a4843f1f266b3da65385d4658256398d1793d55438ebdcf527a7c83",
+      "source_git_blob_sha1": "23109700ced6afedc5d99879c9a184d5f20ab84a",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "91243225f5ea21f7f791a147763c5c5b92ff83897ffb4ef7190aa5b40fdb1e87",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_02",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_19-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5d8c40f3c0479c690ba801e7fb27479ca23c8fb2e94ea1a16aeda3dc1a4b5373",
+      "source_git_blob_sha1": "bac9745be866fa1cfd20d3cc45c82a1e75ef2580",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a95b9d5be0dedcfcdf58dd103f48141b542b0d2a438126ee013838d8c8360660",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_03",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_20-5.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "e96b6963cc6dc3765407c64829192cb1c435b6d6d39cec0affd040d692123cb2",
+      "source_git_blob_sha1": "ad564fca26c9a54e11c2957100895572ff8321ef",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "2141fdb7add70d0721a1a1875888e5d051031c57b5ed765bbe228155e00af5ca",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_04",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_21-6.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "da5cfdd037cfdad4e60c7b0d28be140f9f1dacfc79ab30601568d93db9236d21",
+      "source_git_blob_sha1": "99ddee200f413b14f4832cf7ac5c4c6de4d60d09",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "07e3d42e5f35ef7b8a3ad6dca1174a9bc31e3f3fce575d160b1a3848952ca90e",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_05",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_28-9.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "4d888d574fae9a92fc8385f0d71b424a0da1b7452585459240884342ff7ae1c1",
+      "source_git_blob_sha1": "205a44646ff9a30a89110b2b92c53856cd6cd08c",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_05.png",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "9a32ef9f1d491dfa0fde588aed6b8086400cbcee2fb8cfe3f12f0967f81acf1d",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_06",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_30-10.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "014b4c578ee69d3230d29f36dc6dc7df2c273f8e45c603ed921c707bdad32d69",
+      "source_git_blob_sha1": "fc25a83b47fb3711d9a1682338ad52b7c28d1e92",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_06.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a9f6e37a0d934feef65aa03ec7f9ec46dc940cb6c713db7395c012e8eebd9ae2",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_07",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_25-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "b6811239b5d51355cd72f77cf40ebc90bb4b47402ae30af816e5c1bb0b3b6766",
+      "source_git_blob_sha1": "9ae83018165e4634a271cf440cbc8a048ba1f418",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_07.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4ce9f78f7294b334a525acb2349160c0b9916ace23406f91fbca69dfd4bb786b",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_08",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_29-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "d774df6648f810deb68c09b60fe3e08589d9bf755af9228ba9d1256a998aa6bb",
+      "source_git_blob_sha1": "a461881833f7972c6d1d8b753665651770d1d472",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_08.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "d288e172dd9daa39639a727cb2cb7347788472b3773ab08d97d2c04cd2b6b276",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_09",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_31-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "1d1e9a09dedc4c83cde9823905fb6eb478018b92cf70a10e7da78a9ce7409187",
+      "source_git_blob_sha1": "5ed652f56335f50f4ee91a9d497cacffee7743e8",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_09.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_09.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3d92221b29b0a9f9c9f2d87ee483f5dba02ffe7154b8700f1f622d08195c206a",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_10",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_32-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "fe5743e3ed982be2c26a02b28a94af61e81210ab48a46df5d54709aef4f788bf",
+      "source_git_blob_sha1": "ef6c2ff9444984b46126f9c051b291d901f0c23f",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_10.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_10.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1d94dc45d2ece2a01b94c7615610ad1719b9b832d16717b6713c896fbba01764",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_11",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_34-5.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "e57d378a26344bbbd34afeade68847e0cd945a7b93761eade71cf7a8c468046b",
+      "source_git_blob_sha1": "3898c5356be5738a8f9635af06a4ed4efd25afa5",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_11.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_11.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "9d6ae6e324f14563b8d839b689b1e23cc0ecc7a5e1d7446e375bffa631548e63",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_12",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_36-6.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "bf8d4aba513d579ec93beecdab7a93069d5ef222f9274259d7f2f8bbfe029527",
+      "source_git_blob_sha1": "27d9da5134c1316eb09e63fa4a6b4cb020c6511f",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_12.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_12.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ed3a93e7daad5bb24354fcf9689b9fdffba98d4366d0f7c35ecdcb8563e2dffb",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "moderate_rain_13",
+      "category": "moderate_rain",
+      "label": "Mäßiger Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_37-7.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "6168d7f167f47518f5a47c3d213c488c304b3ca446b77fe09c33d75114233faa",
+      "source_git_blob_sha1": "6d336c8797b2e01b36539a80e79165af53c03601",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_13.webp",
+      "retina4x": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_13.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "8a205868012cdb9d351fabb842af9bc2ffa83f43ce872f84dd326d0e1394964d",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "sleet_01",
+      "category": "sleet",
+      "label": "Schneeregen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_40_41-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "059b814f2cbc8ef0e5db54bb81e38890cb38b8c0bc3491428e98bcf3e7cd3fbe",
+      "source_git_blob_sha1": "4727f2a36f823de5c82b467abf853db41d42e08b",
+      "original": "artwork/weather-states/originals/sleet/sleet_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/sleet/sleet_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "24c22bdca2b82888b1dac6bbcf62f82cd1c58ddd8eee89c9f103f4e30f7f1a44",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "sleet_02",
+      "category": "sleet",
+      "label": "Schneeregen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_40_42-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "efe9f88660492c82acbf1242efb11ca7ad3862e6732e48287f16553ba08b81d8",
+      "source_git_blob_sha1": "dbd9ad331bc30c120a07631cc0f701fe6f8b4b2f",
+      "original": "artwork/weather-states/originals/sleet/sleet_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/sleet/sleet_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "329ad368cd0095bd9a377e6f0018f9f88a41657c429d3e158eaa20bc70c0a9d5",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_01",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_19-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "26e650d4a96ea4a368f4cc2f004a982292b5802d972cace1d3da1483204b44b1",
+      "source_git_blob_sha1": "9805d5923d016e44cd97f2b735c5c728ecb401aa",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "9101ac9f452e2540a7d7c19c300083150a2ca670d71673b45c0f627d9c85cb68",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_02",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_20-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "03bf14fc8832818345231200604eb41d74e7f64f0c59a1bbb4cc2354f8c26d10",
+      "source_git_blob_sha1": "7dd8d898b3e3c4a059188f970d89694f9ed56964",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "0e12e460c072bfc64e4fe827d74765fbb14335202cc3364055d641265da93e0a",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_03",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_21-3.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "2e1f124ff444299c29671c6ed2e40ea27dc8d4f0eddbd7b43781f9c2003a09c5",
+      "source_git_blob_sha1": "09eb598fece80add5df19a60b2e346e9030a98ab",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_03.png",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "c2a467d648a3f16b0e6193d7f8564650048d956459a4d101f3d05e0bd311cbd5",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_04",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_24-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "82948ed2896dd9bf4d06f44fe98771d262484d7fc7c463546fa71421d38fe8aa",
+      "source_git_blob_sha1": "a9e1dd5e5479c4392d9f98ed9375407baf7ab0dc",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_04.png",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a94d7c0a0553cd204aaeecbc7fc674b0fbcd9cde2c2d80a4e3a050e158ef68b0",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_05",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_26-5.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "a9671e8fceb6b3037e7dc4bc5850ec194a35f1fe01980cbd9953ca30d012ecdb",
+      "source_git_blob_sha1": "04f4f0c9717cf419a947fe85a8c592deea6c1916",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_05.png",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4a8a448fe3f4fce1c4aa8995ccbe26934e88f15f7e712fa016a841f63843fa6b",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_06",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_27-6.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "d34b1ab278d596cee284fa5b01bd355829ecf64da17b17bd03431c69730481e7",
+      "source_git_blob_sha1": "e309234dbef0ac9b5a9ff05d4846404aa13b0151",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_06.webp",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "e4618be0caf76fcb77d5724f829718ac4091d548952f4cddc27320e6d0fc6706",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_07",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_29-7.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "bf8e75557e106c69cd935bf9c952a37a9e165243dcbf59d64cc6a8e349ececbc",
+      "source_git_blob_sha1": "8a8e49b49c802d1ce7cd619b983ba418434e3807",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_07.webp",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "044b34a5493403f8a9ff68934aa9e491e53aad09af183007c11c56e94357fe50",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "clear_day_08",
+      "category": "clear_day",
+      "label": "Sonne · Wolkenlos",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_30-8.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5e80c28549bdd59e075209c9af1712860fc95a143913d1f542561d15e0001e5e",
+      "source_git_blob_sha1": "bacbdc4bcf5c3f49d5a6c32794a02dc02a8a4f20",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_08.webp",
+      "retina4x": "artwork/weather-states/retina4x/clear_day/clear_day_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "2fc16261658085e996160e663ff8b4f91adb3907cf3b1457e55933728a2598c5",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "wind_calm_01",
+      "category": "wind_calm",
+      "label": "Windstill",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_44-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "fe8e7ea751287191bb507dbbeabac2589fe61f6ac6cd232fbc113d74fd05c809",
+      "source_git_blob_sha1": "ff52ad6dfec10db42bc86955887d9871d5d86e7f",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/wind_calm/wind_calm_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "b9679af795988fe31e5678ddae0b68f8deaacc77c6d01780b1202e8b6bf6fec3",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "wind_calm_02",
+      "category": "wind_calm",
+      "label": "Windstill",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_47-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "4a612039f48a7f9727ceca8056c2992fc3d5a46b79b1a932c49d09de2874ce33",
+      "source_git_blob_sha1": "09dc8f2085fff1ef29fd1e7299811a31b2ba5097",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/wind_calm/wind_calm_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "448296874e16064f5a6b4b22dd63b1067d6172ceb91841262377e329f64a1081",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "wind_calm_03",
+      "category": "wind_calm",
+      "label": "Windstill",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_49-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "55a797fef0680c029cbb36aa3e8c5bb3fba4fa4d56002a020ce3cb55902194ca",
+      "source_git_blob_sha1": "627ab89654b52777280be5197d786495a84c2c3a",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/wind_calm/wind_calm_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "81c2f2a754ac13f8c17eea9607736b0d030ae14840b1045d32d907165fc455ce",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "wind_calm_04",
+      "category": "wind_calm",
+      "label": "Windstill",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_51-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "b19643c3e1e96aaece7f3d2adfaa9e61544c91238f2d1e27ac583c61150142f7",
+      "source_git_blob_sha1": "1affde3b10825b982c040f6bee8c593ecfd03f15",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/wind_calm/wind_calm_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ec1169c61c45ee38578524f899506814323700b6619415a8189fcb954d5310e7",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "stormy_01",
+      "category": "stormy",
+      "label": "Stürmisch",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_34-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "93ceb57e072f829ce32bf3e5ea500caa76ebf6c67e8546a994b032e8225a72aa",
+      "source_git_blob_sha1": "8b6ff302b27141863122846cfd3a4e5f88f35c33",
+      "original": "artwork/weather-states/originals/stormy/stormy_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/stormy/stormy_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "7a05da74289fa8d1fa0bd5f0019336e468211beb692dcf09f6382dcf68a58875",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "stormy_02",
+      "category": "stormy",
+      "label": "Stürmisch",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_36-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "30e1ab61ef60c89f0ca5df2975bf9f271499ffd7c57dc0cb61ddddb7c43591ac",
+      "source_git_blob_sha1": "621b80e6de96aaa20c1cd87b5a2bd03870ce5722",
+      "original": "artwork/weather-states/originals/stormy/stormy_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/stormy/stormy_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "945b765fb82c9fdd6f573e6c4d2e1f0ef7f7f1adb07630f6289b78080bfad737",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "stormy_03",
+      "category": "stormy",
+      "label": "Stürmisch",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_38-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "1a67d61297926de619a534a0d5d426ea7054b20a20ffb680d64fc4bfba5c4d7b",
+      "source_git_blob_sha1": "63af139e50eb2478adf068dc31c9d921c8782982",
+      "original": "artwork/weather-states/originals/stormy/stormy_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/stormy/stormy_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "95c88788a8da7df35db8dee1d02fc1c51db24047b243354065b7a3da56813200",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "stormy_04",
+      "category": "stormy",
+      "label": "Stürmisch",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_40-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "31d3ef714ab19793814086a797c28444edd6ed4154d73942b4b3f16cf2a3b6db",
+      "source_git_blob_sha1": "561550cfcd7741acfbcd37a7187f59b23a5d637d",
+      "original": "artwork/weather-states/originals/stormy/stormy_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/stormy/stormy_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1209e9f8ac14f144638a991a4504b22e927a74e9e76613303aba6ba7f0bbf58b",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "storm_01",
+      "category": "storm",
+      "label": "Sturm",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_32-1.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "1d5395b00c4cb820d7fbf95a676fe8d510346dabb9db3d7599bc66682dc0e110",
+      "source_git_blob_sha1": "1f3dac57679338bf048f0ac3c9b748d155fbdd3d",
+      "original": "artwork/weather-states/originals/storm/storm_01.png",
+      "retina4x": "artwork/weather-states/retina4x/storm/storm_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4d9df5e8bdb757abd05162d997044db732b57d5e723cdd8949b9545b4b726d7a",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "storm_02",
+      "category": "storm",
+      "label": "Sturm",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_36-2.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "858fa451e6dd5699a1fdcfe2dca529b37c8cb72da57f663533f2995646ebe614",
+      "source_git_blob_sha1": "cfe6e55904b66ee610874f673e1691b940de4fba",
+      "original": "artwork/weather-states/originals/storm/storm_02.png",
+      "retina4x": "artwork/weather-states/retina4x/storm/storm_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4a492d8f3ab9a37703fce380456647f32335de685f78628d5a02436be46a6f91",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "storm_03",
+      "category": "storm",
+      "label": "Sturm",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_37-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "a510d1bd021e8f6f98e9f55ebcac89c342f34ea232b3f2540f6541e7c1eefc84",
+      "source_git_blob_sha1": "4b3c9bce688a575c9f86c573f9fcd0d6a3dd9a7c",
+      "original": "artwork/weather-states/originals/storm/storm_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/storm/storm_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1919ba46e30b229af678ca5bb9439d7769193fcc93ac8a2b4673b2244270f6b3",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "storm_04",
+      "category": "storm",
+      "label": "Sturm",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_40-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "b4ee5531a48f5aa44af3cf94e8982943ccf2c5948f2ce4d031a70d539fa8aaf7",
+      "source_git_blob_sha1": "6ec56771f5c9eab289f8ae84701976c12717084e",
+      "original": "artwork/weather-states/originals/storm/storm_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/storm/storm_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "595bc64129635398b5224c8711a7d5d0e49007f7ba62dfdf8b940ed8420c332f",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_01",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "Bronzener Wetteremblem mit Gewitterwolken-1.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "1a101744b3faa4cc98af79e4fc942fe792841d16e3d2b040103dee8abdd5e12d",
+      "source_git_blob_sha1": "17615e3a81351290840a4b654d4eaa340e49357c",
+      "original": "artwork/weather-states/originals/overcast/overcast_01.png",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "8fab5cec8151ad864eaa23ec162fe0fb14203f98a48f4fa0c1600c8efe7b3873",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_02",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "Bronzering mit düsteren Gewitterwolken-3.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "dd4765e41de2ce678cff153651a073711ed250ded5582a5739d6e7092ad443cd",
+      "source_git_blob_sha1": "256a31dd411291bf3de4f6acec7cb41156a1881a",
+      "original": "artwork/weather-states/originals/overcast/overcast_02.png",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "193f87d48b12ad51a3a86aaf469bf5fda0daa218162e1bf63c7390b195246288",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_03",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_04-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "ecfb5971272a876ec920509a103974475f793d5e0f1e0016cea1fff63a01452e",
+      "source_git_blob_sha1": "a0643c1850f3fde627c49a594fcd14eac5bfcc40",
+      "original": "artwork/weather-states/originals/overcast/overcast_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "410ccb2d00a5508a277b03c7ed20f5346a9748d0561aac7f8b418a07f71501e6",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_04",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_05-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "04225ef4bf2a7c0285f3f71a064ddeabd942052b7de246214248f2dbc2a42097",
+      "source_git_blob_sha1": "7dda6e21579b35f679f25ee94b4281f604577a83",
+      "original": "artwork/weather-states/originals/overcast/overcast_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3244f51c8f7a1dd5bd25854004af491e30e2a3085078a9f77463832d1da3f152",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_05",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "Dramatisches Gewitterwolken-Symbol-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "281327a5c88278f23669c6eb13473365977d6b5f4f949a8438690f705545493e",
+      "source_git_blob_sha1": "2f88cb8525987da40ff1e975f735af1ac1930ef8",
+      "original": "artwork/weather-states/originals/overcast/overcast_05.png",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "14380dc794b1ada3a3dd6f9806ce3c5fdfacca7025dd1c7689846e25a8d8a1a7",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_06",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "Glänzendes Gewitterwolken-Icon-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "481f714ec3f7d5784f33dd7bdabc5ce28ca019403b9e738212ac230cd4d9e27e",
+      "source_git_blob_sha1": "43e545aff396b0695b54754b906666f48802ace5",
+      "original": "artwork/weather-states/originals/overcast/overcast_06.webp",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "076f0317c38c20b5cbe89f189682c5275ae37b341604e6e9080d2c6981ad6e5d",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_07",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "Sturmwolken über nebliger Berglandschaft-5.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "4a54ce31916ae14c4c75875c693172e388a62c17474aa06ce62b48c82bc03684",
+      "source_git_blob_sha1": "992cf7e65af52c1efcb764e1e59393dcab24724b",
+      "original": "artwork/weather-states/originals/overcast/overcast_07.webp",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "951d4956169fd0aab6d7744d3370ecc7c3a28edca764caa0b2d74b0540cf7488",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "overcast_08",
+      "category": "overcast",
+      "label": "Bedeckt",
+      "source_filename": "Stürmischer Wolkenhimmel im Metallrahmen-2.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "974dc6faac74d51e8475bb8b2a4e2f306490634e96d28ebd813b9a50b6532692",
+      "source_git_blob_sha1": "de8274f4aa11611ffd132823fdad7ab08860115a",
+      "original": "artwork/weather-states/originals/overcast/overcast_08.png",
+      "retina4x": "artwork/weather-states/retina4x/overcast/overcast_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "f964201c1b3b8c406cba2bd6da43a323ad22ca463fcb828aa32d1150ed24174a",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_01",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Bronzemedaillon mit nebliger Flusslandschaft-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "91edb20f7ca4744b204268d2083824b4a24f8d64b4a55d0c46648bb64b8fcdd3",
+      "source_git_blob_sha1": "40a9ea7247899f1fec7cc6c6643a0ebc7e3265a3",
+      "original": "artwork/weather-states/originals/mist/mist_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "f47cb4080083951c901e61bd03618ad2b2cb56473a9b703c7342665f912e96ac",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_02",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Bronzener Rahmen mit Nebellandschaft-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "2a54f3c4f0521e28292dca3179b57208af94db61c5e8f40688a8ccd7427ae3c5",
+      "source_git_blob_sha1": "369a1b3d940dacbc2e3f6f3ece0fa42c08a0e73a",
+      "original": "artwork/weather-states/originals/mist/mist_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3e727c7e842cfc713535978241d5d10b195b6c754f44e21870b99ae304c7e3bf",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_03",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_56-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "ba442ca2406a0d33aec9e892857fca61f2fc6ce70b09538245d75778acbb95ff",
+      "source_git_blob_sha1": "764e0c94da6eed032d9f1c3bea5768007e3dc775",
+      "original": "artwork/weather-states/originals/mist/mist_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "efc88cd66c3d39bc71362340404aceb5d7bd75347fc8efab0b9bb1f1bdda3774",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_04",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_58-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "9fe5aa14c02f04485dc7be333e7d8b9022481868576fda75c25dfc56c444cb82",
+      "source_git_blob_sha1": "44ed53968a6be741cb8b4c46cd062e2d9d7d64d7",
+      "original": "artwork/weather-states/originals/mist/mist_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ba850d0842b3e392bedb0154e4735bf27d9c4a13ef952c76cc146e16ef2c693c",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_05",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_00-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "df63dfde9385c0639fb6ee85f607008f99f1b770f361a13454679b748c21a88c",
+      "source_git_blob_sha1": "7c6ecedb799017a07fa5c6254de3b8147c95e5f6",
+      "original": "artwork/weather-states/originals/mist/mist_05.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "798ff15c232d692b6ea66cd35ab3f4b5bdce38d8f85697a76c906fe2c7e9a584",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_06",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_01-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "874925536557ebb80e6cc74fd55e949f38601b7481174286e57a46a2ceb94549",
+      "source_git_blob_sha1": "5ef4df89ce5308ddacda2aff7633e150e52e174a",
+      "original": "artwork/weather-states/originals/mist/mist_06.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3c034a452d02a98c67bab6beb7037d3aa856dd30255cc325954d35b8b5508cc3",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_07",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Gerahmtes goldenes Morgenlicht am See-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "4ef26d67676305a9f36a35d948aa7f4f2eeec7921879f963b873e894993b46a5",
+      "source_git_blob_sha1": "e0ce19600042d2f38f5660a6edd970006b3b1281",
+      "original": "artwork/weather-states/originals/mist/mist_07.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ea335e0999b30a0d62092a9886610609e0ef6956ba44d38c1ffbd51486517478",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_08",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Goldener Wetter-Icon mit Bergnebel-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "035fd30f515183a0ed2caba0658aca58aee81de389dcb701f8705351f3f39148",
+      "source_git_blob_sha1": "17e3acf0062ed9a123b37219f29c9a9c40c2a6a6",
+      "original": "artwork/weather-states/originals/mist/mist_08.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "2a337ab2f54298c64f4e2dfe1adbd0aea50153f6fcd5b7890a5910dd761de1a2",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_09",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Goldrahmen mit nebliger Berglandschaft-2.webp",
+      "source_dimensions": [
+        1261,
+        1247
+      ],
+      "source_sha256": "23e631af5cfe2449cff6bda095c9ab75258164f6dfd9c9a79d06727066e79ad2",
+      "source_git_blob_sha1": "00a41a28a2a654f45525d5192ca8e97d189ca23c",
+      "original": "artwork/weather-states/originals/mist/mist_09.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_09.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "d150613c3c2dcce5573b8292be0fafa2a198eea982198476291e051c6b2c5494",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_10",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Goldrahmen-Icon mit leuchtendem Bergnebel-6.webp",
+      "source_dimensions": [
+        1263,
+        1246
+      ],
+      "source_sha256": "f9b3a642065cf4b4255b9fcf00117d9225849b0d77893ab4faaf3e826d8ed512",
+      "source_git_blob_sha1": "49069342818e22578942ad362003a786c4d4b402",
+      "original": "artwork/weather-states/originals/mist/mist_10.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_10.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "b3c1867e889dab5d7003130bb664b6dd0dbee46be0c56e51a96c61c82a1e3753",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_11",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Metallischer Nebel im Landschaftsrahmen-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "c0437fa2cd38a93890eab87aafcea82d788ccd6a4eee014fadffa993be2b30bb",
+      "source_git_blob_sha1": "925d8a6b31adca1f537fc446fa927b748e757c43",
+      "original": "artwork/weather-states/originals/mist/mist_11.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_11.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3a6f2967781633c4b900be5fbcc5b822152348e05e0b1605daa549096292cab3",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_12",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Nebeliger Sonnenaufgang im Chromrahmen-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "cb76719fb65bcebc1b945c16e137aa6e47b6ac414971c62992cd3cb73c2a862b",
+      "source_git_blob_sha1": "b5fa3e7cc4abda66d8c02bff8322f2f2f07dc7ff",
+      "original": "artwork/weather-states/originals/mist/mist_12.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_12.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "42acccb4d9f1da2a2cc9b8b13e1927c8c01a9f6566ea4b18a19a63e76402f9d5",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_13",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Platinrahmen mit goldenem Nebelsee-4.webp",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "source_sha256": "7f1fce97bc78cfbb6cebbc9d9a7aaf5a1030d243a81ee6d8c75515a3ec7a783e",
+      "source_git_blob_sha1": "03f0d196920872fd0d436eb79f8ddace4c0d7d06",
+      "original": "artwork/weather-states/originals/mist/mist_13.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_13.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a42e9d768a7650bc41bd68f38e4dece471ea641586048d2b17848443bb7d66e1",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "mist_14",
+      "category": "mist",
+      "label": "Dunst",
+      "source_filename": "Platinrahmen mit nebliger Morgenlandschaft-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "540129fa27cc18bfd292bf970a9436775d30ed7df7b60cc22ab7a0b16302ae96",
+      "source_git_blob_sha1": "9673537fa2bdca03330dd05823ca80bea20523c9",
+      "original": "artwork/weather-states/originals/mist/mist_14.webp",
+      "retina4x": "artwork/weather-states/retina4x/mist/mist_14.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "5beb2b20af3727b1b042af56da77dd6726665eb90b39fa9df6f3932510942e37",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_01",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Bronzener Rahmen mit Eisregenwolke-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "6354966809c47457146b70967ef02f4a8e289957ecb2e1d9c3445335d4ffeea7",
+      "source_git_blob_sha1": "5d09d014d67454539569e12f98905b29a593bfe0",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_01.png",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ae109795c22d12f428df81191ce357c46e7c965f5a8dd2be9149f421d8c3c1c7",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_02",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Bronzener Rahmen mit Eiszapfenregen-2.png",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "source_sha256": "6a516242d3948da0fe69ecde49644b2acf3ff7ca0047e81e6857b763f8bb6c4e",
+      "source_git_blob_sha1": "12985c94032e8fea35e5d0c751630ea590895a0d",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_02.png",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4e815636ab72b19643ce93e11e01094e85ecc261dc4d3d4c35fbfad014252d79",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_03",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_21-1.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "b842ee48aca9bb48eb1f8951d9b0659241ac3d69e1334962057f5bdea55d63c8",
+      "source_git_blob_sha1": "b869a6075a2407e021d33ec2ad7dec0de8ec8d59",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_03.png",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "11aed8c697a4943dc47946550e0aa6e44694653241f4304c3028f40437fcfd15",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_04",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_22-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "e9860bd79a18393c66b4f8598fb6084e782f959fc4b5b40a7cb9d8357e52e30b",
+      "source_git_blob_sha1": "27a5f6b68ab601e4e0c74f71f66d8a5a058966e6",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "513d93538632c89290bada9606d20a46b5f7bd466eff7c72bda744cb03e5c7b9",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_05",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_24-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "4493ffe7c7c3c6c504193d95c50a5ad9fc8ff66bc19873a61e8be2c51174751f",
+      "source_git_blob_sha1": "8b8fc07b18ce347de1ddb95e4a29099782898abd",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_05.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "e72bc4ce234b134fe6e6f0d524d63b653ba640002dee42ae58f88c487f677207",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_06",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_26-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "d076259b29401a314309fb8654564b4c99b894b516cd50602f619f64003d5bd4",
+      "source_git_blob_sha1": "080b7576f0e5e62046e4d52493cdf54a80dee676",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_06.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "24b3f576ae03de127b2d90b4e0dabf0889636d953c67a3aeb3ed502cfb997f84",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_07",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Eisregen über glitzerndem Zweig-8.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "d62d31ea218f60258a08ff54eeb983658a14069deef3b300ab4af94a2dfca109",
+      "source_git_blob_sha1": "192d15582b231c502b9b8898b2047507220f861a",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_07.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "0a82fd9625d7ef9562f33ad3bd3f92691a3ef6f07893a6a72106a1ee95e05af0",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_08",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Eisregen-Warnsymbol mit vereisten Ästen-1.webp",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "source_sha256": "8c762b78b1a5dd4a31d9a12bbcaca8fd57e6f339902128af7a6935b65b5e3b7c",
+      "source_git_blob_sha1": "ad9593c3f4e2a775437ff6794bd625f248e9d2a7",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_08.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "c9166897d0c2adb76b40357bdce4bee8923cee47c101d21c069cbe282aade28d",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_09",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Gefrierregen im Eierrahmen-1.webp",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "source_sha256": "a273db6fcf4ad5f1c577b9d35c14655467a95b66e1ef5690cb556a59ab86f8b4",
+      "source_git_blob_sha1": "0a0f921a8641d2eb4335059ea68c82d875075df4",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_09.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_09.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "0143b8264d324bde3d6b4360d295c1019a59acb9fee5b8da17078a215e30388a",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_10",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Gefrierregen über eisiger Landschaft-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "bb71829a6aef79d7516100e41f522cab59775e7983c2df4f2d2429b46dbb7439",
+      "source_git_blob_sha1": "65598e78c7be1c7bdfb935d639c87ccfe1ef39ad",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_10.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_10.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "782a709effdf6fa09fc9accd2a7362d4898ea230dfdf8c664563204f935858c1",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_11",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Gefrierregen über vereister Landschaft-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "fde804649242cd2edc9e94066d8a8affa180b76a26e3539d7524b5e14459deea",
+      "source_git_blob_sha1": "3cfa385338efe9b1ad030129accde46f3ba2ad81",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_11.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_11.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a63663d58d719619b92068dfa0606dcb7aafe5cbee25df357ada34fece9e8806",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_12",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Gefrierregen-Warnsymbol mit Eiszapfen-2.webp",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "source_sha256": "dffd0cbbbaf07d049f6aa8f476aab49705cfa1d800c849fb8ca5f661626c95cb",
+      "source_git_blob_sha1": "ed79d507ad559bd034c092426cfe17f22139da88",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_12.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_12.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "feab7720f8bedc5876bc63453d12825ae9058a2f42be2e1ee3a4e31c96187f08",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_13",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Gefrorener Regen im Sturmring-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "3439c1900148ab857c60de1121b36c47797ff3bc6c79c150657e85c67f5d71ee",
+      "source_git_blob_sha1": "f181e3da25ccce4210b7e73c78e2c0de48a0639f",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_13.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_13.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1796486a5225c107ea9c5043fa29d4fe70d702f9f3da8ade41c54b371d44269a",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "freezing_rain_14",
+      "category": "freezing_rain",
+      "label": "Gefrierender Regen",
+      "source_filename": "Platinrahmen mit eisigem Regensturm-2.webp",
+      "source_dimensions": [
+        1263,
+        1246
+      ],
+      "source_sha256": "f40c9e7a39d4c2a9aa7064795756fc5e437cfdd63a4a89f4c3482a80d1a3ac84",
+      "source_git_blob_sha1": "8d4f59b50ebfcad1cef317677047a0a7c44b0738",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_14.webp",
+      "retina4x": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_14.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4998a4218dbe46ecab612df9e375de103a20b0136b2f551f6c5caff6370949a1",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_01",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_25-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "a1f0b32aa2d4d525ab00d302111bd29f0191f86995a94d93c3f10727aa071f27",
+      "source_git_blob_sha1": "a1bca409fcbc16a048cff7ecfe05bb7a3ce47609",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "c4fb6ae0b8594e055a758183964c7d779bdd527c463f86766dff7d15ecd5750a",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_02",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_26-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "94f3c012a50b58854ecdb24f27bb99ea9e1b91625ae6402e47a28ebfa03b1ae9",
+      "source_git_blob_sha1": "5dc548bbb571bdf1b8268f5f1595f56560ebc091",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a10f5d1d4527975d7ec62fe292ed4aaffa1ecf4f04beed62caf9fef3ad903b95",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_03",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_28-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "77a062ad83fa4df81d0a7a13fd4f417c3d7198d79ff571c587d9b470302487a5",
+      "source_git_blob_sha1": "3eaca2953aef30951cfdd417f7d609c22123e92e",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a0bb8cbf157ff511b0c6b6b3b9065ae705970ae21912bb38d939ee51a2efb28c",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_04",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_30-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "484dd67e11018e9616b6257b56e90f45e3e34899cd36d88c612de1659d388823",
+      "source_git_blob_sha1": "adfc90beb5fe355475fa5a864f32e837ea463abf",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_04.png",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "6a09cb25667e1e41adcbb524eb656caa67459122dd835eb6a650ef3d15d9f1ee",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_05",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_38-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "928e21d2ba09108d3c9b3a3610c03311579b5dab0913448b64e86142d86faa6d",
+      "source_git_blob_sha1": "70afaf8a3d4025f9b4ac978ca688973825c0ba58",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_05.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "78b7191f215db4ad550284f22080de98a60f75376e78428fafa9d73cbd149bc4",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_06",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_40-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5652f77df74370a5ec8cb7cf828fbf7111f5dadf77e4f43d6991f71a7d04652f",
+      "source_git_blob_sha1": "a650c2b29ec80e46a8086bf715251018ba7f241c",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_06.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ce8778ac9b9108492a9593839248d53a83834c9d5d9d305dc9ce7b85a65038f0",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_07",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_42-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "0e5b3a45054b0508808942e147ffdc1808492101e5757b7cd2942742def2d5af",
+      "source_git_blob_sha1": "c2985e050a74af46daef40932d78b8f0cb29ce77",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_07.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "d858433d13efd6c39f2f59b47fb27b74e8efe8fa396b5466753f9ecd46a0a2fc",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_08",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_44-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "083e595833efa77e4db98f617a23aa247b4a369ff2406dcac158ec4ef29b5051",
+      "source_git_blob_sha1": "bc8c4244f13d1f9741026966eabde408d764e9bc",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_08.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "75fbbe86125e069a266b6112e1b127503536472d24efc004eede218abc247f44",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_09",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "Gefrorene Eisfläche im Sonnenlicht-1.webp",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "source_sha256": "39651fc10dcddcffda729a329172316f9b80922ab181223ee73798a2b9b5c8a9",
+      "source_git_blob_sha1": "bd65d85768c26ebe56a8f0bbbe910baab3b676fb",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_09.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_09.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "7853e2788b82c5897954119c5c6f1b2ae13d0f24622cf4f5a78d3173feb0004b",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_10",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "Gefrorene Straße im Silberring.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "a5933d09a84730e6e25538597b4dc57d67c3e1352013a85a9c40c5d97a8d978b",
+      "source_git_blob_sha1": "311e4ca93f7e79f60c2278bd605d39771befee2d",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_10.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_10.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "981e0a471bab167b215fd538c9111b98d9ffa707b88dffa277bc71d49e247a17",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_11",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "Gefrorene Straße im goldenen Winterlicht.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5d4ef439c62042091e92cff55949461f1ac05ae2ecdaca85dcc69727f54e5afa",
+      "source_git_blob_sha1": "e4d9c78b9f9bef284eb4e5c0e7a4ecdf3f14d568",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_11.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_11.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "6ed9727b9ba61c9b863efabcde277928f556675b1a120a75c4990e233141fc72",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "black_ice_no_snow_12",
+      "category": "black_ice_no_snow",
+      "label": "Glatteis ohne Schneebedeckung",
+      "source_filename": "Gerahmtes Eis im goldenen Sonnenlicht-2.webp",
+      "source_dimensions": [
+        1312,
+        1199
+      ],
+      "source_sha256": "e68af0b0794c6718937130bb01bb997277083c9083b8e50b20b7027b4bfc9cf4",
+      "source_git_blob_sha1": "a85f6ea3d89385bc27df30a3fadfd0fda3f68c19",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_12.webp",
+      "retina4x": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_12.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "71fd608cc95f0f0f7a7fb74a6e89fcff1a79e480ae4149bc8c34f0629346b4e4",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_01",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Bronze-Ikone mit frostigen Blättern im Morgenglühen-4.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "0e2c7e841af73aafcf5d2ec08c359bb7da4e33ec12119271892530cd89b1ca6a",
+      "source_git_blob_sha1": "e2b8314f280bbccac7834ceae4f0f5b35cf49f20",
+      "original": "artwork/weather-states/originals/frost/frost_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "7f3b36560da145e8a25c24580b08b484a2becb5468f5e89911da6157b8725a6b",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_02",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Bronzegerahmte Winterfrost-Landschaft-8.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "45c81ded7b631556d2143dc3b88be9b8af5a497084c6a40bf93fc0930a2b7dad",
+      "source_git_blob_sha1": "e3e07e293552f9c1dee75ccae4ce3d4d72f5eacb",
+      "original": "artwork/weather-states/originals/frost/frost_02.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "f98e8968b594e7fcb8455057ca6645ad2b319f6433a7bb258e601d4cb44358ea",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_03",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Bronzener Frostblatt-Kreis-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "3448959ed9bce74648ba1f86e83456aae89603b1d173ae3e153082ef745b6190",
+      "source_git_blob_sha1": "857c524dcf6240797d7bc04e07793853f3d79e1f",
+      "original": "artwork/weather-states/originals/frost/frost_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "19b29a6e3c174e453953020aa4cbf69d568c72e7a9edfb994b670bedcce92ceb",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_04",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostglitzer im Sonnenaufgang-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "aa1e8d68a3c517cfa2ad2b179ac923d2679bbd9bff85242cd471a412527afd6b",
+      "source_git_blob_sha1": "8330a932404a5e40fa145ae70bbb63a0083b8f89",
+      "original": "artwork/weather-states/originals/frost/frost_04.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "f476f4f24211cac5a431c9ba9a2efc1c34b80d6a49a6bb0303e3db3304d15bb0",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_05",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostige Berglandschaft im Silberrahmen-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "b6aff236718ebfacb1adb6d5f1ab9e4c68862decd094d37b31a86350272135ae",
+      "source_git_blob_sha1": "874d91906d1873fd43db3c2b5399285a25963b9a",
+      "original": "artwork/weather-states/originals/frost/frost_05.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "af5ce58e089a4b1bfadc7b3389ed7e431c99ce0b95d315c6549ae118183f6c12",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_06",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostige Blätter im Bronze-Goldrahmen-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "5f5d2e30a6d436d490e24a2d1b6d0d822d6dfd93f4bbd3ad423b001ed96a1efe",
+      "source_git_blob_sha1": "9346ae5cc7bfa02398c399787779e23b6eed2169",
+      "original": "artwork/weather-states/originals/frost/frost_06.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "800b6731a930081c376795f80950fb2fe9357705674a58b59a4f1247249228e3",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_07",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostige Blätter im Bronze-Rahmen-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "bdc14802f16899f11eec2d1c981aa7c21fe1e463d391ba24429b887e766640aa",
+      "source_git_blob_sha1": "0ff4ce70f25175804feec5a3e2fcab741c8e09c6",
+      "original": "artwork/weather-states/originals/frost/frost_07.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "b4967801adfe907718dffdffb0bef120ee87bc3058e868850073f2c61a66e56b",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_08",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostige Flusslandschaft im Bronzerahmen-6.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "831948ce821e96173dcf2e163e7ae5aed3ec893920960a8c3de8c6c4046b70d9",
+      "source_git_blob_sha1": "ff5e2ff7009055c9c26df6777ab94bf901b9a46f",
+      "original": "artwork/weather-states/originals/frost/frost_08.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3a4f8c56939259f4084c85dbddd606cffa92187c1cf6e8b4987e24688074f98f",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_09",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostige Gräser im Goldrahmen-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "16a52a8566d1e5430ff1ada854acbab3a916f95a313b096a6f08e85e8a5b387a",
+      "source_git_blob_sha1": "b4f3f96b1154a209d629c0c58e5cb171dd4f52a2",
+      "original": "artwork/weather-states/originals/frost/frost_09.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_09.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "03ecc1ba93e0f4c9baafcda42cd4edc0bba7f7be4b190bd87ee96a9c8c338921",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_10",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostige Herbstblätter im Silberrahmen-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "3eef34af9ebd70ff5509e6403c5f67d8a843b92273b383a94ee1f5d925eb2d98",
+      "source_git_blob_sha1": "bab666429938e5a6807c3e7680bcf376bb5c41e1",
+      "original": "artwork/weather-states/originals/frost/frost_10.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_10.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "bcc63fd6fce1633e18beb5897c580be6a1b0ac7dd1d6cdd2bb9a7a685ca772a3",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_11",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostige Winterlandschaft im Bronzerahmen-2.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "57643d478f81039439b794e7ae7de27da5bcf520210261b240e0ff4f7d060b59",
+      "source_git_blob_sha1": "dd258d3ff3fc75d1da91384cbb84838a6b620411",
+      "original": "artwork/weather-states/originals/frost/frost_11.png",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_11.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "e020811614daa1a7e64d3a5a4f070177abe5df24bb1bda7f9a2939b781b7ce5c",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_12",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostiger Dachwinkel im Morgenlicht-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "35120eb1e07b389a4b7735e1a084a61b31ca049e9fb7d3738a417f2c6929eaf3",
+      "source_git_blob_sha1": "0efb968e8c4419037dc4b752f6b956a75369ea64",
+      "original": "artwork/weather-states/originals/frost/frost_12.png",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_12.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "892fb171f504d5afd272e795c3978889f3647683ae1223e93d9e8cc739d24f44",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_13",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Frostiger Sonnenaufgang am Winterfluss-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "0f752fa5ab11e4d33c8a42a5b949406edbee2e12ece26003a92b40913a6b706c",
+      "source_git_blob_sha1": "b00781d48df5bbf91e3b9ea90a2458284e9f3c5a",
+      "original": "artwork/weather-states/originals/frost/frost_13.png",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_13.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3fb2dd6a307336cc68f77a5524917c1306209bf075aa20b4052fa0b49451a607",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_14",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Glänzendes Frostgras im Chrome-Medaillon-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "ffcd9c74b50a9613f4af7f6b2781b53445ebccd0491e970992257ac897008f14",
+      "source_git_blob_sha1": "b339fe0e63f2c9168215a2dc53f4a72ac1b2b72b",
+      "original": "artwork/weather-states/originals/frost/frost_14.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_14.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "abe9c9bf8ce21dfac115ce3b46a9fb4b90f572d674af75e122828dfb106e9f3f",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_15",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Goldener Frostmorgen im Bergmedaillon-5.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "242e369495ac93fdd95b157e4f21fb0d031a36ce5aed82aef1647416bd233b24",
+      "source_git_blob_sha1": "4d768bc0353ffa1ae2673c08dac868077afb2617",
+      "original": "artwork/weather-states/originals/frost/frost_15.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_15.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4d7e6d95615abe812b6d53f47165528b3b819c499867672f56ce5b843203d254",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_16",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Goldrahmen mit frostbedeckten Blättern-6.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "7b9331c71be41425108dcfb18701b7fe264a5dac0a5c6802c1c26f5df68a236e",
+      "source_git_blob_sha1": "c8c95129b6e51c43d9822d4a427aee800441a783",
+      "original": "artwork/weather-states/originals/frost/frost_16.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_16.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "e91826a2c5c2457d8614950f6bf48ceaeddbd4e86470e2bb64a44041128b4d80",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_17",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Winterfrost im Bronze-Rahmen-7.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "03b4ddfd886334237cfb6c0500153061fba31419240fc828c25f028226538136",
+      "source_git_blob_sha1": "5066fce71c94c87e2188b212458f06f7dd92a8e5",
+      "original": "artwork/weather-states/originals/frost/frost_17.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_17.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "f67a67be4dadf45eb30b86522b3ccfc71a753bdab64ef996f9e3cccaeb2a42b9",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "frost_18",
+      "category": "frost",
+      "label": "Reif",
+      "source_filename": "Winterfrost im bronzenen Rahmen-5.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "18f1986d658985d3536a90b91eae54e8dc00a993f6bdc5053b98e4a4ba67b356",
+      "source_git_blob_sha1": "0382251f1ff67fe0e97d332e447ee3b75c160561",
+      "original": "artwork/weather-states/originals/frost/frost_18.webp",
+      "retina4x": "artwork/weather-states/retina4x/frost/frost_18.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "c605085dec779d3fab9da4a3f166b1abbfcbf661721d27225e2fbef6f3a9f955",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_01",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Bronzener Rahmen mit eisiger Winterstraße-1.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "6e4fc42646645eb008d1759d614955958c16c2c3604865d5f0d30ab0bc264218",
+      "source_git_blob_sha1": "0e907aeba73b19d7b2c44480632347da1646ef4f",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_01.webp",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_01.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1e70c217a8def8e17a88bec0c4c1957f36c56724972b3ef92be241432433cc88",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_02",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Eisglatte Straße im goldenen Morgenlicht-1.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "89d722cb381b1310bb14089ddcb55e72340b4c0780a7fcaf6fa19253708b6e40",
+      "source_git_blob_sha1": "212c03861c76df75cb7c5a2684c30b88d8b56886",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_02.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_02.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ffb7ab8c3e8f1c248c1b16440d74829c36e30f0fbfd4aa8013f0c5411e8ed2d0",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_03",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Eisige Straße im Sonnenaufgang-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "ba963645c3d0784dcf9c10ad797eb0fb6a85e6dc3c75b3aa8e9345b7b316e0c4",
+      "source_git_blob_sha1": "6c7f937d8d61b94d1a69da66af2fcf63a6f31923",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_03.webp",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_03.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "2ddbaf34b0370dfa8e8b12c7a08303fa5e32601d0295c2b639c2afe50e5959d7",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_04",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Eisige Winterstraße im Sonnenaufgang-3.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "0ceecb7d3ab3c40f071339fced2cec6c090399e34920d6d4c6010900093c422e",
+      "source_git_blob_sha1": "8f2988b3bfda8111270878090e67b0ae795679e4",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_04.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_04.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "4cb32172cfbaee6305821059ff705ef636fb054541f0a6d2f1a77cc02ed574eb",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_05",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Eisiger Sonnenaufgang auf spiegelnder Straße-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "b0e43f8742fa938a056581ffd8805840a2c3d6dd74b8c260c7191d9488759016",
+      "source_git_blob_sha1": "7ba717ba3c781e96c4523109cb23b2955861f2c1",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_05.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_05.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1745f71580f0111207b63def9b2cf6b882fbf0d10eb80a9f0b83f8b253d3a775",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_06",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Frostige Blitz-Eis-Straße im Sonnenaufgang-2.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "38980da3452dc83ccc7207448548a4aee13e80cb1612c569038e2755fc2677a2",
+      "source_git_blob_sha1": "4c463b44c6b1cb021d34ad6a4fa7f21714085309",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_06.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_06.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "a3a569a61deddc1b03328c3093670e94fdcbaf9b8ccc886d62ede2174c298207",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_07",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Frostiger Wintersonnenaufgang am Eisweg-3.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "dcd29d0e612110280aace6508034d837e0154034fad194853fa01870e423a34e",
+      "source_git_blob_sha1": "bcca89d384b25ddd75402fd61a0b8c687da9dcf9",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_07.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_07.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "ce93090093966d8adcaccdd5e7f91fe11239d2dbd969298eba5e6ca61dcbb8d3",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_08",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Glatteis-Warnemblem im Wintermorgen-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "e7e363c0eedc7caaeaa6f26b183b4bb5c98ec4cd4c1e34c346a0b2a6750aafaa",
+      "source_git_blob_sha1": "f5ac7b6a81438adfa1a3e9c9e751c3c5eccc1d09",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_08.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_08.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "426c3196683b4942d75d7b597593f8c897d356b809f98ba94e2f579fa0c72ee6",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_09",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Goldenes Eisstraßen-Emblem-1.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "e13943b59113cdf353d4c516b405e52427324f8b26a0afb0af9ff46b92b0da7b",
+      "source_git_blob_sha1": "57ad0c9e4ff38a86d975228a7ac8c4d5ec092014",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_09.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_09.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "22233fb28406f2334fc1bc0b54092dbae75d5b35305c27fb964d0af0e23fe697",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_10",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Goldgerahmte Winterstraße im Morgenlicht-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "9c9fecb63bff93dd267173d11ce9c30e68fdbe8be7a229a6f5108216382c5351",
+      "source_git_blob_sha1": "2055c16e37872c7de793fdf56e328e421a484bff",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_10.webp",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_10.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "1485b7d384db038554a7a998ab968926db82a92574dd93bdcaba135f6e465de4",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_11",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Vereiste Straße im goldenen Morgengrauen-3.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "d6e7abca7d4a12589cb3b284b205786cc8b4efe91432ee62c7a6470a686fa5fa",
+      "source_git_blob_sha1": "e364f6403c3a196e7bf7c93ddcad4ce5163a6fc6",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_11.webp",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_11.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "162c442553cc1efdc0ba7074eecfe7cb500b5239c2f2a3a74ca83a2ad14c170c",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_12",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Vereiste Straße im goldenen Morgenlicht-5.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "f702f0b7c41d64e446a48da33853bf00dcb5565b944baec01770c329ad9d4423",
+      "source_git_blob_sha1": "18feb039803c6f4f48a50cdc08b157dd529f8ac5",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_12.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_12.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "5348f5d1bf9cb95d0806ea8095fb9238bea78ce63a5e722f42f1a10e4d694570",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_13",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Vergoldetes Winterstraßen-Abzeichen im Sonnenaufgang-1.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "ca3edba627d41cc85bd487df353889c793524a8aced3f2ccd6fddb35916914d3",
+      "source_git_blob_sha1": "95d819984b44f4bad10693b8573c7138331ce84a",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_13.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_13.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "3cb3532ebb7945c5d074c537d5598309409b8d7740fe03a3c3f8106652d42d81",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_14",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Wintersonne über vereister Straße-4.png",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "73078bd0e6f5a71a50c04cd74dd6cb117426e27139727eec4e593c74890a2528",
+      "source_git_blob_sha1": "08c17e19788df0e623c6872211409c1db7906e94",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_14.png",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_14.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "9fa1c650a130501a226b9404bc48805d992b1c96146fe4131125b32abe26fd07",
+      "source_note": "Original uploaded file, byte-preserved"
+    },
+    {
+      "id": "flash_ice_15",
+      "category": "flash_ice",
+      "label": "Blitzeis",
+      "source_filename": "Wintersonnenaufgang am Eisweg-2.webp",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_sha256": "a448c4d90e5f466e19da462b9f844e8f1739313e51d2469d8088bfb94acfbe23",
+      "source_git_blob_sha1": "d4e1a2b42bd7661c35b645841d6128cb5bb49a15",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_15.webp",
+      "retina4x": "artwork/weather-states/retina4x/flash_ice/flash_ice_15.webp",
+      "retina_dimensions": [
+        1024,
+        1024
+      ],
+      "retina_sha256": "80da5267ce9c3ea2010c9f5de6aadec402c1c55828ca86b314c8360354aa8f9a",
+      "source_note": "Original uploaded file, byte-preserved"
+    }
+  ]
+}
