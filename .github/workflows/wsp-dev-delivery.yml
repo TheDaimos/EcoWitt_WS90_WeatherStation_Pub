@@ -11,7 +11,7 @@ permissions:
   actions: read
 concurrency:
   group: wsp-dev-delivery-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     if: github.ref == 'refs/heads/feature/v1.3-premium-redesign'

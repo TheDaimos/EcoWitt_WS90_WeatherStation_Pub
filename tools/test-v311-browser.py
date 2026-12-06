@@ -22,7 +22,7 @@ def choose(c,selector,query):
     matches.first.tap()
 def update(p,t,k):
     p.clock.set_fixed_time(datetime.fromtimestamp(t/1000,timezone.utc))
-    p.evaluate("""k=>{const h=demoCard._rawHass,st=h.states.sensor_wetterstation_wetterzustand;st.state=k;st.attributes.nebenzustaende=[];demoCard._skyMinute=null;demoCard.hass={...h,states:{...h.states}}}""",k)
+    p.evaluate("""k=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state=k;st.attributes.nebenzustaende=[];demoCard._skyMinute=null;demoCard.hass={...h,states:{...h.states}}}""",k)
 with runtime_server() as url,sync_playwright() as pw:
     b=launch(getattr(pw,a.browser));p,c=open_fixture(b,url);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     p.evaluate("demoCard._setPreset('master')")
