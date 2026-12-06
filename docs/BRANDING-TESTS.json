@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "checks": [
+    "All three original byte hashes, decode/dimensions/alpha verified",
+    "Seven square RGBA PNG formats; identical public directories and no distortion",
+    "HA local brand icon 256 and @2x 512 verified; no redundant logo/dark variants",
+    "Original README content preserved, centered 1024px relative source at 280 CSS-px in both repos",
+    "Software/version/DRA/V310 delivery records unchanged outside two explicitly prepared native icons"
+  ],
+  "public_graphics": 11,
+  "originals": 3,
+  "derived_png_sizes": [
+    2048,
+    1024,
+    512,
+    256,
+    128,
+    64,
+    32
+  ],
+  "native_icons": 2,
+  "visual_review": "contact-light-dark.png actually inspected; complete motif/spikes retained; 32px emblem identifiable but full lettering not legible; no simplification permitted",
+  "V310_delivery_metadata_unchanged": true,
+  "V310_local_artifacts_rehashed": [],
+  "V310_archive_limitation": "Original V310 delivery ZIP/demo not locally present; their historical tracked SHA256 references retained, no regeneration/overwrite. Software tracked content unchanged outside native branding assets.",
+  "native_assets_status": "unreleased source preparation for next regular DEV iteration; no version bump, delivery rebuild or live install",
+  "FINAL_scope": "Only README and public branding graphics; no runtime, DRA, tests, configuration or release",
+  "readme_browser_checks": {
+    "browser": "Chromium",
+    "real_GitHub_render": "not claimed; real relative image URLs and GitHub-compatible README markup locally served",
+    "results": [
+      {
+        "repo": "dev",
+        "background": "light",
+        "natural_width": 1024,
+        "display_width": 280,
+        "DPR": 2,
+        "centered_no_overflow": true
+      },
+      {
+        "repo": "dev",
+        "background": "dark",
+        "natural_width": 1024,
+        "display_width": 280,
+        "DPR": 2,
+        "centered_no_overflow": true
+      },
+      {
+        "repo": "final",
+        "background": "light",
+        "natural_width": 1024,
+        "display_width": 280,
+        "DPR": 2,
+        "centered_no_overflow": true
+      },
+      {
+        "repo": "final",
+        "background": "dark",
+        "natural_width": 1024,
+        "display_width": 280,
+        "DPR": 2,
+        "centered_no_overflow": true
+      }
+    ]
+  }
+}

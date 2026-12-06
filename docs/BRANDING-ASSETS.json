@@ -1,0 +1,171 @@
+{
+  "task": "Official branding only; no new software release",
+  "reference_version": "3.0.10 DEV",
+  "DEV_before": "51370bf987aac27a2703478d3caad2adc7d2176c",
+  "FINAL_before": "e6cc8a4d4344693dacb29e2e9279b27186a435ce",
+  "selected_master": "docs/assets/branding/originals/01_hauptemblem_2048.png",
+  "sources": [
+    {
+      "filename": "01_hauptemblem_2048.png",
+      "source_path": "C:\\Git\\Backup\\Weather Station\\CI\\EcoWitt_WS90_Grafikfamilie_Version_1_HiRes\\02_HiRes_PNG\\01_hauptemblem_2048.png",
+      "archived": "docs/assets/branding/originals/01_hauptemblem_2048.png",
+      "bytes": 4403433,
+      "sha256": "009ab7ccda9b667e644cbb6a50b96596c2ea58bf5d544ff632a0f398352bad0e",
+      "dimensions": [
+        1939,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "filename": "01_hauptemblem.png",
+      "source_path": "C:\\Git\\Backup\\Weather Station\\CI\\EcoWitt_WS90_Grafikfamilie_Version_1_HiRes\\01_Original_PNG\\01_hauptemblem.png",
+      "archived": "docs/assets/branding/originals/01_hauptemblem.png",
+      "bytes": 868258,
+      "sha256": "3ff6ec39df1ec555a3ad84b75d809ba4544fee355747a35b67e57827bcf45910",
+      "dimensions": [
+        768,
+        811
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ]
+    },
+    {
+      "filename": "01_hauptemblem_1024.webp",
+      "source_path": "C:\\Git\\Backup\\Weather Station\\CI\\EcoWitt_WS90_Grafikfamilie_Version_1_HiRes\\03_WebP_1024\\01_hauptemblem_1024.webp",
+      "archived": "docs/assets/branding/originals/01_hauptemblem_1024.webp",
+      "bytes": 967540,
+      "sha256": "052d8fd96d8adabe1b5c5622f8bb7587f5c905f29d1c21ca916049f8c346962b",
+      "dimensions": [
+        970,
+        1024
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    }
+  ],
+  "public_assets": {
+    "docs/assets/branding/contact-light-dark.png": {
+      "sha256": "b23b9d4cf6502ceebab2fa3e866ebb06f4f2da81d704655764794309584adce2",
+      "bytes": 615309,
+      "dimensions": [
+        1160,
+        1160
+      ]
+    },
+    "docs/assets/branding/emblem-1024.png": {
+      "sha256": "32587f5a13e16e4045c81706baede1e216190d3aa15a35988cad7e8ef8f10851",
+      "bytes": 1306051,
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "docs/assets/branding/emblem-128.png": {
+      "sha256": "671b6402528ba93baf054fcceb4a98604be6ca1131614b287c2cffe1cdbfbe25",
+      "bytes": 30087,
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    "docs/assets/branding/emblem-2048.png": {
+      "sha256": "b736458d26c74772f64a4ac38cd6f6944c1bcc52f00f6ffd7c0e4689e3db1dc8",
+      "bytes": 3868039,
+      "dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "docs/assets/branding/emblem-256.png": {
+      "sha256": "fa1d3c71993fc29213e397f8426fe8ea96bd3320850de5edd2b6ec8b19add93c",
+      "bytes": 103563,
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    "docs/assets/branding/emblem-32.png": {
+      "sha256": "82fe07941a17e453db01d407189faea4d23cc1bac39d472c5fef3b1ed08f82df",
+      "bytes": 2812,
+      "dimensions": [
+        32,
+        32
+      ]
+    },
+    "docs/assets/branding/emblem-512.png": {
+      "sha256": "a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c",
+      "bytes": 373981,
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    "docs/assets/branding/emblem-64.png": {
+      "sha256": "743e3b1a5f46582b2ab4035880b2a34437c66a48608b530af7772e702d083e3a",
+      "bytes": 8867,
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    "docs/assets/branding/originals/01_hauptemblem.png": {
+      "sha256": "3ff6ec39df1ec555a3ad84b75d809ba4544fee355747a35b67e57827bcf45910",
+      "bytes": 868258,
+      "dimensions": [
+        768,
+        811
+      ]
+    },
+    "docs/assets/branding/originals/01_hauptemblem_1024.webp": {
+      "sha256": "052d8fd96d8adabe1b5c5622f8bb7587f5c905f29d1c21ca916049f8c346962b",
+      "bytes": 967540,
+      "dimensions": [
+        970,
+        1024
+      ]
+    },
+    "docs/assets/branding/originals/01_hauptemblem_2048.png": {
+      "sha256": "009ab7ccda9b667e644cbb6a50b96596c2ea58bf5d544ff632a0f398352bad0e",
+      "bytes": 4403433,
+      "dimensions": [
+        1939,
+        2048
+      ]
+    }
+  },
+  "native_assets": {
+    "custom_components/weather_station_premium/brand/icon.png": {
+      "sha256": "da5d830d5f002e73391e0873c54bb70299f8fdfa82a5a0c2398ae85e460b2548",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    "custom_components/weather_station_premium/brand/icon@2x.png": {
+      "sha256": "fe052d5cbe6e73300bfc98915ec6cf883ba628db63eb45dab4d4c26277a2db8a",
+      "dimensions": [
+        512,
+        512
+      ]
+    }
+  },
+  "master_detail_statement": "Provided original is 768x811. Largest supplied PNG is 1939x2048; native detail at 2048 is not established. Square output sizes are formats, not native-detail claims.",
+  "master_2048_square": "Master RGBA pixels identical; only 54/55 transparent side columns added. Smaller outputs proportional Lanczos, PNG encoding lossless.",
+  "native_trim": "Only fully transparent outside margins trimmed before proportional HA 256/512 output. No compass point or nonzero-alpha pixel cropped.",
+  "webp_note": "Attachment preview showed colored lines; actual Pillow-decoded neutral contact is clean. WebP archived unchanged, lossless PNG used as source.",
+  "no_variant_design_changes": true,
+  "public_directories_identical": true,
+  "readme_original_bytes_preserved": true,
+  "no_new_version_or_delivery_rebuild": true
+}
