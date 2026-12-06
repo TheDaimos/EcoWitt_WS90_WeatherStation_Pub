@@ -1,0 +1,3 @@
+# Project Page V0.3.0 – public preview
+
+Website only. Runtime source remains at 9940f675d8565d028aca25e19887a847391e9baa (V3.0.10 DEV). Demo modules and artwork copied byte-identically as verified in V0.2.0. Only demo HTML receives a browser Content Security Policy restricting external connections; no simulated controls or runtime modules changed. Official branding from 7b24756548d144e8ee22dd8150dec1f8f3541e86, PNGs copied without changing bytes. The Project Hub workflow may publish an allowlisted snapshot of these website files beneath /project-hub/weather-station-premium/. No install ZIP, backend, HA configuration, or FINAL release is published. Gallery awaits original screenshots. Public preview explicitly approved by owner; actual HA validation remains separate.
