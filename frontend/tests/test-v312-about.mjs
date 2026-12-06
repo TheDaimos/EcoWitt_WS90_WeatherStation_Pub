@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {LICENSE_TEXT,PRODUCT_NAME,displayStationTitle,aboutContent} from '../about.js';
+const root=new URL('../../',import.meta.url),read=p=>readFileSync(new URL(p,root));
+assert.equal(PRODUCT_NAME,'Weather Station Premium');
+for(const v of [undefined,'','Wetter Station Premium','Wetterstation Premium','Weather Station Premium'])assert.equal(displayStationTitle(v),PRODUCT_NAME);
+for(const v of ['Wetterstation','Garten','Ecowitt WS90','Individuelle Station'])assert.equal(displayStationTitle(v),v);
+assert.equal(LICENSE_TEXT,read('LICENSE').toString('utf8'));
+assert.equal(createHash('sha256').update(LICENSE_TEXT).digest('hex'),'b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2');
+assert.deepEqual(read('LICENSE'),read('LICENSE.md'));
+for(const p of ['LICENSE','LICENSE.md','AUTHORS.md','COPYRIGHT.md','BRANDING.md','THIRD_PARTY_NOTICES.md'])assert.deepEqual(read(p),read('custom_components/weather_station_premium/'+p),p);
+assert.match(read('README.md').toString('utf8').slice(0,200),/Originalentwicklung und ursprünglicher Urheber: Christian Köhler/);
+assert.match(LICENSE_TEXT,/ausnahmslos an erster Stelle/);
+assert.match(LICENSE_TEXT,/keine OSI-anerkannte/);
+const logo=read('frontend/assets/ck-logo.webp');assert.equal(logo.length,44912);assert.equal(createHash('sha256').update(logo).digest('hex'),'06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51');assert.deepEqual(logo,read('custom_components/weather_station_premium/www/runtime/assets/ck-logo.webp'));
+const output=aboutContent({frontendVersion:'3.0.12 DEV',_hass:{states:{sensor:{}}}},x=>x+'.webp');assert.match(output,/data-wsp-author/);assert.match(output,/Christian Köhler/);assert.match(output,/ck-logo.webp/);assert.match(output,/3.0.12 DEV/);assert.equal((output.match(/<h4>/g)||[]).length,7);assert(!output.includes('data-aie-save'));assert(!output.includes('data-aie-toggle'));
+console.log('PASS license/author/brand parity, 7 license sections, exact original logo and custom title preservation');

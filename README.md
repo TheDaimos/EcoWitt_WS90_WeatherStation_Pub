@@ -1,3 +1,13 @@
+# Weather Station Premium · V3.0.12 DEV
+
+**Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
+
+Weather Station Premium visualisiert lokale Wetterdaten in Home Assistant – mit Wetterstationen wie der Ecowitt WS90 oder frei zuordenbaren Einzelsensoren.
+
+[Gemeinschaftslizenz (Modell B)](LICENSE.md) · [Urheberrecht](COPYRIGHT.md) · [Autoren](AUTHORS.md) · [Branding](BRANDING.md) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
+
+V3.0.12 DEV: Über Weather Station Premium mit originalem By-C.K.-Logo, sichtbarer Erstnennung, Version und vollständigen Lizenzbedingungen; einheitlicher Produktname. [Übergabe](docs/V3.0.12-DEV-HANDOFF.md) · [Installation](docs/V3.0.12-INSTALLATION.md).
+
 <p align="center">
   <img src="docs/assets/branding/emblem-1024.png" width="280" alt="Weather Station Premium – offizielles EcoWitt WS90 Emblem">
 </p>
@@ -10,7 +20,7 @@ V3.0.9 DEV integriert die vollständige Betreiberbibliothek mit unveränderten O
 
 Die Rückfallreferenz V3.0.8 DEV ergänzte die Wettergrafikbibliothek, persistente Filter/System-/Manuell-/Rubrik-Automatik und den nativen Risikokontext „Blitzeis bei Sonnenaufgang möglich“. [Fortschritt](docs/V3.0.8-DEV-PROGRESS.md) und [AIE-Begründung](docs/V3.0.8-AIE-SUNRISE-ICE.md).
 
-# Weather Station Premium · V3.0.10 DEV
+# Historische Referenz: Weather Station Premium · V3.0.10 DEV
 
 Aktuelle native Installation: [Installationsanleitung](docs/V3.0.9-INSTALLATION.md), [Migration](docs/V3.0.9-MIGRATION.md), [Analyse-Einstieg und Liefernachweis](docs/V3.0.9-DEV-HANDOFF.md). Kein separates PKG nötig. Die lokale Augen-Präferenz wirkt sofort an allen drei Sensor-Bedienorten, lässt Quellen und Fachverarbeitung aktiv und respektiert ausdrücklich deaktivierte Module/Diagnostik. Pro Karte/HA-Benutzer im Browser; keine Cloud-/Gerätesynchronisation. Standard sichtbar, Rollen ohne eigene Anzeige sind gekennzeichnet. Ältere Hinweise darunter bleiben historische Referenz.
 

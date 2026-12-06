@@ -1,0 +1,24 @@
+"""Actual generated file:// artifact in both engines, no external requests; representative About interaction."""
+import json,sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+R=Path(__file__).resolve().parents[1];f=R/'frontend/demo-standalone.html';out=R/'deliveries/V3.0.12/qa';sys.path.insert(0,str(R/'frontend/tests'))
+from browser_support import launch
+results=[]
+with sync_playwright() as pw:
+    for name in ('chromium','webkit'):
+        b=launch(getattr(pw,name));p=b.new_page(viewport={'width':1024,'height':768},has_touch=True,reduced_motion='reduce');errors=[];external=[]
+        p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:external.append(r.url) if r.url.startswith(('http://','https://')) else None)
+        p.route('http://**/*',lambda route:route.abort());p.route('https://**/*',lambda route:route.abort())
+        p.goto(f.as_uri(),timeout=60000);p.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.0.12 DEV'",timeout=60000)
+        c=p.locator('weather-station-premium');c.screenshot(path=str(out/('standalone-'+name+'.png')))
+        c.locator('[data-diag-gear]').tap();c.locator('[data-aie-tab=about]').tap()
+        p.wait_for_function("demoCard.shadowRoot.querySelector('.wsp-ck-logo')?.naturalWidth>0")
+        dialog=c.locator('.menu');assert 'Christian Köhler' in dialog.locator('[data-wsp-author]').inner_text()
+        assert dialog.locator('.wsp-ck-logo').get_attribute('src').startswith('data:image/webp;base64,')
+        assert '3.0.12 DEV' in dialog.locator('.wsp-about-version').inner_text();dialog.screenshot(path=str(out/('standalone-about-'+name+'.png')))
+        dialog.locator('.wsp-license-details summary').tap();assert dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible()
+        dialog.locator('.me-back').tap();assert dialog.get_attribute('data-aie-dialog')=='settings';dialog.locator('[data-close-menu]').tap()
+        assert not errors,errors;assert not external,external
+        results.append({'passed':True,'browser':name,'bytes':f.stat().st_size,'about_interaction':True,'external_requests':external});b.close()
+(out/'standalone.json').write_text(json.dumps(results,indent=2)+'\n');print('PASS standalone Chromium/WebKit, actual About, offline request guard')

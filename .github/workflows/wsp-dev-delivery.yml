@@ -1,10 +1,10 @@
-name: WSP V3.0.11 DEV delivery
+name: WSP V3.0.12 DEV delivery
 on:
   push:
     branches: [feature/v1.3-premium-redesign]
     paths-ignore:
-      - 'docs/V3.0.11-DELIVERY.json'
-      - 'docs/V3.0.11-TESTS.md'
+      - 'docs/V3.0.12-DELIVERY.json'
+      - 'docs/V3.0.12-TESTS.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,26 +38,26 @@ jobs:
       - name: Execute actual versioned QA
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -B tools/test-v311.py
+        run: python -B tools/test-v312.py
       - name: Package exact verified commit
-        run: python -B tools/build-v311-delivery.py
+        run: python -B tools/build-v312-delivery.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: WSP-V3.0.11-QA
-          path: deliveries/V3.0.11/qa/
+          name: WSP-V3.0.12-QA
+          path: deliveries/V3.0.12/qa/
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.0.11-DEV
+          name: Weather-Station-Premium-V3.0.12-DEV
           path: |
-            deliveries/V3.0.11/Weather-Station-Premium-V3.0.11-DEV.zip
-            deliveries/V3.0.11/Weather-Station-Premium-V3.0.11-DEV-Demo.html
-            deliveries/V3.0.11/Weather-Station-Premium-V3.0.11-Previews.zip
-            deliveries/V3.0.11/INSTALLATION.md
-            deliveries/V3.0.11/BEISPIEL.yaml
-            deliveries/V3.0.11/TESTS.md
-            deliveries/V3.0.11/SHA256SUMS.json
+            deliveries/V3.0.12/Weather-Station-Premium-V3.0.12-DEV.zip
+            deliveries/V3.0.12/Weather-Station-Premium-V3.0.12-DEV-Demo.html
+            deliveries/V3.0.12/Weather-Station-Premium-V3.0.12-Previews.zip
+            deliveries/V3.0.12/INSTALLATION.md
+            deliveries/V3.0.12/BEISPIEL.yaml
+            deliveries/V3.0.12/TESTS.md
+            deliveries/V3.0.12/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90

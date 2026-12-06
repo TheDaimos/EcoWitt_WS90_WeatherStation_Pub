@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.0.11",
+  "frontend_version": "3.0.12",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -13,9 +13,13 @@
       "sha256": "6517cdd6c49f69b20562cc9307daaa844dd78552ac7054764a6d2c4d325e4830",
       "bytes": 4208
     },
+    "about.js": {
+      "sha256": "60e71b97f122921be55c96667cb65c29d175ab8742acd569cccc718ef26e9fc6",
+      "bytes": 9275
+    },
     "aie.js": {
-      "sha256": "5e1f108d2df99d7912d336a38ccec1aa42d22b63bea41d4140ca9ddb833d7a16",
-      "bytes": 55136
+      "sha256": "69c5e9a7e607777ecdbac2d127f9835e73fd36df0f15f2eece6af4aa76928f99",
+      "bytes": 55320
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -689,6 +693,10 @@
       "sha256": "4fb8eaf8e1763d823e365ada0e47ba1d20246aca299b78cf6c58a3e6d69db52c",
       "bytes": 414278
     },
+    "assets/ck-logo.webp": {
+      "sha256": "06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51",
+      "bytes": 44912
+    },
     "assets/close-premium.webp": {
       "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6",
       "bytes": 162246
@@ -838,8 +846,8 @@
       "bytes": 2648
     },
     "menu-elegance.js": {
-      "sha256": "31f61a198d09fc52a9e0b08fda05ccc9302ca05a0434fb8f2d54c9b25cdc32a0",
-      "bytes": 26196
+      "sha256": "9c612593f2e305189fb3671771e551fc79fdb10ef0c520ef61703d38ee62cbc0",
+      "bytes": 26252
     },
     "moon-material.js": {
       "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8",
@@ -902,8 +910,8 @@
       "bytes": 50924
     },
     "weather-station-premium.js": {
-      "bytes": 170127,
-      "sha256": "5ce6b023529b16c29c09fecccc7f92ad941f412e0aa68188ea4d40905d84a5ce"
+      "sha256": "4626c3a16ba83922679a4caf5fe0c845ca2f2145abf919ba62ff05cc9055c05e",
+      "bytes": 170330
     }
   }
 }

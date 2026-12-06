@@ -1,3 +1,10 @@
+# V3.0.12 DEV
+
+- Neuer Einstellungsbereich „Über Weather Station Premium“ mit unverändertem originalem By-C.K.-Logo, Versionsangaben, Erstnennung Christian Köhler, Kurzfassung und vollständigen Lizenzbedingungen.
+- Einheitlicher offizieller Produktname; lediglich sichtbare alte Markenbezeichnungen normalisieren. Persönliche Kartentitel, Storage-Keys, Entitäts-IDs und Konfiguration bleiben unverändert.
+- Gemeinschaftslizenz Modell B nach Gewitterradar-Vorlage; Rechte Dritter/historische Rechte unberührt. Lizenz-, Urheber-, Autoren- und Branding-Dokumente im Quellrepository und Installationspaket.
+- Standalone-Demo mit echtem About-Dialog; neue Abnahmeprüfungen. Keine neue PKG, keine Änderung der Wetterlogik und keine FINAL-Veröffentlichung.
+
 # V3.0.11 DEV
 
 - Alltagssprache in Hauptansicht, Icon-Zuweisung und AIE; Fachtexte und Suchalias bleiben auffindbar.

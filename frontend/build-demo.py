@@ -10,6 +10,7 @@ mods['premium-dropdown.js']='mountPremiumDropdowns'
 mods['tests/native-demo.js']='installNativeDemo'
 mods={'weather-catalog.js':'WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_EN,WEATHER_DETAILS,WEATHER_ALIASES,weatherSearchText','weather-artwork.js':'WEATHER_ARTWORK',**mods}
 mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k!='aie.js'],('icon-library.js','iconPreferenceKey,iconPreferences,writeIconPreferences,iconMode,iconValid,iconPool,resolveWeatherIcon,iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback'),('aie.js',mods['aie.js'])]}
+mods={'about.js':'LICENSE_TEXT,PRODUCT_NAME,displayStationTitle,aboutContent,aboutCSS',**mods}
 for fn,names in mods.items():
  s=(p/fn).read_text(encoding='utf-8')
  if fn=='station-controls.js':
@@ -18,5 +19,5 @@ for fn,names in mods.items():
  s=re.sub(r'\bexport (?=(?:async )?(?:class|function|const)\b)','',s)
  chunks.append('const {'+names+'}=(()=>{'+s+';return {'+names+'};})();')
 legacy=(p/'weather-effects-classic.js').read_text(encoding='utf-8');legacy=re.sub(r'\bexport (?=(?:async )?(?:class|function|const)\b)','',legacy);chunks.append('const LegacyWeatherGlass=(()=>{'+legacy+';return WeatherGlass;})();')
-card=re.sub(r'^import .*?;\n','',(p/'weather-station-premium.js').read_text(encoding='utf-8'),flags=re.M);assets={x.stem:'data:image/webp;base64,'+base64.b64encode(x.read_bytes()).decode() for x in (p/'assets').iterdir() if x.suffix in {'.webp','.png'}};card=card.replace('n=>new URL(`./assets/${n}.webp`,import.meta.url).href','n=>('+json.dumps(assets)+')[n]');html=(p/'demo.html').read_text(encoding='utf-8').replace("import {installNativeDemo} from './tests/native-demo.js';",'').replace("import './weather-station-premium.js';",'\n'.join(chunks)+'\n'+card);(p/'demo-standalone.html').write_text(html,encoding='utf-8')
+card=re.sub(r'^import .*?;\n','',(p/'weather-station-premium.js').read_text(encoding='utf-8'),flags=re.M);assets={x.stem:('data:image/png;base64,' if x.suffix=='.png' else 'data:image/webp;base64,')+base64.b64encode(x.read_bytes()).decode() for x in sorted((p/'assets').iterdir()) if x.suffix in {'.webp','.png'}};card=card.replace('n=>new URL(`./assets/${n}.webp`,import.meta.url).href','n=>('+json.dumps(assets)+')[n]');html=(p/'demo.html').read_text(encoding='utf-8').replace("import {installNativeDemo} from './tests/native-demo.js';",'').replace("import './weather-station-premium.js';",'\n'.join(chunks)+'\n'+card);(p/'demo-standalone.html').write_text(html,encoding='utf-8')
 print(p)
