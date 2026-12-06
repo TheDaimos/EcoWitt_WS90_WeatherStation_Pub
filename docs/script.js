@@ -16,3 +16,24 @@
   toggles.forEach(el => el.addEventListener("click", () => selectLanguage(el.dataset.setLang)));
   selectLanguage(initial, false);
 })();
+
+(() => {
+  const button = document.getElementById("demo-toggle");
+  const mount = document.getElementById("demo-mount");
+  if (!button || !mount) return;
+  const labels = {de:["Interaktive Demo starten","Demo schließen"],en:["Launch interactive demo","Close demo"]};
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    if (open) {
+      const frame = document.createElement("iframe");
+      frame.className = "demo-iframe";
+      frame.title = "Weather Station Premium V3.0.10 DEV – Simulation";
+      frame.src = "demo/demo.html";
+      frame.referrerPolicy = "no-referrer";
+      mount.replaceChildren(frame);
+      mount.hidden = false;
+    } else { mount.replaceChildren(); mount.hidden = true; }
+    button.setAttribute("aria-expanded", String(open));
+    button.querySelectorAll("[data-lang]").forEach(el => {el.textContent = labels[el.dataset.lang][open ? 1 : 0];});
+  });
+})();

@@ -1,0 +1,5 @@
+# Project page demo V0.2.0 DEV
+
+Demo source: Weather Station Premium V3.0.10 DEV runtime commit 9940f675d8565d028aca25e19887a847391e9baa.
+Website baseline: a4f6a0454f3ae1fb0563fd07515e26e6f093393a.
+Copied without modifying bytes: frontend/demo.html, all 25 top-level JS runtime modules and frontend/tests/native-demo.js, plus the frontend/assets tree (d1ea5bee3457a0adc642748af45fc072829d7d7e). The website embeds the modular browser demo only after a click and also offers direct navigation. This is not the 73,331,726-byte generated standalone delivery HTML; it was not available as a repository file. The delivered HTML SHA-256 is documented in docs/V3.0.10-DELIVERY.json in the runtime repository. No generated ZIP, backend, HA configuration, test suites (except native-demo simulation adapter), or private installation files were copied. No runtime source, main branch, FINAL repository or GitHub Pages settings modified. The source branch is for review; before public Pages deployment, verify real browser interactions, network requests and artwork redistribution rights. Simulated data only; no install release.
