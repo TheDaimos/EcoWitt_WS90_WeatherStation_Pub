@@ -3,7 +3,7 @@ import {SOURCE_SPECS,initialConfiguration} from '../configuration-model.js?v=3.0
 export function installNativeDemo(card,hass,entities,states,sync=()=>{}){
  const id='sensor.wetterstation_konfiguration',old=hass.callWS;
  const configuration=initialConfiguration(card);
- states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.0.10',setup:{ready:true,complete:false}}};
+ states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.0.10',setup:{ready:true,complete:true}}};
  const status=()=>({backend:'native',backend_version:'3.0.10',ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
  hass.callWS=async q=>{
   if(q.type==='weather_station_premium/setup'){
