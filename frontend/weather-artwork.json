@@ -755,5 +755,65 @@
     ],
     "runtime_sha256": "2b5915c02de22585da61d38b8e04d0486fe07c202d6eecc04f79fcd668f26736",
     "runtime_bytes": 342938
+  },
+  {
+    "asset": "aie-v309-wind_calm_01",
+    "category": "calm",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Windstill",
+    "source_group": 18,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_44-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "312ce9b24c9d808a540767e585925ec9d373a96119b78cd86cefa7701aa94336",
+    "runtime_bytes": 281068
+  },
+  {
+    "asset": "aie-v309-wind_calm_02",
+    "category": "calm",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Windstill",
+    "source_group": 18,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_47-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "9afb588b7486162b09b5f94168bdd3c826ed8e58880fab9b9fcaf9b9b715e375",
+    "runtime_bytes": 296674
+  },
+  {
+    "asset": "aie-v309-wind_calm_03",
+    "category": "calm",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Windstill",
+    "source_group": 18,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_49-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "2fec7ca5c99924f2d311fb45ff6af4ef54549c6fb48e4e49cd8c940337838455",
+    "runtime_bytes": 446170
+  },
+  {
+    "asset": "aie-v309-wind_calm_04",
+    "category": "calm",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Windstill",
+    "source_group": 18,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_51-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "4fb8eaf8e1763d823e365ada0e47ba1d20246aca299b78cf6c58a3e6d69db52c",
+    "runtime_bytes": 414278
   }
 ]

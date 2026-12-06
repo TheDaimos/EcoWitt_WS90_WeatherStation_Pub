@@ -1,15 +1,15 @@
 {
   "version": "3.0.9 DEV",
-  "state": "WIP: D complete, A/B/C and final E awaiting verified source archive",
+  "state": "WIP: archive verified; B category import in progress; D complete and unchanged",
   "brief_commit": "b55da865e9be8b8aeda6443523996b17acbfb52f",
   "baseline_head": "cab1ef900897dc91769c8ccbd97e9f8f5e152585",
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "5/13 categories processed",
+    "B": "6/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
-    "E": "partial: protected-code/write-handler proof passed; full installed V309/DRA delivery blocked by archive"
+    "E": "pending: final installed V309/DRA delivery after B/C"
   },
   "archive": {
     "expected_path": "C:/Users/ckoeh/Downloads/WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
@@ -18,16 +18,24 @@
     "expected_bytes": 198687138,
     "last_verification": {
       "date": "2026-12-06",
-      "exact_path_exists_sandbox": false,
-      "exact_path_exists_outside_sandbox": false,
-      "sha256_verified": false,
-      "result": "Get-Item and Get-FileHash report file not found; no similar archive in targeted Downloads name check"
+      "path": "C:\\Users\\ckoeh\\OneDrive\\Dokumente\\ChatGPT\\Wetter-Station-Premium\\WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
+      "exists": true,
+      "sha256_verified": true,
+      "bytes": 198687138,
+      "result": "Exact expected SHA256 and all 248 per-file checksums verified"
     },
     "actual_path": "C:\\Users\\ckoeh\\OneDrive\\Dokumente\\ChatGPT\\Wetter-Station-Premium\\WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
     "sha256_verified": true,
     "actual_bytes": 198687138,
     "entries": 251,
-    "checksums_verified": 248
+    "checksums_verified": 248,
+    "previous_missing_path_verification": {
+      "date": "2026-12-06",
+      "exact_path_exists_sandbox": false,
+      "exact_path_exists_outside_sandbox": false,
+      "sha256_verified": false,
+      "result": "Get-Item and Get-FileHash report file not found; no similar archive in targeted Downloads name check"
+    }
   },
   "payload_budget": {
     "current_managed_files": 141,
@@ -4127,9 +4135,9 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "fe8e7ea751287191bb507dbbeabac2589fe61f6ac6cd232fbc113d74fd05c809",
-      "asset_id": null,
+      "asset_id": "aie-v309-wind_calm_01",
       "pixel_sha256": "11680daf005ddf73c4fb5962e9e152b2f1fd90af3be1be0d14ca45019f3a613d",
       "original_dimensions": [
         1254,
@@ -4143,7 +4151,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/wind_calm/wind_calm_01.webp",
+      "provided_retina_sha256": "b9679af795988fe31e5678ddae0b68f8deaacc77c6d01780b1202e8b6bf6fec3",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "0caa435df1c5cbb1d4aa52d2faaaf46be76ae321ca6fafe2f072d8d42943cfa3",
+      "original_alpha_changes": 4502,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "312ce9b24c9d808a540767e585925ec9d373a96119b78cd86cefa7701aa94336",
+      "runtime_bytes": 281068,
+      "changed_alpha_pixels_at_1024": 3056,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_47-2.webp",
@@ -4153,9 +4177,9 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "4a612039f48a7f9727ceca8056c2992fc3d5a46b79b1a932c49d09de2874ce33",
-      "asset_id": null,
+      "asset_id": "aie-v309-wind_calm_02",
       "pixel_sha256": "ea540db2e04d4ee38c4c62f28f75519f7bb72b529921ce6fc86fe5e395cd4671",
       "original_dimensions": [
         1254,
@@ -4169,7 +4193,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/wind_calm/wind_calm_02.webp",
+      "provided_retina_sha256": "448296874e16064f5a6b4b22dd63b1067d6172ceb91841262377e329f64a1081",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "75fa5f3f70becd14cd7b0cf148f2ed76887237fa3812b62d12c75c2632f532d0",
+      "original_alpha_changes": 11723,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "9afb588b7486162b09b5f94168bdd3c826ed8e58880fab9b9fcaf9b9b715e375",
+      "runtime_bytes": 296674,
+      "changed_alpha_pixels_at_1024": 7751,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_49-3.webp",
@@ -4179,9 +4219,9 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "55a797fef0680c029cbb36aa3e8c5bb3fba4fa4d56002a020ce3cb55902194ca",
-      "asset_id": null,
+      "asset_id": "aie-v309-wind_calm_03",
       "pixel_sha256": "352160183e69965091d2a725aea116655c6fd4bb1b65c81151c5e97d794425e0",
       "original_dimensions": [
         1254,
@@ -4195,7 +4235,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/wind_calm/wind_calm_03.webp",
+      "provided_retina_sha256": "81c2f2a754ac13f8c17eea9607736b0d030ae14840b1045d32d907165fc455ce",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "d773af8004c6c3c274618ff8fb31554e26c8f3abdf9db3e050328850741ba15e",
+      "original_alpha_changes": 799,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "2fec7ca5c99924f2d311fb45ff6af4ef54549c6fb48e4e49cd8c940337838455",
+      "runtime_bytes": 446170,
+      "changed_alpha_pixels_at_1024": 654,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_51-4.webp",
@@ -4205,9 +4261,9 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "b19643c3e1e96aaece7f3d2adfaa9e61544c91238f2d1e27ac583c61150142f7",
-      "asset_id": null,
+      "asset_id": "aie-v309-wind_calm_04",
       "pixel_sha256": "23a498d5e9c9609c49b62c01681c1a4d61bcd9e025da7f9d01420f0822129c58",
       "original_dimensions": [
         1254,
@@ -4221,7 +4277,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/wind_calm/wind_calm_04.webp",
+      "provided_retina_sha256": "ec1169c61c45ee38578524f899506814323700b6619415a8189fcb954d5310e7",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "d19b7e8c63a31e91d75322d49946ed5dcc651afe74a3bf6e182ca316461c53b6",
+      "original_alpha_changes": 103,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "4fb8eaf8e1763d823e365ada0e47ba1d20246aca299b78cf6c58a3e6d69db52c",
+      "runtime_bytes": 414278,
+      "changed_alpha_pixels_at_1024": 325,
+      "exclusion_reason": null
     }
   ],
   "next": "Inspect current category light/dark/neutral contacts, commit and push it; continue remaining categories without reconversion",
@@ -4389,7 +4461,11 @@
     "heavy_rain_03",
     "heavy_rain_04",
     "heavy_rain_05",
-    "heavy_rain_06"
+    "heavy_rain_06",
+    "wind_calm_01",
+    "wind_calm_02",
+    "wind_calm_03",
+    "wind_calm_04"
   ],
   "active_new_asset_ids": [
     "aie-v309-flash_ice_10",
@@ -4429,7 +4505,11 @@
     "aie-v309-clear_day_05",
     "aie-v309-clear_day_06",
     "aie-v309-clear_day_07",
-    "aie-v309-clear_day_08"
+    "aie-v309-clear_day_08",
+    "aie-v309-wind_calm_01",
+    "aie-v309-wind_calm_02",
+    "aie-v309-wind_calm_03",
+    "aie-v309-wind_calm_04"
   ],
   "categories": {
     "flash_ice": {
@@ -4527,7 +4607,21 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "wind_calm": {
+      "complete": true,
+      "ids": [
+        "wind_calm_01",
+        "wind_calm_02",
+        "wind_calm_03",
+        "wind_calm_04"
+      ],
+      "unique_candidates": 4,
+      "new_active": 4,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "4f9391dbecfbd2323e45ba492415a3854f4d8a9f"
+  "last_verified_commit_before_checkpoint": "67163f8ecdbff136d4b9bd8912dceade43db5830"
 }
