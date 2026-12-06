@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "11/13 categories processed",
+    "B": "12/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "pending: final installed V309/DRA delivery after B/C"
@@ -2297,9 +2297,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "a1f0b32aa2d4d525ab00d302111bd29f0191f86995a94d93c3f10727aa071f27",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_01",
       "pixel_sha256": "04e6f57faceb7a7147044416b4b880902b462642bfc5792e21f2221bd226fc22",
       "original_dimensions": [
         1254,
@@ -2313,7 +2313,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_01.webp",
+      "provided_retina_sha256": "c4fb6ae0b8594e055a758183964c7d779bdd527c463f86766dff7d15ecd5750a",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "e9f1c41b465490b332b4215cbbf67c25dcf3df61c9e5808562efe375d7b1b7cf",
+      "original_alpha_changes": 13920,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "d8d38112a15ea2f86a174a0814e97937def5fb41a81ea4f61a29d1eaa77a0277",
+      "runtime_bytes": 332696,
+      "changed_alpha_pixels_at_1024": 9409,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_26-2.webp",
@@ -2323,9 +2339,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "94f3c012a50b58854ecdb24f27bb99ea9e1b91625ae6402e47a28ebfa03b1ae9",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_02",
       "pixel_sha256": "31fc0f7d23b542114872f45b3547751c44419074b33a863527708b193a1a4a3e",
       "original_dimensions": [
         1254,
@@ -2339,7 +2355,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_02.webp",
+      "provided_retina_sha256": "a10f5d1d4527975d7ec62fe292ed4aaffa1ecf4f04beed62caf9fef3ad903b95",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "d2f154e87432588805a9f567cb4994f0a659ad04ed3d13cf6b0a384dca70161d",
+      "original_alpha_changes": 1154,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "cbe95b62a7b184d6f1a20a58fadabd0a2bf4ff8c8f76ca1be79b9f18ae98c6cb",
+      "runtime_bytes": 329272,
+      "changed_alpha_pixels_at_1024": 803,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_28-3.webp",
@@ -2349,9 +2381,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "77a062ad83fa4df81d0a7a13fd4f417c3d7198d79ff571c587d9b470302487a5",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_03",
       "pixel_sha256": "ffd33ad3e6523a8c079172effe332fd5a1bfdff91477f7e646d1b565e9c5b963",
       "original_dimensions": [
         1254,
@@ -2365,7 +2397,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_03.webp",
+      "provided_retina_sha256": "a0bb8cbf157ff511b0c6b6b3b9065ae705970ae21912bb38d939ee51a2efb28c",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "377c589f6817ce84454fa1679f9d1b3213b17e2aed9496fb989f0299e22e7ee2",
+      "original_alpha_changes": 1451,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "c5a7d945e9d29b9e4607eec42acf1ed5bec480d751ecfc250414b4bd2e8ae26f",
+      "runtime_bytes": 377580,
+      "changed_alpha_pixels_at_1024": 1025,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_30-4.png",
@@ -2375,9 +2423,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "484dd67e11018e9616b6257b56e90f45e3e34899cd36d88c612de1659d388823",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_04",
       "pixel_sha256": "aaa4e940f28f5ba0a10b6c4f5b0ebd71a0babefb291de09e00c51fda58a2d953",
       "original_dimensions": [
         1254,
@@ -2391,7 +2439,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_04.png",
+      "provided_retina_sha256": "6a09cb25667e1e41adcbb524eb656caa67459122dd835eb6a650ef3d15d9f1ee",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "73309e73ea9cf5c4c4abf298043ca4676c2d4952eb781bb48363d3ddf42f639f",
+      "original_alpha_changes": 2808,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "4740b873f0632169ee631b88d03242a98aed4c487f9e7ce46512b672d6ba9f0e",
+      "runtime_bytes": 397358,
+      "changed_alpha_pixels_at_1024": 1688,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_38-1.webp",
@@ -2401,9 +2465,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "928e21d2ba09108d3c9b3a3610c03311579b5dab0913448b64e86142d86faa6d",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_05",
       "pixel_sha256": "1a274fac9692354b15976ee3e52cbc4085f39fd5511c277f0876d47607ef00d8",
       "original_dimensions": [
         1254,
@@ -2417,7 +2481,44 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-goldener-sturmregen-im-kreis-5",
+          "phash_distance": 12,
+          "rgba_mae_128": 24.17
+        },
+        {
+          "asset": "aie-03-hygrometer",
+          "phash_distance": 12,
+          "rgba_mae_128": 25.468
+        },
+        {
+          "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+          "phash_distance": 12,
+          "rgba_mae_128": 27.186
+        },
+        {
+          "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+          "phash_distance": 12,
+          "rgba_mae_128": 27.241
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_05.webp",
+      "provided_retina_sha256": "78b7191f215db4ad550284f22080de98a60f75376e78428fafa9d73cbd149bc4",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "a34b68224f48751ecad90b876d4b0e0d1cfc781ae5855b93016f50856154d848",
+      "original_alpha_changes": 2455,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "1ea2ab132fa21cd36fca1d6720d0e50146965122afaedddd7b94f3543ad78d84",
+      "runtime_bytes": 348314,
+      "changed_alpha_pixels_at_1024": 1746,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_40-2.webp",
@@ -2427,9 +2528,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "5652f77df74370a5ec8cb7cf828fbf7111f5dadf77e4f43d6991f71a7d04652f",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_06",
       "pixel_sha256": "7163b7c28c4ee70ca0c539d0a17137cf6a2efb0e0ce397300e4b508756377fb5",
       "original_dimensions": [
         1254,
@@ -2443,7 +2544,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+          "phash_distance": 8,
+          "rgba_mae_128": 24.761
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_06.webp",
+      "provided_retina_sha256": "ce8778ac9b9108492a9593839248d53a83834c9d5d9d305dc9ce7b85a65038f0",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "7abab719579a1c347dbddc0f24e6c7c480ad9c2a065318cd62a29252dc83f234",
+      "original_alpha_changes": 2477,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "544addaaa5785b59b66f5a3861a1754192a52b3368c70a16726557ea1bd631a7",
+      "runtime_bytes": 337686,
+      "changed_alpha_pixels_at_1024": 1748,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_42-3.webp",
@@ -2453,9 +2576,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "0e5b3a45054b0508808942e147ffdc1808492101e5757b7cd2942742def2d5af",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_07",
       "pixel_sha256": "ba72ac9564aeb590b2a61d6b141ded6735447be02edec64dfba6f538f1bbdd49",
       "original_dimensions": [
         1254,
@@ -2469,7 +2592,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_07.webp",
+      "provided_retina_sha256": "d858433d13efd6c39f2f59b47fb27b74e8efe8fa396b5466753f9ecd46a0a2fc",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "71f09a4f21cf1fcf28f3d1529ac998077f509c9afa2b5fd5d47cf04df7c3420a",
+      "original_alpha_changes": 14,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "6a2055c68e968ff04ef2e971b2f19d660b1b315168f386bf8ebf25e4d8c23dd5",
+      "runtime_bytes": 482194,
+      "changed_alpha_pixels_at_1024": 11,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_44-4.webp",
@@ -2479,9 +2618,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "083e595833efa77e4db98f617a23aa247b4a369ff2406dcac158ec4ef29b5051",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_08",
       "pixel_sha256": "dd1906b5a868f3231a7c2609c9fa6f05bc1989398b5cd34426448616677bba70",
       "original_dimensions": [
         1254,
@@ -2495,7 +2634,21 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_08.webp",
+      "provided_retina_sha256": "75fbbe86125e069a266b6112e1b127503536472d24efc004eede218abc247f44",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "alpha_status": "provided transparent AA silhouette retained byte-for-byte; no extra compression",
+      "automatic_eligible": true,
+      "runtime_sha256": "75fbbe86125e069a266b6112e1b127503536472d24efc004eede218abc247f44",
+      "runtime_bytes": 510054,
+      "changed_alpha_pixels_at_1024": 0,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Gefrorene Eisfläche im Sonnenlicht-1.webp",
@@ -2505,9 +2658,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "39651fc10dcddcffda729a329172316f9b80922ab181223ee73798a2b9b5c8a9",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_09",
       "pixel_sha256": "9bc4817421557e80cc34361862e9e4561342856639d4f1c18df50f0480d9aaaa",
       "original_dimensions": [
         1312,
@@ -2521,7 +2674,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_09.webp",
+      "provided_retina_sha256": "7853e2788b82c5897954119c5c6f1b2ae13d0f24622cf4f5a78d3173feb0004b",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "db3a0a2ded63db974942a8467a15bb001f63f2cd13f9edaa0b05894936c8f510",
+      "original_alpha_changes": 1252,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "f94bca3f0951724efb5c8165840ab2225fd7ef28bc59cc524598493129464ee3",
+      "runtime_bytes": 406998,
+      "changed_alpha_pixels_at_1024": 798,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Gefrorene Straße im goldenen Winterlicht.webp",
@@ -2531,9 +2700,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "5d4ef439c62042091e92cff55949461f1ac05ae2ecdaca85dcc69727f54e5afa",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_11",
       "pixel_sha256": "b59312f8feccae035b85982bf1429eece3ff7d31bbb08c3f9e987c6f65dcdea7",
       "original_dimensions": [
         1254,
@@ -2547,7 +2716,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_11.webp",
+      "provided_retina_sha256": "6ed9727b9ba61c9b863efabcde277928f556675b1a120a75c4990e233141fc72",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "d326de5f87b3685934ba40be1f1695f5d8d6ba18c68bbb696f083a5e2ead67b2",
+      "original_alpha_changes": 2011,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "0490520fec178ac3de8b8aab7f9d43aaae0ad3b13d5abe039032888c41716961",
+      "runtime_bytes": 409706,
+      "changed_alpha_pixels_at_1024": 1448,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Gefrorene Straße im Silberring.webp",
@@ -2557,9 +2742,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "a5933d09a84730e6e25538597b4dc57d67c3e1352013a85a9c40c5d97a8d978b",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_10",
       "pixel_sha256": "0ec31d8fd1eada26abd7e207f96d193a68b80f65949055cf2410bcdb8f517c39",
       "original_dimensions": [
         1254,
@@ -2573,7 +2758,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_10.webp",
+      "provided_retina_sha256": "981e0a471bab167b215fd538c9111b98d9ffa707b88dffa277bc71d49e247a17",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "d3966943838dfd8d1bd8a3f94180f37652263f2f06ad07079513e6d142f75828",
+      "original_alpha_changes": 215,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "f1203dfd483af73899db339a310605a085e86e784885d17fc2baa8579fb31a5d",
+      "runtime_bytes": 317006,
+      "changed_alpha_pixels_at_1024": 159,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Gerahmtes Eis im goldenen Sonnenlicht-2.webp",
@@ -2583,9 +2784,9 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "e68af0b0794c6718937130bb01bb997277083c9083b8e50b20b7027b4bfc9cf4",
-      "asset_id": null,
+      "asset_id": "aie-v309-black_ice_no_snow_12",
       "pixel_sha256": "42c5fa8f566c7877627486f2dc1af8a654863d42cddf9179b98084961785b101",
       "original_dimensions": [
         1312,
@@ -2599,7 +2800,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_12.webp",
+      "provided_retina_sha256": "71fd608cc95f0f0f7a7fb74a6e89fcff1a79e480ae4149bc8c34f0629346b4e4",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "ad2750de4ce75c4252cabf3c8dc2a83eed61c4d5818c2a0fd80a065fe6955617",
+      "original_alpha_changes": 27,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "e4b46b250b033ea2dbaf7e1295be476bb1b0c4a7cf5c0c60177a86c01c27e75a",
+      "runtime_bytes": 362278,
+      "changed_alpha_pixels_at_1024": 16,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_19-4.webp",
@@ -5191,6 +5408,18 @@
     "mist_09",
     "mist_10",
     "freezing_rain_14",
+    "black_ice_no_snow_01",
+    "black_ice_no_snow_02",
+    "black_ice_no_snow_03",
+    "black_ice_no_snow_04",
+    "black_ice_no_snow_05",
+    "black_ice_no_snow_06",
+    "black_ice_no_snow_07",
+    "black_ice_no_snow_08",
+    "black_ice_no_snow_09",
+    "black_ice_no_snow_11",
+    "black_ice_no_snow_10",
+    "black_ice_no_snow_12",
     "moderate_rain_02",
     "moderate_rain_03",
     "moderate_rain_04",
@@ -5284,6 +5513,18 @@
     "aie-v309-freezing_rain_12",
     "aie-v309-freezing_rain_13",
     "aie-v309-freezing_rain_14",
+    "aie-v309-black_ice_no_snow_01",
+    "aie-v309-black_ice_no_snow_02",
+    "aie-v309-black_ice_no_snow_03",
+    "aie-v309-black_ice_no_snow_04",
+    "aie-v309-black_ice_no_snow_05",
+    "aie-v309-black_ice_no_snow_06",
+    "aie-v309-black_ice_no_snow_07",
+    "aie-v309-black_ice_no_snow_08",
+    "aie-v309-black_ice_no_snow_09",
+    "aie-v309-black_ice_no_snow_11",
+    "aie-v309-black_ice_no_snow_10",
+    "aie-v309-black_ice_no_snow_12",
     "aie-v309-moderate_rain_02",
     "aie-v309-moderate_rain_03",
     "aie-v309-moderate_rain_04",
@@ -5524,7 +5765,29 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "black_ice_no_snow": {
+      "complete": true,
+      "ids": [
+        "black_ice_no_snow_01",
+        "black_ice_no_snow_02",
+        "black_ice_no_snow_03",
+        "black_ice_no_snow_04",
+        "black_ice_no_snow_05",
+        "black_ice_no_snow_06",
+        "black_ice_no_snow_07",
+        "black_ice_no_snow_08",
+        "black_ice_no_snow_09",
+        "black_ice_no_snow_10",
+        "black_ice_no_snow_11",
+        "black_ice_no_snow_12"
+      ],
+      "unique_candidates": 12,
+      "new_active": 12,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "fcfe339bf175a10a7fbb7510799fac5be8acb34c"
+  "last_verified_commit_before_checkpoint": "9154a675666acd7e07037a5d3f57b95799fa03cb"
 }

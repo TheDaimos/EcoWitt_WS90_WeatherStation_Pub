@@ -1430,5 +1430,185 @@
     ],
     "runtime_sha256": "aa3c41510d3ff5cfec898a3429c85404276a85d6dcc35cf64c39f99034171187",
     "runtime_bytes": 382038
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_01",
+    "category": "ice",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_25-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "d8d38112a15ea2f86a174a0814e97937def5fb41a81ea4f61a29d1eaa77a0277",
+    "runtime_bytes": 332696
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_02",
+    "category": "ice",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_26-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "cbe95b62a7b184d6f1a20a58fadabd0a2bf4ff8c8f76ca1be79b9f18ae98c6cb",
+    "runtime_bytes": 329272
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_03",
+    "category": "ice",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_28-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "c5a7d945e9d29b9e4607eec42acf1ed5bec480d751ecfc250414b4bd2e8ae26f",
+    "runtime_bytes": 377580
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_04",
+    "category": "ice",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_30-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "4740b873f0632169ee631b88d03242a98aed4c487f9e7ce46512b672d6ba9f0e",
+    "runtime_bytes": 397358
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_05",
+    "category": "ice",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_38-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "1ea2ab132fa21cd36fca1d6720d0e50146965122afaedddd7b94f3543ad78d84",
+    "runtime_bytes": 348314
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_06",
+    "category": "ice",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_40-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "544addaaa5785b59b66f5a3861a1754192a52b3368c70a16726557ea1bd631a7",
+    "runtime_bytes": 337686
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_07",
+    "category": "ice",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_42-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "6a2055c68e968ff04ef2e971b2f19d660b1b315168f386bf8ebf25e4d8c23dd5",
+    "runtime_bytes": 482194
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_08",
+    "category": "ice",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_44-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "75fbbe86125e069a266b6112e1b127503536472d24efc004eede218abc247f44",
+    "runtime_bytes": 510054
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_09",
+    "category": "ice",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "Gefrorene Eisfläche im Sonnenlicht-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "f94bca3f0951724efb5c8165840ab2225fd7ef28bc59cc524598493129464ee3",
+    "runtime_bytes": 406998
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_10",
+    "category": "ice",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "Gefrorene Straße im Silberring.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "f1203dfd483af73899db339a310605a085e86e784885d17fc2baa8579fb31a5d",
+    "runtime_bytes": 317006
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_11",
+    "category": "ice",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "Gefrorene Straße im goldenen Winterlicht.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "0490520fec178ac3de8b8aab7f9d43aaae0ad3b13d5abe039032888c41716961",
+    "runtime_bytes": 409706
+  },
+  {
+    "asset": "aie-v309-black_ice_no_snow_12",
+    "category": "ice",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Glatteis ohne Schneebedeckung",
+    "source_group": 10,
+    "source_filename": "Gerahmtes Eis im goldenen Sonnenlicht-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "e4b46b250b033ea2dbaf7e1295be476bb1b0c4a7cf5c0c60177a86c01c27e75a",
+    "runtime_bytes": 362278
   }
 ]
