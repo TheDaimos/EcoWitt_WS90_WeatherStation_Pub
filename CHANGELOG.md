@@ -2,6 +2,7 @@
 
 - Neuer Einstellungsbereich „Über Weather Station Premium“ mit unverändertem originalem By-C.K.-Logo, Versionsangaben, Erstnennung Christian Köhler, Kurzfassung und vollständigen Lizenzbedingungen.
 - Einheitlicher offizieller Produktname; lediglich sichtbare alte Markenbezeichnungen normalisieren. Persönliche Kartentitel, Storage-Keys, Entitäts-IDs und Konfiguration bleiben unverändert.
+- Gemeinsame Projektübersicht aus GewitterRadar mit Originalgestaltung, sechs aktuellen Projekten und lokalen Emblemen; offline verfügbar, erreichbar aus About.
 - Gemeinschaftslizenz Modell B nach Gewitterradar-Vorlage; Rechte Dritter/historische Rechte unberührt. Lizenz-, Urheber-, Autoren- und Branding-Dokumente im Quellrepository und Installationspaket.
 - Standalone-Demo mit echtem About-Dialog; neue Abnahmeprüfungen. Keine neue PKG, keine Änderung der Wetterlogik und keine FINAL-Veröffentlichung.
 

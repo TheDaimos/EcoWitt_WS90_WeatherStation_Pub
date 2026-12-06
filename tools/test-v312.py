@@ -21,7 +21,7 @@ def check():
         elif p.suffix=='.json':json.loads(p.read_bytes())
     # Exact asset and AIE/PKG preservation against the latest branding checkpoint.
     paths=['frontend/assets','artwork','frontend/weather-artwork.js','frontend/weather-artwork.json','frontend/AIE-assets.json',P+'brand',P+'www/runtime/assets',P+'engine.py',P+'sunrise_ice.py',P+'runtime.py',P+'model.py','frontend/ecowitt_ws90_pkg.yaml','deploy-relay.json','deploy-relay-channel.json']
-    allowed={'frontend/assets/ck-logo.webp',P+'www/runtime/assets/ck-logo.webp'}
+    allowed={prefix+name for prefix in ('frontend/assets/',P+'www/runtime/assets/') for name in ('ck-logo.webp','project-hub-icons.webp','project-hub-wsp.png')}
     for path in paths:
         changed=set(git('diff','--name-only',BASE,'HEAD','--',path).decode().splitlines())
         assert changed<=allowed,(path,changed)
@@ -36,7 +36,7 @@ def check():
             for v in ('label','help'):
                 if v in a[name][k]:b[name][k][v]=a[name][k][v]
     assert a==b
-    (O/'preservation.json').write_text(json.dumps({'baseline':BASE,'runtime_files':len(files),'existing_assets_and_engine_unchanged':True,'added_logo_only':True,'catalog_numeric_contract_unchanged':True,'paths':paths},indent=2)+'\n')
+    (O/'preservation.json').write_text(json.dumps({'baseline':BASE,'runtime_files':len(files),'existing_assets_and_engine_unchanged':True,'added_author_and_project_hub_assets_only':True,'catalog_numeric_contract_unchanged':True,'paths':paths},indent=2)+'\n')
 check()
 results.append({'test':'runtime-and-preservation','passed':True})
 for name in ['test-v312-about.mjs','test-v311-terminology.mjs','test-v310-sensor-status.mjs','test-history.mjs','test-effects-astronomy.mjs','test-aie-journal.mjs','test-moon-selection.mjs']:

@@ -19,4 +19,4 @@ def runtime_server(component=None):
  try:yield f'http://127.0.0.1:{server.server_port}/fixture'
  finally:server.shutdown()
 def open_fixture(browser,url,width=390):
- page=browser.new_page(viewport={'width':width,'height':844},has_touch=True,reduced_motion='reduce');page.set_default_timeout(10000);page.goto(url,wait_until='domcontentloaded',timeout=60000);page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.0.12 DEV'",timeout=60000);return page,page.locator('weather-station-premium').first
+ page=browser.new_page(viewport={'width':width,'height':844},has_touch=True,reduced_motion='reduce');page.set_default_timeout(30000);page.goto(url,wait_until='domcontentloaded',timeout=60000);page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.0.12 DEV'",timeout=60000);page.wait_for_load_state('load',timeout=60000);return page,page.locator('weather-station-premium').first

@@ -6,7 +6,7 @@ Weather Station Premium visualisiert lokale Wetterdaten in Home Assistant – mi
 
 [Gemeinschaftslizenz (Modell B)](LICENSE.md) · [Urheberrecht](COPYRIGHT.md) · [Autoren](AUTHORS.md) · [Branding](BRANDING.md) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
 
-V3.0.12 DEV: Über Weather Station Premium mit originalem By-C.K.-Logo, sichtbarer Erstnennung, Version und vollständigen Lizenzbedingungen; einheitlicher Produktname. [Übergabe](docs/V3.0.12-DEV-HANDOFF.md) · [Installation](docs/V3.0.12-INSTALLATION.md).
+V3.0.12 DEV: Über Weather Station Premium mit originalem By-C.K.-Logo, sichtbarer Erstnennung, Version und vollständigen Lizenzbedingungen; einheitlicher Produktname und gemeinsame, offline verfügbare Projektübersicht mit sechs Projekten. [Übergabe](docs/V3.0.12-DEV-HANDOFF.md) · [Installation](docs/V3.0.12-INSTALLATION.md).
 
 <p align="center">
   <img src="docs/assets/branding/emblem-1024.png" width="280" alt="Weather Station Premium – offizielles EcoWitt WS90 Emblem">

@@ -7,3 +7,7 @@ The project applies Model B to components for which the owner has the necessary 
 ## By-C.K. logo
 
 Exact original WebP from [GewitterRadar Project Hub offline asset](https://github.com/TheDaimos/gewitterradar/blob/0af52b6ad2d351c8bcabc1b747fb3280af6dfd0c/frontend/project-hub/offline/assets/ck-logo.webp), reused with owner instruction. Git blob `a90b34ba3a1df02368ff089ef8b2672f5b6ee418`, 44912 bytes, SHA-256 `06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51`. No resizing, recompression or design change. Only used in About; excluded from weather icon catalog. Existing project emblem and artwork remain unchanged.
+
+## Project Hub presentation
+
+Exact original [GR offline project presentation](https://github.com/TheDaimos/gewitterradar/blob/a5721d6978122a9984001937467260bc12e57ee4/frontend/project-hub/offline/index.html) used as styling source by owner request. Original sprite Git blob feefcef4070290f45ddb2f8b6da280523c78ec77, SHA256 28c1f3e5d6d8ee1d335fff677361dc4b9cbad9abb19dc06e7d469d5066d63271; official WSP emblem 512 PNG Git blob 8164d9d1d303c48f6f238e2bde93c2a42b7bffcf, SHA256 a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c. Project inventory and public link labels derived from [central Project Hub](https://github.com/TheDaimos/project-hub/blob/3c719b667b457d06b75a2891b3a5ca832ddc334c/index.html). Existing third-party and historical rights remain unaffected.

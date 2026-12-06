@@ -18,7 +18,13 @@ with sync_playwright() as pw:
         assert dialog.locator('.wsp-ck-logo').get_attribute('src').startswith('data:image/webp;base64,')
         assert '3.0.12 DEV' in dialog.locator('.wsp-about-version').inner_text();dialog.screenshot(path=str(out/('standalone-about-'+name+'.png')))
         dialog.locator('.wsp-license-details summary').tap();assert dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible()
+        dialog.locator('[data-aie-tab=projects]').tap();frame=dialog.frame_locator('[data-wsp-project-hub]')
+        frame.locator('[data-project=wsp]').wait_for();assert frame.locator('[data-project]').count()==6
+        assert frame.locator('.logo-wsp').get_attribute('src').startswith('data:image/png;base64,')
+        assert frame.locator('.logo-wsp').evaluate('(el)=>el.decode().then(()=>el.naturalWidth===512)')
+        dialog.screenshot(path=str(out/('standalone-project-hub-'+name+'.png')))
+        dialog.locator('.me-back').tap();assert dialog.get_attribute('data-aie-dialog')=='about'
         dialog.locator('.me-back').tap();assert dialog.get_attribute('data-aie-dialog')=='settings';dialog.locator('[data-close-menu]').tap()
         assert not errors,errors;assert not external,external
-        results.append({'passed':True,'browser':name,'bytes':f.stat().st_size,'about_interaction':True,'external_requests':external});b.close()
-(out/'standalone.json').write_text(json.dumps(results,indent=2)+'\n');print('PASS standalone Chromium/WebKit, actual About, offline request guard')
+        results.append({'passed':True,'browser':name,'bytes':f.stat().st_size,'about_interaction':True,'project_hub_interaction':True,'external_requests':external});b.close()
+(out/'standalone.json').write_text(json.dumps(results,indent=2)+'\n');print('PASS standalone Chromium/WebKit, actual About and six-project Hub, offline request guard')
