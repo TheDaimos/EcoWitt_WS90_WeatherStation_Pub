@@ -1,3 +1,9 @@
+# V3.0.14 DEV
+
+- Über Weather Station Premium: eigener, standardmäßig eingeklappter Bereich „Home Assistant · Dashboard-Tipps“ im bewährten GewitterRadar-Stil. Fünf kopierbare Beispiele (Ressourcen-URL, optionale YAML-Ressourcenverwaltung, Einzelkarte, Panel-View, vollständiges Dashboard) mit dynamischer Versionskennung, Original-Schriftrolle, Codezeilen und Rückmeldung.
+- Lokale Inhalte ohne Netzabhängigkeit, scriptfreies Project-Hub-iframe; Copy-Aktionen ausschließlich im bestehenden Host, Clipboard-API mit Fallback und manueller Auswahl bei Fehlern. Keine Konfigurationsschreibaktion und keine erneute Sensorzuordnung in Dashboard-YAML.
+- V3.0.13-Design, Projektkacheln, Lizenz und alle Grafiken bleiben erhalten. Nur DEV, reale HA-/Clipboard-Abnahme offen.
+
 # V3.0.13 DEV
 
 - Über-Dialog: silbernen WSP-Dialograhmen durch den originalen dunklen GewitterRadar-RC14-Popup-Host mit dezenter Goldkontur ersetzt; reine Textnavigation und originale Info-i-/Close-X-Grafiken ohne zusätzliche Buttonflächen.
