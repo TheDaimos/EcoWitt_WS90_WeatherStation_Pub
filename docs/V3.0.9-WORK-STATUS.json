@@ -1,6 +1,6 @@
 {
   "version": "3.0.9 DEV",
-  "state": "WIP: A/B/C/D complete; final E/actual artifacts/remote synchronization pending",
+  "state": "complete: V3.0.9 DEV A-E implemented, tested and delivered; final repository verification recorded separately",
   "brief_commit": "b55da865e9be8b8aeda6443523996b17acbfb52f",
   "baseline_head": "cab1ef900897dc91769c8ccbd97e9f8f5e152585",
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
@@ -9,7 +9,7 @@
     "B": "complete: all 13 categories reviewed on three backgrounds; 113 new + 8 existing + 3 archived conflicts",
     "C": "complete: catalogue covers all eligible owner variants; SI01 system standard with legacy fallback; Chromium/WebKit icons passed",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
-    "E": "124 browser checks/16 groups and G01-G12 passed; original-DRA CI delivery and actual artifact smoke pending"
+    "E": "complete: actual CI delivery, original DRA update/backup/restore, all remote bytes, downloaded ZIP/standalone in Chromium/WebKit passed"
   },
   "archive": {
     "expected_path": "C:/Users/ckoeh/Downloads/WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
@@ -5765,7 +5765,7 @@
       "runtime_4x_at_256_css": true
     }
   ],
-  "next": "Push final source commit to existing DEV delivery workflow; inspect run, download delivery+QA, run tools/test-v309-delivered.py; finalize handoff and remote HEAD",
+  "next": "Stop. No open implementation; real HA/device acceptance and explicit release of three archived topic conflicts remain operator tasks.",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",
@@ -6381,5 +6381,38 @@
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "8538db080fa69b6499e32b1f213b3b6bf551711a"
+  "last_verified_commit_before_checkpoint": "8538db080fa69b6499e32b1f213b3b6bf551711a",
+  "runtime_commit": "aa585d644104cfe1d2a4cf7ef563ce879b40ffc7",
+  "delivery_run": 47590543524,
+  "artifacts": {
+    "Weather-Station-Premium-V3.0.9-DEV-Demo.html": {
+      "sha256": "c2f6b107c68b85d8276e15fc91a28d07aebdde4a7a0539bbc70f9aca1636baa7",
+      "bytes": 73329558
+    },
+    "V3.0.9-INSTALLATION.md": {
+      "sha256": "523dac60487bc60155977526c04d1fa85df7df55127a313d711c9c9ea0d7cbc3",
+      "bytes": 7671
+    },
+    "V3.0.9-BEISPIEL.yaml": {
+      "sha256": "ef3545d1c993ed3a116036cea20f6363be8b51f6fda2f922e0f326dc5d6344b1",
+      "bytes": 21654
+    },
+    "V3.0.9-TESTS.md": {
+      "sha256": "79a2fca4589e94d2bdecdd52a4dabe60297595b0e505a7787cb438e0f3a24963",
+      "bytes": 4304
+    },
+    "Weather-Station-Premium-V3.0.9-DEV.zip": {
+      "sha256": "166e8cb4e70722005ed0d7244abf7d0f9b909a94a8c1f79f17f34dbd44587aca",
+      "bytes": 55039495
+    },
+    "Weather-Station-Premium-V3.0.9-Previews.zip": {
+      "sha256": "5abdb472dd7349f599cd07ffb649cf231e0a9cd3706543b45a6665825ce57678",
+      "bytes": 11003157
+    },
+    "V3.0.9-MIGRATION.md": {
+      "sha256": "523dac60487bc60155977526c04d1fa85df7df55127a313d711c9c9ea0d7cbc3",
+      "bytes": 7671
+    }
+  },
+  "repository_sync_evidence": "Final operator response and deliveries/V3.0.9/REPOSITORY-SYNC.json (written after docs-only push/fetch/HEAD comparison)"
 }

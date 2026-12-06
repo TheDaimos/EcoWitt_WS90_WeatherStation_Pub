@@ -710,6 +710,48 @@
       "execution_status": "inherited_not_rerun",
       "execution": "V308 successful AIE results remain applicable: engine, sunrise context, heartbeat and data-quality code byte-unchanged; only version constants updated",
       "reference": "docs/V3.0.8-VALIDATION.json"
+    },
+    {
+      "test": "dra-consumer",
+      "passed": true,
+      "execution": "Existing pinned original DRA; isolated V308 -> V309 install/backup/restore"
+    },
+    {
+      "test": "actual-delivered-artifacts",
+      "passed": true,
+      "execution": "Downloaded exact CI artifacts; every external/internal SHA256 and all 254 managed files matched; extracted ESM and actual offline standalone in Chromium/WebKit",
+      "evidence": {
+        "source_commit": "aa585d644104cfe1d2a4cf7ef563ce879b40ffc7",
+        "passed": true,
+        "managed_files": 254,
+        "all_external_and_internal_hashes": true,
+        "remote_payload_identical": true,
+        "browsers": [
+          {
+            "browser": "chromium",
+            "installed_esm": true,
+            "standalone": true,
+            "three_controls": true,
+            "no_backend_write": true,
+            "actual_artifact_icon_groups_and_auto_mode": true,
+            "standalone_sunrise_simulation": true,
+            "largest_weather_icon_css": 164,
+            "minimum_retina_factor": 6.2439024390243905
+          },
+          {
+            "browser": "webkit",
+            "installed_esm": true,
+            "standalone": true,
+            "three_controls": true,
+            "no_backend_write": true,
+            "actual_artifact_icon_groups_and_auto_mode": true,
+            "standalone_sunrise_simulation": true,
+            "largest_weather_icon_css": 164,
+            "minimum_retina_factor": 6.2439024390243905
+          }
+        ],
+        "real_device": false
+      }
     }
   ]
 }

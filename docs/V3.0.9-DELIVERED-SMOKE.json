@@ -1,0 +1,32 @@
+{
+  "source_commit": "aa585d644104cfe1d2a4cf7ef563ce879b40ffc7",
+  "passed": true,
+  "managed_files": 254,
+  "all_external_and_internal_hashes": true,
+  "remote_payload_identical": true,
+  "browsers": [
+    {
+      "browser": "chromium",
+      "installed_esm": true,
+      "standalone": true,
+      "three_controls": true,
+      "no_backend_write": true,
+      "actual_artifact_icon_groups_and_auto_mode": true,
+      "standalone_sunrise_simulation": true,
+      "largest_weather_icon_css": 164,
+      "minimum_retina_factor": 6.2439024390243905
+    },
+    {
+      "browser": "webkit",
+      "installed_esm": true,
+      "standalone": true,
+      "three_controls": true,
+      "no_backend_write": true,
+      "actual_artifact_icon_groups_and_auto_mode": true,
+      "standalone_sunrise_simulation": true,
+      "largest_weather_icon_css": 164,
+      "minimum_retina_factor": 6.2439024390243905
+    }
+  ],
+  "real_device": false
+}

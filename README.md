@@ -1,10 +1,10 @@
 V3.0.9 DEV integriert die vollständige Betreiberbibliothek mit unveränderten Originalthemen und verfeinert die drei Premium-Formulare. [Übergabe](docs/V3.0.9-DEV-HANDOFF.md), [Prüfbericht](docs/V3.0.9-TESTS.md), [Grafiknachweis](artwork/weather-states/import-report.json).
 
-V3.0.8 DEV ergänzt die Wettergrafikbibliothek, persistente Filter/System-/Manuell-/Rubrik-Automatik und den nativen Risikokontext „Blitzeis bei Sonnenaufgang möglich“. [Fortschritt](docs/V3.0.8-DEV-PROGRESS.md) und [AIE-Begründung](docs/V3.0.8-AIE-SUNRISE-ICE.md).
+Die Rückfallreferenz V3.0.8 DEV ergänzte die Wettergrafikbibliothek, persistente Filter/System-/Manuell-/Rubrik-Automatik und den nativen Risikokontext „Blitzeis bei Sonnenaufgang möglich“. [Fortschritt](docs/V3.0.8-DEV-PROGRESS.md) und [AIE-Begründung](docs/V3.0.8-AIE-SUNRISE-ICE.md).
 
-# Weather Station Premium · V3.0.8 DEV
+# Weather Station Premium · V3.0.9 DEV
 
-Aktuelle native Installation: [Installationsanleitung](docs/V3.0.7-INSTALLATION.md), [Migration](docs/V3.0.7-MIGRATION.md), [Analyse-Einstieg und Liefernachweis](docs/V3.0.7-DEV-HANDOFF.md). Kein separates PKG nötig. Die lokale Augen-Präferenz wirkt sofort an allen drei Sensor-Bedienorten, lässt Quellen und Fachverarbeitung aktiv und respektiert ausdrücklich deaktivierte Module/Diagnostik. Pro Karte/HA-Benutzer im Browser; keine Cloud-/Gerätesynchronisation. Standard sichtbar, Rollen ohne eigene Anzeige sind gekennzeichnet. Ältere Hinweise darunter bleiben historische Referenz.
+Aktuelle native Installation: [Installationsanleitung](docs/V3.0.9-INSTALLATION.md), [Migration](docs/V3.0.9-MIGRATION.md), [Analyse-Einstieg und Liefernachweis](docs/V3.0.9-DEV-HANDOFF.md). Kein separates PKG nötig. Die lokale Augen-Präferenz wirkt sofort an allen drei Sensor-Bedienorten, lässt Quellen und Fachverarbeitung aktiv und respektiert ausdrücklich deaktivierte Module/Diagnostik. Pro Karte/HA-Benutzer im Browser; keine Cloud-/Gerätesynchronisation. Standard sichtbar, Rollen ohne eigene Anzeige sind gekennzeichnet. Ältere Hinweise darunter bleiben historische Referenz.
 
 # V3.0.4 DEV · Menu Refinement & Interaction
 

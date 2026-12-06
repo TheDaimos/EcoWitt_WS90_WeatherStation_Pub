@@ -1,0 +1,14 @@
+{
+  "dra_commit": "acd3bab4d87411cbdec6f1e76ea4f132ea98465e",
+  "project_id": "ecowitt_ws90_weatherstation_pub",
+  "domain": "weather_station_premium",
+  "mode": "repository_contents",
+  "managed_files": 254,
+  "catalog_proposal": "passed",
+  "manifest_and_tree": "passed",
+  "version_discovery": "3.0.9",
+  "staging_install_backup_restore": "real V3.0.8 payload to V3.0.9 and back; isolated directory with local byte transport",
+  "previous_source_commit": "b967819159d75748d1fbd36386fe890b69168f41",
+  "other_products_and_personal_pkg": "unchanged",
+  "real_HA_installation": "not performed"
+}
