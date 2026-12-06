@@ -1,3 +1,10 @@
+# V3.0.11 DEV
+
+- Alltagssprache in Hauptansicht, Icon-Zuweisung und AIE; Fachtexte und Suchalias bleiben auffindbar.
+- Sonne & Mond: Es wird hell/dunkel, Sonnenhöchststand, aktuelle berechnete Lichtphase, Richtzeiten eindeutig erläutert; Sonnenhöhe, Azimut und Richtung in Details.
+- Keine neue Wetterzustands-ID, keine Änderung der AIE-Schwellen, Berechnungen, Motive, Rahmen oder gespeicherten Zuordnungen. Offizielles Emblem aus der bereits synchronisierten Branding-Vorbereitung enthalten.
+- Keine neue PKG, keine Live-Installation oder FINAL-Veröffentlichung.
+
 # V3.0.10 DEV
 
 - Alle nicht zugeordneten Sensorrollen erhalten roten Status und Kategorie-Warndreieck mit Zähler; keine doppelte Statusmeldung.

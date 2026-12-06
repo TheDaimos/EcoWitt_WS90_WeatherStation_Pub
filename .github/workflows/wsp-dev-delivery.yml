@@ -1,112 +1,63 @@
-name: WSP DEV delivery
+name: WSP V3.0.11 DEV delivery
 on:
   push:
-    branches:
-      - feature/v1.3-premium-redesign
+    branches: [feature/v1.3-premium-redesign]
     paths-ignore:
-      - 'docs/V2.4.0-DELIVERY.json'
-      - 'docs/V2.4.0-DEV-HANDOFF.md'
-      - 'docs/V2.4.0-TESTS.md'
-      - 'docs/V2.4.0-VALIDATION.json'
-      - 'docs/V2.4.0-PRESERVATION.json'
-      - 'docs/previews/v2_4_0/**'
-      - 'docs/CLAUDE-WETTEREFFEKTE-AUFTRAG.md'
-      - 'docs/V3.0.9-DELIVERY.json'
-      - 'docs/V3.0.9-DEV-HANDOFF.md'
-      - 'docs/V3.0.9-TESTS.md'
-      - 'docs/V3.0.9-VALIDATION.json'
-      - 'docs/V3.0.9-PRESERVATION.json'
-      - 'docs/V3.0.9-DRA-REMOTE.json'
-      - 'docs/previews/v3_0_9/**'
+      - 'docs/V3.0.11-DELIVERY.json'
+      - 'docs/V3.0.11-TESTS.md'
   workflow_dispatch:
-    inputs:
-      only:
-        description: 'Optional: affected check names, comma-separated; empty runs integrated QA'
-        required: false
-        default: ''
-      resume_run:
-        description: 'Optional: prior QA artifact run ID; preserves unaffected executed results'
-        required: false
-        default: ''
-concurrency:
-  group: wsp-dev-delivery-${{ github.ref }}
-  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: wsp-dev-delivery-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     if: github.ref == 'refs/heads/feature/v1.3-premium-redesign'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install test dependencies
-        if: inputs.only != 'package'
+      - name: Install proven HA and browser harness
         run: |
-          python -m pip install aiohttp
-      - name: Install read-only delivery transport
-        if: inputs.only == 'package'
-        run: python -m pip install aiohttp
-      - name: Read pinned existing DRA contract
+          python -m pip install aiohttp -r tests/integration/requirements.txt -r frontend/tests/requirements.txt
+          python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Fetch pinned original DRA
         run: python tools/fetch-v300-dra.py
-      - name: Restore unaffected QA results for a targeted retry
-        if: inputs.resume_run != ''
+      - name: Execute actual versioned QA
         env:
-          GH_TOKEN: ${{ github.token }}
-          RESUME_RUN: ${{ inputs.resume_run }}
-        run: |
-          [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
-          gh run download "$RESUME_RUN" --repo "$GITHUB_REPOSITORY" --name WSP-V3.0.9-QA --dir deliveries/V3.0.9/qa
-      - name: Validate source and build verified DEV delivery
-        env:
-          ONLY: ${{ inputs.only }}
-          RESUME_RUN: ${{ inputs.resume_run }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$ONLY" = package ]; then
-            mkdir -p deliveries/V3.0.9/qa/chromium
-            cp docs/V3.0.9-VALIDATION.json deliveries/V3.0.9/qa/results.json
-            cp docs/V3.0.9-PRESERVATION.json deliveries/V3.0.9/qa/preservation.json
-            cp docs/previews/v3_0_9/*.png deliveries/V3.0.9/qa/chromium/
-          elif [ -n "$ONLY" ]; then
-            python tools/test-v309.py --only "$ONLY"
-          else
-            python tools/test-v309.py
-          fi
-          if [ -z "$ONLY" ] || [ "$ONLY" = package ]; then
-            python tools/verify-v309-remote.py
-            python tools/build-v309-delivery.py
-          fi
-      - name: Upload diagnostics
+        run: python -B tools/test-v311.py
+      - name: Package exact verified commit
+        run: python -B tools/build-v311-delivery.py
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: WSP-V3.0.9-QA
-          path: deliveries/V3.0.9/qa/
+          name: WSP-V3.0.11-QA
+          path: deliveries/V3.0.11/qa/
           if-no-files-found: warn
-          retention-days: 14
-      - name: Upload complete delivery
-        if: inputs.only == '' || inputs.only == 'package'
-        uses: actions/upload-artifact@v4
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.0.9-DEV
+          name: Weather-Station-Premium-V3.0.11-DEV
           path: |
-            deliveries/V3.0.9/Weather-Station-Premium-V3.0.9-DEV.zip
-            deliveries/V3.0.9/Weather-Station-Premium-V3.0.9-DEV-Demo.html
-            deliveries/V3.0.9/Weather-Station-Premium-V3.0.9-Previews.zip
-            deliveries/V3.0.9/V3.0.9-MIGRATION.md
-            deliveries/V3.0.9/V3.0.9-INSTALLATION.md
-            deliveries/V3.0.9/V3.0.9-TESTS.md
-            deliveries/V3.0.9/V3.0.9-BEISPIEL.yaml
-            deliveries/V3.0.9/SHA256SUMS.json
+            deliveries/V3.0.11/Weather-Station-Premium-V3.0.11-DEV.zip
+            deliveries/V3.0.11/Weather-Station-Premium-V3.0.11-DEV-Demo.html
+            deliveries/V3.0.11/Weather-Station-Premium-V3.0.11-Previews.zip
+            deliveries/V3.0.11/INSTALLATION.md
+            deliveries/V3.0.11/BEISPIEL.yaml
+            deliveries/V3.0.11/TESTS.md
+            deliveries/V3.0.11/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90

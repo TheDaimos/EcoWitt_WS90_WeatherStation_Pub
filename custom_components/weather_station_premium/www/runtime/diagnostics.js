@@ -1,4 +1,4 @@
-import {roleVisible} from './sensor-visibility.js?v=3.0.7';
+import {roleVisible} from './sensor-visibility.js?v=3.0.11';
 /* Weather Station Premium — read-only system diagnostics, V2.1.0. */
 const KEYS=['voltage','battery','signal_strength'];
 const LABEL={voltage:'Kondensator',battery:'Batterie',signal_strength:'Empfang',availability:'Verfügbarkeit'};

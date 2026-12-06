@@ -12,7 +12,7 @@ import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarCont
 import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
 import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.4.0';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
-import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.7';
+import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
 import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.0.11';
 import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.0.11';
 import {moonMaterialCSS} from './moon-material.js?v=2.4.0';

@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {WEATHER_LABELS,WEATHER_DETAILS,WEATHER_DEFAULTS,weatherSearchText} from '../weather-catalog.js';
+import {solarLightPhase,azimuthDirection,solarContext,solarContextText,celestial,dayEvents,skySVG} from '../astronomy.js';
+import {iconLibrary,iconPreferences,writeIconPreferences,resolveWeatherIcon,artworkCategories} from '../icon-library.js';
+const base='7b24756548d144e8ee22dd8150dec1f8f3541e86';
+const original=execFileSync('git',['show',base+':frontend/weather-catalog.js'],{encoding:'utf8'});
+const jsonConst=(s,k)=>JSON.parse(s.match(new RegExp('export const '+k+'=(\\{[^\\n]*\\});'))[1]);
+assert.deepEqual(Object.keys(WEATHER_LABELS),Object.keys(jsonConst(original,'WEATHER_LABELS')));
+assert.deepEqual(WEATHER_DEFAULTS,jsonConst(original,'WEATHER_DEFAULTS'));
+assert.equal(WEATHER_LABELS.twilight,'Dämmerung');
+assert.match(WEATHER_DETAILS.twilight,/Bürgerliche Dämmerung/);
+for(const [key,term] of [['twilight','Abenddämmerung'],['twilight','Sonnenaufgang'],['night','Astronomische Dämmerung'],['fog_possible','Nebelverdacht'],['ice','Glättepotenzial']])assert(weatherSearchText(key).includes(term));
+for(const [alt,before,after,key,label] of [[-8,-9,-7,'night','Nacht'],[-6,-7,-5,'dawn','Es wird hell'],[-2,-1,-3,'dusk','Es wird dunkel'],[-.833,-1,0,'day','Tag'],[15,16,14,'day','Tag'],[-55,-54,-56,'night','Nacht']]){const x=solarLightPhase(alt,before,after);assert.equal(x.key,key);assert.equal(x.label,label)}
+assert.equal(solarLightPhase(NaN,0,0).key,'unknown');
+assert.equal(solarLightPhase(-10,0,-1).detail,'Nautische Dämmerung');
+assert.equal(solarLightPhase(-15,0,-1).detail,'Astronomische Dämmerung');
+assert.equal(solarLightPhase(-55,0,-1).detail,'Astronomische Nacht');
+for(const [a,n] of [[0,'Norden'],[90,'Osten'],[180,'Süden'],[270,'Westen'],[360,'Norden'],[315,'Nordwest']])assert.equal(azimuthDirection(a),n);
+assert.equal(azimuthDirection(NaN),'—');
+const t=Date.parse('2026-12-05T21:52:00Z'),start=Date.parse('2026-12-04T23:00:00Z'),end=start+86400000;
+const c={_hass:{config:{latitude:54,longitude:10}}};const s=solarContext(c,t);assert.equal(s.key,'night');assert(s.alt<-18);assert(s.az>=0&&s.az<360);assert.strictEqual(solarContext(c,t+1000),s);assert.equal(solarContext({_hass:{config:{latitude:null,longitude:null}}},t),null);assert.equal(solarContext({_hass:{config:{latitude:91,longitude:10}}},t),null);
+const e=dayEvents(start,end,54,10);assert(e.dawn<e.rise&&e.rise<e.noon&&e.noon<e.set&&e.set<e.dusk);
+const oldAstro=execFileSync('git',['show',base+':frontend/astronomy.js'],{encoding:'utf8'});
+const oldModule=await import('data:text/javascript;base64,'+Buffer.from(oldAstro).toString('base64'));
+for(const [lat,lon] of [[54,10],[0,0],[78,15],[-33,151]])for(const day of [start,Date.parse('2026-06-21T00:00:00Z')]){
+ assert.deepEqual(dayEvents(day,day+86400000,lat,lon),oldModule.dayEvents(day,day+86400000,lat,lon));assert.deepEqual(celestial(day,lat,lon),oldModule.celestial(day,lat,lon));
+}
+const html=skySVG(t,54,10,start,end,'Europe/Berlin');for(const l of ['Es wird hell','Sonnenhöchststand','Es wird dunkel','Ende der bürgerlichen Abenddämmerung','Zuletzt erreicht'])assert(html.includes(l));assert(!html.includes('NaN'));
+const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+const fake={_hass:{user:{id:'fixture'},config:{latitude:54,longitude:10},states:{}},_config:{entities:{},aie:{}},_aieAssets:['aie-05-tag-nacht','weather'],_sensorGroups:{}};
+writeIconPreferences(fake,p=>{p.twilight='weather';p._modes={twilight:'manual'};p._filter='twilight'});
+assert.equal(resolveWeatherIcon(fake,'twilight',WEATHER_DEFAULTS.twilight),'weather');
+assert(artworkCategories('aie-05-tag-nacht').includes('twilight'));
+const out=iconLibrary(fake,n=>n+'.webp','twilight',{twilight:WEATHER_LABELS.twilight,night:WEATHER_LABELS.night});
+for(const x of ['data-weather-search','data-search=','Bürgerliche Dämmerung','data-solar-context','Manuell'])assert(out.includes(x),x);
+assert.equal(iconPreferences(fake).twilight,'weather');
+const settings=JSON.parse(readFileSync(new URL('../AIE-settings.json',import.meta.url)));for(const [k,v] of Object.entries(settings.labels))assert.equal(v,WEATHER_LABELS[k],k);
+console.log('PASS stable state/asset keys, historical ephemeris parity (8 location/date cases), phase boundaries, azimuth, missing coordinates, aliases and old manual mapping');
