@@ -1220,5 +1220,215 @@
     ],
     "runtime_sha256": "b0bb9556388e15cdd67c7fe55c53c75248576a5269dcc8ed5c7b42aa411da4b1",
     "runtime_bytes": 263538
+  },
+  {
+    "asset": "aie-v309-freezing_rain_01",
+    "category": "freezing_rain_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Bronzener Rahmen mit Eisregenwolke-4.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "8e3291d53365bb1bf164bb2edae8135626153c2c7924032c362a77411570fd01",
+    "runtime_bytes": 397458
+  },
+  {
+    "asset": "aie-v309-freezing_rain_02",
+    "category": "freezing_rain_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Bronzener Rahmen mit Eiszapfenregen-2.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ef9c7ede512889b631a3bc173876e413220e07cb443e76d6c3f22e4f191ab48d",
+    "runtime_bytes": 419610
+  },
+  {
+    "asset": "aie-v309-freezing_rain_03",
+    "category": "freezing_rain_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_21-1.png",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "56d473a5ff8238c5ed273dc4109b770f2180d341308426c4b7a9e2234e9d613d",
+    "runtime_bytes": 423224
+  },
+  {
+    "asset": "aie-v309-freezing_rain_04",
+    "category": "freezing_rain_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_22-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "1ebe42da861b87668f642bcfba3b0915b2fec91662640978530f82f6bbddbaa2",
+    "runtime_bytes": 384480
+  },
+  {
+    "asset": "aie-v309-freezing_rain_05",
+    "category": "freezing_rain_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_24-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "05895eafa840eb28a47b1a0c834b9ab038eefa3bbf53fb4302a475b5f45be9ef",
+    "runtime_bytes": 469030
+  },
+  {
+    "asset": "aie-v309-freezing_rain_06",
+    "category": "freezing_rain_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_26-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "0f3d60b1a259aa0d451bf4314a2d19ec7b64e335934969d331c290455a756f8f",
+    "runtime_bytes": 397620
+  },
+  {
+    "asset": "aie-v309-freezing_rain_07",
+    "category": "freezing_rain_possible",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Eisregen über glitzerndem Zweig-8.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "7a1d6275ed1b315bd6a4a9da5b57391245a0942066177e05ea272e0554814819",
+    "runtime_bytes": 313360
+  },
+  {
+    "asset": "aie-v309-freezing_rain_08",
+    "category": "freezing_rain_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Eisregen-Warnsymbol mit vereisten Ästen-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "d90bb78acafe1e5c71cdedd2017c2c8c6402f2043dc20306597564b911214cb6",
+    "runtime_bytes": 454470
+  },
+  {
+    "asset": "aie-v309-freezing_rain_09",
+    "category": "freezing_rain_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Gefrierregen im Eierrahmen-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "c88d8ba8cd51d24f6f0f6d387d84ac7675c8579dcf2d649b0eb964dc9de318e7",
+    "runtime_bytes": 386064
+  },
+  {
+    "asset": "aie-v309-freezing_rain_10",
+    "category": "freezing_rain_possible",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Gefrierregen über eisiger Landschaft-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "e76ef93ed5b0c897cf6b91ad6aae1a17e49f8fb1b0388cacd961ca61dfd344ad",
+    "runtime_bytes": 306624
+  },
+  {
+    "asset": "aie-v309-freezing_rain_11",
+    "category": "freezing_rain_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Gefrierregen über vereister Landschaft-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "931354b0f007f63d13f22bff807bd51b57278fc596f9ba7cf201f05c89a3d03a",
+    "runtime_bytes": 291612
+  },
+  {
+    "asset": "aie-v309-freezing_rain_12",
+    "category": "freezing_rain_possible",
+    "frame": "gold",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Gefrierregen-Warnsymbol mit Eiszapfen-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "2c6f4f74af5d00a64cbdd761c90c42668ac9dbad1adc29c92a670d05951f60b6",
+    "runtime_bytes": 445648
+  },
+  {
+    "asset": "aie-v309-freezing_rain_13",
+    "category": "freezing_rain_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Gefrorener Regen im Sturmring-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "f1618f479648e077d8c1987518f8b82b16fd54297a727c4603d143147fd8c61a",
+    "runtime_bytes": 320382
+  },
+  {
+    "asset": "aie-v309-freezing_rain_14",
+    "category": "freezing_rain_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Gefrierender Regen",
+    "source_group": 9,
+    "source_filename": "Platinrahmen mit eisigem Regensturm-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "aa3c41510d3ff5cfec898a3429c85404276a85d6dcc35cf64c39f99034171187",
+    "runtime_bytes": 382038
   }
 ]
