@@ -1,10 +1,13 @@
 """Actual file:// artifact in both engines: approved About, real settings entry, legal and local assets."""
-import json,sys
+import json,sys,shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 R=Path(__file__).resolve().parents[1];f=R/'frontend/demo-standalone.html';out=R/'deliveries/V3.0.12/qa';sys.path.insert(0,str(R/'frontend/tests'))
 from browser_support import launch
 results=[]
+out.mkdir(parents=True,exist_ok=True)
+# Preserve the exact generated demo separately from test results, including on failure.
+shutil.copy2(f,out/'Weather-Station-Premium-V3.0.12-DEV-Demo.html')
 with sync_playwright() as pw:
     for name in ('chromium','webkit'):
         b=launch(getattr(pw,name));p=b.new_page(viewport={'width':1024,'height':900},has_touch=True,reduced_motion='reduce');errors=[];external=[]
@@ -12,6 +15,11 @@ with sync_playwright() as pw:
         p.route('http://**/*',lambda route:route.abort());p.route('https://**/*',lambda route:route.abort())
         p.goto(f.as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.0.12 DEV'",timeout=60000);p.wait_for_load_state('load',timeout=60000)
         c=p.locator('weather-station-premium');c.screenshot(path=str(out/('standalone-'+name+'.png')))
+        # Dismiss the actual first-run welcome dialog through its visible close control.
+        welcome=c.locator('.menu[data-aie-dialog=configuration]')
+        if welcome.is_visible():
+            welcome.locator('[data-close-menu]').tap()
+            welcome.wait_for(state='hidden')
         # Demo starts with the drawer collapsed; open its real toggle before using gear.
         gear=c.locator('[data-diag-gear]')
         if not gear.is_visible():c.locator('[data-system-toggle]').tap()
