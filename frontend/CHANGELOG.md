@@ -1,3 +1,9 @@
+# V3.0.13 DEV
+
+- Über-Dialog: silbernen WSP-Dialograhmen durch den originalen dunklen GewitterRadar-RC14-Popup-Host mit dezenter Goldkontur ersetzt; reine Textnavigation und originale Info-i-/Close-X-Grafiken ohne zusätzliche Buttonflächen.
+- Lokale Projekt-/Kontakt-Navigation auf den tatsächlich erreichbaren Scrollbereich begrenzt; einzeilige Kopfzeile mit responsive Abnahmekriterien (QA noch nicht ausgeführt).
+- Originale Projektinhalte, Grafiken, Lizenz, Wetterlogik, Zuordnungen und übrige Menüs unverändert. Nur DEV, reale HA-Abnahme offen.
+
 # V3.0.12 DEV
 
 - Neuer Einstellungsbereich „Über Weather Station Premium“ mit unverändertem originalem By-C.K.-Logo, Versionsangaben, Erstnennung Christian Köhler, Kurzfassung und vollständigen Lizenzbedingungen.

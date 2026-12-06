@@ -1,10 +1,12 @@
-# Weather Station Premium · V3.0.12 DEV
+# Weather Station Premium · V3.0.13 DEV
 
 **Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
 
 Weather Station Premium visualisiert lokale Wetterdaten in Home Assistant – mit Wetterstationen wie der Ecowitt WS90 oder frei zuordenbaren Einzelsensoren.
 
 [Gemeinschaftslizenz (Modell B)](LICENSE.md) · [Urheberrecht](COPYRIGHT.md) · [Autoren](AUTHORS.md) · [Branding](BRANDING.md) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
+
+V3.0.13 DEV: gezielte Korrektur des Über-Popups nach GewitterRadar RC14, flache goldene Kopfzeile ohne silbernen Rahmen. [Übergabe](docs/V3.0.13-DEV-HANDOFF.md) · [Installation](docs/V3.0.13-INSTALLATION.md).
 
 V3.0.12 DEV: Über Weather Station Premium mit originalem By-C.K.-Logo, sichtbarer Erstnennung, Version und vollständigen Lizenzbedingungen; einheitlicher Produktname und gemeinsame, offline verfügbare Projektübersicht mit sechs Projekten. [Übergabe](docs/V3.0.12-DEV-HANDOFF.md) · [Installation](docs/V3.0.12-INSTALLATION.md).
 

@@ -1,4 +1,4 @@
-import {aboutContent,aboutNavigation,licenseContent,aboutCSS} from './about.js?v=3.0.12';
+import {aboutContent,aboutNavigation,licenseContent,aboutCSS} from './about.js?v=3.0.13';
 import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
@@ -160,7 +160,7 @@ export async function aieClick(c,b,asset){const d=b.dataset,root=c.shadowRoot,m=
  if(d.diagGear!==undefined){aieDialog(c,asset,'settings');return true;}
  if(d.aieConfigSection||d.aieConfigAction){c._ccNativeWizard=null;c._ccSection=d.aieConfigSection||'backup';aieDialog(c,asset,'configuration');if(d.aieConfigAction){await c._ccActionFromMenu?.(d.aieConfigAction);}return true;}
  if(d.aieSourceEdit){const role=d.aieSourceEdit,scroll=m.querySelector('.menubox').scrollTop;await beginRoleEdit(c,role,asset,()=>aieDialog(c,asset,'configuration'),()=>{aieDialog(c,asset,'sources');m.querySelector('.menubox').scrollTop=scroll;m.querySelector('[data-aie-source-edit="'+role+'"]')?.focus({preventScroll:true});});return true;}
- if(d.aieHubJump&&['projects','contact'].includes(d.aieHubJump)){const f=m.querySelector('[data-wsp-project-hub]');f?.contentDocument?.getElementById(d.aieHubJump)?.scrollIntoView({block:'start'});return true;}
+ if(d.aieHubJump&&['projects','contact'].includes(d.aieHubJump)){const f=m.querySelector('[data-wsp-project-hub]'),doc=f?.contentDocument,root=doc?.scrollingElement,target=doc?.getElementById(d.aieHubJump);if(root&&target){const pad=parseFloat(doc.defaultView.getComputedStyle(root).scrollPaddingTop)||0;const top=Math.max(0,Math.min(root.scrollHeight-root.clientHeight,root.scrollTop+target.getBoundingClientRect().top-pad));root.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}return true;}
  if(d.aieTab&&[...panels,...settingsTabs].some(([k])=>k===d.aieTab)){aieDialog(c,asset,d.aieTab);return true;}
  if(d.aieExtent){if(!c._setExtentMode(d.aieExtent))return true;for(const btn of m.querySelectorAll('[data-aie-extent]'))btn.setAttribute('aria-pressed',String(btn.dataset.aieExtent===c._extent));feedback(c,'Räumliche Wetterdarstellung übernommen.');return true;}
  if(d.aieCoverage){if(!c._setCoverageMode(d.aieCoverage))return true;for(const btn of m.querySelectorAll('[data-aie-coverage]'))btn.setAttribute('aria-pressed',String(btn.dataset.aieCoverage===c._coverage));feedback(c,'Wetterglas-Überdeckung übernommen.');return true;}
