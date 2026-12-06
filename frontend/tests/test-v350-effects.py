@@ -144,6 +144,29 @@ try:
     cost=page.evaluate("(()=>{const g=demoCard._glass,X=g.extras;g.pause(true);X.reset();g.setMode('snow');g.update({temperature:-2,dewPoint:-3,rainRate:2,aieStates:'snow_possible'});X.snow=.9;X.preIcicles(.9);X.spawnMan(true);g.warm(2);const t0=performance.now();for(let i=0;i<60;i++){g.stepSky(1/30);g.stepGlass(1/30);g.renderSky();g.render()}const r=(performance.now()-t0)/60;X.reset();g.pause(false);return r})()")
     # Headless WebKit on Linux paints canvases in software (no GPU); its bound only catches runaway costs.
     results['livingplus_winter_ms_per_frame']=round(cost,2);check('frame_cost_bound',cost<(60 if args.browser=='chromium' else 250),cost)
+    # Astronomy engine: catalog, calendar maths and the live gate (preview kept separate).
+    am=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.5.0'),A=await import('./weather-astro.js?v=3.5.0'),D=(y,m,d,h=0)=>Date.UTC(y,m-1,d,h);
+      const per=C.METEOR_SHOWERS.find(s=>s.iau==='PER'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA'),st=A.skyStatus(D(2026,12,14,1),52.5,13.4),km=[A.moonDistanceKm(D(2026,12,24)),A.moonDistanceKm(D(2027,1,7))];
+      const ids=C.SKY_PREVIEW_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
+      return {met:C.METEOR_SHOWERS.length,lun:C.LUNAR_ECLIPSES.length,sol:C.SOLAR_ECLIPSES.length,noContacts:C.LUNAR_ECLIPSES.every(e=>!e.contacts),
+        perPeak:A.showerProfile(per,D(2027,8,12,22)),perOff:A.showerProfile(per,D(2027,3,1)),quaPeak:A.showerProfile(qua,D(2028,1,3,4)),quaWrap:A.showerProfile(qua,D(2027,12,29)),
+        gem:(st.showers.find(x=>x.id==='meteor.GEM')||{}).state,below:st.showers.some(x=>x.state==='below_horizon'),nextLunar:!!st.nextLunar,km,ids,uniq:new Set(ids).size}})()""")
+    check('astro_catalog_counts',am['met']==31 and am['lun']==23 and am['sol']==23 and am['noContacts'],am)
+    check('astro_shower_profile',am['perPeak']>.9 and am['perOff']==0 and am['quaPeak']>.9 and am['quaWrap']>0,am)
+    check('astro_sky_status',am['gem']=='active_possible' and am['below'] and am['nextLunar'],am)
+    check('astro_moon_distance',all(356000<k<407500 for k in am['km']) and am['km'][0]!=am['km'][1],am['km'])
+    check('astro_preview_ids_unique',len(am['ids'])>=30 and am['uniq']==len(am['ids']),len(am['ids']))
+    lv=page.evaluate("""(()=>{const g=demoCard._glass,X=g.extras,A=X.astro,out={};g.pause(true);const lat=g.env.latitude,lon=g.env.longitude;
+      const run=(prefs,sun,mode,loc=true)=>{localStorage.setItem('wsp.sky.prefs',JSON.stringify(prefs));A.prefsT=0;X.reset();g.setMode(mode);g.update({temperature:-2,dewPoint:-8,sunAltitude:sun,cloud:0,atmosphere:'stars',aieStates:'',skyPreview:'',now:Date.UTC(2026,11,14,0),latitude:loc?52.5:NaN,longitude:loc?13.4:NaN});A.liveT=99;A.meteors=[];A.ufos=[];let n=0;for(let i=0;i<900;i++){g.stepSky(.05);n+=A.meteors.length?1:0}return {reason:A.live.reason,rate:A.live.rate,n}};
+      out.dark=run({astro:true,fun:false},-30,'clear');out.day=run({astro:true,fun:false},20,'clear');out.rain=run({astro:true,fun:false},-30,'rain');out.off=run({astro:false,fun:false},-30,'clear');out.noloc=run({astro:true,fun:false},-30,'clear',false);
+      run({astro:true,fun:false},-30,'clear');A.nextUfo=.01;for(let i=0;i<5;i++)g.stepSky(.05);out.ufoOff=A.ufos.length;run({astro:true,fun:true},-30,'clear');A.nextUfo=.01;for(let i=0;i<5;i++)g.stepSky(.05);out.ufoOn=A.ufos.length;
+      localStorage.removeItem('wsp.sky.prefs');A.prefsT=0;X.reset();g.update({latitude:lat,longitude:lon,now:Date.now()});g.setMode('clear');g.pause(false);return out})()""")
+    check('astro_live_meteors_dark_clear',lv['dark']['reason']=='' and lv['dark']['rate']>0 and lv['dark']['n']>0,lv['dark'])
+    check('astro_live_off_daylight',lv['day']['reason']=='nicht dunkel' and lv['day']['n']==0,lv['day'])
+    check('astro_live_off_weather',lv['rain']['reason']=='Wetter' and lv['rain']['n']==0,lv['rain'])
+    check('astro_live_off_pref',lv['off']['reason']=='aus' and lv['off']['n']==0,lv['off'])
+    check('astro_live_needs_location',lv['noloc']['reason']=='Standort fehlt' and lv['noloc']['n']==0,lv['noloc'])
+    check('fun_ufo_only_when_enabled',lv['ufoOff']==0 and lv['ufoOn']==1,lv)
     # Preview: every new scene, the sleigh button and distant lights; live choice untouched.
     card.locator('[data-diag-gear]').first.click() if card.locator('[data-diag-gear]').first.is_visible() else (card.locator('[data-system-toggle]').first.click(),card.locator('[data-diag-gear]').first.click())
     card.locator('[data-aie-tab=preview]').first.click();page.wait_for_function('demoCard._effectsPreview')
@@ -161,6 +184,27 @@ try:
     check('preview_sleigh_button',page.evaluate("!!demoCard._effectsPreview.glass.extras.sleigh"))
     card.locator('[data-wgp-lights]').click()
     check('preview_distant_lights',page.evaluate("demoCard._effectsPreview.glass.extras.lights===true")and card.locator('[data-wgp-lights]').get_attribute('aria-pressed')=='true')
+    # Astronomy and fun gimmicks: every id selectable in the preview, prefs toggles, safety hint, live env untouched.
+    sky=card.locator('[data-wgp-sky-id]');ids=[sky.nth(i).get_attribute('data-wgp-sky-id') for i in range(sky.count())];off=ids.count('');ids=[i for i in ids if i];bad=[]
+    for i in ids:
+        card.locator(f'[data-wgp-sky-id="{i}"]').click()
+        r=page.evaluate("id=>{const g=demoCard._effectsPreview.glass;for(let k=0;k<40;k++){g.stepSky(.05);g.stepGlass(.05)}g.renderSky();g.render();return g.extras.astro.preview===id}",i)
+        if not r:bad.append(i)
+    check('astro_preview_all_ids',off==1 and len(ids)==len(am['ids']) and set(ids)==set(am['ids']) and not bad,{'missing':sorted(set(am['ids'])^set(ids)),'bad':bad})
+    card.locator('[data-wgp-sky-id="solar.total"]').click()
+    tags=page.evaluate("demoCard.shadowRoot.querySelector('[data-wgp-v=state]').textContent")
+    check('astro_solar_safety_hint','Sonnenfilter' in tags,tags)
+    card.locator('.wgp-stage').screenshot(path=str(OUT/'v350-preview-sonnenfinsternis.png'))
+    opts=page.evaluate("demoCard.shadowRoot.querySelectorAll('[data-wgp-meteor] option[value^=\"meteor.\"]').length")
+    page.evaluate("(()=>{const s=demoCard.shadowRoot.querySelector('[data-wgp-meteor]');s.value='meteor.GEM';s.dispatchEvent(new Event('change',{bubbles:true}))})()")
+    check('astro_meteor_select',opts==31 and page.evaluate("demoCard._effectsPreview.glass.extras.astro.preview==='meteor.GEM'"),opts)
+    check('astro_preview_separate_from_live',page.evaluate("(demoCard._glass.env.skyPreview||'')===''"))
+    for pref in ['fun','astro']:
+        b=card.locator(f'[data-wgp-pref="{pref}"]');before=b.get_attribute('aria-pressed');b.click()
+        st=page.evaluate("JSON.parse(localStorage.getItem('wsp.sky.prefs')||'{}')")
+        check(f'astro_pref_toggle_{pref}',b.get_attribute('aria-pressed')!=before and str(st.get(pref)).lower()==b.get_attribute('aria-pressed'),st)
+        b.click()
+    page.evaluate("localStorage.removeItem('wsp.sky.prefs')")
     check('preview_keeps_live_choice',page.evaluate("demoCard._weatherEngine==='living'||demoCard._weatherEngine==='livingplus'"))
     card.locator('[data-close-menu]').first.click()
     check('preview_closed_resumes',page.evaluate("demoCard._effectsPreview===null&&demoCard._glass.paused===false"))

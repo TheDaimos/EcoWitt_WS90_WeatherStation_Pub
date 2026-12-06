@@ -152,6 +152,24 @@ Zahnrad → **Vorschau**: Hier lassen sich alle Wetterlagen mit Schiebereglern (
 
 Szenen: Live-Werte · Sternklare Nacht · Nieselregen · Starkregen & Sturm · Gewitter · Taunacht · Nebel · Frostmorgen · Schneefall · Sommersonne · Leichter Frost · Starker Frost · Reifnacht · Dunst bei Frost · Starker Beschlag · **Glatteis · Eiszapfen · Neuschnee · Nassschnee · Tauwetter · Bodenfrost · Hagelschauer · Graupel · Nachtglanz · Mondkorona · Halo & Nebensonnen · Diamantstaub · Sonnenstrahlen · Hitzeflimmern · Adventsnacht** (neu in V3.5.0). Die Schalter **Schlitten** (startet sofort einen Überflug) und **Lichter in der Ferne** sind nur in der Vorschau. Szenen wie Eiszapfen, Tauwetter oder Adventsnacht starten bereits mit Schnee, Schmelzwasser bzw. Schneemann, damit man nicht stundenlang warten muss; live entsteht das nur aus dem tatsächlichen Verlauf.
 
+### 6a. Himmelsereignisse & Gimmicks (neu in V3.5.0)
+
+Unter den Szenen der Vorschau liegt der Bereich **Himmelsereignisse & Gimmicks**. Jedes Ereignis lässt sich einzeln starten. Alles ist simuliert und beschleunigt und zeigt keine echte Beobachtung. Grundlage ist `docs/DUE-DATES-FOR-ASTRONOMY-EFFECT.md` (Kalender 2027–2036).
+
+- **Finsternisse:** Mondfinsternis (Halbschatten, partiell, total mit Blutmond), Sonnenfinsternis (partiell, ringförmig, total mit Korona, Protuberanzen und Perlschnur), Merkurtransit als Teleskop-Simulation. Bei allen Sonnenereignissen erscheint der Hinweis „nie ohne zertifizierten Sonnenfilter in die Sonne schauen“.
+- **Kometen:** Eiskomet, grüner Komet, blauer Ionenschweif, goldener Staubkomet, doppelter Schweif, schwacher Komet, Natriumschweif, Helligkeitsausbruch, Gegenschweif.
+- **Himmelslichter:** Polarlicht (hoch im Norden und Mitteleuropa), leuchtende Nachtwolken, Zodiakallicht, Gegenschein, grüner Blitz.
+- **Mond, Planeten, Satelliten:** Supermond, Mikromond, Mond-Planeten-Begegnung, Planetenparade, ISS-Überflug, Starlink-Zug, Apophis 2029.
+- **Sternschnuppen:** Auswahlliste mit allen 31 Meteorströmen. Jeder Strom hat eigene Farbe, Geschwindigkeit und Spurlänge und kommt aus seinem Radianten. Dazu Feuerkugeln.
+- **Fun-Gimmicks:** UFO silber, dunkel, bernstein und UFO-Duo. Sie fliegen ein, schweben mit Lichtkegel und verschwinden blitzschnell.
+
+**Schalter im selben Bereich:**
+
+- **Himmelsereignisse live** (Standard an): Live zeigt die Karte nur, was sich ehrlich aus Datum, Uhrzeit, Standort und Wetter ableiten lässt. Das sind Sternschnuppen eines Stroms in seinem Kalenderfenster, und nur wenn es dunkel ist (Sonne unter −6°), der Himmel klar ist und der Radiant über dem Horizont steht. Die Rate steigt zum Maximum hin und mit der Radiantenhöhe. Mondlicht dämpft sie. Außerdem zeigt die Karte den Mond je nach Erdnähe etwas größer oder kleiner (Supermond, Mikromond). Ohne Standort aus Home Assistant zeigt sie live keine Sternschnuppen.
+- **Fun-Gimmicks live** (Standard aus): Ein UFO fliegt selten über den Himmel, nachts etwa alle 20–45 Minuten, tagsüber seltener.
+
+Finsternisse, Kometen, Polarlicht und Satelliten erscheinen live **nicht**. Dafür fehlen geprüfte Kontaktzeiten, Bahn- und Positionsdaten. Wir erfinden keine Ereignisse. Die Statuszeile darunter zeigt die laufenden Ströme mit Radiantenhöhe, die nächste Mond- und Sonnenfinsternis sowie den nächsten Jahreszeitenbeginn. Beide Schalter werden im Browser gespeichert (`localStorage`, Schlüssel `wsp.sky.prefs`).
+
 ---
 
 ## 7. Leistung, Akku und Barrierefreiheit
@@ -187,4 +205,4 @@ weather_effects:
 
 ## 9. Ausblick
 
-Alle besprochenen Effekte der Stufen 2 und 3 sind mit V3.5.0 umgesetzt. Offen ist nur die AIE-Erkennung für „Hagel möglich“ und „Graupel möglich“ (Vorschlag in `docs/V3.5.0-DEV-HANDOFF.md`); bis dahin erscheinen Hagel und Graupel live nicht, in der Vorschau schon. Neue Ideen bitte zuerst mit dem Betreiber besprechen.
+Alle besprochenen Effekte der Stufen 2 und 3 sind mit V3.5.0 umgesetzt. Offen ist nur die AIE-Erkennung für „Hagel möglich“ und „Graupel möglich“ (Vorschlag in `docs/V3.5.0-DEV-HANDOFF.md`); bis dahin erscheinen Hagel und Graupel live nicht, in der Vorschau schon. Neue Ideen bitte zuerst mit dem Betreiber besprechen. Für die Himmelsereignisse sind live Finsternisse mit Kontaktzeiten je Standort sowie Kometen und Satelliten aus aktuellen Bahndaten vorgesehen. Sie kommen erst, wenn es dafür eine geprüfte Datenquelle gibt.

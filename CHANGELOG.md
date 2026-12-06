@@ -8,6 +8,8 @@
 - Korrektur: Living+ importierte den Kern mit abweichendem Cache-Marker (doppelte Modulinstanz); jetzt einheitlich `?v=3.5.0`.
 - Premium-Glasfenster für das Mondphasen-Fenster (neues Modul glass-window.js; leuchtender Silberrand, Milchglas, Reflexe, Eckenglanz, Glanzlauf beim Öffnen; Layout unverändert).
 - Live-Mond im Himmel aus den vorhandenen Mondphasen-Bildern (Position aus Azimut/Höhe im freien Himmel oberhalb der Kacheln); Korona um Mond und helle Sterne auf beschlagener Scheibe, wird beim Wischen mit dem Beschlag entfernt.
+- Astronomy Effect Engine (astro-catalog.js, weather-astro.js) nach ChatGPTs Spezifikation docs/DUE-DATES-FOR-ASTRONOMY-EFFECT.md (übernommen). Vorschau: 36 einzeln abrufbare Himmelsereignisse und alle 31 Meteorströme (Finsternisse, 9 Kometen-Stile, Polarlicht, Nachtwolken, Zodiakallicht, Gegenschein, grüner Blitz, Supermond/Mikromond, Planeten, ISS, Starlink, Apophis). Live streng getrennt: nur Sternschnuppen im Kalenderfenster bei Dunkelheit, klarem Himmel und Radiant über dem Horizont (Standort aus HA) sowie Mondgröße nach Erdabstand. Keine erfundenen Live-Ereignisse.
+- Fun-Gimmicks: vier UFO-Varianten. Menü-Schalter „Himmelsereignisse live“ (Standard an) und „Fun-Gimmicks live“ (Standard aus), gespeichert im Browser.
 - Funktion, Design, AIE, Sensorlogik und Karten-Markup sonst unverändert.
 
 # V3.0.17 DEV · FINAL quality gate

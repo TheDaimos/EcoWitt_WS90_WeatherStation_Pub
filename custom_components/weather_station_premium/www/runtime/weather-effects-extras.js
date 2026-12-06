@@ -5,6 +5,7 @@
    diamond dust, crepuscular rays, heat shimmer with mirage strip, distant lights, seasonal sleigh).
    Illustration only: the AIE decides what is happening, the measured values only shape the expression.
    Nothing here measures or confirms weather. Graphs, numbers and card content are never distorted. */
+import {SkyShow} from './weather-astro.js?v=3.5.0';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fin=Number.isFinite;
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -44,7 +45,7 @@ export class WeatherExtras{
   this.snow=0;this.wet=0;this.glaze=0;this.frostG=0;this.hailCover=0;this.graupelCover=0;this.coverKind='hail';
   this.icicles=new Map();this.anchors={tiles:[],icons:[]};this.anchorT=99;this.t=0;this.E={};
   this.hail=[];this.bounce=[];this.shave=[];this.chunks=[];this.dust=[];this.trail=[];this.sleigh=null;this.nextSleigh=rand(120,600);this.man=null;this.wasSnowy=false;
-  this.glazeMask=null;this.glazeC=null;this.glazeDirty=true;this.glazeT=0;this.scenario='';this.shimmerTmp=null;this.lightList=null;}
+  this.glazeMask=null;this.glazeC=null;this.glazeDirty=true;this.glazeT=0;this.scenario='';this.shimmerTmp=null;this.lightList=null;this.astro=new SkyShow(this);}
  get plus(){return !!this.g.plusQuality}
  now(){return fin(this.g.env.now)?this.g.env.now:Date.now()}
  /* ---------- derived conditions ---------- */
@@ -63,7 +64,8 @@ export class WeatherExtras{
   E.glints=on&&D.dark>.45;E.season=seasonOf(this.now());
   const url=String(e.moonImage||'');if(url!==this.moonUrl){this.moonUrl=url;this.moonImg=null;if(url){const im=new Image();im.decoding='async';im.onload=()=>{if(this.moonUrl!==url)return;this.moonImg=im;this.g.derive?.();this.g.refresh?.()};im.src=url}}
   const alt=e.moonAltitude;E.moonVis=on&&!this.g.paintSky&&this.moonImg&&fin(alt)?clamp((alt+1)/4,0,1)*clamp((D.dark-.25)/.4,0,1)*(m==='rain'||m==='snow'?.3:1):0;
-  const sc=String(e.scenario||'');if(sc!==this.scenario){this.scenario=sc;this.seed(sc)}}
+  const sc=String(e.scenario||'');if(sc!==this.scenario){this.scenario=sc;this.seed(sc)}
+  this.astro?.derive()}
  rareDay(p){const d=Math.floor(this.now()/864e5);return ((d*2654435761)>>>0)%1000/1000<p}
  /* Preview only: start a scene in a meaningful state instead of waiting for hours of weather. */
  seed(sc){const s=this.g.paintSky;if(!s||!sc)return;
@@ -124,7 +126,7 @@ export class WeatherExtras{
  allocGlaze(){const g=this.g;this.glazeMask=mk(g.W/2,g.H/2);const m=this.glazeMask.getContext('2d');m.fillStyle='#fff';m.fillRect(0,0,this.glazeMask.width,this.glazeMask.height);this.glazeC=mk(g.W/2,g.H/2);this.glazeDirty=true}
  resize(){if(this.glazeMask)this.allocGlaze();this.refreshAnchors(true);this.dust=[];this.shimmerTmp=null;this.lightList=null}
  /* ---------- sky simulation ---------- */
- stepSky(dt){if(!this.enabled)return;const g=this.g,E=this.E,W=g.W,H=g.H,D=g.D;if(!E.on){this.hail.length=0;return}
+ stepSky(dt){if(!this.enabled)return;const g=this.g,E=this.E,W=g.W,H=g.H,D=g.D;if(!E.on){this.hail.length=0;return}this.astro.step(dt);
   const want=(E.hail||E.graupel)?Math.min(this.plus?300:180,Math.round((E.hail?140:170)*g.intensity*W/600*Math.min(2,H/650))):0;
   while(this.hail.length<want)this.hail.push({x:rand(-40,W+40),y:rand(-H,0),z:Math.random(),ph:rand(TAU)});
   for(const p of this.hail){const v=E.hail?700+p.z*500:220+p.z*240;p.y+=v*dt;p.x+=v*dt*D.wx*(E.hail?.5:.9)+(E.hail?0:Math.sin(this.t*3+p.ph)*8*dt);if(p.y>H+10){if(this.hail.length>want)p.dead=true;else{p.y=rand(-60,-5);p.x=rand(-40,W+40)}}}
@@ -156,9 +158,9 @@ export class WeatherExtras{
   const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;for(let k=0;k<4;k++)this.shave.push({x:b[0]+rand(-R,R)*.6,y:b[1]+rand(-R,R)*.4,vx:dx/l*rand(30,90)+rand(-20,20),vy:dy/l*rand(20,60)-rand(20,60),rot:rand(TAU),vr:rand(-9,9),s:rand(1.5,3.5),life:rand(.6,1.2)})}
  clear(force){this.bounce=[];this.shave=[];if(this.glazeMask){const m=this.glazeMask.getContext('2d');m.clearRect(0,0,this.glazeMask.width,this.glazeMask.height);this.glazeDirty=true}if(force===true){this.hail=[];this.trail=[];this.sleigh=null}}
  // Slow ambient effects (rays, halo, shimmer, glints) run at 15 fps when nothing fast is moving.
- calm(){const E=this.E,m=this.man;return !!E.on&&!E.hail&&!E.graupel&&!this.bounce.length&&!this.shave.length&&!this.chunks.length&&!this.sleigh&&!this.trail.length&&!(m&&(m.fall>=0&&m.fall<1||m.head&&Math.abs(m.head.vx)>1))}
+ calm(){const E=this.E,m=this.man;return !!E.on&&this.astro.calm()&&!E.hail&&!E.graupel&&!this.bounce.length&&!this.shave.length&&!this.chunks.length&&!this.sleigh&&!this.trail.length&&!(m&&(m.fall>=0&&m.fall<1||m.head&&Math.abs(m.head.vx)>1))}
  busy(){const E=this.E;if(!this.enabled||!E.on)return false;const T=this.g.D.T;
-  return E.hail||E.graupel||this.bounce.length>0||this.shave.length>0||this.chunks.length>0||!!this.sleigh||this.trail.length>0||this.dust.length>0||E.shimmer||E.rays||
+  return this.astro.busy()||E.hail||E.graupel||this.bounce.length>0||this.shave.length>0||this.chunks.length>0||!!this.sleigh||this.trail.length>0||this.dust.length>0||E.shimmer||E.rays||
    (this.man&&(this.man.fade<1||this.man.fall>=0&&this.man.fall<1||T>1||this.man.head&&Math.abs(this.man.head.vx)>1))||(this.snow>0&&T>.5)||(this.glaze>0&&T>1)||(E.glints&&this.g.drops.length>0)||(this.hailCover+this.graupelCover>0&&T>1.5)||
    (this.wet>0&&T<=.3)||E.freezingRain||(this.frostG>0&&this.frostG<1)||E.groundFrost&&this.frostG<1||[...this.icicles.values()].some(l=>l.some(i=>i.len>0&&T>1.5))}
  /* ---------- rendering: behind the glass (world) ---------- */
@@ -222,11 +224,11 @@ export class WeatherExtras{
  sunPos(){const g=this.g,hh=Math.min(g.H,700),sun=this.E.sun;return {x:g.W*.22,y:hh*.82-clamp(sun,-6,60)/60*hh*.72,hh}}
  // Live moon position from the calculated azimuth/altitude (south view: east left, west right); preview keeps the painted moon.
  moonPos(){const g=this.g,e=g.env,W=g.W,H=g.H,hh=Math.min(H,700),R=clamp(Math.min(W,H)*.042,16,44);
-  if(!g.paintSky&&fin(e.moonAltitude)&&fin(e.moonAzimuth)){let az=((e.moonAzimuth%360)+360)%360;const x=W*clamp((az-90)/180,.07,.93),top=this.anchors.tiles.length?Math.min(...this.anchors.tiles.map(t=>t.y)):hh*.6,lo=R*1.5,hi=Math.max(lo,top-R*1.3),y=hi-(hi-lo)*clamp(e.moonAltitude/60,0,1);return {x,y,R}}
+  if(!g.paintSky&&fin(e.moonAltitude)&&fin(e.moonAzimuth)){const R2=R*(this.astro?.moonScale()||1);let az=((e.moonAzimuth%360)+360)%360;const x=W*clamp((az-90)/180,.07,.93),top=this.anchors.tiles.length?Math.min(...this.anchors.tiles.map(t=>t.y)):hh*.6,lo=R2*1.5,hi=Math.max(lo,top-R2*1.3),y=hi-(hi-lo)*clamp(e.moonAltitude/60,0,1);return {x,y,R:R2}}
   return {x:W*.8,y:Math.min(H*.13,90),R:Math.min(W,H)*.045}}
  moonLight(){const e=this.g.env;return fin(e.moonFraction)?clamp(e.moonFraction,0,1):.5-.5*Math.cos(TAU*(fin(this.g.D.moon)?this.g.D.moon:0))}
  /* The real lunar artwork in the live sky, behind clouds, fog and precipitation. */
- renderSkyBack(c){const E=this.E;if(!this.enabled||!E.on||!(E.moonVis>0)||!this.moonImg)return;const p=this.moonPos(),ill=this.moonLight(),v=E.moonVis;
+ renderSkyBack(c){const E=this.E;if(!this.enabled||!E.on)return;this.astro.renderBack(c);c.globalAlpha=1;c.globalCompositeOperation='source-over';if(!(E.moonVis>0)||!this.moonImg)return;const p=this.moonPos(),ill=this.moonLight(),v=E.moonVis;
   const q=c.createRadialGradient(p.x,p.y,p.R*.6,p.x,p.y,p.R*4.2);q.addColorStop(0,`rgba(214,228,255,${.22*v*(.3+.7*ill)})`);q.addColorStop(.35,`rgba(170,195,240,${.07*v*(.3+.7*ill)})`);q.addColorStop(1,'rgba(170,195,240,0)');c.fillStyle=q;c.beginPath();c.arc(p.x,p.y,p.R*4.2,0,TAU);c.fill();
   c.save();c.globalAlpha=v;c.drawImage(this.moonImg,p.x-p.R,p.y-p.R,p.R*2,p.R*2);c.restore()}
  /* Corona on fogged glass: rings around the moon and small ones around bright stars, only where the pane is
@@ -254,7 +256,7 @@ export class WeatherExtras{
   if(this.hail.length){const hard=E.hail;for(const p of this.hail){const s=hard?1.6+p.z*3.4:1.1+p.z*2.2,a=hard?.7+p.z*.3:.5+p.z*.4;if(hard){c.strokeStyle=`rgba(225,238,255,${a*.35})`;c.lineWidth=s*.8;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-D.wx*.5*s*5,p.y-s*5);c.stroke()}
    c.fillStyle=hard?`rgba(250,253,255,${a})`:`rgba(236,238,242,${a})`;c.beginPath();c.arc(p.x,p.y,s,0,TAU);c.fill()}}
   for(const t of this.trail){const a=Math.min(1,t.life/t.max)*(.5+.5*Math.sin(this.t*20+t.x));c.fillStyle=`rgba(255,240,205,${a*.8})`;c.fillRect(t.x,t.y,1.3,1.3)}
-  if(this.sleigh)this.drawSleigh(c)}
+  if(this.sleigh)this.drawSleigh(c);c.globalAlpha=1;c.globalCompositeOperation='source-over';this.astro.renderFront(c)}
  drawSleigh(c){const sl=this.sleigh,p=this.sleighPos(sl),s=p.s,d=sl.dir,fade=Math.min(1,sl.t/.6,(sl.dur-sl.t)/.6);c.save();c.globalAlpha=.92*fade;c.translate(p.x,p.y);c.scale(d*s,s);
   const ink='rgba(10,16,30,.95)',rim='rgba(190,205,235,.35)';c.fillStyle=ink;c.strokeStyle=ink;c.lineCap='round';
   // Sleigh body with curled runner, sack and driver (generic, no named character).

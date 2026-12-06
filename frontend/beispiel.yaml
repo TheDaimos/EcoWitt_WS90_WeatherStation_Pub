@@ -253,6 +253,13 @@ weather_effects:
   # Nachtglanz in Tropfen (warm, kühl und farbig). Es werden keine Karteninhalte
   # gespiegelt. false (Standard) = nur Sterne, Mond und Blitz als Lichtquellen.
   distant_lights: false
+  # Himmelsereignisse & Gimmicks (V3.5.0): KEINE YAML-Option. Ein- und
+  # Ausschalten im Menü Zahnrad → Vorschau → „Himmelsereignisse live“
+  # (Standard an) und „Fun-Gimmicks live“ (UFOs, Standard aus). Die Einstellung
+  # wird je Browser gespeichert. Live erscheinen nur Sternschnuppen aktiver
+  # Meteorströme (Kalenderfenster, Dunkelheit, klarer Himmel, Radiant über dem
+  # Horizont, Standort aus HA) und die Mondgröße nach Erdabstand. Finsternisse,
+  # Kometen, Polarlicht und Satelliten gibt es nur in der Vorschau.
 
 # =====================================================================
 # ASTRONOMIE – Sonne, Mond, Quellen und Lunar Halo

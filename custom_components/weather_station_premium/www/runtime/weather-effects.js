@@ -3,6 +3,8 @@
    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
 import {WeatherExtras} from './weather-effects-extras.js?v=3.5.0';
+import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.5.0';
+import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.5.0';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const fin=v=>typeof v==='number'&&Number.isFinite(v);
@@ -97,7 +99,7 @@ export class WeatherGlass{
   this.paintSky=!!this.cfg.paint_sky;this.skyOn=this.cfg.sky!==false;
   this.sky=this.cfg.sky_canvas||canvas.parentElement?.querySelector(':scope>canvas.weather-sky')||null;this.sx=this.sky?.getContext('2d')||null;
   this.mode='off';this.active=false;this.wiped=false;this.last=null;this.pointer=null;
-  this.env={temperature:NaN,dewPoint:NaN,humidity:NaN,rainRate:0,rainFloor:0,windSpeed:0,windDirection:NaN,sunAltitude:NaN,atmosphere:'neutral',moonPhase:moonPhaseNow(),cloud:null,storm:false,aieStates:'',precipType:'',scenario:'',now:NaN,moonImage:'',moonAltitude:NaN,moonAzimuth:NaN,moonFraction:NaN};
+  this.env={temperature:NaN,dewPoint:NaN,humidity:NaN,rainRate:0,rainFloor:0,windSpeed:0,windDirection:NaN,sunAltitude:NaN,atmosphere:'neutral',moonPhase:moonPhaseNow(),cloud:null,storm:false,aieStates:'',precipType:'',scenario:'',now:NaN,moonImage:'',moonAltitude:NaN,moonAzimuth:NaN,moonFraction:NaN,skyPreview:'',latitude:NaN,longitude:NaN};
   this.D={};this.W=0;this.H=0;this.DPR=1;this.CELL=6;this.GW=0;this.GH=0;
   this.fog=new Float32Array(0);this.fogN=new Float32Array(0);this.prot=new Uint8Array(0);this.fogImg=null;
   this.stat=mk(1,1);this.sxs=this.stat.getContext('2d');this.frost=mk(1,1);this.fxs=this.frost.getContext('2d');this.fogc=mk(1,1);this.fgs=this.fogc.getContext('2d');this.fogLow=mk(1,1);this.flx=this.fogLow.getContext('2d');
@@ -372,7 +374,24 @@ export const PREVIEW_PRESETS=[
  ['Hitzeflimmern',{rain:0,wind:6,dir:180,t:33,td:12,sun:55,cloud:5,storm:false}],
  ['Adventsnacht',{rain:0,wind:3,dir:90,t:-3,td:-6,sun:-30,cloud:5,storm:false,scenario:'advent'}]
 ];
-const PRESET_EXTRA={kind:'',states:'',scenario:'',moon:NaN};
+const PRESET_EXTRA={kind:'',states:'',scenario:'',moon:NaN,sky:''};
+/* Sky preview: each astronomical effect / gimmick on its own, with a fitting simulated sky (preview only, never live). */
+const SKY_NIGHT={rain:0,wind:3,dir:270,t:3,td:-3,sun:-28,cloud:0,storm:false,kind:'',states:'',scenario:''};
+const SKY_SCENE=id=>id.startsWith('solar.')?{...SKY_NIGHT,t:20,td:9,sun:38,cloud:5}:id==='greenflash'?{...SKY_NIGHT,t:16,td:6,sun:.5}:id==='nlc'?{...SKY_NIGHT,t:14,td:8,sun:-10}:id==='zodiacal'?{...SKY_NIGHT,sun:-22}:id.startsWith('ufo.')?{...SKY_NIGHT,sun:-20,cloud:20}:SKY_NIGHT;
+const SKY_LABEL=Object.fromEntries([...SKY_PREVIEW_GROUPS.flatMap(g=>g[1]),...METEOR_SHOWERS.map(s=>[s.id,s.name.de])]);
+const fmtDate=iso=>iso?iso.slice(8,10)+'.'+iso.slice(5,7)+'.'+iso.slice(0,4):'';
+const TYPE_DE={P:'Halbschatten',U:'partiell',T:'total',A:'ringförmig',H:'hybrid'};
+function skyStatusText(ms,lat,lon){const s=skyStatus(ms,lat,lon),parts=[];
+ if(s.showers.length)parts.push('Sternschnuppen im typischen Fenster: '+s.showers.map(x=>x.name+(x.radiantAlt===null?' (Standort fehlt)':x.radiantAlt>0?` (Radiant ${Math.round(x.radiantAlt)}° hoch)`:' (Radiant unter dem Horizont)')).join(', '));else parts.push('Heute kein Meteorstrom im typischen Fenster');
+ if(s.nextLunar)parts.push(`nächste Mondfinsternis ${fmtDate(s.nextLunar.date)} (${TYPE_DE[s.nextLunar.type]}, ${s.nextLunar.region}; Max. ${s.nextLunar.maxTD} TT)`);
+ if(s.nextSolar)parts.push(`nächste Sonnenfinsternis ${fmtDate(s.nextSolar.date)} (global ${TYPE_DE[s.nextSolar.globalType]}, ${s.nextSolar.region})`);
+ if(s.comets.length)parts.push('Kometen-Kandidaten dieses Jahr: '+s.comets.join(', '));
+ return parts.join(' · ')+'. Live erscheinen nur Sternschnuppen bei Dunkelheit, klarem Himmel und Radiant über dem Horizont; Finsternisse, Kometen, Polarlicht und Satelliten ohne Kontakt- bzw. Positionsdaten nur als Kalenderhinweis.'}
+const skyMarkup=()=>{const p=readSkyPrefs();return `<div class="wgp-sky" data-wgp-sky><div class="wgp-sky-head"><b>Himmelsereignisse &amp; Gimmicks</b><small>Vorschau: jedes Ereignis einzeln, simuliert und beschleunigt – keine Beobachtung</small></div>
+<div class="wgp-chips" role="group" aria-label="Live-Schalter"><button data-wgp-pref="astro" aria-pressed="${p.astro}">Himmelsereignisse live</button><button data-wgp-pref="fun" aria-pressed="${p.fun}">Fun-Gimmicks live</button><button data-wgp-sky-id="" aria-pressed="true">Vorschau aus</button></div>
+<div class="wgp-sky-group"><span>Sternschnuppen</span><div class="wgp-chips"><select data-wgp-meteor aria-label="Meteorstrom"><option value="">Meteorstrom wählen …</option>${METEOR_SHOWERS.map(s=>`<option value="${s.id}">${s.name.de} (${s.iau})</option>`).join('')}</select></div></div>
+${SKY_PREVIEW_GROUPS.map(([g,items])=>`<div class="wgp-sky-group"><span>${g}</span><div class="wgp-chips">${items.map(([id,l])=>`<button data-wgp-sky-id="${id}" aria-pressed="false">${l}</button>`).join('')}</div></div>`).join('')}
+<p class="wgp-sky-status" data-wgp-sky-status></p></div>`};
 const SLIDERS=[['rain','Regenrate',0,40,.1,'mm/h',1],['wind','Wind',0,120,1,'km/h',0],['dir','Windrichtung',0,359,1,'°',0],['t','Temperatur',-15,35,.1,'°C',1],['td','Taupunkt',-20,30,.1,'°C',1],['sun','Sonnenhöhe',-60,60,1,'°',0],['cloud','Bewölkung',0,100,1,'%',0]];
 /* Simulation-only, simplified mode choice for the visual preview (AIE thresholds for fog/dew; no AIE windows or hysteresis). */
 export function previewMode(s){if(s.kind==='freezing'||s.kind==='hail')return s.rain>.05?'rain':'clear';if(s.kind==='graupel')return s.t<=1?'snow':'rain';const sp=s.t-s.td,rh=humidityFrom(s.t,s.td);if(s.rain>.05)return s.t<=1?'snow':'rain';if(s.t<=0)return 'frost';if(rh>=95&&sp<=1&&s.wind<=5)return 'fog';if(rh>=90&&sp<=2)return 'dew';return 'clear'}
@@ -384,7 +403,8 @@ export const previewCSS=`.wgp{display:grid;gap:12px}.wgp-note{margin:0;color:#c2
 .wgp-tools{position:absolute;right:10px;top:8px;z-index:3;display:flex;gap:6px}.wgp-chips{display:flex;flex-wrap:wrap;gap:6px}.wgp button{font:500 13px/1.1 var(--primary-font-family,system-ui,sans-serif);color:#e6edf3;background:linear-gradient(160deg,#223142,#0f1822);border:1px solid #6b7886;border-radius:9px;padding:0 12px;min-height:36px;cursor:pointer}.wgp button:hover{border-color:#b69a63}.wgp button:focus-visible{outline:2px solid #ddbc7b;outline-offset:2px}.wgp-tools button{background:#0e1826cc;backdrop-filter:blur(4px)}.wgp button[aria-pressed=true]{background:linear-gradient(#3a2f17,#251e0f);border-color:#d4b06a;color:#f4dfae}
 .wgp-sl{display:grid;grid-template-columns:104px minmax(0,1fr) 70px;align-items:center;gap:8px}.wgp-sl label{font-size:12px;color:#aab8c7}.wgp-sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}.wgp-sl input{width:100%;accent-color:#d4b06a}
 .wgp-tags{display:flex;flex-wrap:wrap;gap:5px}.wgp-tags span{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid #24344f;color:#8d9bb2}.wgp-tags span.on{color:#cfe3ff;border-color:#3c6ea8;background:#11243f}.wgp-stats{font:11px/1.4 ui-monospace,monospace;color:#8d9bb2}
-@media(max-width:460px){.wgp-sl{grid-template-columns:88px minmax(0,1fr) 62px}}`;
+@media(max-width:460px){.wgp-sl{grid-template-columns:88px minmax(0,1fr) 62px}}
+.wgp-sky{display:grid;gap:8px;padding-top:10px;border-top:1px solid #a0bee624}.wgp-sky-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.wgp-sky-head b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#e5ca95}.wgp-sky-head small,.wgp-sky-status{font-size:11px;color:#9fb0c4;margin:0}.wgp-sky-group{display:grid;gap:4px}.wgp-sky-group>span{font-size:11px;color:#aab8c7;letter-spacing:.06em}.wgp select{font:500 13px/1.1 var(--primary-font-family,system-ui,sans-serif);color:#e6edf3;background:#0f1822;border:1px solid #6b7886;border-radius:9px;min-height:36px;padding:0 8px;max-width:100%}`;
 const TIER_LABELS={classic:'Classic',living:'Living',livingplus:'Living+'};
 export function previewMarkup(tiers=null,active='living'){const f=(v,d)=>Number(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
  return `<style>${previewCSS}</style><div class="wgp" data-wgp><p class="wgp-note">Simulierte Werte – keine Live-Messung und keine Wetterbestätigung. Die Vorschau nutzt dieselbe Engine wie die Karte; die Live-Effekte bleiben unverändert.</p>
@@ -394,13 +414,15 @@ export function previewMarkup(tiers=null,active='living'){const f=(v,d)=>Number(
 <canvas class="weather-glass" aria-hidden="true"></canvas><span class="wgp-badge">Vorschau · simuliert</span><div class="wgp-tools"><button data-wgp-wipe aria-pressed="false">Wischen</button><button data-wgp-clear>Klar</button></div></div>
 <div class="wgp-chips">${PREVIEW_PRESETS.map((p,i)=>`<button data-wgp-preset="${i}" aria-pressed="${i===0}">${p[0]}</button>`).join('')}</div>
 <div>${SLIDERS.map(([k,l,mn,mx,st,u])=>`<div class="wgp-sl"><label for="wgp-${k}">${l}</label><input type="range" id="wgp-${k}" data-wgp-s="${k}" min="${mn}" max="${mx}" step="${st}"><output data-wgp-o="${k}"></output></div>`).join('')}</div>
-${tiers?`<div class="wgp-chips" data-wgp-tiers role="group" aria-label="Darstellungsstufe der Vorschau">${tiers.map(t=>`<button data-wgp-tier="${t}" aria-pressed="${t===active}">${TIER_LABELS[t]||t}</button>`).join('')}</div>`:''}<div class="wgp-chips"><button data-wgp-storm aria-pressed="false">Gewitter</button><button data-wgp-sleigh>Schlitten</button><button data-wgp-lights aria-pressed="false">Lichter in der Ferne</button><button data-wgp-fps aria-pressed="false">60 fps</button></div><div class="wgp-tags" data-wgp-tags></div><div class="wgp-stats" data-wgp-stats></div></div>`}
+${skyMarkup()}${tiers?`<div class="wgp-chips" data-wgp-tiers role="group" aria-label="Darstellungsstufe der Vorschau">${tiers.map(t=>`<button data-wgp-tier="${t}" aria-pressed="${t===active}">${TIER_LABELS[t]||t}</button>`).join('')}</div>`:''}<div class="wgp-chips"><button data-wgp-storm aria-pressed="false">Gewitter</button><button data-wgp-sleigh>Schlitten</button><button data-wgp-lights aria-pressed="false">Lichter in der Ferne</button><button data-wgp-fps aria-pressed="false">60 fps</button></div><div class="wgp-tags" data-wgp-tags></div><div class="wgp-stats" data-wgp-stats></div></div>`}
 const MODE_LABEL={off:'Aus',clear:'Klar',rain:'Regen',dew:'Kondensation',fog:'Nebel',snow:'Schnee',frost:'Eisblumen'};
 /* live: {t,td,rain,wind,dir,sun} from the card; missing values fall back to a neutral night. */
 export function mountPreview(root,live={},cfg={}){const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];const box=q('[data-wgp]');if(!box)return null;
  const fmt=(v,d)=>fin(v)?Number(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
  const pick=(v,d)=>fin(v)?v:d;
  const fromLive=()=>({rain:pick(live.rain,0),wind:pick(live.wind,4),dir:pick(live.dir,250),t:pick(live.t,6.4),td:Math.min(pick(live.td,pick(live.t,6.4)-2),pick(live.t,6.4)),sun:pick(live.sun,-20),cloud:live.cloud??40,storm:false,...PRESET_EXTRA,states:live.states||''});
+ const skySync=()=>{for(const b of qa('[data-wgp-sky-id]'))b.setAttribute('aria-pressed',String(b.dataset.wgpSkyId===(S.sky||'')));const sel=q('[data-wgp-meteor]');if(sel)sel.value=(S.sky||'').startsWith('meteor.')&&S.sky!=='meteor.fireball'?S.sky:'';const st=q('[data-wgp-sky-status]');if(st)st.textContent=skyStatusText(Date.now(),live.lat,live.lon)};
+ const setSky=id=>{Object.assign(S,id?SKY_SCENE(id):{});S.sky=id;clearPresets();glass.extras?.reset();if(glass.env)glass.env.scenario='';sync();skySync()};
  const S=fromLive();
  const make=tier=>{const C=cfg.tiers?.[tier]||WeatherGlass,g=new C(q('.wgp-stage canvas.weather-glass'),{...cfg,paint_sky:true,sky:true,fps:30,protect_selector:'.wgp-protect',sky_canvas:q('.wgp-stage canvas.weather-sky')});g.previewTier=tier;return g};
  let glass=make(cfg.tier||'living');const api={get glass(){return glass},state:S};
@@ -408,23 +430,25 @@ export function mountPreview(root,live={},cfg={}){const q=s=>root.querySelector(
   const mode=previewMode(S),rh=humidityFrom(S.t,S.td),set=(k,v)=>{const n=q(`[data-wgp-v="${k}"]`);if(n)n.textContent=v};
   set('t',fmt(S.t,1));set('rh',fmt(rh,0)+' %');set('td',fmt(S.td,1)+' °C');set('wind',fmt(S.wind,0)+' km/h');set('rain',fmt(S.rain,1)+' mm/h');set('spread',fmt(S.t-S.td,1)+' K');set('mode',MODE_LABEL[mode]);
   const atmo=S.sun<-6?(S.cloud<30?'stars':'night'):S.sun<0?'twilight':(S.cloud<35?'sunny':'daylight');
-  glass.setMode(mode);glass.update({temperature:S.t,dewPoint:S.td,humidity:rh,rainRate:S.rain,windSpeed:S.wind,windDirection:S.dir,sunAltitude:S.sun,atmosphere:atmo,cloud:S.cloud/100,storm:S.storm,aieStates:S.states||'',precipType:S.kind||'',scenario:S.scenario||'',moonPhase:fin(S.moon)?S.moon:moonPhaseNow()});
+  glass.setMode(mode);glass.update({temperature:S.t,dewPoint:S.td,humidity:rh,rainRate:S.rain,windSpeed:S.wind,windDirection:S.dir,sunAltitude:S.sun,atmosphere:atmo,cloud:S.cloud/100,storm:S.storm,aieStates:S.states||'',precipType:S.kind||'',scenario:S.scenario||'',moonPhase:fin(S.moon)?S.moon:moonPhaseNow(),skyPreview:S.sky||''});
   const D=glass.D||{},tags=[['Regen',D.rain>0],['Schnee',D.snow>0],['Beschlag',D.condens>.25],['Frost',D.freezing],['Nebel',D.fogSky>.2],['Nacht',D.dark>.6],['Sterne',D.stars>.3],['Sturm',S.wind>=62],['Gewitter',S.storm]];const X=glass.extras,XE=X?.E||{};if(X)tags.push(['Glatteis',X.glaze>.05||XE.freezingRain],['Eiszapfen',[...X.icicles.values()].some(l=>l.some(i=>i.len>1))],['Schneedecke',X.snow>.05],['Nassschnee',!!XE.wetSnow],['Bodenfrost',X.frostG>.1||XE.groundFrost],['Hagel',XE.hail],['Graupel',XE.graupel],['Korona',XE.corona],['Halo',XE.halo],['Diamantstaub',XE.diamond],['Strahlen',XE.rays],['Flimmern',XE.shimmer],['Schneemann',!!X.man],['Schlitten',!!X.sleigh]);
-  const tg=q('[data-wgp-tags]');if(tg)tg.innerHTML=tags.map(([n,on])=>`<span class="${on?'on':''}">${n}</span>`).join('');set('state',tags.filter(t=>t[1]).map(t=>t[0]).join(' · ')||'Trocken');
+  const tg=q('[data-wgp-tags]');if(tg)tg.innerHTML=tags.map(([n,on])=>`<span class="${on?'on':''}">${n}</span>`).join('');if(S.sky)tags.push(['Vorschau: '+(SKY_LABEL[S.sky]||S.sky),true]);if((S.sky||'').startsWith('solar.'))tags.push(['Simulation – nie ohne zertifizierten Sonnenfilter in die Sonne schauen',true]);set('state',tags.filter(t=>t[1]).map(t=>t[0]).join(' · ')||'Trocken');
   q('[data-wgp-storm]')?.setAttribute('aria-pressed',String(S.storm));};
  const clearPresets=()=>qa('[data-wgp-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));
- const onInput=e=>{const k=e.target?.dataset?.wgpS;if(!k)return;e.stopPropagation();S[k]=+e.target.value;if(k==='td'&&S.td>S.t)S.t=S.td;clearPresets();sync()};
+ const onInput=e=>{if(e.target?.dataset?.wgpMeteor!==undefined){e.stopPropagation();setSky(e.target.value);return}const k=e.target?.dataset?.wgpS;if(!k)return;e.stopPropagation();S[k]=+e.target.value;if(k==='td'&&S.td>S.t)S.t=S.td;clearPresets();sync()};
  const onClick=e=>{const b=e.target.closest?.('button');if(!b||!box.contains(b))return;const d=b.dataset;
-  if(d.wgpPreset!==undefined){e.stopPropagation();const p=PREVIEW_PRESETS[+d.wgpPreset];Object.assign(S,PRESET_EXTRA,p?.[1]||fromLive());glass.extras?.reset();if(glass.env)glass.env.scenario='';qa('[data-wgp-preset]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sync()}
+  if(d.wgpPreset!==undefined){e.stopPropagation();const p=PREVIEW_PRESETS[+d.wgpPreset];Object.assign(S,PRESET_EXTRA,p?.[1]||fromLive());glass.extras?.reset();if(glass.env)glass.env.scenario='';qa('[data-wgp-preset]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sync();skySync()}
   else if(d.wgpStorm!==undefined){e.stopPropagation();S.storm=!S.storm;sync()}
+  else if(d.wgpSkyId!==undefined){e.stopPropagation();setSky(d.wgpSkyId)}
+  else if(d.wgpPref!==undefined){e.stopPropagation();const p=readSkyPrefs();p[d.wgpPref]=!p[d.wgpPref];writeSkyPrefs(p);b.setAttribute('aria-pressed',String(p[d.wgpPref]));glass.extras?.astro?.setPrefs(p)}
   else if(d.wgpSleigh!==undefined){e.stopPropagation();glass.extras?.launchSleigh();glass.schedule?.()}
   else if(d.wgpLights!==undefined){e.stopPropagation();if(glass.extras){glass.extras.lights=!glass.extras.lights;glass.extras.lightList=null;b.setAttribute('aria-pressed',String(glass.extras.lights));glass.schedule?.()}}
   else if(d.wgpWipe!==undefined){e.stopPropagation();const on=b.getAttribute('aria-pressed')!=='true';glass.setWipe(on);b.setAttribute('aria-pressed',String(glass.active));b.textContent=glass.active?'Stopp':'Wischen'}
   else if(d.wgpClear!==undefined){e.stopPropagation();glass.clearAll()}
   else if(d.wgpFps!==undefined){e.stopPropagation();glass.fps=glass.fps===60?30:60;b.setAttribute('aria-pressed',String(glass.fps===60))}
   else if(d.wgpTier!==undefined){e.stopPropagation();if(d.wgpTier===glass.previewTier)return;const fps=glass.fps;glass.destroy();glass=make(d.wgpTier);glass.fps=fps;qa('[data-wgp-tier]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sky=q('.wgp-stage canvas.weather-sky');if(sky)sky.hidden=d.wgpTier==='classic';const w=q('[data-wgp-wipe]');if(w){w.setAttribute('aria-pressed','false');w.textContent='Wischen'}glass.setMode('off');sync();glass.warm?.(3);glass.schedule?.()}};
- box.addEventListener('input',onInput);box.addEventListener('click',onClick);
+ box.addEventListener('input',onInput);box.addEventListener('change',onInput);box.addEventListener('click',onClick);
  let n=0;const stats=setInterval(()=>{const st=q('[data-wgp-stats]');if(st)st.textContent=glass.drops?`${TIER_LABELS[glass.previewTier]||''} · ${glass.drops.length} Tropfen · ${glass.drops.filter(d=>d.mov).length} laufen · Eis ${glass.fronds?glass.fronds.length+glass.flowers.length:glass.tips.length} · Auflösung ×${fmt(glass.DPR,2)}`:`${TIER_LABELS[glass.previewTier]||''} · Standbild`;if(++n%2===0)glass.tick()},1000);
- sync();glass.warm?.(3);glass.schedule?.();
- api.destroy=()=>{clearInterval(stats);box.removeEventListener('input',onInput);box.removeEventListener('click',onClick);glass.destroy()};return api;
+ sync();skySync();glass.warm?.(3);glass.schedule?.();
+ api.destroy=()=>{clearInterval(stats);box.removeEventListener('input',onInput);box.removeEventListener('change',onInput);box.removeEventListener('click',onClick);glass.destroy()};return api;
 }

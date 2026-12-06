@@ -278,8 +278,46 @@ Mit `T = temperature ?? 6`. `Td = dewPoint ?? dewPointFrom(T,rh) ?? T-4`, höchs
 - **Mond:** Die Karte liefert `moonImage` (Bild der `.moon-cycle-item.is-current`), `moonAltitude`, `moonAzimuth` und `moonFraction` aus `celestial()`. `WeatherExtras.moonPos()` gibt x = W·clamp((Az−90)/180, .07, .93) zurück. y wird linear zwischen 1,5·R unter der Oberkante und 1,3·R über der obersten Kachel abgebildet, Höhe 0..60°. `E.moonVis` ergibt sich aus Höhe (ab −1°), Dunkelheit und Bildladezustand; bei Regen oder Schnee .3. Gezeichnet wird er in `renderSkyBack()` vor Wolken und Nebel. In der Vorschau bleibt der gemalte Mond.
 - **Glas-Korona** `renderCorona()` in `renderFilm`: Ringe (Radius 10·R, Spektralfolge) und Stern-Koronen (14 bzw. Living+ 26 hellste Sterne, Radius 6–18 px) werden auf einen Canvas mit halber Auflösung gezeichnet. Dieser wird mit `destination-in` durch `fogLow` (Beschlagsdichte) maskiert und dann `lighter` aufs Glas gelegt. Damit gibt es Korona nur auf Beschlag, und Wischen entfernt sie automatisch. Die Himmels-Korona im Luftnebel nutzt nur noch `fogSky`.
 
+## 6c. Astronomy Effect Engine und Fun-Gimmicks (V3.5.0)
+
+Grundlage ist ChatGPTs Spezifikation `docs/DUE-DATES-FOR-ASTRONOMY-EFFECT.md` (Branch `docs/astronomy-effects-2027-2036`, übernommen nach develop/v3.5). **LIVE und VORSCHAU sind strikt getrennt.**
+
+- **`frontend/astro-catalog.js`** enthält nur Daten. Exporte:
+  - `METEOR_SHOWERS` (31). Kompakte Zeilen `[IAU, Name, Fensterstart MM-DD, Fensterende, Maximum, Geschwindigkeit km/s, ZHR, RA°, Dec°, Stil]`, daraus `{id:'meteor.XXX', schedule:{calendarWindow,peak}, radiant:{ra,dec,approx:true}, certainty:'annual_approximate'}`. RA/Dec sind von Claude gerundete Näherungen, als solche markiert.
+  - `METEOR_STYLES` mit Farbe, Länge, Breite und Anteilen für warm, grün, blau, Feuerkugel und Nachleuchten.
+  - `LUNAR_ECLIPSES` und `SOLAR_ECLIPSES` (je 23, Maxima in TT). `contacts:null` heißt: live gesperrt.
+  - `SEASONS`, `RARE_EVENTS` (Apophis 2029, Merkurtransit 2032), `COMETS` (Kandidaten mit Fenster und Preset).
+  - `SKY_PREVIEW_GROUPS` als `[[Gruppe, [[id, Label], …]], …]` mit 36 IDs, außerdem `MOON_DEFINITIONS`.
+- **`frontend/weather-astro.js`**:
+  - Rechenfunktionen: `altAz(ra,dec,lat,lon,ms)` (GMST, Stundenwinkel), `moonDistanceKm(ms)` (Meeus, Hauptterme), `inWindowMD` (mit Jahreswechsel) und `showerProfile(s,ms)`, eine Gaußkurve um das Maximum mit Boden .1 im Fenster und 0 außerhalb.
+  - `skyStatus(ms,lat,lon)` liefert die Ströme mit Zustand `active_possible`, `below_horizon` oder `data_missing`, dazu die nächsten Finsternisse, die nächste Jahreszeit, seltene Ereignisse und Kometen.
+  - Prefs: `readSkyPrefs`/`writeSkyPrefs` auf `localStorage['wsp.sky.prefs']` = `{astro:true, fun:false}`.
+  - `class SkyShow` wird in `WeatherExtras` als `this.astro` angelegt. Hooks: `derive` (Vorschau-ID aus `env.skyPreview`), `step` (Prefs alle 5 s neu lesen, Live alle 30 s), `renderBack` (in `renderSkyBack` vor Mond und Wolken: Finsternisse, Komet, Polarlicht, NLC, Zodiakallicht, Planeten), `renderFront` (Ende von `renderSky`: Meteore, Satelliten, UFOs), `busy`/`calm` und `moonScale()` (Faktor über `moonDistanceKm`, wirkt in `moonPos`).
+- **Live-Gate** `updateLive()`. Die Gründe stehen in `live.reason`:
+  - `aus`, wenn der Pref aus ist
+  - `Wetter`, wenn die Erweiterungen aus sind oder Regen, Schnee oder Nebel herrscht
+  - `Standort fehlt`, wenn `env.latitude`/`longitude` fehlt (die Karte liefert `hass.config`)
+  - `nicht dunkel`, wenn die Sonne über −6° steht
+  - `Himmel nicht klar`, wenn `D.stars ≤ .25`
+
+  Sind alle Bedingungen erfüllt, gilt: Rate pro Minute = Σ clamp(ZHR/14, .15, 9) · Profil · sin(Radiantenhöhe) · Dunkelheit · (1 − .55 · Mond oben · Beleuchtung) · Sterne. Meteore starten radial vom Radianten. Die Bildschirmabbildung ist x = W·(.5 + ΔAz/360·1,4) und y = hh·.85 − Höhe/90·hh·1,1.
+- **Vorschau:** Szene `SKY_SCENE(id)` (Nacht klar bzw. Tag für Sonnenereignisse), `env.skyPreview=id`. Meteorrate 26/min, Feuerkugel 5/min. Die Live-Karte behält `skyPreview=''`.
+- **Zeichnungen:**
+  - Mondfinsternis: Erdschatten-Scheibe mit Kernschatten 2,7·R und Halbschatten 4,6·R. Blutmond in #471B19/#A74C31/#D88B52 mit hellerem Rand, 28-s-Schleife.
+  - Sonnenfinsternis: 30-s-Schleife. Bei total abdunkeln, Horizontglühen, Koronastrahlen, rosa Protuberanzen und Baily's Beads. Bei ringförmig ist der Mondradius .93·Sonne.
+  - Merkurtransit: vergrößerte Sonne rechts oben mit Beschriftung.
+  - Komet: gecachtes Sprite je Stil (Koma, Staub- und Ionenschweif, Gegenschweif, Ausbruch).
+  - Polarlicht: Vorhänge aus vertikalen Strahlen mit Flackern. Alpha .15–.28 (vorher zu blass), Variante Mitteleuropa rot-violett.
+  - NLC: gecachte Textur aus gewellten, an den Enden ausgeblendeten Fasern in Bündeln, vertikal maskiert, mit Dämmerungsband darunter.
+  - Zodiakallicht: 28 gestapelte Radialglühen entlang einer schrägen Achse, weich ohne harte Kanten.
+  - Grüner Blitz: Sonne links an einem Horizont auf hh·.5, sonst verdecken ihn die Kacheln.
+  - ISS: heller Punkt mit Ein- und Ausblenden. Starlink: eine Kette.
+- **UFOs** `spawnUfo(kind)`, `drawUfo`. Varianten silver (blauer Strahl), dark (blaue Balken, magenta Ring, gelber Kern), amber (orange Unterlichter) und duo (zwei blau leuchtende mit Flares) nach den Referenzbildern. Flugprofil 13 s: einfliegen, mit Lichtkegel schweben, dann wegzischen. Größe clamp(W/1000, .7, 1.3). Live nur mit `prefs.fun`, nachts alle 1200–2700 s, tags 2700–5400 s, nie bei reduzierter Bewegung.
+- **Menü** `skyMarkup()` in `weather-effects.js`: Schalter `data-wgp-pref="astro|fun"`, Knöpfe `data-wgp-sky-id` (einer mit leerer ID = aus), Auswahl `data-wgp-meteor` und `data-wgp-sky-status`. Der Statuszustand `[data-wgp-v=state]` trägt bei `solar.*` den Sonnenfilter-Hinweis.
+- **Demo:** `build-demo.py` bettet `astro-catalog.js` und `weather-astro.js` vor `weather-effects.js` ein.
+
 ## 7. Tests
-- `frontend/tests/test-v350-effects.py --browser chromium|webkit --out DIR` (85 Prüfungen): Advent- und Schlittenkalender, Konfigurationsschalter, Classic ohne Erweiterungen, je Living und Living+: Anker aus der Karte, AIE-Zustände im env, Schneedecke wächst und schmilzt zu Wasser, keine Eiszapfen ohne Wasser, Eiszapfen aus wiedergefrierendem Wasser (tiefer = länger) und Schmelze, Glatteis nur bei gefrierendem Regen samt Kratzspänen, Bodenfrost, Hagel und Graupel nur mit AIE-Zustand, Korona, Nachtglanz, Stufengrenzen für Living+, Himmels-Canvas unter dem Glas, Platz und Sturz des Schneemanns, Schlitten nur im Advent, sichtbare Pixel per Screenshot, Rechenzeit pro Bild, alle 15 neuen Vorschau-Szenen, Schlitten- und Lichter-Schalter, kein Überlauf, keine JS-Fehler.
+- `frontend/tests/test-v350-effects.py --browser chromium|webkit --out DIR` (109 Prüfungen): Advent- und Schlittenkalender, Konfigurationsschalter, Classic ohne Erweiterungen, je Living und Living+: Anker aus der Karte, AIE-Zustände im env, Schneedecke wächst und schmilzt zu Wasser, keine Eiszapfen ohne Wasser, Eiszapfen aus wiedergefrierendem Wasser (tiefer = länger) und Schmelze, Glatteis nur bei gefrierendem Regen samt Kratzspänen, Bodenfrost, Hagel und Graupel nur mit AIE-Zustand, Korona, Nachtglanz, Stufengrenzen für Living+, Himmels-Canvas unter dem Glas, Platz und Sturz des Schneemanns, Schlitten nur im Advent, sichtbare Pixel per Screenshot, Rechenzeit pro Bild, alle 15 neuen Vorschau-Szenen, Schlitten- und Lichter-Schalter. Astronomie: Katalogzahlen (31/23/23), Stromprofil inklusive Jahreswechsel (QUA), skyStatus, Mondabstand, Live-Gate (dunkel und klar, Tag, Wetter, Pref aus, ohne Standort), UFO nur mit Fun-Pref, alle 36 Vorschau-IDs, Meteor-Auswahl (31), Sonnenfilter-Hinweis, Vorschau getrennt von Live, Pref-Schalter persistent. Kein Überlauf, keine JS-Fehler.
 - Die Pipeline `tools/test-v350.py` prüft die Preservation byte-genau gegen `cf52186`: Die Karte darf sich nur um die Versionsmarker und die dokumentierten Effekt-Verdrahtungen ändern, Classic gar nicht.
 - `frontend/tests/test-v230.py --browser chromium|webkit --out DIR` macht 30 Prüfungen: Menü mit 4 Optionen und Persistenz, Auto inklusive simulierter Abstufung (`_autoPerf` zweimal schlecht), Living+-Frostwachstum (frostLen, rime, flowers) und **sichtbare Pixel per Screenshot-Vergleich**, Eisgedächtnis (fog bei −2,4 °C und clear bei −1 °C halten ≥95 % des Eises), Tauen zu Perlen, Eisgedächtnis im Living-Kern, weiches Auslaufen des Regens, Classic-Physikregel und Überblendung, Vorschau-Stufen und Szenen, Wischen in Living+ (dry markiert), Animationsschleife, kein Überlauf bei 360–1440 px, keine JS-Fehler.
 - **Falle:** Headless WebKit liefert beim `getImageData` des Wetterglases nur Nullen. Pixel deshalb immer per Screenshot prüfen (mit und ohne `visibility:hidden` am Canvas).
