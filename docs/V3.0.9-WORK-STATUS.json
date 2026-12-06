@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "7/13 categories processed",
+    "B": "8/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "pending: final installed V309/DRA delivery after B/C"
@@ -3927,9 +3927,9 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "1d5395b00c4cb820d7fbf95a676fe8d510346dabb9db3d7599bc66682dc0e110",
-      "asset_id": null,
+      "asset_id": "aie-v309-storm_01",
       "pixel_sha256": "a27174aafd5d5f71704cf7eb64a8a3fd04a165947daa60c21b2853cc778009cd",
       "original_dimensions": [
         1254,
@@ -3943,7 +3943,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/storm/storm_01.png",
+      "provided_retina_sha256": "4d9df5e8bdb757abd05162d997044db732b57d5e723cdd8949b9545b4b726d7a",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "7dba864ba165d221402abd5654616e95078dfc7cba5522c785210a5a1bb5c293",
+      "original_alpha_changes": 5392,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "43d05a5e1c447080ba9587d72de22d367baaab300e974aa89ba43e3afc129bc1",
+      "runtime_bytes": 505642,
+      "changed_alpha_pixels_at_1024": 3561,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_36-2.png",
@@ -3953,9 +3969,9 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "858fa451e6dd5699a1fdcfe2dca529b37c8cb72da57f663533f2995646ebe614",
-      "asset_id": null,
+      "asset_id": "aie-v309-storm_02",
       "pixel_sha256": "c1b8261fe36ca3103925a09a3970f1efa1017cd9095b232f09366c8d1edd0e04",
       "original_dimensions": [
         1254,
@@ -3969,7 +3985,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/storm/storm_02.png",
+      "provided_retina_sha256": "4a492d8f3ab9a37703fce380456647f32335de685f78628d5a02436be46a6f91",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "184bba85e75ceab25ca730bc44bae55fe0e1c95b93fb60bee6832c47cc2258a7",
+      "original_alpha_changes": 2436,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "b8fab3cc19529218fea8f9d07b05d145733190fb6f2a70ac5b6a1331014cd833",
+      "runtime_bytes": 509560,
+      "changed_alpha_pixels_at_1024": 1662,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_37-3.webp",
@@ -3979,9 +4011,9 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "a510d1bd021e8f6f98e9f55ebcac89c342f34ea232b3f2540f6541e7c1eefc84",
-      "asset_id": null,
+      "asset_id": "aie-v309-storm_03",
       "pixel_sha256": "3c3327ad27efa462b88ac5590351a4e81bcf400ae4860258d6b4bc18fcc4e065",
       "original_dimensions": [
         1254,
@@ -3995,7 +4027,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/storm/storm_03.webp",
+      "provided_retina_sha256": "1919ba46e30b229af678ca5bb9439d7769193fcc93ac8a2b4673b2244270f6b3",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "710377d28ff6fac97d9f75672435e55fe25e6cbf26b6731e53e0e4e9c87cb92e",
+      "original_alpha_changes": 11,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "2a845e8408cbabacee73b75c6c0bcd135b07f119d79af02b37e5291ca95d40b4",
+      "runtime_bytes": 488954,
+      "changed_alpha_pixels_at_1024": 8,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_40-4.webp",
@@ -4005,9 +4053,9 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "b4ee5531a48f5aa44af3cf94e8982943ccf2c5948f2ce4d031a70d539fa8aaf7",
-      "asset_id": null,
+      "asset_id": "aie-v309-storm_04",
       "pixel_sha256": "e158e8a20a1290191b9c05b342d3eb5b68dfc76b9ee8f67318bf778c247ff25c",
       "original_dimensions": [
         1254,
@@ -4021,7 +4069,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/storm/storm_04.webp",
+      "provided_retina_sha256": "595bc64129635398b5224c8711a7d5d0e49007f7ba62dfdf8b940ed8420c332f",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "1123c975e58f73db91027041f3644746dee157e81f3389e8a8e427944f7c40d6",
+      "original_alpha_changes": 35,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "812e86f05767d7a3a4e495ce8d4eaddd85e4b89d50125772e5f2482699591491",
+      "runtime_bytes": 545594,
+      "changed_alpha_pixels_at_1024": 28,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_34-1.webp",
@@ -4526,6 +4590,10 @@
     "heavy_rain_04",
     "heavy_rain_05",
     "heavy_rain_06",
+    "storm_01",
+    "storm_02",
+    "storm_03",
+    "storm_04",
     "stormy_01",
     "stormy_02",
     "stormy_03",
@@ -4574,6 +4642,10 @@
     "aie-v309-clear_day_06",
     "aie-v309-clear_day_07",
     "aie-v309-clear_day_08",
+    "aie-v309-storm_01",
+    "aie-v309-storm_02",
+    "aie-v309-storm_03",
+    "aie-v309-storm_04",
     "aie-v309-stormy_01",
     "aie-v309-stormy_02",
     "aie-v309-stormy_03",
@@ -4707,7 +4779,21 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "storm": {
+      "complete": true,
+      "ids": [
+        "storm_01",
+        "storm_02",
+        "storm_03",
+        "storm_04"
+      ],
+      "unique_candidates": 4,
+      "new_active": 4,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "505face432683a762ea58b52f316bdcfdca7655e"
+  "last_verified_commit_before_checkpoint": "8571da42de753caccf886ec175e425474a7d9986"
 }
