@@ -167,5 +167,23 @@
   "no_variant_design_changes": true,
   "public_directories_identical": true,
   "readme_original_bytes_preserved": true,
-  "no_new_version_or_delivery_rebuild": true
+  "no_new_version_or_delivery_rebuild": true,
+  "DEV_branding_commit": "f8bc59fdc8caa090a221a138676cfe6468f19bd4",
+  "FINAL_branding_commit": "7fa46e220136053da558b9502c586eae566ad309",
+  "public_git_blob_lists_identical": true,
+  "FINAL_changed_files": [
+    "README.md",
+    "docs/assets/branding/contact-light-dark.png",
+    "docs/assets/branding/emblem-1024.png",
+    "docs/assets/branding/emblem-128.png",
+    "docs/assets/branding/emblem-2048.png",
+    "docs/assets/branding/emblem-256.png",
+    "docs/assets/branding/emblem-32.png",
+    "docs/assets/branding/emblem-512.png",
+    "docs/assets/branding/emblem-64.png",
+    "docs/assets/branding/originals/01_hauptemblem.png",
+    "docs/assets/branding/originals/01_hauptemblem_1024.webp",
+    "docs/assets/branding/originals/01_hauptemblem_2048.png"
+  ],
+  "selected_master_embedded_metadata": []
 }

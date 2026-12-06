@@ -62,5 +62,12 @@
         "centered_no_overflow": true
       }
     ]
+  },
+  "remote_sync": {
+    "DEV_implementation": "f8bc59fdc8caa090a221a138676cfe6468f19bd4",
+    "FINAL": "7fa46e220136053da558b9502c586eae566ad309",
+    "both_remote_HEADs_fetched_and_equal": true,
+    "public_git_blob_lists_identical": true,
+    "FINAL_only_public_graphics_and_README": true
   }
 }
