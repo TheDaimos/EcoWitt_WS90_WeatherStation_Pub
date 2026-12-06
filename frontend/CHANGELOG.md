@@ -1,3 +1,8 @@
+# V3.0.17 DEV · FINAL quality gate
+
+- Ausschließlich Kompatibilitätskorrektur für die Kopierfunktionen im Über-Dialog: WebKit Bug 218086, restriktive CSP verhindert eingebettete Skripte und externe Verbindungen, sandbox ermöglicht vertrauenswürdige Host-Listener. Chromium und WebKit je 162 Prüfungen am isolierten V3.0.16-Gegenversuch erfolgreich. Vollständige versionierte QA steht separat aus.
+- Freigegebener V3.0.16-Kopfbereich, alle Grafiken, Sensorlogik, native Integration und übrige Oberfläche unverändert; Kartenquelltext nur Versions-/Cache-Marker angepasst. Kein FINAL veröffentlicht.
+
 # V3.0.16 DEV
 
 - Kompakte Wortmarke WEATHER STATION, transparentes Emblem nach freigegebener Vorlage statt Wolke, dezente seitliche Goldakzente. Editionsbezeichnung in feiner serifenloser Bronze-Schrift (#d0ba89, 400), weiterhin abhängig von gewählter Ansicht. Keine zusätzliche Kopfzeile. Diagnoseanzeigen und Originalgrafiken rechts bleiben unverändert.
