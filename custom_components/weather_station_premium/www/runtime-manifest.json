@@ -14,12 +14,12 @@
       "bytes": 4208
     },
     "about.js": {
-      "sha256": "a5c4a9ea6347ee6b9ebcb1d10f543012586a449d7889b989c55906aac03ce729",
-      "bytes": 35584
+      "sha256": "4f4a8eaf3f76928ee93cbcdf6221c7a19ab9486b7a25a7d32895c76f891bb121",
+      "bytes": 25333
     },
     "aie.js": {
-      "sha256": "9626cdde7b5db2312f3d2bed51b524d69c0f72db1fb4e769918f81ca0b375c6c",
-      "bytes": 55652
+      "sha256": "e17aef75cd955525ac40e9eff53a3a55d72a6b55153b43fb69e064b8e0631eb3",
+      "bytes": 55780
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
