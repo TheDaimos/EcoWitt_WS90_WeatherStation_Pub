@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {SOURCE_SPECS} from '../configuration-model.js';
+import {sensorStatus} from '../sensor-ui.js';
+import {roleVisible,visibilityControl} from '../sensor-visibility.js';
+const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+const sources=Object.fromEntries(Object.keys(SOURCE_SPECS).map(k=>[k,{mode:'disabled',entity:''}]));
+const config={schema:1,sources,helpers:{},parameters:{},lightning:{enabled:false,radius_km:10,timeout_minutes:30}};
+const states={'sensor.wetterstation_konfiguration':{state:'1',attributes:{config,backend:'native'}}};
+const c={_yamlConfig:{storage_key:'test',entities:{}},_config:{entities:{}},_rawHass:{user:{id:'test'},states},_hass:{user:{id:'test'}}};
+for(const k of Object.keys(sources)){const s=sensorStatus(c,k,config);assert.equal(s.kind,'unassigned',k);assert.equal(s.warn,true,k);}
+assert.equal(roleVisible(c,'wind_speed'),false);assert.match(visibilityControl(c,'wind_speed',x=>x+'.webp',config),/aria-disabled="true"/);assert.match(visibilityControl(c,'wind_speed',x=>x+'.webp',config),/sensor-eye-closed\.png/);
+sources.wind_speed={mode:'entity',entity:'sensor.wind'};states['sensor.wind']={state:'unavailable',attributes:{unit_of_measurement:'m/s'}};assert.equal(sensorStatus(c,'wind_speed',config).kind,'warning');assert.equal(roleVisible(c,'wind_speed'),true);
+states['sensor.wind'].state='2';assert.equal(sensorStatus(c,'wind_speed',config).warn,false);assert.equal(roleVisible(c,'wind_speed'),true);
+sources.wind_speed.mode='disabled';assert.equal(sensorStatus(c,'wind_speed',config).warn,false);assert.equal(roleVisible(c,'wind_speed'),false);
+sources.wind_speed.mode='entity';assert.equal(roleVisible(c,'wind_speed'),true);
+sources.dew_point={mode:'calculated',entity:''};assert.equal(sensorStatus(c,'dew_point',config).warn,true);assert.equal(roleVisible(c,'dew_point'),true);
+sources.temperature={mode:'entity',entity:'sensor.t'};sources.humidity={mode:'entity',entity:'sensor.rh'};states['sensor.t']={state:'4',attributes:{unit_of_measurement:'°C'}};states['sensor.rh']={state:'90',attributes:{unit_of_measurement:'%'}};assert.equal(sensorStatus(c,'dew_point',config).kind,'computed');assert.equal(roleVisible(c,'dew_point'),true);
+sources.rain={mode:'entity',entity:'sensor.rain'};assert.equal(sensorStatus(c,'rain_total',config).kind,'computed');assert.equal(roleVisible(c,'rain_total'),true);
+states['sensor.wetterstation_konfiguration'].attributes.config={};c._yamlConfig.entities.wind_speed='sensor.wind';assert.equal(roleVisible(c,'wind_speed'),true);assert.equal(roleVisible(c,'wind_direction'),false);
+console.log('PASS actual ESM modules:',Object.keys(sources).length,'roles + assigned/disabled/transient/calculated/native rain/bootstrap');

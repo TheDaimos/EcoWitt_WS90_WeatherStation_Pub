@@ -1,0 +1,38 @@
+{
+  "version": "3.0.10 DEV",
+  "runtime_commit": "9940f675d8565d028aca25e19887a847391e9baa",
+  "previous_runtime": "aa585d644104cfe1d2a4cf7ef563ce879b40ffc7",
+  "delivery": "manual direct build from verified V309 archive; downloadable in operator chat, not a GitHub Actions artifact",
+  "managed_files": 254,
+  "unchanged_managed_files": 243,
+  "changed_managed_files": 11,
+  "changed_blobs_verified_against_remote": true,
+  "managed_bytes": 55617491,
+  "archive_entries": 263,
+  "runtime_manifest_records_verified": 225,
+  "artifacts": {
+    "Weather-Station-Premium-V3.0.10-DEV.zip": {
+      "bytes": 55031600,
+      "sha256": "e6f3a1b9fec40f3445aa95b97a836eb8f924abbbcee6d4cb3c0167d40fde08ee"
+    },
+    "Weather-Station-Premium-V3.0.10-DEV-Demo.html": {
+      "bytes": 73331726,
+      "sha256": "a9b3894955be4a4399d860a4cd807bb1738cfc56a9db8e2abfc2a7b7e04eb4b6"
+    }
+  },
+  "tests": {
+    "actual_esm": 33,
+    "syntax_modules": 6,
+    "chromium_fixture": 14,
+    "full_standalone_syntax": true,
+    "zip_integrity": true
+  },
+  "not_executed": [
+    "fresh WebKit",
+    "complete regression",
+    "full standalone browser navigation (environment policy)",
+    "new original DRA end-to-end",
+    "real HA or device"
+  ],
+  "ci": "V309 workflow historical; not executed"
+}
