@@ -27,6 +27,11 @@ def check_dashboard_tips(page,frame,width,shot=None):
  from playwright.sync_api import expect
  tips=frame.locator('#dashboard-tips')
  assert tips.count()==1 and tips.get_attribute('open') is None
+ # Confirm the CSP prevents execution of inline scripts and event attributes;
+ # the existing trusted parent callbacks must still receive real user taps.
+ assert frame.locator('meta[http-equiv="Content-Security-Policy"]').count()==1
+ assert "script-src 'none'" in frame.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute('content')
+ assert frame.locator('html').evaluate("""el=>{const d=el.ownerDocument,w=d.defaultView,s=d.createElement('script'),b=d.createElement('button');w.__wspCspProbe=0;s.textContent='window.__wspCspProbe=1';d.head.append(s);b.setAttribute('onclick','window.__wspCspProbe=2');d.body.append(b);b.click();s.remove();b.remove();return w.__wspCspProbe===0}""")
  tips.locator('summary').tap()
  assert tips.get_attribute('open') is not None
  assert frame.locator('html').evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')
