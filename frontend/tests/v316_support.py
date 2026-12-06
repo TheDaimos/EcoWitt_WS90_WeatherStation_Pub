@@ -47,8 +47,17 @@ def check_dashboard_tips(page,frame,width,shot=None):
  page.evaluate("""()=>{window.__wspClip=[];window.__wspOldClip=Object.getOwnPropertyDescriptor(navigator,'clipboard');Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__wspClip.push(t)}}})}""")
  try:
   for i,k in enumerate(ids):
-   tips.locator('[data-wsp-copy='+k+']').tap()
-   expect(tips.locator('#wsp-copy-status-'+k)).to_have_text('Kopiert ✓')
+   button=tips.locator('[data-wsp-copy='+k+']')
+   button.evaluate("""b=>{const d=b.ownerDocument,w=d.defaultView;w.__wspEvents=[];for(const type of ['pointerdown','pointerup','touchstart','touchend','touchcancel','click','focusin'])d.addEventListener(type,e=>{if(w.__wspEvents.length<100)w.__wspEvents.push({type,target:e.target?.outerHTML?.slice(0,200),trusted:e.isTrusted,defaultPrevented:e.defaultPrevented,x:e.clientX,y:e.clientY})},true)}""")
+   button.tap()
+   try:
+    expect(tips.locator('#wsp-copy-status-'+k)).to_have_text('Kopiert ✓')
+   except Exception:
+    print('COPY FAILURE',width,k,flush=True)
+    print('IFRAME TRACE',button.evaluate("""b=>{const d=b.ownerDocument,w=d.defaultView,r=b.getBoundingClientRect();return {events:w.__wspEvents,rect:r.toJSON(),hit:d.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML?.slice(0,500),viewport:[w.innerWidth,w.innerHeight],scroll:[w.scrollX,w.scrollY],active:d.activeElement?.outerHTML?.slice(0,200),ready:d.readyState,status:d.querySelector('#wsp-copy-status-'+b.dataset.wspCopy)?.textContent}}"""),flush=True)
+    print('HOST TRACE',page.evaluate("""()=>{const f=demoCard.shadowRoot.querySelector('[data-wsp-project-hub]');return {frame:f.getBoundingClientRect().toJSON(),dialog:demoCard.shadowRoot.querySelector('.menu').getBoundingClientRect().toJSON(),clipboard:window.__wspClip,viewport:[innerWidth,innerHeight],frameDoc:f.contentDocument?.readyState}}"""),flush=True)
+    page.screenshot(path=str(R/'deliveries/V3.0.16/qa/clipboard-failure.png'))
+    raise
    assert page.evaluate('window.__wspClip')==[vals[j] for j in ids[:i+1]]
   # Force the unavailable/denied API path. Verify the actual fallback text
   # and positive/negative result feedback; the OS clipboard is not touched.
