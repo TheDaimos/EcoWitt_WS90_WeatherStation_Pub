@@ -2,7 +2,7 @@
 
 **Zweck:** Diese Referenz ist für eine künftige Claude-Instanz ohne Erinnerung an die bisherigen Sitzungen gedacht. Mit ihr soll sich das Wetterglas verstehen, warten, reparieren oder von Grund auf nachbauen lassen. Sie hält fest, welche Entscheidungen getroffen wurden, warum, und mit welchen Konstanten. Die nutzerseitige Beschreibung steht in [WETTEREFFEKTE.md](WETTEREFFEKTE.md).
 
-Stand: V2.3.0 DEV, Commit-Basis `be02584` (Runtime), Branch `feature/v1.3-premium-redesign`, Repo `TheDaimos/EcoWitt_WS90_WeatherStation_Pub`. Wenn der Code und diese Referenz voneinander abweichen, gilt der Code. Danach diese Datei aktualisieren.
+Stand: V3.5.0 DEV, Branch `develop/v3.5`, Repo `TheDaimos/EcoWitt_WS90_WeatherStation_Pub` (Entwicklung; das FINAL-Repo `TheDaimos/EcoWitt_WS90_WeatherStation` wird von Claude nie beschrieben). Die 3.0-Reihe ist eingefroren in `frozen/v3.0` (= cf52186, entspricht FINAL v3.0.17). Seit V3.0 ist die Karte eine native HA-Integration (`custom_components/weather_station_premium`); die Runtime unter `www/runtime/` ist eine byte-gleiche Kopie von `frontend/` mit Hashes in `www/runtime-manifest.json`. Wenn der Code und diese Referenz voneinander abweichen, gilt der Code. Danach diese Datei aktualisieren.
 
 ---
 
@@ -27,16 +27,18 @@ Stand: V2.3.0 DEV, Commit-Basis `be02584` (Runtime), Branch `feature/v1.3-premiu
 | Datei | Rolle | Ändern? |
 |---|---|---|
 | `frontend/weather-effects.js` | **Living-Kern** (`WeatherGlass`), gemeinsame Physik, Himmel, Wischen, Vorschau (`PREVIEW_PRESETS`, `previewMarkup`, `mountPreview`), Hilfsfunktionen `weatherMode`, `atmosphereMode`, `dewPointFrom`, `humidityFrom`, `moonPhaseNow` | ja (Hash in `tests/test-preserved-assets.py` nachziehen) |
-| `frontend/weather-effects-plus.js` | **Living+** (`WeatherGlassPlus extends WeatherGlass`) | ja |
+| `frontend/weather-effects-plus.js` | **Living+** (`WeatherGlassPlus extends WeatherGlass`, `get plusQuality(){return true}`) | ja |
+| `frontend/weather-effects-extras.js` | **V3.5.0-Erweiterungen** (`WeatherExtras`, `seasonOf`, `adventStart`, Anker-Selektoren), vom Kern instanziiert | ja |
 | `frontend/weather-effects-classic.js` | Classic-Renderer (`LegacyWeatherGlass`), statisch | **nein**, normalisierter Hash ist gesperrt |
 | `frontend/weather-station-premium.js` | Kartenintegration: `ClassicWeatherGlass`-Adapter, Stufenwahl, Auto-Tier, `_updateEffects`, `_effectEnv`, Vorschau-Anbindung | nur die Effekt-Teile |
 | `frontend/station-controls.js` | `WeatherCoverage` (ovale SVG-Masken, räumliche Modi), Diagnose-Label des Renderers | Masken stammen von ChatGPT und bleiben unangetastet |
 | `frontend/aie.js` | Menü „Wetterdarstellung“ (`ENGINE_TEXT`, `weatherEngineContent`), `aieEffect()` liefert den Modus | Menütexte ja, AIE-Logik nein |
 | `frontend/build-demo.py` | Standalone-Demo: Module werden inline eingebettet (`mods[...]`), `import`-Zeilen entfernt | neue Module dort eintragen |
-| `frontend/tests/test-v230.py` | Prüfungen für Effekte und Stufen (Chromium und WebKit) | erweitern |
-| `tools/test-v230.py` | CI-Pipeline, baut `deliveries/V2.3.0` | pro Version kopieren |
+| `frontend/tests/test-v350-effects.py` | 85 Prüfungen der V3.5.0-Effekte (Chromium und WebKit) | erweitern |
+| `tools/test-v350.py` | CI-Pipeline (HA-Kern, Browser, DRA, Demo, Preservation), baut `deliveries/V3.5.0` | pro Version kopieren |
+| `custom_components/weather_station_premium/www/runtime/*` | installierte Kopie, muss byte-gleich zu `frontend/` sein | nach jeder Änderung synchronisieren und Manifest-Hashes neu setzen |
 
-Alle Imports haben einen Cache-Buster `?v=2.3.0`. Bei einer neuen Version **überall** gemeinsam anheben (`VERSION` in `weather-station-premium.js`, alle `?v=`, `demo.html`, `beispiel.yaml`-Kopf, README). `test-v222-modules.py` prüft das.
+Alle Effekt-Imports haben einen Cache-Buster `?v=3.5.0` (bis V3.0.17 importierte Living+ den Kern versehentlich mit `?v=2.3.0`, die Karte mit `?v=2.4.0`; dadurch lief der Kern doppelt – in V3.5.0 vereinheitlicht). Bei einer neuen Version **überall** gemeinsam anheben (`VERSION` in `weather-station-premium.js`, alle `?v=`, `demo.html`, `beispiel.yaml`-Kopf, README). `test-v222-modules.py` prüft das.
 
 ---
 
@@ -234,7 +236,39 @@ Mit `T = temperature ?? 6`. `Td = dewPoint ?? dewPointFrom(T,rh) ?? T-4`, höchs
 
 ---
 
+## 6a. V3.5.0-Erweiterungen (`weather-effects-extras.js`)
+
+**Einhängepunkte im Kern** (sonst unveränderte Physik): Der Konstruktor legt `this.extras=new WeatherExtras(this)` vor `derive()/resize()` an. Aufrufe: `derive()` → `extras.derive()`, `resize()` → `extras.resize()`, Ende `stepGlass` → `extras.stepGlass(dt)`, Ende `stepSky` → `extras.stepSky(dt)`. In `render()` gilt die Reihenfolge `renderBehind` (Welt hinter dem Glas, also **vor** Beschlag, damit der Beschlag sie überdeckt), danach Beschlag, Mikrotropfen und Eis, dann `renderFilm` (Glatteis unter den Tropfen), dann Tropfen und Flocken, dann `renderGlass` (Einschläge, Späne, Nachtglanz) und zuletzt die Linsenreflexe. `renderSky` → `extras.renderSky(c)` vor der Vorschau-Abdunklung, danach `extras.postSky(c)` (Hitzeflimmern). Außerdem `busy()` ∨ `extras.busy()`, `erase()` → `extras.erase(a,b,R)`, `clearAll()` → `extras.clear(force)`. Ruhige Szenen (`extras.calm()`) laufen mit 15 fps.
+
+**Neue env-Schlüssel:** `aieStates` (kommagetrennt: AIE-Hauptzustand plus `nebenzustaende`, von `_effectEnv()` der Karte), `precipType` (nur Vorschau: `freezing|hail|graupel`), `scenario` (nur Vorschau, siehe `seed()`), `now` (ms; Tests und Vorschau, sonst `Date.now()`). Konfiguration: `extended_effects` (false schaltet alles aus), `seasonal` (Schneemann und Schlitten), `distant_lights`.
+
+**Anker:** Es gibt keine Markup-Änderung an der Karte. Gelesen wird innerhalb von `canvas.parentElement` (live `.shell`, in der Vorschau die Bühne): Kacheln über `section.panel,.wgp-row`, Wettersymbole über `.aie-primary img,.aie-secondary img,.wsp-preview-icon`. Die Rechtecke werden in Canvas-Koordinaten umgerechnet und alle 1,5 s erneuert. Die Eiszapfen hängen an einem stabilen Schlüssel aus Typ und Index (`t3`, `i1`); ihre Plätze sind Bruchteile der Kantenbreite, sodass sie bei Größenänderungen erhalten bleiben.
+
+**Zustände (0..1) und Raten (pro s, live):**
+- `snow` wächst mit `.0035·min(3,D.snow)` bei T ≤ 1 (über 0 °C nur ×.55). Schmelze bei T > .5 mit `.0022·(T-.3)` (×1,6 bei Regen), bei Sonne unter 0 °C ganz leicht. Geschmolzener Schnee wird zu `wet` (×1,1). Regen über 0 °C erhöht `wet`, Trockenheit über 0 °C senkt es.
+- **Eiszapfen** wachsen nur bei T ≤ .3 **und** (`wet` > .02 ∨ Sonnenschmelze von Schnee bei −6..0,5 °C ∨ gefrierender Regen). Das Wachstum ist `(.09 live | .55 Vorschau)·Quelle` px/s und wird zum Maximum hin langsamer. Das Maximum ist `(8+38·big^1.6)·(.55+.9·y/H)`, tiefere Kacheln bekommen also längere Zapfen. Bei Symbolen sind es 4–16 px und je 3 Stück, an Kacheln etwa 1 pro 30 px. Schmelze ab 1,5 °C mit `.12·(T-1.2)` px/s und Tropfen über `g.addDrop`. Gezeichnet werden sie als verjüngtes Polygon mit Ringwülsten, horizontalem Verlauf (Ränder deckend, Mitte klar), Glanzlinie und Spitzentropfen bei Nässe.
+- **Hauben** haben eine Höhe von `(Symbol 5 | Kachel 9, Living+ 11)·min(1,1.25·snow)` mit gerundeten Enden. Bei Verwehung ist `drift=clamp(D.wx·2.2)·…` und das Höhenprofil `·(1+drift·(u-.5)·1.5)`, an der windabgewandten Kante entsteht eine Wechte. Nassschnee ist grauer und hat Tropfen an der Unterkante. Living+ hat zusätzlich abrutschende Klumpen (`slideChunk`).
+- **Glatteis** wächst mit `.012·(max(.3,rain)+.5)` bei gefrierendem Regen, durch Wiedergefrieren nur bis .6. Ab T > 1 taut es mit `.006·(T-.5)` zu Tropfen. Die Darstellung ist eine Textur (256 px: Läufe, Perlen, Bläschen) in `glazeC` mit halber Auflösung, `destination-in` mit `glazeMask` und neu aufgebaut höchstens mit 4 Hz, dazu ein diagonaler Glanz `source-atop`. Beim Kratzen wird in der Maske `destination-out` mit Alpha .72 und Breite R gezeichnet, dazu kommen Eisspan-Partikel. Bei weiterem Wachstum füllt sich die Maske langsam wieder.
+- **Bodenfrost** `frostG` bei AIE `hoarfrost_possible`/`sunrise_ice_possible` oder T −1,5..3, Taupunktabstand < 2,5, Wind < 8, dunkel oder tiefe Sonne, kein Regen und kein Schnee. Es ist ein Nadelsaum-Streifen an der Unterkante jeder Kachel, bei Blitzeis zusätzlich ein Glanzstreifen.
+- **Hagel/Graupel** nur bei `hail_possible`/`graupel_possible` (oder `precipType` in der Vorschau). Im Himmel fallen Partikel (Hagel 700–1200 px/s, schräg; Graupel 220–460, taumelnd). Auf dem Glas gibt es Einschläge (Hagel mit Rückprall und Spritzern über 0 °C, Graupel weich). Die Bedeckung wächst mit `.02|.012` und schmilzt ab 1,5 °C mit `.0012·min(12,T-1)`. Sie erscheint als Körner auf den Kachel-Oberkanten und am unteren Rand.
+- **Nachtglanz** bei `D.dark > .45`: die größten Tropfen (r > 1,2, bis 20 bzw. Living+ 42) bekommen ein Kreuzglitzern am Glanzpunkt. Die Stärke ist `D.dark·(stars·.7 + Mondbeleuchtung·.45·(1-.7·cloud) + Lichter .35) + flash·1.2`. Lichtquellen sind nur Sterne, Mond, Blitz und ferne Lichter (Palette warm, kühl, farbig). Es wird nie Karteninhalt gespiegelt.
+- **Korona** bei Nebel, Tau oder feuchter, dünn bewölkter Nacht: radialer Ringverlauf (bläulich, gelb, rotbraun, violett, blau, rot) bis 7,5·R um die virtuelle Mondposition `(0.8W, min(.13H,90))`. Live wird eine weiche Mondscheibe mitgezeichnet.
+- **Halo** bei Sonne 3–35°, Bewölkung .12–.65, T < 8 und Modus klar, Frost oder Tau. Live erscheint er nur an „seltenen Tagen“ (Tageshash < .35). Er ist ein Ring mit Radius .33·min(W,hh) um die virtuelle Sonne `(0.22W, hh·.82−sun/60·hh·.72)`, also dieselbe wie bei den Linsenreflexen. Nebensonnen gibt es bei Sonne < 30°.
+- **Nur Living+:** Diamantstaub (T ≤ −8, ruhig, klar, ~70 Funkelpartikel), Sonnenstrahlen (Sonne −3..25°, Bewölkung .25–.85; 11 Keile mit `lighter`, langsam pulsierend) und Hitzeflimmern (T ≥ 27, Sonne > 20, Bewölkung < .5, Wind < 30, Modus klar). Beim Flimmern wird das untere Viertel **des Himmels-Canvas** in Streifen sinusförmig versetzt, dazu kommt ein gespiegelter Luftspiegelungsstreifen. Der Glas-Canvas und die Karte werden nie verzerrt.
+- **Schneemann:** Er entsteht, wenn `snow` .55 von unten überschreitet (60 %, nur bei `seasonal`). Der Platz (`manSpot`) ist auf der Oberkante der obersten linken Kachel, wenn darüber genug frei ist (keine Anker; R ≤ frei/4,7, mindestens 14 px), sonst unten links. Schmelze bei T > 1 mit `.0004·(T-.5)` (Vorschau ×40). Ab .55 kippt er in 1,1 s mit `ease t²`; Drehpunkt ist die Unterkante der unteren Kugel auf der Fallseite. Danach löst sich der Kopf und rollt gebremst weiter. Bei 1 blendet er aus, und es bleiben Tropfen. Im Advent (`adventStart`: 4. Sonntag vor dem 25.12. minus 21 Tage, bis 26.12.) trägt er eine rote Mütze mit Bommel und einen Schal, sonst einen schwarzen Hut.
+- **Schlitten:** Zeitraum 1.12.–6.1., `D.dark > .75`, `D.stars > .25`, keine reduzierte Bewegung. Er kommt nach dem Laden nach 2–10 min, danach alle 20–40 min, an Heiligabend alle 5–10 min. Der Flug dauert 5,5–7 s im Bogen durch das obere Himmelsdrittel, mit 5 Rentieren hintereinander (Galopp-Beine, Geweih), generischem Schlitten mit Kufe, Sack und Fahrer, dunkle Silhouette mit Mond-Randlicht und Glitzerspur. Keine Figurennamen, keine rote Nase.
+
+**Vorschau-Szenen** (`PREVIEW_PRESETS` mit `kind`, `states`, `scenario`, `moon`): Beim Klick laufen `extras.reset()` und `env.scenario=''`, dann `seed(scenario)`, das den Endzustand vorbelegt (Schnee, Schmelzwasser, Zapfen, Schneemann, Glatteis, Bodenfrost, Lichter, Schlitten). Wichtig: `setMode()` ruft `derive()` **vor** `update()` auf. Ohne das Zurücksetzen von `env.scenario` würde deshalb die alte Szene erneut vorbelegt.
+
+**Leistung (Software-Rendering in CI, also langsamer als echte Geräte):** Regen ~8 ms pro Bild, Living+ Winterwelt ~14 ms, Living+ Hitzeflimmern ~22 ms bei 15 fps (Selbstkopie des Himmels-Canvas). Auf schwacher Hardware stuft „Automatisch“ auf Living herab.
+
+**Empfehlung an die AIE (Zuständigkeit ChatGPT), noch nicht umgesetzt:** `graupel_possible` bei Schauerlage, T 0..4 °C, kurzen Regenratenspitzen und Böen. `hail_possible` im Sommerhalbjahr bei Gewitter in der Nähe mit plötzlicher Regenrate > 30–50 mm/h über wenige Minuten, Temperatursturz und Böen. Bestätigt nur über eine externe Quelle (HA-Wetter-Entität `hail` oder eine Unwetterwarnung). Die WS90 kann Hagel nicht direkt erkennen; der Piezo-Sensor zählt Hagel als Regen.
+
+---
+
 ## 7. Tests
+- `frontend/tests/test-v350-effects.py --browser chromium|webkit --out DIR` (85 Prüfungen): Advent- und Schlittenkalender, Konfigurationsschalter, Classic ohne Erweiterungen, je Living und Living+: Anker aus der Karte, AIE-Zustände im env, Schneedecke wächst und schmilzt zu Wasser, keine Eiszapfen ohne Wasser, Eiszapfen aus wiedergefrierendem Wasser (tiefer = länger) und Schmelze, Glatteis nur bei gefrierendem Regen samt Kratzspänen, Bodenfrost, Hagel und Graupel nur mit AIE-Zustand, Korona, Nachtglanz, Stufengrenzen für Living+, Himmels-Canvas unter dem Glas, Platz und Sturz des Schneemanns, Schlitten nur im Advent, sichtbare Pixel per Screenshot, Rechenzeit pro Bild, alle 15 neuen Vorschau-Szenen, Schlitten- und Lichter-Schalter, kein Überlauf, keine JS-Fehler.
+- Die Pipeline `tools/test-v350.py` prüft die Preservation byte-genau gegen `cf52186`: Die Karte darf sich nur um die Versionsmarker und die dokumentierten Effekt-Verdrahtungen ändern, Classic gar nicht.
 - `frontend/tests/test-v230.py --browser chromium|webkit --out DIR` macht 30 Prüfungen: Menü mit 4 Optionen und Persistenz, Auto inklusive simulierter Abstufung (`_autoPerf` zweimal schlecht), Living+-Frostwachstum (frostLen, rime, flowers) und **sichtbare Pixel per Screenshot-Vergleich**, Eisgedächtnis (fog bei −2,4 °C und clear bei −1 °C halten ≥95 % des Eises), Tauen zu Perlen, Eisgedächtnis im Living-Kern, weiches Auslaufen des Regens, Classic-Physikregel und Überblendung, Vorschau-Stufen und Szenen, Wischen in Living+ (dry markiert), Animationsschleife, kein Überlauf bei 360–1440 px, keine JS-Fehler.
 - **Falle:** Headless WebKit liefert beim `getImageData` des Wetterglases nur Nullen. Pixel deshalb immer per Screenshot prüfen (mit und ohne `visibility:hidden` am Canvas).
 - **Falle:** Die Texte der Vorschau-Buttons sind per CSS in Großbuchstaben gesetzt, also mit `all_text_contents()` und Kleinschreibung vergleichen.
@@ -258,17 +292,6 @@ Mit `T = temperature ?? 6`. `Td = dewPoint ?? dewPointFrom(T,rh) ?? T-4`, höchs
 
 ---
 
-## 9. Vereinbarte, noch nicht umgesetzte Designs (für Stufe 2/3)
-- **V2.4.0:**
-  - **Glatteis:** eine durchgehende, glasige Schicht mit Kratzer-Werkzeug.
-  - **Eiszapfen:** an Wetter-Icons über ein geplantes Attribut `data-weather-anchor`, an Kachelkanten über `data-weather-edge`. Sie hängen immer senkrecht, die längsten unten, und wachsen beim Tropfen und Wiedergefrieren.
-  - **Schnee auf Objekten:** Hauben auf Kachelkanten und Icons, Verwehungen, nasse Schneeschicht. Die fallenden Flocken bleiben erhalten.
-  - **Schneemann:** gelegentlich, im Advent mit Mütze und Schal. Er schmilzt, kippt in **einer** Bewegung um, und der Kopf löst sich.
-  - **Zyklus aus Tauen und Wiedergefrieren:** Perlen → Eis → Zapfen, dazu Bodenfrost.
-- **V2.5.0:**
-  - **Nachtglanz:** Tropfen glitzern **nur** von fernen Lichtquellen (Sterne, Mond, Blitz, optional „Lichter in der Ferne“ auch farbig). Keine Spiegelung von Karteninhalten.
-  - **Korona** um Mond oder Licht bei Nebel und Beschlag.
-  - **Halo, Nebensonnen, Diamantstaub:** selten und nur unter passenden Bedingungen.
-  - **Sonnenstrahlen:** Dämmerungsstrahlen und Strahlen zwischen den Kacheln.
-  - **Hitzeflimmern:** nur im Himmel, plus ein Luftspiegelungsstreifen. Graphen und Zahlen werden **nie** verzerrt.
+## 9. Status der vereinbarten Designs
+Alle Designs der Stufen 2 und 3 sind in V3.5.0 umgesetzt (Abschnitt 6a). Die ursprünglich geplanten Attribute `data-weather-anchor`/`data-weather-edge` wurden **nicht** eingeführt. Die Anker kommen stattdessen aus vorhandenen Selektoren, das Karten-Markup bleibt unverändert. Offen ist nur die AIE-Erkennung für Hagel und Graupel (ChatGPT).
 - **Prozess:** Erst mit dem Betreiber besprechen, dann auf seine Freigabe warten, dann exklusiv umsetzen. Am Ende ZIP, Demo, Tests und Handoff liefern und aktiv zurückgeben.

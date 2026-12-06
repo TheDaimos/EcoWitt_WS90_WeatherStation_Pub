@@ -23,11 +23,16 @@ def check():
     # Version step only: everything else must stay byte-identical apart from version/cache markers.
     prev='cf52186bf2ba8b680f61ad6e73d737830a734e45'
     changed=set(git('diff','--name-only',prev,'HEAD','--','frontend',P).decode().splitlines())
-    runtime_allowed={P+x for x in ['build_info.py','const.py','manifest.json','www/panel.js','www/card-loader.js','www/runtime-manifest.json','www/runtime/aie.js','www/runtime/weather-station-premium.js']}
-    frontend_allowed={'frontend/aie.js','frontend/weather-station-premium.js','frontend/demo.html','frontend/beispiel.yaml','frontend/CHANGELOG.md','frontend/tests/native-demo.js','frontend/tests/v350_support.py','frontend/tests/test-v350-about.mjs'}
+    runtime_allowed={P+x for x in ['build_info.py','const.py','manifest.json','www/panel.js','www/card-loader.js','www/runtime-manifest.json','www/runtime/aie.js','www/runtime/weather-station-premium.js','www/runtime/weather-effects.js','www/runtime/weather-effects-plus.js','www/runtime/weather-effects-extras.js']}
+    frontend_allowed={'frontend/aie.js','frontend/weather-station-premium.js','frontend/demo.html','frontend/beispiel.yaml','frontend/CHANGELOG.md','frontend/tests/native-demo.js','frontend/tests/v350_support.py','frontend/tests/test-v350-about.mjs','frontend/weather-effects.js','frontend/weather-effects-plus.js','frontend/weather-effects-extras.js','frontend/build-demo.py','frontend/tests/test-v350-effects.py'}
     assert changed<=runtime_allowed|frontend_allowed,changed-(runtime_allowed|frontend_allowed)
     assert not git('diff','--name-only',prev,'HEAD','--','frontend/assets',P+'www/runtime/assets',P+'brand').strip()
-    for name in ['frontend/weather-station-premium.js','frontend/aie.js','frontend/demo.html','frontend/tests/native-demo.js',P+'build_info.py',P+'const.py',P+'www/panel.js',P+'www/card-loader.js']:
+    # Card: version markers plus exactly the documented V3.5.0 weather-effects wiring (module cache markers, AIE states in the effect context).
+    card=git('show',prev+':frontend/weather-station-premium.js').replace(b'3.0.17',b'3.5.0')
+    for a,b in [("from './weather-effects.js?v=2.4.0';", "from './weather-effects.js?v=3.5.0';"), ("from './weather-effects-classic.js?v=2.4.0';", "from './weather-effects-classic.js?v=3.5.0';"), ("from './weather-effects-plus.js?v=2.4.0';", "from './weather-effects-plus.js?v=3.5.0';"), ('moonPhase:c?.phase,storm:this._effectsEnabled&&aieLightning(this).active}', "moonPhase:c?.phase,storm:this._effectsEnabled&&aieLightning(this).active,aieStates:[main,...(Array.isArray(side)?side:[])].filter(k=>typeof k==='string').join(',')}")]:
+        assert card.count(a.encode())==1,a;card=card.replace(a.encode(),b.encode())
+    assert (R/'frontend/weather-station-premium.js').read_bytes()==card,'Card changed beyond version markers and documented effect wiring'
+    for name in ['frontend/weather-effects-classic.js',P+'www/runtime/weather-effects-classic.js','frontend/aie.js','frontend/demo.html','frontend/tests/native-demo.js',P+'build_info.py',P+'const.py',P+'www/panel.js',P+'www/card-loader.js']:
         assert (R/name).read_bytes()==git('show',prev+':'+name).replace(b'3.0.17',b'3.5.0'),'Changed beyond version/cache markers: '+name
     assert (R/'frontend/about.js').read_bytes()==git('show',prev+':frontend/about.js'),'About changed'
     paths=['frontend/assets','artwork','frontend/weather-artwork.js','frontend/weather-artwork.json','frontend/AIE-assets.json',P+'brand',P+'www/runtime/assets',P+'engine.py',P+'sunrise_ice.py',P+'runtime.py',P+'model.py','frontend/ecowitt_ws90_pkg.yaml','deploy-relay.json','deploy-relay-channel.json']
@@ -36,7 +41,7 @@ def check():
         changed=set(git('diff','--name-only',BASE,'HEAD','--',path).decode().splitlines())
         assert changed<=allowed,(path,changed)
     assert set(git('diff','--name-only',BASE,'HEAD','--','frontend/assets',P+'www/runtime/assets').decode().splitlines())==allowed
-    assert not git('diff','--name-only',BASE,'HEAD','--','frontend/astronomy.js','frontend/weather-catalog.js','frontend/icon-library.js','frontend/weather-effects.js','frontend/weather-effects-plus.js','frontend/sensor-ui.js','frontend/sensor-visibility.js','frontend/configuration-model.js',P+'catalog.json',P+'api.py',P+'config_flow.py').strip()
+    assert not git('diff','--name-only',BASE,'HEAD','--','frontend/astronomy.js','frontend/weather-catalog.js','frontend/icon-library.js','frontend/sensor-ui.js','frontend/sensor-visibility.js','frontend/configuration-model.js',P+'catalog.json',P+'api.py',P+'config_flow.py').strip()
     assert (R/'VERSION').read_text().strip()=='3.5.0 DEV' and m['frontend_version']=='3.5.0'
     assert json.loads((R/P/'manifest.json').read_text())['version']=='3.5.0'
     # Native catalog metadata changes may only affect label/help strings.
@@ -61,6 +66,7 @@ with tempfile.TemporaryDirectory(prefix='wsp-ha317-') as tmp:
     p.write_text(s)
     run('native-ha-core',[sys.executable,'-m','pytest','-q','tests/integration','--junitxml='+str(O/'ha-junit.xml')],t,{**os.environ,'PYTHONPATH':str(t)})
 for browser in ('chromium','webkit'):
+    run('weather-effects-'+browser,[sys.executable,'frontend/tests/test-v350-effects.py','--browser',browser,'--out',str(O/browser/'effects')])
     run('terminology-'+browser,[sys.executable,'tools/test-v350-browser.py','--browser',browser])
 run('dra-consumer',[sys.executable,'tools/test-v350-dra.py'])
 run('dra-remote',[sys.executable,'tools/verify-v350-remote.py'])

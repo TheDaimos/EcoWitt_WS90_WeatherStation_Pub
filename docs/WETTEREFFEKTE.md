@@ -1,6 +1,6 @@
 # Weather Station Premium – Die Wettereffekte
 
-Stand V2.3.0 DEV · gestaltet und umgesetzt von Claude (Anthropic) · technische Referenz: [Claude_ai_weather_effects.md](Claude_ai_weather_effects.md)
+Stand V3.5.0 DEV · gestaltet und umgesetzt von Claude (Anthropic) · technische Referenz: [Claude_ai_weather_effects.md](Claude_ai_weather_effects.md)
 
 Die Karte liegt optisch hinter einer Glasscheibe. Auf dieser Scheibe – und im Himmel dahinter – entstehen Wettereffekte: Regentropfen, Beschlag, Eis, Schnee, Sterne, Blitze. Sie sind **Illustration, keine Messung**. Welches Phänomen gezeigt wird, entscheidet die AIE (Atmosphärische Interpretations-Engine) bzw. ohne AIE ein einfacher Messwert-Fallback. Die Messwerte bestimmen nur, **wie** es aussieht: wie stark der Regen fällt, wie dicht der Beschlag ist, wie kalt das Eis wirkt, aus welcher Richtung der Wind die Tropfen treibt.
 
@@ -89,6 +89,33 @@ Liegt die Temperatur bei oder unter 0 °C und die AIE meldet Tau oder Dunst, zei
 
 ---
 
+## 3a. Neu in V3.5.0 – Welt hinter der Scheibe, Licht und Jahreszeit
+
+Gilt für Living und Living+ (Classic bleibt unverändert). Abschaltbar mit `extended_effects: false`.
+
+**Kälte und Schnee (hinter der Scheibe, auf Kacheln und Wettersymbolen)**
+- **Schneehauben:** Bei Schneefall bis etwa +1 °C wächst auf den Oberkanten der Kacheln und der Wettersymbole eine weiche Schneeschicht. Bei Wind verweht sie zur windabgewandten Seite und bildet dort eine kleine Wechte. Bei Sonne und Frost glitzert sie.
+- **Nassschnee:** Knapp über 0 °C wird die Schicht grauer und schwerer, an der Unterkante bilden sich Tropfen. In Living+ rutschen gelegentlich Klumpen ab und werden zu Tropfen.
+- **Tauen und Wiedergefrieren:** Schmelzender Schnee wird zu Wasser. Fällt die Temperatur wieder unter 0 °C, gefriert dieses Wasser zu **Eiszapfen** an den Unterkanten der Kacheln und Wettersymbole: immer senkrecht, an tiefer liegenden Kacheln länger. Ohne Schmelzwasser (oder gefrierenden Regen) entstehen keine Eiszapfen. Über etwa +1,5 °C tropfen und schrumpfen sie.
+- **Bodenfrost:** Bei Reif- oder Blitzeis-Hinweis der AIE, oder klar und windstill knapp über 0 °C, wächst an den unteren Kachelkanten ein feiner Reifsaum. Beim AIE-Hinweis „Blitzeis bei Sonnenaufgang möglich“ kommt ein glasiger Schimmer an der Kante hinzu.
+- **Schneemann:** Gelegentlich nach Neuschnee steht auf der Oberkante der ersten Kachel ein Schneemann, im freien Bereich links neben dem Kopfbereich. Im Advent trägt er Mütze und Schal. Bei Tauwetter schmilzt er langsam, kippt in einer Bewegung um, der Kopf löst sich und rollt weg; am Ende bleiben ein paar Tropfen.
+
+**Auf der Scheibe**
+- **Glatteis:** Bei gefrierendem Regen (AIE „Gefrierender Regen möglich“ oder Regen bei höchstens +0,5 °C) bildet sich eine glasige, klare Eisschicht mit eingefrorenen Läufen, Perlen und Bläschen. **Wischen wird zum Kratzen:** Das Eis wird in der Spur entfernt, Eisspäne fliegen ab, und die Fläche friert langsam wieder zu.
+- **Hagel und Graupel:** Nur wenn die AIE „Hagel möglich“ bzw. „Graupel möglich“ meldet (die AIE-Erkennung folgt; bis dahin in der Vorschau). Hagel: harte, weiße Körner im Himmel, Einschläge auf der Scheibe mit Rückprall, Körner auf den Kacheln und am unteren Rand. Graupel: kleine, matte, weiche Kügelchen, die nicht abprallen. Beide schmelzen langsam zu Tropfen.
+- **Nachtglanz:** Nachts glitzern größere Tropfen – ausschließlich durch ferne Lichtquellen: Sterne, Mond, Blitz und optional „Lichter in der Ferne“ (`distant_lights: true`, warm, kühl und farbig). Karteninhalte werden nie gespiegelt.
+
+**Licht und Optik (im Himmel hinter den Kacheln)**
+- **Mondkorona:** Bei Nebel oder Beschlag in der Nacht farbige Ringe um den Mond, stärker bei hellem Mond.
+- **Halo mit Nebensonnen:** Selten (an etwa jedem dritten passenden Tag) bei dünner Bewölkung, tiefer bis mittlerer Sonne und Kälte: ein feiner Ring mit rötlicher Innenkante, bei tiefer Sonne zusätzlich zwei Nebensonnen.
+- **Nur Living+:** **Diamantstaub** (glitzernde Eiskristalle in sehr kalter, klarer, ruhiger Luft), **Sonnenstrahlen** (Dämmerungsstrahlen bei aufgelockerter Bewölkung, sichtbar zwischen den Kacheln) und **Hitzeflimmern** ab 27 °C bei Sonne – nur im Himmel und als Luftspiegelungsstreifen am unteren Rand. Zahlen, Graphen und Karteninhalte werden nie verzerrt.
+
+**Jahreszeit**
+- **Weihnachtsschlitten:** Vom 1. Dezember bis 6. Januar in klaren, dunklen Nächten etwa alle 20–40 Minuten (an Heiligabend öfter): eine dunkle Silhouette mit Rentieren, die in einem Bogen über den Himmel zieht und eine feine glitzernde Spur hinterlässt. Kein Ton, nichts vor der Scheibe.
+- Schneemann und Schlitten lassen sich mit `seasonal: false` abschalten.
+
+---
+
 ## 4. Wischen und Klar
 
 Toolbar → **Wischen**: Mit Finger oder Maus lässt sich die Scheibe freiwischen (Regen, Tau, Nebel, Frost, Schnee). **Klar** leert die ganze Scheibe.
@@ -116,7 +143,7 @@ Einstellungen → Effekte:
 
 Zahnrad → **Vorschau**: Hier lassen sich alle Wetterlagen mit Schiebereglern (Regen, Wind, Richtung, Temperatur, Taupunkt, Sonnenhöhe, Bewölkung) oder fertigen Szenen ausprobieren – unabhängig von den echten Sensorwerten. Oben kann zwischen Classic, Living und Living+ umgeschaltet werden, **ohne** die Live-Einstellung zu ändern. Während die Vorschau offen ist, pausiert die Live-Scheibe.
 
-Szenen: Live-Werte · Sternklare Nacht · Nieselregen · Starkregen & Sturm · Gewitter · Taunacht · Nebel · Frostmorgen · Schneefall · Sommersonne · **Leichter Frost · Starker Frost · Reifnacht · Dunst bei Frost · Starker Beschlag** (die letzten fünf neu in V2.3.0).
+Szenen: Live-Werte · Sternklare Nacht · Nieselregen · Starkregen & Sturm · Gewitter · Taunacht · Nebel · Frostmorgen · Schneefall · Sommersonne · Leichter Frost · Starker Frost · Reifnacht · Dunst bei Frost · Starker Beschlag · **Glatteis · Eiszapfen · Neuschnee · Nassschnee · Tauwetter · Bodenfrost · Hagelschauer · Graupel · Nachtglanz · Mondkorona · Halo & Nebensonnen · Diamantstaub · Sonnenstrahlen · Hitzeflimmern · Adventsnacht** (neu in V3.5.0). Die Schalter **Schlitten** (startet sofort einen Überflug) und **Lichter in der Ferne** sind nur in der Vorschau. Szenen wie Eiszapfen, Tauwetter oder Adventsnacht starten bereits mit Schnee, Schmelzwasser bzw. Schneemann, damit man nicht stundenlang warten muss; live entsteht das nur aus dem tatsächlichen Verlauf.
 
 ---
 
@@ -143,25 +170,14 @@ weather_effects:
   sky: true             # Himmelsebene
   flare: true           # Linsenreflexe
   reduced_motion: false # true = immer Standbild
+  extended_effects: true # V3.5.0-Effekte (Living/Living+)
+  seasonal: true        # Schneemann und Weihnachtsschlitten
+  distant_lights: false # ferne Lichter für den Nachtglanz
   # lightning_entity: sensor.blitzortung_lightning_counter
 ```
 
 ---
 
-## 9. Geplant (nicht Bestandteil von V2.3.0)
+## 9. Ausblick
 
-**Stufe 2 / V2.4.0:**
-- Glatteis mit Kratzer
-- Eiszapfen an Wetter-Icons und Kachelkanten, immer senkrecht, die längsten unten
-- Schneehauben und Verwehungen, nasse Schneeschicht
-- Schneemann: kippt in einer Bewegung um, der Kopf löst sich; Mütze und Schal erlaubt, besonders im Advent; schmilzt
-- Kreislauf aus Tauen und Wiedergefrieren
-
-**Stufe 3 / V2.5.0:**
-- nächtliches Glitzern in Tropfen, nur von fernen Lichtquellen (Sterne, Mond, Blitz, optional „Lichter in der Ferne“), keine Spiegelung von Karteninhalten
-- Korona bei Nebel und Beschlag
-- seltene Halos, Nebensonnen und Diamantstaub
-- Sonnenstrahlen (Dämmerungsstrahlen und zwischen den Kacheln)
-- Hitzeflimmern nur im Himmel und als Luftspiegelungsstreifen, Graphen und Zahlen bleiben unverzerrt
-
-Umsetzung jeweils erst nach Freigabe durch den Betreiber.
+Alle besprochenen Effekte der Stufen 2 und 3 sind mit V3.5.0 umgesetzt. Offen ist nur die AIE-Erkennung für „Hagel möglich“ und „Graupel möglich“ (Vorschlag in `docs/V3.5.0-DEV-HANDOFF.md`); bis dahin erscheinen Hagel und Graupel live nicht, in der Vorschau schon. Neue Ideen bitte zuerst mit dem Betreiber besprechen.

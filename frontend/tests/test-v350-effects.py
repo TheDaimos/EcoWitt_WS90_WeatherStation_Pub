@@ -1,0 +1,153 @@
+"""V3.5.0 weather effects (Claude): world, glass, sky and seasonal extensions in Living and Living+.
+Simulated HA demo only; checks actual engine state, rules, visible pixels via screenshots and the preview scenes."""
+import argparse, functools, http.server, io, json, threading
+from pathlib import Path
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright
+from browser_support import launch
+p=argparse.ArgumentParser();p.add_argument('--browser',default='chromium');p.add_argument('--out',type=Path,required=True);args=p.parse_args()
+F=Path(__file__).resolve().parents[1];OUT=args.out.resolve();OUT.mkdir(parents=True,exist_ok=True)
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(F)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_port}'
+results={}
+def check(name,cond,detail=None):
+    results[name]=bool(cond)
+    if not cond:print('DETAIL',name,detail)
+    assert cond,(name,detail)
+def visible(page,locator,canvas_js):
+    """Pixels that differ with and without the glass canvas (canvas read-back is unreliable in headless WebKit)."""
+    on=Image.open(io.BytesIO(locator.screenshot())).convert('L')
+    page.evaluate(canvas_js+".style.visibility='hidden'")
+    off=Image.open(io.BytesIO(locator.screenshot())).convert('L')
+    page.evaluate(canvas_js+".style.visibility=''")
+    return sum(ImageChops.difference(on,off).point(lambda v:255 if v>24 else 0).histogram()[255:])
+G="demoCard._glass"
+def reset(page,js):
+    page.evaluate("(()=>{const g=demoCard._glass,X=g.extras;g.pause(true);g.clearAll(true);X.reset();X.refreshAnchors(true);"+js+"})()")
+try:
+ with sync_playwright() as pw:
+    browser=launch(getattr(pw,args.browser))
+    page=browser.new_page(viewport={'width':1280,'height':950},device_scale_factor=1)
+    page.set_default_timeout(30000)
+    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(url+'/demo.html');page.wait_for_function('window.demoCard && demoCard._glass',timeout=60000);page.wait_for_timeout(600)
+    card=page.locator('weather-station-premium')
+    welcome=card.locator('.menu[data-aie-dialog=configuration]')
+    if welcome.count() and welcome.is_visible():welcome.locator('[data-close-menu]').first.click();welcome.wait_for(state='hidden')
+    page.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')")
+    # Season rules (local calendar).
+    s=page.evaluate("""(async()=>{const m=await import('/weather-effects-extras.js?v=3.5.0');const a=m.adventStart(2026),b=m.adventStart(2027);
+      return {a:[a.getMonth(),a.getDate()],b:[b.getMonth(),b.getDate()],eve:m.seasonOf(new Date(2026,11,24,22).getTime()),jan:m.seasonOf(new Date(2027,0,6,22).getTime()),late:m.seasonOf(new Date(2027,0,7,22).getTime()),jul:m.seasonOf(new Date(2026,6,1).getTime())}})()""")
+    check('season_advent_start',s['a']==[10,29] and s['b']==[10,28],s)
+    check('season_sleigh_window',s['eve']['sleigh'] and s['eve']['eve'] and s['eve']['advent'] and s['jan']['sleigh'] and not s['late']['sleigh'] and not s['jul']['sleigh'] and not s['jul']['advent'],s)
+    off=page.evaluate("""(async()=>{const m=await import('/weather-effects.js?v=3.5.0');const c=document.createElement('canvas');document.body.append(c);const g=new m.WeatherGlass(c,{extended_effects:false,seasonal:false});const r={enabled:g.extras.enabled,seasonal:g.extras.seasonal,lights:g.extras.lights};g.destroy();c.remove();return r})()""")
+    check('config_switches',off=={'enabled':False,'seasonal':False,'lights':False},off)
+    # Classic stays untouched by the extensions.
+    page.evaluate("demoCard._setWeatherEngine('classic',false)")
+    check('classic_without_extras',page.evaluate("!demoCard._glass.extras"))
+    for tier in ['living','livingplus']:
+        page.evaluate(f"demoCard._setWeatherEngine('{tier}',false)")
+        T=tier+'_'
+        check(T+'extras_on',page.evaluate(G+".extras&&"+G+".extras.enabled&&"+G+".extras.plus==="+('true' if tier=='livingplus' else 'false')))
+        a=page.evaluate(G+".extras.refreshAnchors(true),({t:"+G+".extras.anchors.tiles.length,i:"+G+".extras.anchors.icons.length})")
+        check(T+'anchors_from_card',a['t']>=4 and a['i']>=1,a)
+        # Live AIE context reaches the engine (main + secondary states).
+        check(T+'aie_states_env',page.evaluate("typeof demoCard._effectEnv().aieStates==='string'&&demoCard._effectEnv().aieStates.length>0"))
+        # Snow cover grows with snowfall at or below 1 °C and melts above, feeding melt water.
+        reset(page,"g.setMode('snow');g.update({temperature:-2,dewPoint:-3,rainRate:2,windSpeed:20,windDirection:270,aieStates:'snow_possible'});g.warm(60)")
+        sn=page.evaluate(G+".extras.snow");check(T+'snow_cover_grows',sn>.15,sn)
+        reset(page,"X.snow=.8;g.setMode('clear');g.update({temperature:6,dewPoint:2,rainRate:0,aieStates:''});g.warm(60)")
+        m=page.evaluate("({s:"+G+".extras.snow,w:"+G+".extras.wet})");check(T+'snow_melts_to_water',m['s']<.8 and m['w']>0,m)
+        # Icicles never appear from nothing; they need melt water that refreezes.
+        reset(page,"g.setMode('frost');g.update({temperature:-3,dewPoint:-4,sunAltitude:-20,aieStates:'frost'});g.warm(40)")
+        n=page.evaluate("[..."+G+".extras.icicles.values()].flat().filter(i=>i.len>0).length");check(T+'no_icicles_without_water',n==0,n)
+        reset(page,"X.wet=.9;g.setMode('frost');g.update({temperature:-1,dewPoint:-2,aieStates:'frost'});g.warm(240)")
+        ic=page.evaluate("[..."+G+".extras.icicles.values()].flat().map(i=>i.len)");check(T+'icicles_from_refreezing_water',sum(1 for v in ic if v>1)>=5,max(ic))
+        lower=page.evaluate("(()=>{const X="+G+".extras,t=X.anchors.tiles,keys=[...X.icicles.keys()].filter(k=>k[0]==='t');const top=Math.min(...t.map(a=>a.y)),bot=Math.max(...t.map(a=>a.y));const mx=y=>Math.max(...keys.filter(k=>Math.abs(X.anchorOf(k).y-y)<2).flatMap(k=>X.icicles.get(k).map(i=>i.max)));return [mx(top),mx(bot)]})()")
+        check(T+'icicles_longest_low',lower[1]>lower[0],lower)
+        before=page.evaluate("[..."+G+".extras.icicles.values()].flat().reduce((s,i)=>s+i.len,0)")
+        page.evaluate(G+".update({temperature:6,dewPoint:3});"+G+".warm(120)")
+        after=page.evaluate("[..."+G+".extras.icicles.values()].flat().reduce((s,i)=>s+i.len,0)");check(T+'icicles_melt_and_drip',after<before,(before,after))
+        # Glaze from freezing rain; scraping removes it in the stroke and throws ice shavings.
+        reset(page,"g.setMode('frost');g.update({temperature:-1.2,dewPoint:-1.8,rainRate:1.5,aieStates:'freezing_rain_possible'});g.warm(40)")
+        gl=page.evaluate(G+".extras.glaze");check(T+'glaze_from_freezing_rain',gl>.3,gl)
+        sh=page.evaluate("(()=>{const g="+G+";g.erase([200,300],[500,320]);return g.extras.shave.length})()");check(T+'glaze_scraper_shavings',sh>0,sh)
+        reset(page,"g.setMode('frost');g.update({temperature:-3,dewPoint:-4,rainRate:0,aieStates:'frost'});g.warm(40)")
+        check(T+'no_glaze_without_freezing_rain',page.evaluate(G+".extras.glaze")<.01)
+        # Ground frost at lower tile edges (AIE hoarfrost / sunrise ice or calm clear near freezing).
+        reset(page,"g.setMode('dew');g.update({temperature:1.5,dewPoint:.2,windSpeed:1,sunAltitude:-3,cloud:0,aieStates:'hoarfrost_possible,sunrise_ice_possible'});g.warm(40)")
+        fr=page.evaluate("({f:"+G+".extras.frostG,si:"+G+".extras.E.sunriseIce})");check(T+'ground_frost',fr['f']>.3 and fr['si'],fr)
+        # Hail / graupel only from the AIE states (or preview), never guessed from rain intensity alone.
+        reset(page,"g.setMode('rain');g.update({temperature:14,dewPoint:11,rainRate:40,windSpeed:45,aieStates:'heavy_rain'});g.warm(3)")
+        check(T+'no_hail_without_state',page.evaluate("!"+G+".extras.E.hail&&"+G+".extras.hail.length===0"))
+        reset(page,"g.setMode('rain');g.update({temperature:14,dewPoint:11,rainRate:18,aieStates:'heavy_rain,hail_possible'});g.warm(4)")
+        h=page.evaluate("({e:"+G+".extras.E.hail,n:"+G+".extras.hail.length,c:"+G+".extras.hailCover})");check(T+'hail_from_state',h['e'] and h['n']>20 and h['c']>0,h)
+        reset(page,"g.setMode('rain');g.update({temperature:1.5,dewPoint:.5,rainRate:4,aieStates:'graupel_possible'});g.warm(4)")
+        check(T+'graupel_from_state',page.evaluate(G+".extras.E.graupel&&!"+G+".extras.E.hail&&"+G+".extras.graupelCover>0"))
+        # Light and optics.
+        reset(page,"g.setMode('fog');g.update({temperature:4,dewPoint:3.4,windSpeed:2,sunAltitude:-30,cloud:.4,atmosphere:'night',rainRate:0,aieStates:'fog_possible'})")
+        check(T+'corona_in_fog_at_night',page.evaluate(G+".extras.E.corona"))
+        reset(page,"g.setMode('dew');g.update({temperature:6.4,dewPoint:5.4,windSpeed:1,sunAltitude:-30,cloud:0,atmosphere:'stars',aieStates:'dew_possible'})")
+        check(T+'night_glints_enabled',page.evaluate(G+".extras.E.glints"))
+        plus=tier=='livingplus'
+        reset(page,"g.setMode('frost');g.update({temperature:-14,dewPoint:-16,windSpeed:2,sunAltitude:8,cloud:0,atmosphere:'sunny',aieStates:'severe_frost'});g.warm(2)")
+        check(T+'diamond_dust_tier',page.evaluate(G+".extras.E.diamond")==plus)
+        reset(page,"g.setMode('clear');g.update({temperature:8,dewPoint:2,windSpeed:10,sunAltitude:6,cloud:.55,atmosphere:'daylight',aieStates:''})")
+        check(T+'sun_rays_tier',page.evaluate(G+".extras.E.rays")==plus)
+        reset(page,"g.setMode('clear');g.update({temperature:33,dewPoint:12,windSpeed:6,sunAltitude:55,cloud:.05,atmosphere:'sunny',aieStates:''})")
+        check(T+'heat_shimmer_tier',page.evaluate(G+".extras.E.shimmer")==plus)
+        # Heat shimmer touches only the sky canvas behind the tiles, never the card content.
+        check(T+'shimmer_sky_only',page.evaluate("(()=>{const sky=demoCard.shadowRoot.querySelector('canvas.weather-sky'),gl=demoCard.shadowRoot.querySelector('canvas.weather-glass');return sky!==gl&&(+getComputedStyle(sky).zIndex||0)<(+getComputedStyle(gl).zIndex||0)&&demoCard._glass.sky===sky&&demoCard._glass.canvas===gl})()"))
+        # Snowman: stands on the upper-left tile edge in free space; melts, tips over in one motion, head detaches.
+        reset(page,"X.snow=.9;X.spawnMan(true);g.setMode('clear');g.update({temperature:-2,dewPoint:-5,aieStates:''})")
+        sp=page.evaluate("(()=>{const X="+G+".extras,m=X.man,t=[...X.anchors.tiles].sort((a,b)=>a.y-b.y||a.x-b.x)[0];return {g:m.ground,ty:t.y,x:m.x,tx:t.x,tw:t.w,R:m.R}})()")
+        check(T+'snowman_on_tile_edge',abs(sp['g']-sp['ty'])<3 and sp['tx']<sp['x']<sp['tx']+sp['tw'] and sp['R']>=14,sp)
+        seq=page.evaluate("(()=>{const g="+G+",X=g.extras,m=X.man;m.melt=.54;g.update({temperature:6});const log=[];for(let i=0;i<400;i++){g.stepGlass(.05);if(!X.man)break;log.push([X.man.fall,!!X.man.head])}return {fell:log.some(l=>l[0]>=1),head:log.some(l=>l[1]),mid:log.some(l=>l[0]>0&&l[0]<1)}})()")
+        check(T+'snowman_falls_in_one_motion_head_detaches',seq['fell'] and seq['head'] and seq['mid'],seq)
+        # Seasonal sleigh: only 1 Dec – 6 Jan on clear dark nights.
+        reset(page,"g.setMode('clear');g.update({temperature:-3,dewPoint:-6,sunAltitude:-30,cloud:0,atmosphere:'stars',aieStates:'',now:new Date(2026,6,10,23).getTime()});X.nextSleigh=.01;g.stepSky(.05)")
+        check(T+'no_sleigh_in_summer',page.evaluate("!"+G+".extras.sleigh"))
+        reset(page,"g.setMode('clear');g.update({temperature:-3,dewPoint:-6,sunAltitude:-30,cloud:0,atmosphere:'stars',aieStates:'',now:new Date(2026,11,20,23).getTime()});X.nextSleigh=.01;g.stepSky(.05)")
+        check(T+'sleigh_on_advent_night',page.evaluate("!!"+G+".extras.sleigh"))
+        page.evaluate(G+".update({now:NaN})")
+        # Visible pixels: winter world behind the glass (caps, icicles, snowman) on the real card.
+        reset(page,"g.setMode('clear');g.update({temperature:-2,dewPoint:-5,aieStates:''});X.snow=.9;X.preIcicles(.9);X.spawnMan(true);X.man.advent=true;g.render()")
+        px=visible(page,card,"demoCard._glass.canvas");results[T+'winter_pixel_count']=px
+        check(T+'winter_visible',px>3000,px)
+        card.screenshot(path=str(OUT/f'v350-{tier}-winter.png'))
+        page.evaluate("(()=>{const g=demoCard._glass;g.extras.reset();g.pause(false);g.update({aieStates:demoCard._effectEnv().aieStates});demoCard._updateEffects()})()")
+    # Frame cost sanity in Living+ with the heaviest winter scene (software rendering in CI, generous bound).
+    cost=page.evaluate("(()=>{const g=demoCard._glass,X=g.extras;g.pause(true);X.reset();g.setMode('snow');g.update({temperature:-2,dewPoint:-3,rainRate:2,aieStates:'snow_possible'});X.snow=.9;X.preIcicles(.9);X.spawnMan(true);g.warm(2);const t0=performance.now();for(let i=0;i<60;i++){g.stepSky(1/30);g.stepGlass(1/30);g.renderSky();g.render()}const r=(performance.now()-t0)/60;X.reset();g.pause(false);return r})()")
+    results['livingplus_winter_ms_per_frame']=round(cost,2);check('frame_cost_bound',cost<60,cost)
+    # Preview: every new scene, the sleigh button and distant lights; live choice untouched.
+    card.locator('[data-diag-gear]').first.click() if card.locator('[data-diag-gear]').first.is_visible() else (card.locator('[data-system-toggle]').first.click(),card.locator('[data-diag-gear]').first.click())
+    card.locator('[data-aie-tab=preview]').first.click();page.wait_for_function('demoCard._effectsPreview')
+    expect={'Glatteis':['Glatteis'],'Eiszapfen':['Eiszapfen'],'Neuschnee':['Schneedecke','Schnee'],'Nassschnee':['Nassschnee'],'Tauwetter':['Schneemann','Eiszapfen'],'Bodenfrost':['Bodenfrost'],'Hagelschauer':['Hagel'],'Graupel':['Graupel'],'Nachtglanz':['Nacht'],'Mondkorona':['Korona'],'Halo & Nebensonnen':['Halo'],'Diamantstaub':['Diamantstaub'],'Sonnenstrahlen':['Strahlen'],'Hitzeflimmern':['Flimmern'],'Adventsnacht':['Schneemann','Schlitten']}
+    page.locator('weather-station-premium [data-wgp-tier=livingplus]').click()
+    for name,tags in expect.items():
+        card.locator('[data-wgp-preset]',has_text=name).first.click()
+        page.evaluate("demoCard._effectsPreview.glass.warm(2)");page.wait_for_timeout(150)
+        on=page.evaluate("[...demoCard.shadowRoot.querySelectorAll('[data-wgp-tags] span.on')].map(x=>x.textContent)")
+        check('preview_'+name,all(t in on for t in tags),on)
+        card.locator('.wgp-stage').screenshot(path=str(OUT/('v350-preview-'+name.replace(' & ','-').replace(' ','-')+'.png')))
+    check('preview_new_scenes',card.locator('[data-wgp-preset]').count()>=30)
+    card.locator('[data-wgp-preset]',has_text='Sternklare Nacht').first.click()
+    card.locator('[data-wgp-sleigh]').click()
+    check('preview_sleigh_button',page.evaluate("!!demoCard._effectsPreview.glass.extras.sleigh"))
+    card.locator('[data-wgp-lights]').click()
+    check('preview_distant_lights',page.evaluate("demoCard._effectsPreview.glass.extras.lights===true")and card.locator('[data-wgp-lights]').get_attribute('aria-pressed')=='true')
+    check('preview_keeps_live_choice',page.evaluate("demoCard._weatherEngine==='living'||demoCard._weatherEngine==='livingplus'"))
+    card.locator('[data-close-menu]').first.click()
+    check('preview_closed_resumes',page.evaluate("demoCard._effectsPreview===null&&demoCard._glass.paused===false"))
+    for width in [320,390,768,1024,1440]:
+        page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(250)
+        check(f'no_overflow_{width}',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+    check('no_errors',not errors,errors)
+    browser.close()
+finally:
+    server.shutdown();server.server_close()
+(OUT/'v350-effects-results.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
+print('PASS V3.5.0 weather effects:',sum(1 for v in results.values() if isinstance(v,bool)),'checks')

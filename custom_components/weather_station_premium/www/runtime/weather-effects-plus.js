@@ -1,9 +1,9 @@
-/* Weather Station Premium · Living+ V2.3.0 — detail tier on top of the shared Living core.
+/* Weather Station Premium · Living+ V3.5.0 — detail tier on top of the shared Living core.
    Same physics, wipe, sky, masks and AIE contract as Living; adds hoar-frost bands, curved feather fronds,
    free-standing ice flowers in three growth stages, layered condensation with persistent run channels,
    halos around coalesced beads, wipe smears and a thaw cycle (crystals -> beads -> runners).
    Purely illustrative glass simulation: nothing here measures or confirms weather. */
-import {WeatherGlass} from './weather-effects.js?v=2.3.0';
+import {WeatherGlass} from './weather-effects.js?v=3.5.0';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
@@ -15,6 +15,8 @@ function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u
 const smooth=(e0,e1,x)=>{const t=clamp((x-e0)/(e1-e0),0,1);return t*t*(3-2*t)};
 
 export class WeatherGlassPlus extends WeatherGlass{
+ // Living+ quality for the V3.5.0 extensions (prototype getter: valid during the shared constructor).
+ get plusQuality(){return true}
  constructor(canvas,cfg={}){
   super(canvas,cfg);
   this.tier='livingplus';this.ensurePlus();this.onPerf=typeof cfg.onPerf==='function'?cfg.onPerf:null;

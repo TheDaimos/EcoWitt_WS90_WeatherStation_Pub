@@ -6,7 +6,7 @@ Weather Station Premium visualisiert lokale Wetterdaten in Home Assistant – mi
 
 [Gemeinschaftslizenz (Modell B)](LICENSE.md) · [Urheberrecht](COPYRIGHT.md) · [Autoren](AUTHORS.md) · [Branding](BRANDING.md) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
 
-V3.5.0 DEV: Beginn der 3.5-Reihe (Wettereffekte); bisher nur Versionssprung, Funktion unverändert. 3.0-Reihe eingefroren in `frozen/v3.0`. [Installation](docs/V3.5.0-INSTALLATION.md).
+V3.5.0 DEV: neue Wettereffekte – Schneehauben, Eiszapfen, Glatteis mit Kratzen, Bodenfrost, Hagel/Graupel, Nachtglanz, Korona, Halo, Diamantstaub, Sonnenstrahlen, Hitzeflimmern, Schneemann und Weihnachtsschlitten ([Beschreibung](docs/WETTEREFFEKTE.md) · [Technik](docs/Claude_ai_weather_effects.md) · [Übergabe](docs/V3.5.0-DEV-HANDOFF.md)). 3.0-Reihe eingefroren in `frozen/v3.0`. [Installation](docs/V3.5.0-INSTALLATION.md).
 
 V3.0.17 DEV: ausschließlich WebKit-Kopierkorrektur im Über-Dialog; freigegebenes Design bleibt unverändert. [Übergabe](docs/V3.0.17-DEV-HANDOFF.md) · [Installation](docs/V3.0.17-INSTALLATION.md).
 

@@ -39,3 +39,7 @@ Gezielte Tests für beide Renderer, alle drei Überdeckungsmodi, alle Ansichten 
 ## Stand V2.3.0 – Stufe 1 abgeschlossen (Claude, 2026-12-04)
 
 Living+, Automatisch, Eisgedächtnis/Frostdominanz in allen Stufen, weiche Übergänge, Classic-Überblendung, Vorschau-Stufenwahl und Desktop-Befund umgesetzt bzw. dokumentiert; siehe [V2.3.0-DEV-HANDOFF.md](V2.3.0-DEV-HANDOFF.md). Exklusive Phase beendet und aktiv zurückgegeben; ChatGPT übernimmt erst nach erneuter Betreiberfreigabe.
+
+## Stand V3.5.0 – Stufen 2 und 3 umgesetzt (Claude, 2026-12-06)
+
+Alle vereinbarten Effekte der Stufen 2 und 3 sowie Hagel/Graupel, Schneemann und Weihnachtsschlitten sind auf `develop/v3.5` umgesetzt; siehe [V3.5.0-DEV-HANDOFF.md](V3.5.0-DEV-HANDOFF.md). Exklusive Phase beendet und zurückgegeben.

@@ -229,6 +229,30 @@ weather_effects:
   # lightning_entity: sensor.lightning_counter
   # true = immer Standbild statt Animation (zusätzlich zur Systemeinstellung).
   reduced_motion: false
+  # --- V3.5.0 erweiterte Wettereffekte (nur Living und Living+, alle optional) ---
+  # Die AIE entscheidet weiterhin, WAS gezeigt wird; diese Effekte sind reine
+  # Illustration und bestätigen weder Glätte noch Hagel noch Schneehöhe.
+  # true (Standard) = Schneehauben und Verwehungen auf Kacheln und Wettersymbolen,
+  #   Nassschnee, Eiszapfen (nur aus Schmelzwasser, das wieder gefriert, oder bei
+  #   gefrierendem Regen), Glatteis auf der Scheibe mit Kratz-Wischen, Bodenfrost
+  #   an unteren Kachelkanten, Hagel/Graupel (nur bei AIE-Zustand hail_possible
+  #   bzw. graupel_possible), Nachtglanz in Tropfen, Mondkorona, Halo mit
+  #   Nebensonnen (selten), Schneemann nach Neuschnee.
+  #   Nur Living+: Diamantstaub, Sonnenstrahlen, Hitzeflimmern (nur im Himmel
+  #   hinter den Kacheln; Zahlen und Graphen werden nie verzerrt), abrutschende
+  #   Nassschnee-Klumpen.
+  # false = nur die Effekte bis V2.3.0. Classic ist davon nicht betroffen.
+  extended_effects: true
+  # Jahreszeitliche Motive: Schneemann (im Advent mit Mütze und Schal) und vom
+  # 1. Dezember bis 6. Januar in klaren, dunklen Nächten gelegentlich ein
+  # Weihnachtsschlitten am Himmel (etwa alle 20–40 Minuten, an Heiligabend öfter).
+  # true (Standard) = an; false = Schneemann und Schlitten aus.
+  # Wirkt nur, wenn extended_effects nicht false ist.
+  seasonal: true
+  # Ferne Lichter am unteren Himmelsrand als zusätzliche Lichtquelle für den
+  # Nachtglanz in Tropfen (warm, kühl und farbig). Es werden keine Karteninhalte
+  # gespiegelt. false (Standard) = nur Sterne, Mond und Blitz als Lichtquellen.
+  distant_lights: false
 
 # =====================================================================
 # ASTRONOMIE – Sonne, Mond, Quellen und Lunar Halo
