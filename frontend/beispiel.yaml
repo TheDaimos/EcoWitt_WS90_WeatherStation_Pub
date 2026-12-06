@@ -1,3 +1,4 @@
+# V3.0.9 DEV: vollständige Wetterbibliothek; bestehende Iconpräferenzen/PKG unverändert.
 # V3.0.8: zusätzliche optionale Eingänge nur in nativer Konfiguration verwalten:
 # indoor_temperature (°C/°F), indoor_humidity (%), indoor_dew_point (gemessen, °C/°F).
 # co2 (ppm), co (ppm, kein Ersatz/keine Entwarnung für CO-Warnmelder), voc (ppm/ppb),
@@ -7,7 +8,7 @@
 # Sie zählen nicht zu Außenstations-Heartbeat, Messfenstern oder Datenqualitätsquote.
 # Alte 23-Rollen-Importe/Backups werden nichtdestruktiv auf 31 ergänzt; Revision bleibt.
 # V3.0.8 DEV: native Integration, keine separate PKG erforderlich.
-# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.8
+# Ressource: /weather_station_premium/runtime/weather-station-premium.js?v=3.0.9
 # Quellen bevorzugt im nativen Assistenten/Configuration Center pflegen.
 # Entity-IDs unten sind allgemeine Platzhalter oder ein optionaler Erst-Bootstrap;
 # eine bestätigte native Konfiguration hat Vorrang. Unbearbeitete Platzhalter

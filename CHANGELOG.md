@@ -1,3 +1,10 @@
+# V3.0.9 DEV
+
+- Alle 126 Eingänge/124 eindeutigen Grafikquellen nachvollzogen; Rahmenvarianten und bestehende IDs erhalten. Drei dokumentierte Zuordnungskonflikte bleiben archiviert.
+- Eigener Sonnenaufgang-Blitzeis-Systemstandard; vollständige manuelle und stabile rubrikbezogene Automatik-Auswahl.
+- Drei gezielt harmonisierte Premium-Formulare; bestehende Writer und AIE-Regeln unverändert.
+- Vollständige native DEV-Installations-/DRA-Lieferung, keine neue PKG und keine Live-Installation.
+
 # V3.0.8 DEV
 
 Zusätzliche Wettergrafiken mit erhaltenen Originalen und Import-/Qualitätsnachweisen. Iconfilter Alle/gruppiert/einzeln; aktuelle Vorschau, System/manuell/stabile Rubrik-Automatik, lokaler Sicherungsexport/-import. Native additive sunrise_ice_possible-Risikoerkennung mit Frische, Feuchte-/Auskühlungsnachweisen und Hysterese; zwei optionale Oberflächenrollen. Bestehende 31 Rollen, 32 interne Entitäten und Premium-Stationsoptik erhalten. Reale Betreiberabnahme offen.

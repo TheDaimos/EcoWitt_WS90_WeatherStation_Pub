@@ -1,7 +1,7 @@
 import {visibilityControl} from './sensor-visibility.js?v=3.0.7';
 import {sensorStatus,groupOpen} from './sensor-ui.js?v=3.0.7';
 /* Menu-only adapter. No station styles, effect controls or renderer parameters. */
-import {SOURCE_SPECS,SOURCE_STATES,sourceStatus,configurationState,effectiveCardConfig} from './configuration-model.js?v=3.0.8';
+import {SOURCE_SPECS,SOURCE_STATES,sourceStatus,configurationState,effectiveCardConfig} from './configuration-model.js?v=3.0.9';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const menuBack=(asset,tab='settings',label='Zurück')=>`<button class="me-back" data-aie-tab="${tab}"><img src="${asset('system-chevron-silver')}" alt=""><span>${label}</span></button>`;
 export function menuHome(asset){const groups=[['Darstellung & Effekte',[['states','Wetterzustände anzeigen'],['icons','Icons & Symbole'],['effects','Wettereffekte'],['preview','Effekt-Vorschau']]],['Wetterstation & Intelligenz',[['configuration','Sensoren & Einrichtung'],['sources','Sensorübersicht'],['parameters','Wettererkennung · AIE'],['system','Systemdiagnostik'],['management','Sicherung & Verwaltung']]]];return groups.map(([title,items])=>`<section class="me-group"><h3>${title}</h3><div class="me-menu">${items.map(([id,text])=>`<button data-aie-tab="${id}">${text}<img src="${asset('system-chevron-silver')}" alt=""></button>`).join('')}</div></section>`).join('');}

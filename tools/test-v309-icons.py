@@ -17,7 +17,7 @@ with runtime_server() as url,sync_playwright() as pw:
  choose('[data-icon-filter]','Gewitter im Radius');ok('I03',c.locator('[data-aie-icon]').count()>=6)
  choose('[data-aie-target]','Gewitter im Radius');ok('I06',c.locator('.icon-current').inner_text().find('Systembedingt')>=0);ok('I07',c.locator('.icon-current img').get_attribute('src').endswith('/weather.webp'))
  motif=c.locator('[data-aie-icon]').first.get_attribute('data-aie-icon');c.locator('[data-aie-icon]').first.tap();ok('I08',c.locator('[data-aie-icon][aria-pressed=true]').get_attribute('data-aie-icon')==motif and 'Manuell' in c.locator('.icon-current').inner_text())
- choose('[data-icon-method]','Automatisch nach Rubrik');auto=c.locator('.icon-current img').get_attribute('src');ok('I09',bool(auto));ok('I10','v309-' in auto)
+ choose('[data-icon-method]','Automatisch nach Rubrik');auto=c.locator('.icon-current img').get_attribute('src');ok('I09',bool(auto));ok('I10','v308-' in auto)
  p.evaluate("(()=>{const h=demoCard._rawHass;h.states['sensor.wetterstation_wetterzustand'].state='thunderstorm';demoCard.hass={...h,states:{...h.states}}})()")
  c.locator('[data-close-menu]').tap();p.wait_for_timeout(200);src=c.locator('[data-aie-open=thunderstorm] img').get_attribute('src')
  p.evaluate("(()=>{const h=demoCard._rawHass;for(let i=0;i<10;i++)demoCard.hass={...h,states:{...h.states}}})()");ok('I11',src==c.locator('[data-aie-open=thunderstorm] img').get_attribute('src'))

@@ -1,5 +1,5 @@
 /* Local display preferences only: never replace entity IDs, raw values or HA data. */
-import {SOURCE_SPECS} from './configuration-model.js?v=3.0.8';
+import {SOURCE_SPECS} from './configuration-model.js?v=3.0.9';
 import {localCardIdentity} from './sensor-ui.js?v=3.0.7';
 const direct=new Set(['temperature','humidity','dew_point','wind_speed','wind_gust','wind_direction','rain','rain_total','rain_rate','rain_detected','pressure','illuminance','uv_index','solar_radiation','battery','voltage','signal_strength','sun','moon']);
 const states=new WeakMap();

@@ -1,15 +1,15 @@
 {
   "version": "3.0.9 DEV",
-  "state": "WIP: A/B/D complete; C catalogue/fallback final integration and E delivery pending",
+  "state": "WIP: A/B/C/D complete; final E/actual artifacts/remote synchronization pending",
   "brief_commit": "b55da865e9be8b8aeda6443523996b17acbfb52f",
   "baseline_head": "cab1ef900897dc91769c8ccbd97e9f8f5e152585",
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "complete: verified archive, all 248 hashes, 126 owner inputs / 124 unique / 2 aliases / 3 conflicts",
     "B": "complete: all 13 categories reviewed on three backgrounds; 113 new + 8 existing + 3 archived conflicts",
-    "C": "not started",
+    "C": "complete: catalogue covers all eligible owner variants; SI01 system standard with legacy fallback; Chromium/WebKit icons passed",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
-    "E": "pending: final installed V309/DRA delivery after B/C"
+    "E": "in progress: preservation + graphics + Chromium regression passed; WebKit regression running, then one existing DRA delivery job"
   },
   "archive": {
     "expected_path": "C:/Users/ckoeh/Downloads/WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
@@ -5765,7 +5765,7 @@
       "runtime_4x_at_256_css": true
     }
   ],
-  "next": "Prepare V309 runtime, run focused catalogue/responsive/browser regression tests, then final DRA/installation delivery",
+  "next": "Finish WebKit D/C/V/L/I/M/P, assemble final docs/validation; commit runtime and trigger existing DEV delivery; verify actual downloaded artifacts",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",
@@ -5882,7 +5882,7 @@
       ]
     }
   },
-  "tests_report": "docs/V3.0.9-FORM-TESTS.json",
+  "tests_report": "docs/V3.0.9-VALIDATION.json (being assembled); existing D proof docs/V3.0.9-FORM-TESTS.json",
   "blockers": [],
   "processed_graphics": [
     "overcast_08",

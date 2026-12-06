@@ -1,3 +1,5 @@
+V3.0.9 DEV integriert die vollständige Betreiberbibliothek mit unveränderten Originalthemen und verfeinert die drei Premium-Formulare. [Übergabe](docs/V3.0.9-DEV-HANDOFF.md), [Prüfbericht](docs/V3.0.9-TESTS.md), [Grafiknachweis](artwork/weather-states/import-report.json).
+
 V3.0.8 DEV ergänzt die Wettergrafikbibliothek, persistente Filter/System-/Manuell-/Rubrik-Automatik und den nativen Risikokontext „Blitzeis bei Sonnenaufgang möglich“. [Fortschritt](docs/V3.0.8-DEV-PROGRESS.md) und [AIE-Begründung](docs/V3.0.8-AIE-SUNRISE-ICE.md).
 
 # Weather Station Premium · V3.0.8 DEV

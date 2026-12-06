@@ -1,7 +1,7 @@
 import {visibilityControl} from './sensor-visibility.js?v=3.0.7';
 import {sensorStatus,groupOpen} from './sensor-ui.js?v=3.0.7';
 /* Menu-only adapter. No station styles, effect controls or renderer parameters. */
-import {SOURCE_SPECS,SOURCE_STATES,sourceStatus,configurationState,effectiveCardConfig} from './configuration-model.js?v=3.0.8';
+import {SOURCE_SPECS,SOURCE_STATES,sourceStatus,configurationState,effectiveCardConfig} from './configuration-model.js?v=3.0.9';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const menuBack=(asset,tab='settings',label='Zurück')=>`<button class="me-back" data-aie-tab="${tab}"><img src="${asset('system-chevron-silver')}" alt=""><span>${label}</span></button>`;
 export function menuHome(asset){const groups=[['Darstellung & Effekte',[['states','Wetterzustände anzeigen'],['icons','Icons & Symbole'],['effects','Wettereffekte'],['preview','Effekt-Vorschau']]],['Wetterstation & Intelligenz',[['configuration','Sensoren & Einrichtung'],['sources','Sensorübersicht'],['parameters','Wettererkennung · AIE'],['system','Systemdiagnostik'],['management','Sicherung & Verwaltung']]]];return groups.map(([title,items])=>`<section class="me-group"><h3>${title}</h3><div class="me-menu">${items.map(([id,text])=>`<button data-aie-tab="${id}">${text}<img src="${asset('system-chevron-silver')}" alt=""></button>`).join('')}</div></section>`).join('');}
@@ -57,4 +57,28 @@ export const menuEleganceCSS=`
 
 /* V3.0.7 section 5.1: action rail belongs to role name, not entity ID. */
 .menu.menu[data-aie-dialog] .cc-source{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px}.menu.menu[data-aie-dialog] .cc-source>.cc-source-entity,.menu.menu[data-aie-dialog] .cc-source>[data-cc-live],.menu.menu[data-aie-dialog] .cc-source>[data-cc-reason]{grid-column:1/-1;min-width:0;width:100%;overflow-wrap:anywhere;white-space:normal;word-break:normal;text-overflow:clip}.menu.menu[data-aie-dialog] .menubox .cc-source-button{padding:4px 0!important;grid-template-columns:minmax(0,1fr)}.menu.menu[data-aie-dialog] .cc-source-entity{font:400 12.5px/1.4 system-ui}.menu.menu[data-aie-dialog] .cc-sensor-actions{justify-self:end;gap:2px}.menu.menu[data-aie-dialog] .cc-sensor-actions>.sv-no-display{max-width:70px}.menu.menu[data-aie-dialog] .cc-source>[data-cc-live]{font-size:12px}.menu.menu[data-aie-dialog] .cc-source>[data-cc-reason]{margin-top:5px}
+
+/* V309: only the three explicitly authorized premium forms. */
+.menu[data-aie-dialog] .premium-form{width:100%;min-width:0;box-sizing:border-box;text-align:left;container:premium-form/inline-size}
+.menu[data-aie-dialog] .premium-form .pf-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(116px,160px);gap:6px 14px;align-items:center;margin:0;padding:6px 0;border-bottom:1px solid #8799aa22;min-width:0}
+.menu[data-aie-dialog] .premium-form .pf-label{display:flex;align-items:center;gap:8px;min-width:0;text-align:left;overflow-wrap:anywhere;line-height:1.4;margin:0}
+.menu[data-aie-dialog] .premium-form .pf-label>label{flex:1;min-width:0;text-align:left;margin:0}
+.menu[data-aie-dialog] .premium-form .pf-control{min-width:0;max-width:100%;width:100%;justify-self:end}
+.menu[data-aie-dialog] .premium-form .pf-row>button{width:100%;justify-self:end}
+.menu[data-aie-dialog] .premium-form input[type=number]{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font:inherit;color:#e5ca95;background:#101b28;border:1px solid #9c895c;border-radius:5px;padding:7px 10px}
+.menu[data-aie-dialog] .premium-form .pd-shell{width:100%;min-width:0}
+.menu[data-aie-dialog] .premium-form .menubox button.pd-trigger,.menu[data-aie-dialog] .premium-form button.pd-trigger{box-sizing:border-box;width:100%;min-height:44px;height:44px;padding:6px 12px!important}
+.menu[data-aie-dialog] .premium-form .pf-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px;min-width:0}
+.menu[data-aie-dialog] .premium-form .pf-actions>button{max-width:100%;white-space:normal}
+.menu[data-aie-dialog] .premium-form .pf-heading{display:block;text-align:left;margin:12px 0 4px;font:inherit;font-weight:600}
+.menu[data-aie-dialog] .premium-form .pf-label .cc-info{flex:none;min-height:44px!important;width:44px}
+.menu[data-aie-dialog=configuration] [data-cc-root]:has([data-form=lightning])>.cc-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.menu[data-aie-dialog=configuration] [data-cc-root]:has([data-form=lightning])>.cc-actions>[data-cc-action=review]{opacity:.85}
+@container premium-form (max-width:280px){.menu[data-aie-dialog] .premium-form .pf-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0}.menu[data-aie-dialog] .premium-form .pf-control{justify-self:start}.menu[data-aie-dialog] .premium-form .pf-row>button{justify-self:start;max-width:180px}.menu[data-aie-dialog] .premium-form .pf-actions{justify-content:flex-start}}
+@media(max-width:380px){.menu[data-aie-dialog=configuration] [data-cc-root]:has([data-form=lightning])>.cc-actions{flex-direction:column;align-items:stretch}}
+.menu[data-aie-dialog=configuration]:has([data-form=lightning]) .menubox{height:auto;max-height:calc(100dvh - 24px)}
+.menu[data-aie-dialog=configuration] [data-cc-root]:has([data-form=lightning])>.cc-actions>[data-cc-action=save]{font-weight:600!important}
+.menu[data-aie-dialog=configuration]:has([data-form=lightning]){width:min(650px,calc(100vw - 16px))}
+.menu[data-aie-dialog=configuration] .premium-form[data-form=lightning] .pf-row{grid-template-columns:minmax(0,1fr) minmax(116px,128px)}
+@container premium-form (max-width:315px){.menu[data-aie-dialog=configuration] .premium-form[data-form=lightning] .pf-row{grid-template-columns:minmax(0,1fr)}}
 `;

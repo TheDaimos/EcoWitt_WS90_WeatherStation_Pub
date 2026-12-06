@@ -19,6 +19,12 @@
       }
     ]
   },
-  "lifecycle": {"after_install": "home_assistant_restart"},
-  "policy": {"allow_symlinks": false, "max_files": 180, "max_uncompressed_bytes": 16777216}
+  "lifecycle": {
+    "after_install": "home_assistant_restart"
+  },
+  "policy": {
+    "allow_symlinks": false,
+    "max_files": 512,
+    "max_uncompressed_bytes": 134217728
+  }
 }

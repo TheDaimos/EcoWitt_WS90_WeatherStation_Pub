@@ -11,13 +11,13 @@ on:
       - 'docs/V2.4.0-PRESERVATION.json'
       - 'docs/previews/v2_4_0/**'
       - 'docs/CLAUDE-WETTEREFFEKTE-AUFTRAG.md'
-      - 'docs/V3.0.8-DELIVERY.json'
-      - 'docs/V3.0.8-DEV-HANDOFF.md'
-      - 'docs/V3.0.8-TESTS.md'
-      - 'docs/V3.0.8-VALIDATION.json'
-      - 'docs/V3.0.8-PRESERVATION.json'
-      - 'docs/V3.0.8-DRA-REMOTE.json'
-      - 'docs/previews/v3_0_8/**'
+      - 'docs/V3.0.9-DELIVERY.json'
+      - 'docs/V3.0.9-DEV-HANDOFF.md'
+      - 'docs/V3.0.9-TESTS.md'
+      - 'docs/V3.0.9-VALIDATION.json'
+      - 'docs/V3.0.9-PRESERVATION.json'
+      - 'docs/V3.0.9-DRA-REMOTE.json'
+      - 'docs/previews/v3_0_9/**'
   workflow_dispatch:
     inputs:
       only:
@@ -65,7 +65,7 @@ jobs:
           RESUME_RUN: ${{ inputs.resume_run }}
         run: |
           [[ "$RESUME_RUN" =~ ^[0-9]+$ ]]
-          gh run download "$RESUME_RUN" --repo "$GITHUB_REPOSITORY" --name WSP-V3.0.8-QA --dir deliveries/V3.0.8/qa
+          gh run download "$RESUME_RUN" --repo "$GITHUB_REPOSITORY" --name WSP-V3.0.9-QA --dir deliveries/V3.0.9/qa
       - name: Validate source and build verified DEV delivery
         env:
           ONLY: ${{ inputs.only }}
@@ -73,40 +73,40 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "$ONLY" = package ]; then
-            mkdir -p deliveries/V3.0.8/qa/chromium
-            cp docs/V3.0.8-VALIDATION.json deliveries/V3.0.8/qa/results.json
-            cp docs/V3.0.8-PRESERVATION.json deliveries/V3.0.8/qa/preservation.json
-            cp docs/previews/v3_0_8/*.png deliveries/V3.0.8/qa/chromium/
+            mkdir -p deliveries/V3.0.9/qa/chromium
+            cp docs/V3.0.9-VALIDATION.json deliveries/V3.0.9/qa/results.json
+            cp docs/V3.0.9-PRESERVATION.json deliveries/V3.0.9/qa/preservation.json
+            cp docs/previews/v3_0_9/*.png deliveries/V3.0.9/qa/chromium/
           elif [ -n "$ONLY" ]; then
-            python tools/test-v308.py --only "$ONLY"
+            python tools/test-v309.py --only "$ONLY"
           else
-            python tools/test-v308.py
+            python tools/test-v309.py
           fi
           if [ -z "$ONLY" ] || [ "$ONLY" = package ]; then
-            python tools/verify-v308-remote.py
-            python tools/build-v308-delivery.py
+            python tools/verify-v309-remote.py
+            python tools/build-v309-delivery.py
           fi
       - name: Upload diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: WSP-V3.0.8-QA
-          path: deliveries/V3.0.8/qa/
+          name: WSP-V3.0.9-QA
+          path: deliveries/V3.0.9/qa/
           if-no-files-found: warn
           retention-days: 14
       - name: Upload complete delivery
         if: inputs.only == '' || inputs.only == 'package'
         uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.0.8-DEV
+          name: Weather-Station-Premium-V3.0.9-DEV
           path: |
-            deliveries/V3.0.8/Weather-Station-Premium-V3.0.8-DEV.zip
-            deliveries/V3.0.8/Weather-Station-Premium-V3.0.8-DEV-Demo.html
-            deliveries/V3.0.8/Weather-Station-Premium-V3.0.8-Previews.zip
-            deliveries/V3.0.8/V3.0.8-MIGRATION.md
-            deliveries/V3.0.8/V3.0.8-INSTALLATION.md
-            deliveries/V3.0.8/V3.0.8-TESTS.md
-            deliveries/V3.0.8/V3.0.8-BEISPIEL.yaml
-            deliveries/V3.0.8/SHA256SUMS.json
+            deliveries/V3.0.9/Weather-Station-Premium-V3.0.9-DEV.zip
+            deliveries/V3.0.9/Weather-Station-Premium-V3.0.9-DEV-Demo.html
+            deliveries/V3.0.9/Weather-Station-Premium-V3.0.9-Previews.zip
+            deliveries/V3.0.9/V3.0.9-MIGRATION.md
+            deliveries/V3.0.9/V3.0.9-INSTALLATION.md
+            deliveries/V3.0.9/V3.0.9-TESTS.md
+            deliveries/V3.0.9/V3.0.9-BEISPIEL.yaml
+            deliveries/V3.0.9/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90

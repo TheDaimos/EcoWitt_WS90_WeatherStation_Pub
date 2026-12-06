@@ -1,7 +1,7 @@
 /* Local icon preferences extend the existing v2 key; no HA/source writes. */
-import {WEATHER_LABELS,WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.8';
+import {WEATHER_LABELS,WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.9';
 import {groupOpen,bindSensorGroups} from './sensor-ui.js?v=3.0.7';
-import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.8';
+import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
 export const iconPreferenceKey=c=>'wsp.aie.icons:'+JSON.stringify([c._hass?.user?.id||'local',c._config.storage_key||c._config.title||'',c._config.entities?.temperature||'']);
 const memory=new WeakMap();
 // An unreadable new sunrise motif falls back to the approved legacy ice image.

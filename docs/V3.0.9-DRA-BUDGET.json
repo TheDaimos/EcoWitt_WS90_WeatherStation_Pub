@@ -8,7 +8,11 @@
   "proposal_bytes": 134217728,
   "preflight_hard_files": 1000,
   "preflight_hard_bytes": 157286400,
-  "manifest_changed": false,
-  "full_payload_measured": false,
-  "next": "Measure verified archive/runtime candidates, then select bounded limits within unchanged real DRA consumer; execute actual install/backup/restore at final E."
+  "manifest_changed": true,
+  "full_payload_measured": true,
+  "next": "Existing original DRA consumer in final delivery job: real isolated V308 -> V309 install/backup/restore, then commit-pinned remote download verification",
+  "managed_files": 254,
+  "local_file_bytes": 55618291,
+  "selected_policy_files": 512,
+  "selected_policy_bytes": 134217728
 }
