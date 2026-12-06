@@ -97,7 +97,7 @@ export class WeatherGlass{
   this.paintSky=!!this.cfg.paint_sky;this.skyOn=this.cfg.sky!==false;
   this.sky=this.cfg.sky_canvas||canvas.parentElement?.querySelector(':scope>canvas.weather-sky')||null;this.sx=this.sky?.getContext('2d')||null;
   this.mode='off';this.active=false;this.wiped=false;this.last=null;this.pointer=null;
-  this.env={temperature:NaN,dewPoint:NaN,humidity:NaN,rainRate:0,rainFloor:0,windSpeed:0,windDirection:NaN,sunAltitude:NaN,atmosphere:'neutral',moonPhase:moonPhaseNow(),cloud:null,storm:false,aieStates:'',precipType:'',scenario:'',now:NaN};
+  this.env={temperature:NaN,dewPoint:NaN,humidity:NaN,rainRate:0,rainFloor:0,windSpeed:0,windDirection:NaN,sunAltitude:NaN,atmosphere:'neutral',moonPhase:moonPhaseNow(),cloud:null,storm:false,aieStates:'',precipType:'',scenario:'',now:NaN,moonImage:'',moonAltitude:NaN,moonAzimuth:NaN,moonFraction:NaN};
   this.D={};this.W=0;this.H=0;this.DPR=1;this.CELL=6;this.GW=0;this.GH=0;
   this.fog=new Float32Array(0);this.fogN=new Float32Array(0);this.prot=new Uint8Array(0);this.fogImg=null;
   this.stat=mk(1,1);this.sxs=this.stat.getContext('2d');this.frost=mk(1,1);this.fxs=this.frost.getContext('2d');this.fogc=mk(1,1);this.fgs=this.fogc.getContext('2d');this.fogLow=mk(1,1);this.flx=this.fogLow.getContext('2d');
@@ -286,6 +286,7 @@ export class WeatherGlass{
   if(this.paintSky&&D.dark>.25)this.drawMoon(c,W*.8,Math.min(H*.13,90),Math.min(W,H)*.045,D.moon);
   if(this.paintSky&&sun>-3){const sy=H*.82-clamp(sun,-3,60)/60*H*.72,sxp=W*.22,v=clamp((sun+3)/8,0,1)*(1-cl*.85),g=c.createRadialGradient(sxp,sy,0,sxp,sy,H*.5);
    g.addColorStop(0,`rgba(255,240,205,${.75*v})`);g.addColorStop(.06,`rgba(255,225,170,${.4*v})`);g.addColorStop(.35,`rgba(255,200,140,${.08*v})`);g.addColorStop(1,'rgba(255,200,140,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+  this.extras?.renderSkyBack(c);c.globalAlpha=1;
   if(cl>0)for(const k of this.clouds){const al=clamp(cl*1.25-k.o*.9,0,1);if(al<=0)continue;const sp=S.CLOUDS[k.k],w=360*k.s,h=170*k.s;
    c.globalAlpha=al*(.35+.55*D.dark);c.drawImage(sp.d,k.x,k.y,w,h);c.globalAlpha=al*(1-D.dark)*.55;c.drawImage(sp.l,k.x,k.y,w,h);if(this.flash>0){c.globalAlpha=this.flash*al*.9;c.drawImage(sp.l,k.x,k.y,w,h)}}
   c.globalAlpha=1;

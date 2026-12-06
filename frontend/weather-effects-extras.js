@@ -61,6 +61,8 @@ export class WeatherExtras{
   E.rays=on&&this.plus&&sun>-3&&sun<25&&cl>.25&&cl<.85&&(m==='clear'||m==='dew'||m==='frost');
   E.shimmer=on&&this.plus&&T>=27&&sun>20&&cl<.5&&D.wind<30&&m==='clear';
   E.glints=on&&D.dark>.45;E.season=seasonOf(this.now());
+  const url=String(e.moonImage||'');if(url!==this.moonUrl){this.moonUrl=url;this.moonImg=null;if(url){const im=new Image();im.decoding='async';im.onload=()=>{if(this.moonUrl!==url)return;this.moonImg=im;this.g.derive?.();this.g.refresh?.()};im.src=url}}
+  const alt=e.moonAltitude;E.moonVis=on&&!this.g.paintSky&&this.moonImg&&fin(alt)?clamp((alt+1)/4,0,1)*clamp((D.dark-.25)/.4,0,1)*(m==='rain'||m==='snow'?.3:1):0;
   const sc=String(e.scenario||'');if(sc!==this.scenario){this.scenario=sc;this.seed(sc)}}
  rareDay(p){const d=Math.floor(this.now()/864e5);return ((d*2654435761)>>>0)%1000/1000<p}
  /* Preview only: start a scene in a meaningful state instead of waiting for hours of weather. */
@@ -204,7 +206,7 @@ export class WeatherExtras{
    c.fillStyle='#f6f7fa';c.beginPath();c.ellipse(x,y-r*.6,r*1.02,r*.22,0,0,TAU);c.fill();c.beginPath();c.arc(x+r*.95,y-r*1.55,r*.24,0,TAU);c.fill()}
   else{c.fillStyle='#22242b';c.fillRect(x-r*.75,y-r*.78,r*1.5,r*.14);c.fillRect(x-r*.5,y-r*1.55,r,r*.8)}}
  /* ---------- rendering: on the glass ---------- */
- renderFilm(c){if(!this.enabled||this.glaze<.02||!this.glazeC)return;if(this.glazeDirty){this.glazeDirty=false;const x=this.glazeC.getContext('2d'),w=this.glazeC.width,h=this.glazeC.height;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);
+ renderFilm(c){if(this.enabled&&this.E.on)this.renderCorona(c);if(!this.enabled||this.glaze<.02||!this.glazeC)return;if(this.glazeDirty){this.glazeDirty=false;const x=this.glazeC.getContext('2d'),w=this.glazeC.width,h=this.glazeC.height;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);
    x.fillStyle=x.createPattern(textures().glaze,'repeat');x.save();x.scale(.5,.5);x.fillRect(0,0,w*2,h*2);x.restore();x.fillStyle='rgba(0,0,0,0)';x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-in';x.drawImage(this.glazeMask,0,0,w,h);x.globalCompositeOperation='source-over'}
   const W=this.g.W,H=this.g.H,a=clamp(this.glaze,0,1);c.save();c.globalAlpha=a*.85;c.drawImage(this.glazeC,0,0,W,H);
   // Glassy sheen: one broad diagonal highlight, like light on a frozen pane.
@@ -218,6 +220,26 @@ export class WeatherExtras{
     c.strokeStyle=`rgba(${col},${a*.85})`;c.lineWidth=.6;c.beginPath();c.moveTo(x-l,y);c.lineTo(x+l,y);c.moveTo(x,y-l);c.lineTo(x,y+l);c.stroke();c.fillStyle=`rgba(${col},${a})`;c.beginPath();c.arc(x,y,.7+a*.6,0,TAU);c.fill()}}}}
  /* ---------- rendering: sky (behind the tiles) ---------- */
  sunPos(){const g=this.g,hh=Math.min(g.H,700),sun=this.E.sun;return {x:g.W*.22,y:hh*.82-clamp(sun,-6,60)/60*hh*.72,hh}}
+ // Live moon position from the calculated azimuth/altitude (south view: east left, west right); preview keeps the painted moon.
+ moonPos(){const g=this.g,e=g.env,W=g.W,H=g.H,hh=Math.min(H,700),R=clamp(Math.min(W,H)*.042,16,44);
+  if(!g.paintSky&&fin(e.moonAltitude)&&fin(e.moonAzimuth)){let az=((e.moonAzimuth%360)+360)%360;const x=W*clamp((az-90)/180,.07,.93),top=this.anchors.tiles.length?Math.min(...this.anchors.tiles.map(t=>t.y)):hh*.6,lo=R*1.5,hi=Math.max(lo,top-R*1.3),y=hi-(hi-lo)*clamp(e.moonAltitude/60,0,1);return {x,y,R}}
+  return {x:W*.8,y:Math.min(H*.13,90),R:Math.min(W,H)*.045}}
+ moonLight(){const e=this.g.env;return fin(e.moonFraction)?clamp(e.moonFraction,0,1):.5-.5*Math.cos(TAU*(fin(this.g.D.moon)?this.g.D.moon:0))}
+ /* The real lunar artwork in the live sky, behind clouds, fog and precipitation. */
+ renderSkyBack(c){const E=this.E;if(!this.enabled||!E.on||!(E.moonVis>0)||!this.moonImg)return;const p=this.moonPos(),ill=this.moonLight(),v=E.moonVis;
+  const q=c.createRadialGradient(p.x,p.y,p.R*.6,p.x,p.y,p.R*4.2);q.addColorStop(0,`rgba(214,228,255,${.22*v*(.3+.7*ill)})`);q.addColorStop(.35,`rgba(170,195,240,${.07*v*(.3+.7*ill)})`);q.addColorStop(1,'rgba(170,195,240,0)');c.fillStyle=q;c.beginPath();c.arc(p.x,p.y,p.R*4.2,0,TAU);c.fill();
+  c.save();c.globalAlpha=v;c.drawImage(this.moonImg,p.x-p.R,p.y-p.R,p.R*2,p.R*2);c.restore()}
+ /* Corona on fogged glass: rings around the moon and small ones around bright stars, only where the pane is
+    actually fogged (masked by the condensation field) – wiping the glass clears the corona with the fog. */
+ renderCorona(c){const g=this.g,D=g.D,E=this.E;if(!g.fogAny||D.dark<.35||!g.fogLow)return;const moonOn=g.paintSky?D.dark>.25:E.moonVis>0,starsOn=D.stars>.15;if(!moonOn&&!starsOn)return;
+  const W=g.W,H=g.H,w=Math.max(1,Math.round(W/2)),h=Math.max(1,Math.round(H/2));if(!this.coronaC||this.coronaC.width!==w||this.coronaC.height!==h)this.coronaC=mk(w,h);const x=this.coronaC.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.setTransform(.5,0,0,.5,0,0);
+  if(moonOn){const p=this.moonPos(),ill=this.moonLight(),s=(.3+.7*ill)*(g.paintSky?1:E.moonVis),R=p.R,q=x.createRadialGradient(p.x,p.y,R*.8,p.x,p.y,R*10);
+   q.addColorStop(0,`rgba(244,248,255,${.8*s})`);q.addColorStop(.13,`rgba(214,230,255,${.42*s})`);q.addColorStop(.22,`rgba(150,190,255,${.16*s})`);q.addColorStop(.29,`rgba(255,240,196,${.4*s})`);q.addColorStop(.36,`rgba(255,160,110,${.42*s})`);q.addColorStop(.42,`rgba(190,90,120,${.16*s})`);q.addColorStop(.48,`rgba(140,120,235,${.22*s})`);q.addColorStop(.56,`rgba(110,205,255,${.3*s})`);q.addColorStop(.64,`rgba(170,255,200,${.14*s})`);q.addColorStop(.72,`rgba(255,215,150,${.2*s})`);q.addColorStop(.8,`rgba(255,140,140,${.14*s})`);q.addColorStop(.9,`rgba(160,140,240,${.06*s})`);q.addColorStop(1,'rgba(160,140,240,0)');x.fillStyle=q;x.beginPath();x.arc(p.x,p.y,R*10,0,TAU);x.fill()}
+  if(starsOn){if(!this.brightStars||this.brightStars.src!==g.stars){this.brightStars=g.stars.filter(s=>s.b>.35).sort((a,b)=>b.b-a.b).slice(0,this.plus?26:14);this.brightStars.src=g.stars}
+   for(const st of this.brightStars){const tw=.65+.35*Math.sin(g.time*st.sp+st.ph),a=Math.min(1,D.stars*st.b*1.4*tw),r=6+st.b*12;if(a<.05)continue;const q=x.createRadialGradient(st.x,st.y,0,st.x,st.y,r);
+    q.addColorStop(0,`rgba(255,255,255,${.55*a})`);q.addColorStop(.25,`rgba(${st.c},${.22*a})`);q.addColorStop(.55,`rgba(150,200,255,${.12*a})`);q.addColorStop(.75,`rgba(255,180,140,${.08*a})`);q.addColorStop(1,'rgba(255,180,140,0)');x.fillStyle=q;x.beginPath();x.arc(st.x,st.y,r,0,TAU);x.fill()}}
+  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='destination-in';x.imageSmoothingEnabled=true;x.drawImage(g.fogLow,0,0,w,h);x.globalCompositeOperation='source-over';
+  c.save();c.globalCompositeOperation='lighter';c.drawImage(this.coronaC,0,0,W,H);c.restore()}
  renderSky(c){if(!this.enabled||!this.E.on)return;const g=this.g,D=g.D,W=g.W,H=g.H,E=this.E;
   if(this.lights&&D.dark>.4){if(!this.lightList){const r=prng(911);this.lightList=Array.from({length:12},()=>({x:r()*W,y:H*(.86+r()*.12),s:2+r()*5,c:['255,196,130','255,226,170','170,210,255','255,150,120','190,255,200'][Math.floor(r()*5)],ph:r()*9}))}
    for(const l of this.lightList){const a=.22*D.dark*(.75+.25*Math.sin(this.t*.7+l.ph)),q=c.createRadialGradient(l.x,l.y,0,l.x,l.y,l.s*3);q.addColorStop(0,`rgba(${l.c},${a})`);q.addColorStop(1,`rgba(${l.c},0)`);c.fillStyle=q;c.fillRect(l.x-l.s*3,l.y-l.s*3,l.s*6,l.s*6)}}
@@ -226,8 +248,7 @@ export class WeatherExtras{
   if(E.halo){const p=this.sunPos(),rr=Math.min(W,p.hh)*.33,a=.16*clamp(1-Math.abs(E.cl-.35)/.3,0,1);if(a>0){const q=c.createRadialGradient(p.x,p.y,rr*.86,p.x,p.y,rr*1.12);q.addColorStop(0,'rgba(255,150,110,0)');q.addColorStop(.38,`rgba(255,150,110,${a})`);q.addColorStop(.55,`rgba(255,240,215,${a*.85})`);q.addColorStop(.78,`rgba(175,210,255,${a*.45})`);q.addColorStop(1,'rgba(175,210,255,0)');
    c.fillStyle=q;c.beginPath();c.arc(p.x,p.y,rr*1.12,0,TAU);c.arc(p.x,p.y,rr*.86,0,TAU,true);c.fill();
    if(E.sun<30)for(const s of [-1,1]){const x=p.x+s*rr*1.03,y=p.y,q2=c.createLinearGradient(x-s*8,y,x+s*rr*.35,y);q2.addColorStop(0,`rgba(255,140,100,${a*2.2})`);q2.addColorStop(.15,`rgba(255,245,225,${a*2.4})`);q2.addColorStop(.35,`rgba(170,205,255,${a*1.2})`);q2.addColorStop(1,'rgba(200,220,255,0)');c.fillStyle=q2;c.beginPath();c.ellipse(x+s*rr*.12,y,rr*.2,rr*.05,0,0,TAU);c.fill()}}}
-  if(E.corona&&D.dark>.4){const x=W*.8,y=Math.min(H*.13,90),R=Math.min(W,H)*.045,ill=.5-.5*Math.cos(TAU*(fin(D.moon)?D.moon:0)),s=clamp(D.fogSky*1.4+D.condens*.6+.2,0,1)*D.dark*(.25+.75*ill);if(s>.04){
-   if(!g.paintSky){const m=c.createRadialGradient(x,y,0,x,y,R*1.6);m.addColorStop(0,`rgba(245,248,255,${.55*s})`);m.addColorStop(.6,`rgba(225,235,250,${.25*s})`);m.addColorStop(1,'rgba(225,235,250,0)');c.fillStyle=m;c.beginPath();c.arc(x,y,R*1.6,0,TAU);c.fill()}
+  if(E.corona&&D.dark>.4&&(g.paintSky||E.moonVis>0)){const mp=this.moonPos(),x=mp.x,y=mp.y,R=mp.R,ill=this.moonLight(),s=clamp(D.fogSky*1.4+.15,0,1)*D.dark*(.25+.75*ill)*(g.paintSky?1:E.moonVis);if(s>.04){
    const q=c.createRadialGradient(x,y,R*.9,x,y,R*7.5);q.addColorStop(0,`rgba(235,242,255,${.32*s})`);q.addColorStop(.22,`rgba(205,222,255,${.16*s})`);q.addColorStop(.36,`rgba(255,242,205,${.14*s})`);q.addColorStop(.48,`rgba(255,172,128,${.13*s})`);q.addColorStop(.56,`rgba(150,135,220,${.06*s})`);q.addColorStop(.68,`rgba(135,200,255,${.08*s})`);q.addColorStop(.8,`rgba(255,190,140,${.06*s})`);q.addColorStop(1,'rgba(255,190,140,0)');c.fillStyle=q;c.beginPath();c.arc(x,y,R*7.5,0,TAU);c.fill()}}
   for(const d of this.dust){const f=Math.sin(this.t*d.sp*2+d.ph),a=f>.94?(f-.94)*16:.12;if(a<.05)continue;c.fillStyle=`rgba(${d.c<.3?'255,225,200':d.c<.6?'200,225,255':'255,255,255'},${Math.min(1,a)})`;c.fillRect(d.x,d.y,1.2,1.2);if(a>.6){c.strokeStyle=`rgba(255,255,255,${a*.5})`;c.lineWidth=.5;c.beginPath();c.moveTo(d.x-3,d.y+.6);c.lineTo(d.x+4,d.y+.6);c.moveTo(d.x+.6,d.y-3);c.lineTo(d.x+.6,d.y+4);c.stroke()}}
   if(this.hail.length){const hard=E.hail;for(const p of this.hail){const s=hard?1.6+p.z*3.4:1.1+p.z*2.2,a=hard?.7+p.z*.3:.5+p.z*.4;if(hard){c.strokeStyle=`rgba(225,238,255,${a*.35})`;c.lineWidth=s*.8;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-D.wx*.5*s*5,p.y-s*5);c.stroke()}

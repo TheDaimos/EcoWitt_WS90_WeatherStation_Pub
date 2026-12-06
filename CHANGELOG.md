@@ -6,6 +6,8 @@
 - Wettereffekte (Claude), Living und Living+, Classic unverändert: Schneehauben mit Verwehung und Wechte, Nassschnee (Living+ mit abrutschenden Klumpen), Tau-/Wiedergefrierzyklus mit Eiszapfen an Kachel- und Symbol-Unterkanten (nur aus Schmelzwasser oder gefrierendem Regen, tiefer = länger), Bodenfrost an unteren Kachelkanten inkl. Blitzeis-Schimmer, Glatteis mit Kratz-Wischen, Hagel/Graupel (nur bei AIE-Zustand hail_possible/graupel_possible), Nachtglanz in Tropfen nur von fernen Lichtquellen, Mondkorona, seltener Halo mit Nebensonnen, Schneemann (Advent mit Mütze und Schal; kippt in einer Bewegung, Kopf löst sich) und Weihnachtsschlitten (1.12.–6.1.). Nur Living+: Diamantstaub, Sonnenstrahlen, Hitzeflimmern ausschließlich im Himmel.
 - Neue Optionen `weather_effects.extended_effects`, `seasonal`, `distant_lights`; 15 neue Vorschau-Szenen, Schalter Schlitten und Lichter in der Ferne.
 - Korrektur: Living+ importierte den Kern mit abweichendem Cache-Marker (doppelte Modulinstanz); jetzt einheitlich `?v=3.5.0`.
+- Premium-Glasfenster für das Mondphasen-Fenster (neues Modul glass-window.js; leuchtender Silberrand, Milchglas, Reflexe, Eckenglanz, Glanzlauf beim Öffnen; Layout unverändert).
+- Live-Mond im Himmel aus den vorhandenen Mondphasen-Bildern (Position aus Azimut/Höhe im freien Himmel oberhalb der Kacheln); Korona um Mond und helle Sterne auf beschlagener Scheibe, wird beim Wischen mit dem Beschlag entfernt.
 - Funktion, Design, AIE, Sensorlogik und Karten-Markup sonst unverändert.
 
 # V3.0.17 DEV · FINAL quality gate

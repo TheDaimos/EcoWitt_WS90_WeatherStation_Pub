@@ -110,6 +110,13 @@ Gilt für Living und Living+ (Classic bleibt unverändert). Abschaltbar mit `ext
 - **Halo mit Nebensonnen:** Selten (an etwa jedem dritten passenden Tag) bei dünner Bewölkung, tiefer bis mittlerer Sonne und Kälte: ein feiner Ring mit rötlicher Innenkante, bei tiefer Sonne zusätzlich zwei Nebensonnen.
 - **Nur Living+:** **Diamantstaub** (glitzernde Eiskristalle in sehr kalter, klarer, ruhiger Luft), **Sonnenstrahlen** (Dämmerungsstrahlen bei aufgelockerter Bewölkung, sichtbar zwischen den Kacheln) und **Hitzeflimmern** ab 27 °C bei Sonne – nur im Himmel und als Luftspiegelungsstreifen am unteren Rand. Zahlen, Graphen und Karteninhalte werden nie verzerrt.
 
+**Mond und Korona (seit Schritt 2)**
+- **Mond im Himmel:** Live erscheint der Mond als echtes Mondbild der aktuellen Phase aus der Mondphasen-Kachel, nur wenn er über dem Horizont steht und es dunkel ist. Er steht im freien Himmel oberhalb der Kacheln: links bei Osten, rechts bei Westen, höher bei größerer Mondhöhe. Wolken, Nebel und Niederschlag ziehen davor vorbei.
+- **Korona auf der beschlagenen Scheibe:** Ist die Scheibe nachts beschlagen, zeigt sich um den Mond ein farbiger Ring (bläulich-weiß, gelb, rotbraun, violett, blau) und um helle Sterne eine kleine Korona. Sie entsteht nur dort, wo tatsächlich Beschlag liegt: **Wischen entfernt die Korona** zusammen mit dem Beschlag, und sie kehrt mit dem Beschlag langsam zurück.
+
+**Glasfenster der Mondphasen**
+- Das Mondphasen-Fenster (Chevron in der Sonne-&-Mond-Kachel) ist ein Premium-Glasfenster: leuchtender Silberrand mit Lichtpunkten, dunkles Milchglas, das den Hintergrund weich verschwimmen lässt, feine Innenkante, diagonale Reflexe, Sterneglanz an den Ecken und ein einmaliger Glanzlauf beim Öffnen. Die aktuelle Phase steht in einer eigenen kleinen Glaskachel. Aufteilung und Inhalt sind unverändert. Bei „Bewegung reduzieren“ ohne Animation.
+
 **Jahreszeit**
 - **Weihnachtsschlitten:** Vom 1. Dezember bis 6. Januar in klaren, dunklen Nächten etwa alle 20–40 Minuten (an Heiligabend öfter): eine dunkle Silhouette mit Rentieren, die in einem Bogen über den Himmel zieht und eine feine glitzernde Spur hinterlässt. Kein Ton, nichts vor der Scheibe.
 - Schneemann und Schlitten lassen sich mit `seasonal: false` abschalten.

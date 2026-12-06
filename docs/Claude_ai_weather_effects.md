@@ -266,6 +266,18 @@ Mit `T = temperature ?? 6`. `Td = dewPoint ?? dewPointFrom(T,rh) ?? T-4`, höchs
 
 ---
 
+## 6b. Mond im Himmel, Glas-Korona und Glasfenster (V3.5.0, Schritte 1–2)
+
+- **Glasfenster** `frontend/glass-window.js` → `glassWindowCSS`. Es wird von der Karte nach allen anderen Stilen eingefügt. Selektor `:is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)`; die doppelte Klasse sticht `lunar-refinement.js`/`views.js`, wiederverwendbar als `.wsp-glass`.
+  - **Rand** als `::before` mit `padding:2px` und Maske `content-box` exclude. Nicht als `border-box`-Hintergrund, sonst schimmert der Verlauf durch die halbtransparente Scheibe und die Mitte wird milchig. Konischer Silberverlauf mit vier Lichtpunkten.
+  - **Scheibe:** Reflexbänder und Glanz als `padding-box`-Ebenen über dunklem Grundton (Alpha .86–.9), `backdrop-filter: blur(16px) saturate(1.35)`, Außenleuchten und Innenkanten per `box-shadow`, Innenlinie per `outline-offset:-7px`.
+  - **`::after`:** Sterneglanz und Kantenstreifen, ruhiges Pulsieren über 7 s.
+  - **Kopfzeile:** Lichtlinie, einmaliger Glanzlauf (`wspSheen` 1,7 s).
+  - **Aktuelle Phase:** eigene Glaskachel mit maskiertem Rand und Lichtlinie am Boden.
+  - Reduzierte Bewegung schaltet die Animationen aus; ein Fallback ohne `backdrop-filter` ist eingebaut.
+- **Mond:** Die Karte liefert `moonImage` (Bild der `.moon-cycle-item.is-current`), `moonAltitude`, `moonAzimuth` und `moonFraction` aus `celestial()`. `WeatherExtras.moonPos()` gibt x = W·clamp((Az−90)/180, .07, .93) zurück. y wird linear zwischen 1,5·R unter der Oberkante und 1,3·R über der obersten Kachel abgebildet, Höhe 0..60°. `E.moonVis` ergibt sich aus Höhe (ab −1°), Dunkelheit und Bildladezustand; bei Regen oder Schnee .3. Gezeichnet wird er in `renderSkyBack()` vor Wolken und Nebel. In der Vorschau bleibt der gemalte Mond.
+- **Glas-Korona** `renderCorona()` in `renderFilm`: Ringe (Radius 10·R, Spektralfolge) und Stern-Koronen (14 bzw. Living+ 26 hellste Sterne, Radius 6–18 px) werden auf einen Canvas mit halber Auflösung gezeichnet. Dieser wird mit `destination-in` durch `fogLow` (Beschlagsdichte) maskiert und dann `lighter` aufs Glas gelegt. Damit gibt es Korona nur auf Beschlag, und Wischen entfernt sie automatisch. Die Himmels-Korona im Luftnebel nutzt nur noch `fogSky`.
+
 ## 7. Tests
 - `frontend/tests/test-v350-effects.py --browser chromium|webkit --out DIR` (85 Prüfungen): Advent- und Schlittenkalender, Konfigurationsschalter, Classic ohne Erweiterungen, je Living und Living+: Anker aus der Karte, AIE-Zustände im env, Schneedecke wächst und schmilzt zu Wasser, keine Eiszapfen ohne Wasser, Eiszapfen aus wiedergefrierendem Wasser (tiefer = länger) und Schmelze, Glatteis nur bei gefrierendem Regen samt Kratzspänen, Bodenfrost, Hagel und Graupel nur mit AIE-Zustand, Korona, Nachtglanz, Stufengrenzen für Living+, Himmels-Canvas unter dem Glas, Platz und Sturz des Schneemanns, Schlitten nur im Advent, sichtbare Pixel per Screenshot, Rechenzeit pro Bild, alle 15 neuen Vorschau-Szenen, Schlitten- und Lichter-Schalter, kein Überlauf, keine JS-Fehler.
 - Die Pipeline `tools/test-v350.py` prüft die Preservation byte-genau gegen `cf52186`: Die Karte darf sich nur um die Versionsmarker und die dokumentierten Effekt-Verdrahtungen ändern, Classic gar nicht.

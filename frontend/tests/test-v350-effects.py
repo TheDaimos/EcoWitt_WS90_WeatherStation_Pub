@@ -119,6 +119,27 @@ try:
         check(T+'winter_visible',px>3000,px)
         card.screenshot(path=str(OUT/f'v350-{tier}-winter.png'))
         page.evaluate("(()=>{const g=demoCard._glass;g.extras.reset();g.pause(false);g.update({aieStates:demoCard._effectEnv().aieStates});demoCard._updateEffects()})()")
+    # Live moon from the card's lunar artwork, placed in the free sky above the tiles; corona on fogged glass, cleared by wiping.
+    page.evaluate("demoCard._setWeatherEngine('living',false)")
+    env=page.evaluate("(()=>{const e=demoCard._effectEnv();return {img:e.moonImage,alt:typeof e.moonAltitude,frac:typeof e.moonFraction}})()")
+    check('moon_env_from_card',('moon-' in env['img'] and env['img'].startswith('http')) or env['img'].startswith('data:image'),env)
+    mo=page.evaluate("""(async()=>{const g=demoCard._glass,X=g.extras;g.pause(true);g.clearAll(true);X.reset();X.refreshAnchors(true);const url=demoCard._effectEnv().moonImage;
+      g.setMode('dew');g.update({temperature:6.4,dewPoint:5.9,windSpeed:1,sunAltitude:-30,cloud:0,atmosphere:'stars',aieStates:'dew_possible',moonImage:url,moonAltitude:30,moonAzimuth:230,moonFraction:.97});
+      for(let i=0;i<40&&!X.moonImg;i++)await new Promise(r=>setTimeout(r,50));g.warm(40);g.renderSky();g.render();const p=X.moonPos(),top=Math.min(...X.anchors.tiles.map(t=>t.y)),C=g.CELL,i=Math.floor(p.y/C)*g.GW+Math.floor(p.x/C),before=g.fog[i],corona=!!X.coronaC;
+      g.erase([p.x-60,p.y],[p.x+60,p.y]);const after=g.fog[i];return {vis:X.E.moonVis,y:p.y,R:p.R,top,before,after,corona}})()""")
+    check('moon_visible_in_free_sky',mo['vis']>.9 and mo['y']+mo['R']<=mo['top'],mo)
+    check('corona_on_fogged_glass',mo['corona'] and mo['before']>.3,mo)
+    check('wipe_clears_corona_area',mo['after']<mo['before']*.5,mo)
+    page.evaluate("(()=>{const g=demoCard._glass;g.extras.reset();g.update({moonAltitude:-20});g.pause(false);demoCard._updateEffects()})()")
+    check('moon_hidden_below_horizon',page.evaluate("demoCard._glass.extras.E.moonVis===0"))
+    # Glass window of the lunar phases (chevron): material, rim ring, glints, layout untouched.
+    tg=card.locator('[data-lunar-toggle]').first;tg.scroll_into_view_if_needed();tg.click();page.wait_for_timeout(400)
+    gw=page.evaluate("""(()=>{const m=demoCard.shadowRoot.querySelector('.lunar-dock>.moon-cycle'),cs=getComputedStyle(m),b=getComputedStyle(m,'::before'),a=getComputedStyle(m,'::after'),cur=m.querySelector('.moon-cycle-item.is-current');
+      return {r:cs.borderTopLeftRadius,blur:(cs.backdropFilter||cs.webkitBackdropFilter||'')+'',rim:b.content!=='none'&&(b.maskImage||b.webkitMaskImage||'').includes('gradient'),glint:a.content!=='none'&&a.backgroundImage.includes('radial-gradient'),grid:getComputedStyle(m.querySelector('.moon-cycle-grid')).display,cur:!!cur&&getComputedStyle(cur,'::before').content!=='none',items:m.querySelectorAll('.moon-cycle-item').length}})()""")
+    check('glass_window_material',gw['r']=='22px' and 'blur' in gw['blur'] and gw['rim'] and gw['glint'],gw)
+    check('glass_window_layout_untouched',gw['grid']=='grid' and gw['items']==8 and gw['cur'],gw)
+    card.locator('.lunar-dock>.moon-cycle').first.screenshot(path=str(OUT/'v350-glass-moon-window.png'))
+    tg.click();page.wait_for_timeout(200)
     # Frame cost sanity in Living+ with the heaviest winter scene (software rendering in CI, generous bound).
     cost=page.evaluate("(()=>{const g=demoCard._glass,X=g.extras;g.pause(true);X.reset();g.setMode('snow');g.update({temperature:-2,dewPoint:-3,rainRate:2,aieStates:'snow_possible'});X.snow=.9;X.preIcicles(.9);X.spawnMan(true);g.warm(2);const t0=performance.now();for(let i=0;i<60;i++){g.stepSky(1/30);g.stepGlass(1/30);g.renderSky();g.render()}const r=(performance.now()-t0)/60;X.reset();g.pause(false);return r})()")
     # Headless WebKit on Linux paints canvases in software (no GPU); its bound only catches runaway costs.
