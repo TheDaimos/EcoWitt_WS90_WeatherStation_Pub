@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "1/13 categories processed",
+    "B": "2/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "partial: protected-code/write-handler proof passed; full installed V309/DRA delivery blocked by archive"
@@ -3071,9 +3071,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "66f9b419e9ca8bd4025672f34784db2d45adfff0f80c75609fce9ffb26f28a43",
-      "asset_id": null,
+      "asset_id": "aie-v308-07-bronze-gold-aufspritzendes-regenwasser-2048",
       "pixel_sha256": "224fbb04a2260bb52c968439df55a01983087132b8ed49ca836f6a9b6cee03c9",
       "original_dimensions": [
         2048,
@@ -3087,7 +3087,26 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-07-bronze-gold-aufspritzendes-regenwasser-2048",
+          "phash_distance": 2,
+          "rgba_mae_128": 0.606
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_07.png",
+      "provided_retina_sha256": "0429122fd797fce17c2aac5c467225e7ae2ca2fc429b7ed2b688966ac1929a3f",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "66311984856320a9b0f09c1b95ef1fdef7bfbcdb29c7960c42775c870a620bfe",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 1.145
     },
     {
       "source_filename": "08_Bronze_Gold_Hausdach_2048.png",
@@ -3097,9 +3116,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "f13fee868ab13ba18e4bdd2e7780c9f67057681488cfc295b3228f91888d36f1",
-      "asset_id": null,
+      "asset_id": "aie-v308-08-bronze-gold-hausdach-2048",
       "pixel_sha256": "da94d69110e84c9383b9e5b0f945c2f291738c24084e33def99448d6d7f45cb3",
       "original_dimensions": [
         2048,
@@ -3113,7 +3132,31 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-08-bronze-gold-hausdach-2048",
+          "phash_distance": 0,
+          "rgba_mae_128": 0.531
+        },
+        {
+          "asset": "settings-gear",
+          "phash_distance": 12,
+          "rgba_mae_128": 45.535
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_08.png",
+      "provided_retina_sha256": "02e1db3623eb53bf5116d748397e4dce77879d436d65206fa2c5b69e97d9b48f",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "27a5fe20d2d2464d82cf962f4af2770247d15c67426732761d8c03dd889bd25d",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 1.175
     },
     {
       "source_filename": "01_Platin_Silber_Berglandschaft_2048.png",
@@ -3123,9 +3166,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "3b8d0ed183cd0036e3e4acd6a702d612cd1f260fbda25be026dc52dac9a00c60",
-      "asset_id": null,
+      "asset_id": "aie-v308-01-platin-silber-berglandschaft-2048",
       "pixel_sha256": "146b1478cc87d77e8cb19aee25f0d04806ca771afc61806a446e7b32f13e8a85",
       "original_dimensions": [
         2048,
@@ -3139,7 +3182,36 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-01-platin-silber-berglandschaft-2048",
+          "phash_distance": 0,
+          "rgba_mae_128": 1.172
+        },
+        {
+          "asset": "aie-v308-05-bronze-gold-berglandschaft-2048",
+          "phash_distance": 10,
+          "rgba_mae_128": 25.171
+        },
+        {
+          "asset": "aie-v308-sturmischer-regen-uber-spiegelndem-wasser-2",
+          "phash_distance": 12,
+          "rgba_mae_128": 37.837
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_01.png",
+      "provided_retina_sha256": "9e905a4b265b642c1698b7d545be1bb707aca5fed05454eccf3eda9dc11c35c2",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "ce24cbd19b9daf05550e4da1f385ea5aa40c969ed888dd0afd345d30d9fef020",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 2.287
     },
     {
       "source_filename": "02_Platin_Silber_Regennasse_Blaetter_2048.png",
@@ -3149,9 +3221,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "c5f03db33d96d2776e8a8d6aa0e1ce0e8da4a748d32a420fdbfc17f11cf636cf",
-      "asset_id": null,
+      "asset_id": "aie-v308-02-platin-silber-regennasse-blaetter-2048",
       "pixel_sha256": "c4d5914a323534682447e070bd24ccb9647c3428ab30284a07895d1b8bae4c49",
       "original_dimensions": [
         2048,
@@ -3165,7 +3237,26 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-02-platin-silber-regennasse-blaetter-2048",
+          "phash_distance": 2,
+          "rgba_mae_128": 1.462
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_02.png",
+      "provided_retina_sha256": "18637303a31ecbd73a9018abe375edd0478ce1a4f37323ff4d5106e07639be5c",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "4dfb64c8ca7d6c688267345ebe1ce138350ef161aac473275d22d7ae00d92df7",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 2.691
     },
     {
       "source_filename": "03_Platin_Silber_Aufspritzendes_Regenwasser_2048.png",
@@ -3175,9 +3266,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "e68974e0ad62659cd5568188e55a436c281171069307037924441da6cce20762",
-      "asset_id": null,
+      "asset_id": "aie-v308-03-platin-silber-aufspritzendes-regenwasser-2048",
       "pixel_sha256": "3cf7bd8b62291bedfc42bf38801277f14860445e518f72192d5e17bf41940632",
       "original_dimensions": [
         2048,
@@ -3191,7 +3282,26 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-03-platin-silber-aufspritzendes-regenwasser-2048",
+          "phash_distance": 2,
+          "rgba_mae_128": 1.26
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_03.png",
+      "provided_retina_sha256": "f249c6db029f09b47e2edd71e95ca782703adfb9d968ceee5e5cf4a2529dd899",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "d3f44f6bdbff3b21969bc66120f7fb3b1beb90b8b0eed8a0e11ea596b3708565",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 2.447
     },
     {
       "source_filename": "04_Platin_Silber_Hausdach_2048.png",
@@ -3201,9 +3311,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "42675701cce7da20b8189b2b178bce94a58b78b71392dd4cca0dbc9da4a783f6",
-      "asset_id": null,
+      "asset_id": "aie-v308-04-platin-silber-hausdach-2048",
       "pixel_sha256": "2436393c5f718eab1f5eb76f65a7760d3f47846282e767e4f20d2d392fe50999",
       "original_dimensions": [
         2048,
@@ -3217,7 +3327,26 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-04-platin-silber-hausdach-2048",
+          "phash_distance": 2,
+          "rgba_mae_128": 0.893
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_04.png",
+      "provided_retina_sha256": "8eed6fcf686b12d235ad94fc8dde4f70ed3abbcb7eac00bc0568073224828109",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "5c93e664bf3c60ec7f801465b04f821380cd4be504105cc55720a3969d382c60",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 2.13
     },
     {
       "source_filename": "05_Bronze_Gold_Berglandschaft_2048.png",
@@ -3227,9 +3356,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "fae594a46db10fab39a932c0245dd302b66e066f84835a8a454b319884bd5371",
-      "asset_id": null,
+      "asset_id": "aie-v308-05-bronze-gold-berglandschaft-2048",
       "pixel_sha256": "d9e788e978a5858a86cf71f49b8de7d2c29c10c38a243aba5ed17c132b70e3cb",
       "original_dimensions": [
         2048,
@@ -3243,7 +3372,36 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-05-bronze-gold-berglandschaft-2048",
+          "phash_distance": 0,
+          "rgba_mae_128": 0.616
+        },
+        {
+          "asset": "aie-v308-01-platin-silber-berglandschaft-2048",
+          "phash_distance": 10,
+          "rgba_mae_128": 24.786
+        },
+        {
+          "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+          "phash_distance": 12,
+          "rgba_mae_128": 37.404
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_05.png",
+      "provided_retina_sha256": "fd18ad2883ac28fb9e6645e34e2cd699e294d88c1617b33b670f9188f713ea87",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "5211eaf0e8b9efd86e685e22cc44a378c71db3aa980d36eb85d78536c8f34b1d",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 1.304
     },
     {
       "source_filename": "06_Bronze_Gold_Regennasse_Blaetter_2048.png",
@@ -3253,9 +3411,9 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "already-existing",
       "source_sha256": "c54ad2e8073a2cd791f9d77d55268278a0ad0f62e9ad94c9c76ccfb2469ea762",
-      "asset_id": null,
+      "asset_id": "aie-v308-06-bronze-gold-regennasse-blaetter-2048",
       "pixel_sha256": "1f330b7c0d931812eea40cd71b1ff4b33afdc772f9c4f23cf29239ba4a9f85bb",
       "original_dimensions": [
         2048,
@@ -3269,7 +3427,26 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-06-bronze-gold-regennasse-blaetter-2048",
+          "phash_distance": 0,
+          "rgba_mae_128": 0.817
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/heavy_rain/heavy_rain_06.png",
+      "provided_retina_sha256": "1f17558d819f1aea1e885308f39b60ad879c812fa286b5412dd8f9b91de9c995",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "444px native precursor, owner-supplied 2048px derivative; not new native detail",
+      "automatic_eligible": true,
+      "exclusion_reason": "Same motif/frame visually reviewed and RGBA MAE<3; V308 ID/runtime retained without reconversion",
+      "runtime_sha256": "5ed615c50ac89f8e3f89cb5badb1d3f17b5f828e78ab1511460020a32a1f885d",
+      "alpha_status": "existing verified V308 silhouette retained",
+      "comparison_mae_256": 1.615
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_32-1.png",
@@ -3718,7 +3895,15 @@
     "flash_ice_06",
     "flash_ice_07",
     "flash_ice_08",
-    "flash_ice_09"
+    "flash_ice_09",
+    "heavy_rain_07",
+    "heavy_rain_08",
+    "heavy_rain_01",
+    "heavy_rain_02",
+    "heavy_rain_03",
+    "heavy_rain_04",
+    "heavy_rain_05",
+    "heavy_rain_06"
   ],
   "active_new_asset_ids": [
     "aie-v309-flash_ice_10",
@@ -3762,6 +3947,25 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "heavy_rain": {
+      "complete": true,
+      "ids": [
+        "heavy_rain_01",
+        "heavy_rain_02",
+        "heavy_rain_03",
+        "heavy_rain_04",
+        "heavy_rain_05",
+        "heavy_rain_06",
+        "heavy_rain_07",
+        "heavy_rain_08"
+      ],
+      "unique_candidates": 8,
+      "new_active": 0,
+      "already_existing": 8,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
-  }
+  },
+  "last_verified_commit_before_checkpoint": "9649dded0412bb131e12a66cc18412f10751172f"
 }
