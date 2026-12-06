@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "9/13 categories processed",
+    "B": "10/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "pending: final installed V309/DRA delivery after B/C"
@@ -1055,9 +1055,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "7f1fce97bc78cfbb6cebbc9d9a7aaf5a1030d243a81ee6d8c75515a3ec7a783e",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_13",
       "pixel_sha256": "ed5400f2da2d775b6ed85f3686dc7510f2c3c02e39b0b4047c5cba8596b2888a",
       "original_dimensions": [
         1312,
@@ -1071,7 +1071,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_13.webp",
+      "provided_retina_sha256": "a42e9d768a7650bc41bd68f38e4dece471ea641586048d2b17848443bb7d66e1",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "575d90a24633f94bbe3a466767bb629051a8bca89fe8022c2ddc54938156181b",
+      "original_alpha_changes": 101,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "b61a18e9a01dc24f12d169402e1dfec884d4fac79d9dc190308f69dece3385bb",
+      "runtime_bytes": 207928,
+      "changed_alpha_pixels_at_1024": 69,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Platinrahmen mit nebliger Morgenlandschaft-2.webp",
@@ -1081,9 +1097,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "540129fa27cc18bfd292bf970a9436775d30ed7df7b60cc22ab7a0b16302ae96",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_14",
       "pixel_sha256": "58014ee1f8b1af5ec51e120344c36fffaff9830eb1b33da4de5809626a786a76",
       "original_dimensions": [
         1254,
@@ -1097,7 +1113,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_14.webp",
+      "provided_retina_sha256": "5beb2b20af3727b1b042af56da77dd6726665eb90b39fa9df6f3932510942e37",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "cbdf2ca633a740605ec0f8b7ebca3d088e589dadf5f427d19240dd7ce3f58442",
+      "original_alpha_changes": 43,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "b0bb9556388e15cdd67c7fe55c53c75248576a5269dcc8ed5c7b42aa411da4b1",
+      "runtime_bytes": 263538,
+      "changed_alpha_pixels_at_1024": 34,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Bronzemedaillon mit nebliger Flusslandschaft-1.webp",
@@ -1107,9 +1139,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "91edb20f7ca4744b204268d2083824b4a24f8d64b4a55d0c46648bb64b8fcdd3",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_01",
       "pixel_sha256": "c49ab7ae05bbc3fb1b85541194df5d35102b9cb017fa74a264fe800421539beb",
       "original_dimensions": [
         1254,
@@ -1123,7 +1155,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_01.webp",
+      "provided_retina_sha256": "f47cb4080083951c901e61bd03618ad2b2cb56473a9b703c7342665f912e96ac",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "fd67435d318b72715b2fd21481ed61995d92d5595141036e94d73281a47ef839",
+      "original_alpha_changes": 565,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "cadb0b8c0e22a0b626d9aba86bb782045b3eb6608f3a27323a398e666decc2de",
+      "runtime_bytes": 222360,
+      "changed_alpha_pixels_at_1024": 416,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Bronzener Rahmen mit Nebellandschaft-3.webp",
@@ -1133,9 +1181,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "2a54f3c4f0521e28292dca3179b57208af94db61c5e8f40688a8ccd7427ae3c5",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_02",
       "pixel_sha256": "2b90cdd6149f72fea2686c266640de2f8b920f2b8813ccda9cccd335980904cf",
       "original_dimensions": [
         1254,
@@ -1149,7 +1197,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_02.webp",
+      "provided_retina_sha256": "3e727c7e842cfc713535978241d5d10b195b6c754f44e21870b99ae304c7e3bf",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "1bdee659473a4ca907e363dc59025119d02aed4969ab61b28eb29ec3f00e688e",
+      "original_alpha_changes": 2059,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "5338a2f3746ffdc8cb9639a1734e480263bf45bd178702af5466bb1a79bee970",
+      "runtime_bytes": 332884,
+      "changed_alpha_pixels_at_1024": 1650,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_56-1.webp",
@@ -1159,9 +1223,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "ba442ca2406a0d33aec9e892857fca61f2fc6ce70b09538245d75778acbb95ff",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_03",
       "pixel_sha256": "fb56c78715dd7d6d00f9f65cb112804b7a088c5589fca14b3fa7fab57f31c1dd",
       "original_dimensions": [
         1254,
@@ -1175,7 +1239,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_03.webp",
+      "provided_retina_sha256": "efc88cd66c3d39bc71362340404aceb5d7bd75347fc8efab0b9bb1f1bdda3774",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "097e70a99bacd646f15b39dd1b9aecc93a352a52add80dac962a6dca84590f15",
+      "original_alpha_changes": 460,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "9c0dcc7bfbb4b131deeef00acba3f368362f334379a275da64d0671a23b76de2",
+      "runtime_bytes": 212566,
+      "changed_alpha_pixels_at_1024": 356,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_58-2.webp",
@@ -1185,9 +1265,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "9fe5aa14c02f04485dc7be333e7d8b9022481868576fda75c25dfc56c444cb82",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_04",
       "pixel_sha256": "46d7f371c6f28908b4fe762e61ccadb9249a7b4d0932e345a7fde95f384f2c70",
       "original_dimensions": [
         1254,
@@ -1201,7 +1281,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_04.webp",
+      "provided_retina_sha256": "ba850d0842b3e392bedb0154e4735bf27d9c4a13ef952c76cc146e16ef2c693c",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "dade1ef78fb63494c27b8198f381ab6a2ec33f7d97f46234cb8ec8de4990d46e",
+      "original_alpha_changes": 19596,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "b12019eedb33f3bd30fa11a4ec9a375bd3727c8ecd6caf19c441148ee20a131c",
+      "runtime_bytes": 206814,
+      "changed_alpha_pixels_at_1024": 13029,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_00-3.webp",
@@ -1211,9 +1307,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "df63dfde9385c0639fb6ee85f607008f99f1b770f361a13454679b748c21a88c",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_05",
       "pixel_sha256": "bb7e0d9617a851ffc30101bf17ab1fcc37339e37547a0722a95620f54df1da88",
       "original_dimensions": [
         1254,
@@ -1227,7 +1323,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_05.webp",
+      "provided_retina_sha256": "798ff15c232d692b6ea66cd35ab3f4b5bdce38d8f85697a76c906fe2c7e9a584",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "118d296508e2ff740163005eacdc9b94d93b779cb62fa7c4c069da55de4cad5e",
+      "original_alpha_changes": 192,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "4b3576f25a973c750aa82f615ca5b844045d05d8f5be19f9d45cb6085e961364",
+      "runtime_bytes": 220854,
+      "changed_alpha_pixels_at_1024": 130,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_01-4.webp",
@@ -1237,9 +1349,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "874925536557ebb80e6cc74fd55e949f38601b7481174286e57a46a2ceb94549",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_06",
       "pixel_sha256": "473622b35b7da73463c4651be97502eab584e77119ec98a0895e1661faddcdb3",
       "original_dimensions": [
         1254,
@@ -1253,7 +1365,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_06.webp",
+      "provided_retina_sha256": "3c034a452d02a98c67bab6beb7037d3aa856dd30255cc325954d35b8b5508cc3",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "5f591ea79b8b8ce4cf55c206b70a3136a837c07226369ebd1e740842c420a726",
+      "original_alpha_changes": 226,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "f63bfb9de52928b03cc059b850f3d6bc1c4d8f02e09eee38e147320af86991d2",
+      "runtime_bytes": 235576,
+      "changed_alpha_pixels_at_1024": 137,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Gerahmtes goldenes Morgenlicht am See-3.webp",
@@ -1263,9 +1391,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "4ef26d67676305a9f36a35d948aa7f4f2eeec7921879f963b873e894993b46a5",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_07",
       "pixel_sha256": "7546290da2b6709e08aacf048af6b6a148513031b659d1ab64905412ac899872",
       "original_dimensions": [
         1254,
@@ -1279,7 +1407,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_07.webp",
+      "provided_retina_sha256": "ea335e0999b30a0d62092a9886610609e0ef6956ba44d38c1ffbd51486517478",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "6895ad8dc9d4fb9af4e05acbf04d137cca4b358b73643dbedbe3e21df0f93db9",
+      "original_alpha_changes": 127,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "d5bf7335fb8d15c447d48897bf588fda1010109e093193ca980b9022d6e63aef",
+      "runtime_bytes": 285102,
+      "changed_alpha_pixels_at_1024": 93,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Metallischer Nebel im Landschaftsrahmen-4.webp",
@@ -1289,9 +1433,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "c0437fa2cd38a93890eab87aafcea82d788ccd6a4eee014fadffa993be2b30bb",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_11",
       "pixel_sha256": "b9aed9db26754e80af4148c20435df3db642e9ab869bbdca97ed61d315294d96",
       "original_dimensions": [
         1254,
@@ -1305,7 +1449,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_11.webp",
+      "provided_retina_sha256": "3a6f2967781633c4b900be5fbcc5b822152348e05e0b1605daa549096292cab3",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "8ae4238d5bb2826b876f7e3ad4d30fbd04d23b178e62d67f2786f41becf120b7",
+      "original_alpha_changes": 0,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "9c0b0adf31fd4081cda27b7891d0810680a730e3d06a48df83e75697aa9d415f",
+      "runtime_bytes": 249466,
+      "changed_alpha_pixels_at_1024": 2,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Nebeliger Sonnenaufgang im Chromrahmen-2.webp",
@@ -1315,9 +1475,9 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "cb76719fb65bcebc1b945c16e137aa6e47b6ac414971c62992cd3cb73c2a862b",
-      "asset_id": null,
+      "asset_id": "aie-v309-mist_12",
       "pixel_sha256": "e741ace459c88fabc7e70fad5983a7a783fbda345109b4fd565d35f36a18971f",
       "original_dimensions": [
         1254,
@@ -1331,7 +1491,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_12.webp",
+      "provided_retina_sha256": "42acccb4d9f1da2a2cc9b8b13e1927c8c01a9f6566ea4b18a19a63e76402f9d5",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "5d79ad10e5b982f8a95452a18b92dc405b3f8f6928266f53ef2aa3b05752694a",
+      "original_alpha_changes": 472,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "ca95185a38307de852a6ba2c070368812963840ed3a982267eb113c9b8b7634b",
+      "runtime_bytes": 237450,
+      "changed_alpha_pixels_at_1024": 345,
+      "exclusion_reason": null
     },
     {
       "source_filename": "Bronzener Rahmen mit Eisregenwolke-4.png",
@@ -1731,7 +1907,7 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": true,
       "source_note": "Konflikt: ZIP mist; Originalthema Gefrierender Regen erhalten; keine ungeprüfte AIE-Aktivierung",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "archived-conflict-awaiting-owner",
       "source_sha256": "035fd30f515183a0ed2caba0658aca58aee81de389dcb701f8705351f3f39148",
       "asset_id": null,
       "pixel_sha256": "968a118eed1e4ce70b6fac7223490a9b521d082c4900d7f306fd1839f344e335",
@@ -1747,7 +1923,39 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-goldener-sturmregen-im-kreis-5",
+          "phash_distance": 6,
+          "rgba_mae_128": 24.675
+        },
+        {
+          "asset": "aie-v308-glanzendes-gewitter-wettermedaillon-1",
+          "phash_distance": 10,
+          "rgba_mae_128": 25.735
+        },
+        {
+          "asset": "aie-v308-goldener-sturmregen-mit-wasserreflexionen-6",
+          "phash_distance": 12,
+          "rgba_mae_128": 25.488
+        },
+        {
+          "asset": "aie-v308-polierter-silberrahmen-mit-gewitterwolken-3",
+          "phash_distance": 12,
+          "rgba_mae_128": 27.856
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_08.webp",
+      "provided_retina_sha256": "2a337ab2f54298c64f4e2dfe1adbd0aea50153f6fcd5b7890a5910dd761de1a2",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "automatic_eligible": false,
+      "exclusion_reason": "Owner theme Gefrierender Regen vs mist depiction/package category; archived, not silently recategorized or automatically active",
+      "alpha_status": "archive only, unchanged"
     },
     {
       "source_filename": "Goldrahmen mit nebliger Berglandschaft-2.webp",
@@ -1757,7 +1965,7 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": true,
       "source_note": "Konflikt: ZIP mist; Originalthema Gefrierender Regen erhalten; keine ungeprüfte AIE-Aktivierung",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "archived-conflict-awaiting-owner",
       "source_sha256": "23e631af5cfe2449cff6bda095c9ab75258164f6dfd9c9a79d06727066e79ad2",
       "asset_id": null,
       "pixel_sha256": "e458ec0645928844903fc59e191f543bca47be029b8dc996add46cf53e6a74bf",
@@ -1773,7 +1981,18 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_09.webp",
+      "provided_retina_sha256": "d150613c3c2dcce5573b8292be0fafa2a198eea982198476291e051c6b2c5494",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "automatic_eligible": false,
+      "exclusion_reason": "Owner theme Gefrierender Regen vs mist depiction/package category; archived, not silently recategorized or automatically active",
+      "alpha_status": "archive only, unchanged"
     },
     {
       "source_filename": "Goldrahmen-Icon mit leuchtendem Bergnebel-6.webp",
@@ -1783,7 +2002,7 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": true,
       "source_note": "Konflikt: ZIP mist; Originalthema Gefrierender Regen erhalten; keine ungeprüfte AIE-Aktivierung",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "archived-conflict-awaiting-owner",
       "source_sha256": "f9b3a642065cf4b4255b9fcf00117d9225849b0d77893ab4faaf3e826d8ed512",
       "asset_id": null,
       "pixel_sha256": "6f56e514654cc31d80bbf3617656c8c21298f637979495993ece61b00ad1b115",
@@ -1799,7 +2018,18 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "rounded-rectangle",
+      "original_archive_path": "artwork/weather-states/originals/mist/mist_10.webp",
+      "provided_retina_sha256": "b3c1867e889dab5d7003130bb664b6dd0dbee46be0c56e51a96c61c82a1e3753",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "automatic_eligible": false,
+      "exclusion_reason": "Owner theme Gefrierender Regen vs mist depiction/package category; archived, not silently recategorized or automatically active",
+      "alpha_status": "archive only, unchanged"
     },
     {
       "source_filename": "Platinrahmen mit eisigem Regensturm-2.webp",
@@ -4701,6 +4931,20 @@
     "flash_ice_07",
     "flash_ice_08",
     "flash_ice_09",
+    "mist_13",
+    "mist_14",
+    "mist_01",
+    "mist_02",
+    "mist_03",
+    "mist_04",
+    "mist_05",
+    "mist_06",
+    "mist_07",
+    "mist_11",
+    "mist_12",
+    "mist_08",
+    "mist_09",
+    "mist_10",
     "moderate_rain_02",
     "moderate_rain_03",
     "moderate_rain_04",
@@ -4769,6 +5013,17 @@
     "aie-v309-flash_ice_07",
     "aie-v309-flash_ice_08",
     "aie-v309-flash_ice_09",
+    "aie-v309-mist_13",
+    "aie-v309-mist_14",
+    "aie-v309-mist_01",
+    "aie-v309-mist_02",
+    "aie-v309-mist_03",
+    "aie-v309-mist_04",
+    "aie-v309-mist_05",
+    "aie-v309-mist_06",
+    "aie-v309-mist_07",
+    "aie-v309-mist_11",
+    "aie-v309-mist_12",
     "aie-v309-moderate_rain_02",
     "aie-v309-moderate_rain_03",
     "aie-v309-moderate_rain_04",
@@ -4961,7 +5216,31 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "mist": {
+      "complete": true,
+      "ids": [
+        "mist_01",
+        "mist_02",
+        "mist_03",
+        "mist_04",
+        "mist_05",
+        "mist_06",
+        "mist_07",
+        "mist_08",
+        "mist_09",
+        "mist_10",
+        "mist_11",
+        "mist_12",
+        "mist_13",
+        "mist_14"
+      ],
+      "unique_candidates": 14,
+      "new_active": 11,
+      "already_existing": 0,
+      "conflicts": 3,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "d050b9740da1d6b77ed60e9579790c5a10b281e5"
+  "last_verified_commit_before_checkpoint": "9076f1e53673c98cb7c612cfa12cb036c76f6541"
 }

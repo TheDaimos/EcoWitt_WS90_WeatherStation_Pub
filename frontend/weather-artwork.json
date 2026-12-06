@@ -1055,5 +1055,170 @@
     ],
     "runtime_sha256": "ebc28bbe81a107e4b5b69da94d19510cf7ce4980903dae5f1c6016accf0ed651",
     "runtime_bytes": 225686
+  },
+  {
+    "asset": "aie-v309-mist_01",
+    "category": "mist_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "Bronzemedaillon mit nebliger Flusslandschaft-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "cadb0b8c0e22a0b626d9aba86bb782045b3eb6608f3a27323a398e666decc2de",
+    "runtime_bytes": 222360
+  },
+  {
+    "asset": "aie-v309-mist_02",
+    "category": "mist_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "Bronzener Rahmen mit Nebellandschaft-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "5338a2f3746ffdc8cb9639a1734e480263bf45bd178702af5466bb1a79bee970",
+    "runtime_bytes": 332884
+  },
+  {
+    "asset": "aie-v309-mist_03",
+    "category": "mist_possible",
+    "frame": "bronze",
+    "shape": "round-oval",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_56-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "9c0dcc7bfbb4b131deeef00acba3f368362f334379a275da64d0671a23b76de2",
+    "runtime_bytes": 212566
+  },
+  {
+    "asset": "aie-v309-mist_04",
+    "category": "mist_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_58-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "b12019eedb33f3bd30fa11a4ec9a375bd3727c8ecd6caf19c441148ee20a131c",
+    "runtime_bytes": 206814
+  },
+  {
+    "asset": "aie-v309-mist_05",
+    "category": "mist_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_00-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "4b3576f25a973c750aa82f615ca5b844045d05d8f5be19f9d45cb6085e961364",
+    "runtime_bytes": 220854
+  },
+  {
+    "asset": "aie-v309-mist_06",
+    "category": "mist_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_01-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "f63bfb9de52928b03cc059b850f3d6bc1c4d8f02e09eee38e147320af86991d2",
+    "runtime_bytes": 235576
+  },
+  {
+    "asset": "aie-v309-mist_07",
+    "category": "mist_possible",
+    "frame": "bronze",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "Gerahmtes goldenes Morgenlicht am See-3.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "d5bf7335fb8d15c447d48897bf588fda1010109e093193ca980b9022d6e63aef",
+    "runtime_bytes": 285102
+  },
+  {
+    "asset": "aie-v309-mist_11",
+    "category": "mist_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "Metallischer Nebel im Landschaftsrahmen-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "9c0b0adf31fd4081cda27b7891d0810680a730e3d06a48df83e75697aa9d415f",
+    "runtime_bytes": 249466
+  },
+  {
+    "asset": "aie-v309-mist_12",
+    "category": "mist_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "Nebeliger Sonnenaufgang im Chromrahmen-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "ca95185a38307de852a6ba2c070368812963840ed3a982267eb113c9b8b7634b",
+    "runtime_bytes": 237450
+  },
+  {
+    "asset": "aie-v309-mist_13",
+    "category": "mist_possible",
+    "frame": "silver",
+    "shape": "rounded-rectangle",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "Platinrahmen mit goldenem Nebelsee-4.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "b61a18e9a01dc24f12d169402e1dfec884d4fac79d9dc190308f69dece3385bb",
+    "runtime_bytes": 207928
+  },
+  {
+    "asset": "aie-v309-mist_14",
+    "category": "mist_possible",
+    "frame": "silver",
+    "shape": "round-oval",
+    "owner_theme": "Dunst",
+    "source_group": 8,
+    "source_filename": "Platinrahmen mit nebliger Morgenlandschaft-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "b0bb9556388e15cdd67c7fe55c53c75248576a5269dcc8ed5c7b42aa411da4b1",
+    "runtime_bytes": 263538
   }
 ]
