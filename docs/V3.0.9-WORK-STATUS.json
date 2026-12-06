@@ -5,7 +5,7 @@
   "baseline_head": "cab1ef900897dc91769c8ccbd97e9f8f5e152585",
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
-    "A": "partial: original-theme input table parsed, archive missing",
+    "A": "source verification passed; existing-catalogue comparison per category in B",
     "B": "not started",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
@@ -14,7 +14,7 @@
   "archive": {
     "expected_path": "C:/Users/ckoeh/Downloads/WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
     "expected_sha256": "cb8a32e5552f12723cb0134cf8ff03a276aa4918a04e223d53740f5d84dff8d5",
-    "exists": false,
+    "exists": true,
     "expected_bytes": 198687138,
     "last_verification": {
       "date": "2026-12-06",
@@ -22,7 +22,12 @@
       "exact_path_exists_outside_sandbox": false,
       "sha256_verified": false,
       "result": "Get-Item and Get-FileHash report file not found; no similar archive in targeted Downloads name check"
-    }
+    },
+    "actual_path": "C:\\Users\\ckoeh\\OneDrive\\Dokumente\\ChatGPT\\Wetter-Station-Premium\\WSP-Wetterzustandsbibliothek-124-4xRetina.zip",
+    "sha256_verified": true,
+    "actual_bytes": 198687138,
+    "entries": 251,
+    "checksums_verified": 248
   },
   "payload_budget": {
     "current_managed_files": 141,
@@ -46,7 +51,8 @@
       "manifest_changed": false,
       "full_payload_measured": false,
       "next": "Measure verified archive/runtime candidates, then select bounded limits within unchanged real DRA consumer; execute actual install/backup/restore at final E."
-    }
+    },
+    "provided_retina_bytes_all_124": 49250828
   },
   "inputs": [
     {
@@ -57,9 +63,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "974dc6faac74d51e8475bb8b2a4e2f306490634e96d28ebd813b9a50b6532692",
+      "asset_id": null,
+      "pixel_sha256": "d569337bf7c76a5d769e97f5a9daf89aee93cbf7673251b8cfe75d8b240a5a7d",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_08",
+      "original": "artwork/weather-states/originals/overcast/overcast_08.png",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Sturmwolken über nebliger Berglandschaft-5.webp",
@@ -69,9 +89,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "4a54ce31916ae14c4c75875c693172e388a62c17474aa06ce62b48c82bc03684",
+      "asset_id": null,
+      "pixel_sha256": "4e39a50585f5fd482df6261504892f278a4dfcbc186845810df68f32ac89db11",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_07",
+      "original": "artwork/weather-states/originals/overcast/overcast_07.webp",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzener Wetteremblem mit Gewitterwolken-1.png",
@@ -81,9 +115,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "1a101744b3faa4cc98af79e4fc942fe792841d16e3d2b040103dee8abdd5e12d",
+      "asset_id": null,
+      "pixel_sha256": "87d12391bdd59093cf0dabe7f150a6d07cbd9ced512a92cf144f609f162191c9",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_01",
+      "original": "artwork/weather-states/originals/overcast/overcast_01.png",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzering mit düsteren Gewitterwolken-3.png",
@@ -93,9 +141,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "dd4765e41de2ce678cff153651a073711ed250ded5582a5739d6e7092ad443cd",
+      "asset_id": null,
+      "pixel_sha256": "2449d7c588d7078b9a2323557eddbac1645f855f4966c709aaba4edb43158acf",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_02",
+      "original": "artwork/weather-states/originals/overcast/overcast_02.png",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_04-1.webp",
@@ -105,9 +167,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "ecfb5971272a876ec920509a103974475f793d5e0f1e0016cea1fff63a01452e",
+      "asset_id": null,
+      "pixel_sha256": "79713c2381644b4bf9861cf8bbf7594ddce9aeece4627e0d324758824dd4f3cc",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_03",
+      "original": "artwork/weather-states/originals/overcast/overcast_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_20_05-2.webp",
@@ -117,9 +193,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "04225ef4bf2a7c0285f3f71a064ddeabd942052b7de246214248f2dbc2a42097",
+      "asset_id": null,
+      "pixel_sha256": "829b955a579ae74f38f7186276c87e0fe7c4136bfb3708364abb05a280f9a257",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_04",
+      "original": "artwork/weather-states/originals/overcast/overcast_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Dramatisches Gewitterwolken-Symbol-4.png",
@@ -129,9 +219,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "281327a5c88278f23669c6eb13473365977d6b5f4f949a8438690f705545493e",
+      "asset_id": null,
+      "pixel_sha256": "feea08b3b48a966e6be74a7f24e92ed59b41b42e22bf86a8eaf1b2ae4c456c0d",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_05",
+      "original": "artwork/weather-states/originals/overcast/overcast_05.png",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Glänzendes Gewitterwolken-Icon-4.webp",
@@ -141,9 +245,23 @@
       "target_state": "overcast_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "481f714ec3f7d5784f33dd7bdabc5ce28ca019403b9e738212ac230cd4d9e27e",
+      "asset_id": null,
+      "pixel_sha256": "57be43f456fa65e9a541042b89890ac73183dccaa757514f68cbfd7d792ead49",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "overcast_06",
+      "original": "artwork/weather-states/originals/overcast/overcast_06.webp",
+      "provided_retina": "artwork/weather-states/retina4x/overcast/overcast_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Goldgerahmte Winterstraße im Morgenlicht-3.webp",
@@ -153,9 +271,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "9c9fecb63bff93dd267173d11ce9c30e68fdbe8be7a229a6f5108216382c5351",
+      "asset_id": null,
+      "pixel_sha256": "137042c2578a9f25c146c0ef69a8a69fc3e8ea36a15ae1925b6a1668f0dcd57a",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_10",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_10.webp",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_10.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Vereiste Straße im goldenen Morgengrauen-3.webp",
@@ -165,9 +297,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "d6e7abca7d4a12589cb3b284b205786cc8b4efe91432ee62c7a6470a686fa5fa",
+      "asset_id": null,
+      "pixel_sha256": "5ada3eff2c4cc1f98bde1f5b86a0c319e2fae2c6ac09b492d791fbd0e1770fc0",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_11",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_11.webp",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_11.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Vereiste Straße im goldenen Morgenlicht-5.png",
@@ -177,9 +323,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "f702f0b7c41d64e446a48da33853bf00dcb5565b944baec01770c329ad9d4423",
+      "asset_id": null,
+      "pixel_sha256": "21d14a3118279fbde6bdfc0adfa0764b2c13ede29d3dc6b749f49a80a6aa84f5",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_12",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_12.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_12.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Vergoldetes Winterstraßen-Abzeichen im Sonnenaufgang-1.png",
@@ -189,9 +349,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "ca3edba627d41cc85bd487df353889c793524a8aced3f2ccd6fddb35916914d3",
+      "asset_id": null,
+      "pixel_sha256": "1d7b0e762da9edb0da682776d31f6e8924dedf7456bfce229a51cb97fbfd8ddf",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_13",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_13.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_13.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Wintersonne über vereister Straße-4.png",
@@ -201,9 +375,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "73078bd0e6f5a71a50c04cd74dd6cb117426e27139727eec4e593c74890a2528",
+      "asset_id": null,
+      "pixel_sha256": "1b47b122a9a63d0e8ec746a2611b4bdd9480a9fc65955f035cb45e84335935ed",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_14",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_14.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_14.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Wintersonnenaufgang am Eisweg-2.webp",
@@ -213,9 +401,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "a448c4d90e5f466e19da462b9f844e8f1739313e51d2469d8088bfb94acfbe23",
+      "asset_id": null,
+      "pixel_sha256": "f17bd995f9be87cd8aee12eb76127874f491c7c99e2c87d456698499ff10c51c",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_15",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_15.webp",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_15.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzener Rahmen mit eisiger Winterstraße-1.webp",
@@ -225,9 +427,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "6e4fc42646645eb008d1759d614955958c16c2c3604865d5f0d30ab0bc264218",
+      "asset_id": null,
+      "pixel_sha256": "f19dfcf7eb808f48d4b176dad7644786b54f37a6dd5903b737fe340e28681f75",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_01",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Eisglatte Straße im goldenen Morgenlicht-1.png",
@@ -237,9 +453,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "89d722cb381b1310bb14089ddcb55e72340b4c0780a7fcaf6fa19253708b6e40",
+      "asset_id": null,
+      "pixel_sha256": "823acf148085f5091e2df355e3bd6a382fa6833163ce69a80c713ced64de3eb6",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_02",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_02.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Eisige Straße im Sonnenaufgang-2.webp",
@@ -249,9 +479,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "ba963645c3d0784dcf9c10ad797eb0fb6a85e6dc3c75b3aa8e9345b7b316e0c4",
+      "asset_id": null,
+      "pixel_sha256": "b0283e4096cce22989b87e5fe6746bb9dcdc76759046cf3d444cbb0975a031ee",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_03",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Eisige Winterstraße im Sonnenaufgang-3.png",
@@ -261,9 +505,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "0ceecb7d3ab3c40f071339fced2cec6c090399e34920d6d4c6010900093c422e",
+      "asset_id": null,
+      "pixel_sha256": "1aaf8d2ffd5af4786c8e4fca6de05caed66df494524c327c048641f4d60d26fd",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_04",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_04.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Eisiger Sonnenaufgang auf spiegelnder Straße-4.png",
@@ -273,9 +531,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "b0e43f8742fa938a056581ffd8805840a2c3d6dd74b8c260c7191d9488759016",
+      "asset_id": null,
+      "pixel_sha256": "d7c49995730fb21e76833158c7a482ce4c1fe64af775cdbf761ed58239dcf4c6",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_05",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_05.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Blitz-Eis-Straße im Sonnenaufgang-2.png",
@@ -285,9 +557,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "38980da3452dc83ccc7207448548a4aee13e80cb1612c569038e2755fc2677a2",
+      "asset_id": null,
+      "pixel_sha256": "b468b1003ceb8a4377ff4dd24fa42ac072837235f4cb6880e76b45122a8fda3b",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_06",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_06.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostiger Wintersonnenaufgang am Eisweg-3.png",
@@ -297,9 +583,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "dcd29d0e612110280aace6508034d837e0154034fad194853fa01870e423a34e",
+      "asset_id": null,
+      "pixel_sha256": "e6c690ad4939a73dd18caae9df1616d1036334870a20abc47b9f10565ee52c83",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_07",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_07.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Glatteis-Warnemblem im Wintermorgen-4.png",
@@ -309,9 +609,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "e7e363c0eedc7caaeaa6f26b183b4bb5c98ec4cd4c1e34c346a0b2a6750aafaa",
+      "asset_id": null,
+      "pixel_sha256": "036cb068230aa12d8f76179cdd3ba2dbfc22f8a16fa4919fdd8ef9017f9867eb",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_08",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_08.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Goldenes Eisstraßen-Emblem-1.png",
@@ -321,9 +635,23 @@
       "target_state": "sunrise_ice_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "e13943b59113cdf353d4c516b405e52427324f8b26a0afb0af9ff46b92b0da7b",
+      "asset_id": null,
+      "pixel_sha256": "bc0bce1ac0476a324a3e3cdbc3ac15ff1974d1d95290360360a1de0feb6f1c95",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "flash_ice_09",
+      "original": "artwork/weather-states/originals/flash_ice/flash_ice_09.png",
+      "provided_retina": "artwork/weather-states/retina4x/flash_ice/flash_ice_09.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Platinrahmen mit goldenem Nebelsee-4.webp",
@@ -333,9 +661,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "7f1fce97bc78cfbb6cebbc9d9a7aaf5a1030d243a81ee6d8c75515a3ec7a783e",
+      "asset_id": null,
+      "pixel_sha256": "ed5400f2da2d775b6ed85f3686dc7510f2c3c02e39b0b4047c5cba8596b2888a",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "manifest_id": "mist_13",
+      "original": "artwork/weather-states/originals/mist/mist_13.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_13.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Platinrahmen mit nebliger Morgenlandschaft-2.webp",
@@ -345,9 +687,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "540129fa27cc18bfd292bf970a9436775d30ed7df7b60cc22ab7a0b16302ae96",
+      "asset_id": null,
+      "pixel_sha256": "58014ee1f8b1af5ec51e120344c36fffaff9830eb1b33da4de5809626a786a76",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_14",
+      "original": "artwork/weather-states/originals/mist/mist_14.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_14.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzemedaillon mit nebliger Flusslandschaft-1.webp",
@@ -357,9 +713,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "91edb20f7ca4744b204268d2083824b4a24f8d64b4a55d0c46648bb64b8fcdd3",
+      "asset_id": null,
+      "pixel_sha256": "c49ab7ae05bbc3fb1b85541194df5d35102b9cb017fa74a264fe800421539beb",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_01",
+      "original": "artwork/weather-states/originals/mist/mist_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzener Rahmen mit Nebellandschaft-3.webp",
@@ -369,9 +739,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "2a54f3c4f0521e28292dca3179b57208af94db61c5e8f40688a8ccd7427ae3c5",
+      "asset_id": null,
+      "pixel_sha256": "2b90cdd6149f72fea2686c266640de2f8b920f2b8813ccda9cccd335980904cf",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_02",
+      "original": "artwork/weather-states/originals/mist/mist_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_56-1.webp",
@@ -381,9 +765,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "ba442ca2406a0d33aec9e892857fca61f2fc6ce70b09538245d75778acbb95ff",
+      "asset_id": null,
+      "pixel_sha256": "fb56c78715dd7d6d00f9f65cb112804b7a088c5589fca14b3fa7fab57f31c1dd",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_03",
+      "original": "artwork/weather-states/originals/mist/mist_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_44_58-2.webp",
@@ -393,9 +791,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "9fe5aa14c02f04485dc7be333e7d8b9022481868576fda75c25dfc56c444cb82",
+      "asset_id": null,
+      "pixel_sha256": "46d7f371c6f28908b4fe762e61ccadb9249a7b4d0932e345a7fde95f384f2c70",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_04",
+      "original": "artwork/weather-states/originals/mist/mist_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_00-3.webp",
@@ -405,9 +817,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "df63dfde9385c0639fb6ee85f607008f99f1b770f361a13454679b748c21a88c",
+      "asset_id": null,
+      "pixel_sha256": "bb7e0d9617a851ffc30101bf17ab1fcc37339e37547a0722a95620f54df1da88",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_05",
+      "original": "artwork/weather-states/originals/mist/mist_05.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_45_01-4.webp",
@@ -417,9 +843,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "874925536557ebb80e6cc74fd55e949f38601b7481174286e57a46a2ceb94549",
+      "asset_id": null,
+      "pixel_sha256": "473622b35b7da73463c4651be97502eab584e77119ec98a0895e1661faddcdb3",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_06",
+      "original": "artwork/weather-states/originals/mist/mist_06.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gerahmtes goldenes Morgenlicht am See-3.webp",
@@ -429,9 +869,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "4ef26d67676305a9f36a35d948aa7f4f2eeec7921879f963b873e894993b46a5",
+      "asset_id": null,
+      "pixel_sha256": "7546290da2b6709e08aacf048af6b6a148513031b659d1ab64905412ac899872",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_07",
+      "original": "artwork/weather-states/originals/mist/mist_07.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Metallischer Nebel im Landschaftsrahmen-4.webp",
@@ -441,9 +895,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "c0437fa2cd38a93890eab87aafcea82d788ccd6a4eee014fadffa993be2b30bb",
+      "asset_id": null,
+      "pixel_sha256": "b9aed9db26754e80af4148c20435df3db642e9ab869bbdca97ed61d315294d96",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_11",
+      "original": "artwork/weather-states/originals/mist/mist_11.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_11.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Nebeliger Sonnenaufgang im Chromrahmen-2.webp",
@@ -453,9 +921,23 @@
       "target_state": "mist_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "cb76719fb65bcebc1b945c16e137aa6e47b6ac414971c62992cd3cb73c2a862b",
+      "asset_id": null,
+      "pixel_sha256": "e741ace459c88fabc7e70fad5983a7a783fbda345109b4fd565d35f36a18971f",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_12",
+      "original": "artwork/weather-states/originals/mist/mist_12.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_12.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzener Rahmen mit Eisregenwolke-4.png",
@@ -465,9 +947,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "6354966809c47457146b70967ef02f4a8e289957ecb2e1d9c3445335d4ffeea7",
+      "asset_id": null,
+      "pixel_sha256": "bf81d0203eb757f717171ad857e11267c1d958c066a49316c46ccb577ea5eba7",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_01",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_01.png",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzener Rahmen mit Eiszapfenregen-2.png",
@@ -477,9 +973,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "6a516242d3948da0fe69ecde49644b2acf3ff7ca0047e81e6857b763f8bb6c4e",
+      "asset_id": null,
+      "pixel_sha256": "b4fa8c0e9c3eabf5387dd445a6038d5b00010edf011d0856a76915c8dccc0cb7",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "manifest_id": "freezing_rain_02",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_02.png",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_21-1.png",
@@ -489,9 +999,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "b842ee48aca9bb48eb1f8951d9b0659241ac3d69e1334962057f5bdea55d63c8",
+      "asset_id": null,
+      "pixel_sha256": "8acc403cf6704ee4920b48a3959eb4529ff3a8a4048dd7c24244ea6fd548b302",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_03",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_03.png",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_22-2.webp",
@@ -501,9 +1025,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "e9860bd79a18393c66b4f8598fb6084e782f959fc4b5b40a7cb9d8357e52e30b",
+      "asset_id": null,
+      "pixel_sha256": "e71026da6e42acd919c8409fccd67a53a9d04489d22d651106def5e07fd72f1a",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_04",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_24-3.webp",
@@ -513,9 +1051,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "4493ffe7c7c3c6c504193d95c50a5ad9fc8ff66bc19873a61e8be2c51174751f",
+      "asset_id": null,
+      "pixel_sha256": "8bfa7e5b09810e7b186e5df660d44c66061cc77d1fc77b737e8d1433db0d2f98",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_05",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_05.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 14_48_26-4.webp",
@@ -525,9 +1077,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "d076259b29401a314309fb8654564b4c99b894b516cd50602f619f64003d5bd4",
+      "asset_id": null,
+      "pixel_sha256": "22eb638172ac131af482934db4338a4bb5f56538603a5899f7e4a951fcbdec4f",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_06",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_06.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Eisregen über glitzerndem Zweig-8.webp",
@@ -537,9 +1103,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "d62d31ea218f60258a08ff54eeb983658a14069deef3b300ab4af94a2dfca109",
+      "asset_id": null,
+      "pixel_sha256": "36c63129870b7cb6431532e53224a35ff6a62db4514e1b7e111d993c5e1c979e",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_07",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_07.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Eisregen-Warnsymbol mit vereisten Ästen-1.webp",
@@ -549,9 +1129,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "8c762b78b1a5dd4a31d9a12bbcaca8fd57e6f339902128af7a6935b65b5e3b7c",
+      "asset_id": null,
+      "pixel_sha256": "031edce8e89f6758b7649c9f83b4c184cda41083ba5a3d9db0f2a880d09b686e",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "manifest_id": "freezing_rain_08",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_08.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrierregen im Eierrahmen-1.webp",
@@ -561,9 +1155,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "a273db6fcf4ad5f1c577b9d35c14655467a95b66e1ef5690cb556a59ab86f8b4",
+      "asset_id": null,
+      "pixel_sha256": "95d15593ae399dbc08063827679d588140823d80d339e9ad978c2b3abfa995af",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "manifest_id": "freezing_rain_09",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_09.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_09.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrierregen über eisiger Landschaft-4.webp",
@@ -573,9 +1181,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "bb71829a6aef79d7516100e41f522cab59775e7983c2df4f2d2429b46dbb7439",
+      "asset_id": null,
+      "pixel_sha256": "c14b89bf879511d2fa7c4975137cddc6b4e6d6bdec09a0a3248e5ded494b0ca4",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_10",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_10.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_10.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrierregen über vereister Landschaft-4.webp",
@@ -585,9 +1207,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "fde804649242cd2edc9e94066d8a8affa180b76a26e3539d7524b5e14459deea",
+      "asset_id": null,
+      "pixel_sha256": "db99e330308c4908fecc65b905c4178d569e74b231b6df73f06f618cf8a16063",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_11",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_11.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_11.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrierregen über vereister Landschaft-7.webp",
@@ -597,9 +1233,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "Exaktes Duplikat → Gefrierregen über vereister Landschaft-4.webp",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "fde804649242cd2edc9e94066d8a8affa180b76a26e3539d7524b5e14459deea",
+      "asset_id": null,
+      "pixel_sha256": "db99e330308c4908fecc65b905c4178d569e74b231b6df73f06f618cf8a16063",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_11",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_11.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_11.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": "Gefrierregen über vereister Landschaft-4.webp",
+      "duplicate_evidence": "Manifest alias; excluded duplicate bytes are not separately present"
     },
     {
       "source_filename": "Gefrierregen-Warnsymbol mit Eiszapfen-2.webp",
@@ -609,9 +1259,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "dffd0cbbbaf07d049f6aa8f476aab49705cfa1d800c849fb8ca5f661626c95cb",
+      "asset_id": null,
+      "pixel_sha256": "8234a548841e8b76dbdc995aa37ae861e14a0a18fd04d6cf01f3ac770408af44",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "manifest_id": "freezing_rain_12",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_12.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_12.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrorener Regen im Sturmring-2.webp",
@@ -621,9 +1285,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "3439c1900148ab857c60de1121b36c47797ff3bc6c79c150657e85c67f5d71ee",
+      "asset_id": null,
+      "pixel_sha256": "49cbdfd23b687a45d651aee8d1bb45858ffae05472986923b2835a04168dfab9",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_13",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_13.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_13.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrorener Regen im Sturmring-3.webp",
@@ -633,9 +1311,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "Exaktes Duplikat → Gefrorener Regen im Sturmring-2.webp",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "3439c1900148ab857c60de1121b36c47797ff3bc6c79c150657e85c67f5d71ee",
+      "asset_id": null,
+      "pixel_sha256": "49cbdfd23b687a45d651aee8d1bb45858ffae05472986923b2835a04168dfab9",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "freezing_rain_13",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_13.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_13.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": "Gefrorener Regen im Sturmring-2.webp",
+      "duplicate_evidence": "Manifest alias; excluded duplicate bytes are not separately present"
     },
     {
       "source_filename": "Goldener Wetter-Icon mit Bergnebel-1.webp",
@@ -645,9 +1337,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": true,
       "source_note": "Konflikt: ZIP mist; Originalthema Gefrierender Regen erhalten; keine ungeprüfte AIE-Aktivierung",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "035fd30f515183a0ed2caba0658aca58aee81de389dcb701f8705351f3f39148",
+      "asset_id": null,
+      "pixel_sha256": "968a118eed1e4ce70b6fac7223490a9b521d082c4900d7f306fd1839f344e335",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "mist_08",
+      "original": "artwork/weather-states/originals/mist/mist_08.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Goldrahmen mit nebliger Berglandschaft-2.webp",
@@ -657,9 +1363,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": true,
       "source_note": "Konflikt: ZIP mist; Originalthema Gefrierender Regen erhalten; keine ungeprüfte AIE-Aktivierung",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "23e631af5cfe2449cff6bda095c9ab75258164f6dfd9c9a79d06727066e79ad2",
+      "asset_id": null,
+      "pixel_sha256": "e458ec0645928844903fc59e191f543bca47be029b8dc996add46cf53e6a74bf",
+      "original_dimensions": [
+        1261,
+        1247
+      ],
+      "manifest_id": "mist_09",
+      "original": "artwork/weather-states/originals/mist/mist_09.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_09.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Goldrahmen-Icon mit leuchtendem Bergnebel-6.webp",
@@ -669,9 +1389,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": true,
       "source_note": "Konflikt: ZIP mist; Originalthema Gefrierender Regen erhalten; keine ungeprüfte AIE-Aktivierung",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "f9b3a642065cf4b4255b9fcf00117d9225849b0d77893ab4faaf3e826d8ed512",
+      "asset_id": null,
+      "pixel_sha256": "6f56e514654cc31d80bbf3617656c8c21298f637979495993ece61b00ad1b115",
+      "original_dimensions": [
+        1263,
+        1246
+      ],
+      "manifest_id": "mist_10",
+      "original": "artwork/weather-states/originals/mist/mist_10.webp",
+      "provided_retina": "artwork/weather-states/retina4x/mist/mist_10.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Platinrahmen mit eisigem Regensturm-2.webp",
@@ -681,9 +1415,23 @@
       "target_state": "freezing_rain_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "f40c9e7a39d4c2a9aa7064795756fc5e437cfdd63a4a89f4c3482a80d1a3ac84",
+      "asset_id": null,
+      "pixel_sha256": "807f132377b171a58c8f1ab2a5efaf6c416d8fbc431834d04ae934aec4eb164c",
+      "original_dimensions": [
+        1263,
+        1246
+      ],
+      "manifest_id": "freezing_rain_14",
+      "original": "artwork/weather-states/originals/freezing_rain/freezing_rain_14.webp",
+      "provided_retina": "artwork/weather-states/retina4x/freezing_rain/freezing_rain_14.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_25-1.webp",
@@ -693,9 +1441,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "a1f0b32aa2d4d525ab00d302111bd29f0191f86995a94d93c3f10727aa071f27",
+      "asset_id": null,
+      "pixel_sha256": "04e6f57faceb7a7147044416b4b880902b462642bfc5792e21f2221bd226fc22",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_01",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_26-2.webp",
@@ -705,9 +1467,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "94f3c012a50b58854ecdb24f27bb99ea9e1b91625ae6402e47a28ebfa03b1ae9",
+      "asset_id": null,
+      "pixel_sha256": "31fc0f7d23b542114872f45b3547751c44419074b33a863527708b193a1a4a3e",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_02",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_28-3.webp",
@@ -717,9 +1493,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "77a062ad83fa4df81d0a7a13fd4f417c3d7198d79ff571c587d9b470302487a5",
+      "asset_id": null,
+      "pixel_sha256": "ffd33ad3e6523a8c079172effe332fd5a1bfdff91477f7e646d1b565e9c5b963",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_03",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 09_54_30-4.png",
@@ -729,9 +1519,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "484dd67e11018e9616b6257b56e90f45e3e34899cd36d88c612de1659d388823",
+      "asset_id": null,
+      "pixel_sha256": "aaa4e940f28f5ba0a10b6c4f5b0ebd71a0babefb291de09e00c51fda58a2d953",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_04",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_04.png",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_38-1.webp",
@@ -741,9 +1545,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "928e21d2ba09108d3c9b3a3610c03311579b5dab0913448b64e86142d86faa6d",
+      "asset_id": null,
+      "pixel_sha256": "1a274fac9692354b15976ee3e52cbc4085f39fd5511c277f0876d47607ef00d8",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_05",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_05.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_40-2.webp",
@@ -753,9 +1571,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "5652f77df74370a5ec8cb7cf828fbf7111f5dadf77e4f43d6991f71a7d04652f",
+      "asset_id": null,
+      "pixel_sha256": "7163b7c28c4ee70ca0c539d0a17137cf6a2efb0e0ce397300e4b508756377fb5",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_06",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_06.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_42-3.webp",
@@ -765,9 +1597,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "0e5b3a45054b0508808942e147ffdc1808492101e5757b7cd2942742def2d5af",
+      "asset_id": null,
+      "pixel_sha256": "ba72ac9564aeb590b2a61d6b141ded6735447be02edec64dfba6f538f1bbdd49",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_07",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_07.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 5. Dez. 2026, 10_00_44-4.webp",
@@ -777,9 +1623,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "083e595833efa77e4db98f617a23aa247b4a369ff2406dcac158ec4ef29b5051",
+      "asset_id": null,
+      "pixel_sha256": "dd1906b5a868f3231a7c2609c9fa6f05bc1989398b5cd34426448616677bba70",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_08",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_08.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrorene Eisfläche im Sonnenlicht-1.webp",
@@ -789,9 +1649,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "39651fc10dcddcffda729a329172316f9b80922ab181223ee73798a2b9b5c8a9",
+      "asset_id": null,
+      "pixel_sha256": "9bc4817421557e80cc34361862e9e4561342856639d4f1c18df50f0480d9aaaa",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "manifest_id": "black_ice_no_snow_09",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_09.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_09.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrorene Straße im goldenen Winterlicht.webp",
@@ -801,9 +1675,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "5d4ef439c62042091e92cff55949461f1ac05ae2ecdaca85dcc69727f54e5afa",
+      "asset_id": null,
+      "pixel_sha256": "b59312f8feccae035b85982bf1429eece3ff7d31bbb08c3f9e987c6f65dcdea7",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_11",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_11.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_11.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gefrorene Straße im Silberring.webp",
@@ -813,9 +1701,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "a5933d09a84730e6e25538597b4dc57d67c3e1352013a85a9c40c5d97a8d978b",
+      "asset_id": null,
+      "pixel_sha256": "0ec31d8fd1eada26abd7e207f96d193a68b80f65949055cf2410bcdb8f517c39",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "black_ice_no_snow_10",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_10.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_10.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Gerahmtes Eis im goldenen Sonnenlicht-2.webp",
@@ -825,9 +1727,23 @@
       "target_state": "ice",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "e68af0b0794c6718937130bb01bb997277083c9083b8e50b20b7027b4bfc9cf4",
+      "asset_id": null,
+      "pixel_sha256": "42c5fa8f566c7877627486f2dc1af8a654863d42cddf9179b98084961785b101",
+      "original_dimensions": [
+        1312,
+        1199
+      ],
+      "manifest_id": "black_ice_no_snow_12",
+      "original": "artwork/weather-states/originals/black_ice_no_snow/black_ice_no_snow_12.webp",
+      "provided_retina": "artwork/weather-states/retina4x/black_ice_no_snow/black_ice_no_snow_12.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_19-4.webp",
@@ -837,9 +1753,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "5d8c40f3c0479c690ba801e7fb27479ca23c8fb2e94ea1a16aeda3dc1a4b5373",
+      "asset_id": null,
+      "pixel_sha256": "6156d113df05b0a3cec964b1e27802655776f46c4b9cbf628dea32516e6f54c5",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_02",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_20-5.webp",
@@ -849,9 +1779,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "e96b6963cc6dc3765407c64829192cb1c435b6d6d39cec0affd040d692123cb2",
+      "asset_id": null,
+      "pixel_sha256": "427941d4456e43abd764889d39f55b539973e1cadc1cca101eb39a15ed2fa177",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_03",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_21-6.webp",
@@ -861,9 +1805,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "da5cfdd037cfdad4e60c7b0d28be140f9f1dacfc79ab30601568d93db9236d21",
+      "asset_id": null,
+      "pixel_sha256": "99f4d97aebf7ba66c1a59d834029f606f9b5eb83805fcdaef74fba6096f44df4",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_04",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_28-9.png",
@@ -873,9 +1831,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "4d888d574fae9a92fc8385f0d71b424a0da1b7452585459240884342ff7ae1c1",
+      "asset_id": null,
+      "pixel_sha256": "f48a7193eb2a63928d8665865547faae5c59d332ddf5cd8e4645ddf90bcffe22",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_05",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_05.png",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_30-10.webp",
@@ -885,9 +1857,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "014b4c578ee69d3230d29f36dc6dc7df2c273f8e45c603ed921c707bdad32d69",
+      "asset_id": null,
+      "pixel_sha256": "99db071d0f47bd96f16806fab799cc879fcc1d6b1aa9a491f3e80d703c2fe820",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_06",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_06.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_25-1.webp",
@@ -897,9 +1883,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "b6811239b5d51355cd72f77cf40ebc90bb4b47402ae30af816e5c1bb0b3b6766",
+      "asset_id": null,
+      "pixel_sha256": "30437a914c004fa0f650b52648158ad72dcecefeb82b2deaf6fbc8e9ced2281c",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_07",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_07.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_29-2.webp",
@@ -909,9 +1909,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "d774df6648f810deb68c09b60fe3e08589d9bf755af9228ba9d1256a998aa6bb",
+      "asset_id": null,
+      "pixel_sha256": "041dce1249690fafaa134b1c848d5734d28ba2f2b3f5be793f1ca79f30a39a35",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_08",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_08.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_31-3.webp",
@@ -921,9 +1935,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "1d1e9a09dedc4c83cde9823905fb6eb478018b92cf70a10e7da78a9ce7409187",
+      "asset_id": null,
+      "pixel_sha256": "d82ac94e919552f2dc770d49dbc2d01ca17fe99935595f4e2422df51afb6b421",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_09",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_09.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_09.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_32-4.webp",
@@ -933,9 +1961,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "fe5743e3ed982be2c26a02b28a94af61e81210ab48a46df5d54709aef4f788bf",
+      "asset_id": null,
+      "pixel_sha256": "deaec624e28ba36ed72181e7d4e8bd9be93388ec93d7c6c10d4ab84ce4eee224",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_10",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_10.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_10.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_34-5.webp",
@@ -945,9 +1987,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "e57d378a26344bbbd34afeade68847e0cd945a7b93761eade71cf7a8c468046b",
+      "asset_id": null,
+      "pixel_sha256": "996a449f955ccfd8410eccfe5c84344817bef22595f1a1be0e7a17f5486b46da",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_11",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_11.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_11.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_36-6.webp",
@@ -957,9 +2013,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "bf8d4aba513d579ec93beecdab7a93069d5ef222f9274259d7f2f8bbfe029527",
+      "asset_id": null,
+      "pixel_sha256": "1de336767425a0f69e2a228eaa1ae2203263005a7d1c3b2cd6d7a0b19dca9f93",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_12",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_12.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_12.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 10_31_37-7.webp",
@@ -969,9 +2039,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "6168d7f167f47518f5a47c3d213c488c304b3ca446b77fe09c33d75114233faa",
+      "asset_id": null,
+      "pixel_sha256": "b18bca22fdfc6e95a4880ea8bf4510a9d2f0f7f45f4f397fbdb1facd424338c8",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_13",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_13.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_13.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 3. Dez. 2026, 15_24_16-2.webp",
@@ -981,9 +2065,23 @@
       "target_state": "moderate_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "90ceb4b57a4843f1f266b3da65385d4658256398d1793d55438ebdcf527a7c83",
+      "asset_id": null,
+      "pixel_sha256": "9d877df461f920f049745a966d8ab60f174c48da63fd4e9f8da45b49b470bf01",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "moderate_rain_01",
+      "original": "artwork/weather-states/originals/moderate_rain/moderate_rain_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/moderate_rain/moderate_rain_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Gräser im Goldrahmen-2.webp",
@@ -993,9 +2091,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "16a52a8566d1e5430ff1ada854acbab3a916f95a313b096a6f08e85e8a5b387a",
+      "asset_id": null,
+      "pixel_sha256": "ee63bcf53a0545921b4bd42816bae51b7071142eb22139714671a7e251186454",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_09",
+      "original": "artwork/weather-states/originals/frost/frost_09.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_09.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Herbstblätter im Silberrahmen-2.webp",
@@ -1005,9 +2117,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "3eef34af9ebd70ff5509e6403c5f67d8a843b92273b383a94ee1f5d925eb2d98",
+      "asset_id": null,
+      "pixel_sha256": "a8869b3f3cdae68b7419991b77a663dfc1949ee788a2661a1d66548646a8063e",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_10",
+      "original": "artwork/weather-states/originals/frost/frost_10.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_10.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Winterlandschaft im Bronzerahmen-2.png",
@@ -1017,9 +2143,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "57643d478f81039439b794e7ae7de27da5bcf520210261b240e0ff4f7d060b59",
+      "asset_id": null,
+      "pixel_sha256": "03b9b26026c6294b47981879e8e34c92966b62f3816a6d6f71478446896e7897",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_11",
+      "original": "artwork/weather-states/originals/frost/frost_11.png",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_11.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostiger Dachwinkel im Morgenlicht-4.png",
@@ -1029,9 +2169,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "35120eb1e07b389a4b7735e1a084a61b31ca049e9fb7d3738a417f2c6929eaf3",
+      "asset_id": null,
+      "pixel_sha256": "cb3b33ac14a60487bc4b8a12229737bfa942457f7b351ad3dea68c17a4f59c76",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_12",
+      "original": "artwork/weather-states/originals/frost/frost_12.png",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_12.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostiger Sonnenaufgang am Winterfluss-4.png",
@@ -1041,9 +2195,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "0f752fa5ab11e4d33c8a42a5b949406edbee2e12ece26003a92b40913a6b706c",
+      "asset_id": null,
+      "pixel_sha256": "11f1732da84a79c37169c05972508c265abb6f9b0ae020e1d49ac8b3588e0040",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_13",
+      "original": "artwork/weather-states/originals/frost/frost_13.png",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_13.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Glänzendes Frostgras im Chrome-Medaillon-3.webp",
@@ -1053,9 +2221,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "ffcd9c74b50a9613f4af7f6b2781b53445ebccd0491e970992257ac897008f14",
+      "asset_id": null,
+      "pixel_sha256": "f1a9e730e7bca19997494eba783efe2284aeddf85422b08082896ab535414622",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_14",
+      "original": "artwork/weather-states/originals/frost/frost_14.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_14.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Goldener Frostmorgen im Bergmedaillon-5.webp",
@@ -1065,9 +2247,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "242e369495ac93fdd95b157e4f21fb0d031a36ce5aed82aef1647416bd233b24",
+      "asset_id": null,
+      "pixel_sha256": "0f97f7842a6e6372fc7fe3323b3cad4dbc74667055576c131e2625799c4285c9",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_15",
+      "original": "artwork/weather-states/originals/frost/frost_15.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_15.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Goldrahmen mit frostbedeckten Blättern-6.webp",
@@ -1077,9 +2273,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "7b9331c71be41425108dcfb18701b7fe264a5dac0a5c6802c1c26f5df68a236e",
+      "asset_id": null,
+      "pixel_sha256": "623346b030e76c6b14d64888df4e05fec85566b2c276c436c66562e6adbadcdd",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_16",
+      "original": "artwork/weather-states/originals/frost/frost_16.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_16.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Winterfrost im bronzenen Rahmen-5.webp",
@@ -1089,9 +2299,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "18f1986d658985d3536a90b91eae54e8dc00a993f6bdc5053b98e4a4ba67b356",
+      "asset_id": null,
+      "pixel_sha256": "3a938ed70b93642b0df090645090f75c3e1e6c824cd1d65cad63667f4a2d5081",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_18",
+      "original": "artwork/weather-states/originals/frost/frost_18.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_18.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Winterfrost im Bronze-Rahmen-7.webp",
@@ -1101,9 +2325,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "03b4ddfd886334237cfb6c0500153061fba31419240fc828c25f028226538136",
+      "asset_id": null,
+      "pixel_sha256": "bea3b8d06151645a96842f60b9d029fe336320bccd73834c042513ff1b5f6d66",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_17",
+      "original": "artwork/weather-states/originals/frost/frost_17.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_17.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzegerahmte Winterfrost-Landschaft-8.webp",
@@ -1113,9 +2351,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "45c81ded7b631556d2143dc3b88be9b8af5a497084c6a40bf93fc0930a2b7dad",
+      "asset_id": null,
+      "pixel_sha256": "05c53d14f02dfde068ad7cf9936ef4f1829323c80481bad20d9fce58b698ea31",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_02",
+      "original": "artwork/weather-states/originals/frost/frost_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronze-Ikone mit frostigen Blättern im Morgenglühen-4.webp",
@@ -1125,9 +2377,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "0e2c7e841af73aafcf5d2ec08c359bb7da4e33ec12119271892530cd89b1ca6a",
+      "asset_id": null,
+      "pixel_sha256": "bd0af89865f1437a842167410fa4b8e992d6974d75cec8b5c729ebf02553eff2",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_01",
+      "original": "artwork/weather-states/originals/frost/frost_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Bronzener Frostblatt-Kreis-3.webp",
@@ -1137,9 +2403,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "3448959ed9bce74648ba1f86e83456aae89603b1d173ae3e153082ef745b6190",
+      "asset_id": null,
+      "pixel_sha256": "9b8808f9ad6df73b7d6a821029a58a506e7a610d2e0d3fe2ae01f698ebe82f6d",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_03",
+      "original": "artwork/weather-states/originals/frost/frost_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostglitzer im Sonnenaufgang-1.webp",
@@ -1149,9 +2429,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "aa1e8d68a3c517cfa2ad2b179ac923d2679bbd9bff85242cd471a412527afd6b",
+      "asset_id": null,
+      "pixel_sha256": "5ad696c30e1c708b14fe04ff99868f97f8532a2c1bd0a7f7bb407728d5db9ca7",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_04",
+      "original": "artwork/weather-states/originals/frost/frost_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Berglandschaft im Silberrahmen-1.webp",
@@ -1161,9 +2455,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "b6aff236718ebfacb1adb6d5f1ab9e4c68862decd094d37b31a86350272135ae",
+      "asset_id": null,
+      "pixel_sha256": "c5efe075358142e5b43ad76a8de73bd8a7ad00f9d6791c1fda477f6bdac9d8bd",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_05",
+      "original": "artwork/weather-states/originals/frost/frost_05.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Blätter im Bronze-Goldrahmen-1.webp",
@@ -1173,9 +2481,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "5f5d2e30a6d436d490e24a2d1b6d0d822d6dfd93f4bbd3ad423b001ed96a1efe",
+      "asset_id": null,
+      "pixel_sha256": "d6f071e96a108df869970ecee1082cdab94a3f7c57a79be404d2d37ba4aa13f3",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_06",
+      "original": "artwork/weather-states/originals/frost/frost_06.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Blätter im Bronze-Rahmen-3.webp",
@@ -1185,9 +2507,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "bdc14802f16899f11eec2d1c981aa7c21fe1e463d391ba24429b887e766640aa",
+      "asset_id": null,
+      "pixel_sha256": "f63a159be5f900f9977d5f8e5cb95bee0b198b8d073f6d958e8c475d891c272c",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_07",
+      "original": "artwork/weather-states/originals/frost/frost_07.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "Frostige Flusslandschaft im Bronzerahmen-6.webp",
@@ -1197,9 +2533,23 @@
       "target_state": "hoarfrost_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "831948ce821e96173dcf2e163e7ae5aed3ec893920960a8c3de8c6c4046b70d9",
+      "asset_id": null,
+      "pixel_sha256": "072a8dd633ce128212db725b9fb14fcd253e29ed35688b7df1088dd6b1e65ae1",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "frost_08",
+      "original": "artwork/weather-states/originals/frost/frost_08.webp",
+      "provided_retina": "artwork/weather-states/retina4x/frost/frost_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_40_41-1.webp",
@@ -1209,9 +2559,23 @@
       "target_state": "sleet_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "059b814f2cbc8ef0e5db54bb81e38890cb38b8c0bc3491428e98bcf3e7cd3fbe",
+      "asset_id": null,
+      "pixel_sha256": "9eae18e58fcbed70a6a8bca257e01ca7829074d2ecd8770bcf98a6c10bccd9e7",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "sleet_01",
+      "original": "artwork/weather-states/originals/sleet/sleet_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/sleet/sleet_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_40_42-2.webp",
@@ -1221,9 +2585,23 @@
       "target_state": "sleet_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "efe9f88660492c82acbf1242efb11ca7ad3862e6732e48287f16553ba08b81d8",
+      "asset_id": null,
+      "pixel_sha256": "a3ff7dda120508b2660be9b8370c446e428f21567f81f46122e5d432373b9104",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "sleet_02",
+      "original": "artwork/weather-states/originals/sleet/sleet_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/sleet/sleet_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_19-1.webp",
@@ -1233,9 +2611,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "26e650d4a96ea4a368f4cc2f004a982292b5802d972cace1d3da1483204b44b1",
+      "asset_id": null,
+      "pixel_sha256": "9ad8393ce9737e55a87275b2c247433dc258207b78c017ca9cfbc1eb30be0c6d",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_01",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_20-2.webp",
@@ -1245,9 +2637,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "03bf14fc8832818345231200604eb41d74e7f64f0c59a1bbb4cc2354f8c26d10",
+      "asset_id": null,
+      "pixel_sha256": "95eac84e49f5ac091dd39f14ed3ec0a2f7751fe66db8f859ee663bf073a3c46b",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_02",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_21-3.png",
@@ -1257,9 +2663,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "2e1f124ff444299c29671c6ed2e40ea27dc8d4f0eddbd7b43781f9c2003a09c5",
+      "asset_id": null,
+      "pixel_sha256": "dbd3c3d6c44865136d519d0231ade2ab9dc8da9c27ddc33e4feaf101beb9271a",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_03",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_03.png",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_24-4.png",
@@ -1269,9 +2689,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "82948ed2896dd9bf4d06f44fe98771d262484d7fc7c463546fa71421d38fe8aa",
+      "asset_id": null,
+      "pixel_sha256": "8c09db945a14848fefd0a66dcdda25b832098a4073cd4770c310e72578b1667b",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_04",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_04.png",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_26-5.png",
@@ -1281,9 +2715,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "a9671e8fceb6b3037e7dc4bc5850ec194a35f1fe01980cbd9953ca30d012ecdb",
+      "asset_id": null,
+      "pixel_sha256": "01b399862a720b91b01e011f64dca94bbec4c780f20e345f69b0bcd7b9171b11",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_05",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_05.png",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_27-6.webp",
@@ -1293,9 +2741,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "d34b1ab278d596cee284fa5b01bd355829ecf64da17b17bd03431c69730481e7",
+      "asset_id": null,
+      "pixel_sha256": "9d5802915ff8e6d27b698875fb72a3545c448c1daadf7a4c061e79b6fb9e0442",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_06",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_06.webp",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_29-7.webp",
@@ -1305,9 +2767,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "bf8e75557e106c69cd935bf9c952a37a9e165243dcbf59d64cc6a8e349ececbc",
+      "asset_id": null,
+      "pixel_sha256": "c92b6d9d1ee6c11473647e228e79766069ed59448935f0e0b953fc86d176fb4d",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_07",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_07.webp",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_30-8.webp",
@@ -1317,9 +2793,23 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "5e80c28549bdd59e075209c9af1712860fc95a143913d1f542561d15e0001e5e",
+      "asset_id": null,
+      "pixel_sha256": "b1d6d11077a6d6e833a87785c00c6cfd95c0294812c43cd85f419c8710b6e458",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "clear_day_08",
+      "original": "artwork/weather-states/originals/clear_day/clear_day_08.webp",
+      "provided_retina": "artwork/weather-states/retina4x/clear_day/clear_day_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "07_Bronze_Gold_Aufspritzendes_Regenwasser_2048.png",
@@ -1329,9 +2819,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "66f9b419e9ca8bd4025672f34784db2d45adfff0f80c75609fce9ffb26f28a43",
+      "asset_id": null,
+      "pixel_sha256": "224fbb04a2260bb52c968439df55a01983087132b8ed49ca836f6a9b6cee03c9",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_07",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_07.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_07.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "08_Bronze_Gold_Hausdach_2048.png",
@@ -1341,9 +2845,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "f13fee868ab13ba18e4bdd2e7780c9f67057681488cfc295b3228f91888d36f1",
+      "asset_id": null,
+      "pixel_sha256": "da94d69110e84c9383b9e5b0f945c2f291738c24084e33def99448d6d7f45cb3",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_08",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_08.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_08.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "01_Platin_Silber_Berglandschaft_2048.png",
@@ -1353,9 +2871,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "3b8d0ed183cd0036e3e4acd6a702d612cd1f260fbda25be026dc52dac9a00c60",
+      "asset_id": null,
+      "pixel_sha256": "146b1478cc87d77e8cb19aee25f0d04806ca771afc61806a446e7b32f13e8a85",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_01",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_01.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "02_Platin_Silber_Regennasse_Blaetter_2048.png",
@@ -1365,9 +2897,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "c5f03db33d96d2776e8a8d6aa0e1ce0e8da4a748d32a420fdbfc17f11cf636cf",
+      "asset_id": null,
+      "pixel_sha256": "c4d5914a323534682447e070bd24ccb9647c3428ab30284a07895d1b8bae4c49",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_02",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_02.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "03_Platin_Silber_Aufspritzendes_Regenwasser_2048.png",
@@ -1377,9 +2923,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "e68974e0ad62659cd5568188e55a436c281171069307037924441da6cce20762",
+      "asset_id": null,
+      "pixel_sha256": "3cf7bd8b62291bedfc42bf38801277f14860445e518f72192d5e17bf41940632",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_03",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_03.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "04_Platin_Silber_Hausdach_2048.png",
@@ -1389,9 +2949,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "42675701cce7da20b8189b2b178bce94a58b78b71392dd4cca0dbc9da4a783f6",
+      "asset_id": null,
+      "pixel_sha256": "2436393c5f718eab1f5eb76f65a7760d3f47846282e767e4f20d2d392fe50999",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_04",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_04.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "05_Bronze_Gold_Berglandschaft_2048.png",
@@ -1401,9 +2975,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "fae594a46db10fab39a932c0245dd302b66e066f84835a8a454b319884bd5371",
+      "asset_id": null,
+      "pixel_sha256": "d9e788e978a5858a86cf71f49b8de7d2c29c10c38a243aba5ed17c132b70e3cb",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_05",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_05.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_05.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "06_Bronze_Gold_Regennasse_Blaetter_2048.png",
@@ -1413,9 +3001,23 @@
       "target_state": "heavy_rain",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "c54ad2e8073a2cd791f9d77d55268278a0ad0f62e9ad94c9c76ccfb2469ea762",
+      "asset_id": null,
+      "pixel_sha256": "1f330b7c0d931812eea40cd71b1ff4b33afdc772f9c4f23cf29239ba4a9f85bb",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "manifest_id": "heavy_rain_06",
+      "original": "artwork/weather-states/originals/heavy_rain/heavy_rain_06.png",
+      "provided_retina": "artwork/weather-states/retina4x/heavy_rain/heavy_rain_06.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_32-1.png",
@@ -1425,9 +3027,23 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "1d5395b00c4cb820d7fbf95a676fe8d510346dabb9db3d7599bc66682dc0e110",
+      "asset_id": null,
+      "pixel_sha256": "a27174aafd5d5f71704cf7eb64a8a3fd04a165947daa60c21b2853cc778009cd",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "storm_01",
+      "original": "artwork/weather-states/originals/storm/storm_01.png",
+      "provided_retina": "artwork/weather-states/retina4x/storm/storm_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_36-2.png",
@@ -1437,9 +3053,23 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "858fa451e6dd5699a1fdcfe2dca529b37c8cb72da57f663533f2995646ebe614",
+      "asset_id": null,
+      "pixel_sha256": "c1b8261fe36ca3103925a09a3970f1efa1017cd9095b232f09366c8d1edd0e04",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "storm_02",
+      "original": "artwork/weather-states/originals/storm/storm_02.png",
+      "provided_retina": "artwork/weather-states/retina4x/storm/storm_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_37-3.webp",
@@ -1449,9 +3079,23 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "a510d1bd021e8f6f98e9f55ebcac89c342f34ea232b3f2540f6541e7c1eefc84",
+      "asset_id": null,
+      "pixel_sha256": "3c3327ad27efa462b88ac5590351a4e81bcf400ae4860258d6b4bc18fcc4e065",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "storm_03",
+      "original": "artwork/weather-states/originals/storm/storm_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/storm/storm_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_34_40-4.webp",
@@ -1461,9 +3105,23 @@
       "target_state": "storm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "b4ee5531a48f5aa44af3cf94e8982943ccf2c5948f2ce4d031a70d539fa8aaf7",
+      "asset_id": null,
+      "pixel_sha256": "e158e8a20a1290191b9c05b342d3eb5b68dfc76b9ee8f67318bf778c247ff25c",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "storm_04",
+      "original": "artwork/weather-states/originals/storm/storm_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/storm/storm_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_34-1.webp",
@@ -1473,9 +3131,23 @@
       "target_state": "stormy",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "93ceb57e072f829ce32bf3e5ea500caa76ebf6c67e8546a994b032e8225a72aa",
+      "asset_id": null,
+      "pixel_sha256": "6131aa0da1b59031a85c926847bf3912a5ef4204430990d0429934e11ab1460a",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "stormy_01",
+      "original": "artwork/weather-states/originals/stormy/stormy_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/stormy/stormy_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_36-2.webp",
@@ -1485,9 +3157,23 @@
       "target_state": "stormy",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "30e1ab61ef60c89f0ca5df2975bf9f271499ffd7c57dc0cb61ddddb7c43591ac",
+      "asset_id": null,
+      "pixel_sha256": "990d1a10cd6086fa3a222efea133fbf05f51028628c82ef91f0dff87dbcb0a6c",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "stormy_02",
+      "original": "artwork/weather-states/originals/stormy/stormy_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/stormy/stormy_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_38-3.webp",
@@ -1497,9 +3183,23 @@
       "target_state": "stormy",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "1a67d61297926de619a534a0d5d426ea7054b20a20ffb680d64fc4bfba5c4d7b",
+      "asset_id": null,
+      "pixel_sha256": "f12592d400fc7abd72c2881604a7b7010318bbeef1d47831e3bc59d4e37c7345",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "stormy_03",
+      "original": "artwork/weather-states/originals/stormy/stormy_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/stormy/stormy_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_06_40-4.webp",
@@ -1509,9 +3209,23 @@
       "target_state": "stormy",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "31d3ef714ab19793814086a797c28444edd6ed4154d73942b4b3f16cf2a3b6db",
+      "asset_id": null,
+      "pixel_sha256": "032282374f9732c0682dfa4f9f6264626d62c3724c51bce36a7ef570ca94dd62",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "stormy_04",
+      "original": "artwork/weather-states/originals/stormy/stormy_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/stormy/stormy_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_44-1.webp",
@@ -1521,9 +3235,23 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "fe8e7ea751287191bb507dbbeabac2589fe61f6ac6cd232fbc113d74fd05c809",
+      "asset_id": null,
+      "pixel_sha256": "11680daf005ddf73c4fb5962e9e152b2f1fd90af3be1be0d14ca45019f3a613d",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "wind_calm_01",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_01.webp",
+      "provided_retina": "artwork/weather-states/retina4x/wind_calm/wind_calm_01.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_47-2.webp",
@@ -1533,9 +3261,23 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "4a612039f48a7f9727ceca8056c2992fc3d5a46b79b1a932c49d09de2874ce33",
+      "asset_id": null,
+      "pixel_sha256": "ea540db2e04d4ee38c4c62f28f75519f7bb72b529921ce6fc86fe5e395cd4671",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "wind_calm_02",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_02.webp",
+      "provided_retina": "artwork/weather-states/retina4x/wind_calm/wind_calm_02.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_49-3.webp",
@@ -1545,9 +3287,23 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "55a797fef0680c029cbb36aa3e8c5bb3fba4fa4d56002a020ce3cb55902194ca",
+      "asset_id": null,
+      "pixel_sha256": "352160183e69965091d2a725aea116655c6fd4bb1b65c81151c5e97d794425e0",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "wind_calm_03",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_03.webp",
+      "provided_retina": "artwork/weather-states/retina4x/wind_calm/wind_calm_03.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 13_00_51-4.webp",
@@ -1557,12 +3313,26 @@
       "target_state": "calm",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "awaiting-verified-archive",
-      "source_sha256": null,
-      "asset_id": null
+      "status": "verified-source-awaiting-quality-review",
+      "source_sha256": "b19643c3e1e96aaece7f3d2adfaa9e61544c91238f2d1e27ac583c61150142f7",
+      "asset_id": null,
+      "pixel_sha256": "23a498d5e9c9609c49b62c01681c1a4d61bcd9e025da7f9d01420f0822129c58",
+      "original_dimensions": [
+        1254,
+        1254
+      ],
+      "manifest_id": "wind_calm_04",
+      "original": "artwork/weather-states/originals/wind_calm/wind_calm_04.webp",
+      "provided_retina": "artwork/weather-states/retina4x/wind_calm/wind_calm_04.webp",
+      "runtime_dimensions": [
+        1024,
+        1024
+      ],
+      "duplicate_of": null,
+      "duplicate_evidence": null
     }
   ],
-  "next": "Make exact archive accessible (direct attachment or actual existing path), then verify SHA and resume A/B/C. D remains completed; do not rework or retest unchanged forms.",
+  "next": "B: sunrise first, then remaining 12 categories; preserve owner labels and three conflicts.",
   "forms": {
     "aie": {
       "status": "implemented and focused browser checks passed",
@@ -1680,9 +3450,7 @@
     }
   },
   "tests_report": "docs/V3.0.9-FORM-TESTS.json",
-  "blockers": [
-    "Exact source ZIP absent at expected path; 124 sources cannot be honestly activated or hash-verified without it."
-  ],
+  "blockers": [],
   "processed_graphics": [],
   "active_new_asset_ids": []
 }

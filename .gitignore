@@ -13,3 +13,6 @@ __pycache__/
 /frontend/preview-*.png
 /deliveries/
 /.codex-attachments/
+
+# Owner source archive retained locally; individual originals are tracked.
+/WSP-Wetterzustandsbibliothek-124-4xRetina.zip
