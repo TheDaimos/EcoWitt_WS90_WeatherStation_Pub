@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "4/13 categories processed",
+    "B": "5/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "partial: protected-code/write-handler proof passed; full installed V309/DRA delivery blocked by archive"
@@ -3192,9 +3192,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "26e650d4a96ea4a368f4cc2f004a982292b5802d972cace1d3da1483204b44b1",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_01",
       "pixel_sha256": "9ad8393ce9737e55a87275b2c247433dc258207b78c017ca9cfbc1eb30be0c6d",
       "original_dimensions": [
         1254,
@@ -3208,7 +3208,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_01.webp",
+      "provided_retina_sha256": "9101ac9f452e2540a7d7c19c300083150a2ca670d71673b45c0f627d9c85cb68",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "025564879a36df23e701ca0178cf9947c44746fcded7e06bc71dde079760acda",
+      "original_alpha_changes": 2770,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "e9f60345443c983f006b8149e7537564023994f79566ddd0caebb8cfe81811a3",
+      "runtime_bytes": 362610,
+      "changed_alpha_pixels_at_1024": 1922,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_20-2.webp",
@@ -3218,9 +3234,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "03bf14fc8832818345231200604eb41d74e7f64f0c59a1bbb4cc2354f8c26d10",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_02",
       "pixel_sha256": "95eac84e49f5ac091dd39f14ed3ec0a2f7751fe66db8f859ee663bf073a3c46b",
       "original_dimensions": [
         1254,
@@ -3234,7 +3250,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "bronze",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_02.webp",
+      "provided_retina_sha256": "0e12e460c072bfc64e4fe827d74765fbb14335202cc3364055d641265da93e0a",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "568c2bc71859492147ce5c86f054e112e4faa5cd38c04b210721a0e2e67f9824",
+      "original_alpha_changes": 729,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "46c46d2a671d75e5bc9fe869c5ffed840191e89f39e7bbe871dbd44761e66911",
+      "runtime_bytes": 355352,
+      "changed_alpha_pixels_at_1024": 534,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_21-3.png",
@@ -3244,9 +3276,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "2e1f124ff444299c29671c6ed2e40ea27dc8d4f0eddbd7b43781f9c2003a09c5",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_03",
       "pixel_sha256": "dbd3c3d6c44865136d519d0231ade2ab9dc8da9c27ddc33e4feaf101beb9271a",
       "original_dimensions": [
         1254,
@@ -3260,7 +3292,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_03.png",
+      "provided_retina_sha256": "c2a467d648a3f16b0e6193d7f8564650048d956459a4d101f3d05e0bd311cbd5",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "20d6539497420786d6302df3fc18fc2bf745d1f7d98fb9aff35470cd67f35bbb",
+      "original_alpha_changes": 463,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "0d8d4abe45b1901f2569ede112d03dc0d1cae473c1bfba8f8c9864772b99ab46",
+      "runtime_bytes": 400902,
+      "changed_alpha_pixels_at_1024": 348,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_24-4.png",
@@ -3270,9 +3318,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "82948ed2896dd9bf4d06f44fe98771d262484d7fc7c463546fa71421d38fe8aa",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_04",
       "pixel_sha256": "8c09db945a14848fefd0a66dcdda25b832098a4073cd4770c310e72578b1667b",
       "original_dimensions": [
         1254,
@@ -3286,7 +3334,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_04.png",
+      "provided_retina_sha256": "a94d7c0a0553cd204aaeecbc7fc674b0fbcd9cde2c2d80a4e3a050e158ef68b0",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "9f3a232416ca281bbcf08dd51a25e11d3df3816ac09fdc34e52d450feed1d804",
+      "original_alpha_changes": 794,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "fd1d9599af544ef372e5bafe892a30ffb60a6f0dc8d1b5cc39efed73288e45c6",
+      "runtime_bytes": 364990,
+      "changed_alpha_pixels_at_1024": 557,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_26-5.png",
@@ -3296,9 +3360,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "a9671e8fceb6b3037e7dc4bc5850ec194a35f1fe01980cbd9953ca30d012ecdb",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_05",
       "pixel_sha256": "01b399862a720b91b01e011f64dca94bbec4c780f20e345f69b0bcd7b9171b11",
       "original_dimensions": [
         1254,
@@ -3312,7 +3376,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_05.png",
+      "provided_retina_sha256": "4a8a448fe3f4fce1c4aa8995ccbe26934e88f15f7e712fa016a841f63843fa6b",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "a094367b2ecd4498e15611e8eab0d3dd940bed0e000d94509b579f960637d867",
+      "original_alpha_changes": 773,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "778e5f7e2a2d799243100f8dba39e5dc669e82ba87a7fe71f0d56eed4e3aef8d",
+      "runtime_bytes": 383182,
+      "changed_alpha_pixels_at_1024": 574,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_27-6.webp",
@@ -3322,9 +3402,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "d34b1ab278d596cee284fa5b01bd355829ecf64da17b17bd03431c69730481e7",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_06",
       "pixel_sha256": "9d5802915ff8e6d27b698875fb72a3545c448c1daadf7a4c061e79b6fb9e0442",
       "original_dimensions": [
         1254,
@@ -3338,7 +3418,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_06.webp",
+      "provided_retina_sha256": "e4618be0caf76fcb77d5724f829718ac4091d548952f4cddc27320e6d0fc6706",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "be69aad4f33423b52cc5e42cd472e84b9d03def1d61fcac3a693fd50c87f6380",
+      "original_alpha_changes": 8,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "abb219c85e35cafa9a7b8c6bce5ab208661dc7427634da13d7d919bdbdf06b67",
+      "runtime_bytes": 340994,
+      "changed_alpha_pixels_at_1024": 7,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_29-7.webp",
@@ -3348,9 +3444,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "bf8e75557e106c69cd935bf9c952a37a9e165243dcbf59d64cc6a8e349ececbc",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_07",
       "pixel_sha256": "c92b6d9d1ee6c11473647e228e79766069ed59448935f0e0b953fc86d176fb4d",
       "original_dimensions": [
         1254,
@@ -3364,7 +3460,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "illuminance",
+          "phash_distance": 12,
+          "rgba_mae_128": 47.88
+        }
+      ],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_07.webp",
+      "provided_retina_sha256": "044b34a5493403f8a9ff68934aa9e491e53aad09af183007c11c56e94357fe50",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "2035c50989056db956f5ede7c4be09e496e44797cc391d39aaba9a3838918c19",
+      "original_alpha_changes": 170,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "fc1880bfdfe6b56aaa00b63eb5232d5c6244dac7735bc53964153e6d9ffbafe8",
+      "runtime_bytes": 371746,
+      "changed_alpha_pixels_at_1024": 138,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_30-8.webp",
@@ -3374,9 +3492,9 @@
       "target_state": "sunny_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "5e80c28549bdd59e075209c9af1712860fc95a143913d1f542561d15e0001e5e",
-      "asset_id": null,
+      "asset_id": "aie-v309-clear_day_08",
       "pixel_sha256": "b1d6d11077a6d6e833a87785c00c6cfd95c0294812c43cd85f419c8710b6e458",
       "original_dimensions": [
         1254,
@@ -3390,7 +3508,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "silver",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/clear_day/clear_day_08.webp",
+      "provided_retina_sha256": "2fc16261658085e996160e663ff8b4f91adb3907cf3b1457e55933728a2598c5",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "8ecdb964080f8d90dac489d57e390f077905859e3fcde084a91a34fcbda6b1cb",
+      "original_alpha_changes": 26893,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "2b5915c02de22585da61d38b8e04d0486fe07c202d6eecc04f79fcd668f26736",
+      "runtime_bytes": 342938,
+      "changed_alpha_pixels_at_1024": 18021,
+      "exclusion_reason": null
     },
     {
       "source_filename": "07_Bronze_Gold_Aufspritzendes_Regenwasser_2048.png",
@@ -4240,6 +4374,14 @@
     "moderate_rain_01",
     "sleet_01",
     "sleet_02",
+    "clear_day_01",
+    "clear_day_02",
+    "clear_day_03",
+    "clear_day_04",
+    "clear_day_05",
+    "clear_day_06",
+    "clear_day_07",
+    "clear_day_08",
     "heavy_rain_07",
     "heavy_rain_08",
     "heavy_rain_01",
@@ -4279,7 +4421,15 @@
     "aie-v309-moderate_rain_13",
     "aie-v309-moderate_rain_01",
     "aie-v309-sleet_01",
-    "aie-v309-sleet_02"
+    "aie-v309-sleet_02",
+    "aie-v309-clear_day_01",
+    "aie-v309-clear_day_02",
+    "aie-v309-clear_day_03",
+    "aie-v309-clear_day_04",
+    "aie-v309-clear_day_05",
+    "aie-v309-clear_day_06",
+    "aie-v309-clear_day_07",
+    "aie-v309-clear_day_08"
   ],
   "categories": {
     "flash_ice": {
@@ -4359,7 +4509,25 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "clear_day": {
+      "complete": true,
+      "ids": [
+        "clear_day_01",
+        "clear_day_02",
+        "clear_day_03",
+        "clear_day_04",
+        "clear_day_05",
+        "clear_day_06",
+        "clear_day_07",
+        "clear_day_08"
+      ],
+      "unique_candidates": 8,
+      "new_active": 8,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "ae90c05acecc57ace84e52d989f5377663b3a352"
+  "last_verified_commit_before_checkpoint": "4f9391dbecfbd2323e45ba492415a3854f4d8a9f"
 }

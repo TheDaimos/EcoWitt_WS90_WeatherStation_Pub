@@ -1,10 +1,19 @@
 """Verified V309 archive import, one owner category per invocation; resumable, no UI changes."""
 from pathlib import Path
 from PIL import Image,ImageOps,ImageDraw,ImageFilter
-import argparse,json,hashlib,collections,shutil,importlib.util
+import argparse,json,hashlib,collections,shutil,importlib.util,time,os
 import numpy as np
 R=Path(__file__).resolve().parents[1];S=R/'deliveries/V3.0.9/source';M=S/'artwork/weather-states/manifest.json';STATUS=R/'docs/V3.0.9-WORK-STATUS.json';CACHE=R/'deliveries/V3.0.9/existing-image-index.json'
 sha=lambda b:hashlib.sha256(b).hexdigest()
+
+def durable_text(path,text):
+ temp=path.with_name(path.name+'.tmp')
+ for attempt in range(20):
+  try:
+   temp.write_text(text,encoding='utf-8');os.replace(temp,path);return
+  except OSError:
+   if attempt==19:raise
+   time.sleep(.25)
 def phash(im):
  a=np.asarray(ImageOps.grayscale(im.resize((32,32),Image.Resampling.LANCZOS)),dtype=float);k=np.arange(8)[:,None];x=np.arange(32)[None,:];d=np.cos(np.pi*(2*x+1)*k/64);v=(d@a@d.T).flatten()[1:];return hex(int.from_bytes(np.packbits(v>np.median(v)).tobytes(),'big'))
 def frame_shape(id):
@@ -71,7 +80,11 @@ def main(category):
     cleaned,changed=exterior_cleanup(runtime);asset='aie-v309-'+source['id'];target=R/'frontend/assets'/f'{asset}.webp'
     if changed:
      # Process original, not an already compressed derivative; preserve all original RGB.
-     master,original_changes=exterior_cleanup(im);prepared=R/'artwork/weather-states/prepared'/f'{source["id"]}.png';prepared.parent.mkdir(parents=True,exist_ok=True);master.save(prepared,compress_level=6);ImageOps.pad(master,(1024,1024),method=Image.Resampling.LANCZOS,color=(0,0,0,0)).save(target,'WEBP',quality=94,method=4,alpha_quality=100,exact=True)
+     master,original_changes=exterior_cleanup(im);prepared=R/'artwork/weather-states/prepared'/f'{source["id"]}.png';prepared.parent.mkdir(parents=True,exist_ok=True)
+     if not target.exists() or not target.stat().st_size:
+      master.save(prepared,compress_level=6);ImageOps.pad(master,(1024,1024),method=Image.Resampling.LANCZOS,color=(0,0,0,0)).save(target,'WEBP',quality=94,method=4,alpha_quality=100,exact=True)
+     else:
+      assert np.array_equal(np.array(Image.open(prepared).convert('RGBA')),np.array(master)),'Interrupted master differs'
      row['prepared_png_sha256']=sha(prepared.read_bytes());row['original_alpha_changes']=original_changes;row['alpha_status']='detached exterior islands removed; original motif RGB untouched'
     else:shutil.copyfile(provided,target);row['alpha_status']='provided transparent AA silhouette retained byte-for-byte; no extra compression'
     final=Image.open(target).convert('RGBA');assert final.size==(1024,1024);assert final.getextrema()[3][0]==0
@@ -79,8 +92,8 @@ def main(category):
     library.append({'asset':asset,'category':row['target_state'],'frame':row['frame'],'shape':row['frame_shape'],'owner_theme':row['owner_theme'],'source_group':row['source_group'],'source_filename':row['source_filename'],'runtime_size':[1024,1024],'runtime_sha256':row['runtime_sha256'],'runtime_bytes':target.stat().st_size});images.append((source['id'],final))
   processed.append(source['id'])
   # Durable per-image journal: a limit interruption never requires reconversion.
-  STATUS.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-  (R/'frontend/weather-artwork.json').write_text(json.dumps(library,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  durable_text(STATUS,json.dumps(state,ensure_ascii=False,indent=2)+'\n')
+  durable_text(R/'frontend/weather-artwork.json',json.dumps(library,ensure_ascii=False,indent=2)+'\n')
   print('Prepared',source['id'],row['status'],flush=True)
  # Duplicate input aliases carry kept-source provenance, never an additional runtime.
  for row in state['inputs']:
