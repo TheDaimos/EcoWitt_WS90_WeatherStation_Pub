@@ -34,9 +34,9 @@ export function mountControls(card){
 
 export function compactAstronomy(card){
  const root=card.shadowRoot,fit=root.querySelector('.overview')?.dataset.oneFit==='true';
- const names={'Morgendämmerung':'Morgen','Sonnenaufgang':'Aufgang','Sonnenmittag':'Mittag','Sonnenuntergang':'Untergang','Abenddämmerung':'Abend'};
+ const names={'Es wird hell':'Es wird hell','Sonnenaufgang':'Aufgang','Sonnenhöchststand':'Höchststand','Sonnenuntergang':'Untergang','Es wird dunkel':'Es wird dunkel'};
  for(const span of root.querySelectorAll('.sky-bottom .event-item>span')){
-  const full=span.dataset.fullLabel||span.textContent;span.dataset.fullLabel=full;span.title=full;
+  const full=span.dataset.fullLabel||span.textContent;span.dataset.fullLabel=full;if(!span.title)span.title=full;
   const label=fit?(names[full]||full):full;if(span.textContent!==label)span.textContent=label;
  }
 }
@@ -58,7 +58,7 @@ export function systemSnapshot(card){
   suppression:card._effectDiagnostic?.reason||'Keine',source:card._effectDiagnostic?.source||'unbekannt',animation:card._glass?.paused?'Pausiert (Vorschau)':card._weatherEngine==='classic'?'Standbild (Classic)':card._glass?.reduced?'Standbild (reduzierte Bewegung)':card._glass?.raf?'Animation aktiv':'Keine aktive Animation',
   inputs:typeof attrs.messwerte?.input_valid==='number'?attrs.messwerte.input_valid+'/'+(attrs.messwerte.input_expected??11)+' aktivierte Eingänge gültig (nicht alle 23 Rollen)':'siehe Messwertanalyse',
   windows:windows.length?windows.map(([k,ready])=>`${k}: ${ready?'bereit':'Aufbau / Lücke'}`).join(' · '):'unbekannt',
-  light:attrs.licht||'astronomischer Fallback',skySource:card._skyEvidence?.label||'Noch nicht bewertet',skyReason:card._skyEvidence?.reason||'Noch nicht bewertet'
+  light:({dark:'Dunkel',night:'Nacht',twilight:'Dämmerung',daylight:'Tag'})[attrs.licht]||'Astronomische Näherung',skySource:card._skyEvidence?.label||'Noch nicht bewertet',skyReason:card._skyEvidence?.reason||'Noch nicht bewertet'
  };
 }
 

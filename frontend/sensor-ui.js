@@ -1,5 +1,5 @@
 /* Local menu preferences and presentation of the existing sourceStatus contract. */
-import {SOURCE_SPECS,SOURCE_STATES,sourceStatus} from './configuration-model.js?v=3.0.9';
+import {SOURCE_SPECS,SOURCE_STATES,sourceStatus} from './configuration-model.js?v=3.0.11';
 export const sensorContext=c=>c._ccNativeWizard||c._ccWizard?'wizard':'sources';
 const legacyKey=c=>{const v=c._yamlConfig||c._config;return 'wsp.sensor-ui:'+JSON.stringify([c._hass?.user?.id||'local',v.storage_key||v.title||'Wetterstation',v.entities?.temperature||'']);};
 export function localCardIdentity(c){const v=c._yamlConfig||c._config,user=c._hass?.user?.id||'local';if(v.storage_key)return [user,'key',v.storage_key];let path=c._localCardPath;if(!path){const parts=[];for(let n=c;n&&n!==document.documentElement;n=n.parentElement||n.getRootNode()?.host){parts.push(n.localName+':'+(n.parentElement?[...n.parentElement.children].filter(x=>x.localName===n.localName).indexOf(n):0));}path=location.pathname+'|'+parts.reverse().join('/');if(c.isConnected)c._localCardPath=path;}return [user,v.title||'Wetterstation',path];}

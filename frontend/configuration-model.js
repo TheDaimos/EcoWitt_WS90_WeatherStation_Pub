@@ -288,13 +288,13 @@ export const SOURCE_SPECS={
   }
 };
 export const PARAMETER_SPECS={
-"rh":{"label":"Nebel Mindestfeuchte (%)","default":95,"min":85,"max":100,"step":1,"help":"Mindestfeuchte für Nebelverdacht; zusätzlich Taupunktabstand, Wind und Persistenz erforderlich."},
-"td":{"label":"Nebel Taupunktabstand (K)","default":1,"min":0.1,"max":4,"step":0.1,"help":"Maximaler Abstand zwischen Temperatur und Taupunkt für Nebelverdacht."},
-"wind":{"label":"Nebel Windmaximum (km/h)","default":5,"min":1,"max":15,"step":1,"help":"Oberes Windmittel für Nebelverdacht; ohne Windquelle nicht bewertbar."},
-"hold":{"label":"Nebel Mindestdauer (min)","default":10,"min":5,"max":30,"step":1,"help":"Zusammenhängende gültige Messreihe für Nebelverdacht, ohne Auffüllen von Lücken."},
+"rh":{"label":"Nebel Mindestfeuchte (%)","default":95,"min":85,"max":100,"step":1,"help":"Mindestfeuchte für möglichen Nebel; zusätzlich Taupunktabstand, Wind und anhaltende Bedingungen erforderlich."},
+"td":{"label":"Nebel Taupunktabstand (K)","default":1,"min":0.1,"max":4,"step":0.1,"help":"Maximaler Abstand zwischen Temperatur und Taupunkt für möglichen Nebel."},
+"wind":{"label":"Nebel Windmaximum (km/h)","default":5,"min":1,"max":15,"step":1,"help":"Oberes Windmittel für möglichen Nebel; ohne Windquelle nicht bewertbar."},
+"hold":{"label":"Nebel Mindestdauer (min)","default":10,"min":5,"max":30,"step":1,"help":"Zusammenhängende gültige Messreihe für möglichen Nebel, ohne Auffüllen von Lücken."},
 "light_low":{"label":"Lichtindex bedeckt","default":0.25,"min":0.05,"max":0.6,"step":0.05,"help":"Unterer relativer Lichtindex als lokales Bewölkungsindiz; keine gemessene Wolkenbedeckung."},
 "light_high":{"label":"Lichtindex sonnig","default":0.65,"min":0.4,"max":1.2,"step":0.05,"help":"Oberer relativer Lichtindex; mindestens 0,1 über der unteren Schwelle."},
-"ice":{"label":"Glättepotenzial Lufttemperatur (°C)","default":2,"min":0,"max":5,"step":0.5,"help":"Lufttemperaturgrenze für Glätteindizien; misst keine Bodentemperatur."},
+"ice":{"label":"Glätterisiko · Lufttemperatur (°C)","default":2,"min":0,"max":5,"step":0.5,"help":"Lufttemperaturgrenze für Glätteindizien; misst keine Bodentemperatur."},
 "rain_mod":{"label":"Mäßiger Niederschlag ab (mm/h)","default":2.5,"min":0.5,"max":8,"step":0.5,"help":"Untere Grenze für mäßigen aus Zählerdifferenzen abgeleiteten Niederschlag."},
 "rain_high":{"label":"Starker Niederschlag ab (mm/h)","default":10,"min":3,"max":30,"step":1,"help":"Grenze für starken Niederschlag; mindestens 0,5 über mäßigem Niederschlag."},
 "heat":{"label":"Hitze ab (°C)","default":30,"min":25,"max":40,"step":1,"help":"Hitzeindiz ab dieser Lufttemperatur, extreme Hitze ab weiteren 5 °C."},

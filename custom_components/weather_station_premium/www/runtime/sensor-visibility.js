@@ -1,6 +1,6 @@
 /* Local display preferences only: never replace entity IDs, raw values or HA data. */
-import {SOURCE_SPECS,configurationState,initialConfiguration} from './configuration-model.js?v=3.0.9';
-import {localCardIdentity,sensorStatus} from './sensor-ui.js?v=3.0.10';
+import {SOURCE_SPECS,configurationState,initialConfiguration} from './configuration-model.js?v=3.0.11';
+import {localCardIdentity,sensorStatus} from './sensor-ui.js?v=3.0.11';
 const direct=new Set(['temperature','humidity','dew_point','wind_speed','wind_gust','wind_direction','rain','rain_total','rain_rate','rain_detected','pressure','illuminance','uv_index','solar_radiation','battery','voltage','signal_strength','sun','moon']);
 const states=new WeakMap();
 const identity=c=>'wsp.sensor-visibility:'+JSON.stringify(localCardIdentity(c));

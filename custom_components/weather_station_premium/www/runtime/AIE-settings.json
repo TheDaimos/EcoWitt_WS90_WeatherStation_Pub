@@ -1,10 +1,10 @@
 {
   "labels": {
-    "thunderstorm": "Gewitter im Radius",
-    "fog_possible": "Nebelverdacht",
-    "mist_possible": "Dunstpotenzial",
-    "dew_possible": "Tau wahrscheinlich",
-    "wet_unknown": "Feuchtesignal – Ursache offen",
+    "thunderstorm": "Gewitter in der Umgebung",
+    "fog_possible": "Nebel möglich",
+    "mist_possible": "Dunst möglich",
+    "dew_possible": "Tau möglich",
+    "wet_unknown": "Feuchtigkeit erkannt",
     "drizzle_possible": "Nieselregen möglich",
     "light_rain": "Leichter Niederschlag",
     "moderate_rain": "Mäßiger Niederschlag",
@@ -14,8 +14,8 @@
     "sleet_possible": "Schneeregen möglich",
     "freezing_rain_possible": "Gefrierender Regen möglich",
     "frost": "Luftfrost",
-    "hoarfrost_possible": "Reifpotenzial",
-    "ice": "Glättepotenzial",
+    "hoarfrost_possible": "Reif möglich",
+    "ice": "Glätte möglich",
     "cold": "Kalt",
     "heat": "Hitze",
     "extreme_heat": "Starke Hitze",
@@ -26,12 +26,12 @@
     "storm_gust": "Sturmböen",
     "calm": "Windstill",
     "night": "Nacht",
-    "twilight": "Bürgerliche Dämmerung",
-    "sunny_possible": "Sonnig wahrscheinlich",
-    "overcast_possible": "Bedeckt wahrscheinlich",
-    "partly_cloudy_possible": "Wechselnd / aufgelockert möglich",
-    "dark": "Lokale Dunkelheit",
-    "low_sun": "Tiefer Sonnenstand"
+    "twilight": "Dämmerung",
+    "sunny_possible": "Wahrscheinlich sonnig",
+    "overcast_possible": "Wahrscheinlich bedeckt",
+    "partly_cloudy_possible": "Wechselnd bewölkt möglich",
+    "dark": "Dunkel",
+    "low_sun": "Tief stehende Sonne"
   },
   "parameters": {
     "rh": {
@@ -101,7 +101,7 @@
       "step": 0.05
     },
     "ice": {
-      "label": "Glättepotenzial Lufttemperatur (°C)",
+      "label": "Glätterisiko · Lufttemperatur (°C)",
       "presets": {
         "Gering": 1,
         "Normal": 2,
