@@ -6,7 +6,7 @@
   "baseline_runtime": "b967819159d75748d1fbd36386fe890b69168f41",
   "blocks": {
     "A": "source verification passed; existing-catalogue comparison per category in B",
-    "B": "3/13 categories processed",
+    "B": "4/13 categories processed",
     "C": "not started",
     "D": "completed: three scoped premium forms, source ESM tested in Chromium/WebKit",
     "E": "partial: protected-code/write-handler proof passed; full installed V309/DRA delivery blocked by archive"
@@ -3102,9 +3102,9 @@
       "target_state": "sleet_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "059b814f2cbc8ef0e5db54bb81e38890cb38b8c0bc3491428e98bcf3e7cd3fbe",
-      "asset_id": null,
+      "asset_id": "aie-v309-sleet_01",
       "pixel_sha256": "9eae18e58fcbed70a6a8bca257e01ca7829074d2ecd8770bcf98a6c10bccd9e7",
       "original_dimensions": [
         1254,
@@ -3118,7 +3118,29 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [
+        {
+          "asset": "aie-v308-05-bronze-gold-berglandschaft-2048",
+          "phash_distance": 12,
+          "rgba_mae_128": 32.521
+        }
+      ],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/sleet/sleet_01.webp",
+      "provided_retina_sha256": "24c22bdca2b82888b1dac6bbcf62f82cd1c58ddd8eee89c9f103f4e30f7f1a44",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "022bfd88d675a9b3a3d3cbb95b45a0e6a50395a7b5360cd88df7d204a972e642",
+      "original_alpha_changes": 80,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "3f76388b52338f4c0203a8961e500927c9a4ee66575982f405dddcadf8a88810",
+      "runtime_bytes": 327400,
+      "changed_alpha_pixels_at_1024": 65,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_40_42-2.webp",
@@ -3128,9 +3150,9 @@
       "target_state": "sleet_possible",
       "category_conflict": false,
       "source_note": "regulär",
-      "status": "verified-source-awaiting-quality-review",
+      "status": "new-active",
       "source_sha256": "efe9f88660492c82acbf1242efb11ca7ad3862e6732e48287f16553ba08b81d8",
-      "asset_id": null,
+      "asset_id": "aie-v309-sleet_02",
       "pixel_sha256": "a3ff7dda120508b2660be9b8370c446e428f21567f81f46122e5d432373b9104",
       "original_dimensions": [
         1254,
@@ -3144,7 +3166,23 @@
         1024
       ],
       "duplicate_of": null,
-      "duplicate_evidence": null
+      "duplicate_evidence": null,
+      "near_existing": [],
+      "frame": "gold",
+      "frame_shape": "round-oval",
+      "original_archive_path": "artwork/weather-states/originals/sleet/sleet_02.webp",
+      "provided_retina_sha256": "329ad368cd0095bd9a377e6f0018f9f88a41657c429d3e158eaa20bc70c0a9d5",
+      "frame_review": "complete contour reviewed on category contact; no material repaint",
+      "retina_max_css": 256,
+      "source_detail_note": "native original retained; no claim that resampling invents detail",
+      "prepared_png_sha256": "ee900b5f5f4504d3e7a8d147f4dca96441acff650424b4ff1df0c2b59b44b712",
+      "original_alpha_changes": 4259,
+      "alpha_status": "detached exterior islands removed; original motif RGB untouched",
+      "automatic_eligible": true,
+      "runtime_sha256": "b07acb35b97c13b6bfd117964a5826f3585e3493ceb3a21f2cce15d76533fe52",
+      "runtime_bytes": 338732,
+      "changed_alpha_pixels_at_1024": 2895,
+      "exclusion_reason": null
     },
     {
       "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_46_19-1.webp",
@@ -4200,6 +4238,8 @@
     "moderate_rain_12",
     "moderate_rain_13",
     "moderate_rain_01",
+    "sleet_01",
+    "sleet_02",
     "heavy_rain_07",
     "heavy_rain_08",
     "heavy_rain_01",
@@ -4237,7 +4277,9 @@
     "aie-v309-moderate_rain_11",
     "aie-v309-moderate_rain_12",
     "aie-v309-moderate_rain_13",
-    "aie-v309-moderate_rain_01"
+    "aie-v309-moderate_rain_01",
+    "aie-v309-sleet_01",
+    "aie-v309-sleet_02"
   ],
   "categories": {
     "flash_ice": {
@@ -4305,7 +4347,19 @@
       "already_existing": 0,
       "conflicts": 0,
       "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
+    },
+    "sleet": {
+      "complete": true,
+      "ids": [
+        "sleet_01",
+        "sleet_02"
+      ],
+      "unique_candidates": 2,
+      "new_active": 2,
+      "already_existing": 0,
+      "conflicts": 0,
+      "visual_review": "Passed: light, dark and neutral contacts inspected; metallic contours/motifs retained"
     }
   },
-  "last_verified_commit_before_checkpoint": "6c5227fc9c40f469515311af2e61f94f401340a5"
+  "last_verified_commit_before_checkpoint": "ae90c05acecc57ace84e52d989f5377663b3a352"
 }

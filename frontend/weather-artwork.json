@@ -605,5 +605,35 @@
     ],
     "runtime_sha256": "dcbb602d984a8f7fb823ba904ccf1ed8aa4c5daf51de7f301e351b3938b48ef6",
     "runtime_bytes": 353408
+  },
+  {
+    "asset": "aie-v309-sleet_01",
+    "category": "sleet_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Schneeregen",
+    "source_group": 13,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_40_41-1.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "3f76388b52338f4c0203a8961e500927c9a4ee66575982f405dddcadf8a88810",
+    "runtime_bytes": 327400
+  },
+  {
+    "asset": "aie-v309-sleet_02",
+    "category": "sleet_possible",
+    "frame": "gold",
+    "shape": "round-oval",
+    "owner_theme": "Schneeregen",
+    "source_group": 13,
+    "source_filename": "ChatGPT-Bild 4. Dez. 2026, 11_40_42-2.webp",
+    "runtime_size": [
+      1024,
+      1024
+    ],
+    "runtime_sha256": "b07acb35b97c13b6bfd117964a5826f3585e3493ceb3a21f2cce15d76533fe52",
+    "runtime_bytes": 338732
   }
 ]
