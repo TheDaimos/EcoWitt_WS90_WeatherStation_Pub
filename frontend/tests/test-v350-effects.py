@@ -121,7 +121,8 @@ try:
         page.evaluate("(()=>{const g=demoCard._glass;g.extras.reset();g.pause(false);g.update({aieStates:demoCard._effectEnv().aieStates});demoCard._updateEffects()})()")
     # Frame cost sanity in Living+ with the heaviest winter scene (software rendering in CI, generous bound).
     cost=page.evaluate("(()=>{const g=demoCard._glass,X=g.extras;g.pause(true);X.reset();g.setMode('snow');g.update({temperature:-2,dewPoint:-3,rainRate:2,aieStates:'snow_possible'});X.snow=.9;X.preIcicles(.9);X.spawnMan(true);g.warm(2);const t0=performance.now();for(let i=0;i<60;i++){g.stepSky(1/30);g.stepGlass(1/30);g.renderSky();g.render()}const r=(performance.now()-t0)/60;X.reset();g.pause(false);return r})()")
-    results['livingplus_winter_ms_per_frame']=round(cost,2);check('frame_cost_bound',cost<60,cost)
+    # Headless WebKit on Linux paints canvases in software (no GPU); its bound only catches runaway costs.
+    results['livingplus_winter_ms_per_frame']=round(cost,2);check('frame_cost_bound',cost<(60 if args.browser=='chromium' else 250),cost)
     # Preview: every new scene, the sleigh button and distant lights; live choice untouched.
     card.locator('[data-diag-gear]').first.click() if card.locator('[data-diag-gear]').first.is_visible() else (card.locator('[data-system-toggle]').first.click(),card.locator('[data-diag-gear]').first.click())
     card.locator('[data-aie-tab=preview]').first.click();page.wait_for_function('demoCard._effectsPreview')
