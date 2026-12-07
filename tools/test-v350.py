@@ -89,8 +89,8 @@ for name in ['test-v350-about.mjs','test-v311-terminology.mjs','test-v310-sensor
 with tempfile.TemporaryDirectory(prefix='wsp-ha317-') as tmp:
     t=Path(tmp);shutil.copytree(R/P,t/P);shutil.copytree(R/'tests',t/'tests');shutil.copyfile(R/'pytest.ini',t/'pytest.ini')
     p=t/'tests/integration/test_shell.py';s=p.read_text()
-    # With solar_radiation retired the historical 62-field schema / 31 sources apply again.
-    for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.5.1'",1)]:
+    # V3.5 role model: 32 configured sources / 64 option fields (CI-verified 3b3de7e; solar_radiation retired, optional roles added).
+    for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.5.1'",1),("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1)]:
         assert s.count(before)==count,before;s=s.replace(before,after)
     p.write_text(s)
     run('native-ha-core',[sys.executable,'-m','pytest','-q','tests/integration','--junitxml='+str(O/'ha-junit.xml')],t,{**os.environ,'PYTHONPATH':str(t)})
