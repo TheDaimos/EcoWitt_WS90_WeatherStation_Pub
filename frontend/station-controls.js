@@ -186,17 +186,19 @@ export class WeatherCoverage {
   this.surface=surface;this.scope=scope;this.mode=mode;this.extent=extent;this.lastKey='';this.timer=null;this.dead=false;
   this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(surface);this.resize.observe(scope);const head=scope.querySelector(scope.classList.contains('wgp-stage')?'.wsp-preview-head':':scope > header');if(head)this.resize.observe(head);
   this.mutations=new MutationObserver(records=>{if(records.some(r=>!(r.target.nodeType===1?r.target:r.target.parentElement)?.closest?.('canvas,.wgp-stats,.wgp-tags,.aie-center,.menu'))||scope.classList.contains('wgp-stage'))this.schedule()});
-  this.mutations.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-preset','data-icon-size','data-mode','data-view','data-size','data-one-fit','data-one-wide','data-one-dense','data-one-ultra','data-one-orientation','data-open']});
+  this.mutations.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-preset','data-icon-size','data-mode','data-view','data-size','data-one-fit','data-one-wide','data-one-dense','data-one-ultra','data-one-orientation','data-open','data-glass-clear']});
   this.onTransition=()=>this.schedule();scope.addEventListener('transitionend',this.onTransition);
   document.fonts?.ready.then(()=>this.schedule());this.setMode(mode);this.setExtent(extent);
  }
- schedule(){if(this.dead||(this.mode==='full'&&this.extent==='station')||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
+ schedule(){if(this.dead||(this.mode==='full'&&this.extent==='station'&&!this.scope.querySelector('[data-glass-clear]'))||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
  setExtent(extent){this.extent=extent==='header'?'header':'station';this.scope.dataset.weatherExtent=this.extent;this.lastKey='';this.refresh();}
  setMode(mode){this.mode=COVERAGE_MODES.includes(mode)?mode:'values';this.scope.dataset.weatherCoverage=this.mode;this.lastKey='';clearTimeout(this.timer);this.timer=null;this.refresh();}
  clear(){this.surface.style.removeProperty('mask-image');this.surface.style.removeProperty('-webkit-mask-image');this.surface.style.removeProperty('mask-size');this.surface.style.removeProperty('-webkit-mask-size');}
  refresh(){
   if(this.dead)return;
-  if(this.mode==='full'&&this.extent==='station'){this.clear();return;}
+  // V3.5.4: windows marked data-glass-clear (lunar window with transparency off) stay completely free of weather in every mode.
+  const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&visibleRect(e)&&Number(getComputedStyle(e).opacity)>.05);
+  if(this.mode==='full'&&this.extent==='station'&&!clearZones.length){this.clear();return;}
   const origin=this.surface.getBoundingClientRect(),w=origin.width,h=origin.height;if(!w||!h)return;
   const preview=this.scope.classList.contains('wgp-stage'),selector=VALUE_TARGETS+(this.mode==='instrument'?','+HEAD_TARGETS:'');
   const shapes=[],seen=new Set();
@@ -222,11 +224,12 @@ export class WeatherCoverage {
   }
   // Info-i is never protected, even if a nearby title's soft halo reaches it.
   const unprotected=[...this.scope.querySelectorAll('[data-info],.wsp-preview-info')].filter(e=>!e.closest('[hidden]')&&visibleRect(e)).map(e=>{const b=e.getBoundingClientRect();return [Math.round(b.left-origin.left),Math.round(b.top-origin.top),Math.round(b.width),Math.round(b.height)]});
-  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected]);if(key===this.lastKey)return;this.lastKey=key;
-  if(!shapes.length&&this.extent==='station'){this.clear();return;}
+  const origin2=this.surface.getBoundingClientRect(),clearRects=clearZones.map(e=>{const b=e.getBoundingClientRect(),r=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;return [Math.round(b.left-origin2.left)-3,Math.round(b.top-origin2.top)-3,Math.round(b.width)+6,Math.round(b.height)+6,Math.round(r+3)]});
+  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected,clearRects]);if(key===this.lastKey)return;this.lastKey=key;
+  if(!shapes.length&&!clearRects.length&&this.extent==='station'){this.clear();return;}
   // SVG alpha image with a luminance mask: white = full weather, dark core =
   // locally reduced opacity, continuous elliptical falloff, no painted boxes.
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs>'+extentGradient+'<radialGradient id="soft"><stop offset="0" stop-color="#292929"/><stop offset=".48" stop-color="#393939"/><stop offset=".76" stop-color="#b3b3b3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" style="mask-type:luminance"><rect width="'+w+'" height="'+h+'" fill="white"/>'+shapes.map(([cx,cy,rx,ry])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#soft)"/>').join('')+unprotected.map(([x,y,width,height])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="white"/>').join('')+'</mask></defs><rect width="'+w+'" height="'+h+'" fill="'+extentFill+'" mask="url(#cut)"/></svg>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs>'+extentGradient+'<radialGradient id="soft"><stop offset="0" stop-color="#292929"/><stop offset=".48" stop-color="#393939"/><stop offset=".76" stop-color="#b3b3b3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" style="mask-type:luminance"><rect width="'+w+'" height="'+h+'" fill="white"/>'+shapes.map(([cx,cy,rx,ry])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#soft)"/>').join('')+unprotected.map(([x,y,width,height])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="white"/>').join('')+clearRects.map(([x,y,width,height,r])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" rx="'+r+'" fill="black"/>').join('')+'</mask></defs><rect width="'+w+'" height="'+h+'" fill="'+extentFill+'" mask="url(#cut)"/></svg>';
   const image='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   this.surface.style.setProperty('-webkit-mask-image',image);this.surface.style.setProperty('mask-image',image);
   this.surface.style.setProperty('-webkit-mask-size','100% 100%');this.surface.style.setProperty('mask-size','100% 100%');

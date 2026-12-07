@@ -39,7 +39,9 @@ ${S}::after{content:"";position:absolute;inset:-7px;border-radius:29px;pointer-e
 @keyframes wspGlint{0%,100%{opacity:.82}45%{opacity:1}60%{opacity:.9}}
 /* Header: engraved light line instead of a hard border, one sheen sweep when the window opens. */
 ${S}>.moon-cycle-head{position:relative;overflow:hidden;border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(90deg,transparent 2%,rgba(226,236,255,.42) 50%,transparent 98%) bottom/100% 1px no-repeat}
-${S}>.moon-cycle-head::after{content:"";position:absolute;inset:-40% auto -40% 0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16) 45%,rgba(255,255,255,.05) 60%,transparent);transform:translateX(-140%) skewX(-12deg);animation:wspSheen 1.7s .15s cubic-bezier(.3,.6,.2,1) 1 both}
+${S}>.moon-cycle-head::after{content:"";position:absolute;inset:-40% auto -40% 0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16) 45%,rgba(255,255,255,.05) 60%,transparent);transform:translateX(-140%) skewX(-12deg)}
+/* V3.5.4: the sweep restarts on every opening (WebKit keeps the hidden window rendered, so a one-shot sweep ran unseen). */
+.lunar-dock[data-open=true]>.moon-cycle>.moon-cycle-head::after{animation:wspSheen 1.7s .25s cubic-bezier(.3,.6,.2,1) 1 both}
 @keyframes wspSheen{to{transform:translateX(330%) skewX(-12deg)}}
 ${S} .moon-cycle-title{text-shadow:0 0 10px rgba(190,212,255,.35)}
 ${S} .moon-cycle-title img{filter:drop-shadow(0 0 5px rgba(214,230,255,.55))}
@@ -110,5 +112,25 @@ export function bindLunarDrag(card){
  let fraction=0;try{fraction=Number(localStorage.getItem(lunarShiftKey(card)))||0;}catch{}
  if(!fraction){if(btn.style.getPropertyValue('--lunar-shift'))btn.style.removeProperty('--lunar-shift');return;}
  const b=lunarBounds(card,btn);if(!b||!b.panel.width)return;setLunarShift(btn,lunarSnap(card,btn,b,fraction*b.panel.width));
+}
+
+/* V3.5.4: transparency switch of the lunar window (gold eye of the sensor overview, bottom right).
+   On (default) = weather glass over the window as before; off = the window stays clear (like the system drawer). */
+const LUNAR_GLASS_KEY='wsp.lunar.glass';
+export const lunarGlassCSS=`.moon-cycle>.wsp-glass-toggle{position:absolute;right:10px;bottom:8px;z-index:6;width:44px;height:44px;margin:0;padding:8px;border:0;border-radius:50%;background:radial-gradient(circle,#0b132266 40%,transparent 72%);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.moon-cycle>.wsp-glass-toggle img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 2px #000c);transition:transform .15s,filter .15s}
+.moon-cycle>.wsp-glass-toggle:hover img{filter:drop-shadow(0 0 5px #f4c368aa) brightness(1.12)}
+.moon-cycle>.wsp-glass-toggle:active img{transform:scale(.9)}
+.moon-cycle>.wsp-glass-toggle:focus-visible{outline:2px solid #e9cf96;outline-offset:1px}`;
+function lunarGlassOn(){try{return localStorage.getItem(LUNAR_GLASS_KEY)!=='off'}catch{return true}}
+export function bindLunarGlass(card){
+ const root=card.shadowRoot,cycle=root?.querySelector('.sky-panel .moon-cycle');if(!cycle)return;
+ let btn=cycle.querySelector(':scope>.wsp-glass-toggle');
+ if(!btn){const ref=cycle.querySelector('img')?.getAttribute('src')||'';if(!ref)return;btn=document.createElement('button');btn.type='button';btn.className='wsp-glass-toggle';btn.dataset.lunarGlass='';btn.innerHTML='<img alt="">';btn.dataset.base=ref.replace(/[^/]*$/,'');cycle.append(btn);}
+ if(!root._lunarGlassBound){root._lunarGlassBound=true;root.addEventListener('click',e=>{const t=e.target.closest?.('[data-lunar-glass]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem(LUNAR_GLASS_KEY,lunarGlassOn()?'off':'on')}catch{}bindLunarGlass(card);},true);}
+ const on=lunarGlassOn(),src=btn.dataset.base+(on?'sensor-eye-open.png':'sensor-eye-closed.png'),label='Wettereffekte auf dem Mondfenster: '+(on?'an':'aus');
+ const img=btn.firstElementChild;if(img.getAttribute('src')!==src)img.setAttribute('src',src);
+ if(btn.getAttribute('aria-label')!==label){btn.setAttribute('aria-label',label);btn.title=label+(on?' · antippen für klare Ansicht':' · antippen für Wetterglas');btn.setAttribute('aria-pressed',String(!on));}
+ if(on===cycle.hasAttribute('data-glass-clear'))cycle.toggleAttribute('data-glass-clear',!on);
 }
 

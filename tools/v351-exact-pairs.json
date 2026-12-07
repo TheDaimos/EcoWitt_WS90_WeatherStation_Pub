@@ -2,7 +2,7 @@
  "frontend/aie.js": [
   [
    "from './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 D",
-   "from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.5.3';\n/* Weather Station Premium · V2.2.4 D"
+   "from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.5.4';\n/* Weather Station Premium · V2.2.4 D"
   ],
   [
    "schlag\", \"precip_recent\": \"Niederschlag zuletzt\", \"snow_possible\": \"Schnee möglich\", \"",
@@ -69,6 +69,26 @@
   [
    "row>.status{min-height:36px;font-size:11px}\n.system-tech{display:grid;grid-templ",
    "row>.status{min-height:36px;font-size:11px}\n/* V3.5.3: the glass pane is the only frame of the open drawer (no second, heavier outer rim). */\n.system-drawer:has(>.effect-controls.wsp-glass){border-color:transparent!important;background:none!important;box-shadow:none!important;padding:0!important}.system-drawer>.effect-controls.wsp-glass.wsp-glass{background-color:#0b1322!important}.system-drawer:has(>.effect-controls.wsp-glass)::before,.system-drawer:has(>.effect-controls.wsp-glass)::after{display:none!important}\n.system-controls:not([data-open=true]) .diag-meters>.diag-meter-separator{display:none!important}.system-controls[data-open=true] .diag-meters>.diag-meter-separator{display:block!important;align-self:center;height:34px;flex:0 0 5px}\n.system-tech{display:grid;grid-templ"
+  ],
+  [
+   "ltra','data-one-orientation','data-open']});\n  this.onTransition=()=>this.schedu",
+   "ltra','data-one-orientation','data-open','data-glass-clear']});\n  this.onTransition=()=>this.schedu"
+  ],
+  [
+   "s.mode==='full'&&this.extent==='station')||this.timer!==null)return;this.timer=s",
+   "s.mode==='full'&&this.extent==='station'&&!this.scope.querySelector('[data-glass-clear]'))||this.timer!==null)return;this.timer=s"
+  ],
+  [
+   ";}\n refresh(){\n  if(this.dead)return;\n  if(this.mode==='full'&&this.extent==='station'){this.clear();return;}\n  const origin=t",
+   ";}\n refresh(){\n  if(this.dead)return;\n  // V3.5.4: windows marked data-glass-clear (lunar window with transparency off) stay completely free of weather in every mode.\n  const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&visibleRect(e)&&Number(getComputedStyle(e).opacity)>.05);\n  if(this.mode==='full'&&this.extent==='station'&&!clearZones.length){this.clear();return;}\n  const origin=t"
+  ],
+  [
+   "width),Math.round(b.height)]});\n  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected]);if(key===this.lastKey)return;this.lastKey=key;\n  if(!shapes.length&&this.extent==='station'){this.",
+   "width),Math.round(b.height)]});\n  const origin2=this.surface.getBoundingClientRect(),clearRects=clearZones.map(e=>{const b=e.getBoundingClientRect(),r=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;return [Math.round(b.left-origin2.left)-3,Math.round(b.top-origin2.top)-3,Math.round(b.width)+6,Math.round(b.height)+6,Math.round(r+3)]});\n  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected,clearRects]);if(key===this.lastKey)return;this.lastKey=key;\n  if(!shapes.length&&!clearRects.length&&this.extent==='station'){this."
+  ],
+  [
+   "=\"'+height+'\" fill=\"white\"/>').join('')+'</mask></defs><rect width=\"'+w+'\" heigh",
+   "=\"'+height+'\" fill=\"white\"/>').join('')+clearRects.map(([x,y,width,height,r])=>'<rect x=\"'+x+'\" y=\"'+y+'\" width=\"'+width+'\" height=\"'+height+'\" rx=\"'+r+'\" fill=\"black\"/>').join('')+'</mask></defs><rect width=\"'+w+'\" heigh"
   ]
  ],
  "frontend/menu-elegance.js": [
@@ -77,8 +97,8 @@
    "tereffekte'],['preview','Effekt-Vorschau'],['sky','Himmels-Effekte']]],['Wetterstation & Intelligenz',[['c"
   ],
   [
-   "::before{inset:7px 0!important;padding:1px!important;filter:none!important}.menu[data-aie-dialog] .",
-   "::before{inset:7px 0!important;padding:1.3px!important;filter:drop-shadow(0 0 1.5px #cda25866)!important}\n/* V3.5.3: the 44px touch target is transparent outside the visible 30px frame, so no dark band hides the top edge. */\n.menu[data-aie-dialog] .menubox button:not([data-aie-engine]):not([data-close-menu]):not(.cc-info):not(.me-art):not(.me-edit):not(.me-back):not(.cc-source-button):not([data-cc-select]):not(.aie-primary-nav button):not(.pd-trigger):not(.pd-option):not(.cc-gear):not(.sv-eye){background:transparent!important;box-shadow:none!important}.menu[data-aie-dialog] ."
+   "::before{inset:7px 0!important;padding:1px!important;filter:none!important}.menu[data-aie-dialog] .menubox button:",
+   "::before{inset:7px 0!important;padding:1.3px!important;filter:drop-shadow(0 0 1.5px #cda25866)!important}\n/* V3.5.3: the 44px touch target is transparent outside the visible 30px frame, so no dark band hides the top edge. */\n.menu[data-aie-dialog] .menubox button:not([data-aie-engine]):not([data-close-menu]):not(.cc-info):not(.me-art):not(.me-edit):not(.me-back):not(.cc-source-button):not([data-cc-select]):not(.aie-primary-nav button):not(.pd-trigger):not(.pd-option):not(.cc-gear):not(.sv-eye){background:transparent!important;box-shadow:none!important}\n/* V3.5.4: option groups get airy rows and a permanent, touch-visible selection (hover stays an extra for the mouse). */\n.menu[data-aie-dialog] .menubox :is(.aie-coverage-options,.wsp-sky-switches) button{min-height:76px!important;height:auto!important;padding:14px 52px 14px 20px!important;gap:4px!important}\n.menu[data-aie-dialog] .menubox .aie-coverage-options{gap:12px!important}\n.menu[data-aie-dialog] .menubox .wsp-sky-styles button{min-height:54px!important;padding:10px 40px 10px 18px!important}\n.menu[data-aie-dialog] .menubox button:not([data-aie-engine]):not([data-close-menu]):not(.cc-info):not(.me-art):not(.me-edit):not(.me-back):not(.cc-source-button):not([data-cc-select]):not(.aie-primary-nav button):not(.pd-trigger):not(.pd-option):not(.cc-gear):not(.sv-eye)[aria-pressed=true]::before{padding:2px!important;background:linear-gradient(145deg,#fff1ce 0%,#e9cf96 22%,#fbe6b8 46%,#c99a5a 70%,#fff1ce 100%)!important;filter:drop-shadow(0 0 6px #f1cf8aaa)!important}\n.menu[data-aie-dialog] .menubox button:not([data-aie-engine]):not([data-close-menu]):not(.cc-info):not(.me-art):not(.me-edit):not(.me-back):not(.cc-source-button):not([data-cc-select]):not(.aie-primary-nav button):not(.pd-trigger):not(.pd-option):not(.cc-gear):not(.sv-eye)[aria-pressed=true]::after{background:radial-gradient(ellipse at 30% 0%,#cfe6ff55,transparent 62%),linear-gradient(180deg,#2d6098,#11304f)!important;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #9fd0ff40,0 0 16px #4fa3ff40!important}\n.menu[data-aie-dialog] .menubox :is(.aie-coverage-options,.wsp-sky-styles) button:not([data-aie-engine]):not([data-close-menu]):not(.cc-info):not(.me-art):not(.me-edit):not(.me-back):not(.cc-source-button):not([data-cc-select]):not(.aie-primary-nav button):not(.pd-trigger):not(.pd-option):not(.cc-gear):not(.sv-eye)[aria-pressed=true]::after{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3cf'/%3E%3Cstop offset='.5' stop-color='%23e9cf96'/%3E%3Cstop offset='1' stop-color='%23a77a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") no-repeat right 18px center/20px 20px,radial-gradient(ellipse at 30% 0%,#cfe6ff55,transparent 62%),linear-gradient(180deg,#2d6098,#11304f)!important}\n.menu[data-aie-dialog] .menubox :is(.aie-coverage-options,.wsp-sky-switches,.wsp-sky-styles) button[aria-pressed=true] :is(strong,b){color:#fff6dd!important;text-shadow:0 0 8px #f1cf8a66}.menu[data-aie-dialog] .menubox button:"
   ],
   [
    "not(.cc-gear):not(.sv-eye)::after{inset:7px 1px!important;background:radial-gradient(ellipse at 30% 0%,#bfd7e533,transparent 65%),linear-gradient(180deg,#233849,#0b1724)!important;opacity:1!important;z-index:-",

@@ -5,7 +5,7 @@
    diamond dust, crepuscular rays, heat shimmer with mirage strip, distant lights, seasonal sleigh).
    Illustration only: the AIE decides what is happening, the measured values only shape the expression.
    Nothing here measures or confirms weather. Graphs, numbers and card content are never distorted. */
-import {SkyShow} from './weather-astro.js?v=3.5.3';
+import {SkyShow} from './weather-astro.js?v=3.5.4';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fin=Number.isFinite;
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);

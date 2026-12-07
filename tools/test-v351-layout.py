@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.5.3/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.5.4/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -152,6 +152,24 @@ with sync_playwright() as pw:
         check('sky-random-toggle',p.evaluate("JSON.parse(localStorage.getItem('wsp.sky.prefs')).random")==False)
     else:check('sky-default-random-on',p.evaluate("()=>{localStorage.removeItem('wsp.sky.prefs');return true}"))
     p.close()
+    # V3.5.4: automatic renderer by default, lunar window transparency switch, badge dismissal, visible option selection
+    p=page(b,1440,900);p.evaluate(CLOSE)
+    check('renderer-default-auto',p.evaluate("demoCard._weatherChoice")=='auto')
+    p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(400);p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(900)
+    p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(500)
+    g=p.evaluate("()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass');return {clear:r.querySelector('.moon-cycle').hasAttribute('data-glass-clear'),mask:(cv.style.maskImage||cv.style.webkitMaskImage||'').includes('fill%3D%22black%22'),stored:localStorage.getItem('wsp.lunar.glass'),open:r.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
+    check('lunar-glass-off-clears-window',g['clear'] and g['mask'] and g['stored']=='off' and g['open']=='true',g)
+    p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(300)
+    check('lunar-glass-on-again',p.evaluate("!demoCard.shadowRoot.querySelector('.moon-cycle').hasAttribute('data-glass-clear')"))
+    p.close()
+    p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate("()=>{localStorage.removeItem('wsp.sky.badge.dismissed');demoCard._update()}");p.wait_for_timeout(300)
+    if not p.evaluate("demoCard.shadowRoot.querySelector('[data-sky-badge]').hidden"):
+        p.locator('weather-station-premium [data-sky-badge]').click(timeout=8000);p.wait_for_timeout(400);p.locator('weather-station-premium [data-sky-dismiss=event]').click(timeout=8000);p.wait_for_timeout(300)
+        check('sky-badge-dismiss-event',p.evaluate("demoCard.shadowRoot.querySelector('[data-sky-badge]').hidden") and bool(p.evaluate("localStorage.getItem('wsp.sky.badge.dismissed')")))
+    p.evaluate(CLOSE);p.locator('weather-station-premium [data-diag-gear]').click(timeout=8000);p.wait_for_timeout(300);p.locator('weather-station-premium .menu button',has_text='Wettereffekte').first.click(timeout=8000);p.wait_for_timeout(500)
+    g=p.evaluate("()=>{const r=demoCard.shadowRoot,on=r.querySelector('.aie-coverage-options button[aria-pressed=true]'),off=r.querySelector('.aie-coverage-options button[aria-pressed=false]');const bg=e=>getComputedStyle(e,'::after').backgroundImage;return {h:on.getBoundingClientRect().height,check:bg(on).includes('svg'),offPlain:!bg(off).includes('svg'),differs:bg(on)!==bg(off)}}")
+    check('option-selection-visible',g['h']>=70 and g['check'] and g['offPlain'] and g['differs'],g)
+    p.close()
     # V3.5.3: menu buttons keep a visible gold frame on all four edges
     p=page(b,1440,900);p.evaluate(CLOSE);p.locator('weather-station-premium [data-diag-gear]').click(timeout=8000);p.wait_for_timeout(500)
     bb=p.locator('weather-station-premium .menu button',has_text='Wettereffekte').first.bounding_box()
@@ -165,7 +183,7 @@ with sync_playwright() as pw:
     p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.3');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.4');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()

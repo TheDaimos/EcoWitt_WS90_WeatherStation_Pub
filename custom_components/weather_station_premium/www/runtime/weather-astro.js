@@ -7,7 +7,7 @@
    PREVIEW – every effect independently, looping, clearly marked as preview.
    Fun-Gimmicks (UFOs) are pure fun, off by default, switchable in the preview menu. Everything is drawn on
    the sky canvas behind the tiles: readings, graphs and premium artwork are never covered or distorted. */
-import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.5.3';
+import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.5.4';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fin=Number.isFinite;
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -264,10 +264,10 @@ const LUNAR_TYPE={T:'Totale Mondfinsternis (Blutmond)',P:'Partielle Mondfinstern
 const SOLAR_TYPE={T:'Totale Sonnenfinsternis',A:'Ringförmige Sonnenfinsternis',P:'Partielle Sonnenfinsternis',H:'Hybride Sonnenfinsternis',U:'Sonnenfinsternis'};
 export function skyHighlights(ms,lat,lon){const out=[],day=864e5,iso=t=>new Date(t).toISOString().slice(0,10),today=iso(ms);
  for(const s of METEOR_SHOWERS){if((s.zhr||0)<50)continue;const p=showerProfile(s,ms);if(p<.15)continue;const r=fin(lat)&&fin(lon)?altAz(s.radiant.ra,s.radiant.dec,lat,lon,ms):null;const [pm,pd]=s.schedule.peak.split('-');
-  out.push({kind:'meteor',title:'Meteorstrom '+s.name.de,when:`aktiv · Maximum um den ${pd}.${pm}.`,detail:`bis zu ca. ${s.zhr} Sternschnuppen pro Stunde unter idealem Himmel; am besten nach Mitternacht, abseits von Licht.`+(r?` Radiant derzeit ${r.alt>0?'über':'unter'} dem Horizont.`:''),today:true})}
- for(const e of LUNAR_ECLIPSES){const t=Date.parse(e.date+'T'+e.maxTD+'Z');if(t>=ms-day&&t<=ms+14*day)out.push({kind:'lunar',title:LUNAR_TYPE[e.type]||'Mondfinsternis',when:`${DE_DATE(e.date)} · Maximum ${e.maxTD.slice(0,5)} UT`,detail:`Sichtbarkeit: ${e.region}. Der Mond muss über dem Horizont stehen.`,today:e.date===today})}
- for(const e of SOLAR_ECLIPSES){const t=Date.parse(e.date+'T'+e.maxTD+'Z');if(t>=ms-day&&t<=ms+14*day)out.push({kind:'solar',title:SOLAR_TYPE[e.globalType]||'Sonnenfinsternis',when:`${DE_DATE(e.date)} · Maximum ${e.maxTD.slice(0,5)} UT`,detail:`Sichtbarkeit: ${e.region}. Nie ohne zertifizierten Sonnenfilter beobachten.`,today:e.date===today})}
- for(const e of RARE_EVENTS){const t=Date.parse(e.date+'T12:00:00Z');if(t>=ms-day&&t<=ms+30*day)out.push({kind:'rare',title:e.name.de,when:DE_DATE(e.date)+(e.max?` · Maximum ${e.max}`:''),detail:'Seltenes Ereignis laut Katalog.',today:e.date===today})}
+  out.push({id:s.id+'.'+new Date(ms).getFullYear(),kind:'meteor',title:'Meteorstrom '+s.name.de,when:`aktiv · Maximum um den ${pd}.${pm}.`,detail:`bis zu ca. ${s.zhr} Sternschnuppen pro Stunde unter idealem Himmel; am besten nach Mitternacht, abseits von Licht.`+(r?` Radiant derzeit ${r.alt>0?'über':'unter'} dem Horizont.`:''),today:true})}
+ for(const e of LUNAR_ECLIPSES){const t=Date.parse(e.date+'T'+e.maxTD+'Z');if(t>=ms-day&&t<=ms+14*day)out.push({id:e.id,kind:'lunar',title:LUNAR_TYPE[e.type]||'Mondfinsternis',when:`${DE_DATE(e.date)} · Maximum ${e.maxTD.slice(0,5)} UT`,detail:`Sichtbarkeit: ${e.region}. Der Mond muss über dem Horizont stehen.`,today:e.date===today})}
+ for(const e of SOLAR_ECLIPSES){const t=Date.parse(e.date+'T'+e.maxTD+'Z');if(t>=ms-day&&t<=ms+14*day)out.push({id:e.id,kind:'solar',title:SOLAR_TYPE[e.globalType]||'Sonnenfinsternis',when:`${DE_DATE(e.date)} · Maximum ${e.maxTD.slice(0,5)} UT`,detail:`Sichtbarkeit: ${e.region}. Nie ohne zertifizierten Sonnenfilter beobachten.`,today:e.date===today})}
+ for(const e of RARE_EVENTS){const t=Date.parse(e.date+'T12:00:00Z');if(t>=ms-day&&t<=ms+30*day)out.push({id:e.id,kind:'rare',title:e.name.de,when:DE_DATE(e.date)+(e.max?` · Maximum ${e.max}`:''),detail:'Seltenes Ereignis laut Katalog.',today:e.date===today})}
  return out}
 const ESCH=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cardPos=card=>({lat:card?._hass?.config?.latitude,lon:card?._hass?.config?.longitude});
@@ -309,21 +309,29 @@ export const skyBadgeCSS=`
 .wsp-sky-item{padding:10px 12px;border-radius:10px;border:1px solid #e9cf9640;background:linear-gradient(160deg,#1a2738,#0c1522)}
 .wsp-sky-item b{display:block;color:#f1d395;font-size:14px}.wsp-sky-item span{display:block;color:#cfe0ee;font-size:12px;margin-top:2px}.wsp-sky-item small{display:block;color:#a9bccd;font-size:11px;margin-top:4px;line-height:1.35}
 .wsp-sky-switches{display:grid;gap:8px}.wsp-sky-switches button{display:flex!important;justify-content:space-between;align-items:center;gap:14px;text-align:left;min-height:52px;height:auto!important;padding:8px 14px!important}.wsp-sky-switches button>span:first-child{display:grid;gap:3px;min-width:0}.wsp-sky-switches button>span:first-child small{font-size:11px;color:#a9bccd;font-weight:400;line-height:1.35;white-space:normal}.wsp-sky-switches button>span:last-child{flex:none;white-space:nowrap;font-weight:700;color:#f1d395}
-.wsp-sky-styles{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}`;
+.wsp-sky-styles{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.wsp-sky-dismiss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}.wsp-sky-dismiss-state{min-height:1em;color:#cfe0ee;font-size:12px;margin:6px 0 0}`;
+// V3.5.4: the badge can be dismissed until the next event (stored per device) or until the next start (this page load only).
+const DISMISS_KEY='wsp.sky.badge.dismissed';let sessionDismissed=false;
+const eventKey=list=>list.map(x=>x.id).sort().join('|');
+function badgeDismissed(list){if(sessionDismissed)return true;try{const k=localStorage.getItem(DISMISS_KEY);return !!k&&k===eventKey(list)}catch{return false}}
 export function updateSkyBadge(card){const b=card?.shadowRoot?.querySelector('[data-sky-badge]');if(!b)return;const p=readSkyPrefs(),{lat,lon}=cardPos(card);
  let list=[];try{list=skyHighlights(Date.now(),lat,lon)}catch{}
- const show=p.astro!==false&&list.length>0;if(b.hidden===show)b.hidden=!show;if(b.dataset.style!==p.badge)b.dataset.style=p.badge;
+ const show=p.astro!==false&&list.length>0&&!badgeDismissed(list);if(b.hidden===show)b.hidden=!show;if(b.dataset.style!==p.badge)b.dataset.style=p.badge;
  const label='Himmelsereignis: '+list.map(x=>x.title).join(', ')+' · Informationen';if(show&&b.getAttribute('aria-label')!==label){b.setAttribute('aria-label',label);b.title=list.map(x=>x.title).join(' · ')}}
 export function skyEffectsContent(card){const p=readSkyPrefs(),{lat,lon}=cardPos(card);let list=[];try{list=skyHighlights(Date.now(),lat,lon)}catch{}
  const sw=(k,label,hint)=>`<button data-sky-pref="${k}" aria-pressed="${p[k]!==false&&!!p[k]}"><span><b>${label}</b><small>${hint}</small></span><span>${p[k]!==false&&p[k]?'AN':'AUS'}</span></button>`;
- return `<section class="aie-section"><h3>Anstehende Himmelsereignisse</h3>${list.length?`<div class="wsp-sky-list">${list.map(x=>`<div class="wsp-sky-item"><b>${ESCH(x.title)}</b><span>${ESCH(x.when)}</span><small>${ESCH(x.detail)}</small></div>`).join('')}</div><p class="wsp-tip-note">Ob ein Ereignis sichtbar ist, hängt von Bewölkung, Dunkelheit und Standort ab. Die Angaben stammen aus dem Astronomie-Katalog der Karte.</p>`:'<p>Derzeit steht kein besonderes Himmelsereignis an.</p>'}</section>
+ return `<section class="aie-section"><h3>Anstehende Himmelsereignisse</h3>${list.length?`<div class="wsp-sky-list">${list.map(x=>`<div class="wsp-sky-item"><b>${ESCH(x.title)}</b><span>${ESCH(x.when)}</span><small>${ESCH(x.detail)}</small></div>`).join('')}</div><p class="wsp-tip-note">Ob ein Ereignis sichtbar ist, hängt von Bewölkung, Dunkelheit und Standort ab. Die Angaben stammen aus dem Astronomie-Katalog der Karte.</p><div class="wsp-sky-dismiss"><button data-sky-dismiss="event">Gesehen · ausblenden bis zum nächsten Ereignis</button><button data-sky-dismiss="session">Ausblenden bis zum nächsten Start</button></div><p class="wsp-sky-dismiss-state" data-sky-dismiss-state>${badgeDismissed(list)?'Hinweis-Symbol ist derzeit ausgeblendet.':''}</p>`:'<p>Derzeit steht kein besonderes Himmelsereignis an.</p>'}</section>
 <section class="aie-section"><h3>Himmels-Effekte</h3><div class="wsp-sky-switches">
 ${sw('astro','Himmelsereignisse live','Meteorströme, Finsternisse und Ereignisse zu ihren echten Terminen.')}
 ${sw('random','Zufällige Himmels-Effekte','Thematische Effekte gelegentlich auch außerhalb der echten Termine – nur nachts bei klarem Himmel. Ein echtes Ereignis hat immer Vorrang; Zufallseffekte werden nie als Beobachtung angezeigt.')}
 ${sw('fun','Fun-Gimmicks live','UFOs zusätzlich auch ohne Zufallsmodus.')}
 </div></section>
 <section class="aie-section"><h3>Hinweis-Symbol</h3><p>Erscheint unter dem Schriftzug, wenn ein Himmelsereignis ansteht. Antippen öffnet diese Übersicht.</p><div class="wsp-sky-styles">${[['loop','Farbwechsel'],['gold','Gold'],['blue','Blau']].map(([k,l])=>`<button data-sky-badge-style="${k}" aria-pressed="${p.badge===k}">${l}</button>`).join('')}</div></section>`}
-export function skyEffectsClick(card,b){const d=b.dataset;if(d.skyPref===undefined&&d.skyBadgeStyle===undefined)return false;const p=readSkyPrefs();
+export function skyEffectsClick(card,b){const d=b.dataset;
+ if(d.skyDismiss!==undefined){if(d.skyDismiss==='session')sessionDismissed=true;else{const {lat,lon}=cardPos(card);let list=[];try{list=skyHighlights(Date.now(),lat,lon)}catch{}try{localStorage.setItem(DISMISS_KEY,eventKey(list))}catch{}}
+  updateSkyBadge(card);const st=b.closest('.menu')?.querySelector('[data-sky-dismiss-state]');if(st)st.textContent=d.skyDismiss==='session'?'Ausgeblendet bis zum nächsten Start der Ansicht.':'Ausgeblendet bis zum nächsten Himmelsereignis.';return true}
+ if(d.skyPref===undefined&&d.skyBadgeStyle===undefined)return false;const p=readSkyPrefs();
  if(d.skyPref!==undefined){p[d.skyPref]=!(p[d.skyPref]!==false&&!!p[d.skyPref]);b.setAttribute('aria-pressed',String(p[d.skyPref]));const v=b.lastElementChild;if(v)v.textContent=p[d.skyPref]?'AN':'AUS';}
  else{p.badge=d.skyBadgeStyle;for(const x of b.parentElement.querySelectorAll('[data-sky-badge-style]'))x.setAttribute('aria-pressed',String(x===b));}
  writeSkyPrefs(p);card._glass?.extras?.astro?.setPrefs?.(p);updateSkyBadge(card);return true}

@@ -1,3 +1,10 @@
+# V3.5.4 DEV · Auswahl, Mondfenster, Hinweis-Symbol
+
+- Auswahl-Optionen höher; gewählte Option dauerhaft erkennbar (Goldrahmen, blaue Fläche, Häkchen) – auch ohne Maus.
+- Hinweis-Symbol: „Gesehen · ausblenden bis zum nächsten Ereignis“ oder „bis zum nächsten Start“.
+- Wetterdarstellung bei neuer Installation „Automatisch (nach Geräteleistung)“.
+- Mondfenster: Glanz bei jedem Öffnen (auch iPad); Transparenz-Schalter (goldenes Auge) – aus = Fenster bleibt frei von Wettereffekten.
+
 # V3.5.3 DEV · Himmels-Effekte, Karussell, Feinschliff
 
 - Wettericons: kein Hin- und Herklappen mehr; echtes Karussell (Mitte am größten, flüssiges Drehen, Ziehen folgt dem Finger).
