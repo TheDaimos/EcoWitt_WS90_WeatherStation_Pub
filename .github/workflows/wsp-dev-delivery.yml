@@ -1,4 +1,4 @@
-name: WSP V3.5.4 DEV delivery
+name: WSP V3.5.5 DEV delivery
 on:
   push:
     branches: [develop/v3.5]
@@ -44,20 +44,20 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: WSP-V3.5.4-QA
-          path: deliveries/V3.5.4/qa/
+          name: WSP-V3.5.5-QA
+          path: deliveries/V3.5.5/qa/
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.5.4-DEV
+          name: Weather-Station-Premium-V3.5.5-DEV
           path: |
-            deliveries/V3.5.4/Weather-Station-Premium-V3.5.4-DEV.zip
-            deliveries/V3.5.4/Weather-Station-Premium-V3.5.4-DEV-Demo.html
-            deliveries/V3.5.4/Weather-Station-Premium-V3.5.4-Previews.zip
-            deliveries/V3.5.4/INSTALLATION.md
-            deliveries/V3.5.4/BEISPIEL.yaml
-            deliveries/V3.5.4/TESTS.md
-            deliveries/V3.5.4/SHA256SUMS.json
+            deliveries/V3.5.5/Weather-Station-Premium-V3.5.5-DEV.zip
+            deliveries/V3.5.5/Weather-Station-Premium-V3.5.5-DEV-Demo.html
+            deliveries/V3.5.5/Weather-Station-Premium-V3.5.5-Previews.zip
+            deliveries/V3.5.5/INSTALLATION.md
+            deliveries/V3.5.5/BEISPIEL.yaml
+            deliveries/V3.5.5/TESTS.md
+            deliveries/V3.5.5/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90

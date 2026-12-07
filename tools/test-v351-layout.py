@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.5.4/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.5.5/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -159,6 +159,11 @@ with sync_playwright() as pw:
     p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(500)
     g=p.evaluate("()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass');return {clear:r.querySelector('.moon-cycle').hasAttribute('data-glass-clear'),mask:(cv.style.maskImage||cv.style.webkitMaskImage||'').includes('fill%3D%22black%22'),stored:localStorage.getItem('wsp.lunar.glass'),open:r.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
     check('lunar-glass-off-clears-window',g['clear'] and g['mask'] and g['stored']=='off' and g['open']=='true',g)
+    # closing the window must give the area back to the weather immediately (no stale clear zone)
+    p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(250)
+    g2=p.evaluate("()=>{const cv=demoCard.shadowRoot.querySelector('canvas.weather-glass');return {zone:(cv.style.maskImage||cv.style.webkitMaskImage||'').includes('fill%3D%22black%22'),open:demoCard.shadowRoot.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
+    check('lunar-glass-zone-gone-when-closed',not g2['zone'] and g2['open']=='false',g2)
+    p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(900)
     p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(300)
     check('lunar-glass-on-again',p.evaluate("!demoCard.shadowRoot.querySelector('.moon-cycle').hasAttribute('data-glass-clear')"))
     p.close()
@@ -183,7 +188,7 @@ with sync_playwright() as pw:
     p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.4');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.5');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()

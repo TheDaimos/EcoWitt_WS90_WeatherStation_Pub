@@ -1,3 +1,7 @@
+# V3.5.5 DEV · Fix Mondfenster-Transparenz
+
+- Nach dem Schließen des Mondfensters wird die Aussparung der Wettereffekte sofort aufgehoben (iPad/WebKit lieferte kein Animationsende).
+
 # V3.5.4 DEV · Auswahl, Mondfenster, Hinweis-Symbol
 
 - Auswahl-Optionen höher; gewählte Option dauerhaft erkennbar (Goldrahmen, blaue Fläche, Häkchen) – auch ohne Maus.

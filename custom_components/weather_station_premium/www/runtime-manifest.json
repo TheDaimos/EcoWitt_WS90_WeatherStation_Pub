@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.5.4",
+  "frontend_version": "3.5.5",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,7 +18,7 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "6e92ab86ab7d47cf349aaea8a82b661879d08affa04c6fcd320e42cb8c312a0e",
+      "sha256": "f934f9fa16ba475376db465eb5c615d1ed66b833f9fbfb48d27fbd8af1841b92",
       "bytes": 64607
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
@@ -930,8 +930,8 @@
       "bytes": 948
     },
     "station-controls.js": {
-      "sha256": "5e705cf49b55f5317ca13328c39ccee38ca1e86d23ad771da3e79337051d3241",
-      "bytes": 32456
+      "sha256": "5eebcd2240b9b1b7fde9a5310e5fc7c5a23d6fa739e9f3183547075c67cb43ef",
+      "bytes": 32705
     },
     "views.js": {
       "sha256": "ff45e9545ee58d281e0943c7227134436f9ae6fc5d60c7ab38267f4ef90e79e8",
@@ -946,7 +946,7 @@
       "bytes": 53864
     },
     "weather-astro.js": {
-      "sha256": "5f53790bd8b4c8dc297675f36828d44dcce80fcbe78043784a98b9e0505b6239",
+      "sha256": "f190230427df7906dd66b389a3cd72a6a0f80aaad94158b153ed86bd821bdde4",
       "bytes": 53841
     },
     "weather-catalog.js": {
@@ -958,20 +958,20 @@
       "bytes": 9412
     },
     "weather-effects-extras.js": {
-      "sha256": "eaad5e8df44aa6c3cf764979a68bb85de7f7877639d109f7e509a986641a907a",
+      "sha256": "d50933f43d67ba353a367e99cb04e84b63356886fd01f5e6c487f606becd0dc2",
       "bytes": 42684
     },
     "weather-effects-plus.js": {
-      "sha256": "7fb2dada1e5a9af9bf87b758abd7a26b4bbffd2e841b874f665ae35e06ccfd79",
+      "sha256": "19121e8234447f181f65ce73c412a04eea0a355081af3ac55528e9dfbe3a3158",
       "bytes": 16946
     },
     "weather-effects.js": {
-      "sha256": "7252d13cbe62998986cfca76157ee43ca77763614b7752c00d9cec074d89bdfa",
+      "sha256": "45a944aa12289c100661dd6d92f2b7ff8185b17b45ad9857fe3e82ea509e5b16",
       "bytes": 60270
     },
     "weather-station-premium.js": {
       "bytes": 177621,
-      "sha256": "662f871486bafefd4ee973bac6faae3bd4bf193cfaf221c96870c1ac4a6efe00"
+      "sha256": "0b10313cf9bc9b1f4b5ccf987ab8df21d208b0cb6a817f2c6b12744491cfc2a8"
     }
   }
 }

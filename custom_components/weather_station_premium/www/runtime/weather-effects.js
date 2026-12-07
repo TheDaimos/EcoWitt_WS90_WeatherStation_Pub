@@ -2,9 +2,9 @@
    V3.5.0 world, glass and sky extensions live in weather-effects-extras.js and are driven from the hooks below.
    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
-import {WeatherExtras} from './weather-effects-extras.js?v=3.5.4';
-import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.5.4';
-import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.5.4';
+import {WeatherExtras} from './weather-effects-extras.js?v=3.5.5';
+import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.5.5';
+import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.5.5';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const fin=v=>typeof v==='number'&&Number.isFinite(v);

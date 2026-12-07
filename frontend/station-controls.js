@@ -190,14 +190,14 @@ export class WeatherCoverage {
   this.onTransition=()=>this.schedule();scope.addEventListener('transitionend',this.onTransition);
   document.fonts?.ready.then(()=>this.schedule());this.setMode(mode);this.setExtent(extent);
  }
- schedule(){if(this.dead||(this.mode==='full'&&this.extent==='station'&&!this.scope.querySelector('[data-glass-clear]'))||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
+ schedule(){if(this.scope.querySelector('[data-glass-clear]')){clearTimeout(this.lateTimer);this.lateTimer=setTimeout(()=>{this.lastKey='';this.refresh()},600);}if(this.dead||(this.mode==='full'&&this.extent==='station'&&!this.scope.querySelector('[data-glass-clear]'))||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
  setExtent(extent){this.extent=extent==='header'?'header':'station';this.scope.dataset.weatherExtent=this.extent;this.lastKey='';this.refresh();}
  setMode(mode){this.mode=COVERAGE_MODES.includes(mode)?mode:'values';this.scope.dataset.weatherCoverage=this.mode;this.lastKey='';clearTimeout(this.timer);this.timer=null;this.refresh();}
  clear(){this.surface.style.removeProperty('mask-image');this.surface.style.removeProperty('-webkit-mask-image');this.surface.style.removeProperty('mask-size');this.surface.style.removeProperty('-webkit-mask-size');}
  refresh(){
   if(this.dead)return;
   // V3.5.4: windows marked data-glass-clear (lunar window with transparency off) stay completely free of weather in every mode.
-  const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&visibleRect(e)&&Number(getComputedStyle(e).opacity)>.05);
+  const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&(!e.closest('.lunar-dock')||e.closest('.lunar-dock[data-open=true]'))&&visibleRect(e)&&Number(getComputedStyle(e).opacity)>.05);
   if(this.mode==='full'&&this.extent==='station'&&!clearZones.length){this.clear();return;}
   const origin=this.surface.getBoundingClientRect(),w=origin.width,h=origin.height;if(!w||!h)return;
   const preview=this.scope.classList.contains('wgp-stage'),selector=VALUE_TARGETS+(this.mode==='instrument'?','+HEAD_TARGETS:'');
@@ -234,5 +234,5 @@ export class WeatherCoverage {
   this.surface.style.setProperty('-webkit-mask-image',image);this.surface.style.setProperty('mask-image',image);
   this.surface.style.setProperty('-webkit-mask-size','100% 100%');this.surface.style.setProperty('mask-size','100% 100%');
  }
- destroy(){this.dead=true;clearTimeout(this.timer);this.mutations.disconnect();this.resize.disconnect();this.scope.removeEventListener('transitionend',this.onTransition);this.clear();}
+ destroy(){this.dead=true;clearTimeout(this.timer);clearTimeout(this.lateTimer);this.mutations.disconnect();this.resize.disconnect();this.scope.removeEventListener('transitionend',this.onTransition);this.clear();}
 }
