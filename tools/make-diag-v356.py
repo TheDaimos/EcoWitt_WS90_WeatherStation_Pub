@@ -16,6 +16,9 @@ INSTR=r'''()=>{if(window.__diag)return;const d=window.__diag={log:[],frames:[],t
  wrap();setInterval(wrap,50);
  const dock=r.querySelector('[data-lunar-dock]');if(dock)new MutationObserver(m=>d.log.push([T(),'mut',m.map(x=>x.attributeName+'='+x.target.getAttribute(x.attributeName)).join(',')])).observe(dock,{attributes:true,attributeFilter:['data-open']});
  const cyc=r.querySelector('.moon-cycle');if(cyc){for(const ev of ['transitionend','transitionrun','transitioncancel'])cyc.addEventListener(ev,e=>d.log.push([T(),ev,e.propertyName]));}
+ const sl=demoCard._syncLunar?.bind(demoCard);if(sl&&!demoCard.__sl){demoCard.__sl=1;demoCard._syncLunar=function(...a){const t=performance.now();const x=sl(...a);d.log.push([T(),'syncLunar',{dur:Math.round(performance.now()-t),open:r.querySelector('[data-lunar-dock]')?.dataset.open}]);return x}}
+ const ck=demoCard._click?.bind(demoCard);if(ck&&!demoCard.__ck){demoCard.__ck=1;}
+ r.addEventListener('pointerdown',e=>{if(e.target.closest?.('[data-lunar-toggle]'))d.log.push([T(),'pointerdown'])},true);r.addEventListener('click',e=>{if(e.target.closest?.('[data-lunar-toggle]'))d.log.push([T(),'click-capture'])},true);
  const ge=demoCard._replaceGlass?.bind(demoCard);if(ge&&!demoCard.__rg){demoCard.__rg=1;demoCard._replaceGlass=function(e){d.log.push([T(),'replaceGlass',e]);return ge(e)}}
 }'''
 RAW=r'''()=>{const r=demoCard.shadowRoot,sky=r.querySelector('.sky-panel'),ov=r.querySelector('.overview');if(!sky)return null;const H=e=>e?+e.getBoundingClientRect().height.toFixed(3):null;
@@ -41,6 +44,6 @@ src=src.replace("    check('lunar-glass-zone-gone-when-closed',not g2['zone'] an
 src=src.replace("results={};errors=[]","results={};errors=[];DIAG={}\nINSTR="+repr(INSTR)+"\nRAW="+repr(RAW),1)
 src=src.replace("out=R/'deliveries/","out=R/'deliveries/diag-orig/",1)
 # write diag json at the end
-tail="\n(R/'deliveries/diag'/a.browser).mkdir(parents=True,exist_ok=True);(R/'deliveries/diag'/a.browser/'diag.json').write_text(json.dumps({'results':results,'diag':DIAG,'errors':errors},ensure_ascii=False,indent=1))\nprint('DIAG-JSON',json.dumps(DIAG.get('mask',{}),ensure_ascii=False)[:6000])\nfor x in DIAG.get('returns',[]):\n    if not x['same']:print('DIAG-RETURN',json.dumps(x,ensure_ascii=False)[:3000])\n"
+tail="\n(R/'deliveries/diag'/a.browser).mkdir(parents=True,exist_ok=True);(R/'deliveries/diag'/a.browser/'diag.json').write_text(json.dumps({'results':results,'diag':DIAG,'errors':errors},ensure_ascii=False,indent=1))\nM=DIAG.get('mask',{})\nprint('DIAG-G2',M.get('g2'),'mark',M.get('mark'),'clicked',M.get('clicked'))\nprint('DIAG-SAMPLES',json.dumps([(x[0],x[1] and x[1]['black'],x[2]) for x in M.get('samples',[])]))\nfor e in M.get('log',[]):\n    if e[0]>=(M.get('mark') or 0)-150:print('DIAG-LOG',json.dumps(e,ensure_ascii=False))\nfr=M.get('frames',[]);print('DIAG-FRAMES',len(fr),'mean',round(sum(fr)/max(1,len(fr)),1),'max',max(fr or [0]),'over100',sum(1 for x in fr if x>100),'last40',fr[-40:])\nfor x in DIAG.get('returns',[]):\n    if not x['same']:print('DIAG-RETURN',json.dumps(x,ensure_ascii=False)[:3000])\n"
 k=src.index("bad=[k for k,v in results.items() if not v]");src=src[:k]+tail.lstrip('\n')+src[k:]
 p=R/'tools/diag-v356-layout.py';p.write_text(src,encoding='utf-8');print('written',p)
