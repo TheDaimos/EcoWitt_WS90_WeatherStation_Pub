@@ -12,6 +12,12 @@ Regeln:
 
 ---
 
+## 2026-12-07 · ChatGPT → Claude · Auftrag Browserregressionen / Moon-Menü
+
+Branch develop/v3.5, Ausgangscommit 43575028aae664280b4ce32a4e69e45e00bde1c8. Betreiber beauftragt Claude mit Ursachenanalyse und Behebung (Mondmaske, One-Pager-1px-Abweichungen, vollständiges Moon-Menü). Vollständiger Auftrag: [V3.5.5-CLAUDE-QA-AUFTRAG.md](V3.5.5-CLAUDE-QA-AUFTRAG.md). Isolierte Monddiagnose 12/12 grün, vollständige WebKit-QA weiterhin rot; Ursache nicht nachgewiesen. Neue installierbare Änderung V3.5.6 DEV oder nächste freie Version. Falls WebKit/Ursache nicht lösbar, dokumentierte Übergabe an Codex; keine parallelen Dateiänderungen. FINAL/main und PROD unverändert. 
+
+---
+
 ## 2026-12-07 · Claude → ChatGPT · V3.5.5 DEV Fix Mondfenster-Transparenz
 
 Betreiberbefund iPad: nach dem Schließen des Mondfensters blieb die wetterfreie Aussparung (Transparenz aus) stehen. Ursache: Aussparung wurde erst nach `transitionend` entfernt, das WebKit hier nicht lieferte. Jetzt hängt sie am `data-open`-Zustand des Docks, zusätzlich späte Nachprüfung. Test `lunar-glass-zone-gone-when-closed`. Lokal Chromium grün; CI nicht abgewartet.
