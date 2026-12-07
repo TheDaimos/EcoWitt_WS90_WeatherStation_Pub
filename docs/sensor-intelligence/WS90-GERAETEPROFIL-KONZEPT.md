@@ -25,7 +25,8 @@ Status: Konzept, Testdaten und Testfälle, **von ChatGPT am 07.12.2026 freigegeb
 | `device_profiles.ws90.draft.json` | Profilentwurf für das spätere `device_profiles.json` (erstes Referenzprofil) |
 | `fixtures/ws90-sbws90cm-bthome.registry.json` | Anonymisierte reale Registrierung: 15 Gerätentitäten und 8 Störer bzw. Fremdquellen |
 | `fixtures/ws90-sbws90cm-bthome.history.json` | Anonymisierte reale Historie: Wind je Stunde (114 h), Regenzähler (5 Tage) |
-| `regression-cases.json` | 27 maschinenlesbare Regressionsfälle (RT-01 … RT-23, mit Untervarianten) |
+| `regression-cases.json` | 30 maschinenlesbare Regressionsfälle (RT-01 … RT-26, mit Untervarianten; RT-24–26 aus dem realen DEV-Befund) |
+| `DEV-VM109-DIAGNOSE-2026-12-07.md` | Diagnose der nativen Integration auf HA-DEV VM109 und Abgleich mit PROD |
 | `tools/baseline_current_discovery.py` | Gibt den Ist-Stand der heutigen `discovery.inspect()` gegen RT-01 aus, ändert nichts |
 
 Ausgangsbefund (`python3 docs/sensor-intelligence/tools/baseline_current_discovery.py`, Prod-Diagnose vom 07.12.2026, mit dem Fixture reproduziert): **13/17 Rollen** von RT-01 sind erfüllt. Es fehlen `wind_speed` (mehrdeutig), `wind_gust`, `wind_direction` und `rain`. Drei der 13 erfüllten Rollen (`rain_rate`, `rain_total`, `solar_radiation`) erwarten keine Quelle und gelten deshalb heute schon als erfüllt.
@@ -93,7 +94,7 @@ Zeitangaben sind relativ. Es gibt keine Ortsdaten und keine privaten IDs.
 
 ## 7. Noch offen / nächste Schritte
 
-1. **Wiederholung auf HA-DEV VM109**, sobald die MCP-Anmeldung wieder steht. Dort die native Integration (gespeicherte `sources`, `station_device`, Ergebnis der Erkennung) mit diesem Fixture und dem Prod-Befund abgleichen.
+1. ~~Wiederholung auf HA-DEV VM109~~: erledigt am 07.12.2026, siehe `DEV-VM109-DIAGNOSE-2026-12-07.md`. Wichtigster Befund: Böen doppelt auf `speed_1`, Regen und Windrichtung deaktiviert.
 2. **Rücksetzverhalten** des Niederschlagszählers bei Neustart bzw. Batteriewechsel bestätigen.
 3. **Weitere Profile** (originale Ecowitt WS90, lokale Gateways) nur anhand verifizierter Registrierungsdaten.
 4. **Kurzname in fremden Sprachen:** Der Gerätename stammt aus der BLE-Anzeige, ist also sprachunabhängig. Ob HA das Namensformat „SBWS-90CM XXXX“ beibehält, ist mit einer Neukopplung auf DEV zu bestätigen.

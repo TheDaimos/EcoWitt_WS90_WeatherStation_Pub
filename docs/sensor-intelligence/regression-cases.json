@@ -1252,6 +1252,140 @@
     "wsp_interpretation": "cumulative_counter",
     "no_registry_write": true
    }
+  },
+  {
+   "id": "RT-24",
+   "title": "Doppelt belegte Quelle (realer DEV-Befund)",
+   "origin_of_case": "HA-DEV VM109, 07.12.2026",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_device",
+     "name_by_user": "EcoWitt "
+    }
+   ],
+   "config": {
+    "legacy_schema": true,
+    "sources": {
+     "wind_speed": {
+      "entity": "ws90:speed_1",
+      "mode": "entity"
+     },
+     "wind_gust": {
+      "entity": "ws90:speed_1",
+      "mode": "entity"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "profile": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+    "roles": {
+     "wind_speed": {
+      "source": "ws90:speed_1",
+      "origin": "legacy_unknown"
+     },
+     "wind_gust": {
+      "source": "ws90:speed_1",
+      "origin": "legacy_unknown",
+      "overwritten": false,
+      "correction_proposal": {
+       "source": "ws90:speed_2",
+       "reason": "Profil: zweites BTHome-0x44 = Böe; Rolle teilt Quelle mit wind_speed",
+       "requires_confirmation": true
+      }
+     }
+    },
+    "validation_hint": "shared_source:wind_speed,wind_gust"
+   }
+  },
+  {
+   "id": "RT-25",
+   "title": "Modus entity ohne Entität (realer DEV-Befund)",
+   "origin_of_case": "HA-DEV VM109, 07.12.2026",
+   "fixture": "registry",
+   "config": {
+    "legacy_schema": true,
+    "sources": {
+     "rain_rate": {
+      "entity": "",
+      "mode": "entity"
+     },
+     "rain": {
+      "entity": "",
+      "mode": "disabled"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "roles": {
+     "rain_rate": {
+      "origin": "legacy_unknown",
+      "overwritten": false,
+      "validation_hint": "mode_source_mismatch",
+      "correction_proposal": {
+       "mode": "calculated",
+       "method": "derived_from_rain",
+       "requires_confirmation": true,
+       "depends_on": "rain"
+      }
+     }
+    },
+    "migration_silent_change": false
+   }
+  },
+  {
+   "id": "RT-26",
+   "title": "Altbestand deaktiviert, Profil verfügbar (realer DEV-Befund)",
+   "origin_of_case": "HA-DEV VM109, 07.12.2026",
+   "fixture": "registry",
+   "config": {
+    "legacy_schema": true,
+    "sources": {
+     "wind_direction": {
+      "entity": "",
+      "mode": "disabled"
+     },
+     "rain": {
+      "entity": "",
+      "mode": "disabled"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "roles": {
+     "wind_direction": {
+      "source": null,
+      "origin": "legacy_unknown",
+      "overwritten": false,
+      "correction_proposal": {
+       "source": "ws90:direction",
+       "requires_confirmation": true
+      }
+     },
+     "rain": {
+      "source": null,
+      "origin": "legacy_unknown",
+      "overwritten": false,
+      "correction_proposal": {
+       "source": "ws90:precipitation",
+       "wsp_interpretation": "cumulative_counter",
+       "requires_confirmation": true
+      }
+     }
+    }
+   }
   }
  ]
 }
