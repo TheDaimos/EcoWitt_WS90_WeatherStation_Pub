@@ -129,6 +129,9 @@ def inspect(hass,entry,device_id=None,*,replace=False):
         correction=proposal if protected and len(top)==1 and source_identity(previous)!=source_identity(proposal) else None
         value=top[0][3] if len(top)==1 else None
         suggestions[role]={'source':selected,'confidence':'manual_preserved' if protected else 'unique' if len(top)==1 else 'ambiguous' if top else 'none','reason':reason,'candidates':[x[1] for x in hits],'value':value.state if value else None,'unit':value.attributes.get('unit_of_measurement') if value else None,'status':'unavailable' if value and value.state in ['unknown','unavailable'] else 'available' if value else 'unconfigured'}
+        if role in {'rain_total','rain_rate'} and not selected.get('entity') and not top:
+            suggestions[role]['derived_from']='rain'
+            suggestions[role]['reason']='Internes WSP-Ergebnis aus kumulativem Niederschlag; keine externe Quelle erforderlich.'
         if correction:
             suggestions[role]['correction_proposal']={'source':correction,'reason':top[0][2],'requires_confirmation':True}
 

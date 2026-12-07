@@ -70,3 +70,15 @@ assert alias[report['wind_gust']['correction_proposal']['source']['entity']]=='w
 assert report['rain']['source']['mode']=='disabled' and report['rain']['correction_proposal']['requires_confirmation']
 assert M.with_origins(M.defaults())['sources']['rain']['origin']=='legacy_unknown'
 print('PASS legacy preservation and explicit correction proposals')
+
+# Verify old generic speed remains a manual-only option, not an automatic guess.
+from types import SimpleNamespace as NS
+plain_speed=NS(entity_id='sensor.generic_speed',name='Speed F582',original_name=None,device_class=None,original_device_class=None,unit_of_measurement='m/s')
+plain_state=NS(state='1',attributes={'unit_of_measurement':'m/s'})
+assert D.score('wind_speed',plain_speed,plain_state)[0]==60
+assert D.score('wind_gust',plain_speed,plain_state)[0]==60
+# Existing storage contract: metadata-only changes never change physical identity.
+legacy=M.defaults(); migrated=M.with_origins(legacy)
+assert all(M.source_identity(migrated['sources'][k])==v for k,v in legacy['sources'].items())
+assert M.validate(migrated)==migrated
+print('PASS generic speed compatibility and additive migration')

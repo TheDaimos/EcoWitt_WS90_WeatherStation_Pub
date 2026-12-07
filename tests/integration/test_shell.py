@@ -43,7 +43,8 @@ async def test_shared_writer_revision_backup_source_change_and_persistence(hass)
     rt.apply(cfg,0,request='one');await hass.async_block_till_done()
     assert entry.options['revision']==1 and entry.data['setup_complete']
     assert rt.engine.output['sensor.wetterstation_aie_eingangswerte'][1]['werte']['t']==20
-    assert entry.options['backup']==defaults()
+    from custom_components.weather_station_premium.model import with_origins
+    assert entry.options['backup']==with_origins(defaults(),fresh=True)
     with pytest.raises(Exception):rt.apply(cfg,0)
     assert entry.options['revision']==1
     saved=deepcopy(dict(entry.options));rt.engine.memory['since']={'cold':100}
