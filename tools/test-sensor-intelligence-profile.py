@@ -30,6 +30,8 @@ entry=S(entry_id='WSP',options={'configuration':{'sources':{}}})
 out=D.inspect(hass,entry,d['id'])
 alias={e.entity_id:'ws90:'+e._uid.split('-',1)[1] for e in ents.values() if e.device_id==d['id']}
 exp=next(c for c in cases['cases'] if c['id']=='RT-01')['expect']['roles']
+assert 'solar_radiation' not in M.SOURCES and 'solar_radiation' not in out['suggestions'] and 'solar_radiation' not in out['candidates']
+exp={k:v for k,v in exp.items() if k!='solar_radiation'}
 ok=0;rows=[]
 for role,want in exp.items():
     got=out['suggestions'].get(role,{});src=got.get('source',{});cur=alias.get(src.get('entity'),src.get('entity') or '—')
@@ -82,3 +84,11 @@ legacy=M.defaults(); migrated=M.with_origins(legacy)
 assert all(M.source_identity(migrated['sources'][k])==v for k,v in legacy['sources'].items())
 assert M.validate(migrated)==migrated
 print('PASS generic speed compatibility and additive migration')
+
+for mode in ('entity','disabled'):
+    old=M.defaults();old['sources']['solar_radiation']={'entity':'sensor.synthetic_irradiance','mode':mode}
+    old['sources']['uv_index']={'entity':'sensor.synthetic_uv','mode':'entity'}
+    cleaned=M.validate(old)
+    assert 'solar_radiation' not in cleaned['sources'] and cleaned['sources']['uv_index']==old['sources']['uv_index']
+    assert 'solar_radiation' in old['sources']
+print('PASS retired solar radiation migration; UV preserved')

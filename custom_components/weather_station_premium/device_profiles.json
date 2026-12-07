@@ -213,7 +213,6 @@
       "not_provided": {
         "rain_rate": "derived_from:rain (Zunahme über 15 min) – keine Geräteentität",
         "rain_total": "derived_by_wsp: Statistik-Regenzähler aus rain – nie als Eingang",
-        "solar_radiation": "nicht vorhanden – Rolle bleibt deaktiviert/unassigned",
         "lightning_*": "nicht vorhanden"
       },
       "ignore_suffixes": [

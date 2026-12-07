@@ -114,15 +114,6 @@
       "uses": "UV-Anzeige und zusätzliche Bestätigung lokaler Dunkelheit",
       "physical": true
     },
-    "solar_radiation": {
-      "label": "Solarstrahlung",
-      "kind": "radiation",
-      "min": 0,
-      "max": 2000,
-      "unit": "W/m² / W/m2",
-      "uses": "Zusätzliche Anzeige; kein bestätigter Ladestatus",
-      "physical": true
-    },
     "battery": {
       "label": "Batterie",
       "kind": "pct",

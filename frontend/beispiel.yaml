@@ -144,9 +144,8 @@ entities:
   # Beleuchtungsstärke in lx und dimensionsloser UV-Index.
   illuminance: sensor.ws90_beleuchtungsstarke
   uv_index: sensor.ws90_uv_index
-  # Optionale Regenintensität (z. B. mm/h) und Solarstrahlung (z. B. W/m²).
+  # Optionale Regenintensität (z. B. mm/h).
   # rain_rate: sensor.ws90_regenintensitat
-  # solar_radiation: sensor.ws90_solarstrahlung
   # Optionale Diagnosewerte (Einheiten gemäß HA-Sensor).
   # voltage: sensor.ws90_spannung
   # battery: sensor.ws90_batterie

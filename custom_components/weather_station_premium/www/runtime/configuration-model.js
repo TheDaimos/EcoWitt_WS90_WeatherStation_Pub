@@ -116,15 +116,6 @@ export const SOURCE_SPECS={
     "uses": "UV-Anzeige und zusätzliche Bestätigung lokaler Dunkelheit",
     "physical": true
   },
-  "solar_radiation": {
-    "label": "Solarstrahlung",
-    "kind": "radiation",
-    "min": 0,
-    "max": 2000,
-    "unit": "W/m² / W/m2",
-    "uses": "Zusätzliche Anzeige; kein bestätigter Ladestatus",
-    "physical": true
-  },
   "battery": {
     "label": "Batterie",
     "kind": "pct",
@@ -322,7 +313,7 @@ export function sourceStatus(source,spec,hass){
  if(!source.entity)return {status:'unconfigured'};
  if(obj&&raw==='unknown'&&['distance','counter','angle'].includes(spec.kind)&&String(spec.label).startsWith('Blitz'))return {status:'no_event',raw,unit:u};
  if(!obj||['unknown','unavailable','none','None',''].includes(raw)||obj.attributes?.restored)return {status:'unavailable',raw,unit:u};
- const kind=spec.kind;let n=Number(raw),units={temp:['°C','°F'],wind:['km/h','m/s','mph','kn','kt','knots'],pressure:['hPa','mbar','Pa'],pct:['%'],rain:['mm'],rate:['mm/h'],lux:['lx'],uv:[undefined,null,'','UVI','UV index','UV-Index'],angle:['°','deg'],radiation:['W/m²','W/m2'],voltage:['V'],rssi:['dBm'],distance:['km','mi','m'],co:['ppm'],co2:['ppm'],voc:['ppm','ppb'],pm:['µg/m³','μg/m³']};
+ const kind=spec.kind;let n=Number(raw),units={temp:['°C','°F'],wind:['km/h','m/s','mph','kn','kt','knots'],pressure:['hPa','mbar','Pa'],pct:['%'],rain:['mm'],rate:['mm/h'],lux:['lx'],uv:[undefined,null,'','UVI','UV index','UV-Index'],angle:['°','deg'],voltage:['V'],rssi:['dBm'],distance:['km','mi','m'],co:['ppm'],co2:['ppm'],voc:['ppm','ppb'],pm:['µg/m³','μg/m³']};
  if(kind==='binary')return {status:['on','off'].includes(raw)?'ready':'invalid',raw,unit:u};
  if(kind==='weather')return {status:obj.entity_id?.startsWith('weather.')||source.entity.startsWith('weather.')?'ready':'invalid',raw};
  if(kind==='moon')return {status:['new_moon','waxing_crescent','first_quarter','waxing_gibbous','full_moon','waning_gibbous','last_quarter','waning_crescent'].includes(raw)?'ready':'invalid',raw};
@@ -333,7 +324,7 @@ export function sourceStatus(source,spec,hass){
 }
 export function normalizeConfiguration(value){
  if(!value||value.schema!==1||!value.sources)return value;
- const next=structuredClone(value);if(next.helpers)next.helpers.hide_sunrise_ice_possible??=false;for(const [k,s] of Object.entries(SOURCE_SPECS))if(s.optional_group&&!Object.hasOwn(next.sources,k))next.sources[k]={entity:'',mode:'disabled'};return next;
+ const next=structuredClone(value);delete next.sources.solar_radiation;if(next.helpers)next.helpers.hide_sunrise_ice_possible??=false;for(const [k,s] of Object.entries(SOURCE_SPECS))if(s.optional_group&&!Object.hasOwn(next.sources,k))next.sources[k]={entity:'',mode:'disabled'};return next;
 }
 export function validateConfiguration(v){
  v=normalizeConfiguration(v);
@@ -369,5 +360,5 @@ export function initialConfiguration(card){
  const effects=(()=>{try{const x=JSON.parse(val('input_text.wsp_aie_effects','{}'));return plain(x)?x:{};}catch{return {};}})();
  return {schema:1,sources,helpers,parameters,effects,lightning:{enabled:legacy.lightning?.enabled===true,radius_km:legacy.lightning?.radius_km||10,timeout_minutes:legacy.lightning?.timeout_minutes||30}};
 }
-export function effectiveCardConfig(base,hass){const v=configurationState(hass).config;if(v?.schema!==1)return {...base,entities:{...base.entities}};const entities={...base.entities};for(const [k,s] of Object.entries(v.sources)){if(SOURCE_SPECS[k]?.optional_group||['sun','moon','lightning_distance','lightning_counter','lightning_azimuth'].includes(k))continue;entities[k]=s.mode==='disabled'?'':s.entity;if(k==='dew_point'&&(s.mode==='calculated'||s.mode==='auto'&&sourceStatus(s,SOURCE_SPECS[k],hass).status!=='ready'))entities[k]='sensor.wsp_configuration_dew_point';}if(hass?.states?.[CONFIG_ENTITY]?.attributes?.backend==='native'&&v.sources.rain.mode!=='disabled'&&(!entities.rain_total||entities.rain_total==='sensor.wetterstation_regenzaehler'))entities.rain_total='sensor.wetterstation_regenzaehler';const moon=v.sources.moon;const astro={...(typeof base.astronomy==='object'?base.astronomy:{}),moon_entity:moon?.entity,calculated:moon?.mode==='auto'||moon?.mode==='calculated',moon_integration:moon?.mode==='auto'||moon?.mode==='entity'};return {...base,entities,astronomy:base.astronomy===false?false:astro};}
+export function effectiveCardConfig(base,hass){const v=configurationState(hass).config;const entities={...base.entities};delete entities.solar_radiation;if(v?.schema!==1)return {...base,entities};for(const [k,s] of Object.entries(v.sources)){if(SOURCE_SPECS[k]?.optional_group||['sun','moon','lightning_distance','lightning_counter','lightning_azimuth'].includes(k))continue;entities[k]=s.mode==='disabled'?'':s.entity;if(k==='dew_point'&&(s.mode==='calculated'||s.mode==='auto'&&sourceStatus(s,SOURCE_SPECS[k],hass).status!=='ready'))entities[k]='sensor.wsp_configuration_dew_point';}if(hass?.states?.[CONFIG_ENTITY]?.attributes?.backend==='native'&&v.sources.rain.mode!=='disabled'&&(!entities.rain_total||entities.rain_total==='sensor.wetterstation_regenzaehler'))entities.rain_total='sensor.wetterstation_regenzaehler';const moon=v.sources.moon;const astro={...(typeof base.astronomy==='object'?base.astronomy:{}),moon_entity:moon?.entity,calculated:moon?.mode==='auto'||moon?.mode==='calculated',moon_integration:moon?.mode==='auto'||moon?.mode==='entity'};return {...base,entities,astronomy:base.astronomy===false?false:astro};}
 export function helperOverlay(hass){const v=configurationState(hass).config;if(v?.schema!==1)return hass;const states={...hass.states};for(const [k,n] of Object.entries(v.helpers)){const id=k==='sensitivity'?'input_select.wsp_aie_sensitivity':['heartbeat_warn','heartbeat_offline'].includes(k)?'input_number.wsp_'+k:'input_boolean.wsp_aie_'+k;states[id]={...states[id],state:typeof n==='boolean'?n?'on':'off':String(n)};}for(const [key,value] of [['parameters',v.parameters],['effects',v.effects]])if(value)states['input_text.wsp_aie_'+key]={...states['input_text.wsp_aie_'+key],state:JSON.stringify(value)};const value=hass.states?.['sensor.wetterstation_aie_eingangswerte']?.attributes?.werte?.d;states['sensor.wsp_configuration_dew_point']={state:typeof value==='number'?String(value):'unknown',attributes:{unit_of_measurement:'°C',friendly_name:'Taupunkt (berechnet)'},last_updated:hass.states?.['sensor.wetterstation_aie_eingangswerte']?.last_updated};return {...hass,states};}

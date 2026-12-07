@@ -34,7 +34,7 @@ def score(role,entry,state,*,inside=False):
         return (95,'Eindeutige Geräteklasse und Konzentrationseinheit') if dc==expected else (60,'Konzentrationseinheit und Bezeichnung; Messgröße prüfen') if re.search(words,name.replace('_',' ')) else (0,'')
     attrs=state.attributes if state else {}
     dc=attrs.get('device_class') or getattr(entry,'device_class',None) or getattr(entry,'original_device_class',None)
-    classes={'temperature':{'temperature'},'dew_point':{'temperature'},'humidity':{'humidity'},'battery':{'battery'},'wind_speed':{'wind_speed','speed'},'wind_gust':{'wind_speed','speed'},'wind_direction':{'wind_direction'},'rain':{'precipitation'},'rain_total':{'precipitation'},'rain_rate':{'precipitation_intensity'},'pressure':{'pressure','atmospheric_pressure'},'illuminance':{'illuminance'},'solar_radiation':{'irradiance'},'voltage':{'voltage'},'signal_strength':{'signal_strength'},'lightning_distance':{'distance'},'rain_detected':{'moisture'}}
+    classes={'temperature':{'temperature'},'dew_point':{'temperature'},'humidity':{'humidity'},'battery':{'battery'},'wind_speed':{'wind_speed','speed'},'wind_gust':{'wind_speed','speed'},'wind_direction':{'wind_direction'},'rain':{'precipitation'},'rain_total':{'precipitation'},'rain_rate':{'precipitation_intensity'},'pressure':{'pressure','atmospheric_pressure'},'illuminance':{'illuminance'},'voltage':{'voltage'},'signal_strength':{'signal_strength'},'lightning_distance':{'distance'},'rain_detected':{'moisture'}}
     if dc and role in classes and dc not in classes[role]:return 0,''
     inferred=attrs.get('unit_of_measurement',getattr(entry,'unit_of_measurement',None)) is None and dc and role in classes and SOURCES[role]['kind'] in UNITS
     if inferred:
@@ -71,7 +71,6 @@ def _score(role,entry,state):
     if role=='pressure':return (90,'Druckeinheit und Druckmetadaten') if dc in {'pressure','atmospheric_pressure'} or match('pressure|druck|barom') else (0,'')
     if role=='illuminance':return (95,'Beleuchtungsstärke in Lux') if dc=='illuminance' or match('illumin|lux|hellig|beleucht') else (60,'Lux-Einheit; Beleuchtungsquelle prüfen')
     if role=='uv_index':return (95,'Expliziter UV-Index') if match('uv') else (0,'')
-    if role=='solar_radiation':return (95,'Solarstrahlung in W/m²') if dc=='irradiance' or match('solar|radiation|strahl|irradiance') else (0,'')
     if role=='voltage':
         if match('capacitor|kondens|condens'):return (100,'Explizite Kondensatorspannung')
         if match('battery|batterie|batt_'):return (0,'Batteriespannung ist kein Kondensatornachweis')

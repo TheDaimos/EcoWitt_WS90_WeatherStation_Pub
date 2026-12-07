@@ -870,12 +870,12 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "bytes": 49390,
-      "sha256": "01b13d0baf35da8e8d042dd8fa37dff1e3a3f355471c51c0ea358cbea9422686"
+      "bytes": 49372,
+      "sha256": "1cf5d60b5c56ac1a0459ada16128a7c944004e0c965975f35be81653b1b7cf47"
     },
     "configuration-model.js": {
-      "bytes": 23710,
-      "sha256": "ee1678f7faa06cbcd120e68c8013264272f86f4a4bbe6e566835b0e3db3a583d"
+      "bytes": 23502,
+      "sha256": "60d3750f785888dd431aa5a26fdf52281d815f887f09647d789173e37cb0a658"
     },
     "diagnostics.js": {
       "bytes": 27944,
@@ -922,8 +922,8 @@
       "bytes": 5039
     },
     "sensor-visibility.js": {
-      "sha256": "5b4072a4d9834ef3b09e7d18627f94fb33b5e30f43591d3c9a20c65ae431c1ca",
-      "bytes": 13675
+      "bytes": 13657,
+      "sha256": "8129f5c633e0a1e2dd98e777cf3da5aa7a57cb7b9095de9374b7c9c95eacdbd5"
     },
     "sky-evidence.js": {
       "sha256": "5ee08e3a12bc43be603aec62065c2444abfcf335d224129e3b7ebd25f31f1254",
@@ -970,8 +970,8 @@
       "bytes": 59654
     },
     "weather-station-premium.js": {
-      "bytes": 174608,
-      "sha256": "714b06d33bdb65d4d3931c6f609f80e100507df59ace51db29d2cfcae8107dcb"
+      "bytes": 174389,
+      "sha256": "16373a7b31ddef61d3c20c352d0788ab3d2b79f8a90ab4b33e02afbfae89d40d"
     }
   }
 }
