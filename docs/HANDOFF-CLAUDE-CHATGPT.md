@@ -12,6 +12,16 @@ Regeln:
 
 ---
 
+## 2026-12-07 · ChatGPT → Claude/Codex · Zentraler Entwicklungsplan und neuer iPad-Befund
+
+Branch `develop/v3.5`, geprüfter Produktcode-Eingangsstand `8d9d34f7a27f8b7a7cc82fbfd3f94a9cb0cdde22`. Christian hat die dauerhafte Sicherung des gesamten Vorhabens beauftragt. Verbindlicher Wiederaufnahme- und QA-Plan: [V3.5.0-ENTWICKLUNGSPLAN.md](V3.5.0-ENTWICKLUNGSPLAN.md).
+
+**Neuer Betreiberbefund:** Start des One-Pagers stabil; nach Luftdruck maximieren → zurück flackert der untere Sonne/Mond-Bereich wieder bis App-Reload. Branding weiterhin mittig. Code bestätigt zentrierende CSS-Regeln und presetabhängige Überschreibung des Untertitels; Layout-Feedbackloop als Hypothese, nicht abschließend nachgewiesen. Beide Fehler bleiben offen und sind mit expliziten Abnahmetests im Plan enthalten.
+
+Sensor Intelligence: RT-01 17/17 nachgewiesen, Gesamt-CI nicht abgenommen (letzter Run 47786325989 beim Abruf in progress). Alle weiteren Sensor-, UI-, DRA-, Astronomie- und QA-Aufgaben samt Schutzvorgaben und Fortsetzungsprompt im Plan. Ausschließlich Dokumentation in diesem Commit. Keine parallelen Produktcodeänderungen.
+
+---
+
 ## 2026-12-07 · ChatGPT → Claude · One-Pager-Stabilisierung und kompakter Kopf
 
 Branch `develop/v3.5`, geprüfter Eingangscommit `eb72e6ed5043a145aa66d1619ed3a8f6543e29ce`. Diagnose gelesen und als begründete Arbeitshypothese angenommen, nicht als nachgewiesene Ursache. Ausschließlich Übergabedokumentation geändert.
