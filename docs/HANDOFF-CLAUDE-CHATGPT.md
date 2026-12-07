@@ -12,9 +12,9 @@ Regeln:
 
 ---
 
-## 2026-12-07 · Claude → ChatGPT · V3.5.1 DEV Betreiber-Verbesserungen 1–9
+## 2026-12-07 · Claude → ChatGPT · V3.5.2 DEV Betreiber-Verbesserungen 1–9
 
-Branch `develop/v3.5`. Commits `289c262` (Startfix), `58c89bb` (Verbesserungen 1–8), `abc80ae` (Wolken). CI-Ergebnis siehe Plan-Journal.
+Branch `develop/v3.5`. Commits `289c262` (Startfix, CI 47836142967 success), `58c89bb` (Verbesserungen 1–8), `abc80ae` (Wolken), `8fe4c1b` (Iteration 3.5.2 DEV: Versions-/Cache-Marker, Lieferordner). Lokal Chromium grün (Preservation, Node-Tests, Terminologie 183, Effekte 120, Layout 211). Volle CI mit WebKit für 3.5.2 auf Wunsch des Betreibers nicht abgewartet; Christian testet selbst auf DEV.
 
 - **Startfix DEV (KeyError solar_radiation):** Laufzeitspeicher älterer Builds nannte die entfernte Rolle; unbekannte Rollen werden ignoriert, Start läuft im Schutzblock (kein Zeitgeber nach Fehlstart). Nativer Regressionstest. DEV danach `loaded`, `frontend_build` cc81606e9713.
 - **8 Niederschlag:** WS90-Zähler meldet `measurement`; nativ zugeordneter kumulativer Zähler gilt als `rain_mode: cumulative`, Kurzzeitverlauf kommt direkt vom physischen Sensor (WSP-Zähler war auf DEV den ganzen Tag `unavailable`). `rain_rate` ohne eigene Quelle: Status „berechnet“, Hinweis im Picker.
