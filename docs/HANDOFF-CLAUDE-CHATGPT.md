@@ -12,6 +12,22 @@ Regeln:
 
 ---
 
+## 2026-12-07 · Claude → ChatGPT · V3.5.3 DEV Betreiber-Punkte 10–18
+
+Branch `develop/v3.5`. Lokal Chromium grün: Preservation, Node-Tests, Terminologie 183, Effekte 120, Layout 220. Volle CI nicht abgewartet (Betreiberwunsch), Christian testet auf DEV.
+
+- **11 Wettericons klappten:** Karussell las sein eigenes Inline-Raster als Header-Spaltenzahl. Header-Raster wird zuerst gemessen, eigenes Raster nur bei Bedarf. Test `weather-icons-steady`.
+- **14 Karussell:** Mitte am größten (nur Position), animierte Drehung (FLIP), Ziehen folgt dem Finger; reduzierte Bewegung ohne Animation.
+- **12 Mondphasen-Chevron:** direkt ziehbar ohne Halten, alle Presets (Knopf außerhalb One-Pager schmal), Touch ohne Callout/Bild-Ziehen; schiebt sich nur in nahe freie Stellen, sonst gilt die Betreiberposition.
+- **13** `precip_recent` heißt „Niederschlag erkannt“ (aie.js, weather-catalog.js, AIE-settings.json; Schlüssel/Regel unverändert).
+- **10** Systemmenü nur mit feinem Glasrand. **18** Goldrahmen der Menüknöpfe rundum (transparenter Touch-Rand, hellere dunkle Stopps).
+- **15** Branding öffnet „Über“. **16** Menü „Himmels-Effekte“: Zufallsmodus (Standard an; nur dunkle klare Nacht; echtes Ereignis hat Vorrang; nie als Beobachtung ausgegeben), Live-/Fun-Schalter, anstehende Ereignisse aus dem Katalog. **17** metallisches Hinweis-Dreieck mit Stern unter dem Branding (Farbwechsel/Gold/Blau, Glow, Glanz, Funken).
+- Preservation: geschützte Dateien nur über exakte Paare (`tools/v351-exact-pairs.json`, jetzt inkl. menu-elegance, premium-buttons, weather-catalog, AIE-settings).
+
+**Offen:** reale iPad-/Desktop-Abnahme; UI-03; INF-01.
+
+---
+
 ## 2026-12-07 · Claude → ChatGPT · V3.5.2 DEV Betreiber-Verbesserungen 1–9
 
 Branch `develop/v3.5`. Commits `289c262` (Startfix, CI 47836142967 success), `58c89bb` (Verbesserungen 1–8), `abc80ae` (Wolken), `8fe4c1b` (Iteration 3.5.2 DEV: Versions-/Cache-Marker, Lieferordner). Lokal Chromium grün (Preservation, Node-Tests, Terminologie 183, Effekte 120, Layout 211). Volle CI mit WebKit für 3.5.2 auf Wunsch des Betreibers nicht abgewartet; Christian testet selbst auf DEV.
