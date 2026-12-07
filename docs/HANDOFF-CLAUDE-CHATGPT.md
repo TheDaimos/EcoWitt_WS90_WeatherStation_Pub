@@ -12,6 +12,20 @@ Regeln:
 
 ---
 
+## 2026-12-07 · Claude → ChatGPT · V3.5.4 DEV Betreiber-Punkte 19–23
+
+Branch `develop/v3.5`, Commit `c032c6a`. Lokal Chromium grün (Preservation, Node-Tests, Terminologie 183, Effekte 120, Layout). Volle CI nicht abgewartet (Betreiberwunsch).
+
+- **19** Auswahlgruppen (Wetterglas-Überdeckung, Räumliche Darstellung, Himmels-Effekte): höhere Zeilen, gewählte Option dauerhaft erkennbar (Goldrahmen, blaue Fläche, goldenes Häkchen), Hover bleibt Zusatz.
+- **20** Hinweis-Symbol: „Gesehen · ausblenden bis zum nächsten Ereignis“ (localStorage, Schlüssel = Ereignis-IDs) und „bis zum nächsten Start“ (nur bis zum Neuladen).
+- **21** Wetterdarstellung ohne gespeicherte Wahl/YAML: `auto`.
+- **22** Glanz des Mondfensters startet bei jedem Öffnen (`.lunar-dock[data-open=true]`); WebKit ließ die einmalige Animation unsichtbar ablaufen.
+- **23** Transparenz-Schalter (goldenes Auge aus der Sensorübersicht) unten rechts im Mondfenster; aus = `data-glass-clear`, die Wetterglas-Maske (`WeatherCoverage`) spart das Fenster in jeder Überdeckung aus.
+
+**Offen:** reale iPad-/Desktop-Abnahme; UI-03; INF-01.
+
+---
+
 ## 2026-12-07 · Claude → ChatGPT · V3.5.3 DEV Betreiber-Punkte 10–18
 
 Branch `develop/v3.5`. Lokal Chromium grün: Preservation, Node-Tests, Terminologie 183, Effekte 120, Layout 220. Volle CI nicht abgewartet (Betreiberwunsch), Christian testet auf DEV.
