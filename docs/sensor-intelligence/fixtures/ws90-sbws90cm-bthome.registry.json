@@ -1,0 +1,660 @@
+{
+ "_meta": {
+  "schema": "wsp-sensor-fixture/1",
+  "source": "Reale HA-Registrierung (Entity- und Device-Registry + Zustände) einer Ecowitt WS90 Shelly-Edition, ausgelesen am 07.12.2026 über HA-MCP (nur lesend).",
+  "anonymized": [
+   "MAC/Unique-ID-Präfix",
+   "Device-ID",
+   "Config-Entry-ID",
+   "Gerätename-Suffix (MAC-Ende)",
+   "Entity-IDs",
+   "Bereich"
+  ],
+  "preserved_unchanged": [
+   "original_name (HA-Sprache Deutsch)",
+   "translation_key",
+   "unique_id-Endung",
+   "device_class",
+   "unit",
+   "state_class",
+   "entity_category",
+   "disabled_by",
+   "Messwerte zum Zeitpunkt"
+  ],
+  "note": "Die Entity-ID der Signalstärke trägt in der Realität keinen Bereichszusatz (HA hat sie vor der Bereichszuweisung angelegt); hier nachgebildet, weil Profile nicht auf Entity-IDs angewiesen sein dürfen."
+ },
+ "device": {
+  "id": "00000000000000000000000000ws9001",
+  "name": "SBWS-90CM 0E01",
+  "name_by_user": null,
+  "manufacturer": null,
+  "model": "BTHome sensor",
+  "model_id": null,
+  "integration": "bthome",
+  "connections": [
+   [
+    "bluetooth",
+    "AA:BB:CC:DD:0E:01"
+   ]
+  ],
+  "identifiers": [
+   [
+    "bluetooth",
+    "AA:BB:CC:DD:0E:01"
+   ]
+  ],
+  "area": "outdoor_garden"
+ },
+ "entities": [
+  {
+   "entity_id": "sensor.wsp_test_ws90_paket_id",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-packet_id",
+   "original_name": "Paket-ID",
+   "name": null,
+   "translation_key": "packet_id",
+   "original_device_class": null,
+   "device_class": null,
+   "entity_category": "diagnostic",
+   "disabled_by": "integration",
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": null
+  },
+  {
+   "entity_id": "sensor.sbws_90cm_0e01_signalstarke",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-signal_strength",
+   "original_name": "Signalstärke",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "signal_strength",
+   "device_class": null,
+   "entity_category": "diagnostic",
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "-86",
+    "attributes": {
+     "unit_of_measurement": "dBm",
+     "device_class": "signal_strength",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Signalstärke"
+    }
+   }
+  },
+  {
+   "entity_id": "binary_sensor.wsp_test_ws90_feuchte",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-moisture",
+   "original_name": "Feuchte",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "moisture",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {},
+   "state": {
+    "state": "on",
+    "attributes": {
+     "device_class": "moisture",
+     "friendly_name": "SBWS-90CM 0E01 Feuchte"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_beleuchtungsstarke",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-illuminance",
+   "original_name": "Beleuchtungsstärke",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "illuminance",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "540.0",
+    "attributes": {
+     "unit_of_measurement": "lx",
+     "device_class": "illuminance",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Beleuchtungsstärke"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_geschwindigkeit",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-speed_1",
+   "original_name": "Geschwindigkeit",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "speed",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "0.0",
+    "attributes": {
+     "unit_of_measurement": "m/s",
+     "device_class": "speed",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Geschwindigkeit"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_geschwindigkeit_2",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-speed_2",
+   "original_name": "Geschwindigkeit",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "speed",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "0.0",
+    "attributes": {
+     "unit_of_measurement": "m/s",
+     "device_class": "speed",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Geschwindigkeit"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_uv_index",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-uv_index",
+   "original_name": "UV-Index",
+   "name": null,
+   "translation_key": "uv_index",
+   "original_device_class": null,
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "0.0",
+    "attributes": {
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 UV-Index"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_richtung",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-direction",
+   "original_name": "Richtung",
+   "name": null,
+   "translation_key": "direction",
+   "original_device_class": null,
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "230.0",
+    "attributes": {
+     "unit_of_measurement": "°",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Richtung"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_batterie",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-battery",
+   "original_name": "Batterie",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "battery",
+   "device_class": null,
+   "entity_category": "diagnostic",
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "100",
+    "attributes": {
+     "unit_of_measurement": "%",
+     "device_class": "battery",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Batterie"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_druck",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-pressure",
+   "original_name": "Druck",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "pressure",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "1034.1",
+    "attributes": {
+     "unit_of_measurement": "mbar",
+     "device_class": "pressure",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Druck"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_taupunkt",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-dew_point",
+   "original_name": "Taupunkt",
+   "name": null,
+   "translation_key": "dew_point",
+   "original_device_class": "temperature",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "-0.69",
+    "attributes": {
+     "unit_of_measurement": "°C",
+     "device_class": "temperature",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Taupunkt"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_spannung",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-voltage",
+   "original_name": "Spannung",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "voltage",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "4.4",
+    "attributes": {
+     "unit_of_measurement": "V",
+     "device_class": "voltage",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Spannung"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_luftfeuchtigkeit",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-humidity",
+   "original_name": "Luftfeuchtigkeit",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "humidity",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "93",
+    "attributes": {
+     "unit_of_measurement": "%",
+     "device_class": "humidity",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Luftfeuchtigkeit"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_temperatur",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-temperature",
+   "original_name": "Temperatur",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "temperature",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "0.3",
+    "attributes": {
+     "unit_of_measurement": "°C",
+     "device_class": "temperature",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Temperatur"
+    }
+   }
+  },
+  {
+   "entity_id": "sensor.wsp_test_ws90_niederschlagsmenge",
+   "platform": "bthome",
+   "device_id": "00000000000000000000000000ws9001",
+   "config_entry_id": "CE_BTHOME_0001",
+   "unique_id": "AA:BB:CC:DD:0E:01-precipitation",
+   "original_name": "Niederschlagsmenge",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "precipitation",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "2.0",
+    "attributes": {
+     "unit_of_measurement": "mm",
+     "device_class": "precipitation",
+     "state_class": "measurement",
+     "friendly_name": "SBWS-90CM 0E01 Niederschlagsmenge"
+    }
+   }
+  }
+ ],
+ "other_entities": [
+  {
+   "entity_id": "sensor.wetterstation_regenzaehler",
+   "platform": "template",
+   "device_id": null,
+   "config_entry_id": null,
+   "unique_id": "weather_station_premium_rain_total",
+   "original_name": "Wetterstation Regenzaehler",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "precipitation",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "total_increasing"
+   },
+   "state": {
+    "state": "2.0",
+    "attributes": {
+     "unit_of_measurement": "mm",
+     "device_class": "precipitation",
+     "state_class": "total_increasing",
+     "friendly_name": "Wetterstation Regenzaehler"
+    }
+   },
+   "_role_in_fixture": "Eigenes Ergebnis von WSP (Statistik-Regenzähler) – nie als Eingang (Kreisbezug)"
+  },
+  {
+   "entity_id": "sensor.wetterstation_niederschlagsintensitaet",
+   "platform": "template",
+   "device_id": null,
+   "config_entry_id": null,
+   "unique_id": "wsp_aie_rainrate",
+   "original_name": "Wetterstation Niederschlagsintensitaet",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": null,
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "0.0",
+    "attributes": {
+     "unit_of_measurement": "mm/h",
+     "state_class": "measurement",
+     "friendly_name": "Wetterstation Niederschlagsintensitaet"
+    }
+   },
+   "_role_in_fixture": "Eigenes Ergebnis von WSP (Regenintensität) – nie als Eingang"
+  },
+  {
+   "entity_id": "sensor.wsp_test_weatherservice_windboen",
+   "platform": "tomorrowio",
+   "device_id": "00000000000000000000000000svc001",
+   "config_entry_id": null,
+   "unique_id": "svc-gust",
+   "original_name": "Wetterdienst Windböen",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "wind_speed",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "3.7",
+    "attributes": {
+     "unit_of_measurement": "km/h",
+     "device_class": "wind_speed",
+     "state_class": "measurement",
+     "friendly_name": "Wetterdienst Windböen"
+    }
+   },
+   "_role_in_fixture": "Externer Wetterdienst – nie automatisch für die Station"
+  },
+  {
+   "entity_id": "sensor.wsp_test_flight_wind_direction",
+   "platform": "flightradar24",
+   "device_id": "00000000000000000000000000svc002",
+   "config_entry_id": null,
+   "unique_id": "svc-wdir",
+   "original_name": "Airport wind direction",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": null,
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "unavailable",
+    "attributes": {
+     "unit_of_measurement": "°",
+     "state_class": "measurement",
+     "friendly_name": "Airport wind direction"
+    }
+   },
+   "_role_in_fixture": "Flughafen-Wind – nie automatisch"
+  },
+  {
+   "entity_id": "sensor.wsp_test_esp32_regensensor",
+   "platform": "esphome",
+   "device_id": "00000000000000000000000000esp001",
+   "config_entry_id": null,
+   "unique_id": "esp-rain-pct",
+   "original_name": "ESP32 Regensensor",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": null,
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {},
+   "state": {
+    "state": "unavailable",
+    "attributes": {
+     "unit_of_measurement": "%",
+     "friendly_name": "ESP32 Regensensor"
+    }
+   },
+   "_role_in_fixture": "Fremdes Regensignal in % – keine Niederschlagsmenge"
+  },
+  {
+   "entity_id": "sensor.wsp_test_esp32_regensensor_v",
+   "platform": "esphome",
+   "device_id": "00000000000000000000000000esp002",
+   "config_entry_id": null,
+   "unique_id": "esp-rain-v",
+   "original_name": "ESP32 regensensor",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "voltage",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "unavailable",
+    "attributes": {
+     "unit_of_measurement": "V",
+     "device_class": "voltage",
+     "state_class": "measurement",
+     "friendly_name": "ESP32 regensensor"
+    }
+   },
+   "_role_in_fixture": "Spannung eines fremden Geräts – kein Kondensator der Station"
+  },
+  {
+   "entity_id": "sensor.wsp_test_fritzbox_download_geschwindigkeit",
+   "platform": "fritz",
+   "device_id": "00000000000000000000000000net001",
+   "config_entry_id": null,
+   "unique_id": "net-dl",
+   "original_name": "FRITZ!Box Download-Geschwindigkeit",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "data_rate",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "13399.8",
+    "attributes": {
+     "unit_of_measurement": "kbit/s",
+     "device_class": "data_rate",
+     "state_class": "measurement",
+     "friendly_name": "FRITZ!Box Download-Geschwindigkeit"
+    }
+   },
+   "_role_in_fixture": "Enthält \"geschwindigkeit\"/\"wind\" als Teilzeichenkette – kein Wind"
+  },
+  {
+   "entity_id": "sensor.wsp_test_aurora_solar_wind_speed",
+   "platform": "aurora",
+   "device_id": "00000000000000000000000000svc003",
+   "config_entry_id": null,
+   "unique_id": "aurora-sw",
+   "original_name": "Solar wind speed",
+   "name": null,
+   "translation_key": null,
+   "original_device_class": "speed",
+   "device_class": null,
+   "entity_category": null,
+   "disabled_by": null,
+   "hidden_by": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "state": {
+    "state": "565.8",
+    "attributes": {
+     "unit_of_measurement": "km/s",
+     "device_class": "speed",
+     "state_class": "measurement",
+     "friendly_name": "Solar wind speed"
+    }
+   },
+   "_role_in_fixture": "Sonnenwind – kein Bodenwind (Einheit km/s)"
+  }
+ ]
+}

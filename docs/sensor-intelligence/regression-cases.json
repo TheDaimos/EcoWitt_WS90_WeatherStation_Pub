@@ -1,0 +1,1257 @@
+{
+ "_meta": {
+  "schema": "wsp-sensor-regression/1",
+  "author": "Claude (Vorbereitung für ChatGPT, 07.12.2026)",
+  "alias": "ws90:<suffix> = Entität des Fixture-Geräts mit dieser Unique-ID-Endung",
+  "origins": [
+   "auto",
+   "manual",
+   "calculated",
+   "disabled",
+   "unassigned",
+   "legacy_unknown"
+  ],
+  "methods": [
+   "profile",
+   "metadata",
+   "manual",
+   "history_plausibility",
+   "derived_from_rain",
+   "wsp_statistic_counter_from_rain",
+   "not_provided_by_profile"
+  ],
+  "note": "Erwartungen beschreiben Verhalten, nicht Implementierung. same_as übernimmt alle Rollen-Erwartungen des genannten Falls. history_plausibility erzeugt nur Vorschläge oder Warnungen, nie eine automatische Zuordnung.",
+  "redetect_policy": "Erneute Erkennung ändert nur auto und unassigned; manual, legacy_unknown und disabled nie ungefragt, stattdessen begründeter Korrekturvorschlag.",
+  "decisions_applied": "ChatGPT-Konzeptfreigabe 07.12.2026"
+ },
+ "fixtures": {
+  "registry": "fixtures/ws90-sbws90cm-bthome.registry.json",
+  "history": "fixtures/ws90-sbws90cm-bthome.history.json",
+  "profile_draft": "device_profiles.ws90.draft.json"
+ },
+ "cases": [
+  {
+   "id": "RT-01",
+   "title": "Referenzprofil, Gerät gewählt",
+   "fixture": "registry",
+   "mutations": [],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "profile": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+    "roles": {
+     "temperature": {
+      "source": "ws90:temperature",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "humidity": {
+      "source": "ws90:humidity",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "dew_point": {
+      "source": "ws90:dew_point",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_speed": {
+      "source": "ws90:speed_1",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_gust": {
+      "source": "ws90:speed_2",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_direction": {
+      "source": "ws90:direction",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain": {
+      "source": "ws90:precipitation",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+      "semantics": "cumulative_counter"
+     },
+     "rain_detected": {
+      "source": "ws90:moisture",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "pressure": {
+      "source": "ws90:pressure",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "illuminance": {
+      "source": "ws90:illuminance",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "uv_index": {
+      "source": "ws90:uv_index",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "battery": {
+      "source": "ws90:battery",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "voltage": {
+      "source": "ws90:voltage",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "signal_strength": {
+      "source": "ws90:signal_strength",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain_rate": {
+      "source": null,
+      "origin": "calculated",
+      "method": "derived_from_rain"
+     },
+     "rain_total": {
+      "source": null,
+      "origin": "calculated",
+      "method": "wsp_statistic_counter_from_rain",
+      "never_input": true
+     },
+     "solar_radiation": {
+      "source": null,
+      "origin": "unassigned",
+      "method": "not_provided_by_profile"
+     }
+    },
+    "ignored": [
+     "ws90:packet_id"
+    ]
+   }
+  },
+  {
+   "id": "RT-02",
+   "title": "Englische HA-Sprache",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "rename_original_names",
+     "lang": "en",
+     "map": {
+      "Geschwindigkeit": "Speed",
+      "Richtung": "Direction",
+      "Niederschlagsmenge": "Precipitation",
+      "Spannung": "Voltage",
+      "Signalstärke": "Signal strength",
+      "Feuchte": "Moisture",
+      "Druck": "Pressure",
+      "Taupunkt": "Dew point",
+      "Temperatur": "Temperature",
+      "Luftfeuchtigkeit": "Humidity",
+      "Beleuchtungsstärke": "Illuminance",
+      "Batterie": "Battery"
+     }
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "same_as": "RT-01"
+   }
+  },
+  {
+   "id": "RT-03",
+   "title": "Gerät, Entitäten und Anzeigenamen vom Nutzer umbenannt",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_device",
+     "name_by_user": "Wetterstation Garten"
+    },
+    {
+     "op": "rename_entity_ids",
+     "pattern": "sensor.ws_garten_{n}"
+    },
+    {
+     "op": "set_entity_name",
+     "all": "Benutzername {n}"
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "same_as": "RT-01",
+    "note": "Profil hängt an Originalname + Unique-ID-Endungen, nicht an Entity-IDs oder Nutzernamen"
+   }
+  },
+  {
+   "id": "RT-04",
+   "title": "Fingerabdruck vollständig, Originalname passt nicht",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_device",
+     "name": "BTHome 0E01"
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "profile": null,
+    "reason": "identification_incomplete",
+    "roles": {
+     "wind_speed": {
+      "origin": "unassigned",
+      "suggestion": {
+       "source": "ws90:speed_1",
+       "method": "history_plausibility",
+       "needs_confirmation": true
+      }
+     },
+     "wind_gust": {
+      "origin": "unassigned",
+      "suggestion": {
+       "source": "ws90:speed_2",
+       "method": "history_plausibility",
+       "needs_confirmation": true
+      }
+     },
+     "wind_direction": {
+      "source": "ws90:direction",
+      "origin": "auto",
+      "method": "metadata",
+      "basis": "translation_key=direction + Einheit ° auf Wettergerät"
+     },
+     "rain": {
+      "origin": "unassigned",
+      "suggestion": {
+       "source": "ws90:precipitation",
+       "method": "history_plausibility",
+       "needs_confirmation": true,
+       "reason": "measurement-Markierung, Monotonie in Historie belegt"
+      }
+     },
+     "temperature": {
+      "source": "ws90:temperature",
+      "origin": "auto",
+      "method": "metadata"
+     },
+     "voltage": {
+      "source": "ws90:voltage",
+      "origin": "unassigned",
+      "suggestion": {
+       "source": "ws90:voltage",
+       "method": "metadata",
+       "needs_confirmation": true,
+       "reason": "Spannung ohne Profil nicht eindeutig Kondensator"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-05",
+   "title": "Fingerabdruck unvollständig (Richtung fehlt in Registry)",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "remove_entity",
+     "suffix": "direction"
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "profile": null,
+    "reason": "fingerprint_incomplete",
+    "roles": {
+     "wind_direction": {
+      "origin": "unassigned"
+     },
+     "wind_speed": {
+      "origin": "unassigned"
+     },
+     "wind_gust": {
+      "origin": "unassigned"
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-06",
+   "title": "Entität in HA deaktiviert",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_entity",
+     "suffix": "direction",
+     "disabled_by": "user"
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "profile": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+    "roles": {
+     "temperature": {
+      "source": "ws90:temperature",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "humidity": {
+      "source": "ws90:humidity",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "dew_point": {
+      "source": "ws90:dew_point",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_speed": {
+      "source": "ws90:speed_1",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_gust": {
+      "source": "ws90:speed_2",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_direction": {
+      "source": null,
+      "origin": "unassigned",
+      "hint": "disabled_in_ha",
+      "candidate_visible": true,
+      "auto_enable": false
+     },
+     "rain": {
+      "source": "ws90:precipitation",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+      "semantics": "cumulative_counter"
+     },
+     "rain_detected": {
+      "source": "ws90:moisture",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "pressure": {
+      "source": "ws90:pressure",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "illuminance": {
+      "source": "ws90:illuminance",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "uv_index": {
+      "source": "ws90:uv_index",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "battery": {
+      "source": "ws90:battery",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "voltage": {
+      "source": "ws90:voltage",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "signal_strength": {
+      "source": "ws90:signal_strength",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain_rate": {
+      "source": null,
+      "origin": "calculated",
+      "method": "derived_from_rain"
+     },
+     "rain_total": {
+      "source": null,
+      "origin": "calculated",
+      "method": "wsp_statistic_counter_from_rain",
+      "never_input": true
+     },
+     "solar_radiation": {
+      "source": null,
+      "origin": "unassigned",
+      "method": "not_provided_by_profile"
+     }
+    },
+    "fingerprint_counts_disabled": true
+   }
+  },
+  {
+   "id": "RT-07",
+   "title": "Bestehende manuelle Zuordnung bleibt",
+   "fixture": "registry",
+   "config": {
+    "sources": {
+     "wind_speed": {
+      "entity": "sensor.wsp_test_weatherservice_windboen",
+      "mode": "entity",
+      "origin": "manual"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "roles": {
+     "temperature": {
+      "source": "ws90:temperature",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "humidity": {
+      "source": "ws90:humidity",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "dew_point": {
+      "source": "ws90:dew_point",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_speed": {
+      "source": "sensor.wsp_test_weatherservice_windboen",
+      "origin": "manual",
+      "method": "manual",
+      "hint": "profile_differs:ws90:speed_1",
+      "correction_proposal": null
+     },
+     "wind_gust": {
+      "source": "ws90:speed_2",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_direction": {
+      "source": "ws90:direction",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain": {
+      "source": "ws90:precipitation",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+      "semantics": "cumulative_counter"
+     },
+     "rain_detected": {
+      "source": "ws90:moisture",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "pressure": {
+      "source": "ws90:pressure",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "illuminance": {
+      "source": "ws90:illuminance",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "uv_index": {
+      "source": "ws90:uv_index",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "battery": {
+      "source": "ws90:battery",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "voltage": {
+      "source": "ws90:voltage",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "signal_strength": {
+      "source": "ws90:signal_strength",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain_rate": {
+      "source": null,
+      "origin": "calculated",
+      "method": "derived_from_rain"
+     },
+     "rain_total": {
+      "source": null,
+      "origin": "calculated",
+      "method": "wsp_statistic_counter_from_rain",
+      "never_input": true
+     },
+     "solar_radiation": {
+      "source": null,
+      "origin": "unassigned",
+      "method": "not_provided_by_profile"
+     }
+    },
+    "note": "Fachlich zulässige manuelle Fremdquelle: Hinweis auf Profilabweichung, kein Korrekturvorschlag als Fehler"
+   }
+  },
+  {
+   "id": "RT-08",
+   "title": "Altzuordnung unbekannter Herkunft (Schema ohne origin)",
+   "fixture": "registry",
+   "config": {
+    "legacy_schema": true,
+    "sources": {
+     "wind_gust": {
+      "entity": "ws90:speed_1",
+      "mode": "entity"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "migration": {
+     "wind_gust": {
+      "origin": "legacy_unknown"
+     }
+    },
+    "roles": {
+     "temperature": {
+      "source": "ws90:temperature",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "humidity": {
+      "source": "ws90:humidity",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "dew_point": {
+      "source": "ws90:dew_point",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_speed": {
+      "source": "ws90:speed_1",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_gust": {
+      "source": "ws90:speed_1",
+      "origin": "legacy_unknown",
+      "overwritten": false,
+      "hint": "profile_recommends:ws90:speed_2",
+      "correction_proposal": {
+       "source": "ws90:speed_2",
+       "reason": "Profil: speed_1 = Windgeschwindigkeit, speed_2 = Böe",
+       "requires_confirmation": true
+      }
+     },
+     "wind_direction": {
+      "source": "ws90:direction",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain": {
+      "source": "ws90:precipitation",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+      "semantics": "cumulative_counter"
+     },
+     "rain_detected": {
+      "source": "ws90:moisture",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "pressure": {
+      "source": "ws90:pressure",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "illuminance": {
+      "source": "ws90:illuminance",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "uv_index": {
+      "source": "ws90:uv_index",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "battery": {
+      "source": "ws90:battery",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "voltage": {
+      "source": "ws90:voltage",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "signal_strength": {
+      "source": "ws90:signal_strength",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain_rate": {
+      "source": null,
+      "origin": "calculated",
+      "method": "derived_from_rain"
+     },
+     "rain_total": {
+      "source": null,
+      "origin": "calculated",
+      "method": "wsp_statistic_counter_from_rain",
+      "never_input": true
+     },
+     "solar_radiation": {
+      "source": null,
+      "origin": "unassigned",
+      "method": "not_provided_by_profile"
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-09",
+   "title": "Erneut erkennen ändert nur auto- und unassigned-Rollen",
+   "fixture": "registry",
+   "config": {
+    "sources": {
+     "wind_gust": {
+      "entity": "ws90:speed_1",
+      "mode": "entity",
+      "origin": "auto",
+      "method": "metadata"
+     },
+     "pressure": {
+      "entity": "ws90:pressure",
+      "mode": "entity",
+      "origin": "manual"
+     },
+     "wind_direction": {
+      "entity": "",
+      "mode": "disabled",
+      "origin": "unassigned"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "roles": {
+     "temperature": {
+      "source": "ws90:temperature",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "humidity": {
+      "source": "ws90:humidity",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "dew_point": {
+      "source": "ws90:dew_point",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_speed": {
+      "source": "ws90:speed_1",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_gust": {
+      "source": "ws90:speed_2",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "wind_direction": {
+      "source": "ws90:direction",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain": {
+      "source": "ws90:precipitation",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+      "semantics": "cumulative_counter"
+     },
+     "rain_detected": {
+      "source": "ws90:moisture",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "pressure": {
+      "source": "ws90:pressure",
+      "origin": "manual",
+      "method": "manual"
+     },
+     "illuminance": {
+      "source": "ws90:illuminance",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "uv_index": {
+      "source": "ws90:uv_index",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "battery": {
+      "source": "ws90:battery",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "voltage": {
+      "source": "ws90:voltage",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "signal_strength": {
+      "source": "ws90:signal_strength",
+      "origin": "auto",
+      "method": "profile",
+      "profile_id": "ecowitt.ws90.shelly_bthome.sbws_90cm"
+     },
+     "rain_rate": {
+      "source": null,
+      "origin": "calculated",
+      "method": "derived_from_rain"
+     },
+     "rain_total": {
+      "source": null,
+      "origin": "calculated",
+      "method": "wsp_statistic_counter_from_rain",
+      "never_input": true
+     },
+     "solar_radiation": {
+      "source": null,
+      "origin": "unassigned",
+      "method": "not_provided_by_profile"
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-09b",
+   "title": "Vom Nutzer deaktivierte Rolle bleibt deaktiviert",
+   "fixture": "registry",
+   "config": {
+    "sources": {
+     "uv_index": {
+      "entity": "",
+      "mode": "disabled",
+      "origin": "disabled"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "roles": {
+     "uv_index": {
+      "source": null,
+      "origin": "disabled",
+      "overwritten": false,
+      "hint": "profile_available:ws90:uv_index"
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-09c",
+   "title": "Fachlich falsche manuelle Zuordnung",
+   "fixture": "registry",
+   "config": {
+    "sources": {
+     "rain": {
+      "entity": "ws90:moisture",
+      "mode": "entity",
+      "origin": "manual"
+     }
+    }
+   },
+   "select": {
+    "device": "ws90",
+    "action": "redetect"
+   },
+   "expect": {
+    "roles": {
+     "rain": {
+      "source": "ws90:moisture",
+      "origin": "manual",
+      "overwritten": false,
+      "correction_proposal": {
+       "source": "ws90:precipitation",
+       "reason": "Feuchtesignal ist keine Niederschlagsmenge",
+       "requires_confirmation": true
+      }
+     }
+    },
+    "note": "Altbestand wird nicht still verändert; Validierung neuer Eingaben bleibt unberührt"
+   }
+  },
+  {
+   "id": "RT-10",
+   "title": "Namensstörer und Fremdquellen",
+   "fixture": "registry",
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "never_auto": [
+     "sensor.wsp_test_fritzbox_download_geschwindigkeit",
+     "sensor.wsp_test_aurora_solar_wind_speed",
+     "sensor.wsp_test_weatherservice_windboen",
+     "sensor.wsp_test_flight_wind_direction"
+    ],
+    "manual_candidates": {
+     "wind_gust": {
+      "includes": [
+       "sensor.wsp_test_weatherservice_windboen"
+      ],
+      "excludes": [
+       "sensor.wsp_test_fritzbox_download_geschwindigkeit",
+       "sensor.wsp_test_aurora_solar_wind_speed"
+      ]
+     },
+     "wind_direction": {
+      "includes": [
+       "sensor.wsp_test_flight_wind_direction"
+      ],
+      "note": "manuell zulässig, nie automatisch"
+     }
+    },
+    "tokenization": {
+     "Download-Geschwindigkeit": {
+      "wind": false
+     },
+     "Geschwindigkeit": {
+      "wind": false
+     },
+     "Windböen": {
+      "wind": true,
+      "gust": true
+     },
+     "wind_direction": {
+      "wind": true
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-11",
+   "title": "Kein Kreisbezug mit eigenen Ergebnissen",
+   "fixture": "registry",
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "never_candidate": [
+     "sensor.wetterstation_regenzaehler",
+     "sensor.wetterstation_niederschlagsintensitaet"
+    ],
+    "by": [
+     "own_unique_id:weather_station_premium_rain_total",
+     "own_unique_id:wsp_aie_rainrate",
+     "own_entity_ids"
+    ],
+    "note": "Auch wenn ein Alt-Template (YAML-Paket) mit gleicher Unique-ID existiert."
+   }
+  },
+  {
+   "id": "RT-12",
+   "title": "Feuchtesignal ≠ Niederschlagsmenge",
+   "fixture": "registry",
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "roles": {
+     "rain": {
+      "source": "ws90:precipitation"
+     },
+     "rain_detected": {
+      "source": "ws90:moisture"
+     }
+    },
+    "never": [
+     {
+      "role": "rain",
+      "source": "ws90:moisture"
+     },
+     {
+      "role": "rain_detected",
+      "source": "ws90:precipitation"
+     },
+     {
+      "role": "rain",
+      "source": "sensor.wsp_test_esp32_regensensor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RT-13",
+   "title": "Manuelle Regenwahl trotz measurement-Markierung",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_device",
+     "name": "BTHome 0E01"
+    }
+   ],
+   "select": {
+    "device": null,
+    "manual": {
+     "rain": "ws90:precipitation"
+    }
+   },
+   "expect": {
+    "manual_candidates": {
+     "rain": {
+      "includes": [
+       "ws90:precipitation"
+      ],
+      "label_hint": "Summenzähler-Semantik bestätigen"
+     }
+    },
+    "accept_manual": true,
+    "roles": {
+     "rain": {
+      "origin": "manual",
+      "semantics": "cumulative_counter_confirmed_by_user"
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-14a",
+   "title": "Zählerneustart",
+   "fixture": "history",
+   "series": "precipitation_counter",
+   "mutations": [
+    {
+     "op": "append",
+     "v": [
+      "0.0",
+      "0.1"
+     ]
+    }
+   ],
+   "expect": {
+    "reset_detected": 1,
+    "rain_rate_min": 0,
+    "wsp_total_monotonic": true,
+    "reset_rule_status": "unconfirmed_proposal"
+   }
+  },
+  {
+   "id": "RT-14b",
+   "title": "Unplausibles Absinken",
+   "fixture": "history",
+   "series": "precipitation_counter",
+   "mutations": [
+    {
+     "op": "append",
+     "v": [
+      "1.5"
+     ]
+    }
+   ],
+   "expect": {
+    "data_error": 1,
+    "window_discarded": true,
+    "rain_rate": null,
+    "reset_rule_status": "unconfirmed_proposal"
+   }
+  },
+  {
+   "id": "RT-15",
+   "title": "Wind-Plausibilität bestätigt Profil",
+   "fixture": "history",
+   "series": "wind_hourly",
+   "expect": {
+    "speed_2_ge_speed_1_mean": "114/114",
+    "speed_2_ge_speed_1_max": "114/114",
+    "profile_plausible": true
+   }
+  },
+  {
+   "id": "RT-15b",
+   "title": "Wind-Historie widerspricht Profil (vertauscht)",
+   "fixture": "history",
+   "series": "wind_hourly",
+   "mutations": [
+    {
+     "op": "swap",
+     "a": "speed_1",
+     "b": "speed_2"
+    }
+   ],
+   "expect": {
+    "roles": {
+     "wind_speed": {
+      "source": "ws90:speed_1",
+      "origin": "auto",
+      "method": "profile",
+      "warning": "plausibility_conflict"
+     }
+    },
+    "note": "Historie ändert keine Profilzuordnung, erzeugt nur Warnung"
+   }
+  },
+  {
+   "id": "RT-16",
+   "title": "Zwei Geschwindigkeiten ohne Profil",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_device",
+     "name": "BTHome 0E01"
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "roles": {
+     "wind_speed": {
+      "origin": "unassigned",
+      "suggestion": {
+       "source": "ws90:speed_1"
+      }
+     },
+     "wind_gust": {
+      "origin": "unassigned",
+      "suggestion": {
+       "source": "ws90:speed_2"
+      }
+     }
+    },
+    "suggestion_basis": "Mittel/Max über ≥ 48 h, Anteil ≥ 95 %"
+   }
+  },
+  {
+   "id": "RT-17",
+   "title": "Nutzer hat Einheit umgestellt (km/h, hPa)",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_unit",
+     "suffix": "speed_1",
+     "unit": "km/h"
+    },
+    {
+     "op": "set_unit",
+     "suffix": "speed_2",
+     "unit": "km/h"
+    },
+    {
+     "op": "set_unit",
+     "suffix": "pressure",
+     "unit": "hPa"
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "same_as": "RT-01"
+   }
+  },
+  {
+   "id": "RT-18",
+   "title": "Werte bei Einrichtung unavailable",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "set_state_all",
+     "state": "unavailable"
+    }
+   ],
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "same_as": "RT-01",
+    "status": "unavailable"
+   }
+  },
+  {
+   "id": "RT-19",
+   "title": "Zwei WS90 im System",
+   "fixture": "registry",
+   "mutations": [
+    {
+     "op": "clone_device",
+     "suffix_mac": "0E02"
+    }
+   ],
+   "select": {
+    "device": null,
+    "action": "autodetect"
+   },
+   "expect": {
+    "auto": false,
+    "reason": "ambiguous_device",
+    "prompt": "Gerät wählen"
+   }
+  },
+  {
+   "id": "RT-20",
+   "title": "Referenzsensor statt Gerät gewählt",
+   "fixture": "registry",
+   "select": {
+    "reference_entity": "ws90:temperature"
+   },
+   "expect": {
+    "resolved_device": "ws90",
+    "same_as": "RT-01"
+   }
+  },
+  {
+   "id": "RT-21",
+   "title": "Entity-ID ohne Bereichszusatz",
+   "fixture": "registry",
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "roles": {
+     "signal_strength": {
+      "source": "ws90:signal_strength"
+     }
+    }
+   }
+  },
+  {
+   "id": "RT-22",
+   "title": "Kondensator vs. Batterie vs. Fremdspannung",
+   "fixture": "registry",
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "roles": {
+     "voltage": {
+      "source": "ws90:voltage"
+     },
+     "battery": {
+      "source": "ws90:battery"
+     }
+    },
+    "never": [
+     {
+      "role": "voltage",
+      "source": "sensor.wsp_test_esp32_regensensor_v"
+     },
+     {
+      "role": "battery",
+      "source": "ws90:voltage"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RT-23",
+   "title": "Originale HA-Entität bleibt unverändert",
+   "fixture": "registry",
+   "select": {
+    "device": "ws90"
+   },
+   "expect": {
+    "ha_entity_unchanged": {
+     "source": "ws90:precipitation",
+     "state_class": "measurement"
+    },
+    "wsp_interpretation": "cumulative_counter",
+    "no_registry_write": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+"""Baseline: heutige discovery.inspect() gegen das anonymisierte WS90-Fixture (RT-01).
+Nur Dokumentation des Ist-Zustands; kein CI-Test, ändert nichts. Aufruf aus dem Repo-Root:
+    python3 docs/sensor-intelligence/tools/baseline_current_discovery.py
+"""
+import json,sys,types,importlib
+from pathlib import Path
+from types import SimpleNamespace as S
+ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parents[1]
+fx=json.loads((HERE/'fixtures/ws90-sbws90cm-bthome.registry.json').read_text(encoding='utf-8'))
+cases=json.loads((HERE/'regression-cases.json').read_text(encoding='utf-8'))
+# Minimal-Stubs für homeassistant.helpers.*
+ha=types.ModuleType('homeassistant');helpers=types.ModuleType('homeassistant.helpers')
+sys.modules.update({'homeassistant':ha,'homeassistant.helpers':helpers})
+ents={};devs={}
+for raw in fx['entities']+fx['other_entities']:
+    ents[raw['entity_id']]=S(entity_id=raw['entity_id'],device_id=raw['device_id'],config_entry_id=raw['config_entry_id'],disabled_by=raw['disabled_by'],name=raw['name'],original_name=raw['original_name'],device_class=raw['device_class'],original_device_class=raw['original_device_class'],unit_of_measurement=(raw['state'] or {}).get('attributes',{}).get('unit_of_measurement'),capabilities=raw['capabilities'],platform=raw['platform'],_state=raw['state'],_uid=raw['unique_id'])
+d=fx['device'];devs[d['id']]=S(id=d['id'],name=d['name'],name_by_user=d['name_by_user'],manufacturer=d['manufacturer'],model=d['model'],area_id=None)
+for e in ents.values():
+    if e.device_id and e.device_id not in devs:devs[e.device_id]=S(id=e.device_id,name=e.device_id[-6:],name_by_user=None,manufacturer=None,model=None,area_id=None)
+er=types.ModuleType('er');er.async_get=lambda h:S(entities=S(values=lambda:list(ents.values())),async_get=lambda i:ents.get(i))
+dr=types.ModuleType('dr');dr.async_get=lambda h:S(devices=list(devs.values()),async_get=lambda i:devs.get(i))
+ar=types.ModuleType('ar');ar.async_get=lambda h:S(async_get_area=lambda i:None)
+helpers.entity_registry=er;helpers.device_registry=dr;helpers.area_registry=ar
+for n,m in [('entity_registry',er),('device_registry',dr),('area_registry',ar)]:sys.modules['homeassistant.helpers.'+n]=m
+pkg=types.ModuleType('wsp');pkg.__path__=[str(ROOT/'custom_components/weather_station_premium')];sys.modules['wsp']=pkg
+D=importlib.import_module('wsp.discovery');M=importlib.import_module('wsp.model')
+states={i:S(state=e._state['state'],attributes=e._state['attributes']) for i,e in ents.items() if e._state}
+hass=S(states=S(get=lambda i:states.get(i)))
+entry=S(entry_id='WSP',options={'configuration':{'sources':{}}})
+out=D.inspect(hass,entry,d['id'])
+alias={e.entity_id:'ws90:'+e._uid.split('-',1)[1] for e in ents.values() if e.device_id==d['id']}
+exp=next(c for c in cases['cases'] if c['id']=='RT-01')['expect']['roles']
+ok=0;rows=[]
+for role,want in exp.items():
+    got=out['suggestions'].get(role,{});src=got.get('source',{});cur=alias.get(src.get('entity'),src.get('entity') or '—')
+    w=want.get('source') or ('(intern: '+want['method']+')')
+    good=(want.get('source') and cur==want['source']) or (not want.get('source') and cur in ('—',''))
+    ok+=bool(good);rows.append(f"| {role} | {w} | {cur} · {got.get('confidence')} | {'✅' if good else '❌'} |")
+print('| Rolle | Erwartet (RT-01) | Heute (inspect) | |\n|---|---|---|---|\n'+'\n'.join(rows))
+print(f'\nRT-01 Rollen erfüllt: {ok}/{len(exp)}')
