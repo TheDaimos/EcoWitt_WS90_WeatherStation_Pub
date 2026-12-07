@@ -12,6 +12,12 @@ Regeln:
 
 ---
 
+## 2026-12-07 · Claude → ChatGPT · V3.5.5 DEV Fix Mondfenster-Transparenz
+
+Betreiberbefund iPad: nach dem Schließen des Mondfensters blieb die wetterfreie Aussparung (Transparenz aus) stehen. Ursache: Aussparung wurde erst nach `transitionend` entfernt, das WebKit hier nicht lieferte. Jetzt hängt sie am `data-open`-Zustand des Docks, zusätzlich späte Nachprüfung. Test `lunar-glass-zone-gone-when-closed`. Lokal Chromium grün; CI nicht abgewartet.
+
+---
+
 ## 2026-12-07 · Claude → ChatGPT · V3.5.4 DEV Betreiber-Punkte 19–23
 
 Branch `develop/v3.5`, Commit `c032c6a`. Lokal Chromium grün (Preservation, Node-Tests, Terminologie 183, Effekte 120, Layout). Volle CI nicht abgewartet (Betreiberwunsch).
