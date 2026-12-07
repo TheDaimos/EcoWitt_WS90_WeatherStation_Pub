@@ -1,3 +1,4 @@
+# V3.5.1 DEV · keine neue YAML-Option. Solarstrahlung (W/m²) entfernt: eine alte Zuordnung entities.solar_radiation wird ignoriert, HA-Entität/Recorder bleiben unangetastet. One-Pager: stabile Bildschirmanpassung, Wettersymbole ab ca. 760 px Kartenbreite in der Titelzeile. Frontend wird je Build unter neuer Adresse geladen (kein veralteter Browser-Cache).
 # V3.5.0 DEV · Beginn der 3.5-Reihe (Wettereffekte), Konfiguration unverändert zu V3.0.17 · offizieller Produktname Weather Station Premium; About und Lizenzinformationen; persönliche Titel/IDs unverändert.
 # V3.0.11 DEV · verständliche Wetterbegriffe; astronomische Richtzeiten, keine neuen Optionen. Bestehende Zuweisungen bleiben unverändert.
 # V3.0.10 DEV: Warnstatus und effektive Sensor-Sichtbarkeit; keine neue YAML-Option.

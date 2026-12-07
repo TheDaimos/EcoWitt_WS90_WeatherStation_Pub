@@ -6,7 +6,10 @@
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
 export const glassWindowCSS=`
-${S}{position:relative;isolation:isolate;overflow:visible;border-radius:22px;border:2px solid transparent;background-clip:padding-box;outline:1px solid rgba(225,236,255,.07);outline-offset:-7px;
+/* Keep the host layout's own positioning (One-Pager docks the window absolutely above the moon toggle);
+   only presets without a positioned window get a containing block for the rim. */
+.overview:not([data-preset=one_pager]) .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass{position:relative}
+${S}{isolation:isolate;overflow:visible;border-radius:22px;border:2px solid transparent;background-clip:padding-box;outline:1px solid rgba(225,236,255,.07);outline-offset:-7px;
  background:linear-gradient(116deg,transparent 16%,rgba(255,255,255,.075) 25%,rgba(255,255,255,.02) 33%,transparent 40%) padding-box,
   linear-gradient(116deg,transparent 53%,rgba(255,255,255,.035) 57%,transparent 62%) padding-box,
   radial-gradient(140% 50% at 50% 0%,rgba(255,255,255,.085),transparent 58%) padding-box,

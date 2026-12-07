@@ -1,4 +1,4 @@
-/* Weather Station Premium · Astronomie-Katalog 2027–2036 (Claude, V3.5.0 DEV)
+/* Weather Station Premium · Astronomie-Katalog 2027–2036 (Claude, V3.5.1 DEV)
    Data only, transcribed from docs/DUE-DATES-FOR-ASTRONOMY-EFFECT.md (ChatGPT, research 2026-12-06).
    Radiant RA/Dec values are rounded approximations of the usual radiant at maximum (IMO working list style),
    added by Claude for the perspective of the meteor animation; they are not a prediction.

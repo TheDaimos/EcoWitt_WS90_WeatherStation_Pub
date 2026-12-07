@@ -1,19 +1,32 @@
 """Native WSP backend, platform lifecycle and the existing shared panel host."""
+import hashlib
 from pathlib import Path
 from homeassistant.components import frontend
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.exceptions import ConfigEntryError
 from .bootstrap import normalize_options,panel_card
-from .const import CARD_LOADER_URL,CONF_SIDEBAR,DOMAIN,NAME,PANEL_ELEMENT,PANEL_PATH,STATIC_PATH,VERSION
+from .const import BUILD_PATH,CARD_LOADER_URL,CONF_SIDEBAR,DOMAIN,NAME,PANEL_ELEMENT,PANEL_PATH,STATIC_PATH,VERSION
 from .migration import capture,conflicts
 from .model import validate
 from .runtime import RuntimeData
 PLATFORMS=['sensor','binary_sensor','number','select','switch']
 
+def build_id(root=Path(__file__).parent):
+    """Short content hash of the shipped frontend (runtime manifest with all file hashes plus both hosts)."""
+    digest=hashlib.sha256()
+    for name in ('www/runtime-manifest.json','www/panel.js','www/card-loader.js'):digest.update((root/name).read_bytes())
+    return digest.hexdigest()[:12]
+
+def frontend_urls(state):
+    base=f"{BUILD_PATH}/{state['build']}"
+    return {'card_loader':f'{base}/card-loader.js','panel':f'{base}/panel.js'}
+
 async def async_setup(hass,config):
     state=hass.data.setdefault(DOMAIN,{})
     if not state.get('static_registered'):
-        await hass.http.async_register_static_paths([StaticPathConfig(STATIC_PATH,str(Path(__file__).parent/'www'),False)])
+        www=str(Path(__file__).parent/'www');state['build']=await hass.async_add_executor_job(build_id)
+        # Legacy path stays for existing manual resources; the loader and panel use the build path.
+        await hass.http.async_register_static_paths([StaticPathConfig(STATIC_PATH,www,False),StaticPathConfig(f"{BUILD_PATH}/{state['build']}",www,False)])
         state['static_registered']=True
     if not state.get('api_registered'):
         from .api import register
@@ -49,11 +62,12 @@ async def async_setup_entry(hass,entry):
         await hass.config_entries.async_forward_entry_setups(entry,PLATFORMS)
         runtime.loaded=True;runtime.refresh()
         if options.get(CONF_SIDEBAR,True):
-            frontend.async_register_built_in_panel(hass,component_name='custom',sidebar_title=NAME,sidebar_icon='mdi:weather-partly-cloudy',frontend_url_path=PANEL_PATH,config={'card_config':panel_card(options),'integration_version':VERSION,'_panel_custom':{'name':PANEL_ELEMENT,'embed_iframe':False,'trust_external':False,'handle_safe_area':False,'module_url':f'{STATIC_PATH}/panel.js?v={VERSION}'}},require_admin=False)
+            frontend.async_register_built_in_panel(hass,component_name='custom',sidebar_title=NAME,sidebar_icon='mdi:weather-partly-cloudy',frontend_url_path=PANEL_PATH,config={'card_config':panel_card(options),'integration_version':VERSION,'_panel_custom':{'name':PANEL_ELEMENT,'embed_iframe':False,'trust_external':False,'handle_safe_area':False,'module_url':frontend_urls(state)['panel']},'build':state.get('build')},require_admin=False)
             runtime.owns_panel=True;state['panel_entry']=entry.entry_id
         # Native card is available independently of the optional sidebar.
         if not state.get('card_loader_registered'):
-            frontend.add_extra_js_url(hass,CARD_LOADER_URL)
+            state['card_loader_url']=frontend_urls(state)['card_loader'] if state.get('build') else CARD_LOADER_URL
+            frontend.add_extra_js_url(hass,state['card_loader_url'])
             state['card_loader_registered']=True
     except Exception:
         await runtime.stop();raise
@@ -65,7 +79,7 @@ async def async_unload_entry(hass,entry):
     await runtime.stop()
     state=hass.data.get(DOMAIN,{})
     if state.pop('card_loader_registered',False):
-        frontend.remove_extra_js_url(hass,CARD_LOADER_URL)
+        frontend.remove_extra_js_url(hass,state.get('card_loader_url',CARD_LOADER_URL))
     if runtime.owns_panel and hass.data.get(DOMAIN,{}).get('panel_entry')==entry.entry_id:
         if frontend.async_panel_exists(hass,PANEL_PATH):frontend.async_remove_panel(hass,PANEL_PATH,warn_if_unknown=False)
         hass.data[DOMAIN].pop('panel_entry',None);runtime.owns_panel=False

@@ -83,8 +83,6 @@
           "illuminance_mode": "Beleuchtungsstärke · Quellenmodus",
           "uv_index": "UV-Index · externe Quelle",
           "uv_index_mode": "UV-Index · Quellenmodus",
-          "solar_radiation": "Solarstrahlung · externe Quelle",
-          "solar_radiation_mode": "Solarstrahlung · Quellenmodus",
           "battery": "Batterie · externe Quelle",
           "battery_mode": "Batterie · Quellenmodus",
           "voltage": "Kondensator · externe Quelle",

@@ -1,3 +1,12 @@
+# V3.5.1 DEV · Stabilisierung One-Pager, Kopf, Cache
+
+- Cache-Invalidierung je Build: Integration liefert Panel, Karten-Loader und alle Module unter `/weather_station_premium_build/<inhaltshash>/` aus. Jede geänderte Runtime bekommt neue Modul-Adressen; veraltete Browser-/WebView-Caches (iPad-App) können keinen alten Stand mehr anzeigen, auch nicht innerhalb derselben Versionsnummer. Alter Pfad `/weather_station_premium/` bleibt für manuelle Ressourcen erhalten. Diagnose zeigt `frontend_build` (installierter Stand eindeutig prüfbar).
+- Solarstrahlung vollständig entfernt: zusätzlich Options-Flow-Beschriftungen (strings/translations). Gespeicherte Altzuordnung wird beim Start von der nativen Integration verworfen; HA-Entität und Recorder unangetastet.
+- One-Pager-Flackern (auch nach Rückkehr aus maximierten Instrumenten, Desktop/iPad): verfügbare Höhe jetzt scroll- und inhaltsunabhängig (Kartenversatz im Scrollcontainer, Container nur wenn er wirklich scrollt bzw. das Fenster füllt), Hysterese 12 px für alle höhenabhängigen Dichtestufen, Geometrie-Schlüssel nur aus äußeren Größen, Pendelsperre greift dadurch zuverlässig; Rückkehr ohne Zwischenblitz des natürlichen Layouts; Sensor-Updates prüfen den Fit (Kartenverschiebung ohne Größenänderung).
+- Astronomie: Mondphasen-Schalter wieder mittig zwischen Mondaufgang/-untergang, keine Überlagerung der Ereignisse mehr. Ursache war Claudes Glasfenster (V3.5.0), das die One-Pager-Andockung des Mondfensters mit `position:relative` überschrieb.
+- Kopf: Brandingblock links, Inhalt zentriert (unverändert); Wettersymbole in der Titelzeile jetzt ab 760 px Kartenbreite (iPad hochkant, Sections); Branding verschwand bei 600–720 px Kartenbreite (Breite 0) – behoben.
+- Tests: neuer Layout-Regressionstest `tools/test-v351-layout.py` (Chromium und WebKit in der CI): Rückkehr aus fünf Instrumenten bei sechs Größen und drei Container-Arten, Scrollen, Astronomie-Überlappung, Mondfenster-Andockung, Branding und Titelzeile von 360 bis 1920 px.
+
 # V3.5.0 DEV · Beginn der 3.5-Reihe
 
 - Versionssprung von V3.0.17 auf V3.5.0. Die 3.0-Reihe ist abgeschlossen und eingefroren (Branch `frozen/v3.0`, cf52186 = FINAL v3.0.17 abgesehen von Release-Kennzeichnung).

@@ -1,28 +1,28 @@
-import {displayStationTitle} from './about.js?v=3.5.0';
+import {displayStationTitle} from './about.js?v=3.5.1';
 import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.11';
 import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
 import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.11';
 import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
-import {glassWindowCSS} from './glass-window.js?v=3.5.0';
+import {glassWindowCSS} from './glass-window.js?v=3.5.1';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
-/* Weather Station Premium 3.5.0 DEV — Home Assistant Lovelace */
+/* Weather Station Premium 3.5.1 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.5.0';
-import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.5.0';
-import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.5.0';
+import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.5.1';
+import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.5.1';
+import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.5.1';
 import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarContextText,azimuthDirection} from './astronomy.js?v=3.0.11';
 import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
 import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.4.0';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.5.0';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.5.1';
 import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.0.11';
 import {moonMaterialCSS} from './moon-material.js?v=2.4.0';
 import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
 import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity} from './configuration-model.js?v=3.0.11';
-const TAG='weather-station-premium',VERSION='3.5.0',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+const TAG='weather-station-premium',VERSION='3.5.1',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
@@ -404,8 +404,12 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
 .shell>header>.aie-brand.wsp-brand-lockup .view-edition.wsp-edition{display:block;grid-column:1;grid-row:3;width:100%;text-align:center;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-family:var(--primary-font-family,system-ui,sans-serif);font-size:min(11px,5.7cqw);font-weight:400;line-height:1.2;letter-spacing:.015em;text-transform:uppercase;color:#d0ba89;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none;margin:0;padding:0}
 
 /* UI-01: use the space between the left lockup and the right diagnostics.
+   V3.5.1: from 760px card width (iPad portrait, Sections); the weather icons scale with their cell.
    Narrow cards retain the existing responsive two-row fallback. */
-@container station (min-width:950px){
+/* V3.5.1: the lockup is a shrink-to-fit flex item; give it its block width so the stack (width:100%)
+   cannot collapse to zero in the two-row header (seen at 600–720px card width). */
+.shell>header>.aie-brand.wsp-brand-lockup{min-width:min(214px,100%)}
+@container station (min-width:760px){
  .shell>header,.shell[data-preset=one_pager]>header{grid-template-columns:minmax(0,214px) minmax(0,1fr) auto;grid-template-areas:'brand weather controls';gap:8px;align-items:center}
  .shell>header:has(.aie-center[hidden]),.shell[data-preset=one_pager]>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand controls'}
  .shell>header>.aie-center{min-width:0;max-width:980px;margin-bottom:0}
@@ -428,17 +432,28 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
  _syncAdaptive(){
   const root=this.shadowRoot,ov=root.querySelector('.overview'),card=root.querySelector('ha-card');if(!ov||!card||ov.hidden||this._level)return;
   const cfg=this._config.one_pager||{},v=window.visualViewport,rect=card.getBoundingClientRect(),width=card.clientWidth,vh=v?.height||innerHeight;
-  const offset=v?.offsetTop||0;let bottom=vh;
+  // V3.5.1: scroll- and content-invariant available height. The nearest scroll container defines the
+  // window; the card offset is measured in its content coordinates, so scrolling, fitted/natural row heights
+  // and clipping ancestors that merely wrap the card cannot feed back into the decision.
+  const offset=v?.offsetTop||0;let scroller=null;
   for(let el=this.parentElement||this.getRootNode()?.host;el;el=el.parentElement||el.getRootNode()?.host){
    if(el===document.documentElement||el===document.body)continue;
-   if(/auto|scroll|hidden|clip/.test(getComputedStyle(el).overflowY)&&el.clientHeight>0)bottom=Math.min(bottom,el.getBoundingClientRect().bottom-offset);
+   // Only a container that really scrolls or fills the window constrains us; an auto-height wrapper with
+   // overflow:auto grows with our own content and would otherwise mirror every layout change back.
+   if(/auto|scroll/.test(getComputedStyle(el).overflowY)&&el.clientHeight>0&&(el.scrollHeight>el.clientHeight+1||el.getBoundingClientRect().bottom-offset>=vh-1)){scroller=el;break;}
   }
-  const height=Math.max(0,bottom-Math.max(0,rect.top-offset)-8),portrait=cfg.auto_orientation!==false?width<height:false;
+  let windowTop=0,windowBottom=vh,cardOffset;
+  if(scroller){const s=scroller.getBoundingClientRect();windowTop=Math.max(0,s.top-offset);windowBottom=Math.min(vh,s.top-offset+scroller.clientHeight);cardOffset=rect.top-s.top+scroller.scrollTop;}
+  else cardOffset=rect.top-offset+(window.scrollY||0);
+  const measured=Math.max(0,windowBottom-windowTop-Math.max(0,cardOffset)-8);
+  const geometry=[Math.round(width/4),Math.round(vh/4),Math.round(windowTop/4),Math.round(windowBottom/4),Math.round(Math.max(0,cardOffset)/4),this._preset].join(':');
+  if(ov._fitGeometry!==geometry){ov._fitGeometry=geometry;ov._fitLock=false;ov._fitSwitches=0;ov._fitSince=0;ov._layoutHeight=null;}
+  // Hysteresis for every height-dependent density class, not only for the fit decision.
+  if(ov._layoutHeight==null||Math.abs(measured-ov._layoutHeight)>12)ov._layoutHeight=measured;
+  const height=ov._layoutHeight,portrait=cfg.auto_orientation!==false?width<height:false;
   const candidate=this._preset==='one_pager'&&cfg.fit_screen!==false&&!portrait&&width>=720&&height>=480&&!ov.hidden;
   const setData=(key,value)=>{value=String(value);if(ov.dataset[key]!==value)ov.dataset[key]=value;};
   const setStyle=(key,value)=>{if(ov.style.getPropertyValue(key)!==value)ov.style.setProperty(key,value);};
-  const geometry=[Math.round(width),Math.round(vh),Math.round(bottom),Math.round(rect.top-offset),this._preset].join(':');
-  if(ov._fitGeometry!==geometry){ov._fitGeometry=geometry;ov._fitLock=false;ov._fitSwitches=0;}
   setData('oneOrientation',portrait?'portrait':'landscape');
   setData('oneColumns',width<550?1:portrait||width<900?2:width>=1700&&height>=1100?4:3);
   setData('oneTight',cfg.fit_screen!==false&&height<(portrait?1400:1100));setData('oneUltra',cfg.fit_screen!==false&&height<(portrait?1250:900));
@@ -463,6 +478,8 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   ov._fitMeasurement={body,topMinimum,lowerMinimum,skyMinimum};
   const wasFit=ov.dataset.oneFit==='true',reserve=body-topMinimum-lowerMinimum-7;
   let fit=candidate&&!ov._fitLock&&reserve>=(wasFit?0:16);
+  // Oscillation guard: a third switch under unchanged external geometry locks the safe scroll layout
+  // until the viewport, container, card offset or preset really changes.
   if(fit!==wasFit){ov._fitSwitches=(ov._fitSwitches||0)+1;if(ov._fitSwitches>=3){ov._fitLock=true;fit=false;}}
   setData('oneFit',fit);setData('oneFitReason',fit?'fitted':candidate?'content-needs-scroll':'natural');
   const top=Math.max(topMinimum,Math.min((body-7)/2,body-7-lowerMinimum));
@@ -475,7 +492,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
  }
  _miniMetrics(includeTemperature=false){const keys=[...(includeTemperature?['temperature']:[]),'humidity','dew_point','wind_speed','wind_gust','rain','pressure','illuminance','uv_index'];return keys.filter(k=>this._id(k)||(k==='rain'&&this._id('rain_total'))).map(k=>`<button class="mini-metric" data-metric="${k}" data-open="${k}" aria-label="${defs[k][0]} Historie"><ha-icon icon="mdi:${defs[k][1]}"></ha-icon><span class="label">${k==='rain'?'Regen · Sensorwert':defs[k][0]}</span><span class="reading" ${k==='rain'?'data-rain-raw':`data-live="${k}"`}>—</span></button>`).join('');}
  _openViewMenu(){const m=this.shadowRoot.querySelector('.menu');m.hidden=false;m.setAttribute('aria-label','Ansicht auswählen');m.querySelector('.menubox').innerHTML=`<div class="menutitle">Ansicht auswählen <button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="${asset('close-premium')}" alt=""></button></div>${Object.entries(VIEWS).map(([id,v])=>`<button class="choice view-choice ${id===this._preset?'active':''}" data-view-choice="${id}" aria-pressed="${id===this._preset}"><ha-icon icon="mdi:${v.icon}"></ha-icon><span>${v.name}<small>${v.edition}</small></span><span>${id===this._preset?'●':'○'}</span></button>`).join('')}`;if(!m.open)m.showModal();m.querySelector('.active')?.focus();}
- _returnOverview(){this._level=null;const root=this.shadowRoot,ov=root.querySelector('.overview'),detail=root.querySelector('.detail');detail.hidden=true;detail.innerHTML='';ov.hidden=false;ov._fitGeometry=null;ov._fitLock=false;ov._fitSwitches=0;ov.dataset.oneFit='false';ov.style.removeProperty('--one-top');this._skyMinute=null;this._update();this._adaptiveResize?.();}
+ _returnOverview(){this._level=null;const root=this.shadowRoot,ov=root.querySelector('.overview'),detail=root.querySelector('.detail');detail.hidden=true;detail.innerHTML='';ov.hidden=false;ov._fitGeometry=null;ov._fitLock=false;ov._fitSwitches=0;/* V3.5.1: keep the last fitted state while re-measuring, no natural-layout flash on return */this._skyMinute=null;this._update();this._adaptiveResize?.();}
  _setPreset(id){selectPreset(this,id);this._returnOverview();}
  _compassSizeKey(){return 'wsp.compass.size:'+JSON.stringify([this._config.storage_key||this._config.title||'Wetterstation',this._id('wind_direction')||'',this._id('wind_speed')||'']);}
  _restoreCompassSize(){const cfg=this._config.compass||{};let size=cfg.size||'premium';if(cfg.remember_size!==false){try{size=localStorage.getItem(this._compassSizeKey())||size;}catch{}}this._setCompassSize(size,false);}
@@ -521,7 +538,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
  _updateClimate(){const t=this._tempC('temperature'),d=this._tempC('dew_point'),h=this._n('humidity'),valid=Number.isFinite(t)&&Number.isFinite(d),spread=t-d,absolute=Number.isFinite(t)&&t>-80&&t<80&&Number.isFinite(h)&&h>=0&&h<=100?216.7*(h/100)*6.112*Math.exp(17.62*t/(243.12+t))/(273.15+t):NaN;this._set('[data-absolute-humidity]',Number.isFinite(absolute)?fmt(absolute,1)+' <small>g/m³</small>':'—');const status=!valid?'Keine ausreichenden Messwerte':spread<-.5?'Messwerte prüfen':spread<=.5?'Sehr geringe Taupunktdifferenz':spread<=2?'Taupunktnah':spread<=5?'Mäßiger Taupunktabstand':'Großer Taupunktabstand';this._set('[data-condensation]',status);this._set('[data-condensation-hint]',valid&&spread>=-.5?'Oberflächen können bei Abkühlung auf den Taupunkt kondensieren. Keine Oberflächenmessung.':'');const el=this.shadowRoot.querySelector('.climate-status');if(el)el.dataset.risk=valid&&spread>=-.5&&spread<=2?'near':'normal';}
 
  _set(sel,html){this.shadowRoot.querySelectorAll(sel).forEach(n=>{if(n.matches('[data-live=wind_speed],[data-beaufort]')){if(n._wspMarkup===html)return;n._wspMarkup=html;}if(n.innerHTML!==html)n.innerHTML=html;});}
- _update(){if(!this._hass||!this._config||!this.shadowRoot.querySelector('ha-card'))return;const aieUser=this._hass.user?.id||"local";if(this._aieUser!==aieUser){this._weatherIconSize=null;this._aieUser=aieUser;for(const n of this.shadowRoot.querySelectorAll("[data-icon-size-toggle]"))n.innerHTML=this._icon(n.dataset.iconSizeToggle);this._syncIconButtons();}aieUpdate(this,asset);this._updateEffects();this._updateSky();this._updateClimate();for(const k of Object.keys(defs).filter(k=>k!=='rain'))this._set(`[data-live="${k}"]`,this._reading(k));const rawKey=this._id('rain')?'rain':'rain_total';this._set('[data-rain-raw]',this._reading(rawKey));const n=this._n('wind_direction'),s=this._wind('wind_speed'),g=this._wind('wind_gust');if(this._spring)this._spring.update(Number.isFinite(n)?norm(n):NaN,s,g,this._config.compass);this._set('[data-direction]','');let bf=[1,6,12,20,29,39,50,62,75,89,103,118].filter(x=>s>=x).length;this._set('[data-beaufort]',Number.isFinite(s)?`<span>Beaufort ${bf}</span><span class="wind-separator">·</span><span class="beaufort-description metal-gold">${['Windstill','Leiser Zug','Leichte Brise','Schwache Brise','Mäßige Brise','Frische Brise','Starker Wind','Steifer Wind','Stürmischer Wind','Sturm','Schwerer Sturm','Orkanartiger Sturm','Orkan'][bf]}</span>`:'');this._fitWind();const h=this._n('humidity'),bar=this.shadowRoot.querySelector('.spectrum-pointer');if(bar){bar.style.setProperty('--hum',`${Number.isFinite(h)?Math.max(0,Math.min(100,h)):0}%`);bar.style.visibility=Number.isFinite(h)?'visible':'hidden';}let t=this._n('temperature'),d=this._n('dew_point'),tu=this._u('temperature'),du=this._u('dew_point');this._set('[data-dew-distance]',Number.isFinite(t)&&Number.isFinite(d)&&tu===du?` ${fmt((t-d)*(tu==='°F'?5/9:1),2)} K`:'');this._set('[data-wet]',this._state('rain_detected')?.state==='on'?'● Feuchtesignal aktiv':this._state('rain_detected')?.state==='off'?'● Trocken':'Regenerkennung —');let vals=Object.keys(this._config.entities).filter(k=>this._id(k)),valid=vals.filter(k=>this._state(k)&&!['unknown','unavailable'].includes(this._state(k).state));this._set('.status-row > [data-status]',`<i class="dot" style="background:${valid.length===vals.length?'#79cb96':'#d5a861'}"></i>${valid.length}/${vals.length} verfügbar`);const colorT={blue:20,red:62,purple:118,...this._config.compass?.color_thresholds};this._set('.legend',`<span style="--c:#b0b6bf">&lt; ${esc(colorT.blue)}</span><span style="--c:#4fa3f7">${esc(colorT.blue)}+</span><span style="--c:#ff5a67">${esc(colorT.red)}+</span><span style="--c:#af63f0">${esc(colorT.purple)}+ km/h</span>`);this._set('[data-diagnostics]',this._config.show_diagnostics?['voltage','battery','signal_strength'].filter(k=>this._id(k)).map(k=>`${k==='voltage'?'Kondensator':k==='battery'?'Batterie':'Signal'} ${fmt(this._n(k))} ${esc(this._u(k))}`).join(' · '):'Lokale Messwerte · HA Recorder');syncVisibility(this,asset);updateDiagnostics(this);updateControls(this);this.shadowRoot.querySelectorAll('[data-period]').forEach(x=>{if(x.closest('[hidden]'))return;let k=x.dataset.period;this._load(k);});}
+ _update(){if(!this._hass||!this._config||!this.shadowRoot.querySelector('ha-card'))return;/* V3.5.1: a sensor update re-checks the (hysteresis-protected) fit; catches card moves without resize */this._adaptiveResize?.();const aieUser=this._hass.user?.id||"local";if(this._aieUser!==aieUser){this._weatherIconSize=null;this._aieUser=aieUser;for(const n of this.shadowRoot.querySelectorAll("[data-icon-size-toggle]"))n.innerHTML=this._icon(n.dataset.iconSizeToggle);this._syncIconButtons();}aieUpdate(this,asset);this._updateEffects();this._updateSky();this._updateClimate();for(const k of Object.keys(defs).filter(k=>k!=='rain'))this._set(`[data-live="${k}"]`,this._reading(k));const rawKey=this._id('rain')?'rain':'rain_total';this._set('[data-rain-raw]',this._reading(rawKey));const n=this._n('wind_direction'),s=this._wind('wind_speed'),g=this._wind('wind_gust');if(this._spring)this._spring.update(Number.isFinite(n)?norm(n):NaN,s,g,this._config.compass);this._set('[data-direction]','');let bf=[1,6,12,20,29,39,50,62,75,89,103,118].filter(x=>s>=x).length;this._set('[data-beaufort]',Number.isFinite(s)?`<span>Beaufort ${bf}</span><span class="wind-separator">·</span><span class="beaufort-description metal-gold">${['Windstill','Leiser Zug','Leichte Brise','Schwache Brise','Mäßige Brise','Frische Brise','Starker Wind','Steifer Wind','Stürmischer Wind','Sturm','Schwerer Sturm','Orkanartiger Sturm','Orkan'][bf]}</span>`:'');this._fitWind();const h=this._n('humidity'),bar=this.shadowRoot.querySelector('.spectrum-pointer');if(bar){bar.style.setProperty('--hum',`${Number.isFinite(h)?Math.max(0,Math.min(100,h)):0}%`);bar.style.visibility=Number.isFinite(h)?'visible':'hidden';}let t=this._n('temperature'),d=this._n('dew_point'),tu=this._u('temperature'),du=this._u('dew_point');this._set('[data-dew-distance]',Number.isFinite(t)&&Number.isFinite(d)&&tu===du?` ${fmt((t-d)*(tu==='°F'?5/9:1),2)} K`:'');this._set('[data-wet]',this._state('rain_detected')?.state==='on'?'● Feuchtesignal aktiv':this._state('rain_detected')?.state==='off'?'● Trocken':'Regenerkennung —');let vals=Object.keys(this._config.entities).filter(k=>this._id(k)),valid=vals.filter(k=>this._state(k)&&!['unknown','unavailable'].includes(this._state(k).state));this._set('.status-row > [data-status]',`<i class="dot" style="background:${valid.length===vals.length?'#79cb96':'#d5a861'}"></i>${valid.length}/${vals.length} verfügbar`);const colorT={blue:20,red:62,purple:118,...this._config.compass?.color_thresholds};this._set('.legend',`<span style="--c:#b0b6bf">&lt; ${esc(colorT.blue)}</span><span style="--c:#4fa3f7">${esc(colorT.blue)}+</span><span style="--c:#ff5a67">${esc(colorT.red)}+</span><span style="--c:#af63f0">${esc(colorT.purple)}+ km/h</span>`);this._set('[data-diagnostics]',this._config.show_diagnostics?['voltage','battery','signal_strength'].filter(k=>this._id(k)).map(k=>`${k==='voltage'?'Kondensator':k==='battery'?'Batterie':'Signal'} ${fmt(this._n(k))} ${esc(this._u(k))}`).join(' · '):'Lokale Messwerte · HA Recorder');syncVisibility(this,asset);updateDiagnostics(this);updateControls(this);this.shadowRoot.querySelectorAll('[data-period]').forEach(x=>{if(x.closest('[hidden]'))return;let k=x.dataset.period;this._load(k);});}
  _period(k){const p=this._periods[displayPeriodKey(this,k)]||this._config.history_default||'today';return PERIODS.some(x=>x[0]===p)?p:'today';}
  _setPeriod(k,p){this._periods[displayPeriodKey(this,k)]=p;this._paint(k,{has:false,reason:'Verlauf wird geladen …'});this._load(k,true);}
  _rainOptions(p){const r=rainSetup(this._config,this._hass?.states),short=!['month','year'].includes(p);let key=short?(r.rawConfirmed?'rain':r.totalReady?'rain_total':this._id('rain')?'rain':'rain_total'):(r.totalReady?'rain_total':r.native?'rain':this._id('rain_total')?'rain_total':'rain');const st=key==='rain'?r.raw:r.total;return {key,rain:true,confirmed:st.unit==='mm'&&(st.stateClass==='total_increasing'||(key==='rain'&&r.rawConfirmed)),totalIncreasing:st.unit==='mm'&&st.stateClass==='total_increasing'};}

@@ -174,7 +174,7 @@ async def test_optional_roles_upgrade_and_shared_discovery(hass):
     legacy=defaults()
     for k,spec in SOURCES.items():
         if spec.get('optional_group'):legacy['sources'].pop(k)
-    assert len(legacy['sources'])==23
+    assert len(legacy['sources'])==22 # solar_radiation retired (operator decision, V3.5.x)
     legacy['parameters']['heat']=31
     entry=MockConfigEntry(domain=DOMAIN,data={'legacy_import_version':1,'setup_complete':True},options={'configuration':deepcopy(legacy),'backup':deepcopy(legacy),'revision':8,'show_sidebar_panel':False,'compatible_extra':{'preserved':True}},version=1)
     entry.add_to_hass(hass);assert await hass.config_entries.async_setup(entry.entry_id);await hass.async_block_till_done()
@@ -214,8 +214,11 @@ async def test_optional_roles_upgrade_and_shared_discovery(hass):
     assert entry.options['revision']==9
 
 async def test_native_dashboard_auto_module_without_sidebar(hass,hass_client):
-    from custom_components.weather_station_premium.const import CARD_LOADER_URL
     entry=await create(hass,{'show_sidebar_panel':False})
+    # V3.5.1: loader is served below the content-derived build path (cache invalidation per build).
+    from custom_components.weather_station_premium import build_id
+    CARD_LOADER_URL=hass.data[DOMAIN]['card_loader_url']
+    assert CARD_LOADER_URL==f'/weather_station_premium_build/{build_id()}/card-loader.js'
     assert not frontend.async_panel_exists(hass,PANEL_PATH)
     manager=hass.data[frontend.DATA_EXTRA_MODULE_URL]
     assert CARD_LOADER_URL in manager.urls
