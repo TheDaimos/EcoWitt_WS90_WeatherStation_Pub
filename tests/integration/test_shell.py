@@ -233,3 +233,16 @@ async def test_native_dashboard_auto_module_without_sidebar(hass,hass_client):
     await hass.async_block_till_done()
     assert CARD_LOADER_URL in manager.urls
     assert not frontend.async_panel_exists(hass,PANEL_PATH)
+
+async def test_runtime_memory_with_retired_solar_role_starts(hass):
+    """V3.5.1: a runtime store written by an older build still names solar_radiation."""
+    from homeassistant.helpers.storage import Store
+    entry=await create(hass);rt=entry.runtime_data
+    assert await hass.config_entries.async_unload(entry.entry_id);await hass.async_block_till_done()
+    store=Store(hass,1,f'{DOMAIN}.{entry.entry_id}.runtime');saved=await store.async_load()
+    signature=saved['engine'].setdefault('source_signature',{});signature['solar_radiation']={'entity':'sensor.old_solar','mode':'entity'}
+    await store.async_save(saved)
+    assert await hass.config_entries.async_setup(entry.entry_id);await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.LOADED and entry.runtime_data.ready
+    assert 'solar_radiation' not in entry.runtime_data.engine.memory['source_signature']
+    assert frontend.async_panel_exists(hass,PANEL_PATH)

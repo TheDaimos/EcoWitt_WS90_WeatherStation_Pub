@@ -57,8 +57,9 @@ async def async_setup_entry(hass,entry):
     state=hass.data.setdefault(DOMAIN,{})
     if options.get(CONF_SIDEBAR,True) and frontend.async_panel_exists(hass,PANEL_PATH):raise ConfigEntryError('Sidebar-Pfad ist bereits anderweitig belegt.')
     runtime=entry.runtime_data=RuntimeData(hass,entry)
-    await runtime.start()
     try:
+        # V3.5.1: start inside the guard, so a failed start never leaves clock/state listeners running.
+        await runtime.start()
         await hass.config_entries.async_forward_entry_setups(entry,PLATFORMS)
         runtime.loaded=True;runtime.refresh()
         if options.get(CONF_SIDEBAR,True):

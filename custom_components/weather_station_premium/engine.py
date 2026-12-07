@@ -20,7 +20,8 @@ class Engine:
         self.config=deepcopy(configuration);self.memory=deepcopy(saved or {})
         self.output={};self.next_due=None;self.startup=True
 
-    def weather_sources(self,sources):return {k:source_identity(v) for k,v in sources.items() if not SOURCES[k].get('optional_group')}
+    # V3.5.1: roles retired since the memory was saved (solar_radiation) are ignored, not fatal.
+    def weather_sources(self,sources):return {k:source_identity(v) for k,v in sources.items() if k in SOURCES and not SOURCES[k].get('optional_group')}
 
     def reconfigure(self,configuration):
         if self.weather_sources(self.config['sources'])!=self.weather_sources(configuration['sources']):
