@@ -47,7 +47,7 @@ for role,suffix in [('wind_speed','speed_1'),('wind_gust','speed_2'),('wind_dire
     item=next(e for e in ents.values() if alias.get(e.entity_id)=='ws90:'+suffix)
     assert out['suggestions'][role]['source']['entity']==item.entity_id
     assert any(x['id']==item.entity_id for x in out['candidates'][role])
-    previous={k:{'entity':'','mode':'disabled'} for k in M.SOURCES}
+    previous={k:{'entity':'','mode':'disabled','origin':'unassigned'} for k in M.SOURCES}
     entry.options['configuration']['sources']=previous
     candidate={'sources':{**previous,role:{'entity':item.entity_id,'mode':'entity'}}}
     D.validate_assignments(hass,entry,candidate)
@@ -59,3 +59,14 @@ assert not out['suggestions']['wind_gust']['source']['entity']
 assert not out['suggestions']['rain']['source']['entity']
 devs[d['id']].name=old
 print('PASS WS90 profile identification, four repaired sources, manual validation and generic fallback')
+
+# Real DEV-style legacy configuration must remain unchanged, with corrections offered.
+entry.options['configuration']['sources']={k:{'entity':'','mode':'disabled','origin':'legacy_unknown'} for k in M.SOURCES}
+wind=next(e.entity_id for e in ents.values() if alias.get(e.entity_id)=='ws90:speed_1')
+entry.options['configuration']['sources']['wind_gust']={'entity':wind,'mode':'entity','origin':'legacy_unknown'}
+report=D.inspect(hass,entry,d['id'],replace=True)['suggestions']
+assert report['wind_gust']['source']['entity']==wind
+assert alias[report['wind_gust']['correction_proposal']['source']['entity']]=='ws90:speed_2'
+assert report['rain']['source']['mode']=='disabled' and report['rain']['correction_proposal']['requires_confirmation']
+assert M.with_origins(M.defaults())['sources']['rain']['origin']=='legacy_unknown'
+print('PASS legacy preservation and explicit correction proposals')

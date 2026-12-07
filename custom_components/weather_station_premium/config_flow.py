@@ -7,7 +7,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector
 from .const import DOMAIN,NAME,CONF_CARD,CONF_SIDEBAR
 from .bootstrap import normalize_options
-from .model import SOURCES,ENTITIES,validate
+from .model import SOURCES,ENTITIES,validate,source_identity
 
 class WeatherStationPremiumConfigFlow(config_entries.ConfigFlow,domain=DOMAIN):
     VERSION=1
@@ -63,7 +63,7 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
                 from .discovery import inspect
                 self._device=user_input.get('station_device') or None
                 found=inspect(self.hass,self.config_entry,self._device,replace=self._fresh or user_input.get('replace_assignments',False))
-                self._draft['sources']={k:x['source'] for k,x in found['suggestions'].items()}
+                self._draft['sources']={k:(x.get('correction_proposal',{}).get('source',x['source']) if self._fresh else x['source']) for k,x in found['suggestions'].items()}
             except ValueError:errors['base']='invalid_device'
             else:return await self.async_step_sources()
         from .discovery import inspect
@@ -79,6 +79,9 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
             for k,source in candidate['sources'].items():
                 if k in user_input:source['entity']=user_input[k]
                 if k+'_mode' in user_input:source['mode']=user_input[k+'_mode']
+                if source_identity(source)!=source_identity(cfg['sources'][k]):
+                    for field in ('method','profile_id','profile_version'):source.pop(field,None)
+                    source['origin']='disabled' if source['mode']=='disabled' else 'calculated' if source['mode']=='calculated' else 'manual'
             try:
                 validate(candidate)
                 from .discovery import validate_assignments
@@ -89,7 +92,7 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
         report=inspect(self.hass,self.config_entry)
         fields={};suggested={}
         for k,spec in SOURCES.items():
-            hits=report['candidates'][k]
+            hits=[x for x in report['candidates'][k] if x['status']!='disabled']
             choices=[{'value':'','label':'Keine externe Quelle'}]+[{'value':x['id'],'label':x['name']+' · '+x['id']+(' · Weitere mögliche Quelle: '+x['reason'] if x['possible'] else '')+(' · temporär unavailable' if x['status']=='unavailable' else '')} for x in hits]
             existing=cfg['sources'][k]['entity']
             if existing and existing not in ENTITIES and not any(x['id']==existing for x in hits):choices.insert(1,{'value':existing,'label':'Aktuelle Quelle · Metadaten prüfen · '+existing})

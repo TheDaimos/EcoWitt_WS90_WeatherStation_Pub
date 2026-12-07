@@ -10,7 +10,7 @@ from homeassistant.helpers.event import async_track_state_change_event,async_tra
 from homeassistant.helpers.storage import Store
 from .const import DOMAIN,VERSION
 from .engine import Engine
-from .model import ENTITIES,SOURCES,validate
+from .model import ENTITIES,SOURCES,validate,reconcile_origins
 
 class StateLookup:
     def __init__(self,hass):self.hass=hass
@@ -102,6 +102,8 @@ class RuntimeData:
         owned={x.entity_id for x in er.async_get(self.hass).entities.values() if x.config_entry_id==self.entry.entry_id}
         try:
             candidate=validate(configuration,owned)
+            candidate=reconcile_origins(candidate,self.entry.options['configuration'])
+            candidate=validate(candidate,owned)
             from .discovery import validate_assignments
             validate_assignments(self.hass,self.entry,candidate)
         except ValueError as err:raise ServiceValidationError(str(err)) from err

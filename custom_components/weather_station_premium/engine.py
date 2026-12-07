@@ -4,7 +4,7 @@ from copy import deepcopy
 from datetime import datetime,timezone
 import math
 from .sunrise_ice import assess
-from .model import SOURCES,ENTITIES,PARAMETERS,UNITS,converted,numeric,number
+from .model import SOURCES,ENTITIES,PARAMETERS,UNITS,converted,numeric,number,source_identity
 
 MAP={'t':'temperature','rh':'humidity','d':'dew_point','w':'wind_speed','g':'wind_gust','r':'rain','lx':'illuminance','p':'pressure','uv':'uv_index','wet':'rain_detected'}
 IMMEDIATE=set('sunrise_ice_possible unavailable unknown disabled thunderstorm freezing_rain_possible heavy_rain storm storm_gust stormy ice severe_frost extreme_heat light_rain moderate_rain drizzle_possible precip_recent snow_possible sleet_possible fog_possible dark'.split())
@@ -20,12 +20,12 @@ class Engine:
         self.config=deepcopy(configuration);self.memory=deepcopy(saved or {})
         self.output={};self.next_due=None;self.startup=True
 
-    def weather_sources(self,sources):return {k:v for k,v in sources.items() if not SOURCES[k].get('optional_group')}
+    def weather_sources(self,sources):return {k:source_identity(v) for k,v in sources.items() if not SOURCES[k].get('optional_group')}
 
     def reconfigure(self,configuration):
         if self.weather_sources(self.config['sources'])!=self.weather_sources(configuration['sources']):
             self.memory.pop('short',None);self.memory.pop('pressure',None);self.memory.pop('sunrise_context',None);self.memory.pop('sunrise_hold',None)
-        if any(self.config['sources'].get(k)!=configuration['sources'].get(k) for k in ['surface_temperature','surface_moisture']):
+        if any(source_identity(self.config['sources'].get(k,{}))!=source_identity(configuration['sources'].get(k,{})) for k in ['surface_temperature','surface_moisture']):
             self.memory.pop('sunrise_context',None);self.memory.pop('sunrise_hold',None)
         self.config=deepcopy(configuration)
 

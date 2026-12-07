@@ -2,7 +2,7 @@
 from copy import deepcopy
 import json
 from homeassistant.helpers import entity_registry as er
-from .model import ENTITIES,HELPERS,defaults,validate,numeric
+from .model import ENTITIES,HELPERS,defaults,validate,numeric,with_origins
 
 def conflicts(hass,entry):
     registry=er.async_get(hass);result=[]
@@ -22,8 +22,8 @@ def capture(hass,entry):
     """Preserve native values; collect a validated legacy candidate only once."""
     if entry.data.get('legacy_import_version')==1:
         options=dict(entry.options);data={**entry.data,'source_model_version':2}
-        if options.get('configuration') is not None:options['configuration']=validate(options['configuration'])
-        if options.get('backup',{}).get('schema')==1:options['backup']=validate(options['backup'])
+        if options.get('configuration') is not None:options['configuration']=with_origins(validate(options['configuration']))
+        if options.get('backup',{}).get('schema')==1:options['backup']=with_origins(validate(options['backup']))
         return options,data
     options=dict(entry.options);data={**entry.data,'legacy_import_version':1};native=options.get('configuration')
     state=hass.states.get('sensor.wetterstation_konfiguration');legacy=deepcopy(dict(state.attributes)) if state else {}
@@ -70,6 +70,8 @@ def capture(hass,entry):
             options['configuration']=defaults();options.setdefault('revision',0);options.setdefault('backup',{})
             data.update(legacy_capture='invalid_requires_review',setup_complete=False)
     else:options['configuration']=validate(native)
+    options['configuration']=with_origins(options['configuration'],fresh=native is None and not state)
+    if options.get('backup',{}).get('schema')==1:options['backup']=with_origins(options['backup'])
     data['source_model_version']=2
     data.setdefault('setup_complete',False)
     return options,data

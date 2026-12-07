@@ -144,7 +144,7 @@ async def test_legacy_producer_blocks_before_native_registration(hass):
     entry=MockConfigEntry(domain=DOMAIN,data={},options={'show_sidebar_panel':False},version=1);entry.add_to_hass(hass)
     assert not await hass.config_entries.async_setup(entry.entry_id);await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.SETUP_ERROR
-    assert entry.options['configuration']==legacy and entry.options['revision']==7
+    assert entry.options['configuration']==__import__('custom_components.weather_station_premium.model',fromlist=['with_origins']).with_origins(legacy) and entry.options['revision']==7
     assert hass.states.get('sensor.wetterstation_konfiguration').state=='7'
     assert not any(e.platform==DOMAIN for e in registry.entities.values())
     assert entry.data['migration_status']=='handover_required'
@@ -180,7 +180,7 @@ async def test_optional_roles_upgrade_and_shared_discovery(hass):
     assert len(entry.options['configuration']['sources'])==len(entry.options['backup']['sources'])==31
     assert entry.options['revision']==8 and entry.data['source_model_version']==2 and entry.data['setup_complete']
     assert entry.options['compatible_extra']=={'preserved':True}
-    assert all(entry.options['configuration']['sources'][k]==v for k,v in legacy['sources'].items())
+    assert all({f:entry.options['configuration']['sources'][k][f] for f in ('entity','mode')}=={f:v[f] for f in ('entity','mode')} and entry.options['configuration']['sources'][k]['origin']=='legacy_unknown' for k,v in legacy['sources'].items())
     assert len(set(ENTITIES)&entry.runtime_data.registered)==32
     assert len(entry.runtime_data.registered)==37 # 32 outputs plus five existing configuration entities
     registry=er.async_get(hass)

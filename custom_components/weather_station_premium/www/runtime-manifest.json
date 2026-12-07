@@ -870,12 +870,12 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "sha256": "99f7891eb0c2c9443e4967f26fba632d66c495a07c811fe72e13a075d9283ec7",
-      "bytes": 49088
+      "bytes": 49390,
+      "sha256": "01b13d0baf35da8e8d042dd8fa37dff1e3a3f355471c51c0ea358cbea9422686"
     },
     "configuration-model.js": {
-      "sha256": "eb0cdac1d7c053957ff4892b0493d4ebf7dd909c74133dd13646aa58038da514",
-      "bytes": 23341
+      "bytes": 23710,
+      "sha256": "ee1678f7faa06cbcd120e68c8013264272f86f4a4bbe6e566835b0e3db3a583d"
     },
     "diagnostics.js": {
       "bytes": 27944,

@@ -24,6 +24,32 @@ def numeric(value):
     except (ValueError,TypeError):
         return None
 
+ORIGINS = {'auto','manual','calculated','disabled','unassigned','legacy_unknown'}
+SOURCE_METADATA = {'origin','method','profile_id','profile_version'}
+
+def source_identity(source):
+    return {k:source.get(k) for k in ('entity','mode')}
+
+def with_origins(configuration, *, fresh=False):
+    """Add native metadata without changing any source identity or mode."""
+    value=expand_configuration(configuration)
+    for source in value['sources'].values():
+        if 'origin' not in source:
+            source['origin']=('calculated' if source['mode']=='calculated' else 'unassigned') if fresh and not source['entity'] else 'legacy_unknown'
+    return value
+
+def reconcile_origins(candidate, previous):
+    for role,source in candidate['sources'].items():
+        old=previous['sources'].get(role,{})
+        if source_identity(source)==source_identity(old):
+            if 'origin' not in source:
+                source.update({k:v for k,v in old.items() if k in SOURCE_METADATA})
+            source.setdefault('origin','legacy_unknown')
+        elif source.get('origin') not in {'auto','manual','disabled','calculated','unassigned'} or (source.get('origin')==old.get('origin') and all(source.get(k)==old.get(k) for k in SOURCE_METADATA)):
+            for key in SOURCE_METADATA:source.pop(key,None)
+            source['origin']='disabled' if source['mode']=='disabled' else 'calculated' if source['mode']=='calculated' else 'manual'
+    return candidate
+
 def defaults():
     sources = {k:{'entity':'','mode':'disabled'} for k in SOURCES}
     sources['sun'] = {'entity':'sun.sun','mode':'calculated'}
@@ -54,8 +80,10 @@ def validate(value, own_entities=()):
     owned=set(ENTITIES)|set(own_entities)
     for role,source in value['sources'].items():
         modes={'entity','disabled','auto','calculated'} if SOURCES[role].get('computed') else {'entity','disabled'}
-        if type(source) is not dict or set(source)-{'entity','mode'} or source.get('mode') not in modes or type(source.get('entity')) is not str:
+        if type(source) is not dict or set(source)-({'entity','mode'}|SOURCE_METADATA) or source.get('mode') not in modes or type(source.get('entity')) is not str:
             raise ValueError('Ungültiger Quellenmodus: '+role)
+        if ('origin' in source and (type(source['origin']) is not str or source['origin'] not in ORIGINS)) or any(type(source[k]) is not str or len(source[k])>160 for k in SOURCE_METADATA-{'origin'} if k in source):
+            raise ValueError('Ungültige Zuordnungsherkunft: '+role)
         eid=source['entity']
         if eid and (len(eid)>255 or not re.fullmatch(r'(sensor|binary_sensor|weather|sun)\.[a-z0-9_]+',eid)):
             raise ValueError('Ungültige Entity-ID: '+role)
