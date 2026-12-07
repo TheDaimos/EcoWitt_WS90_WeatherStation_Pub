@@ -970,8 +970,8 @@
       "bytes": 59654
     },
     "weather-station-premium.js": {
-      "sha256": "b3e23a27564192a190471c418064c35435c2440316a3e4d6465ed225c1b154bd",
-      "bytes": 173129
+      "bytes": 173110,
+      "sha256": "e0cb7d14fc4f0ad6a86b2568922a5bc17cb32aa3785043c4bd318fb20a3ca801"
     }
   }
 }
