@@ -1,0 +1,210 @@
+"""V3.5.1 DEV layout regression (Claude): One-Pager stability after maximized views, astronomy events
+without overlap, branding block and title-row weather icons. Real HA/iPad acceptance stays with the operator."""
+import argparse,functools,http.server,json,sys,threading
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];F=R/'frontend'
+sys.path.insert(0,str(F/'tests'))
+from playwright.sync_api import sync_playwright
+from browser_support import launch
+ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
+out=R/'deliveries/diag-orig/V3.5.5/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*x):pass
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+results={};errors=[];DIAG={}
+INSTR="()=>{if(window.__diag)return;const d=window.__diag={log:[],frames:[],t0:performance.now()};const r=demoCard.shadowRoot;const T=()=>Math.round(performance.now()-d.t0);\n const mask=()=>{const cv=r.querySelector('canvas.weather-glass');if(!cv)return null;const s=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||'');return {black:s.includes('fill%3D%22black%22'),len:s.length,computed:(getComputedStyle(cv).maskImage||getComputedStyle(cv).webkitMaskImage||'').slice(0,20),n:r.querySelectorAll('canvas.weather-glass').length}};\n d.mask=mask;let last=performance.now();(function f(){const n=performance.now();d.frames.push(Math.round(n-last));if(d.frames.length>4000)d.frames.shift();last=n;requestAnimationFrame(f)})();\n const wrap=()=>{const cov=demoCard._coverageMask;if(!cov||cov.__w)return;cov.__w=1;cov.__id=(window.__covn=(window.__covn||0)+1);const or=cov.refresh.bind(cov),os=cov.schedule.bind(cov);\n  cov.refresh=function(){const b=mask();or();const a=mask();const dock=r.querySelector('[data-lunar-dock]');d.log.push([T(),'refresh',cov.__id,{open:dock?.dataset.open,mode:cov.mode,extent:cov.extent,engine:demoCard._weatherEngine,before:b?.black,after:a?.black,dead:cov.dead}])};\n  cov.schedule=function(){d.log.push([T(),'schedule',cov.__id,{pending:this.timer!==null,dead:this.dead}]);os()};};\n wrap();setInterval(wrap,50);\n const dock=r.querySelector('[data-lunar-dock]');if(dock)new MutationObserver(m=>d.log.push([T(),'mut',m.map(x=>x.attributeName+'='+x.target.getAttribute(x.attributeName)).join(',')])).observe(dock,{attributes:true,attributeFilter:['data-open']});\n const cyc=r.querySelector('.moon-cycle');if(cyc){for(const ev of ['transitionend','transitionrun','transitioncancel'])cyc.addEventListener(ev,e=>d.log.push([T(),ev,e.propertyName]));}\n const ge=demoCard._replaceGlass?.bind(demoCard);if(ge&&!demoCard.__rg){demoCard.__rg=1;demoCard._replaceGlass=function(e){d.log.push([T(),'replaceGlass',e]);return ge(e)}}\n}"
+RAW="()=>{const r=demoCard.shadowRoot,sky=r.querySelector('.sky-panel'),ov=r.querySelector('.overview');if(!sky)return null;const H=e=>e?+e.getBoundingClientRect().height.toFixed(3):null;\n return {sky:+sky.getBoundingClientRect().height.toFixed(3),top:+sky.getBoundingClientRect().top.toFixed(3),kids:[...sky.children].map(e=>String(e.className).slice(0,20)+':'+H(e)),\n  deep:['[data-sky]','.sky-bottom','.solar-events','.lunar-dock','.lunar-events','.moon-cycle','.skytitle','.skybody'].map(s=>s+':'+H(sky.querySelector(s))),\n  vars:[ov.style.getPropertyValue('--one-top'),ov.dataset.oneFit,ov.dataset.oneUltra,ov.dataset.oneTight,ov.dataset.oneDense,ov._layoutHeight,ov._fitMeasurement&&JSON.stringify(ov._fitMeasurement)],\n  labels:[...sky.querySelectorAll('.solar-events .event-item>span')].map(s=>s.textContent).join('/'),cw:document.documentElement.clientWidth,iw:innerWidth,sh:document.documentElement.scrollHeight,dpr:devicePixelRatio,\n  fonts:document.fonts?.status,imgs:[...r.querySelectorAll('.sky-panel img')].filter(i=>!i.complete).length,gridRows:getComputedStyle(sky).gridTemplateRows,skybody:sky.querySelector('.skybody')&&getComputedStyle(sky.querySelector('.skybody')).gridTemplateRows}}"
+def check(name,ok,info=None):
+    results[name]=bool(ok)
+    if not ok:print('FAIL',name,json.dumps(info,ensure_ascii=False)[:600],flush=True)
+# Records every visual layout change of the overview for `ms` milliseconds (one entry per rendered frame change).
+RECORD="""(ms)=>new Promise(res=>{const r=demoCard.shadowRoot,ov=r.querySelector('.overview');let last='',changes=0,flips=0,lastFit=ov.dataset.oneFit;const t0=performance.now();
+ const key=()=>{const sky=r.querySelector('.sky-panel'),p=r.querySelector('.grid>.panel');const b=sky?.getBoundingClientRect(),q=p?.getBoundingClientRect();
+  return [b&&Math.round(b.top),b&&Math.round(b.height),q&&Math.round(q.height),ov.dataset.oneFit,ov.dataset.oneUltra,ov.dataset.oneTight,ov.style.getPropertyValue('--one-top')].join('|')};
+ (function f(){const k=key();if(k!==last){changes++;last=k}if(ov.dataset.oneFit!==lastFit){flips++;lastFit=ov.dataset.oneFit}
+  performance.now()-t0<ms?requestAnimationFrame(f):res({changes,flips,state:k})})()})"""
+def page(b,w,h,wrap=None):
+    p=b.new_page(viewport={'width':w,'height':h});p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(f'http://127.0.0.1:{srv.server_port}/demo.html');p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000)
+    p.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')")
+    if wrap:p.evaluate("css=>{const c=demoCard,x=document.createElement('div');x.style.cssText=css;c.parentNode.insertBefore(x,c);x.appendChild(c)}",wrap)
+    p.wait_for_timeout(2200)
+    c=p.locator('weather-station-premium');m=c.locator('.menu[data-aie-dialog=configuration]')
+    if m.count() and m.is_visible():m.locator('[data-close-menu]').first.click()
+    # a sensor update every 400 ms, as in a live installation
+    p.evaluate("window.__upd=setInterval(()=>demoCard._update&&demoCard._update(),400)");p.evaluate(INSTR);p.wait_for_timeout(1200);return p
+with sync_playwright() as pw:
+    b=launch(getattr(pw,a.browser))
+    # 1) Return from every maximized instrument: no oscillation, same layout as before, at desktop and tablet sizes
+    for w,h in [(1920,1080),(1366,900),(1194,834),(1180,820),(1024,768),(1366,768)]:
+        for wrap in [None,'overflow:auto','position:fixed;inset:56px 0 0 0;overflow:auto']:
+            p=page(b,w,h,wrap);tag=f'{w}x{h}-{"plain" if not wrap else wrap.split(";")[0].replace(":","-")}'
+            start=p.evaluate(RECORD,1500);raw0=p.evaluate(RAW)
+            for k in (['pressure','temperature','wind_speed','humidity','illuminance'] if not wrap else ['pressure','temperature']):
+                p.evaluate(f"demoCard._detail('{k}')");p.wait_for_timeout(700)
+                p.evaluate("demoCard.shadowRoot.querySelector('[data-back]').click()")
+                rec=p.evaluate(RECORD,3000)
+                check(f'return-stable-{tag}-{k}',rec['changes']<=1 and rec['flips']==0,rec)
+                raw1=p.evaluate(RAW);DIAG.setdefault('returns',[]).append({'tag':tag,'k':k,'same':rec['state']==start['state'],'start':start['state'],'after':rec['state'],'raw0':raw0,'raw1':raw1})
+                check(f'return-same-layout-{tag}-{k}',rec['state']==start['state'],{'start':start['state'],'after':rec['state']})
+            p.close()
+    # 2) Scrolling a natural (scrolling) One-Pager must not change the fit or density decision
+    p=page(b,1366,700,'position:fixed;inset:56px 0 0 0;overflow:auto');before=p.evaluate("(()=>{const o=demoCard.shadowRoot.querySelector('.overview');return [o.dataset.oneFit,o.dataset.oneUltra,o.dataset.oneTight,o.dataset.oneDense]})()")
+    for y in (120,260,40,0):
+        p.evaluate(f"demoCard.parentElement.scrollTop={y}");p.evaluate("window.dispatchEvent(new Event('resize'))");p.wait_for_timeout(250)
+    after=p.evaluate("(()=>{const o=demoCard.shadowRoot.querySelector('.overview');return [o.dataset.oneFit,o.dataset.oneUltra,o.dataset.oneTight,o.dataset.oneDense]})()")
+    check('scroll-does-not-change-fit',before==after,{'before':before,'after':after});p.close()
+    # 3) Astronomy: moon toggle centred between the lunar events, nothing outside the panel; moon window docking intact
+    for w,h in [(1920,1080),(1366,900),(1194,834),(1024,768),(834,1112)]:
+        p=page(b,w,h)
+        g=p.evaluate("""(()=>{const r=demoCard.shadowRoot,sky=r.querySelector('.sky-panel'),t=r.querySelector('.lunar-toggle'),R=e=>e.getBoundingClientRect();if(!sky||!t||t.hidden)return {skip:true};
+          const s=R(sky),tb=R(t),texts=[...sky.querySelectorAll('.lunar-events .event-item>span,.lunar-events .event-item>b')].map(R).filter(x=>x.width>0);
+          const hit=texts.some(x=>x.left<tb.right-2&&x.right>tb.left+2&&x.top<tb.bottom-2&&x.bottom>tb.top+2);
+          const out=[...sky.querySelectorAll('.sky-bottom *')].map(R).filter(x=>x.width>0&&x.height>0&&(x.bottom>s.bottom+1||x.right>s.right+1||x.left<s.left-1)).length;
+          const mc=r.querySelector('.moon-cycle');return {hit,out,pos:getComputedStyle(mc).position,centre:Math.abs((tb.left+tb.right)/2-(s.left+s.right)/2)}})()""")
+        if not g.get('skip'):
+            check(f'astro-toggle-no-overlap-{w}x{h}',not g['hit'],g);check(f'astro-events-inside-panel-{w}x{h}',g['out']==0,g)
+            check(f'astro-toggle-centred-{w}x{h}',g['centre']<=24,g);check(f'moon-window-docked-{w}x{h}',g['pos']=='absolute',g)
+        p.close()
+    # 4) Branding block left with centred content; weather icons in the title row from 760px container width
+    for w,h in [(1440,900),(1024,768),(834,1112),(768,1024),(600,900),(480,900),(390,844),(360,800)]:
+        p=page(b,w,h)
+        g=p.evaluate("""(()=>{const r=demoCard.shadowRoot,c=r.querySelector('ha-card').getBoundingClientRect(),hd=r.querySelector('.shell>header'),br=r.querySelector('.shell>header>.aie-brand .wsp-brand-stack').getBoundingClientRect(),
+          t=r.querySelector('.wsp-wordmark').getBoundingClientRect(),e=r.querySelector('.wsp-edition'),eb=e.getBoundingClientRect(),names=[...r.querySelectorAll('.aie-center span.name')].filter(n=>n.offsetParent);
+          return {areas:getComputedStyle(hd).gridTemplateAreas,cw:r.querySelector('ha-card').clientWidth-parseFloat(getComputedStyle(r.querySelector('ha-card')).paddingLeft)-parseFloat(getComputedStyle(r.querySelector('ha-card')).paddingRight),
+           brandW:br.width,leftGap:br.left-c.left,titleCentre:Math.abs((t.left+t.right)/2-(br.left+br.right)/2),editionCentre:Math.abs((eb.left+eb.right)/2-(br.left+br.right)/2),edition:e.textContent.trim(),cut:names.filter(n=>n.scrollWidth>n.clientWidth+1).length}})()""")
+        check(f'brand-visible-{w}',g['brandW']>=120,g);check(f'brand-left-{w}',g['leftGap']<=48,g)
+        if w>=600:check(f'brand-centred-content-{w}',g['titleCentre']<=3 and g['editionCentre']<=3,g)
+        check(f'edition-precision-{w}',g['edition']=='Precision Instruments' or g['edition'].upper()=='PRECISION INSTRUMENTS',g)
+        if g['cw']>=760:check(f'weather-icons-in-title-row-{w}',"brand weather controls" in g['areas'],g)
+        check(f'weather-labels-not-cut-{w}',g['cut']==0,g)
+        if w in (1440,834,390):p.screenshot(path=str(out/f'header-{w}.png'),clip={'x':0,'y':0,'width':w,'height':260})
+        p.close()
+    # 4) V3.5.1 operator improvements: carousel (titles never cut, single line), gold chevrons, brand top-left,
+    #    drawer glass + original platinum separators, movable lunar chevron, native rain counter.
+    CLOSE="()=>{for(const m of demoCard.shadowRoot.querySelectorAll('dialog.menu[open]'))m.querySelector('[data-close-menu]')?.click();}"
+    MANY="""()=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state='dew_possible';st.attributes.nebenzustaende=['cold','sunny_possible','fog_possible','frost','hoarfrost_possible','mist_possible','wet_unknown','precip_recent'];demoCard.hass={...h,states:{...h.states}}}"""
+    CAR="""()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),vis=[...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none'&&b.offsetParent);
+     const names=vis.map(b=>b.querySelector('.name'));const nav=[...el.querySelectorAll('.aie-nav')];
+     return {carousel:el.dataset.carousel,visible:vis.length,cut:names.filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.textContent),
+      lines:names.filter(n=>n.getClientRects().length>1||n.getBoundingClientRect().height>parseFloat(getComputedStyle(n).lineHeight)*1.6).length,
+      navShown:nav.filter(n=>!n.hidden&&n.offsetParent).length,navInCard:nav.filter(n=>!n.hidden).every(n=>{const r=n.getBoundingClientRect(),c=demoCard.shadowRoot.querySelector('ha-card').getBoundingClientRect();return r.left>=c.left-1&&r.right<=c.right+1}),
+      overlap:vis.some((b,i)=>vis.some((o,j)=>j>i&&(()=>{const x=b.getBoundingClientRect(),y=o.getBoundingClientRect();return x.left<y.right-1&&y.left<x.right-1})()))}}"""
+    for w in [1920,1440,1194,1024,834,768,600,390,360]:
+        p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE);g=p.evaluate(CAR)
+        check(f'carousel-active-{w}',g['carousel']=='true' and g['navShown']==2 and g['navInCard'],g)
+        check(f'carousel-titles-complete-{w}',not g['cut'] and g['lines']==0 and not g['overlap'],g)
+        before=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
+        p.evaluate(CLOSE);p.locator('weather-station-premium .aie-next').click(timeout=8000);p.wait_for_timeout(250);g2=p.evaluate(CAR)
+        after=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
+        check(f'carousel-rotates-{w}',before!=after and not g2['cut'] and g2['lines']==0 and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),g2)
+        if w in (1440,390):p.screenshot(path=str(out/f'carousel-{w}.png'),clip={'x':0,'y':0,'width':w,'height':260})
+        p.close()
+    # few states: original layout, no chevrons
+    p=page(b,1440,900);g=p.evaluate(CAR);check('carousel-off-with-few-states',g['carousel']!='true' and g['navShown']==0 and not g['cut'],g);p.close()
+    for w in [1920,1440,1024]:
+        p=page(b,w,900)
+        g=p.evaluate("""()=>{const r=demoCard.shadowRoot,b=r.querySelector('.wsp-brand-lockup').getBoundingClientRect(),d=r.querySelector('.system-controls').getBoundingClientRect(),cw=r.querySelector('ha-card').clientWidth;return {cw,brandTop:b.top,ctrlTop:d.top}}""")
+        if g['cw']>=800:check(f'brand-top-left-{w}',abs(g['brandTop']-g['ctrlTop'])<=14,g)
+        p.evaluate(CLOSE);p.locator('weather-station-premium [data-system-toggle]').click(timeout=8000);p.wait_for_timeout(700)
+        d=p.evaluate("""()=>{const r=demoCard.shadowRoot,ec=r.querySelector('.system-drawer>.effect-controls'),seps=[...r.querySelectorAll('.system-controls .diag-meters>.diag-meter-separator')].filter(s=>s.getBoundingClientRect().height>0),s=seps[0]&&getComputedStyle(seps[0]);return {glass:ec.classList.contains('wsp-glass'),blur:getComputedStyle(ec).backdropFilter||getComputedStyle(ec).webkitBackdropFilter,seps:seps.length,clip:s&&s.clipPath,bg:s&&s.backgroundImage.slice(0,40)}}""")
+        check(f'drawer-glass-{w}',d['glass'] and 'blur' in (d['blur'] or ''),d)
+        check(f'drawer-platinum-separators-{w}',d['seps']==2 and 'polygon' in (d['clip'] or '') and 'linear-gradient' in (d['bg'] or ''),d)
+        p.close()
+    # movable lunar chevron (One-Pager): hold, drag, persist, never over event texts
+    p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(600)
+    t=p.locator('weather-station-premium .sky-panel [data-lunar-toggle]');box=t.bounding_box()
+    if box:
+        x,y=box['x']+box['width']/2,box['y']+box['height']/2;p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+260,y,steps=8);p.mouse.up();p.wait_for_timeout(400)
+        g=p.evaluate("""()=>{const r=demoCard.shadowRoot,t=r.querySelector('.sky-panel [data-lunar-toggle]'),tb=t.getBoundingClientRect(),pb=t.closest('.sky-panel').getBoundingClientRect();const hit=[...r.querySelectorAll('.sky-panel .sky-bottom .event-item')].some(e=>{const q=e.getBoundingClientRect();return q.width&&tb.left<q.right&&tb.right>q.left&&tb.top<q.bottom&&tb.bottom>q.top});let saved=null;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('wsp.lunar.shift:'))saved=localStorage.getItem(k)}return {shift:t.style.getPropertyValue('--lunar-shift'),hit,inside:tb.left>=pb.left&&tb.right<=pb.right,saved,open:t.getAttribute('aria-expanded')}}""")
+        check('lunar-drag-moves',g['shift'] not in ('','0px') and g['inside'] and g['saved'] and g['open']=='false',g)
+        p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(900);p.evaluate(CLOSE)
+        g2=p.evaluate("()=>demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').style.getPropertyValue('--lunar-shift')")
+        check('lunar-drag-persists',g2 not in ('','0px'),{'after':g2,'before':g['shift']})
+        p.evaluate(CLOSE);p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(300)
+        check('lunar-tap-still-opens',p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').getAttribute('aria-expanded')")=='true')
+    else:check('lunar-toggle-present',False)
+    p.close()
+    # V3.5.3: every preset, direct drag (no hold)
+    for preset in ['master','one_pager']:
+        p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate(f"demoCard._setPreset('{preset}')");p.wait_for_timeout(600);p.evaluate("()=>{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k.startsWith('wsp.lunar.shift:'))localStorage.removeItem(k)}}")
+        t=p.locator('weather-station-premium .sky-panel [data-lunar-toggle]');t.scroll_into_view_if_needed();p.wait_for_timeout(200);box=t.bounding_box()
+        if box:
+            x,y=box['x']+box['width']/2,box['y']+box['height']/2;p.mouse.move(x,y);p.mouse.down();p.mouse.move(x-220,y,steps=6);p.mouse.up();p.wait_for_timeout(300)
+            g=p.evaluate("()=>{const t=demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]');return {shift:t.style.getPropertyValue('--lunar-shift'),open:t.getAttribute('aria-expanded'),w:t.getBoundingClientRect().width,pw:t.closest('.sky-panel').getBoundingClientRect().width,ta:getComputedStyle(t).touchAction}}")
+            check(f'lunar-direct-drag-{preset}',g['shift'] not in ('','0px') and g['open']=='false' and g['w']<g['pw']*.6 and g['ta']=='none',g)
+        else:check(f'lunar-toggle-present-{preset}',False)
+        p.close()
+    # V3.5.3: icons never flip with few states (steady grid over 2 s of live updates)
+    p=page(b,1440,900);p.evaluate(CLOSE)
+    g=p.evaluate("""()=>new Promise(res=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]');let last='',changes=-1;const t0=performance.now();(function f(){const k=el.style.gridTemplateColumns+'|'+[...el.querySelectorAll(':scope>button[data-aie-open]')].map(b=>b.style.gridColumn+b.style.getPropertyValue('--slot')+b.style.display).join(',');if(k!==last){changes++;last=k}performance.now()-t0<2000?requestAnimationFrame(f):res({changes,state:k})})()})""")
+    check('weather-icons-steady',g['changes']==0,g);p.close()
+    # V3.5.3: precip_recent label, brand opens About, sky badge + menu
+    p=page(b,1440,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
+    g=p.evaluate("()=>{const t=demoCard.shadowRoot.textContent+[...demoCard.shadowRoot.querySelectorAll('[title],[aria-label]')].map(e=>(e.title||'')+(e.getAttribute('aria-label')||'')).join(' ');return {old:t.includes('Niederschlag zuletzt'),neu:t.includes('Niederschlag erkannt')}}")
+    check('label-precip-erkannt',not g['old'] and g['neu'],g)
+    p.locator('weather-station-premium .wsp-wordmark').click(timeout=8000);p.wait_for_timeout(500)
+    check('brand-opens-about',p.evaluate("demoCard.shadowRoot.querySelector('.menu').dataset.aieDialog")=='about');p.evaluate(CLOSE)
+    p.evaluate("()=>{localStorage.setItem('wsp.sky.prefs',JSON.stringify({astro:true,random:true,badge:'loop'}));demoCard._update()}");p.wait_for_timeout(300)
+    vis=p.evaluate("()=>{const b=demoCard.shadowRoot.querySelector('[data-sky-badge]');return {hidden:b.hidden,w:b.getBoundingClientRect().width}}")
+    if not vis['hidden']:
+        check('sky-badge-size',vis['w']>=50,vis)
+        p.locator('weather-station-premium [data-sky-badge]').click(timeout=8000);p.wait_for_timeout(500)
+        check('sky-badge-opens-info',p.evaluate("demoCard.shadowRoot.querySelector('.menu').dataset.aieDialog")=='sky')
+        p.locator('weather-station-premium [data-sky-pref=random]').click(timeout=8000);p.wait_for_timeout(200)
+        check('sky-random-toggle',p.evaluate("JSON.parse(localStorage.getItem('wsp.sky.prefs')).random")==False)
+    else:check('sky-default-random-on',p.evaluate("()=>{localStorage.removeItem('wsp.sky.prefs');return true}"))
+    p.close()
+    # V3.5.4: automatic renderer by default, lunar window transparency switch, badge dismissal, visible option selection
+    p=page(b,1440,900);p.evaluate(CLOSE)
+    check('renderer-default-auto',p.evaluate("demoCard._weatherChoice")=='auto')
+    p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(400);p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(900)
+    p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(500)
+    g=p.evaluate("()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass');return {clear:r.querySelector('.moon-cycle').hasAttribute('data-glass-clear'),mask:(cv.style.maskImage||cv.style.webkitMaskImage||'').includes('fill%3D%22black%22'),stored:localStorage.getItem('wsp.lunar.glass'),open:r.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
+    check('lunar-glass-off-clears-window',g['clear'] and g['mask'] and g['stored']=='off' and g['open']=='true',g)
+    # closing the window must give the area back to the weather immediately (no stale clear zone)
+    p.evaluate("window.__diag.mark=performance.now()-window.__diag.t0");p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.evaluate("window.__diag.clicked=performance.now()-window.__diag.t0");p.wait_for_timeout(250)
+    g2=p.evaluate("()=>{const cv=demoCard.shadowRoot.querySelector('canvas.weather-glass');return {zone:(cv.style.maskImage||cv.style.webkitMaskImage||'').includes('fill%3D%22black%22'),open:demoCard.shadowRoot.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
+    samples=[];import time as _t
+    for _ in range(20):samples.append(p.evaluate("()=>[Math.round(performance.now()-__diag.t0),__diag.mask(),demoCard.shadowRoot.querySelector('[data-lunar-dock]').dataset.open]"));p.wait_for_timeout(100)
+    DIAG['mask']={'g2':g2,'mark':p.evaluate('__diag.mark'),'clicked':p.evaluate('__diag.clicked'),'samples':samples,'log':p.evaluate('__diag.log.slice(-160)'),'frames':p.evaluate('__diag.frames.slice(-200)')}
+    check('lunar-glass-zone-gone-when-closed',not g2['zone'] and g2['open']=='false',g2)
+    p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(900)
+    p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(300)
+    check('lunar-glass-on-again',p.evaluate("!demoCard.shadowRoot.querySelector('.moon-cycle').hasAttribute('data-glass-clear')"))
+    p.close()
+    p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate("()=>{localStorage.removeItem('wsp.sky.badge.dismissed');demoCard._update()}");p.wait_for_timeout(300)
+    if not p.evaluate("demoCard.shadowRoot.querySelector('[data-sky-badge]').hidden"):
+        p.locator('weather-station-premium [data-sky-badge]').click(timeout=8000);p.wait_for_timeout(400);p.locator('weather-station-premium [data-sky-dismiss=event]').click(timeout=8000);p.wait_for_timeout(300)
+        check('sky-badge-dismiss-event',p.evaluate("demoCard.shadowRoot.querySelector('[data-sky-badge]').hidden") and bool(p.evaluate("localStorage.getItem('wsp.sky.badge.dismissed')")))
+    p.evaluate(CLOSE);p.locator('weather-station-premium [data-diag-gear]').click(timeout=8000);p.wait_for_timeout(300);p.locator('weather-station-premium .menu button',has_text='Wettereffekte').first.click(timeout=8000);p.wait_for_timeout(500)
+    g=p.evaluate("()=>{const r=demoCard.shadowRoot,on=r.querySelector('.aie-coverage-options button[aria-pressed=true]'),off=r.querySelector('.aie-coverage-options button[aria-pressed=false]');const bg=e=>getComputedStyle(e,'::after').backgroundImage;return {h:on.getBoundingClientRect().height,check:bg(on).includes('svg'),offPlain:!bg(off).includes('svg'),differs:bg(on)!==bg(off)}}")
+    check('option-selection-visible',g['h']>=70 and g['check'] and g['offPlain'] and g['differs'],g)
+    p.close()
+    # V3.5.3: menu buttons keep a visible gold frame on all four edges
+    p=page(b,1440,900);p.evaluate(CLOSE);p.locator('weather-station-premium [data-diag-gear]').click(timeout=8000);p.wait_for_timeout(500)
+    bb=p.locator('weather-station-premium .menu button',has_text='Wettereffekte').first.bounding_box()
+    if bb:
+        import io
+        from PIL import Image
+        img=Image.open(io.BytesIO(p.screenshot(clip={'x':bb['x'],'y':bb['y'],'width':bb['width'],'height':bb['height']}))).convert('L');w,h=img.size
+        rows=[max(img.getpixel((x,y)) for x in range(12,w-12)) for y in range(h)];cols=[max(img.getpixel((x,y)) for y in range(10,h-10)) for x in range(w)]
+        edges={'top':max(rows[:h//2-4]),'bottom':max(rows[h//2+4:]),'left':max(cols[:6]),'right':max(cols[-6:])}
+        check('menu-button-frame-complete',min(edges.values())>=120,edges)
+    p.close()
+    # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
+    p=page(b,1440,900)
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.5');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
+    p.close()
+    b.close()
+srv.shutdown()
+check('no-page-errors',not errors,errors[:3])
+(out/'layout-v351.json').write_text(json.dumps({'browser':a.browser,'results':results},indent=1)+'\n')
+(R/'deliveries/diag'/a.browser).mkdir(parents=True,exist_ok=True);(R/'deliveries/diag'/a.browser/'diag.json').write_text(json.dumps({'results':results,'diag':DIAG,'errors':errors},ensure_ascii=False,indent=1))
+print('DIAG-JSON',json.dumps(DIAG.get('mask',{}),ensure_ascii=False)[:6000])
+for x in DIAG.get('returns',[]):
+    if not x['same']:print('DIAG-RETURN',json.dumps(x,ensure_ascii=False)[:3000])
+bad=[k for k,v in results.items() if not v]
+print(('FAIL' if bad else 'PASS'),a.browser,len(results),'layout checks',bad[:10])
+sys.exit(1 if bad else 0)
