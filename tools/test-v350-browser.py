@@ -80,9 +80,23 @@ with runtime_server() as url,sync_playwright() as pw:
             p.evaluate('demoCard._skyMinute=null;demoCard._updateSky()')
             ok(preset+'-width-'+str(width),p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
             ok(preset+'-event-labels-'+str(width),c.locator('.solar-events .event-item').count()==5)
-            ok(preset+'-brand-single-row-'+str(width),c.locator('header').evaluate("""h=>{const b=h.querySelector('.wsp-brand-lockup'),d=h.querySelector('.system-controls'),w=b.querySelector('.wsp-wordmark'),e=b.querySelector('.wsp-edition'),i=b.querySelector('.wsp-header-emblem'),r=b.getBoundingClientRect(),q=d.getBoundingClientRect(),s=getComputedStyle(e);return !!i.naturalWidth&&!b.querySelector('.brandimg')&&w.textContent==='Weather Station'&&e.textContent==='Precision Instruments'&&getComputedStyle(w).textAlign==='left'&&s.textAlign==='left'&&Math.abs(w.getBoundingClientRect().left-r.left)<=4&&Math.abs(b.querySelector('.wsp-brand-stack').getBoundingClientRect().left-h.getBoundingClientRect().left-parseFloat(getComputedStyle(h).paddingLeft))<=4&&s.color==='rgb(208, 186, 137)'&&s.fontWeight==='400'&&w.scrollWidth<=w.clientWidth+1&&e.scrollWidth<=e.clientWidth+1&&r.right<=q.left+1&&Math.min(r.bottom,q.bottom)>Math.max(r.top,q.top)}"""))
+            ok(preset+'-brand-single-row-'+str(width),c.locator('header').evaluate("""h=>{const b=h.querySelector('.wsp-brand-lockup'),d=h.querySelector('.system-controls'),w=b.querySelector('.wsp-wordmark'),e=b.querySelector('.wsp-edition'),i=b.querySelector('.wsp-header-emblem'),r=b.getBoundingClientRect(),q=d.getBoundingClientRect(),s=getComputedStyle(e);return !!i.naturalWidth&&!b.querySelector('.brandimg')&&w.textContent==='Weather Station'&&e.textContent==='Precision Instruments'&&getComputedStyle(w).textAlign==='center'&&s.textAlign==='center'&&Math.abs(w.getBoundingClientRect().left-r.left)<=4&&Math.abs(b.querySelector('.wsp-brand-stack').getBoundingClientRect().left-h.getBoundingClientRect().left-parseFloat(getComputedStyle(h).paddingLeft))<=4&&s.color==='rgb(208, 186, 137)'&&s.fontWeight==='400'&&w.scrollWidth<=w.clientWidth+1&&e.scrollWidth<=e.clientWidth+1&&r.right<=q.left+1&&Math.min(r.bottom,q.bottom)>Math.max(r.top,q.top)}"""))
             if width in (320,390,1024):c.locator('header').screenshot(path=str(out/('header-'+preset+'-'+str(width)+'.png')))
             if width in (390,1024):c.locator('.sky-panel').screenshot(path=str(out/(preset+'-'+str(width)+'.png')))
+    # UI-01: original graphics occupy the middle header cell on wide cards.
+    p.set_viewport_size({'width':1440,'height':900})
+    p.evaluate("demoCard._setPreset('one_pager')")
+    ok('wide-header-three-cells',c.locator('header').evaluate("""h=>{const b=h.querySelector('.wsp-brand-stack').getBoundingClientRect(),w=h.querySelector('.aie-center').getBoundingClientRect(),d=h.querySelector('.system-controls').getBoundingClientRect();return b.right<=w.left+2&&w.right<=d.left+2&&Math.min(b.bottom,w.bottom,d.bottom)>Math.max(b.top,w.top,d.top)}"""))
+    # UI-02: actual shared detail-back click path, monitor fit and row geometry.
+    for width,height in [(1133,744),(1194,834)]:
+        p.set_viewport_size({'width':width,'height':height})
+        for instrument in ['pressure','rain','wind_speed','humidity','temperature']:
+            p.evaluate("k=>demoCard._detail(k)",instrument)
+            ok('detail-visible-'+instrument+'-'+str(width),c.locator('.detail').is_visible())
+            c.locator('[data-back]').tap()
+            p.wait_for_timeout(500)
+            result=p.evaluate("""async()=>{const ov=demoCard.shadowRoot.querySelector('.overview');let changes=0;const obs=new MutationObserver(rs=>changes+=rs.length);obs.observe(ov,{attributes:true,attributeFilter:['data-one-fit']});const sizes=[];for(let i=0;i<20;i++){sizes.push([ov.getBoundingClientRect().height,ov.querySelector('.sky-panel').getBoundingClientRect().height]);await new Promise(r=>setTimeout(r,50));}obs.disconnect();return {changes,spread:Math.max(...sizes.map(s=>s[0]))-Math.min(...sizes.map(s=>s[0])),skySpread:Math.max(...sizes.map(s=>s[1]))-Math.min(...sizes.map(s=>s[1]))}}""")
+            ok('detail-return-stable-'+instrument+'-'+str(width),result['changes']==0 and result['spread']<=3 and result['skySpread']<=3)
     for width in [320,390,768,1024,1440]:
         p.set_viewport_size({'width':width,'height':844 if width<768 else 768})
         c.locator('[data-diag-gear]').tap()
