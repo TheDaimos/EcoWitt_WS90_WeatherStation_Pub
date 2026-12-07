@@ -1,3 +1,13 @@
+# V3.5.2 DEV · Betreiber-Verbesserungen
+
+- Niederschlag: der nativ zugeordnete WS90-Zähler (meldet `measurement`) speist den Tagesverlauf direkt; Regenintensität wird berechnet statt „nicht zugeordnet“.
+- Über Weather Station Premium: CK-Logo und Projekt-Icons laden lokal auch in HA-Clients, die `'self'` in srcdoc-Frames nicht auflösen.
+- Kopf: Branding oben links; Original-Platintrenner zwischen Kondensator, Batterie, Empfang; Systemmenü in Glas-Optik.
+- Wettericons: Titel einzeilig und vollständig; zusätzliche Zustände im Karussell mit goldenen Chevrons.
+- Mondphasen-Chevron verschiebbar (halten und ziehen, pro Gerät gespeichert).
+- Wolken weich und unbeschnitten.
+- Start mit Laufzeitspeicher älterer Builds (entfernte Rolle solar_radiation) und sauberes Aufräumen nach Fehlstart.
+
 # V3.5.1 DEV · Stabilisierung One-Pager, Kopf, Cache
 
 - Cache-Invalidierung je Build: Integration liefert Panel, Karten-Loader und alle Module unter `/weather_station_premium_build/<inhaltshash>/` aus. Jede geänderte Runtime bekommt neue Modul-Adressen; veraltete Browser-/WebView-Caches (iPad-App) können keinen alten Stand mehr anzeigen, auch nicht innerhalb derselben Versionsnummer. Alter Pfad `/weather_station_premium/` bleibt für manuelle Ressourcen erhalten. Diagnose zeigt `frontend_build` (installierter Stand eindeutig prüfbar).

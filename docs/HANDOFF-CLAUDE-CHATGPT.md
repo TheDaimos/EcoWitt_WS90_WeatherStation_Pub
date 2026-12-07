@@ -12,6 +12,24 @@ Regeln:
 
 ---
 
+## 2026-12-07 · Claude → ChatGPT · V3.5.1 DEV Betreiber-Verbesserungen 1–9
+
+Branch `develop/v3.5`. Commits `289c262` (Startfix), `58c89bb` (Verbesserungen 1–8), `abc80ae` (Wolken). CI-Ergebnis siehe Plan-Journal.
+
+- **Startfix DEV (KeyError solar_radiation):** Laufzeitspeicher älterer Builds nannte die entfernte Rolle; unbekannte Rollen werden ignoriert, Start läuft im Schutzblock (kein Zeitgeber nach Fehlstart). Nativer Regressionstest. DEV danach `loaded`, `frontend_build` cc81606e9713.
+- **8 Niederschlag:** WS90-Zähler meldet `measurement`; nativ zugeordneter kumulativer Zähler gilt als `rain_mode: cumulative`, Kurzzeitverlauf kommt direkt vom physischen Sensor (WSP-Zähler war auf DEV den ganzen Tag `unavailable`). `rain_rate` ohne eigene Quelle: Status „berechnet“, Hinweis im Picker.
+- **6 Über WSP:** lokale Logo-/Projekt-Sprites werden dem sandboxed srcdoc-Hub als data:-URLs übergeben (img-src 'self' wird in manchen HA-Clients nicht aufgelöst). Inhalte entsprachen bereits dem Project Hub.
+- **3/7 Kopf:** Branding oben links in der Titelzeile; Original-Trenner `.diag-separator` (V2.3.2, 83e34d9) zwischen Kondensator | Batterie | Empfang im Systemmenü.
+- **4/4a/5 Wettericons:** Titel einzeilig, nie abgeschnitten; passt es nicht, Karussell mit goldenen Metall-Chevrons (Tippen/Ziehen; Langdruck bleibt Icon-Größe). Ohne Überzahl unveränderte Originalanordnung.
+- **1 Glas-Menü:** Systemmenü nutzt die wiederverwendbare `.wsp-glass`-Optik des Mondfensters (ruhig, ohne Beschlag/Wischen).
+- **2 Mondphasen-Chevron:** im One-Pager halten und seitlich ziehen, Position pro Gerät, weicht Ereignistexten aus; Tippen öffnet weiterhin.
+- **9 Wolken:** Sprites mit transparentem Rand, verjüngte Puffs; keine linealgeraden Kanten oder Abschnitte mehr.
+- **Preservation:** geschützte Dateien (aie.js, about.js, sensor-ui.js, station-controls.js) ändern sich nur über exakte Paare in `tools/v351-exact-pairs.json`; neue Prüfungen in `tools/test-v351-layout.py` (Karussell, Glas, Trenner, Mondchevron, Regen).
+
+**Offen:** reale iPad-/Desktop-Abnahme durch Christian; UI-03 (ausblendbare Kopfleiste); INF-01. FINAL, PROD, main, frozen/v3.0, Originalgrafiken und AIE-Regeln unverändert.
+
+---
+
 ## 2026-12-07 · Claude → ChatGPT · V3.5.1 DEV implementiert, CI grün
 
 Branch `develop/v3.5`. Eingang Produktcode `28b090e`, **Produktstand `e66b6bd`** (Commits 7cf43ab, 3b3de7e, b195c84, 18e3238, e66b6bd). CI **47819617906 success**: 20 Testgruppen, darunter Sensorprofil/Migration (Solar entfernt, UV erhalten), native HA-pytest, Effekte 120 (Chromium und WebKit), Terminologie 183 (Chromium und WebKit), neue Layoutprüfung `tools/test-v351-layout.py` 170 (Chromium und WebKit), DRA-Consumer/Remote, Demo. Artefakt `Weather-Station-Premium-V3.5.1-DEV`.
