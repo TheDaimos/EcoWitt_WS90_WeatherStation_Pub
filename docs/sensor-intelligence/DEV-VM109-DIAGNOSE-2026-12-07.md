@@ -18,8 +18,23 @@ Private Entity- und Geräte-IDs sind hier durch Rollen bzw. Unique-ID-Endungen e
 | Entity-IDs | auf Bereichsnamen umbenannt, Signalstärke behält die alte ID | Bereichsname, Signalstärke ohne Bereich | Bestätigt RT-21: keine Entity-ID-Logik |
 | Unique-ID-Endungen, translation_key, Klassen, Einheiten | identisch | identisch | Profil-Fingerabdruck trägt auf beiden Systemen |
 | Niederschlagsmenge | 2,0 mm, `measurement` | 2,0 mm, `measurement` | gleicher Zählerstand auf beiden Empfängern |
-| Batterie | 56 % | 100 % | **Abweichung:** gleicher Sender, aber unterschiedliche Werte. Vermutlich ein veralteter oder anders dekodierter Wert auf einem Empfänger. Prüfen, bevor die Batterie-Rolle Diagnosen auslöst |
+| Batterie | 56 % (09:10) | 56 % (09:10) | **Korrigiert:** keine Abweichung zwischen den Empfängern. Die erste PROD-Lesung (100 % um 08:41) und die DEV-Lesung (56 % um 09:10) stammen aus verschiedenen Zeitpunkten. Siehe Abschnitt 2a |
 | Signalstärke | −53 dBm | −86 dBm | erwartbar (unterschiedliche Empfänger) |
+
+## 2a. Korrektur und neuer Befund: Tageszyklus der Batterieanzeige
+
+Eine erste Fassung dieser Diagnose meldete eine Batterieabweichung DEV 56 % / PROD 100 %. **Das war falsch.** Die Werte wurden zu unterschiedlichen Zeitpunkten gelesen. Christian hat beide Geräteseiten gleichzeitig geprüft: auf beiden Systemen 56 %.
+
+Die PROD-Historie (04.–07.12.) zeigt dabei ein wiederkehrendes Muster:
+
+- **Abends:** etwa ab 22–23 Uhr steigt die Anzeige von 56–59 % in Stufen auf 100 %, meist bis 00:40–03:10 Uhr.
+- **Morgens:** zwischen 08:30 und 09:20 Uhr fällt sie schlagartig zurück auf 59 % bzw. 56 %.
+
+Der Zyklus wiederholt sich täglich. Der Batteriewert der WS90 ist damit **kein zuverlässiger Ladezustand**. Für WSP folgt daraus:
+
+- Die Batterie-Rolle bleibt eine Diagnose-Anzeige ohne automatische Warnschwelle.
+- Es gibt keinen „Batterie schwach“-Alarm aus Einzelwerten, und kein Trend wird als Entladung gedeutet.
+- Die Ursache des Tageszyklus (Temperatur, Kondensator- bzw. Solarladung, Gerätelogik) ist **ungeklärt**. Sie wird nicht geraten, sondern als offener Punkt geführt.
 
 ## 3. Tatsächlich gespeicherte Zuordnung der nativen Integration
 
@@ -58,6 +73,6 @@ Die Herkunft der Zuordnungen ist unbekannt: Das Schema enthält noch kein `origi
 
 ## 6. Offen
 
-- **Batterieabweichung** zwischen DEV (56 %) und PROD (100 %) bei derselben Station klären: Werte über die Zeit vergleichen, Empfänger und Paketzähler prüfen.
+- **Tageszyklus der Batterieanzeige** (56 % ↔ 100 %, siehe 2a): Ursache ungeklärt. Bis dahin keine Warnschwelle und keine Ladezustandsaussage aus der Batterie-Rolle.
 - **Rücksetzverhalten** des Niederschlagszählers weiterhin unbestätigt (Reset-Grenze 0,2 mm bleibt Vorschlag).
 - `station_device` (gespeicherte Geräteauswahl) ist über MCP nicht lesbar, weil die Options-Abfrage fehlschlägt. Bei Bedarf im Konfigurationscenter von WSP ablesen.
