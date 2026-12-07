@@ -14,12 +14,12 @@
       "bytes": 4208
     },
     "about.js": {
-      "sha256": "04f8bcc85c74cd1d2e25598d2361a0644d24afb474bf864d3bc20044db3bfcdd",
-      "bytes": 37413
+      "sha256": "165e6c2666f0c3f068fe4b67989bb5daab0830816d6dd891270da41451439a85",
+      "bytes": 38653
     },
     "aie.js": {
-      "sha256": "eb236119b5644d7cd9b25a6db9c589c031f0dd39755f30d50ea6a7bcf0cb2987",
-      "bytes": 56166
+      "sha256": "58e4c6dcbf90b84c9a11a321a0731d429953d400e10e84539646065975d9c4dd",
+      "bytes": 62842
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -870,20 +870,20 @@
       "bytes": 15085
     },
     "configuration-center.js": {
-      "bytes": 49372,
-      "sha256": "1cf5d60b5c56ac1a0459ada16128a7c944004e0c965975f35be81653b1b7cf47"
+      "bytes": 49593,
+      "sha256": "228d2a730c523be1d2172356fff4863fc758c698c01dd9de988860e6e56cc6c9"
     },
     "configuration-model.js": {
-      "bytes": 23502,
-      "sha256": "60d3750f785888dd431aa5a26fdf52281d815f887f09647d789173e37cb0a658"
+      "bytes": 24021,
+      "sha256": "e3cde2c5dedc4c7ed442e08b18cf461dcb890563ed700dc76c36850c05ac39b7"
     },
     "diagnostics.js": {
       "bytes": 27944,
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
     "glass-window.js": {
-      "sha256": "fc893dfea1de5485f8a70c61386c69af17dbf50c2c7c98e27b4d3e6fbe23d04c",
-      "bytes": 7104
+      "sha256": "4c9f0373c27a21ca0967dee9246c13822cb634b0cae6a7092b37de2327881d26",
+      "bytes": 11907
     },
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
@@ -918,8 +918,8 @@
       "bytes": 2285
     },
     "sensor-ui.js": {
-      "sha256": "057c5d05a139ba85eb70fdc545fa73955893bf7e3cb64d9baeb9937f2f4c57b6",
-      "bytes": 5039
+      "sha256": "14760d106a0d5e7a47f9f18009c0ad86f95eb252b8b53768d28dac03f8ba6cd4",
+      "bytes": 5480
     },
     "sensor-visibility.js": {
       "bytes": 13657,
@@ -930,8 +930,8 @@
       "bytes": 948
     },
     "station-controls.js": {
-      "sha256": "5a2a77fd50427a809812b80e0871678a66614d8d74bf783c54ec2005b86aa4a5",
-      "bytes": 30492
+      "sha256": "cb7552666211c0f98b493c30709f233f337f39c3ac206ed2e5b4243a167131d4",
+      "bytes": 31113
     },
     "views.js": {
       "sha256": "ff45e9545ee58d281e0943c7227134436f9ae6fc5d60c7ab38267f4ef90e79e8",
@@ -970,8 +970,8 @@
       "bytes": 59654
     },
     "weather-station-premium.js": {
-      "bytes": 176522,
-      "sha256": "6642eba17d15dc8c36f388839f84769a2ef1be11fc4222957c6e51fee5513d53"
+      "bytes": 176788,
+      "sha256": "adb562390455d10fe159d8cfe6b2d41ae96311c7924b41249519aec8152565f8"
     }
   }
 }

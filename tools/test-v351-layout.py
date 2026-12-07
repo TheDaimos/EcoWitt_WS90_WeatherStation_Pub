@@ -77,6 +77,56 @@ with sync_playwright() as pw:
         check(f'weather-labels-not-cut-{w}',g['cut']==0,g)
         if w in (1440,834,390):p.screenshot(path=str(out/f'header-{w}.png'),clip={'x':0,'y':0,'width':w,'height':260})
         p.close()
+    # 4) V3.5.1 operator improvements: carousel (titles never cut, single line), gold chevrons, brand top-left,
+    #    drawer glass + original platinum separators, movable lunar chevron, native rain counter.
+    CLOSE="()=>{for(const m of demoCard.shadowRoot.querySelectorAll('dialog.menu[open]'))m.querySelector('[data-close-menu]')?.click();}"
+    MANY="""()=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state='dew_possible';st.attributes.nebenzustaende=['cold','sunny_possible','fog_possible','frost','hoarfrost_possible','mist_possible','wet_unknown','precip_recent'];demoCard.hass={...h,states:{...h.states}}}"""
+    CAR="""()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),vis=[...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none'&&b.offsetParent);
+     const names=vis.map(b=>b.querySelector('.name'));const nav=[...el.querySelectorAll('.aie-nav')];
+     return {carousel:el.dataset.carousel,visible:vis.length,cut:names.filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.textContent),
+      lines:names.filter(n=>n.getClientRects().length>1||n.getBoundingClientRect().height>parseFloat(getComputedStyle(n).lineHeight)*1.6).length,
+      navShown:nav.filter(n=>!n.hidden&&n.offsetParent).length,navInCard:nav.filter(n=>!n.hidden).every(n=>{const r=n.getBoundingClientRect(),c=demoCard.shadowRoot.querySelector('ha-card').getBoundingClientRect();return r.left>=c.left-1&&r.right<=c.right+1}),
+      overlap:vis.some((b,i)=>vis.some((o,j)=>j>i&&(()=>{const x=b.getBoundingClientRect(),y=o.getBoundingClientRect();return x.left<y.right-1&&y.left<x.right-1})()))}}"""
+    for w in [1920,1440,1194,1024,834,768,600,390,360]:
+        p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE);g=p.evaluate(CAR)
+        check(f'carousel-active-{w}',g['carousel']=='true' and g['navShown']==2 and g['navInCard'],g)
+        check(f'carousel-titles-complete-{w}',not g['cut'] and g['lines']==0 and not g['overlap'],g)
+        before=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
+        p.evaluate(CLOSE);p.locator('weather-station-premium .aie-next').click(timeout=8000);p.wait_for_timeout(250);g2=p.evaluate(CAR)
+        after=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
+        check(f'carousel-rotates-{w}',before!=after and not g2['cut'] and g2['lines']==0 and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),g2)
+        if w in (1440,390):p.screenshot(path=str(out/f'carousel-{w}.png'),clip={'x':0,'y':0,'width':w,'height':260})
+        p.close()
+    # few states: original layout, no chevrons
+    p=page(b,1440,900);g=p.evaluate(CAR);check('carousel-off-with-few-states',g['carousel']!='true' and g['navShown']==0 and not g['cut'],g);p.close()
+    for w in [1920,1440,1024]:
+        p=page(b,w,900)
+        g=p.evaluate("""()=>{const r=demoCard.shadowRoot,b=r.querySelector('.wsp-brand-lockup').getBoundingClientRect(),d=r.querySelector('.system-controls').getBoundingClientRect(),cw=r.querySelector('ha-card').clientWidth;return {cw,brandTop:b.top,ctrlTop:d.top}}""")
+        if g['cw']>=800:check(f'brand-top-left-{w}',abs(g['brandTop']-g['ctrlTop'])<=14,g)
+        p.evaluate(CLOSE);p.locator('weather-station-premium [data-system-toggle]').click(timeout=8000);p.wait_for_timeout(700)
+        d=p.evaluate("""()=>{const r=demoCard.shadowRoot,ec=r.querySelector('.system-drawer>.effect-controls'),seps=[...r.querySelectorAll('.system-controls .diag-meters>.diag-meter-separator')].filter(s=>s.getBoundingClientRect().height>0),s=seps[0]&&getComputedStyle(seps[0]);return {glass:ec.classList.contains('wsp-glass'),blur:getComputedStyle(ec).backdropFilter||getComputedStyle(ec).webkitBackdropFilter,seps:seps.length,clip:s&&s.clipPath,bg:s&&s.backgroundImage.slice(0,40)}}""")
+        check(f'drawer-glass-{w}',d['glass'] and 'blur' in (d['blur'] or ''),d)
+        check(f'drawer-platinum-separators-{w}',d['seps']==2 and 'polygon' in (d['clip'] or '') and 'linear-gradient' in (d['bg'] or ''),d)
+        p.close()
+    # movable lunar chevron (One-Pager): hold, drag, persist, never over event texts
+    p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(600)
+    t=p.locator('weather-station-premium .sky-panel [data-lunar-toggle]');box=t.bounding_box()
+    if box:
+        x,y=box['x']+box['width']/2,box['y']+box['height']/2;p.mouse.move(x,y);p.mouse.down();p.wait_for_timeout(500);p.mouse.move(x+260,y,steps=8);p.mouse.up();p.wait_for_timeout(400)
+        g=p.evaluate("""()=>{const r=demoCard.shadowRoot,t=r.querySelector('.sky-panel [data-lunar-toggle]'),tb=t.getBoundingClientRect(),pb=t.closest('.sky-panel').getBoundingClientRect();const hit=[...r.querySelectorAll('.sky-panel .sky-bottom .event-item')].some(e=>{const q=e.getBoundingClientRect();return q.width&&tb.left<q.right&&tb.right>q.left&&tb.top<q.bottom&&tb.bottom>q.top});let saved=null;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('wsp.lunar.shift:'))saved=localStorage.getItem(k)}return {shift:t.style.getPropertyValue('--lunar-shift'),hit,inside:tb.left>=pb.left&&tb.right<=pb.right,saved,open:t.getAttribute('aria-expanded')}}""")
+        check('lunar-drag-moves',g['shift'] not in ('','0px') and g['inside'] and not g['hit'] and g['saved'] and g['open']=='false',g)
+        p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(900);p.evaluate(CLOSE)
+        g2=p.evaluate("()=>demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').style.getPropertyValue('--lunar-shift')")
+        check('lunar-drag-persists',g2 not in ('','0px'),{'after':g2,'before':g['shift']})
+        p.evaluate(CLOSE);p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(300)
+        check('lunar-tap-still-opens',p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').getAttribute('aria-expanded')")=='true')
+    else:check('lunar-toggle-present',False)
+    p.close()
+    # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
+    p=page(b,1440,900)
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.1');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
+    p.close()
     b.close()
 srv.shutdown()
 check('no-page-errors',not errors,errors[:3])

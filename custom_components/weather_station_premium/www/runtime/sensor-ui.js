@@ -28,6 +28,8 @@ export function restoreSensorView(c,state=c._sensorViews?.[sensorContext(c)]){
 export function sourceReady(c,v,k){const h=c._rawHass||c._hass,s=sourceStatus(v.sources[k],SOURCE_SPECS[k],h);if(s.status==='computed'&&k==='dew_point'){const t=sourceStatus(v.sources.temperature,SOURCE_SPECS.temperature,h),rh=sourceStatus(v.sources.humidity,SOURCE_SPECS.humidity,h);return t.status==='ready'&&rh.status==='ready'&&t.value>=-45&&t.value<=60&&rh.value>0;}if(s.status==='computed'&&k==='sun')return Number.isFinite(h?.states?.['sun.sun']?.attributes?.elevation);return ['ready','computed'].includes(s.status);}
 export function sensorStatus(c,k,v){
  if(k==='rain_total'&&v.sources.rain.mode!=='disabled'&&(!v.sources[k].entity||v.sources[k].entity==='sensor.wetterstation_regenzaehler')&&(c._rawHass||c._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.backend==='native')return {status:'computed',warn:false,kind:'computed',text:'Intern automatisch · externer Statistikzähler optional'};
+ // V3.5.1: without an own mm/h sensor WSP derives the intensity from the cumulative counter (WS90 has none).
+ if(k==='rain_rate'&&!v.sources[k]?.entity&&v.sources.rain?.mode==='entity'&&v.sources.rain.entity&&(c._rawHass||c._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.backend==='native')return {status:'computed',warn:false,kind:'computed',text:'Aus kumulativem Zähler berechnet · externe mm/h-Anzeige optional'};
  const source=v.sources[k],s=sourceStatus(source,SOURCE_SPECS[k],c._rawHass||c._hass);
  const unassigned=s.status==='unconfigured'||s.status==='disabled'&&!source?.entity;
  const disabled=s.status==='disabled'&&!unassigned;

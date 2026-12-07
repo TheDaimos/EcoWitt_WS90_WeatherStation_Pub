@@ -38,10 +38,22 @@ function dashboardTips(asset){
  '<section class="wsp-tip-step"><h3>3 · Vollständiges Dashboard</h3><p>Für ein neues leeres Dashboard den vollständigen Inhalt im Rohkonfigurationseditor übernehmen. Nicht über die Konfiguration eines bestehenden Dashboards kopieren.</p>'+dashboardCode('dashboard','Vollständiges Dashboard',dashboard,asset)+'</section>'+
  '<p class="wsp-tip-note">Keine erneute Sensorzuordnung in der YAML erforderlich, sobald die native Einrichtung abgeschlossen ist. Weitere Informationen: <a href="https://www.home-assistant.io/dashboards/views" target="_blank" rel="noopener noreferrer">HA Dashboard-Ansichten</a>.</p></div></details>';
 }
+// V3.5.1: the hub document is a sandboxed srcdoc with img-src 'self' data:. Some HA clients do not resolve
+// 'self' for srcdoc frames, so the local logo and project sprites stayed empty. The host fetches the same local
+// assets once and hands them to the frame as data: URLs (no network beyond the integration's own files).
+const hubAssetCache=new Map();
+function assetData(url){
+ if(!hubAssetCache.has(url))hubAssetCache.set(url,fetch(url).then(r=>r.ok?r.blob():Promise.reject(r.status)).then(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);})).catch(()=>{hubAssetCache.delete(url);return null;}));
+ return hubAssetCache.get(url);
+}
+function inlineAssets(doc){
+ for(const img of doc.images){const url=img.getAttribute('src')||'';if(/^https?:/.test(url))assetData(url).then(data=>{if(data&&img.isConnected&&img.getAttribute('src')===url)img.src=data;});}
+ for(const style of doc.querySelectorAll('style')){for(const [,url] of style.textContent.matchAll(/url\(["']?(https?:[^"')]+)["']?\)/g))assetData(url).then(data=>{if(data&&style.isConnected)style.textContent=style.textContent.split(url).join(data);});}
+}
 export function bindDashboardTips(menu){
  const frame=menu.querySelector('[data-wsp-project-hub]');if(!frame)return;
  let bound;
- const bind=()=>{const doc=frame.contentDocument;if(!doc||bound===doc||!doc.getElementById('dashboard-tips'))return;bound=doc;
+ const bind=()=>{const doc=frame.contentDocument;if(!doc||bound===doc||!doc.getElementById('dashboard-tips'))return;bound=doc;inlineAssets(doc);
  const copy=async button=>{const id=button.dataset.wspCopy;if(!['card','view','dashboard'].includes(id))return;const code=doc.getElementById('wsp-code-'+id),status=doc.getElementById('wsp-copy-status-'+id);if(!code||!status)return;const value=code.textContent;let ok=false;
  try{await navigator.clipboard.writeText(value);ok=true;}catch{
   const area=document.createElement('textarea');area.value=value;area.readOnly=true;Object.assign(area.style,{position:'fixed',left:'0',top:'0',width:'1px',height:'1px',opacity:'0',pointerEvents:'none'});menu.querySelector('.menubox').append(area);
