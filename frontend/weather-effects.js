@@ -79,8 +79,12 @@ function stuckSprite(seed){const S2=64,c=mk(S2,S2),x=c.getContext('2d'),r=prng(s
   const g=x.createRadialGradient(px,py,0,px,py,rr);g.addColorStop(0,'rgba(250,252,255,.85)');g.addColorStop(.6,'rgba(232,240,250,.55)');g.addColorStop(.9,'rgba(170,190,215,.25)');g.addColorStop(1,'rgba(170,190,215,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,rr,0,7);x.fill()}
  x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,16,0,52);g.addColorStop(0,'rgba(255,255,255,.15)');g.addColorStop(1,'rgba(120,145,180,.4)');x.fillStyle=g;x.fillRect(0,0,S2,S2);
  x.globalCompositeOperation='source-over';x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.ellipse(27,25,4,2,-.5,0,7);x.fill();return c}
-function cloudSprite(seed,dark){const c=mk(360,170),x=c.getContext('2d'),r=prng(seed);
- for(let k=0;k<26;k++){const px=40+r()*280,py=70+(r()-.5)*50-Math.sin((px-40)/280*Math.PI)*30,rr=24+r()*44;
+/* V3.5.1: clouds get a transparent margin (CLOUD_PAD) so no puff is clipped by the sprite bounds any more
+   (the clipping produced ruler-straight tops/bottoms and cut-off left sides). Puffs are smaller towards the
+   ends and a few extra turrets break up the outline, so every edge fades out softly and irregularly. */
+const CLOUD_PAD=72;
+function cloudSprite(seed,dark){const c=mk(360+CLOUD_PAD*2,170+CLOUD_PAD*2),x=c.getContext('2d'),r=prng(seed);x.translate(CLOUD_PAD,CLOUD_PAD);
+ for(let k=0;k<34;k++){const turret=k>=26,u=r(),px=40+u*280,taper=.55+.45*Math.sin(u*Math.PI),py=(turret?52:72)+(r()-.5)*(turret?36:46)-Math.sin(u*Math.PI)*(turret?38:26),rr=(turret?16+r()*26:22+r()*40)*taper;
   const g=x.createRadialGradient(px,py-rr*.3,0,px,py,rr);
   if(dark){g.addColorStop(0,'rgba(34,46,68,.55)');g.addColorStop(1,'rgba(14,22,38,0)')}else{g.addColorStop(0,'rgba(255,255,255,.5)');g.addColorStop(.7,'rgba(205,220,238,.25)');g.addColorStop(1,'rgba(190,205,225,0)')}
   x.fillStyle=g;x.beginPath();x.arc(px,py,rr,0,7);x.fill()}return c}
@@ -252,7 +256,7 @@ export class WeatherGlass{
   if(tgt>this.ledge)this.ledge=Math.min(tgt,this.ledge+dt*clamp(D.snow*.25,.2,3));else if(D.T>.5||this.mode==='off'||this.mode==='clear')this.ledge=Math.max(0,this.ledge-dt*(.4+Math.max(0,D.T)*.1));}
  /* ----- sky behind the instruments ----- */
  stepSky(dt){const D=this.D,W=this.W,H=this.H,I=this.intensity;this.time+=dt;
-  for(const c of this.clouds){c.x+=(D.wx>=0?1:-1)*(3+D.wind*.45)*c.v*dt;if(c.x>W+40)c.x=-380*c.s;if(c.x<-400*c.s)c.x=W+20}
+  for(const c of this.clouds){c.x+=(D.wx>=0?1:-1)*(3+D.wind*.45)*c.v*dt;if(c.x>W+40+CLOUD_PAD*c.s)c.x=-(380+CLOUD_PAD)*c.s;if(c.x<-(400+CLOUD_PAD)*c.s)c.x=W+20+CLOUD_PAD*c.s}
   const want=D.rain>0&&this.sky?Math.min(420,Math.round((D.rain*20+30)*I*W/500*Math.min(2,H/650))):0;
   while(this.streaks.length<want)this.streaks.push({x:rand(-W*.3,W*1.3),y:rand(-H,0),z:Math.random()});let excess=this.streaks.length-want;
   for(const s of this.streaks){const v=650+s.z*650;s.y+=v*dt;s.x+=v*dt*D.wx*.8;if(s.y>H+30){if(excess>0){s.dead=true;excess--;continue}s.y=rand(-80,-10);s.x=rand(-W*.3,W*1.3)}}if(this.streaks.some(s=>s.dead))this.streaks=this.streaks.filter(s=>!s.dead);
@@ -290,8 +294,8 @@ export class WeatherGlass{
   if(this.paintSky&&sun>-3){const sy=H*.82-clamp(sun,-3,60)/60*H*.72,sxp=W*.22,v=clamp((sun+3)/8,0,1)*(1-cl*.85),g=c.createRadialGradient(sxp,sy,0,sxp,sy,H*.5);
    g.addColorStop(0,`rgba(255,240,205,${.75*v})`);g.addColorStop(.06,`rgba(255,225,170,${.4*v})`);g.addColorStop(.35,`rgba(255,200,140,${.08*v})`);g.addColorStop(1,'rgba(255,200,140,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
   this.extras?.renderSkyBack(c);c.globalAlpha=1;
-  if(cl>0)for(const k of this.clouds){const al=clamp(cl*1.25-k.o*.9,0,1);if(al<=0)continue;const sp=S.CLOUDS[k.k],w=360*k.s,h=170*k.s;
-   c.globalAlpha=al*(.35+.55*D.dark);c.drawImage(sp.d,k.x,k.y,w,h);c.globalAlpha=al*(1-D.dark)*.55;c.drawImage(sp.l,k.x,k.y,w,h);if(this.flash>0){c.globalAlpha=this.flash*al*.9;c.drawImage(sp.l,k.x,k.y,w,h)}}
+  if(cl>0)for(const k of this.clouds){const al=clamp(cl*1.25-k.o*.9,0,1);if(al<=0)continue;const sp=S.CLOUDS[k.k],w=(360+CLOUD_PAD*2)*k.s,h=(170+CLOUD_PAD*2)*k.s,cx=k.x-CLOUD_PAD*k.s,cy=k.y-CLOUD_PAD*k.s;
+   c.globalAlpha=al*(.35+.55*D.dark);c.drawImage(sp.d,cx,cy,w,h);c.globalAlpha=al*(1-D.dark)*.55;c.drawImage(sp.l,cx,cy,w,h);if(this.flash>0){c.globalAlpha=this.flash*al*.9;c.drawImage(sp.l,cx,cy,w,h)}}
   c.globalAlpha=1;
   if(D.fogSky>0){for(let i=0;i<4;i++){const y=Math.min(H,700)*(.25+i*.2)+Math.sin(t*.07+i)*20,x=((t*(4+D.wind)*(i%2?1:-1)*.6+i*W*.4)%(W*1.6))-W*.3,fg=c.createRadialGradient(x,y,0,x,y,W*.7);
    fg.addColorStop(0,`rgba(${mix([60,70,88],[190,200,212],1-D.dark*.8).join(',')},${.3*D.fogSky})`);fg.addColorStop(1,'rgba(150,160,175,0)');c.fillStyle=fg;c.fillRect(0,0,W,H)}}
