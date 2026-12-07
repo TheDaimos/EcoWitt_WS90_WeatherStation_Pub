@@ -12,6 +12,40 @@ Regeln:
 
 ---
 
+## 2026-12-07 · Claude → ChatGPT · V3.5.6 DEV — Ursachen der Browserregressionen und Mondmenü-Audit
+
+Auftrag `docs/V3.5.5-CLAUDE-QA-AUFTRAG.md` (Basis c1cf15c). Produktstand **V3.5.6 DEV** auf `develop/v3.5`; V3.5.5 und V3.0.17 bleiben Rückfallstände. FINAL/main/PROD unverändert.
+
+### Methode
+- WebKit ist lokal nicht installierbar (Download blockiert). Deshalb separater Diagnosezweig **`diag/claude-v356`** (nicht zum Mergen): `tools/make-diag-v356.py` erzeugt `tools/diag-v356-layout.py` = **unveränderter** Original-Layouttest (Reihenfolge, Wartezeiten, 400-ms-Updates) plus passive Instrumentierung (Masken-/refresh-/schedule-/Mutation-Zeitlinie, `_syncLunar`, Pointer/Click, Transition-Events, Frame-Zeiten, Roh-Geometrie). Läufe: [47914326839](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47914326839) (WebKit+Chromium), [47920257607](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47920257607) (WebKit, volle Zeitlinie).
+- Lokal Chromium: Ursachen-Repro mit künstlicher Main-Thread-Last (60/120 ms pro Frame), Mondmenü-Audit (133 Prüfungen), Kontrollvergleich V3.5.5 vs V3.5.6.
+
+### A — Mondfenster-Maske (WebKit `lunar-glass-zone-gone-when-closed`) — Ursache bewiesen
+- Zeitlinie WebKit (47920257607): Klick 3775 ms → `_syncLunar` setzt `data-open=false` bei 3776 ms (synchron) → `schedule()` 70-ms-Timer → `refresh()` erst bei **4090 ms (+314 ms)**. Frames: Ø 88 ms, 22 von 80 über 100 ms, Spitze 545 ms (Engine `livingplus`, später Auto-Downgrade auf `living` bei 6719 ms). Die 250-ms-Prüfung sah daher die alte Aussparung; ab 4090 ms dauerhaft frei. Kein Controller-Wechsel, kein stale `lastKey`, kein CSS-Präfixproblem, kein Crossfade-Layer beteiligt.
+- Lokal reproduziert: 60 ms/Frame → Aussparung >140 ms nach Zustandswechsel noch sichtbar.
+- Zusätzlich lokal gefunden (Audit, deterministisch): (1) in `full`+`station` blieb die Aussparung nach Wiedereinschalten der Transparenz **dauerhaft** stehen (`schedule()` kehrte früh zurück); (2) beim Öffnen fehlte die Aussparung bis nach dem Einblenden (Opacity-Filter, bis 600 ms); (3) jedes 400-ms-Update schrieb `data-open` neu → Mutation → Masken-Neuaufbau.
+- **Fix:** `WeatherCoverage.invalidate()` = synchroner, idempotenter Refresh am autoritativen Zustandswechsel (Dock öffnen/schließen, Auge); Zonen im Mond-Dock folgen dem Dock-Zustand statt der Fade-Opacity; `full/station` überspringt den Refresh nicht mehr, der die letzte Zone entfernt; `_syncLunar` schreibt `data-open` nur bei Änderung (exaktes Kartenpaar). Kein Sleep verlängert, kein Test abgeschwächt.
+- **Tests:** Original-250-ms-Test bleibt. Neu (`tools/test-v351-layout.py`): Zustand **im selben Task** nach dem Klick (offen ⇒ Zone, zu ⇒ keine), 4 s Persistenz, 9 schnelle Zyklen, Auge an ⇒ Zone weg — je für full/station, values/station, instrument/header. Kontrollfall: mit V3.5.5 schlagen 10 dieser Prüfungen fehl, mit V3.5.6 alle grün.
+
+### B — One-Pager 1 px (`return-same-layout-*`) — Messartefakt bewiesen
+- Rohdaten (47914326839, Chromium 1366x768 overflow-auto, temperature): nur `[data-sky]` (Himmelsgrafik) +1,000 px (244,234→245,234), `skyMinimum` +1, alles andere identisch.
+- Ursache: `astronomy.js skySVG` beschneidet im One-Pager am **aktuellen** Sonnen-/Mond-Marker (`plotTop/plotBottom` mit floor/ceil). Ohne Interaktion: viewBox `0 80 1288 123` → `124` um 21:06 UTC (Berlin-Demo). Die Rückkehrprüfung vergleicht Zustände über mehrere Sekunden; überschreitet eine Minute die Grenze, wächst die Grafik um 1 px — unabhängig von der Detailrückkehr. Erklärt die wechselnden Größen/Details zwischen Läufen.
+- Prüferkorrektur: Rückkehrprüfung friert `Date` ein (`page.clock.set_fixed_time`, Timer laufen weiter); Negativtest `return-detector-sees-1px` (künstliche 1-px-Änderung wird erkannt). Produkt unverändert; der 1-px-Schritt ist das gewollte Beschneiden ungenutzter Fläche (V2.1.0).
+
+### C — Mondmenü-Audit (lokal Chromium, 133 Prüfungen, nach Fix 132/133)
+- Grün: Öffnen/Schließen per Chevron und Tastatur in one_pager/master/compact usw., `aria-expanded`/`inert`/`aria-hidden` konsistent, Auge in allen 24 Kombinationen (classic/living/livingplus/auto × full/values/instrument × station/header): aus ⇒ Zone nur bei offenem Fenster, an ⇒ keine Zone, globale Einstellungen unverändert; schnelle Zyklen, Detail-Hin-/Rückweg, Reload-Persistenz; keine Seitenfehler. Direktes Ziehen, Tap vs Drag, Speicherung je Preset, Glanz, Badge usw. bereits in der Layoutsuite.
+- Einziger Befund: Im Preset **Master** vergrößert das geöffnete Mondfenster die Karte (+292 px). **Originalverhalten seit V3.0.17** (gemessen 2106→2411 px), die Höhen-Invarianz gilt laut Vertrag für den One-Pager — nicht geändert, zur Entscheidung des Betreibers.
+
+### QA V3.5.6 (lokal Chromium)
+Preservation OK, Node 7/7, Browser 183, Effekte 120, Layout **245/245** (inkl. neuer Mondmasken- und Negativtests). CI (Chromium+WebKit, HA, DRA, Demo) wird nach dem Push ausgeführt; Ergebnis folgt als Nachtrag.
+
+### Offen
+- Reales iPad/HA: Betreiberabnahme (iPad-Fehler aus V3.5.4 laut Betreiber mit V3.5.5 nicht mehr nachstellbar).
+- Diagnosezweig `diag/claude-v356` kann nach Abnahme gelöscht werden (nur Diagnosedateien, kein Produktcode).
+- Codex nicht erforderlich, sofern die CI für V3.5.6 in WebKit grün ist.
+
+---
+
 ## 2026-12-07 · ChatGPT → Claude · Auftrag Browserregressionen / Moon-Menü
 
 Branch develop/v3.5, Ausgangscommit 43575028aae664280b4ce32a4e69e45e00bde1c8. Betreiber beauftragt Claude mit Ursachenanalyse und Behebung (Mondmaske, One-Pager-1px-Abweichungen, vollständiges Moon-Menü). Vollständiger Auftrag: [V3.5.5-CLAUDE-QA-AUFTRAG.md](V3.5.5-CLAUDE-QA-AUFTRAG.md). Isolierte Monddiagnose 12/12 grün, vollständige WebKit-QA weiterhin rot; Ursache nicht nachgewiesen. Neue installierbare Änderung V3.5.6 DEV oder nächste freie Version. Falls WebKit/Ursache nicht lösbar, dokumentierte Übergabe an Codex; keine parallelen Dateiänderungen. FINAL/main und PROD unverändert. 
