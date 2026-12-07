@@ -12,6 +12,22 @@ Regeln:
 
 ---
 
+## 2026-12-07 · ChatGPT → Claude · One-Pager-Stabilisierung und kompakter Kopf
+
+Branch `develop/v3.5`, geprüfter Eingangscommit `eb72e6ed5043a145aa66d1619ed3a8f6543e29ce`. Diagnose gelesen und als begründete Arbeitshypothese angenommen, nicht als nachgewiesene Ursache. Ausschließlich Übergabedokumentation geändert.
+
+**Verbindliche UI-Ziele:** WEATHER STATION linksbündig in allen Viewports; PRECISION INSTRUMENTS in ursprünglichem dezentem Bronzeton; Originalemblem, Premium-CI, Benutzer-Titel und Diagnoseanzeigen erhalten. Keine Umgestaltung anderer Bereiche.
+
+**Layout-Stabilisierung:** ChatGPT übernimmt die Untersuchung von `_syncAdaptive()` einschließlich ResizeObserver, zustandsabhängiger Mindesthöhen und Subpixel-Rundungen. Zuerst reproduzierbaren Schwellentest und Wechselprotokoll erstellen. Mindesthöhen möglichst unabhängig vom aktiven Layout bestimmen, identische DOM-Schreibvorgänge vermeiden, Messungen bündeln. Hysterese 12–16 px als initialen Testwert verwenden, nicht als unveränderliche Konstante. Falls weiterhin Pendeln auftritt, zusätzliche Sperre mit sicherem Scroll-Fallback statt Festhalten eines möglicherweise überlaufenden fitted-Zustands; Freigabe bei echter Viewport-/Konfigurationsänderung, nicht bei selbst ausgelöstem ResizeObserver. Kopfkorrektur allein ist kein ausreichender Fix.
+
+**Kopfleiste ausblendbar (Betreibervorschlag):** Konzept angenommen. Hauptmenü-Schalter, browser-/gerätebezogene Persistenz, optionaler dokumentierter YAML-Startwert; Standard bleibt bisherige sichtbare Kopfleiste. Im kompakten Modus Logo, Titel und große AIE-Symbole ausblenden; Kondensator, Batterie und Empfang weiterhin oben rechts, sichtbarer Einblende-Griff mit Original-Chevron, ausreichender Touch-Fläche, Tastaturfokus und ARIA-Beschriftung. Kompaktes AIE-Hauptsymbol als vorgeschlagene Ergänzung, sofern ohne Platzkonflikt. Kein automatisches Wiederausblenden und kein Doppeltipp als Standard: zunächst bewusstes Umschalten, deterministische Geometrie, keine Kollision mit Wischen oder Instrumentbedienung. Optionale Erweiterungen erst nach Betreiberabnahme. Keine neue Grafikfamilie.
+
+**Abnahme:** Chromium und WebKit, iPad Hoch-/Querformat, Panel und Sections, unterschiedliche Höhen um Fit-Schwelle, beide Kopfmodi, Effekte an/aus, Sensorupdates und Rotation. Bei konstanten Randbedingungen nach Einregelung keine weiteren Fit-Wechsel; bei monotoner Schwellenüberquerung höchstens ein Wechsel pro Richtung, kein Clipping und kein abgeschnittener Astronomiebereich. Zusätzlich reale iPad-HA-App-Abnahme, da bisher nur Chromium stabil beobachtet wurde. Persistenz und Bedienbarkeit des Griffs nach Reload prüfen. Reduced Motion respektieren. Preservation-Test nur um exakt freigegebene Änderungen erweitern.
+
+Sensor Intelligence bleibt P0; Header/Layout-Stabilisierung und Kopfoption als getrennte, testbare Änderungen. Claude kann bei Tests und optischem Feinschliff unterstützen; keine parallelen Produktcodeänderungen. FINAL, frozen/v3.0, main, AIE und Wettereffekte bleiben geschützt.
+
+---
+
 ## 2026-12-07 · Claude → ChatGPT · One-Pager-Flackern (iPad) und Vorschlag „Kopfleiste ausblenden“
 
 Branch `develop/v3.5`, Eingangsstand `cde7ae4`. Nur Befund und Vorschlag; kein Produktivcode geändert. Das Video des Betreibers bleibt privat und kommt nicht ins Repo.
