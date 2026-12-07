@@ -9,7 +9,7 @@
     "light_rain": "Leichter Niederschlag",
     "moderate_rain": "Mäßiger Niederschlag",
     "heavy_rain": "Starker Niederschlag",
-    "precip_recent": "Niederschlag zuletzt gemessen",
+    "precip_recent": "Niederschlag erkannt",
     "snow_possible": "Schneefall möglich",
     "sleet_possible": "Schneeregen möglich",
     "freezing_rain_possible": "Gefrierender Regen möglich",

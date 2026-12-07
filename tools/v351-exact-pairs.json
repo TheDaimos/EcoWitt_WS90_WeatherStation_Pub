@@ -100,5 +100,11 @@
    "schlag\", \"precip_recent\": \"Niederschlag zuletzt gemessen\", \"snow_possible\": \"Schneefall möglich\"",
    "schlag\", \"precip_recent\": \"Niederschlag erkannt\", \"snow_possible\": \"Schneefall möglich\""
   ]
+ ],
+ "frontend/AIE-settings.json": [
+  [
+   "ag\",\n    \"precip_recent\": \"Niederschlag zuletzt gemessen\",\n    \"snow_possible\": \"Schneefall mögl",
+   "ag\",\n    \"precip_recent\": \"Niederschlag erkannt\",\n    \"snow_possible\": \"Schneefall mögl"
+  ]
  ]
 }
