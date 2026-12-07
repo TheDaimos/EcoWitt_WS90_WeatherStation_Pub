@@ -40,9 +40,12 @@ def check():
     assert (R/'frontend/about.js').read_bytes()==git('show',prev+':frontend/about.js'),'About changed'
     paths=['frontend/assets','artwork','frontend/weather-artwork.js','frontend/weather-artwork.json','frontend/AIE-assets.json',P+'brand',P+'www/runtime/assets',P+'engine.py',P+'sunrise_ice.py',P+'runtime.py',P+'model.py','frontend/ecowitt_ws90_pkg.yaml','deploy-relay.json','deploy-relay-channel.json']
     allowed={prefix+name for prefix in ('frontend/assets/',P+'www/runtime/assets/') for name in ('ck-logo.webp','project-hub-icons.webp','project-hub-wsp.png','wsp-header-emblem.webp')}|astro_assets
+    # Operator-archived hi-res PNG masters of the blood-moon series (2adad41): additions only, nothing else in artwork/ may change.
+    hires={'artwork/astronomy/blood-moon/hires/'+n for n in ['README.md']+[x.replace('.webp','.png') for x in sorted(a.rsplit('/',1)[1] for a in astro_assets)]}
+    assert set(git('diff','--name-only','--diff-filter=A',BASE,'HEAD','--','artwork/astronomy/blood-moon/hires').decode().splitlines())==hires
     for path in paths:
         changed=set(git('diff','--name-only',BASE,'HEAD','--',path).decode().splitlines())
-        assert changed<=allowed,(path,changed)
+        assert changed<=allowed|hires,(path,changed)
     assert set(git('diff','--name-only',BASE,'HEAD','--','frontend/assets',P+'www/runtime/assets').decode().splitlines())==allowed
     assert not git('diff','--name-only',BASE,'HEAD','--','frontend/astronomy.js','frontend/weather-catalog.js','frontend/icon-library.js','frontend/sensor-ui.js','frontend/sensor-visibility.js','frontend/configuration-model.js',P+'catalog.json',P+'api.py',P+'config_flow.py').strip()
     assert (R/'VERSION').read_text().strip()=='3.5.0 DEV' and m['frontend_version']=='3.5.0'
