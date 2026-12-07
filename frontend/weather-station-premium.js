@@ -406,9 +406,10 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
 /* UI-01: use the space between the left lockup and the right diagnostics.
    V3.5.1: from 760px card width (iPad portrait, Sections); the weather icons scale with their cell.
    Narrow cards retain the existing responsive two-row fallback. */
-/* V3.5.1: the lockup is a shrink-to-fit flex item; give it its block width so the stack (width:100%)
-   cannot collapse to zero in the two-row header (seen at 600–720px card width). */
-.shell>header>.aie-brand.wsp-brand-lockup{min-width:min(214px,100%)}
+/* V3.5.1: the lockup must fill its header grid area; shrink-to-fit would let the stack (width:100%)
+   collapse to zero in the two-row header (seen at 600–720px card width). No percentage min-width:
+   WebKit resolves it against the whole header and pushes the lockup under the diagnostics. */
+.shell>header>.aie-brand.wsp-brand-lockup{justify-self:stretch;width:auto}
 @container station (min-width:760px){
  .shell>header,.shell[data-preset=one_pager]>header{grid-template-columns:minmax(0,214px) minmax(0,1fr) auto;grid-template-areas:'brand weather controls';gap:8px;align-items:center}
  .shell>header:has(.aie-center[hidden]),.shell[data-preset=one_pager]>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand controls'}
