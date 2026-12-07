@@ -25,7 +25,7 @@ def check():
     changed=set(git('diff','--name-only',prev,'HEAD','--','frontend',P).decode().splitlines())
     # V3.5.0 may only ADD the operator's blood-moon artwork (frontend/assets/astronomy/blood-moon/); every existing asset stays byte-identical.
     astro_assets={prefix+'astronomy/blood-moon/'+n for prefix in ('frontend/assets/',P+'www/runtime/assets/') for n in ('blood-moon-01-partial-half.webp','blood-moon-02-partial-crescent.webp','blood-moon-03-total-early.webp','blood-moon-04-total-bright.webp','blood-moon-05-total-deep.webp','blood-moon-06-total-late.webp','blood-moon-07-egress-crescent.webp','blood-moon-08-egress-half.webp')}
-    runtime_allowed={P+x for x in ['build_info.py','const.py','manifest.json','www/panel.js','www/card-loader.js','www/runtime-manifest.json','www/runtime/aie.js','www/runtime/weather-station-premium.js','www/runtime/weather-effects.js','www/runtime/weather-effects-plus.js','www/runtime/weather-effects-extras.js','www/runtime/glass-window.js','www/runtime/astro-catalog.js','www/runtime/weather-astro.js']}
+    runtime_allowed={P+x for x in ['build_info.py','const.py','manifest.json','www/panel.js','www/card-loader.js','www/runtime-manifest.json','www/runtime/aie.js','www/runtime/weather-station-premium.js','www/runtime/weather-effects.js','www/runtime/weather-effects-plus.js','www/runtime/weather-effects-extras.js','www/runtime/glass-window.js','www/runtime/astro-catalog.js','www/runtime/weather-astro.js','discovery.py','device_profiles.py','device_profiles.json']}
     frontend_allowed={'frontend/aie.js','frontend/weather-station-premium.js','frontend/demo.html','frontend/beispiel.yaml','frontend/CHANGELOG.md','frontend/tests/native-demo.js','frontend/tests/v350_support.py','frontend/tests/test-v350-about.mjs','frontend/weather-effects.js','frontend/weather-effects-plus.js','frontend/weather-effects-extras.js','frontend/build-demo.py','frontend/tests/test-v350-effects.py','frontend/glass-window.js','frontend/astro-catalog.js','frontend/weather-astro.js'}
     assert changed<=runtime_allowed|frontend_allowed|astro_assets,changed-(runtime_allowed|frontend_allowed|astro_assets)
     assert set(git('diff','--name-only',prev,'HEAD','--','frontend/assets',P+'www/runtime/assets',P+'brand').decode().splitlines())==astro_assets
@@ -60,6 +60,7 @@ def check():
     (O/'preservation.json').write_text(json.dumps({'baseline':BASE,'runtime_files':len(files),'existing_assets_and_engine_unchanged':True,'added_author_project_hub_and_header_emblem_assets_only':True,'catalog_numeric_contract_unchanged':True,'paths':paths},indent=2)+'\n')
 check()
 results.append({'test':'runtime-and-preservation','passed':True})
+run('sensor-intelligence-profile',[sys.executable,'tools/test-sensor-intelligence-profile.py'])
 for name in ['test-v350-about.mjs','test-v311-terminology.mjs','test-v310-sensor-status.mjs','test-history.mjs','test-effects-astronomy.mjs','test-aie-journal.mjs','test-moon-selection.mjs']:
     run(name,['node',str(R/'frontend/tests'/name)])
 # Existing historical HA test had 3.0.3 / 31-role assumptions. Use an isolated

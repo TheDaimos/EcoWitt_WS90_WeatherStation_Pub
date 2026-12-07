@@ -1,0 +1,226 @@
+{
+  "_comment": "WS90 reference profile; source and evidence: docs/sensor-intelligence/. Reset policy is not implemented by discovery.",
+  "schema": 1,
+  "profiles_version": "2026.12.07-1",
+  "profiles": [
+    {
+      "id": "ecowitt.ws90.shelly_bthome.sbws_90cm",
+      "version": 1,
+      "status": "verified_reference",
+      "title": "Ecowitt WS90 Shelly-Edition (SBWS-90CM) über BTHome",
+      "evidence": [
+        "Shelly BLE-Dokumentation SBWS-90CM: Packet 1 = illuminance 0x05, rain status 0x20, wind speed 0x44, gust speed 0x44 (zweites Vorkommen), UV 0x46, wind direction 0x5E; Packet 2 = battery 0x01, pressure 0x04, dew point 0x08, capacitor voltage 0x0C, humidity 0x2E, temperature 0x45, precipitation 0x5F",
+        "Reale Registrierung einer WS90 (HA BTHome, 07.12.2026): Endungen speed_1/speed_2/direction/precipitation/voltage/moisture usw.",
+        "Historie 7 Tage (114 Stunden): speed_2 Mittel und Maximum in 114/114 Stunden >= speed_1 (Plausibilität, nicht Zuordnungsgrund)",
+        "Historie 5 Tage: precipitation monoton steigend in 0,1-mm-Schritten trotz state_class measurement"
+      ],
+      "identify": {
+        "integration": "bthome",
+        "all_of": [
+          {
+            "device_name_regex": "^SBWS-90CM(\\s|$)",
+            "fields": [
+              "name"
+            ],
+            "note": "Originalname aus der BLE-Anzeige; name_by_user wird ignoriert"
+          }
+        ],
+        "fingerprint": {
+          "required_unique_id_suffixes": [
+            "speed_1",
+            "speed_2",
+            "direction",
+            "precipitation",
+            "illuminance",
+            "uv_index",
+            "pressure",
+            "humidity",
+            "temperature"
+          ],
+          "unique_id_pattern": "^[0-9A-F]{2}(:[0-9A-F]{2}){5}-(?P<suffix>[a-z0-9_]+)$"
+        },
+        "rule": "Profil gilt nur, wenn Integration UND Geräteoriginalname UND vollständiger Fingerabdruck passen. Fehlt eines davon: kein Profil, nur allgemeine Regeln.",
+        "conflict": "Passen mehrere Profile, wird keines angewendet (ambiguous_profile)."
+      },
+      "roles": {
+        "temperature": {
+          "suffix": "temperature",
+          "expect": {
+            "device_class": "temperature",
+            "units": [
+              "°C",
+              "°F"
+            ]
+          }
+        },
+        "humidity": {
+          "suffix": "humidity",
+          "expect": {
+            "device_class": "humidity",
+            "units": [
+              "%"
+            ]
+          }
+        },
+        "dew_point": {
+          "suffix": "dew_point",
+          "translation_key": "dew_point",
+          "expect": {
+            "device_class": "temperature",
+            "units": [
+              "°C",
+              "°F"
+            ]
+          }
+        },
+        "wind_speed": {
+          "suffix": "speed_1",
+          "expect": {
+            "device_class": [
+              "speed",
+              "wind_speed"
+            ],
+            "units": [
+              "m/s",
+              "km/h",
+              "mph",
+              "kn"
+            ]
+          },
+          "semantics": "Erstes BTHome-0x44 = mittlere Windgeschwindigkeit"
+        },
+        "wind_gust": {
+          "suffix": "speed_2",
+          "expect": {
+            "device_class": [
+              "speed",
+              "wind_speed"
+            ],
+            "units": [
+              "m/s",
+              "km/h",
+              "mph",
+              "kn"
+            ]
+          },
+          "semantics": "Zweites BTHome-0x44 = Böe"
+        },
+        "wind_direction": {
+          "suffix": "direction",
+          "translation_key": "direction",
+          "expect": {
+            "units": [
+              "°"
+            ]
+          },
+          "range": [
+            0,
+            360
+          ]
+        },
+        "rain": {
+          "suffix": "precipitation",
+          "expect": {
+            "device_class": "precipitation",
+            "units": [
+              "mm"
+            ]
+          },
+          "semantics": "cumulative_counter",
+          "wsp_interpretation": {
+            "treat_as": "cumulative_counter",
+            "scope": "nur innerhalb von WSP; originale HA-Entität und ihre Attribute (state_class measurement) bleiben unverändert",
+            "reason": "BTHome meldet measurement; Gerät liefert einen Summenzähler (0,1 mm, 16 bit)."
+          },
+          "reset_policy": {
+            "status": "unconfirmed_proposal",
+            "proposal": "Absinken auf <= 0,2 mm gilt als Zählerneustart (Neustart/Batterie/Überlauf bei 6553,5 mm), jedes andere Absinken als Datenfehler",
+            "to_verify": "tatsächliches Verhalten bei Neustart/Batteriewechsel auf HA-DEV bzw. am Gerät"
+          }
+        },
+        "rain_detected": {
+          "suffix": "moisture",
+          "domain": "binary_sensor",
+          "expect": {
+            "device_class": "moisture"
+          },
+          "semantics": "BTHome 0x20 rain status (raining/not raining) – Feuchtesignal, niemals Niederschlagsmenge"
+        },
+        "pressure": {
+          "suffix": "pressure",
+          "expect": {
+            "device_class": [
+              "pressure",
+              "atmospheric_pressure"
+            ],
+            "units": [
+              "hPa",
+              "mbar"
+            ]
+          }
+        },
+        "illuminance": {
+          "suffix": "illuminance",
+          "expect": {
+            "device_class": "illuminance",
+            "units": [
+              "lx"
+            ]
+          }
+        },
+        "uv_index": {
+          "suffix": "uv_index",
+          "translation_key": "uv_index",
+          "expect": {
+            "units": [
+              null,
+              "",
+              "UV index",
+              "UVI"
+            ]
+          }
+        },
+        "battery": {
+          "suffix": "battery",
+          "expect": {
+            "device_class": "battery",
+            "units": [
+              "%"
+            ]
+          }
+        },
+        "voltage": {
+          "suffix": "voltage",
+          "expect": {
+            "device_class": "voltage",
+            "units": [
+              "V"
+            ]
+          },
+          "semantics": "Kondensatorspannung (BTHome 0x0C) – keine Batteriespannung"
+        },
+        "signal_strength": {
+          "suffix": "signal_strength",
+          "expect": {
+            "device_class": "signal_strength",
+            "units": [
+              "dBm"
+            ]
+          },
+          "semantics": "Empfang am HA-Bluetooth-Empfänger/Proxy"
+        }
+      },
+      "not_provided": {
+        "rain_rate": "derived_from:rain (Zunahme über 15 min) – keine Geräteentität",
+        "rain_total": "derived_by_wsp: Statistik-Regenzähler aus rain – nie als Eingang",
+        "solar_radiation": "nicht vorhanden – Rolle bleibt deaktiviert/unassigned",
+        "lightning_*": "nicht vorhanden"
+      },
+      "ignore_suffixes": [
+        "packet_id"
+      ],
+      "expect_on_mismatch": "Wenn eine erwartete Einheit/Klasse nicht passt (z. B. Nutzer hat Einheit umgestellt auf km/h, das ist zulässig), Rolle nur bei Abweichung außerhalb der Liste als Hinweis 'Profil passt, Metadaten prüfen' – nicht automatisch zuordnen."
+    }
+  ],
+  "decisions_applied": "ChatGPT-Konzeptfreigabe 07.12.2026"
+}

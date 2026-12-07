@@ -5,6 +5,7 @@ import unicodedata
 from types import SimpleNamespace
 from homeassistant.helpers import device_registry as dr,entity_registry as er,area_registry as ar
 from .model import SOURCES,ENTITIES,UNITS
+from .device_profiles import identify,profile_score
 
 EXTERNAL={'sun','moon','weather','lightning_distance','lightning_counter','lightning_azimuth'}
 
@@ -46,6 +47,9 @@ def _score(role,entry,state):
     unit=attrs.get('unit_of_measurement',getattr(entry,'unit_of_measurement',None));dc=attrs.get('device_class') or getattr(entry,'device_class',None) or getattr(entry,'original_device_class',None)
     sc=attrs.get('state_class') or (getattr(entry,'capabilities',None) or {}).get('state_class');name=' '.join(str(x or '') for x in [entry.entity_id,getattr(entry,'name',None),getattr(entry,'original_name',None),attrs.get('friendly_name')]).lower()
     kind=SOURCES[role]['kind'];match=lambda pattern:bool(re.search(pattern,name))
+    tokens=set(re.findall(r'[^\W_]+',name,re.UNICODE));translation=getattr(entry,'translation_key',None)
+    wind=bool(tokens & {'wind','windgeschwindigkeit','windrichtung','windböen','windböe','windboeen','windboen','windboe','windspeed','windgust'})
+    gust=bool(tokens & {'gust','gusts','böe','böen','boe','boen','boeen','windböe','windböen','windboe','windboen','windboeen','windgust'})
     if domain not in {'sensor','binary_sensor','sun','weather'}:return 0,''
     if role=='sun':return (100,'HA-Sonnenentität') if domain=='sun' else (0,'')
     if role=='weather':return (80,'HA-Wetterentität') if domain=='weather' else (0,'')
@@ -56,13 +60,13 @@ def _score(role,entry,state):
         dew=match('dew|taupunkt');wet=match('wet.?bulb|feucht.?temperatur');return (100,'Taupunkt-Metadaten') if role=='dew_point' and dew and not wet else (90,'Temperaturklasse') if role=='temperature' and dc=='temperature' and not dew and not wet else (70,'Temperaturbezeichnung und Einheit') if role=='temperature' and match('temperat') and not dew and not wet else (0,'')
     if role=='humidity':return (90,'Feuchteklasse / Prozent') if dc not in {'battery','moisture'} and not match('battery|batterie|soil|boden') and (dc=='humidity' or match('humidity|luftfeucht')) else (0,'')
     if role=='battery':return (90,'Batterieklasse / Prozent') if dc!='humidity' and (dc=='battery' or match('battery|batterie')) else (0,'')
-    if role=='wind_speed':return (90,'Windgeschwindigkeit; keine Böe') if not match('gust|bö|boe') and (dc=='wind_speed' or match('wind')) else (60,'Generischer Geschwindigkeitssensor; Windzuordnung prüfen') if not match('gust|bö|boe') and match('speed|geschwindigkeit') else (0,'')
-    if role=='wind_gust':return (100,'Explizite Böenbezeichnung') if match('gust|bö|boe') else (60,'Generischer Geschwindigkeitssensor; Böenzuordnung prüfen') if dc=='wind_speed' or match('speed|geschwindigkeit|wind') else (0,'')
-    if role=='wind_direction':return (95,'Windrichtungsklasse / Winkel') if dc=='wind_direction' else (90,'Windrichtung / Winkel') if match('direction|richtung|azimut|bearing') and match('wind') else (0,'')
+    if role=='wind_speed':return (90,'Windgeschwindigkeit; keine Böe') if not gust and (dc=='wind_speed' or wind) and not tokens & {'solar','download','upload'} else (60,'Generischer Geschwindigkeitssensor; Windzuordnung prüfen') if not gust and dc=='speed' and not tokens & {'solar','download','upload'} else (0,'')
+    if role=='wind_gust':return (0,'') if tokens & {'solar','download','upload'} else (100,'Explizite Böenbezeichnung') if gust else (60,'Generischer Geschwindigkeitssensor; Böenzuordnung prüfen') if dc in {'wind_speed','speed'} or wind else (0,'')
+    if role=='wind_direction':return (95,'Windrichtungsklasse / Winkel') if dc=='wind_direction' else (90,'Windrichtung / Winkel') if wind and match('direction|richtung|azimut|bearing') else (60,'Richtung / Winkel; Windbezug bestätigen') if translation=='direction' else (0,'')
     if role in {'rain','rain_total'}:
         if match('rate|intens') or not (dc=='precipitation' or match('rain|regen|niederschlag')):return 0,''
         if role=='rain_total' and sc!='total_increasing':return 0,''
-        return (95,'Kumulativer Niederschlag / total_increasing') if sc in {'total','total_increasing'} else (60,'Niederschlag in mm ohne Zählerklasse; kumulativen Gerätewert prüfen') if sc is None else (0,'')
+        return (95,'Kumulativer Niederschlag / total_increasing') if sc in {'total','total_increasing'} else (60,'Niederschlag in mm ohne Zählerklasse; kumulativen Gerätewert prüfen') if sc in {None,'measurement'} and role=='rain' else (0,'')
     if role=='rain_rate':return (90,'Niederschlagsintensität / mm pro Stunde') if dc=='precipitation_intensity' or match('rain|regen|precip|niederschlag') else (0,'')
     if role=='pressure':return (90,'Druckeinheit und Druckmetadaten') if dc in {'pressure','atmospheric_pressure'} or match('pressure|druck|barom') else (0,'')
     if role=='illuminance':return (95,'Beleuchtungsstärke in Lux') if dc=='illuminance' or match('illumin|lux|hellig|beleucht') else (60,'Lux-Einheit; Beleuchtungsquelle prüfen')
@@ -90,6 +94,11 @@ def inspect(hass,entry,device_id=None,*,replace=False):
     if device_id and devices.async_get(device_id) is None:raise ValueError('Gerät ist nicht mehr vorhanden.')
     owned={x.entity_id for x in registry.entities.values() if x.config_entry_id==entry.entry_id}|set(ENTITIES)
     rows=[x for x in registry.entities.values() if x.entity_id not in owned and x.disabled_by is None]
+    all_rows=list(registry.entities.values())
+    profiles={i:identify(devices.async_get(i),all_rows) for i in {x.device_id for x in rows if x.device_id}}
+    def ranked(role,item,state):
+        result=profile_score(profiles.get(item.device_id),role,item,state)
+        return result if result is not None else score(role,item,state)
     current=entry.options.get('configuration',{}).get('sources',{});suggestions={};candidates={};weather_devices=set()
     def metadata(item,state,rank,reason):
         device=devices.async_get(item.device_id) if item.device_id else None
@@ -98,7 +107,7 @@ def inspect(hass,entry,device_id=None,*,replace=False):
     for role in SOURCES:
         hits=[];all_hits=[]
         for item in rows:
-            state=hass.states.get(item.entity_id);rank,reason=score(role,item,state)
+            state=hass.states.get(item.entity_id);rank,reason=ranked(role,item,state)
             if rank:
                 all_hits.append(metadata(item,state,rank,reason))
                 if rank>=80 and role in {'humidity','wind_speed','rain','pressure'} and item.device_id:weather_devices.add(item.device_id)
@@ -122,5 +131,11 @@ def validate_assignments(hass,entry,candidate):
     for role,source in candidate['sources'].items():
         if source==previous[role] or source['mode'] not in {'entity','auto'} or not source['entity']:continue
         item=registry.async_get(source['entity'])
-        if item is None or item.config_entry_id==entry.entry_id or source['entity'] in ENTITIES or not score(role,item,hass.states.get(source['entity']))[0]:
+        rank=0
+        if item is not None and item.disabled_by is None:
+            state=hass.states.get(source['entity'])
+            profile=identify(dr.async_get(hass).async_get(item.device_id),list(registry.entities.values())) if item.device_id else None
+            ranked=profile_score(profile,role,item,state)
+            rank=(ranked if ranked is not None else score(role,item,state))[0]
+        if item is None or item.config_entry_id==entry.entry_id or source['entity'] in ENTITIES or not rank:
             raise ValueError('Keine kompatible externe Quelle für '+SOURCES[role]['label']+'. Bestehende Zuordnung bleibt unverändert.')
