@@ -1,3 +1,13 @@
+# V3.5.3 DEV · Himmels-Effekte, Karussell, Feinschliff
+
+- Wettericons: kein Hin- und Herklappen mehr; echtes Karussell (Mitte am größten, flüssiges Drehen, Ziehen folgt dem Finger).
+- Mondphasen-Chevron in allen Ansichten direkt ziehbar (Maus und Touch, ohne Halten).
+- „Niederschlag zuletzt“ heißt jetzt „Niederschlag erkannt“.
+- Systemmenü: nur noch der feine Glasrand; Goldrahmen der Menüknöpfe rundum vollständig.
+- Klick auf „Weather Station“ öffnet „Über Weather Station Premium“.
+- Neuer Menüpunkt „Himmels-Effekte“: zufällige Himmels-Effekte (standardmäßig an, nur nachts bei klarem Himmel, echte Ereignisse haben Vorrang) und anstehende Himmelsereignisse.
+- Metallisches Hinweis-Symbol unter dem Schriftzug bei anstehenden Himmelsereignissen (Farbwechsel, Gold oder Blau).
+
 # V3.5.2 DEV · Betreiber-Verbesserungen
 
 - Niederschlag: der nativ zugeordnete WS90-Zähler (meldet `measurement`) speist den Tagesverlauf direkt; Regenintensität wird berechnet statt „nicht zugeordnet“.

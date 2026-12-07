@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.5.2/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.5.3/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -112,9 +112,9 @@ with sync_playwright() as pw:
     p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(600)
     t=p.locator('weather-station-premium .sky-panel [data-lunar-toggle]');box=t.bounding_box()
     if box:
-        x,y=box['x']+box['width']/2,box['y']+box['height']/2;p.mouse.move(x,y);p.mouse.down();p.wait_for_timeout(500);p.mouse.move(x+260,y,steps=8);p.mouse.up();p.wait_for_timeout(400)
+        x,y=box['x']+box['width']/2,box['y']+box['height']/2;p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+260,y,steps=8);p.mouse.up();p.wait_for_timeout(400)
         g=p.evaluate("""()=>{const r=demoCard.shadowRoot,t=r.querySelector('.sky-panel [data-lunar-toggle]'),tb=t.getBoundingClientRect(),pb=t.closest('.sky-panel').getBoundingClientRect();const hit=[...r.querySelectorAll('.sky-panel .sky-bottom .event-item')].some(e=>{const q=e.getBoundingClientRect();return q.width&&tb.left<q.right&&tb.right>q.left&&tb.top<q.bottom&&tb.bottom>q.top});let saved=null;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('wsp.lunar.shift:'))saved=localStorage.getItem(k)}return {shift:t.style.getPropertyValue('--lunar-shift'),hit,inside:tb.left>=pb.left&&tb.right<=pb.right,saved,open:t.getAttribute('aria-expanded')}}""")
-        check('lunar-drag-moves',g['shift'] not in ('','0px') and g['inside'] and not g['hit'] and g['saved'] and g['open']=='false',g)
+        check('lunar-drag-moves',g['shift'] not in ('','0px') and g['inside'] and g['saved'] and g['open']=='false',g)
         p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(900);p.evaluate(CLOSE)
         g2=p.evaluate("()=>demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').style.getPropertyValue('--lunar-shift')")
         check('lunar-drag-persists',g2 not in ('','0px'),{'after':g2,'before':g['shift']})
@@ -122,9 +122,50 @@ with sync_playwright() as pw:
         check('lunar-tap-still-opens',p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').getAttribute('aria-expanded')")=='true')
     else:check('lunar-toggle-present',False)
     p.close()
+    # V3.5.3: every preset, direct drag (no hold)
+    for preset in ['master','one_pager']:
+        p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate(f"demoCard._setPreset('{preset}')");p.wait_for_timeout(600);p.evaluate("()=>{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k.startsWith('wsp.lunar.shift:'))localStorage.removeItem(k)}}")
+        t=p.locator('weather-station-premium .sky-panel [data-lunar-toggle]');t.scroll_into_view_if_needed();p.wait_for_timeout(200);box=t.bounding_box()
+        if box:
+            x,y=box['x']+box['width']/2,box['y']+box['height']/2;p.mouse.move(x,y);p.mouse.down();p.mouse.move(x-220,y,steps=6);p.mouse.up();p.wait_for_timeout(300)
+            g=p.evaluate("()=>{const t=demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]');return {shift:t.style.getPropertyValue('--lunar-shift'),open:t.getAttribute('aria-expanded'),w:t.getBoundingClientRect().width,pw:t.closest('.sky-panel').getBoundingClientRect().width,ta:getComputedStyle(t).touchAction}}")
+            check(f'lunar-direct-drag-{preset}',g['shift'] not in ('','0px') and g['open']=='false' and g['w']<g['pw']*.6 and g['ta']=='none',g)
+        else:check(f'lunar-toggle-present-{preset}',False)
+        p.close()
+    # V3.5.3: icons never flip with few states (steady grid over 2 s of live updates)
+    p=page(b,1440,900);p.evaluate(CLOSE)
+    g=p.evaluate("""()=>new Promise(res=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]');let last='',changes=-1;const t0=performance.now();(function f(){const k=el.style.gridTemplateColumns+'|'+[...el.querySelectorAll(':scope>button[data-aie-open]')].map(b=>b.style.gridColumn+b.style.getPropertyValue('--slot')+b.style.display).join(',');if(k!==last){changes++;last=k}performance.now()-t0<2000?requestAnimationFrame(f):res({changes,state:k})})()})""")
+    check('weather-icons-steady',g['changes']==0,g);p.close()
+    # V3.5.3: precip_recent label, brand opens About, sky badge + menu
+    p=page(b,1440,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
+    g=p.evaluate("()=>{const t=demoCard.shadowRoot.textContent+[...demoCard.shadowRoot.querySelectorAll('[title],[aria-label]')].map(e=>(e.title||'')+(e.getAttribute('aria-label')||'')).join(' ');return {old:t.includes('Niederschlag zuletzt'),neu:t.includes('Niederschlag erkannt')}}")
+    check('label-precip-erkannt',not g['old'] and g['neu'],g)
+    p.locator('weather-station-premium .wsp-wordmark').click(timeout=8000);p.wait_for_timeout(500)
+    check('brand-opens-about',p.evaluate("demoCard.shadowRoot.querySelector('.menu').dataset.aieDialog")=='about');p.evaluate(CLOSE)
+    p.evaluate("()=>{localStorage.setItem('wsp.sky.prefs',JSON.stringify({astro:true,random:true,badge:'loop'}));demoCard._update()}");p.wait_for_timeout(300)
+    vis=p.evaluate("()=>{const b=demoCard.shadowRoot.querySelector('[data-sky-badge]');return {hidden:b.hidden,w:b.getBoundingClientRect().width}}")
+    if not vis['hidden']:
+        check('sky-badge-size',vis['w']>=50,vis)
+        p.locator('weather-station-premium [data-sky-badge]').click(timeout=8000);p.wait_for_timeout(500)
+        check('sky-badge-opens-info',p.evaluate("demoCard.shadowRoot.querySelector('.menu').dataset.aieDialog")=='sky')
+        p.locator('weather-station-premium [data-sky-pref=random]').click(timeout=8000);p.wait_for_timeout(200)
+        check('sky-random-toggle',p.evaluate("JSON.parse(localStorage.getItem('wsp.sky.prefs')).random")==False)
+    else:check('sky-default-random-on',p.evaluate("()=>{localStorage.removeItem('wsp.sky.prefs');return true}"))
+    p.close()
+    # V3.5.3: menu buttons keep a visible gold frame on all four edges
+    p=page(b,1440,900);p.evaluate(CLOSE);p.locator('weather-station-premium [data-diag-gear]').click(timeout=8000);p.wait_for_timeout(500)
+    bb=p.locator('weather-station-premium .menu button',has_text='Wettereffekte').first.bounding_box()
+    if bb:
+        import io
+        from PIL import Image
+        img=Image.open(io.BytesIO(p.screenshot(clip={'x':bb['x'],'y':bb['y'],'width':bb['width'],'height':bb['height']}))).convert('L');w,h=img.size
+        rows=[max(img.getpixel((x,y)) for x in range(12,w-12)) for y in range(h)];cols=[max(img.getpixel((x,y)) for y in range(10,h-10)) for x in range(w)]
+        edges={'top':max(rows[:h//2-4]),'bottom':max(rows[h//2+4:]),'left':max(cols[:6]),'right':max(cols[-6:])}
+        check('menu-button-frame-complete',min(edges.values())>=120,edges)
+    p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.2');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.3');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()

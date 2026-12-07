@@ -59,11 +59,14 @@ ${S} .moon-cycle-current{text-shadow:0 0 8px rgba(190,214,255,.25)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){${S}{background:linear-gradient(116deg,transparent 16%,rgba(255,255,255,.07) 25%,transparent 40%) padding-box,linear-gradient(160deg,rgba(22,30,48,.97),rgba(8,12,24,.98) 52%,rgba(18,25,42,.97)) padding-box}}
 `;
 
-/* V3.5.1: the lunar chevron can be moved along the bottom edge of the sun/moon area.
-   Press and hold (~0.35 s), then drag sideways; a short tap still opens the phases. The position is kept per
-   device as a fraction of the panel width and snaps away from the sun/moon event texts so it never covers them. */
-export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate:var(--lunar-shift,0px) 0;touch-action:pan-y}
-.sky-panel .lunar-toggle[data-lunar-toggle].lunar-dragging{cursor:grabbing;filter:drop-shadow(0 0 6px #edc66d88)}
+/* V3.5.1/V3.5.3: the lunar chevron can be moved along the bottom edge of the sun/moon area in every preset.
+   Press and drag sideways right away (no hold); a short tap still opens the phases. The position is kept per
+   device and preset as a fraction of the panel width and is nudged off the event texts when a free spot is close by.
+   Touch: no image callout, image drag or text selection on the chevron, the gesture belongs to the button. */
+export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate:var(--lunar-shift,0px) 0;touch-action:none;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.sky-panel .lunar-toggle[data-lunar-toggle] img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+.overview:not([data-preset=one_pager]) .sky-panel .lunar-dock>.lunar-toggle[data-lunar-toggle]{width:auto;margin-inline:auto;padding-inline:14px}
+.sky-panel .lunar-toggle[data-lunar-toggle].lunar-dragging{cursor:grabbing;filter:drop-shadow(0 0 8px #edc66dcc) brightness(1.12)}
 @media(prefers-reduced-motion:no-preference){.sky-panel .lunar-toggle[data-lunar-toggle]:not(.lunar-dragging){transition:translate .18s ease}}`;
 function lunarShiftKey(card){const c=card._yamlConfig||card._config||{};return 'wsp.lunar.shift:'+JSON.stringify([c.storage_key||c.title||'Wetterstation',card._preset||'']);}
 function lunarBounds(card,btn){
@@ -81,16 +84,20 @@ function lunarFree(card,btn,b,shift){
 }
 function lunarSnap(card,btn,b,shift){
  shift=Math.max(b.min,Math.min(b.max,shift));if(lunarFree(card,btn,b,shift))return shift;
- for(let d=4;d<=b.panel.width;d+=4){for(const s of [shift-d,shift+d]){if(s>=b.min&&s<=b.max&&lunarFree(card,btn,b,s))return s;}}
- return shift; // no free spot measurable yet (layout still settling): keep the clamped position
+ // Nudge to a nearby free spot (up to 64 px); where the event row leaves no room the operator's chosen position wins.
+ for(let d=4;d<=64;d+=4){for(const s of [shift-d,shift+d]){if(s>=b.min&&s<=b.max&&lunarFree(card,btn,b,s))return s;}}
+ return shift;
 }
 function setLunarShift(btn,shift){const v=Math.round(shift)+'px';if(btn.style.getPropertyValue('--lunar-shift')!==v)btn.style.setProperty('--lunar-shift',v);}
 export function bindLunarDrag(card){
  const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');if(!btn)return;
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
-  root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};drag.timer=setTimeout(()=>{if(!drag)return;drag.armed=true;t.classList.add('lunar-dragging');try{t.setPointerCapture(drag.id);}catch{}},350);});
-  root.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.armed){if(Math.hypot(dx,e.clientY-drag.y)>9){clearTimeout(drag.timer);drag=null;}return;}e.preventDefault();const b=lunarBounds(card,drag.t);if(b)setLunarShift(drag.t,Math.max(b.min,Math.min(b.max,drag.start+dx)));});
-  const end=()=>{if(!drag)return;clearTimeout(drag.timer);const {t,armed}=drag;drag=null;if(!armed)return;t.classList.remove('lunar-dragging');card._lunarDragged=true;setTimeout(()=>{card._lunarDragged=false;},400);
+  root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});
+  root.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.armed){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2){if(Math.abs(dy)>14)drag=null;return;}if(!lunarBounds(card,drag.t)){drag=null;return;}drag.armed=true;drag.t.classList.add('lunar-dragging');try{drag.t.setPointerCapture(drag.id);}catch{}}
+   e.preventDefault();const b=lunarBounds(card,drag.t);if(b)setLunarShift(drag.t,Math.max(b.min,Math.min(b.max,drag.start+dx)));});
+  root.addEventListener('dragstart',e=>{if(e.target.closest?.('[data-lunar-toggle]'))e.preventDefault();});
+  const end=()=>{if(!drag)return;const {t,armed}=drag;drag=null;if(!armed)return;t.classList.remove('lunar-dragging');card._lunarDragged=true;setTimeout(()=>{card._lunarDragged=false;},400);
    const b=lunarBounds(card,t);if(!b)return;const shift=lunarSnap(card,t,b,parseFloat(t.style.getPropertyValue('--lunar-shift'))||0);setLunarShift(t,shift);
    try{localStorage.setItem(lunarShiftKey(card),String(+(shift/Math.max(1,b.panel.width)).toFixed(4)));}catch{}};
   for(const type of ['pointerup','pointercancel','lostpointercapture'])root.addEventListener(type,end);

@@ -1,3 +1,4 @@
+# V3.5.3 DEV · keine neue YAML-Option. Himmels-Effekte (Zufallsmodus, Hinweis-Symbol) werden im Menü „Himmels-Effekte“ pro Gerät eingestellt.
 # V3.5.2 DEV · keine neue YAML-Option. Wettericons: Titel immer einzeilig und vollständig, zusätzliche Zustände im Karussell; Mondphasen-Chevron verschiebbar (pro Gerät gespeichert); WS90-Niederschlagszähler wird nativ als kumulativ ausgewertet.
 # V3.5.1 DEV · keine neue YAML-Option. Solarstrahlung (W/m²) entfernt: eine alte Zuordnung entities.solar_radiation wird ignoriert, HA-Entität/Recorder bleiben unangetastet. One-Pager: stabile Bildschirmanpassung, Wettersymbole ab ca. 760 px Kartenbreite in der Titelzeile. Frontend wird je Build unter neuer Adresse geladen (kein veralteter Browser-Cache).
 # V3.5.0 DEV · Beginn der 3.5-Reihe (Wettereffekte), Konfiguration unverändert zu V3.0.17 · offizieller Produktname Weather Station Premium; About und Lizenzinformationen; persönliche Titel/IDs unverändert.
