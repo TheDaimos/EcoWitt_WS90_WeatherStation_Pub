@@ -11,6 +11,7 @@
 - Astronomy Effect Engine (astro-catalog.js, weather-astro.js) nach ChatGPTs Spezifikation docs/DUE-DATES-FOR-ASTRONOMY-EFFECT.md (übernommen). Vorschau: 36 einzeln abrufbare Himmelsereignisse und alle 31 Meteorströme (Finsternisse, 9 Kometen-Stile, Polarlicht, Nachtwolken, Zodiakallicht, Gegenschein, grüner Blitz, Supermond/Mikromond, Planeten, ISS, Starlink, Apophis). Live streng getrennt: nur Sternschnuppen im Kalenderfenster bei Dunkelheit, klarem Himmel und Radiant über dem Horizont (Standort aus HA) sowie Mondgröße nach Erdabstand. Keine erfundenen Live-Ereignisse.
 - Fun-Gimmicks: vier UFO-Varianten. Menü-Schalter „Himmelsereignisse live“ (Standard an) und „Fun-Gimmicks live“ (Standard aus), gespeichert im Browser.
 - Mond am Himmel immer aus den Original-Mondphasenbildern, auch in der Vorschau. Die Mondfinsternis nutzt die Blutmond-Bildserie des Betreibers (frontend/assets/astronomy/blood-moon/, 8 Stufen, weich überblendet) statt gemalter Schattierung. In der Totalität gibt es dunkleren Himmel, zusätzliche Sterne, Kupferhalo und Randlicht. Korona und Glas-Korona werden rot getönt und schwächer. Bestehende Assets sind unverändert, nur hinzugefügt.
+- Abnahme der Astronomie-Spezifikation: Kometen driften langsam mit sonnenabgewandtem Schweif, Sonnen-Korona nur in der Totalität. Neue Tests für Schaltjahr, Sommerzeit, TT-Zeiten, Wolken, abgeschaltete Effekte und reduzierte Bewegung (120 Effektprüfungen).
 - Funktion, Design, AIE, Sensorlogik und Karten-Markup sonst unverändert.
 
 # V3.0.17 DEV · FINAL quality gate

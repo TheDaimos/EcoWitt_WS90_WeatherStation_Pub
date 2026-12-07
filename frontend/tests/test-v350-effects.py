@@ -155,10 +155,20 @@ try:
     check('astro_shower_profile',am['perPeak']>.9 and am['perOff']==0 and am['quaPeak']>.9 and am['quaWrap']>0,am)
     check('astro_sky_status',am['gem']=='active_possible' and am['below'] and am['nextLunar'],am)
     check('astro_moon_distance',all(356000<k<407500 for k in am['km']) and am['km'][0]!=am['km'][1],am['km'])
+    acc=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.5.0'),A=await import('./weather-astro.js?v=3.5.0'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA');
+      const leap=A.skyStatus(new Date(2028,1,29,23).getTime(),52.5,13.4),dst=[A.skyStatus(new Date(2027,2,28,1,30).getTime(),52.5,13.4),A.skyStatus(new Date(2027,2,28,3,30).getTime(),52.5,13.4)],
+        q=[A.showerProfile(qua,new Date(2027,11,31,23).getTime()),A.showerProfile(qua,new Date(2028,0,1,1).getTime())],tt=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>/TT|TD/.test(JSON.stringify(e))),
+        win=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>{const d=JSON.stringify(e).match(/20(2[7-9]|3[0-6])-\\d\\d-\\d\\d/);return !!d});
+      return {leap:Array.isArray(leap.showers),dst:dst.every(x=>Array.isArray(x.showers)),q,tt,win}})()""")
+    check('astro_leap_dst_newyear',acc['leap'] and acc['dst'] and acc['q'][0]>0 and acc['q'][1]>0,acc)
+    check('astro_eclipses_tt_in_window',acc['tt'] and acc['win'],acc)
     check('astro_preview_ids_unique',len(am['ids'])>=30 and am['uniq']==len(am['ids']),len(am['ids']))
     lv=page.evaluate("""(()=>{const g=demoCard._glass,X=g.extras,A=X.astro,out={};g.pause(true);const lat=g.env.latitude,lon=g.env.longitude;
       const run=(prefs,sun,mode,loc=true)=>{localStorage.setItem('wsp.sky.prefs',JSON.stringify(prefs));A.prefsT=0;X.reset();g.setMode(mode);g.update({temperature:-2,dewPoint:-8,sunAltitude:sun,cloud:0,atmosphere:'stars',aieStates:'',skyPreview:'',now:Date.UTC(2026,11,14,0),latitude:loc?52.5:NaN,longitude:loc?13.4:NaN});A.liveT=99;A.meteors=[];A.ufos=[];let n=0;for(let i=0;i<900;i++){g.stepSky(.05);n+=A.meteors.length?1:0}return {reason:A.live.reason,rate:A.live.rate,n}};
       out.dark=run({astro:true,fun:false},-30,'clear');out.day=run({astro:true,fun:false},20,'clear');out.rain=run({astro:true,fun:false},-30,'rain');out.off=run({astro:false,fun:false},-30,'clear');out.noloc=run({astro:true,fun:false},-30,'clear',false);
+      {const r0=run({astro:true,fun:false},-30,'clear');g.D.stars=.1;A.liveT=99;A.meteors=[];let n=0;for(let i=0;i<200;i++){g.D.stars=.1;g.stepSky(.05);n+=A.meteors.length?1:0}out.cloud={reason:A.live.reason,n}}
+      {run({astro:true,fun:false},-30,'clear');const on=X.E.on;X.E.on=false;A.liveT=99;A.updateLive();out.fxoff=A.live.reason;X.E.on=on}
+      {run({astro:true,fun:true},-30,'clear');const rd=g.reduced;g.reduced=true;A.nextUfo=.01;for(let i=0;i<5;i++)g.stepSky(.05);out.ufoReduced=A.ufos.length;g.reduced=rd}
       run({astro:true,fun:false},-30,'clear');A.nextUfo=.01;for(let i=0;i<5;i++)g.stepSky(.05);out.ufoOff=A.ufos.length;run({astro:true,fun:true},-30,'clear');A.nextUfo=.01;for(let i=0;i<5;i++)g.stepSky(.05);out.ufoOn=A.ufos.length;
       localStorage.removeItem('wsp.sky.prefs');A.prefsT=0;X.reset();g.update({latitude:lat,longitude:lon,now:Date.now()});g.setMode('clear');g.pause(false);return out})()""")
     check('astro_live_meteors_dark_clear',lv['dark']['reason']=='' and lv['dark']['rate']>0 and lv['dark']['n']>0,lv['dark'])
@@ -166,6 +176,9 @@ try:
     check('astro_live_off_weather',lv['rain']['reason']=='Wetter' and lv['rain']['n']==0,lv['rain'])
     check('astro_live_off_pref',lv['off']['reason']=='aus' and lv['off']['n']==0,lv['off'])
     check('astro_live_needs_location',lv['noloc']['reason']=='Standort fehlt' and lv['noloc']['n']==0,lv['noloc'])
+    check('astro_live_off_clouds',lv['cloud']['reason']=='Himmel nicht klar' and lv['cloud']['n']==0,lv['cloud'])
+    check('astro_live_off_when_effects_off',lv['fxoff']=='Wetter',lv['fxoff'])
+    check('fun_ufo_not_with_reduced_motion',lv['ufoReduced']==0,lv['ufoReduced'])
     check('fun_ufo_only_when_enabled',lv['ufoOff']==0 and lv['ufoOn']==1,lv)
     # Preview: every new scene, the sleigh button and distant lights; live choice untouched.
     card.locator('[data-diag-gear]').first.click() if card.locator('[data-diag-gear]').first.is_visible() else (card.locator('[data-system-toggle]').first.click(),card.locator('[data-diag-gear]').first.click())
@@ -203,6 +216,14 @@ try:
     card.locator('[data-wgp-sky-id="aurora.high"]').click()
     ph=page.evaluate("""(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro;A.phaseImg(g.D.moon);return new Promise(res=>setTimeout(()=>{g.renderSky();const k=Object.keys(A.imgs||{}).filter(n=>/^moon-[0-7]\\.webp$/.test(n));res({own:A.ownsMoon(),phase:k,ok:!!A.phaseImg(g.D.moon)})},400))})()""")
     check('preview_sky_uses_phase_artwork',not ph['own'] and ph['ok'] and len(ph['phase'])>=1,ph)
+    sol={}
+    for typ in ['partial','annular','total']:
+        card.locator(f'[data-wgp-sky-id="solar.{typ}"]').click()
+        sol[typ]=page.evaluate("(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro;let any=false;for(let t=0;t<30;t+=.5){A.pt=t;g.renderSky();any=any||!!A.solarState?.corona}return any})()")
+    check('solar_corona_only_in_totality',sol=={'partial':False,'annular':False,'total':True},sol)
+    card.locator('[data-wgp-sky-id="comet.dual_tail"]').click()
+    cm=page.evaluate("(()=>{const A=demoCard._effectsPreview.glass.extras.astro;A.pt=0;const a=A.cometPose();A.pt=90;const b=A.cometPose();const away=p=>{const vx=Math.cos(p.ang),vy=Math.sin(p.ang);return vx*(p.x-p.sx)+vy*(p.y-p.sy)>0};return {move:Math.hypot(b.x-a.x,b.y-a.y),away:away(a)&&away(b),fast:Math.hypot(b.x-a.x,b.y-a.y)/90}})()")
+    check('comet_slow_drift_tail_away_from_sun',cm['move']>2 and cm['fast']<3 and cm['away'],cm)
     card.locator('[data-wgp-sky-id="solar.total"]').click()
     tags=page.evaluate("demoCard.shadowRoot.querySelector('[data-wgp-v=state]').textContent")
     check('astro_solar_safety_hint','Sonnenfilter' in tags,tags)

@@ -152,7 +152,7 @@ export class SkyShow{
   if(sup){const n=Math.min(W,H)*.045;c.save();c.setLineDash([3,4]);c.strokeStyle='rgba(220,230,255,.45)';c.lineWidth=1;c.beginPath();c.arc(x,y,n,0,TAU);c.stroke();c.setLineDash([]);c.fillStyle='rgba(235,240,255,.7)';c.font='11px system-ui,sans-serif';c.textAlign='center';const pc=Math.round((this.moonScale()-1)*100);c.textAlign='right';c.fillText((pc>0?'+':'')+pc+' % Durchmesser · gestrichelt: mittlere Größe',x+R*1.6,y+Math.max(R,n)+16);c.textAlign='start';c.restore()}}
  solar(c,type){const W=this.W,H=this.H,hh=Math.min(H,700),T=30,p=(this.pt%T)/T;if(type==='mercury')return this.mercury(c,p);
   const sx=W*.22,sy=hh*.82-clamp(this.g.D.sun,-6,60)/60*hh*.72,Rs=clamp(Math.min(W,H)*.05,18,48),Rm=type==='annular'?Rs*.93:Rs*1.035,dmin=type==='partial'?Rs*.62:type==='annular'?Rs*.02:Rs*.015,k=this.coverage('x',p),dx=(1-k)*(Rs+Rm)*1.15*(p<.5?-1:1),mx=sx+dx,my=sy+dmin*(1-k*0)+(-dx*.18);
-  const d=Math.hypot(mx-sx,my-sy),cov=this.overlap(Rs,Rm,d)/(Math.PI*Rs*Rs),totality=type==='total'&&d<=Rm-Rs+.5;
+  const d=Math.hypot(mx-sx,my-sy),cov=this.overlap(Rs,Rm,d)/(Math.PI*Rs*Rs),totality=type==='total'&&d<=Rm-Rs+.5;this.solarState={type,totality,corona:totality};
   // Sky light changes non-linearly: only strong coverage darkens; totality gives a deep blue dusk with a 360° horizon glow.
   const dark=type==='total'?clamp((cov-.85)/.15,0,1)**1.6*(totality?1:.75):type==='annular'?clamp((cov-.8)/.2,0,1)*.35:clamp((cov-.7)/.3,0,1)*.25;
   if(dark>0){c.fillStyle=`rgba(10,18,44,${.78*dark})`;c.fillRect(0,0,W,H);const q=c.createLinearGradient(0,hh*.62,0,hh);q.addColorStop(0,'rgba(255,170,110,0)');q.addColorStop(1,`rgba(255,170,110,${.35*dark})`);c.fillStyle=q;c.fillRect(0,hh*.62,W,H-hh*.62);
@@ -201,7 +201,9 @@ export class SkyShow{
  starlink(c){const W=this.W,hh=Math.min(this.H,700),T=34,p=(this.pt%T)/T;for(let i=0;i<24;i++){const f=p-i*.012;if(f<0||f>1)continue;const x=W*1.05-(W*1.1)*f,y=hh*(.18+.25*f);c.fillStyle='rgba(235,240,255,.85)';c.beginPath();c.arc(x,y,1.3,0,TAU);c.fill()}}
  apophis(c){const W=this.W,hh=Math.min(this.H,700),p=(this.pt%60)/60,x=W*(.35+.3*p),y=hh*(.3+.05*p);c.fillStyle='rgba(240,240,235,.8)';c.beginPath();c.arc(x,y,1.4,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.4)';c.font='10px system-ui,sans-serif';c.fillText('(99942) Apophis · Vorschau',x+8,y-6)}
  /* Comets: coma, nucleus, ion/dust/sodium tails per preset; tail points away from the sun (below the horizon on the left). */
- comet(c,id){const P=COMET[id]||COMET.faint,W=this.W,H=this.H,hh=Math.min(H,700),x=W*.6,y=Math.min(hh*.3,200),L=Math.min(W,H)*.6,ang=-.62,t=this.pt;c.save();c.translate(x,y);c.rotate(ang);c.globalCompositeOperation='lighter';
+ /* Comet pose: slow drift against the stars; the tail always points away from the (set) sun, west below the horizon. */
+ cometPose(){const W=this.W,hh=Math.min(this.H,700),t=this.pt,x=W*(.6+.07*Math.sin(t*.021)),y=Math.min(hh*.3,200)+hh*.025*Math.sin(t*.017+1),sx=W*.04,sy=hh*1.25;return {x,y,ang:Math.atan2(y-sy,x-sx),sx,sy}}
+ comet(c,id){const P=COMET[id]||COMET.faint,W=this.W,H=this.H,hh=Math.min(H,700),t=this.pt,cp=this.cometPose(),x=cp.x,y=cp.y,L=Math.min(W,H)*.6,ang=cp.ang;c.save();c.translate(x,y);c.rotate(ang);c.globalCompositeOperation='lighter';
   const fa=P.faint||1;
   if(P.dust){const D=P.dustCol||P.coma,sp=.12+.12*P.dust;for(let k=0;k<3;k++){const w=sp*(1-k*.25),q=c.createLinearGradient(0,0,L*.9,0);q.addColorStop(0,`rgba(${D[0]},${.3*P.dust*fa})`);q.addColorStop(.4,`rgba(${D[1]},${.14*P.dust*fa})`);q.addColorStop(1,`rgba(${D[2]},0)`);c.fillStyle=q;c.beginPath();c.moveTo(0,-4);c.quadraticCurveTo(L*.45,-L*w*.15,L*.9,-L*w*.3+L*.12);c.quadraticCurveTo(L*.5,L*w*.6+L*.04,0,4);c.closePath();c.fill()}}
   if(P.sodium){c.strokeStyle=`rgba(242,203,114,${.35*fa})`;c.lineWidth=1;c.beginPath();c.moveTo(0,0);c.lineTo(L*.85,L*.03);c.stroke()}
