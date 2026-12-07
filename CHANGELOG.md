@@ -1,3 +1,9 @@
+# V3.5.6 DEV · Mondfenster-Maske synchron, Layoutprüfung zeitstabil
+
+- Mondfenster mit Transparenz aus: Die wetterfreie Aussparung folgt dem Öffnen/Schließen jetzt synchron im selben Ablauf (vorher Zeitgeber, unter WebKit-Last erst nach ~300 ms). Auch in „Vollflächig“ wird die Aussparung beim Wiedereinschalten der Transparenz sofort entfernt (vorher blieb sie stehen), und sie erscheint beim Öffnen sofort statt erst nach dem Einblenden.
+- Weniger Rechenlast: Der Fensterzustand wird nur noch bei echter Änderung geschrieben (vorher bei jedem Sensor-Update ein Masken-Neuaufbau).
+- Layoutprüfung: Die One-Pager-Himmelsgrafik beschneidet sich am aktuellen Sonnen-/Mondstand und ändert ihre Höhe dadurch alle paar Minuten um 1 px; die Rückkehr-Prüfung friert dafür die Uhr ein und hat einen Negativtest.
+
 # V3.5.5 DEV · Fix Mondfenster-Transparenz
 
 - Nach dem Schließen des Mondfensters wird die Aussparung der Wettereffekte sofort aufgehoben (iPad/WebKit lieferte kein Animationsende).

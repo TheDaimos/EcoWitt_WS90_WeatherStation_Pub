@@ -127,7 +127,7 @@ export function bindLunarGlass(card){
  const root=card.shadowRoot,cycle=root?.querySelector('.sky-panel .moon-cycle');if(!cycle)return;
  let btn=cycle.querySelector(':scope>.wsp-glass-toggle');
  if(!btn){const ref=cycle.querySelector('img')?.getAttribute('src')||'';if(!ref)return;btn=document.createElement('button');btn.type='button';btn.className='wsp-glass-toggle';btn.dataset.lunarGlass='';btn.innerHTML='<img alt="">';btn.dataset.base=ref.replace(/[^/]*$/,'');cycle.append(btn);}
- if(!root._lunarGlassBound){root._lunarGlassBound=true;root.addEventListener('click',e=>{const t=e.target.closest?.('[data-lunar-glass]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem(LUNAR_GLASS_KEY,lunarGlassOn()?'off':'on')}catch{}bindLunarGlass(card);},true);}
+ if(!root._lunarGlassBound){root._lunarGlassBound=true;root.addEventListener('click',e=>{const t=e.target.closest?.('[data-lunar-glass]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem(LUNAR_GLASS_KEY,lunarGlassOn()?'off':'on')}catch{}bindLunarGlass(card);card._coverageMask?.invalidate?.();},true);}
  const on=lunarGlassOn(),src=btn.dataset.base+(on?'sensor-eye-open.png':'sensor-eye-closed.png'),label='Wettereffekte auf dem Mondfenster: '+(on?'an':'aus');
  const img=btn.firstElementChild;if(img.getAttribute('src')!==src)img.setAttribute('src',src);
  if(btn.getAttribute('aria-label')!==label){btn.setAttribute('aria-label',label);btn.title=label+(on?' · antippen für klare Ansicht':' · antippen für Wetterglas');btn.setAttribute('aria-pressed',String(!on));}

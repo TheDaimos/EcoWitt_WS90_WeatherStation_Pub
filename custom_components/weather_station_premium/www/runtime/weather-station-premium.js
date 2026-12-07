@@ -1,29 +1,29 @@
-import {displayStationTitle} from './about.js?v=3.5.5';
+import {displayStationTitle} from './about.js?v=3.5.6';
 import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.11';
 import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
 import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.11';
 import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
-import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.5.5';
-import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.5.5';
+import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.5.6';
+import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.5.6';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
-/* Weather Station Premium 3.5.5 DEV — Home Assistant Lovelace */
+/* Weather Station Premium 3.5.6 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.5.5';
-import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.5.5';
-import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.5.5';
+import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.5.6';
+import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.5.6';
+import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.5.6';
 import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarContextText,azimuthDirection} from './astronomy.js?v=3.0.11';
 import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
 import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.4.0';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.5.5';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.5.6';
 import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.0.11';
 import {moonMaterialCSS} from './moon-material.js?v=2.4.0';
 import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
 import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity} from './configuration-model.js?v=3.0.11';
-const TAG='weather-station-premium',VERSION='3.5.5',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+const TAG='weather-station-premium',VERSION='3.5.6',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
@@ -430,7 +430,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
  _fitWind(){const root=this.shadowRoot;for(const read of root.querySelectorAll('.windread')){const width=read.clientWidth;if(!width)continue;const body=read.closest('.windbody'),max=({compact:25,premium:23,maximized:21})[body?.dataset.size]||23;for(const line of read.querySelectorAll('.reading,[data-beaufort]')){const gold=line.querySelector('.metal-gold');if(!gold){line.style.removeProperty('--wind-fit');line._wspFitKey=null;continue;}const fitKey=[line.clientWidth,width,max,line.textContent,this._preset,root.querySelector('.overview')?.dataset.oneUltra].join('|');if(line._wspFitKey===fitKey&&line._wspFitGold===gold)continue;line._wspFitKey=fitKey;line._wspFitGold=gold;gold.style.fontSize='';line.style.removeProperty('--wind-fit');let size=line.hasAttribute('data-beaufort')?Math.min(max,18):max;gold.style.fontSize=size+'px';while(line.scrollWidth>line.clientWidth+1&&size>10){size-=.5;gold.style.fontSize=size+'px';}if(line.scrollWidth>line.clientWidth+1){line.style.setProperty('--wind-fit',Math.max(14,Math.floor(width/9))+'px');while(line.scrollWidth>line.clientWidth+1&&size>8){size-=.5;gold.style.fontSize=size+'px';}}else line.style.removeProperty('--wind-fit');}}}
  _lunarKey(){const c=this._yamlConfig||this._config;return 'wsp.lunar:'+JSON.stringify([this._hass?.user?.id||'local',c.storage_key||c.title||'Wetterstation',c.entities?.wind_direction||'',c.entities?.wind_speed||'']);}
  _restoreLunar(){this._lunarIdentity=this._lunarKey();this._lunarOpen=false;if(this._config.one_pager?.remember_moon!==false){try{this._lunarOpen=(localStorage.getItem(this._lunarKey())??localStorage.getItem(this._compassSizeKey()+':lunar'))==='open';}catch{}}this._syncLunar();}
- _syncLunar(save=false){const dock=this.shadowRoot.querySelector('[data-lunar-dock]');if(!dock)return;if(this._lunarIdentity!==this._lunarKey()){this._restoreLunar();return;}const cycle=dock.querySelector('.moon-cycle'),btn=dock.querySelector('[data-lunar-toggle]'),isOne=this._preset==='one_pager',enabled=this._config.one_pager?.show_moon_phases!==false&&!cycle.hidden;btn.hidden=!enabled;const open=enabled&&this._lunarOpen;dock.dataset.open=String(open);const info=this.shadowRoot.querySelector('[data-info=astronomy]');if(info){const covered=isOne&&open;info.style.visibility=covered?'hidden':'';info.inert=covered;info.disabled=covered;info.setAttribute('aria-hidden',String(covered));}cycle.inert=!open;cycle.setAttribute('aria-hidden',String(!open));btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Mondphasen ausblenden':'Mondphasen einblenden');if(save&&this._config.one_pager?.remember_moon!==false){try{localStorage.setItem(this._lunarKey(),this._lunarOpen?'open':'closed');}catch{}}}
+ _syncLunar(save=false){const dock=this.shadowRoot.querySelector('[data-lunar-dock]');if(!dock)return;if(this._lunarIdentity!==this._lunarKey()){this._restoreLunar();return;}const cycle=dock.querySelector('.moon-cycle'),btn=dock.querySelector('[data-lunar-toggle]'),isOne=this._preset==='one_pager',enabled=this._config.one_pager?.show_moon_phases!==false&&!cycle.hidden;btn.hidden=!enabled;const open=enabled&&this._lunarOpen;if(dock.dataset.open!==String(open)){dock.dataset.open=String(open);/* V3.5.6: the glass mask follows the window state synchronously */this._coverageMask?.invalidate?.();}const info=this.shadowRoot.querySelector('[data-info=astronomy]');if(info){const covered=isOne&&open;info.style.visibility=covered?'hidden':'';info.inert=covered;info.disabled=covered;info.setAttribute('aria-hidden',String(covered));}cycle.inert=!open;cycle.setAttribute('aria-hidden',String(!open));btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Mondphasen ausblenden':'Mondphasen einblenden');if(save&&this._config.one_pager?.remember_moon!==false){try{localStorage.setItem(this._lunarKey(),this._lunarOpen?'open':'closed');}catch{}}}
  _stopAdaptive(){cancelAnimationFrame(this._adaptiveFrame);this._adaptiveFrame=0;this._adaptiveObserver?.disconnect();this._adaptiveObserver=null;if(this._adaptiveResize){window.removeEventListener('resize',this._adaptiveResize);window.visualViewport?.removeEventListener('resize',this._adaptiveResize);this._adaptiveResize=null;}}
  _initAdaptive(){this._stopAdaptive();const root=this.shadowRoot,card=root.querySelector('ha-card');if(!card||!this.isConnected)return;this._adaptiveResize=()=>{if(this._adaptiveFrame||!this.isConnected)return;this._adaptiveFrame=requestAnimationFrame(()=>{this._adaptiveFrame=0;if(!this.isConnected)return;this._syncAdaptive();this._fitWind();});};this._adaptiveObserver=new ResizeObserver(this._adaptiveResize);this._adaptiveObserver.observe(card);const read=root.querySelector('.windread');if(read)this._adaptiveObserver.observe(read);window.addEventListener('resize',this._adaptiveResize);window.visualViewport?.addEventListener('resize',this._adaptiveResize);this._adaptiveResize();}
  _syncAdaptive(){

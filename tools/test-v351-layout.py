@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.5.5/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.5.6/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -21,8 +21,12 @@ RECORD="""(ms)=>new Promise(res=>{const r=demoCard.shadowRoot,ov=r.querySelector
   return [b&&Math.round(b.top),b&&Math.round(b.height),q&&Math.round(q.height),ov.dataset.oneFit,ov.dataset.oneUltra,ov.dataset.oneTight,ov.style.getPropertyValue('--one-top')].join('|')};
  (function f(){const k=key();if(k!==last){changes++;last=k}if(ov.dataset.oneFit!==lastFit){flips++;lastFit=ov.dataset.oneFit}
   performance.now()-t0<ms?requestAnimationFrame(f):res({changes,flips,state:k})})()})"""
-def page(b,w,h,wrap=None):
+def page(b,w,h,wrap=None,fixed_clock=False):
     p=b.new_page(viewport={'width':w,'height':h});p.on('pageerror',lambda e:errors.append(str(e)))
+    # V3.5.6: the One-Pager sky plot crops to the CURRENT sun/moon marker (astronomy.js skySVG plotTop/plotBottom), so its
+    # height legitimately steps by 1 px every few minutes (e.g. viewBox 0 80 1288 123 -> 124 at 21:06 UTC, Berlin demo).
+    # Return-from-detail comparisons therefore pin Date (timers keep running) so only the return path can change the layout.
+    if fixed_clock:import datetime as _d;p.clock.set_fixed_time(_d.datetime.now(_d.timezone.utc))
     p.goto(f'http://127.0.0.1:{srv.server_port}/demo.html');p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000)
     p.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')")
     if wrap:p.evaluate("css=>{const c=demoCard,x=document.createElement('div');x.style.cssText=css;c.parentNode.insertBefore(x,c);x.appendChild(c)}",wrap)
@@ -36,7 +40,7 @@ with sync_playwright() as pw:
     # 1) Return from every maximized instrument: no oscillation, same layout as before, at desktop and tablet sizes
     for w,h in [(1920,1080),(1366,900),(1194,834),(1180,820),(1024,768),(1366,768)]:
         for wrap in [None,'overflow:auto','position:fixed;inset:56px 0 0 0;overflow:auto']:
-            p=page(b,w,h,wrap);tag=f'{w}x{h}-{"plain" if not wrap else wrap.split(";")[0].replace(":","-")}'
+            p=page(b,w,h,wrap,fixed_clock=True);tag=f'{w}x{h}-{"plain" if not wrap else wrap.split(";")[0].replace(":","-")}'
             start=p.evaluate(RECORD,1500)
             for k in (['pressure','temperature','wind_speed','humidity','illuminance'] if not wrap else ['pressure','temperature']):
                 p.evaluate(f"demoCard._detail('{k}')");p.wait_for_timeout(700)
@@ -44,6 +48,11 @@ with sync_playwright() as pw:
                 rec=p.evaluate(RECORD,3000)
                 check(f'return-stable-{tag}-{k}',rec['changes']<=1 and rec['flips']==0,rec)
                 check(f'return-same-layout-{tag}-{k}',rec['state']==start['state'],{'start':start['state'],'after':rec['state']})
+            if (w,h,wrap)==(1366,768,None):
+                # negative control: a real 1 px growth of the sky panel after a return must still be detected
+                p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel').style.paddingBottom='1px'");neg=p.evaluate(RECORD,800)
+                check('return-detector-sees-1px',neg['state']!=start['state'],{'start':start['state'],'neg':neg['state']})
+                p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel').style.paddingBottom=''")
             p.close()
     # 2) Scrolling a natural (scrolling) One-Pager must not change the fit or density decision
     p=page(b,1366,700,'position:fixed;inset:56px 0 0 0;overflow:auto');before=p.evaluate("(()=>{const o=demoCard.shadowRoot.querySelector('.overview');return [o.dataset.oneFit,o.dataset.oneUltra,o.dataset.oneTight,o.dataset.oneDense]})()")
@@ -175,6 +184,26 @@ with sync_playwright() as pw:
     g=p.evaluate("()=>{const r=demoCard.shadowRoot,on=r.querySelector('.aie-coverage-options button[aria-pressed=true]'),off=r.querySelector('.aie-coverage-options button[aria-pressed=false]');const bg=e=>getComputedStyle(e,'::after').backgroundImage;return {h:on.getBoundingClientRect().height,check:bg(on).includes('svg'),offPlain:!bg(off).includes('svg'),differs:bg(on)!==bg(off)}}")
     check('option-selection-visible',g['h']>=70 and g['check'] and g['offPlain'] and g['differs'],g)
     p.close()
+    # V3.5.6: lunar window mask follows the window state synchronously in every coverage mode (no stale or lagging zone),
+    # stays correct for 4 s and through rapid open/close cycles; switching transparency back on clears the zone.
+    ZONE="()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass'),s=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||'');return [s.includes('fill%3D%22black%22'),r.querySelector('[data-lunar-dock]').dataset.open]}"
+    AFTER_CLICK="""()=>new Promise(res=>{const t=demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]');t.click();const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass'),s=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||'');res([s.includes('fill%3D%22black%22'),r.querySelector('[data-lunar-dock]').dataset.open])})"""
+    for cov,ext in [('full','station'),('values','station'),('instrument','header')]:
+        p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate(f"()=>{{demoCard._setPreset('one_pager');demoCard._setCoverageMode('{cov}');demoCard._setExtentMode('{ext}');localStorage.setItem('wsp.lunar.glass','off')}}");p.wait_for_timeout(500)
+        if p.evaluate("demoCard.shadowRoot.querySelector('[data-lunar-dock]').dataset.open")=='true':p.evaluate(AFTER_CLICK);p.wait_for_timeout(300)
+        p.evaluate("demoCard._update()");opened=p.evaluate(AFTER_CLICK)   # state right after the click handler (same task)
+        check(f'lunar-zone-with-open-{cov}-{ext}',opened==[True,'true'],opened)
+        stable=[p.evaluate(ZONE) for _ in range(8) if not p.wait_for_timeout(500)]
+        check(f'lunar-zone-stays-open-4s-{cov}-{ext}',all(x==[True,'true'] for x in stable),stable)
+        closed=p.evaluate(AFTER_CLICK)
+        check(f'lunar-zone-gone-with-close-{cov}-{ext}',closed==[False,'false'],closed)
+        later=[p.evaluate(ZONE) for _ in range(8) if not p.wait_for_timeout(500)]
+        check(f'lunar-zone-stays-gone-4s-{cov}-{ext}',all(x==[False,'false'] for x in later),later)
+        for i in range(9):p.evaluate(AFTER_CLICK);p.wait_for_timeout(40)
+        p.wait_for_timeout(300);z=p.evaluate(ZONE);check(f'lunar-zone-rapid-cycles-{cov}-{ext}',z==[True,'true'],z)
+        p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);z=p.evaluate(ZONE)
+        check(f'lunar-zone-cleared-by-eye-on-{cov}-{ext}',z==[False,'true'],z)
+        p.close()
     # V3.5.3: menu buttons keep a visible gold frame on all four edges
     p=page(b,1440,900);p.evaluate(CLOSE);p.locator('weather-station-premium [data-diag-gear]').click(timeout=8000);p.wait_for_timeout(500)
     bb=p.locator('weather-station-premium .menu button',has_text='Wettereffekte').first.bounding_box()
@@ -188,7 +217,7 @@ with sync_playwright() as pw:
     p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.5');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.6');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()

@@ -190,15 +190,21 @@ export class WeatherCoverage {
   this.onTransition=()=>this.schedule();scope.addEventListener('transitionend',this.onTransition);
   document.fonts?.ready.then(()=>this.schedule());this.setMode(mode);this.setExtent(extent);
  }
- schedule(){if(this.scope.querySelector('[data-glass-clear]')){clearTimeout(this.lateTimer);this.lateTimer=setTimeout(()=>{this.lastKey='';this.refresh()},600);}if(this.dead||(this.mode==='full'&&this.extent==='station'&&!this.scope.querySelector('[data-glass-clear]'))||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
+ schedule(){if(this.scope.querySelector('[data-glass-clear]')){clearTimeout(this.lateTimer);this.lateTimer=setTimeout(()=>{this.lastKey='';this.refresh()},600);}if(this.dead||(this.mode==='full'&&this.extent==='station'&&!this.scope.querySelector('[data-glass-clear]')&&!this.zoneActive)||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
+ // V3.5.6: synchronous, idempotent refresh at an authoritative state change (lunar window opened/closed,
+ // transparency switched). The mask must never lag behind the window state, whatever the main-thread load.
+ invalidate(){if(this.dead)return;clearTimeout(this.timer);this.timer=null;this.lastKey='';this.refresh();}
  setExtent(extent){this.extent=extent==='header'?'header':'station';this.scope.dataset.weatherExtent=this.extent;this.lastKey='';this.refresh();}
  setMode(mode){this.mode=COVERAGE_MODES.includes(mode)?mode:'values';this.scope.dataset.weatherCoverage=this.mode;this.lastKey='';clearTimeout(this.timer);this.timer=null;this.refresh();}
  clear(){this.surface.style.removeProperty('mask-image');this.surface.style.removeProperty('-webkit-mask-image');this.surface.style.removeProperty('mask-size');this.surface.style.removeProperty('-webkit-mask-size');}
  refresh(){
   if(this.dead)return;
   // V3.5.4: windows marked data-glass-clear (lunar window with transparency off) stay completely free of weather in every mode.
-  const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&(!e.closest('.lunar-dock')||e.closest('.lunar-dock[data-open=true]'))&&visibleRect(e)&&Number(getComputedStyle(e).opacity)>.05);
-  if(this.mode==='full'&&this.extent==='station'&&!clearZones.length){this.clear();return;}
+  // A window inside the lunar dock follows the dock's open state only (not its fade opacity), so the zone appears with
+  // the opening and disappears with the closing; other windows still need to be visibly shown.
+  const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&(e.closest('.lunar-dock')?!!e.closest('.lunar-dock[data-open=true]'):Number(getComputedStyle(e).opacity)>.05)&&visibleRect(e));
+  this.zoneActive=clearZones.length>0;
+  if(this.mode==='full'&&this.extent==='station'&&!clearZones.length){this.clear();this.lastKey='';return;}
   const origin=this.surface.getBoundingClientRect(),w=origin.width,h=origin.height;if(!w||!h)return;
   const preview=this.scope.classList.contains('wgp-stage'),selector=VALUE_TARGETS+(this.mode==='instrument'?','+HEAD_TARGETS:'');
   const shapes=[],seen=new Set();

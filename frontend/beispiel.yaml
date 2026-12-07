@@ -1,3 +1,4 @@
+# V3.5.6 DEV · keine neue YAML-Option; Fehlerbehebung Mondfenster-Transparenz und Prüfungen.
 # V3.5.4 DEV · Standard der Wetterdarstellung ohne YAML-Angabe: weather_effects.engine: auto (vorher living); eine gespeicherte Auswahl bleibt erhalten.
 # V3.5.3 DEV · keine neue YAML-Option. Himmels-Effekte (Zufallsmodus, Hinweis-Symbol) werden im Menü „Himmels-Effekte“ pro Gerät eingestellt.
 # V3.5.2 DEV · keine neue YAML-Option. Wettericons: Titel immer einzeilig und vollständig, zusätzliche Zustände im Karussell; Mondphasen-Chevron verschiebbar (pro Gerät gespeichert); WS90-Niederschlagszähler wird nativ als kumulativ ausgewertet.
