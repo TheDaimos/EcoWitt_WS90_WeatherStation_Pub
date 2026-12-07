@@ -161,16 +161,20 @@ with sync_playwright() as pw:
         check('sky-random-toggle',p.evaluate("JSON.parse(localStorage.getItem('wsp.sky.prefs')).random")==False)
     else:check('sky-default-random-on',p.evaluate("()=>{localStorage.removeItem('wsp.sky.prefs');return true}"))
     p.close()
+    # V3.5.6: the clear lunar window is either a geometric even-odd hole in the weather surface's clip-path (current browsers)
+    # or a black rect in its SVG mask (fallback). A hole only counts if it sits exactly on the lunar window's resting position
+    # (3 px outset; while the window slides in, the hole already covers where it comes to rest).
+    ZONEJS=r"""const zoneOf=r=>{const cv=r.querySelector('canvas.weather-glass'),m=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||''),c=cv.style.clipPath||cv.style.webkitClipPath||'';if(m.includes('fill%3D%22black%22'))return true;if(!/^path\(evenodd/.test(c))return false;const n=(c.match(/-?\d+(\.\d+)?/g)||[]).map(Number),me=r.querySelector('.moon-cycle'),mc=me.getBoundingClientRect(),t=getComputedStyle(me).transform,ty=t&&t!=='none'?new DOMMatrixReadOnly(t).m42:0,o=cv.getBoundingClientRect(),x=Math.round(mc.left-o.left)-3,y=Math.round(Math.min(mc.top,mc.top-ty)-o.top)-3;return n.length>=7&&n[5]>=x&&n[5]<=x+60&&Math.abs(n[6]-y)<=1};"""
     # V3.5.4: automatic renderer by default, lunar window transparency switch, badge dismissal, visible option selection
     p=page(b,1440,900);p.evaluate(CLOSE)
     check('renderer-default-auto',p.evaluate("demoCard._weatherChoice")=='auto')
     p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(400);p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(900)
     p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(500)
-    g=p.evaluate("()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass');return {clear:r.querySelector('.moon-cycle').hasAttribute('data-glass-clear'),mask:(cv.style.maskImage||cv.style.webkitMaskImage||'').includes('fill%3D%22black%22'),stored:localStorage.getItem('wsp.lunar.glass'),open:r.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
+    g=p.evaluate("()=>{"+ZONEJS+"const r=demoCard.shadowRoot;return {clear:r.querySelector('.moon-cycle').hasAttribute('data-glass-clear'),mask:zoneOf(r),stored:localStorage.getItem('wsp.lunar.glass'),open:r.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
     check('lunar-glass-off-clears-window',g['clear'] and g['mask'] and g['stored']=='off' and g['open']=='true',g)
     # closing the window must give the area back to the weather immediately (no stale clear zone)
     p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(250)
-    g2=p.evaluate("()=>{const cv=demoCard.shadowRoot.querySelector('canvas.weather-glass');return {zone:(cv.style.maskImage||cv.style.webkitMaskImage||'').includes('fill%3D%22black%22'),open:demoCard.shadowRoot.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
+    g2=p.evaluate("()=>{"+ZONEJS+"return {zone:zoneOf(demoCard.shadowRoot),open:demoCard.shadowRoot.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
     check('lunar-glass-zone-gone-when-closed',not g2['zone'] and g2['open']=='false',g2)
     p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(900)
     p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(300)
@@ -186,8 +190,8 @@ with sync_playwright() as pw:
     p.close()
     # V3.5.6: lunar window mask follows the window state synchronously in every coverage mode (no stale or lagging zone),
     # stays correct for 4 s and through rapid open/close cycles; switching transparency back on clears the zone.
-    ZONE="()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass'),s=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||'');return [s.includes('fill%3D%22black%22'),r.querySelector('[data-lunar-dock]').dataset.open]}"
-    AFTER_CLICK="""()=>new Promise(res=>{const t=demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]');t.click();const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass'),s=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||'');res([s.includes('fill%3D%22black%22'),r.querySelector('[data-lunar-dock]').dataset.open])})"""
+    ZONE="()=>{"+ZONEJS+"const r=demoCard.shadowRoot;return [zoneOf(r),r.querySelector('[data-lunar-dock]').dataset.open]}"
+    AFTER_CLICK="()=>new Promise(res=>{"+ZONEJS+"const t=demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]');t.click();const r=demoCard.shadowRoot;res([zoneOf(r),r.querySelector('[data-lunar-dock]').dataset.open])})"
     for cov,ext in [('full','station'),('values','station'),('instrument','header')]:
         p=page(b,1440,900);p.evaluate(CLOSE);p.evaluate(f"()=>{{demoCard._setPreset('one_pager');demoCard._setCoverageMode('{cov}');demoCard._setExtentMode('{ext}');localStorage.setItem('wsp.lunar.glass','off')}}");p.wait_for_timeout(500)
         if p.evaluate("demoCard.shadowRoot.querySelector('[data-lunar-dock]').dataset.open")=='true':p.evaluate(AFTER_CLICK);p.wait_for_timeout(300)
@@ -203,6 +207,9 @@ with sync_playwright() as pw:
         p.wait_for_timeout(300);z=p.evaluate(ZONE);check(f'lunar-zone-rapid-cycles-{cov}-{ext}',z==[True,'true'],z)
         p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);z=p.evaluate(ZONE)
         check(f'lunar-zone-cleared-by-eye-on-{cov}-{ext}',z==[False,'true'],z)
+        EYE="()=>{"+ZONEJS+"const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass'),m=()=>(cv.style.maskImage||'')+'|'+(cv.style.webkitMaskImage||''),clip=CSS.supports('clip-path','path(evenodd,\"M0 0H2V2H0Z\")'),before=m();r.querySelector('.wsp-glass-toggle').click();return [zoneOf(r),clip?m()===before:true]}"
+        z=p.evaluate(EYE);check(f'lunar-eye-off-same-task-{cov}-{ext}',z==[True,True],z)
+        z=p.evaluate(EYE);check(f'lunar-eye-on-same-task-{cov}-{ext}',z==[False,True],z)
         p.close()
     # V3.5.3: menu buttons keep a visible gold frame on all four edges
     p=page(b,1440,900);p.evaluate(CLOSE);p.locator('weather-station-premium [data-diag-gear]').click(timeout=8000);p.wait_for_timeout(500)

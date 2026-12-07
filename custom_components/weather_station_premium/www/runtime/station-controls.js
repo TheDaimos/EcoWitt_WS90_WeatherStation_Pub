@@ -181,6 +181,8 @@ function textBounds(el){
  }
  return out;
 }
+// V3.5.6: geometry clip for clear windows where supported (Chromium 88+, Safari 13.1+, Firefox 71+); otherwise the mask fallback.
+const GLASS_CLIP=typeof CSS!=='undefined'&&!!CSS.supports?.('clip-path','path(evenodd,"M0 0H2V2H0Z")');
 export class WeatherCoverage {
  constructor(surface,scope,mode='values',extent='station'){
   this.surface=surface;this.scope=scope;this.mode=mode;this.extent=extent;this.lastKey='';this.timer=null;this.dead=false;
@@ -196,6 +198,10 @@ export class WeatherCoverage {
  invalidate(){if(this.dead)return;clearTimeout(this.timer);this.timer=null;this.lastKey='';this.refresh();}
  setExtent(extent){this.extent=extent==='header'?'header':'station';this.scope.dataset.weatherExtent=this.extent;this.lastKey='';this.refresh();}
  setMode(mode){this.mode=COVERAGE_MODES.includes(mode)?mode:'values';this.scope.dataset.weatherCoverage=this.mode;this.lastKey='';clearTimeout(this.timer);this.timer=null;this.refresh();}
+ // V3.5.6: the clear lunar window is cut out of the weather surface by geometry (clip-path, even-odd hole) instead of the
+ // SVG image mask. A changed mask-image is a new image that has to be decoded and rasterised for the whole card before
+ // it shows; on mobile GPUs under effect load that lagged by seconds. The clip-path is applied in the same frame.
+ setClip(rects){const st=this.surface.style;if(!rects.length||!GLASS_CLIP){st.removeProperty('clip-path');st.removeProperty('-webkit-clip-path');this.clipKey='';return;}const b=this.surface.getBoundingClientRect(),W=Math.round(b.width),H=Math.round(b.height),key=JSON.stringify([W,H,rects]);if(key===this.clipKey)return;this.clipKey=key;const hole=([x,y,w,h,r])=>{r=Math.max(0,Math.min(r,w/2,h/2));return 'M'+(x+r)+' '+y+'H'+(x+w-r)+'A'+r+' '+r+' 0 0 1 '+(x+w)+' '+(y+r)+'V'+(y+h-r)+'A'+r+' '+r+' 0 0 1 '+(x+w-r)+' '+(y+h)+'H'+(x+r)+'A'+r+' '+r+' 0 0 1 '+x+' '+(y+h-r)+'V'+(y+r)+'A'+r+' '+r+' 0 0 1 '+(x+r)+' '+y+'Z'};const v='path(evenodd,"M0 0H'+W+'V'+H+'H0Z'+rects.map(hole).join('')+'")';st.setProperty('-webkit-clip-path',v);st.setProperty('clip-path',v);}
  clear(){this.surface.style.removeProperty('mask-image');this.surface.style.removeProperty('-webkit-mask-image');this.surface.style.removeProperty('mask-size');this.surface.style.removeProperty('-webkit-mask-size');}
  refresh(){
   if(this.dead)return;
@@ -204,7 +210,13 @@ export class WeatherCoverage {
   // the opening and disappears with the closing; other windows still need to be visibly shown.
   const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&(e.closest('.lunar-dock')?!!e.closest('.lunar-dock[data-open=true]'):Number(getComputedStyle(e).opacity)>.05)&&visibleRect(e));
   this.zoneActive=clearZones.length>0;
-  if(this.mode==='full'&&this.extent==='station'&&!clearZones.length){this.clear();this.lastKey='';return;}
+  const origin2=this.surface.getBoundingClientRect(),clearRects=clearZones.map(e=>{const cs=getComputedStyle(e),b=e.getBoundingClientRect(),r=parseFloat(cs.borderTopLeftRadius)||0;
+   // While the window slides in or out (translate), cover both its current and its resting position, so it never leaves the clear zone.
+   let tx=0,ty=0;if(cs.transform&&cs.transform!=='none'){try{const m=new DOMMatrixReadOnly(cs.transform);tx=m.m41;ty=m.m42;}catch{}}
+   const L=Math.min(b.left,b.left-tx),T=Math.min(b.top,b.top-ty),Rt=Math.max(b.right,b.right-tx),B=Math.max(b.bottom,b.bottom-ty);
+   return [Math.round(L-origin2.left)-3,Math.round(T-origin2.top)-3,Math.round(Rt-L)+6,Math.round(B-T)+6,Math.round(r+3)]});
+  this.setClip(clearRects);const maskRects=GLASS_CLIP?[]:clearRects;
+  if(this.mode==='full'&&this.extent==='station'&&!maskRects.length){this.clear();this.lastKey='';return;}
   const origin=this.surface.getBoundingClientRect(),w=origin.width,h=origin.height;if(!w||!h)return;
   const preview=this.scope.classList.contains('wgp-stage'),selector=VALUE_TARGETS+(this.mode==='instrument'?','+HEAD_TARGETS:'');
   const shapes=[],seen=new Set();
@@ -230,15 +242,14 @@ export class WeatherCoverage {
   }
   // Info-i is never protected, even if a nearby title's soft halo reaches it.
   const unprotected=[...this.scope.querySelectorAll('[data-info],.wsp-preview-info')].filter(e=>!e.closest('[hidden]')&&visibleRect(e)).map(e=>{const b=e.getBoundingClientRect();return [Math.round(b.left-origin.left),Math.round(b.top-origin.top),Math.round(b.width),Math.round(b.height)]});
-  const origin2=this.surface.getBoundingClientRect(),clearRects=clearZones.map(e=>{const b=e.getBoundingClientRect(),r=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;return [Math.round(b.left-origin2.left)-3,Math.round(b.top-origin2.top)-3,Math.round(b.width)+6,Math.round(b.height)+6,Math.round(r+3)]});
-  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected,clearRects]);if(key===this.lastKey)return;this.lastKey=key;
-  if(!shapes.length&&!clearRects.length&&this.extent==='station'){this.clear();return;}
+  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected,maskRects]);if(key===this.lastKey)return;this.lastKey=key;
+  if(!shapes.length&&!maskRects.length&&this.extent==='station'){this.clear();return;}
   // SVG alpha image with a luminance mask: white = full weather, dark core =
   // locally reduced opacity, continuous elliptical falloff, no painted boxes.
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs>'+extentGradient+'<radialGradient id="soft"><stop offset="0" stop-color="#292929"/><stop offset=".48" stop-color="#393939"/><stop offset=".76" stop-color="#b3b3b3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" style="mask-type:luminance"><rect width="'+w+'" height="'+h+'" fill="white"/>'+shapes.map(([cx,cy,rx,ry])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#soft)"/>').join('')+unprotected.map(([x,y,width,height])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="white"/>').join('')+clearRects.map(([x,y,width,height,r])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" rx="'+r+'" fill="black"/>').join('')+'</mask></defs><rect width="'+w+'" height="'+h+'" fill="'+extentFill+'" mask="url(#cut)"/></svg>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs>'+extentGradient+'<radialGradient id="soft"><stop offset="0" stop-color="#292929"/><stop offset=".48" stop-color="#393939"/><stop offset=".76" stop-color="#b3b3b3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" style="mask-type:luminance"><rect width="'+w+'" height="'+h+'" fill="white"/>'+shapes.map(([cx,cy,rx,ry])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#soft)"/>').join('')+unprotected.map(([x,y,width,height])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="white"/>').join('')+maskRects.map(([x,y,width,height,r])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" rx="'+r+'" fill="black"/>').join('')+'</mask></defs><rect width="'+w+'" height="'+h+'" fill="'+extentFill+'" mask="url(#cut)"/></svg>';
   const image='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   this.surface.style.setProperty('-webkit-mask-image',image);this.surface.style.setProperty('mask-image',image);
   this.surface.style.setProperty('-webkit-mask-size','100% 100%');this.surface.style.setProperty('mask-size','100% 100%');
  }
- destroy(){this.dead=true;clearTimeout(this.timer);clearTimeout(this.lateTimer);this.mutations.disconnect();this.resize.disconnect();this.scope.removeEventListener('transitionend',this.onTransition);this.clear();}
+ destroy(){this.dead=true;clearTimeout(this.timer);clearTimeout(this.lateTimer);this.mutations.disconnect();this.resize.disconnect();this.scope.removeEventListener('transitionend',this.onTransition);this.clear();this.setClip([]);}
 }
