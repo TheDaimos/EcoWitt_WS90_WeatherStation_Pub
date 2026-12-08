@@ -18,8 +18,8 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "a21b96431d39d2c808538b8ecb1c198a05eae04378533bbacd4b9f565eb4ddde",
-      "bytes": 74407
+      "sha256": "91dd30718f4874a7a3190a102609fd77bae7d9d6b807365ade99d7091abf8038",
+      "bytes": 74716
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -894,8 +894,8 @@
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
     "glass-window.js": {
-      "sha256": "88827c77d5dac6cd915e6e8521fa739ace7a6d53ffde9cc0908962c6e06b8469",
-      "bytes": 26549
+      "sha256": "54fa8ffea2496c3389ad085cc349ed3949aacff831c32186f3f70bda122d6220",
+      "bytes": 26731
     },
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",

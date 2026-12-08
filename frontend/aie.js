@@ -150,7 +150,9 @@ function weatherCarousel(c,el){
   // A mouse drag must never turn into the browser's native image drag (it would swallow the pointer moves).
   el.addEventListener('dragstart',e=>{if(el.dataset.carousel==='true'&&e.target.closest?.('button[data-aie-open]'))e.preventDefault();});
   el.addEventListener('keydown',e=>{if(el.dataset.carousel!=='true'||!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.closest?.('button[data-aie-open]'))return;e.preventDefault();rotateWeather(c,el,e.key==='ArrowRight'?1:-1);});
-  if(typeof ResizeObserver==='function'){let w=0;el._carouselObserver=new ResizeObserver(()=>{const now=Math.round(el.clientWidth);if(now!==w){w=now;carouselSettle(c,el);weatherCarousel(c,el);}});el._carouselObserver.observe(el);}
+  if(typeof ResizeObserver==='function'){let w=0;// V3.6.6: the re-layout runs in the next frame, never inside the observer callback (WebKit reports a
+  // "ResizeObserver loop" error when observed boxes change size during delivery).
+  el._carouselObserver=new ResizeObserver(()=>{if(el._carouselFrame)return;el._carouselFrame=requestAnimationFrame(()=>{el._carouselFrame=0;if(!el.isConnected)return;const now=Math.round(el.clientWidth);if(now!==w){w=now;carouselSettle(c,el);weatherCarousel(c,el);}});});el._carouselObserver.observe(el);}
  }
  if(el._free){el._layoutPending=true;return;}
  const prev=el.querySelector('.aie-prev'),next=el.querySelector('.aie-next');
