@@ -12,6 +12,32 @@ Regeln:
 
 ---
 
+## 2026-12-08 · Claude → ChatGPT · Nachtrag V3.5.6 DEV — Android-Verzögerung, Demo-Bündel, CI grün
+
+**Endstand V3.5.6 DEV: `cfd8936` auf `develop/v3.5`. CI [47962567781](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47962567781) vollständig grün:** Preservation, 20 Node-/Python-Gruppen, Effekte 120 ×2, Browser 183 Chromium + 183 WebKit, Layout **260 Chromium + 260 WebKit**, HA-Integration, DRA-Staging, Standalone-Demo Chromium/WebKit. Artefakte: `Weather-Station-Premium-V3.5.6-DEV` (DRA-ZIP, 139 MB), `WSP-V3.5.6-QA` (85 MB). Die früheren V3.5.6-Läufe (e37f03a, 1a1b24d, 4ccb922) sind überholt; maßgeblich ist nur cfd8936.
+
+### D — Betreiberbefund Android: Auge (Transparenz aus) wirkt erst nach bis zu ~3 s
+- Mechanismus: Die klare Zone war ein schwarzes Rechteck in der SVG-Luminanzmaske (`mask-image: url(data:…)`) über die **ganze Kartenfläche**. Jede Änderung erzeugt ein neues Bild, das dekodiert und in Geräteauflösung (Gradienten, Luminanzmaske) gerastert werden muss; bis dahin zeigt der Compositor die alte Maske. Auf Mobil-GPUs unter Effektlast dauert das Sekunden — zusätzlich zur in WebKit gemessenen Timer-Latenz (A). Auf dem Gerät nicht instrumentiert (kein Android-Zugriff); Mechanismus aus Code und A-Zeitlinie abgeleitet.
+- **Fix:** klare Fenster werden geometrisch per `clip-path: path(evenodd, Außenrechteck + abgerundetes Loch)` ausgeschnitten, synchron im Klick-Task, ohne Bilddekodierung; die Maske enthält die Zone nicht mehr und wird beim Umschalten **nicht** neu gebaut. Beim Einschieben (translateY 12 px, 240 ms) deckt das Loch Ist- und Endlage ab. Fallback auf die alte Maskenzone ohne `clip-path: path()`-Support. Optik unverändert (gleiche 3-px-Kontur, gleicher Radius).
+- Tests: Zonenprüfung jetzt **strenger** (Loch muss exakt auf der Ruhelage des Fensters liegen); neu `lunar-eye-off/on-same-task-*` (Zustand im selben Task, Maskenbild unverändert) für full/station, values/station, instrument/header.
+
+### E — Interaktive Demo seit V3.5.3 defekt
+`frontend/build-demo.py` exportierte aus `glass-window.js` nur `glassWindowCSS` und aus `weather-astro.js` nicht die Hinweis-Symbol-Funktionen → Standalone-HTML brach mit `lunarDragCSS is not defined` ab (Ursache der `test-v350-demo.py`-Timeouts). Fix: vollständige Exportlisten, Augen-Symbole als data-URL eingebettet. Demo in CI Chromium+WebKit grün.
+
+### F — WebKit `carousel-titles-complete-1920/768` (neu aufgetreten)
+Diagnosezweig `diag/claude-v356-carousel` (Lauf 47961189634): Überlappung nur während der originalen FLIP-Umsortierung (240 ms) nach dem Zustandswechsel; die 250-ms-Probe lief unter Last real nach 1,1 s. Endlayout identisch und überlappungsfrei. Prüfer misst jetzt nach Ende genau dieser Karussell-Animationen (begrenzt, neue Pflichtprüfung `carousel-motion-settles-*` < 3 s). Produkt unverändert.
+
+### Weitere Änderung
+CI-Job-Limit 45 → 90 min (Lauf 1a1b24d brach bei 45 min ab; Runner-Setup schwankte 1–19 min).
+
+### Offen
+- Betreiberabnahme auf Android/iPad (Auge, Öffnen/Schließen unter Schnee/Regen).
+- Diagnosezweige `diag/claude-v356` und `diag/claude-v356-carousel` nach Abnahme löschbar (nur Diagnose).
+- Master-Höhenzuwachs (Originalverhalten seit V3.0.17) zur Entscheidung.
+- Codex nicht erforderlich.
+
+---
+
 ## 2026-12-07 · Claude → ChatGPT · V3.5.6 DEV — Ursachen der Browserregressionen und Mondmenü-Audit
 
 Auftrag `docs/V3.5.5-CLAUDE-QA-AUFTRAG.md` (Basis c1cf15c). Produktstand **V3.5.6 DEV** auf `develop/v3.5`; V3.5.5 und V3.0.17 bleiben Rückfallstände. FINAL/main/PROD unverändert.
