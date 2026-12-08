@@ -56,7 +56,7 @@ export const aieCSS=`
 .shell>header>.aie-center>.aie-nav:hover svg{filter:drop-shadow(0 0 4px #f4c36899) brightness(1.12)}
 .shell>header>.aie-center>.aie-nav:active svg{transform:scale(.9)}
 .shell>header>.aie-center>.aie-nav:focus-visible{outline:2px solid #e9cf96;outline-offset:1px;border-radius:6px}
-.shell>header>.aie-center[data-carousel=true]{padding-inline:0}
+.shell>header>.aie-center[data-carousel=true]:not([data-ring=true]){padding-inline:0}
 .shell>header>.aie-center[data-carousel=true]>button[data-aie-open]{touch-action:pan-y;transition:opacity .3s ease,translate .25s ease}
 .shell>header>.aie-center[data-dragging=true]>button[data-aie-open]{translate:var(--aie-drag,0px) 0;transition:opacity .3s ease}
 /* V3.6.1: freely turning carousel — while dragged or springing, the icons leave the grid and glide on a continuous
@@ -68,7 +68,7 @@ export const aieCSS=`
 .shell>header>.aie-center[data-carousel=true]>button[data-aie-open] img{-webkit-user-drag:none;user-drag:none}
 /* V3.6.6: touch on iPad/iOS — no callout or text selection may take over a horizontal drag. */
 .shell>header>.aie-center[data-carousel=true]>button[data-aie-open],.shell>header>.aie-center[data-carousel=true]>button[data-aie-open] *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-@container station (max-width:759px){.shell>header>.aie-center[data-carousel=true]{padding-inline:18px;box-sizing:border-box}.shell>header>.aie-center>.aie-prev{left:-1px}.shell>header>.aie-center>.aie-next{right:-1px}}
+@container station (max-width:759px){.shell>header>.aie-center[data-carousel=true]:not([data-ring=true]){padding-inline:18px;box-sizing:border-box}.shell>header>.aie-center>.aie-prev{left:-1px}.shell>header>.aie-center>.aie-next{right:-1px}}
 @media(prefers-reduced-motion:reduce){.shell>header>.aie-center>.aie-nav svg{transition:none}}`;
 export function aieIcon(c,k,fallback){return resolveWeatherIcon(c,k,fallback);}
 export function aieMarkup(){return '<div class="aie-center" data-aie-center aria-label="Lokaler Wetterzustand"></div>'}
@@ -168,7 +168,7 @@ function weatherCarousel(c,el){
  const slotW={};for(const b of items)slotW[baseSlot(b)]=b.dataset.aieWeight;
  const place=(cap,rot)=>{const over=n>cap,active=n>=2,half=(cap-1)/2,own=over||cap<natural;
   // Own grid only when the carousel or a reduced count is in effect; otherwise the original header grid stays untouched.
-  el.dataset.carousel=String(active);
+  el.dataset.carousel=String(active);if(active&&!over)el.dataset.ring='true';else delete el.dataset.ring;
   if(own)el.style.gridTemplateColumns=half?`repeat(${half},minmax(0,1fr)) minmax(0,1.5fr) repeat(${half},minmax(0,1fr))`:'minmax(0,1fr)';else el.style.removeProperty('grid-template-columns');
   order.forEach((b,j)=>{let p=baseSlot(b);if(active){p=((j-center-rot)%n+n)%n;if(p>=n/2)p-=n;}
    const show=Math.abs(p)<=half,isCenter=p===0,rotated=active&&rot!==0;

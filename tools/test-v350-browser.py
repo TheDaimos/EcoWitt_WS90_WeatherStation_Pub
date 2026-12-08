@@ -138,6 +138,7 @@ with runtime_server() as url,sync_playwright() as pw:
     ok('official-demo-title',c.locator('header .brand .title').text_content()=='Weather Station')
     c.locator('[data-diag-gear]').tap();c.locator('[data-aie-tab=about]').tap();p.keyboard.press('Escape')
     ok('about-escape',not c.locator('.menu').evaluate('(m)=>m.open'))
+    if errors:print('PAGE ERRORS',errors[:6],flush=True)
     ok('no-page-errors',not errors)
     b.close()
 (out/'terminology.json').write_text(json.dumps({'browser':a.browser,'passed':True,'checks':cases,'real_device':False},indent=2)+'\n')
