@@ -76,7 +76,8 @@ with sync_playwright() as pw:
     for w,h in [(1440,900),(1024,768),(834,1112),(768,1024),(600,900),(480,900),(390,844),(360,800)]:
         p=page(b,w,h)
         g=p.evaluate("""(()=>{const r=demoCard.shadowRoot,c=r.querySelector('ha-card').getBoundingClientRect(),hd=r.querySelector('.shell>header'),br=r.querySelector('.shell>header>.aie-brand .wsp-brand-stack').getBoundingClientRect(),
-          t=r.querySelector('.wsp-wordmark').getBoundingClientRect(),e=r.querySelector('.wsp-edition'),eb=e.getBoundingClientRect(),names=[...r.querySelectorAll('.aie-center span.name')].filter(n=>n.offsetParent);
+          /* V3.6.6: the visible brand is the operator's gold lockup image (wordmark/edition kept, visually hidden, for screen readers) */
+          L=r.querySelector('.wsp-brand-lockup-img'),t=(L||r.querySelector('.wsp-wordmark')).getBoundingClientRect(),e=r.querySelector('.wsp-edition'),eb=(L||e).getBoundingClientRect(),names=[...r.querySelectorAll('.aie-center span.name')].filter(n=>n.offsetParent);
           return {areas:getComputedStyle(hd).gridTemplateAreas,cw:r.querySelector('ha-card').clientWidth-parseFloat(getComputedStyle(r.querySelector('ha-card')).paddingLeft)-parseFloat(getComputedStyle(r.querySelector('ha-card')).paddingRight),
            brandW:br.width,leftGap:br.left-c.left,titleCentre:Math.abs((t.left+t.right)/2-(br.left+br.right)/2),editionCentre:Math.abs((eb.left+eb.right)/2-(br.left+br.right)/2),edition:e.textContent.trim(),cut:names.filter(n=>n.scrollWidth>n.clientWidth+1).length}})()""")
         check(f'brand-visible-{w}',g['brandW']>=120,g);check(f'brand-left-{w}',g['leftGap']<=48,g)
