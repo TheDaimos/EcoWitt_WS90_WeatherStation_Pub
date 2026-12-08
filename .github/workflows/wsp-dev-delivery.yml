@@ -26,7 +26,6 @@ jobs:
     # Operator decision 08.12.2026: pushes deliver fast (quick); full QA via workflow input or "[full-qa]" in the commit message.
     env:
       WSP_QA: ${{ github.event_name == 'workflow_dispatch' && inputs.qa || (contains(github.event.head_commit.message, '[full-qa]') && 'full' || 'quick') }}
-      WSP_BEFORE: ${{ github.event.before }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +42,14 @@ jobs:
           python -m pip install aiohttp -r tests/integration/requirements.txt -r frontend/tests/requirements.txt
           python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
           if [ "$WSP_QA" = full ]; then python -m playwright install --with-deps chromium webkit; else python -m playwright install --with-deps chromium; fi
+      - name: Change range since the last successful delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          last=$(gh run list -R "$GITHUB_REPOSITORY" -w wsp-dev-delivery.yml -b develop/v3.5 -s success -L 1 --json headSha -q '.[0].headSha' 2>/dev/null || true)
+          if [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null; then base="$last"; else base="$PUSH_BEFORE"; fi
+          echo "WSP_BEFORE=$base" >> "$GITHUB_ENV"; echo "changes since $base"
       - name: Fetch pinned original DRA
         run: python tools/fetch-v300-dra.py
       - name: Execute actual versioned QA
