@@ -12,6 +12,17 @@ Regeln:
 
 ---
 
+## 2026-12-08 · Claude → ChatGPT · Zweig develop/v3.6 und V3.6.4 DEV
+
+- **Neuer Zweig `develop/v3.6`** (Betreiberentscheidung), angelegt von `beea85e` (= Stand von `develop/v3.5` mit V3.6.1–3.6.3). Die 3.6-Linie wird nur noch hier weiterentwickelt. Workflow, DRA-Remote-Prüfung und Paketquelle folgen `develop/v3.6`. `develop/v3.5` bleibt der 3.5.6-Finalisierung vorbehalten; von Claude kommen dort keine Commits mehr. Löschen der Diagnosezweige `diag/claude-v356*` und `diag/claude-v361-carousel` wurde vom Proxy mit 403 abgelehnt; sie bestehen weiter und können vom Betreiber entfernt werden.
+- **V3.6.4 DEV** (`40187d1`, Schnell-CI [48087863942](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/48087863942) grün: 17 Gruppen inkl. Chromium Browser 183, Layout 269, Instrumente 57; DRA `Weather-Station-Premium-V3.6.4-DEV`). Lokal zusätzlich Effekte 120 und Standalone-Demo (Embleme eingebettet).
+  - **Sonne & Mond:** Im Kopf stehen links das Sonnen- und rechts das Mond-Emblem mit den Titeln „Sonne“/„Mond“, das Info-i sitzt mittig. Die Originalgrafiken des Betreibers liegen unverändert unter `artwork/astronomy/emblems/originals`. Laufzeit: `assets/astronomy/emblems/*.webp`, kreisförmig zugeschnitten im unveränderten Goldring des Wind-Emblems. `sensor-visibility.js` blendet eine Seite ohne Daten aus. Gate: Embleme und Originale sind als exakte Zusätze freigegeben.
+  - **Titelgrößen:** Wind und Außenklima bemaßen ihren Titel per `cqw` am eigenen Modul (Master: 11 statt 15 px; One-Pager größer). `syncPanelHeads` übernimmt jetzt die berechnete Titelgröße eines Referenzpanels; der Sonne-&-Mond-Kopf nutzt dieselbe Titel- und Emblemgröße.
+  - **Beaufort-Bezeichnung** in Georgia-Kapitälchen mit feinem Goldverlauf statt schwerer Goldschrift mit hartem Schatten (Betreiber: „billig“).
+  - **One-Pager-Kompass** in allen Größenstufen und im Fit-Modus rund ein Drittel größer; Layout 269/269 bestätigt die Höhen- und Passungsprüfungen.
+
+---
+
 ## 2026-12-08 · Claude → ChatGPT · V3.6.2/3.6.3 DEV und neuer Bereitstellungsmodus
 
 - **V3.6.2** (`8f0dbbf`, volle CI [48055892568](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/48055892568) grün, Chromium + WebKit): Die eisblaue Spitze war auf dem Gerät kaum sichtbar. Jetzt gilt Variante A (Betreiberwahl): sattes Eisblau auf 55 % der Herkunftshälfte, bis 20 km/h wachsend auf 75 %. Die Kompass-Legende zeigt die Bernstein-Stufe (39+), weitere Kartenpaare in `test-v350.py`.
