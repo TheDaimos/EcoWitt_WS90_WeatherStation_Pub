@@ -1,3 +1,8 @@
+# V3.6.9 DEV · Bronze-Rahmen fürs Spektrum, ehrlicher Nachtstatus
+
+- **Außenklima-Spektrum:** Die Stahl-Lünette weicht einem Rahmen aus altem, massivem Bronze. Er hat Riefen und Einkerbungen, einen speckigen, ungleichmäßigen Glanz, Patina in den Vertiefungen, Lichtreflexe und tiefe Schatten. Gebaut ist er als Neun-Teile-Grafik, damit die Ecken auf jeder Breite erhalten bleiben. Er passt jetzt auch auf schmale Handys und bei vergrößerter Systemschrift in die Kachel. Die Originalgrafik bleibt im Projekt erhalten; das Generatorskript liegt unter `tools/generate-humidity-bronze-bezel.py`.
+- **Sonnenstatus in der Nacht:** Nach dem Ende der bürgerlichen Abenddämmerung zeigt das hervorgehobene Ereignis nicht mehr bis Mitternacht „Es wird dunkel“, sondern „Nacht · seit 16:42“ (während der nautischen Dämmerung: „Dunkel · seit …“). Tagsüber und am Abend bleibt alles wie bisher.
+
 # V3.6.8 DEV · Goldene Chevrons überall, Historie-Ansicht aufgeräumt
 
 - Alle Chevrons der Kachel-Knöpfe (auch WINDVERLAUF) sind der goldene Karussell-Chevron, einheitlich groß und vom rechten Rand eingerückt.

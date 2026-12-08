@@ -9,7 +9,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.8/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.9/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -218,6 +218,26 @@ with sync_playwright() as pw:
     check('history-gust-link-compact',D['chev'] and D['text']=='Böen-Historie' and D['w']<=300 and D['h']>=32 and D['w']<D['full']/2,D)
     check('history-back-button-roomy',D['back'][0]>=38 and D['back'][1]<=13,D)
     p.close()
+    # --- V3.6.9: humidity spectrum frame (old bronze nine-slice) fits narrow phones, also with enlarged system text -------------
+    for w in (360,390,412):
+        p=page(b,w,900);p.evaluate("demoCard._setPreset('master')");p.wait_for_timeout(700)
+        for big in (False,True):
+            if big:p.evaluate("()=>{const st=document.createElement('style');st.textContent='.humidity-module .spectrum-ticks{font-size:14px!important}.humidity-module .humidity-instrument .value{font-size:64px!important}.humidity-module .label{font-size:17px!important}';demoCard.shadowRoot.appendChild(st)}");p.wait_for_timeout(300)
+            H=p.evaluate("""()=>{const R=demoCard.shadowRoot,m=R.querySelector('.humidity-module'),w=m.querySelector('.spectrum-wrap'),i=m.querySelector('.humidity-instrument'),t=m.querySelector('.spectrum-ticks'),pa=m.getBoundingClientRect(),a=w.getBoundingClientRect(),b=i.getBoundingClientRect(),c=t.getBoundingClientRect(),cs=getComputedStyle(w);
+             return {fits:a.left>=b.left-.5&&a.right<=b.right+.5&&b.right<=pa.right&&c.right<=pa.right&&t.scrollWidth<=t.clientWidth+1,steel:cs.backgroundImage.includes('steel-bezel'),bronze:cs.borderImageSource.includes('data:image/webp'),h:Math.round(a.height),a:[a.left,a.right],b:[b.left,b.right],p:[pa.left,pa.right]}}""")
+            check(f'humidity-frame-fits-{w}'+('-large-text' if big else ''),H['fits'] and not H['steel'] and H['bronze'] and 60<=H['h']<=74,H)
+        p.close()
+    # --- V3.6.9: after civil dusk the sun's highlighted event reads as the night state, not "Es wird dunkel" ---------------
+    import datetime as _dt
+    for hh,expect in ((21,'night'),(11,'day')):
+        p=b.new_page(viewport={'width':1240,'height':900});p.on('pageerror',lambda e:errors.append(str(e)));p.clock.install(time=_dt.datetime(2026,12,8,hh,45,tzinfo=_dt.timezone.utc))
+        p.goto(f'http://127.0.0.1:{srv.server_port}/demo.html');p.clock.run_for(3000);p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000)
+        p.clock.run_for(2500);p.evaluate("demoCard._setPreset('master')");p.clock.run_for(1500);p.evaluate("demoCard._update()");p.clock.run_for(800)
+        ev=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('.sky-panel .event-list')[0].querySelectorAll('.event-item')].map(e=>[e.classList.contains('is-active'),e.querySelector('span').textContent,e.querySelector('b').textContent])")
+        act=[x for x in ev if x[0]]
+        if expect=='night':check('sun-night-status',act and act[0][1]=='Nacht' and act[0][2].startswith('seit ') and not any(x[1]=='Es wird dunkel' and x[0] for x in ev),ev)
+        else:check('sun-day-status-unchanged',act and act[0][1]=='Sonnenhöchststand' and not any(x[2].startswith('seit') for x in ev) and any(x[1]=='Es wird dunkel' for x in ev),ev)
+        p.close()
     # --- V3.6.6 carousel ring by touch (iPad landscape, all states fit): a finger drag turns it (Chromium touch input) ---
     if a.browser=='chromium':
         ctx=b.new_context(viewport={'width':1194,'height':834},has_touch=True,is_mobile=False);p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)))

@@ -1,29 +1,29 @@
-import {displayStationTitle} from './about.js?v=3.6.8';
+import {displayStationTitle} from './about.js?v=3.6.9';
 import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.11';
 import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
 import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.11';
 import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
-import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.6.8';
-import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.6.8';
+import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.6.9';
+import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.6.9';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
-/* Weather Station Premium 3.6.8 DEV — Home Assistant Lovelace */
+/* Weather Station Premium 3.6.9 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.6.8';
-import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.6.8';
-import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.6.8';
+import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.6.9';
+import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.6.9';
+import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.6.9';
 import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarContextText,azimuthDirection} from './astronomy.js?v=3.0.11';
 import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
 import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.4.0';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.6.8';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.6.9';
 import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.0.11';
 import {moonMaterialCSS} from './moon-material.js?v=2.4.0';
 import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
 import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity} from './configuration-model.js?v=3.0.11';
-const TAG='weather-station-premium',VERSION='3.6.8',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+const TAG='weather-station-premium',VERSION='3.6.9',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
