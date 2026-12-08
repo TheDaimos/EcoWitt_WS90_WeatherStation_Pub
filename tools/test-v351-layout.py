@@ -96,8 +96,15 @@ with sync_playwright() as pw:
       lines:names.filter(n=>n.getClientRects().length>1||n.getBoundingClientRect().height>parseFloat(getComputedStyle(n).lineHeight)*1.6).length,
       navShown:nav.filter(n=>!n.hidden&&n.offsetParent).length,navInCard:nav.filter(n=>!n.hidden).every(n=>{const r=n.getBoundingClientRect(),c=demoCard.shadowRoot.querySelector('ha-card').getBoundingClientRect();return r.left>=c.left-1&&r.right<=c.right+1}),
       overlap:vis.some((b,i)=>vis.some((o,j)=>j>i&&(()=>{const x=b.getBoundingClientRect(),y=o.getBoundingClientRect();return x.left<y.right-1&&y.left<x.right-1})()))}}"""
+    SETTLE="""()=>new Promise(res=>{const t0=performance.now(),el=demoCard.shadowRoot.querySelector('[data-aie-center]'),run=()=>[...el.querySelectorAll(':scope>button[data-aie-open]')].flatMap(b=>b.getAnimations()).filter(a=>a.playState==='running'||a.playState==='pending');
+     const step=()=>{const a=run();if(!a.length||performance.now()-t0>3000)return res({ms:Math.round(performance.now()-t0),left:a.length});Promise.race([Promise.all(a.map(x=>x.finished.catch(()=>0))),new Promise(r=>setTimeout(r,200))]).then(step)};step()})"""
     for w in [1920,1440,1194,1024,834,768,600,390,360]:
-        p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE);g=p.evaluate(CAR)
+        p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
+        # V3.5.6: the state change reorders the icons with the original FLIP motion (240 ms, translate). Under WebKit load it can
+        # still be running at 500 ms, and the in-flight transforms read as overlap. Measure the settled layout: wait for exactly
+        # the carousel's own running animations to finish (bounded), and require that they do finish.
+        settle=p.evaluate(SETTLE);check(f'carousel-motion-settles-{w}',settle['left']==0 and settle['ms']<3000,settle)
+        g=p.evaluate(CAR)
         check(f'carousel-active-{w}',g['carousel']=='true' and g['navShown']==2 and g['navInCard'],g)
         check(f'carousel-titles-complete-{w}',not g['cut'] and g['lines']==0 and not g['overlap'],g)
         before=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
