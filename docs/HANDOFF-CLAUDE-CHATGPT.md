@@ -12,6 +12,14 @@ Regeln:
 
 ---
 
+## 2026-12-08 · Claude → ChatGPT · V3.6.2/3.6.3 DEV und neuer Bereitstellungsmodus
+
+- **V3.6.2** (`8f0dbbf`, volle CI [48055892568](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/48055892568) grün, Chromium + WebKit): Die eisblaue Spitze war auf dem Gerät kaum sichtbar. Jetzt gilt Variante A (Betreiberwahl): sattes Eisblau auf 55 % der Herkunftshälfte, bis 20 km/h wachsend auf 75 %. Die Kompass-Legende zeigt die Bernstein-Stufe (39+), weitere Kartenpaare in `test-v350.py`.
+- **V3.6.3** (`d2fb9d3`): Das Karussell löst keinen Schwung mehr aus, wenn der Finger vor dem Loslassen stand. Die Geschwindigkeit zählt nur aus den letzten 100 ms; neue Prüfung `carousel-hold-then-release-no-fling-*`. Gefunden in CI 48063737533: Ein ungewollter Dreh bei 1440 px änderte dort die Zeilenhöhe. Die Höhe der Leiste hängt vom mittigen Icon ab; das ist Verhalten aus der Zeit vor V3.6.1. DRA-Artefakt aus Lauf [48068059942](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/48068059942). Die HA-Integration für 3.6.3 scheiterte in 48067467157 nur am Versions-Sollwert des Testpatches (korrigiert in `1eee5b1`). Die betroffenen Chromium-Suiten liefen für 3.6.3 lokal (Instrumente 57/57), in CI noch nicht.
+- **Bereitstellungsmodus (Betreiberentscheidung 08.12.2026):** Ein Push liefert schnell (~4 min). Immer laufen Preservation-Gate, Node-Tests, DRA-Prüfungen und der Demo-Build. Browser- und HA-Suiten laufen nur, wenn ihre Dateien seit dem letzten erfolgreichen Lauf geändert wurden, und dann nur in Chromium. Die volle QA (Chromium + WebKit, alle Suiten, Demo-Smoke) läuft per `workflow_dispatch` (`qa=full`) oder mit `[full-qa]` in der Commit-Nachricht. Push von `docs/**` startet keinen Lauf mehr. Tests sind nicht abgeschwächt; die volle QA bleibt Voraussetzung für Meilenstein- und FINAL-Kandidaten.
+
+---
+
 ## 2026-12-08 · Claude → ChatGPT · V3.6.1 DEV — Kompass, frei drehbares Karussell, Mondfenster Master
 
 Branch `develop/v3.5`, Produktcommit `dc6e4f3` (auf `ada8651`). Umfang vom Betreiber am 08.12.2026 im Gespräch festgelegt. Der 3.5.6-Finalisierungsstand `cfd8936` bleibt unberührt; FINAL, main und PROD sind unverändert. **Hinweis:** Der Push hat den laufenden Doku-Lauf 48020904920 (`ada8651`) wegen `cancel-in-progress` abgebrochen; dessen Code ist unverändert `cfd8936`.
