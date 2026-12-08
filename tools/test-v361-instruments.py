@@ -9,7 +9,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.7/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.8/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -209,6 +209,14 @@ with sync_playwright() as pw:
     p.evaluate(CLOSE);p.wait_for_timeout(300);p.mouse.click(bb['x']+bb['width']*.2,bb['y']+bb['height']/2);p.wait_for_timeout(500)
     lab1=p.evaluate("()=>demoCard.shadowRoot.querySelector('.wind-module .period span').textContent")
     check('period-label-tap-steps',lab1!=lab0 and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),[lab0,lab1])
+    # every tile chevron is the gold carousel chevron, inset from the right edge (operator 08.12.2026, 20:54)
+    G=p.evaluate("""()=>{const R=demoCard.shadowRoot,s=getComputedStyle(R.querySelector('.wind-history-head>span')),i=getComputedStyle(R.querySelector('.wind-module .period>ha-icon'));return [s.backgroundImage.includes('svg'),s.fontSize,i.backgroundPositionX,s.backgroundPositionX]}""")
+    check('tile-chevrons-gold-inset',G[0] and G[1]=='0px' and '24px' in G[2] and '26px' in G[3],G)
+    # history view: compact gust link with the gold chevron, roomier back button
+    p.evaluate("demoCard._detail('wind_speed')");p.wait_for_timeout(700)
+    D=p.evaluate("""()=>{const R=demoCard.shadowRoot,h=R.querySelector('.detail .hint[data-open]'),b=R.querySelector('.detail [data-back]'),hb=h.getBoundingClientRect(),bb=b.getBoundingClientRect(),cs=getComputedStyle(b);return {w:Math.round(hb.width),h:Math.round(hb.height),chev:!!h.querySelector('.wsp-chev'),text:h.textContent,back:[Math.round(bb.height),parseFloat(cs.fontSize)],full:Math.round(R.querySelector('.detail').getBoundingClientRect().width)}}""")
+    check('history-gust-link-compact',D['chev'] and D['text']=='Böen-Historie' and D['w']<=300 and D['h']>=32 and D['w']<D['full']/2,D)
+    check('history-back-button-roomy',D['back'][0]>=38 and D['back'][1]<=13,D)
     p.close()
     # --- V3.6.6 carousel ring by touch (iPad landscape, all states fit): a finger drag turns it (Chromium touch input) ---
     if a.browser=='chromium':

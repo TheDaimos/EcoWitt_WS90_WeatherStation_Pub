@@ -123,7 +123,7 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
    zone (right third of the button) that opens the period choice; the rest of the button keeps tap = next period. */
 .period{position:relative}
 .period.period>ha-icon{position:absolute!important;font-size:0!important;line-height:0!important;top:0;right:0;bottom:0;width:34%;min-width:44px;margin:0!important;display:block!important;--mdc-icon-size:0px;color:transparent!important;-webkit-text-fill-color:transparent;cursor:pointer;border-radius:0 7px 7px 0;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1ce'/%3E%3Cstop offset='.3' stop-color='%23e9cf96'/%3E%3Cstop offset='.55' stop-color='%238f6a3c'/%3E%3Cstop offset='.78' stop-color='%23f3dcb0'/%3E%3Cstop offset='1' stop-color='%2376502e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 6 L20 19 L35 6' fill='none' stroke='url(%23g)' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5 6 L20 19 L35 6' fill='none' stroke='%23fff5cd' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' transform='translate(-.6 -.6)'/%3E%3C/svg%3E") no-repeat calc(100% - 12px) 50%/18px 11px;border-left:1px solid rgba(233,207,150,.16);-webkit-tap-highlight-color:transparent}
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1ce'/%3E%3Cstop offset='.3' stop-color='%23e9cf96'/%3E%3Cstop offset='.55' stop-color='%238f6a3c'/%3E%3Cstop offset='.78' stop-color='%23f3dcb0'/%3E%3Cstop offset='1' stop-color='%2376502e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 6 L20 19 L35 6' fill='none' stroke='url(%23g)' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5 6 L20 19 L35 6' fill='none' stroke='%23fff5cd' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' transform='translate(-.6 -.6)'/%3E%3C/svg%3E") no-repeat calc(100% - 24px) 50%/18px 11px;border-left:1px solid rgba(233,207,150,.16);-webkit-tap-highlight-color:transparent}
 .period.period>ha-icon:hover{background-color:rgba(233,207,150,.07)}
 .period.period>ha-icon:active{background-size:15px 9px}
 /* every button under the tiles takes the Wind tile's period button as its pattern (height, type size, padding) */
@@ -151,6 +151,14 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .overview:not([data-preset=one_pager]) .grid>.panel .summary .series-key{display:none!important}
 /* titles keep the ß (uppercase would turn Außenklima into AUSSENKLIMA) */
 .wsp-eszett{text-transform:none!important}
+/* V3.6.6: all chevrons of the tile buttons are the carousel's gold chevron, inset from the right edge */
+.wind-history-head{position:relative}
+.wind-history-head.wind-history-head>span{position:absolute;top:0;right:0;bottom:0;width:56px;font-size:0;color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1ce'/%3E%3Cstop offset='.3' stop-color='%23e9cf96'/%3E%3Cstop offset='.55' stop-color='%238f6a3c'/%3E%3Cstop offset='.78' stop-color='%23f3dcb0'/%3E%3Cstop offset='1' stop-color='%2376502e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 5 L19 20 L6 35' fill='none' stroke='url(%23g)' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 5 L19 20 L6 35' fill='none' stroke='%23fff5cd' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' transform='translate(-.6 -.6)'/%3E%3C/svg%3E") no-repeat calc(100% - 26px) 50%/11px 18px}
+/* history view: the gust link is a compact gold-framed button (not full width) with the same chevron */
+.detail .hint[data-open].wsp-chev-link{display:inline-flex!important;align-items:center;align-self:flex-start;justify-self:start;width:auto!important;max-width:min(280px,100%);min-height:33px;box-sizing:border-box;padding:0 48px 0 14px!important;margin:6px 0!important;font-size:12px!important;letter-spacing:.065em;position:relative;white-space:nowrap}
+.detail .hint[data-open].wsp-chev-link>.wsp-chev{position:absolute;top:0;right:0;bottom:0;width:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1ce'/%3E%3Cstop offset='.3' stop-color='%23e9cf96'/%3E%3Cstop offset='.55' stop-color='%238f6a3c'/%3E%3Cstop offset='.78' stop-color='%23f3dcb0'/%3E%3Cstop offset='1' stop-color='%2376502e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 5 L19 20 L6 35' fill='none' stroke='url(%23g)' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 5 L19 20 L6 35' fill='none' stroke='%23fff5cd' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' transform='translate(-.6 -.6)'/%3E%3C/svg%3E") no-repeat calc(100% - 20px) 50%/10px 16px}
+/* back button: a roomier frame and a smaller, airier label */
+.detail .detailtop button[data-back],.detail button[data-back]{min-height:40px;box-sizing:border-box;padding:4px 18px 4px 12px!important;gap:8px;font-size:13px!important;letter-spacing:.09em!important;display:inline-flex!important;align-items:center}
 `;
 /* V3.6.6: Gläserne Instrumente — stored per browser and card next to the weather display choice; YAML default
    weather_effects.glass_instruments (off when absent). */
@@ -192,6 +200,8 @@ export function syncLunarUp(card){
 /* V3.6.4: every panel title shares one size. Wind and Außenklima size their titles against their own module container
    (cqw), which made "Wind" smaller in Master and larger in the One-Pager; they now take the reference panel's computed
    title size. The sun/moon header uses the same title size and the reference panel's emblem size. */
+/* V3.6.6: gold chevron for text links that end in "›" (gust history in the history view); text stays readable. */
+function goldChevronLinks(root){for(const b of root?.querySelectorAll('.detail .hint[data-open]')||[]){const t=b.textContent;if(b.querySelector('.wsp-chev')||!/›\s*$/.test(t))continue;b.textContent=t.replace(/\s*›\s*$/,'');const c=document.createElement('span');c.className='wsp-chev';c.setAttribute('aria-hidden','true');b.append(c);b.classList.add('wsp-chev-link');}}
 /* V3.6.6: keep ß in uppercase titles (CSS uppercase maps ß to SS); the text content stays unchanged. */
 function keepEszett(root){for(const n of root?.querySelectorAll('.panel-header .name,.skytitle span,.instrument-heading .name')||[]){if(n.children.length||!n.textContent.includes('ß'))continue;const t=n.textContent;n.textContent='';for(const [k,part] of t.split('ß').entries()){if(k){const e=document.createElement('span');e.className='wsp-eszett';e.textContent='ß';n.append(e);}n.append(part);}}}
 export function syncPanelHeads(card){
@@ -205,7 +215,7 @@ export function syncPanelHeads(card){
   const e=Math.max(22,Math.min(fit?30:80,w||56));sky.style.setProperty('--sky-emblem',e+'px');sky.style.setProperty('--sky-name',size);sky.style.setProperty('--sky-name-ls',ls);}
 }
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});

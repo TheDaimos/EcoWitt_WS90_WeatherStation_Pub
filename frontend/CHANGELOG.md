@@ -1,3 +1,8 @@
+# V3.6.8 DEV · Goldene Chevrons überall, Historie-Ansicht aufgeräumt
+
+- Alle Chevrons der Kachel-Knöpfe (auch WINDVERLAUF) sind der goldene Karussell-Chevron, einheitlich groß und vom rechten Rand eingerückt.
+- Historie & Statistik: „Böen-Historie“ ist ein kompakter goldgerahmter Knopf (nicht mehr über die volle Breite) mit goldenem Chevron; „Zurück“ hat einen größeren Rahmen und eine kleinere, luftigere Schrift.
+
 # V3.6.7 DEV · Zeitraum-Knöpfe und -Fenster, kompaktere Kacheln, Außenklima
 
 - **Zeitraum-Knöpfe:** Der goldene Karussell-Chevron zeigt nach unten. Eine große Tippfläche (rechtes Drittel) öffnet die Auswahl; ein Tipp auf den Rest schaltet wie bisher zum nächsten Zeitraum. Alle Knöpfe unter den Kacheln (auch WINDVERLAUF) haben jetzt das Maß des Wind-Knopfs (33 px, 12 px Schrift).

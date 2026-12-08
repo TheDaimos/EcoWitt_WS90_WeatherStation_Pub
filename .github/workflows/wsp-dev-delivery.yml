@@ -1,4 +1,4 @@
-name: WSP V3.6.7 DEV delivery
+name: WSP V3.6.8 DEV delivery
 # Operator decision 08.12.2026: no automatic CI on push. A push to develop/v3.6 IS the delivery (DRA installs the
 # branch contents directly); this workflow runs only when started by hand (quick package or full QA).
 on:
@@ -60,20 +60,20 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: WSP-V3.6.7-QA
-          path: deliveries/V3.6.7/qa/
+          name: WSP-V3.6.8-QA
+          path: deliveries/V3.6.8/qa/
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.6.7-DEV
+          name: Weather-Station-Premium-V3.6.8-DEV
           path: |
-            deliveries/V3.6.7/Weather-Station-Premium-V3.6.7-DEV.zip
-            deliveries/V3.6.7/Weather-Station-Premium-V3.6.7-DEV-Demo.html
-            deliveries/V3.6.7/Weather-Station-Premium-V3.6.7-Previews.zip
-            deliveries/V3.6.7/INSTALLATION.md
-            deliveries/V3.6.7/BEISPIEL.yaml
-            deliveries/V3.6.7/TESTS.md
-            deliveries/V3.6.7/SHA256SUMS.json
+            deliveries/V3.6.8/Weather-Station-Premium-V3.6.8-DEV.zip
+            deliveries/V3.6.8/Weather-Station-Premium-V3.6.8-DEV-Demo.html
+            deliveries/V3.6.8/Weather-Station-Premium-V3.6.8-Previews.zip
+            deliveries/V3.6.8/INSTALLATION.md
+            deliveries/V3.6.8/BEISPIEL.yaml
+            deliveries/V3.6.8/TESTS.md
+            deliveries/V3.6.8/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90
