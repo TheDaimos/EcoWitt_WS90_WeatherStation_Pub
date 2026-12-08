@@ -1,3 +1,10 @@
+# V3.6.4 DEV · Sonne-&-Mond-Embleme, einheitliche Titel, eleganteres Beaufort, größerer One-Pager-Kompass
+
+- Sonne & Mond: Der Kopf zeigt links das Sonnen- und rechts das Mond-Emblem mit den Spaltentiteln „Sonne“ und „Mond“, das Info-i sitzt mittig. Die Embleme stammen aus den Originalgrafiken des Projektinhabers im Goldring der übrigen Embleme (Originale archiviert unter `artwork/astronomy/emblems/`). Fehlen Sonnen- oder Monddaten, wird die betreffende Seite ausgeblendet.
+- Panel-Titel: „Wind“ und „Außenklima“ haben jetzt dieselbe Titelgröße wie alle anderen Panels. Vorher war „Wind“ im Master kleiner (11 statt 15 px) und im One-Pager größer.
+- Beaufort-Bezeichnung (z. B. „Windstill“, „Leiser Zug“): in der Serifenschrift der Titel als Kapitälchen mit feinem Goldverlauf statt der schweren Goldschrift mit hartem Schatten.
+- One-Pager: Kompass in allen Größenstufen und im Anpassungsmodus rund ein Drittel größer.
+
 # V3.6.3 DEV · Karussell ohne ungewollten Schwung
 
 - Karussell: Wer beim Ziehen anhält und dann loslässt, löst keinen Schwung mehr aus. Die Geschwindigkeit zählt nur aus den letzten 100 ms vor dem Loslassen; vorher konnte so ungewollt ein Icon weitergedreht werden.

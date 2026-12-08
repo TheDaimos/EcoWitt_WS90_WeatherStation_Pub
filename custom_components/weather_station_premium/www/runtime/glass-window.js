@@ -76,7 +76,31 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up]{position:relative;z-index:8}
 .overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up]>.moon-cycle{display:block;position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:1;margin:0;transform:translateY(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s}
 .overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up][data-open=true]>.moon-cycle{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .24s ease,transform .24s ease}
-@media(prefers-reduced-motion:reduce){.overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up]>.moon-cycle{transition:none}}`;
+@media(prefers-reduced-motion:reduce){.overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up]>.moon-cycle{transition:none}}
+/* V3.6.4: Sonne & Mond header — the operator's sun and moon emblems head their columns, the info-i sits in the middle. */
+.sky-panel .skytitle[data-sky-title=pair]{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.sky-panel .skytitle[data-sky-title=pair]>.sky-side{display:flex;align-items:center;gap:clamp(6px,1.2cqw,14px);min-width:0;white-space:nowrap;font-size:var(--sky-name,14px);letter-spacing:var(--sky-name-ls,.12em)}
+.sky-panel .skytitle[data-sky-title=pair]>.sky-moon{justify-content:flex-end}
+.sky-panel .skytitle[data-sky-title=pair]>[data-info]{justify-self:center}
+.sky-panel .skytitle .sky-emblem{width:var(--sky-emblem,56px);height:var(--sky-emblem,56px);flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px #0009)}
+/* V3.6.4: Beaufort description engraved like the panel titles instead of the heavy sans gold. */
+.wind-module [data-beaufort] .beaufort-description.metal-gold{font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:600;letter-spacing:.07em;background:linear-gradient(180deg,#fff0c8 0%,#f1d395 48%,#c9a463 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #3b2a1199)}
+/* V3.6.4: One-Pager compass about a third larger in every size step and fit mode. */
+.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:92px}
+.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:132px}
+.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:190px}
+.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:78px}
+.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:106px}
+.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:138px}
+.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:68px}
+.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:90px}
+.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:116px}
+.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:58px}
+.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:78px}
+.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:98px}
+.overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size]{--fit-dial:96px}
+.overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=compact]{--fit-dial:74px}
+.overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=maximized]{--fit-dial:118px}`;
 function lunarShiftKey(card){const c=card._yamlConfig||card._config||{};return 'wsp.lunar.shift:'+JSON.stringify([c.storage_key||c.title||'Wetterstation',card._preset||'']);}
 function lunarBounds(card,btn){
  const panel=btn.closest('.sky-panel');if(!panel)return null;
@@ -108,9 +132,22 @@ export function syncLunarUp(card){
  const fits=need>0&&need<=room;if(!fits)dock.removeAttribute('data-lunar-up');
  if(was!==fits)card._coverageMask?.invalidate?.();
 }
+/* V3.6.4: every panel title shares one size. Wind and Außenklima size their titles against their own module container
+   (cqw), which made "Wind" smaller in Master and larger in the One-Pager; they now take the reference panel's computed
+   title size. The sun/moon header uses the same title size and the reference panel's emblem size. */
+export function syncPanelHeads(card){
+ const root=card.shadowRoot,ref=root?.querySelector('.grid>.panel:not(.wind-module):not(.humidity-module) .panel-header .name');
+ const odd=[...(root?.querySelectorAll('.grid>.panel:is(.wind-module,.humidity-module) .panel-header .name')||[])],sky=root?.querySelector('.sky-panel .skytitle[data-sky-title=pair]');
+ if(!ref){for(const n of odd){n.style.removeProperty('font-size');n.style.removeProperty('letter-spacing');}return;}
+ for(const n of odd){n.style.removeProperty('font-size');n.style.removeProperty('letter-spacing');}
+ const cs=getComputedStyle(ref),size=cs.fontSize,ls=cs.letterSpacing;
+ for(const n of odd){if(getComputedStyle(n).fontSize!==size)n.style.setProperty('font-size',size);if(getComputedStyle(n).letterSpacing!==ls)n.style.setProperty('letter-spacing',ls);}
+ if(sky){const icon=ref.closest('.panel-header')?.querySelector('.instrument-icon,.medal'),w=icon?Math.round(icon.getBoundingClientRect().width):0,fit=root.querySelector('.overview[data-preset=one_pager]');
+  const e=Math.max(22,Math.min(fit?30:80,w||56));sky.style.setProperty('--sky-emblem',e+'px');sky.style.setProperty('--sky-name',size);sky.style.setProperty('--sky-name-ls',ls);}
+}
 export function bindLunarDrag(card){
  const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');if(!btn)return;
- syncLunarUp(card);
+ syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});
   root.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
