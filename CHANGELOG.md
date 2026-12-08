@@ -1,3 +1,8 @@
+# V3.6.3 DEV · Karussell ohne ungewollten Schwung
+
+- Karussell: Wer beim Ziehen anhält und dann loslässt, löst keinen Schwung mehr aus. Die Geschwindigkeit zählt nur aus den letzten 100 ms vor dem Loslassen; vorher konnte so ungewollt ein Icon weitergedreht werden.
+- Bereitstellung: Pushes liefern jetzt schnell (Gate, Node, DRA und nur die betroffenen Chromium-Prüfungen); die vollständige QA mit WebKit läuft auf Anforderung.
+
 # V3.6.2 DEV · Kompass: Spitze deutlich sichtbar, Legende mit Bernstein
 
 - Eisblaue Nadelspitze bei schwachem Wind deutlich kräftiger (Variante A nach Betreiberwahl): sattes Eisblau über gut die Hälfte der Herkunftshälfte, bis 20 km/h auf drei Viertel wachsend, weicher Übergang ins Silber. In V3.6.1 war sie auf dem Handy kaum zu erkennen.

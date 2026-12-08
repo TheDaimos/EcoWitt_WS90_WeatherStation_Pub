@@ -9,7 +9,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.2/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.3/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -115,6 +115,7 @@ with sync_playwright() as pw:
         check(f'carousel-drag-follows-finger-{w}',mid['free']=='true' and 20<=moved<=70 and abs(mid['height']-s0['height'])<=1,{'moved':moved,'mid':mid})
         p.mouse.move(x-45,y,steps=2);p.wait_for_timeout(120);p.mouse.up()
         ms=p.evaluate(SETTLE);s1=p.evaluate(STATE)
+        check(f'carousel-hold-then-release-no-fling-{w}',s1['rot']==s0['rot'],[s0['rot'],s1['rot']])
         check(f'carousel-settles-on-whole-icon-{w}',ms<4000 and s1['free']=='' and float(s1['phi'] or 0)==round(float(s1['phi'] or 0)) and len(s1['primary'])==1 and all(v.lstrip('-').isdigit() for v in s1['slots']),{'ms':ms,'s1':s1})
         # The grid row height follows the centred icon (only the main state carries its subtitle): at most 1 px, as before V3.6.1.
         check(f'carousel-height-steady-{w}',abs(s1['height']-s0['height'])<=1,[s0['height'],s1['height']])

@@ -1,3 +1,4 @@
+# V3.6.3 DEV · Karussell: Anhalten vor dem Loslassen gibt keinen Schwung mehr (keine YAML-Änderung).
 # V3.6.2 DEV · eisblaue Nadelspitze bei schwachem Wind deutlich sichtbar (Betreiberwahl Variante A); Legende zeigt die Bernstein-Stufe.
 # V3.6.1 DEV · neue optionale Kompass-Optionen: light_wind_tip, gust_flutter, spread_arc, arc_threshold und color_thresholds.amber (Standardwerte siehe Abschnitt KOMPASS).
 # V3.5.6 DEV · keine neue YAML-Option; Fehlerbehebung Mondfenster-Transparenz und Prüfungen.

@@ -1,11 +1,11 @@
-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.6.2';
+import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.6.3';
 import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
 import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.12';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.2';
+import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.3';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
 const LABELS=WEATHER_LABELS;
 const ICONS=WEATHER_DEFAULTS;
@@ -137,7 +137,8 @@ function weatherCarousel(c,el){
    e.preventDefault();const now=performance.now();start.trail.push([now,dx]);while(start.trail.length>2&&now-start.trail[0][0]>90)start.trail.shift();
    el._phi=start.phi-dx/el._geo.pitch;el._vel=0;carouselPaint(c,el);});
   const end=()=>{if(!start)return;const s0=start;start=null;if(!s0.active)return;setTimeout(()=>{el._dragged=false;},350);el._dragging=false;delete el.dataset.grabbing;
-   const t=s0.trail,a=t[0],b=t[t.length-1],dt=a&&b?(b[0]-a[0])/1000:0,vel=dt>.012?-(b[1]-a[1])/dt/el._geo.pitch:0;
+   // Release speed from the last 100 ms only; a finger that stopped before lifting gives no momentum.
+   const now=performance.now(),t=s0.trail.filter(x=>now-x[0]<=100),a=t[0],b=t[t.length-1],dt=a&&b?(b[0]-a[0])/1000:0,vel=dt>.012&&now-b[0]<=60?-(b[1]-a[1])/dt/el._geo.pitch:0;
    // Momentum: project the release speed with friction, then always come to rest on a whole icon.
    el._vel=Math.max(-14,Math.min(14,vel));el._target=Math.round(el._phi+el._vel*.32);carouselSpring(c,el);};
   for(const t of ['pointerup','pointercancel'])el.addEventListener(t,end);
