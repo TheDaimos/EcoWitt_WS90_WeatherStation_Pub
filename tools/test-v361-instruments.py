@@ -9,7 +9,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.1/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.2/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -39,16 +39,20 @@ with sync_playwright() as pw:
     p=page(b,1440,1000);p.evaluate("demoCard._setPreset('compact')");p.wait_for_timeout(400)
     orig=p.evaluate("()=>demoCard.shadowRoot.querySelector('#needle-target').getAttribute('d')")
     stages={}
+    TIPLEN="()=>Number(demoCard.shadowRoot.querySelector('#ice-tip-2').getAttribute('offset'))"
     for kmh in (3,12,25,45,80,130):
-        p.evaluate(WIND,[210,kmh,kmh]);p.wait_for_timeout(250);g=p.evaluate(COMP);stages[kmh]=g
+        p.evaluate(WIND,[210,kmh,kmh]);p.wait_for_timeout(250);g=p.evaluate(COMP);g['len']=p.evaluate(TIPLEN);stages[kmh]=g
     check('needle-original-geometry',all(g['targetD']==orig=='M140 34 L154 124 Q156 132 146 140 L140 132 L134 140 Q124 132 126 124 Z' for g in stages.values()),orig)
-    check('stage-light-wind-neutral-with-ice-tip',stages[3]['stage']=='Neutral' and stages[3]['fill']=='url(#needleNeutral)' and stages[3]['tip']>.5 and stages[3]['tipInNeedle'],stages[3])
-    check('ice-tip-grows-with-wind',stages[12]['tip']>stages[3]['tip'],[stages[3]['tip'],stages[12]['tip']])
+    # Operator choice (variant A, 08.12.2026): clearly visible ice blue over more than half of the source half at light wind.
+    check('stage-light-wind-neutral-with-ice-tip',stages[3]['stage']=='Neutral' and stages[3]['fill']=='url(#needleNeutral)' and stages[3]['tip']>=.99 and stages[3]['len']>=.55 and stages[3]['tipInNeedle'],stages[3])
+    check('ice-tip-grows-with-wind',stages[12]['len']>stages[3]['len'],[stages[3]['len'],stages[12]['len']])
     check('stage-blue-no-tip',stages[25]['stage']=='Blue' and stages[25]['tip']==0,stages[25])
     check('stage-amber-39-62',stages[45]['stage']=='Amber' and stages[45]['fill']=='url(#needleAmber)',stages[45])
     check('stage-red-and-purple-unchanged',stages[80]['stage']=='Red' and stages[130]['stage']=='Purple',[stages[80]['stage'],stages[130]['stage']])
     tip=p.evaluate("()=>{const s=[...demoCard.shadowRoot.querySelectorAll('#needleIceTip stop')].map(e=>[+e.getAttribute('offset'),+e.getAttribute('stop-opacity')]);return s}")
-    check('ice-tip-starts-at-tip-and-fades',tip[0][0]==0 and tip[0][1]>.8 and tip[-1][1]==0 and 0<tip[-1][0]<=.5,tip)
+    check('ice-tip-starts-at-tip-and-fades',tip[0][0]==0 and tip[0][1]>.8 and tip[-1][1]==0 and .5<tip[-1][0]<=.8,tip)
+    leg=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('.legend span')].map(s=>s.textContent)")
+    check('legend-shows-amber-stage',leg==['< 20','20+','39+','62+','118+ km/h'],leg)
     # Amber is skipped (never wrong) when an operator configured red below 39 km/h.
     p.evaluate("()=>{demoCard._config={...demoCard._config,compass:{...(demoCard._config.compass||{}),color_thresholds:{blue:10,red:30,purple:60}}}}")
     p.evaluate(WIND,[210,35,35]);p.wait_for_timeout(200);check('amber-respects-custom-red',p.evaluate(COMP)['stage']=='Red')

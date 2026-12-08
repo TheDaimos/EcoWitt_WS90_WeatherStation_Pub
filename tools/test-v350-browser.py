@@ -8,7 +8,7 @@ sys.path.insert(0,str(R/'frontend/tests'))
 from browser_support import launch
 from v350_support import runtime_server,open_fixture,check_dashboard_tips
 a=argparse.ArgumentParser();a.add_argument('--browser',required=True);a=a.parse_args()
-out=R/'deliveries/V3.6.1/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.2/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 cases=[]
 def ok(name,test=True):
     assert test,name
@@ -27,12 +27,12 @@ with runtime_server() as url,sync_playwright() as pw:
     b=launch(getattr(pw,a.browser))
     # Cold, isolated frontend start: no native sidebar or Lovelace resource import.
     cold=b.new_page();cold.goto(url.rsplit('/',1)[0]+'/empty')
-    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.6.1')}""")
+    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.6.2')}""")
     cold.wait_for_timeout(100)
     ok('automatic-loader-waits-for-ha-root',cold.evaluate("!customElements.get('weather-station-premium')"))
     cold.evaluate("customElements.define('home-assistant',class extends HTMLElement{})")
     cold.wait_for_function("!!customElements.get('weather-station-premium')",timeout=30000)
-    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.6.1 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
+    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.6.2 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
     cold.close()
     p,c=open_fixture(b,url,width=1024);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     p.evaluate("demoCard._setPreset('master')")
@@ -126,7 +126,7 @@ with runtime_server() as url,sync_playwright() as pw:
         ok('project-hub-navigation-'+str(width))
         dialog.locator('[data-aie-tab=license]').tap()
         ok('about-legal-'+str(width),dialog.get_attribute('data-aie-dialog')=='license' and 'Der ursprüngliche Urheber muss' in dialog.locator('.wsp-legal').inner_text())
-        ok('about-version-'+str(width),'3.6.1 DEV' in dialog.locator('.wsp-about-version').inner_text())
+        ok('about-version-'+str(width),'3.6.2 DEV' in dialog.locator('.wsp-about-version').inner_text())
         dialog.locator('.wsp-license-details summary').tap()
         ok('about-license-'+str(width),dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible() and 'ausnahmslos an erster Stelle' in dialog.locator('[data-wsp-license-text]').inner_text())
         ok('about-no-write-'+str(width),p.evaluate("JSON.stringify(demoCard._rawHass.states['sensor.wetterstation_konfiguration'])")==before)

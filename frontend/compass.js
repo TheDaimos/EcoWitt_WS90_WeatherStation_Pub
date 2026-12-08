@@ -134,10 +134,10 @@ export class SpringCompass {
   _tint(speed,show){
     if(!this.tip)return;
     if(!show){this.tip.setAttribute('opacity','0');return;}
-    const f=clamp((Number.isFinite(speed)?speed:0)/20,0,1),len=.30+.20*f,svg=this.svg;
+    const f=clamp((Number.isFinite(speed)?speed:0)/20,0,1),len=.55+.20*f,svg=this.svg;
     const set=(id,o,op)=>{const e=svg.querySelector('#'+id);e?.setAttribute('offset',o.toFixed(3));e?.setAttribute('stop-opacity',op.toFixed(3));};
-    set('ice-tip-0',0,.95);set('ice-tip-1',len*.55,.78);set('ice-tip-2',len,0);
-    this.tip.setAttribute('opacity',(Number.isFinite(speed)&&speed>=1?.62+.30*f:.5).toFixed(3));
+    set('ice-tip-0',0,1);set('ice-tip-1',len*.6,.9);set('ice-tip-2',len,0);
+    this.tip.setAttribute('opacity',(Number.isFinite(speed)&&speed>=1?1:.75).toFixed(3));
   }
   // GewitterRadar ring marker on the needle bearing; follows the swinging needle like in GR.
   _marker(a){const m=this.svg.querySelector('#bearing-target');if(!m||!Number.isFinite(a))return;m.setAttribute('transform',`rotate(${a} 140 140)`);}
@@ -199,7 +199,7 @@ export function compassSVG(){
  // the ice-blue tip gradient (tip y=34 → centre y=140 of the target half).
  const fade=(id,c)=>`<linearGradient id="${id}" x1="0%" y1="50%" x2="100%" y2="50%">${[[0,0],[10,.07],[22,.22],[36,.58],[46,.90],[50,1],[54,.90],[64,.58],[78,.22],[90,.07],[100,0]].map(([o,a])=>`<stop offset="${o}%" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
  const arcDefs=Object.entries(ARC_COLOR).map(([k,c])=>fade(`arc${k}Fade`,c)).join('')
-  +'<linearGradient id="needleIceTip" gradientUnits="userSpaceOnUse" x1="140" y1="34" x2="140" y2="140"><stop id="ice-tip-0" offset="0" stop-color="#8fd2ff" stop-opacity=".95"/><stop id="ice-tip-1" offset=".2" stop-color="#5aaff2" stop-opacity=".78"/><stop id="ice-tip-2" offset=".36" stop-color="#4a9fe8" stop-opacity="0"/></linearGradient>'
+  +'<linearGradient id="needleIceTip" gradientUnits="userSpaceOnUse" x1="140" y1="34" x2="140" y2="140"><stop id="ice-tip-0" offset="0" stop-color="#6cc4ff" stop-opacity="1"/><stop id="ice-tip-1" offset=".33" stop-color="#2f8fe8" stop-opacity=".9"/><stop id="ice-tip-2" offset=".55" stop-color="#2a86e0" stop-opacity="0"/></linearGradient>'
   +'<filter id="softGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
   +'<filter id="arcGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.8" result="blur"/><feComponentTransfer in="blur" result="soft"><feFuncA type="linear" slope=".82"/></feComponentTransfer><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
   +'<filter id="targetGlow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="3.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';

@@ -1,3 +1,8 @@
+# V3.6.2 DEV · Kompass: Spitze deutlich sichtbar, Legende mit Bernstein
+
+- Eisblaue Nadelspitze bei schwachem Wind deutlich kräftiger (Variante A nach Betreiberwahl): sattes Eisblau über gut die Hälfte der Herkunftshälfte, bis 20 km/h auf drei Viertel wachsend, weicher Übergang ins Silber. In V3.6.1 war sie auf dem Handy kaum zu erkennen.
+- Die Kompass-Legende zeigt die Bernstein-Stufe (39+), die Stufe unter 20 km/h ist im Eisblau der Spitze markiert.
+
 # V3.6.1 DEV · Kompass, frei drehbares Karussell, Mondfenster im Master nach oben
 
 - Kompass, schwacher Wind: Unter 20 km/h färbt sich die Nadelspitze zur Herkunftsrichtung zart eisblau; die Tönung beginnt an der Spitze, läuft zur Mitte hin aus und wird mit dem Wind etwas länger. Die Originalnadel bleibt unverändert.

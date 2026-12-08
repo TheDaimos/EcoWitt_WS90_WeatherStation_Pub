@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.6.1",
+  "frontend_version": "3.6.2",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,7 +18,7 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "33a2a0d1e4b1029eb6823e3dd4a8a7295f95f0d31aaae261af3da0ee92ad0d49",
+      "sha256": "c897498c9268c2ba95e0bb61c747308e4789e3d8e83598648947178699d8f977",
       "bytes": 71146
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
@@ -866,8 +866,8 @@
       "bytes": 14580
     },
     "compass.js": {
-      "sha256": "362f916a124bd8de43eebe4529128b2e12131e8f3a7daa554fb66d6bd7dd2e41",
-      "bytes": 28819
+      "sha256": "03060915b8b7550ac7f4d2e4af52678261f765fc10ed5359212ff985a66c1c4a",
+      "bytes": 28806
     },
     "configuration-center.js": {
       "bytes": 49593,
@@ -946,7 +946,7 @@
       "bytes": 53864
     },
     "weather-astro.js": {
-      "sha256": "e22263ff3f10a309ad3596fc7767d21a2a5a48d6c4aa0f1484d63b8511887fbe",
+      "sha256": "0ac7ae066c12001e83f7dd3181f59515c65a299e95fc7d0f7204763756c68add",
       "bytes": 53841
     },
     "weather-catalog.js": {
@@ -958,20 +958,20 @@
       "bytes": 9412
     },
     "weather-effects-extras.js": {
-      "sha256": "ceb130eaa281887dff51b74748cddffee3d9566cc7af6fc69071c5b087fb3996",
+      "sha256": "f372e8c51c8c751ba90477356471ec1a0543fe951ef507a945ff2e53f716d0ab",
       "bytes": 42684
     },
     "weather-effects-plus.js": {
-      "sha256": "c11ac94070b697fb4d70a11bec9b854f7437da40280245cd75c7ad610fda94d4",
+      "sha256": "a0cfa23f1e3bd2bae69533ba4970c324dfa40a50c720ea507c40627046fecbd2",
       "bytes": 16946
     },
     "weather-effects.js": {
-      "sha256": "15e4a7fafec227e0bc717c44d9722a066ef3b7cf24cdb2eb311804e91c641365",
+      "sha256": "52412e2d0124964babf650f179faf8882d4d7e4cd5fbf29620540dddac6ca481",
       "bytes": 60270
     },
     "weather-station-premium.js": {
-      "bytes": 177766,
-      "sha256": "f16592eeb9d00fe9d26ee776cc6c433bdfad1686b844b4852ced75a5157255aa"
+      "bytes": 177861,
+      "sha256": "d6080d0656d149a4af9dc2f63532caf08d062e7fcb9287fd909345b0d835ffc4"
     }
   }
 }
