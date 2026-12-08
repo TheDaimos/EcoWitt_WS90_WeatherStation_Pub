@@ -1,9 +1,7 @@
 name: WSP V3.6.4 DEV delivery
+# Operator decision 08.12.2026: no automatic CI on push. A push to develop/v3.6 IS the delivery (DRA installs the
+# branch contents directly); this workflow runs only when started by hand (quick package or full QA).
 on:
-  push:
-    branches: [develop/v3.6]
-    paths-ignore:
-      - 'docs/**'
   workflow_dispatch:
     inputs:
       qa:
