@@ -42,8 +42,13 @@ with runtime_server() as url,sync_playwright() as pw:
         ok('live-'+label,c.locator('[data-aie-open='+k+'] .name').inner_text()==label)
         ok('solar-'+label,label in c.locator('[data-solar-phase]').inner_text())
     update(p,datetime(2026,12,5,21,52,tzinfo=timezone.utc).timestamp()*1000,'night')
+    # V3.6.9: the night relabel follows the sky render (same frame or the next one); wait for it, bounded.
+    try:p.wait_for_function("()=>{const s=[...demoCard.shadowRoot.querySelectorAll('.solar-events .event-item>span')];return s.length===5&&s[4].textContent==='Nacht'}",timeout=4000)
+    except Exception:pass
     labels=c.locator('.solar-events .event-item>span').all_text_contents()
-    ok('all-event-labels',labels==['Es wird hell','Sonnenaufgang','Sonnenhöchststand','Sonnenuntergang','Es wird dunkel'])
+    # V3.6.9 (operator): after civil dusk the reached dusk event reads as the night state with its time ("Nacht · seit …").
+    ok('all-event-labels',labels==['Es wird hell','Sonnenaufgang','Sonnenhöchststand','Sonnenuntergang','Nacht'])
+    ok('night-since-dusk',c.locator('.solar-events .event-item.is-active>b').inner_text().startswith('seit '))
     ok('end-tooltip','Ende der bürgerlichen Abenddämmerung' in c.locator('.solar-events .event-item>span').last.get_attribute('title'))
     ok('position-title','Azimut' in c.locator('[data-sun]').get_attribute('title'))
     astronomy=c.locator('[data-info=astronomy]')
