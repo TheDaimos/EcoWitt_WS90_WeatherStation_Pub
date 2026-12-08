@@ -100,7 +100,10 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:98px}
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size]{--fit-dial:96px}
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=compact]{--fit-dial:74px}
-.overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=maximized]{--fit-dial:118px}`;
+.overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=maximized]{--fit-dial:118px}
+/* V3.6.5: the operator's gold brand lockup replaces the typeset wordmark, emblem line and edition (kept for screen readers). */
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack>.wsp-brand-lockup-img{display:block;width:100%;max-width:214px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack:has(>.wsp-brand-lockup-img)>:is(.wsp-wordmark,.wsp-emblem-line,.wsp-edition){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}`;
 function lunarShiftKey(card){const c=card._yamlConfig||card._config||{};return 'wsp.lunar.shift:'+JSON.stringify([c.storage_key||c.title||'Wetterstation',card._preset||'']);}
 function lunarBounds(card,btn){
  const panel=btn.closest('.sky-panel');if(!panel)return null;

@@ -1,3 +1,7 @@
+# V3.6.5 DEV · Gold-Lockup oben links
+
+- Oben links steht jetzt das Gold-Lockup „Weather Station · Precision Instruments“ des Projektinhabers anstelle der gesetzten Wortmarke, Emblemzeile und Edition. Diese bleiben für Screenreader erhalten; der Produktname bleibt „Weather Station Premium“. Original archiviert unter `artwork/brand-lockup/`.
+
 # V3.6.4 DEV · Sonne-&-Mond-Embleme, einheitliche Titel, eleganteres Beaufort, größerer One-Pager-Kompass
 
 - Sonne & Mond: Der Kopf zeigt links das Sonnen- und rechts das Mond-Emblem mit den Spaltentiteln „Sonne“ und „Mond“, das Info-i sitzt mittig. Die Embleme stammen aus den Originalgrafiken des Projektinhabers im Goldring der übrigen Embleme (Originale archiviert unter `artwork/astronomy/emblems/`). Fehlen Sonnen- oder Monddaten, wird die betreffende Seite ausgeblendet.
