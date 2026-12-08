@@ -1,0 +1,36 @@
+name: Claude V3.5.6 carousel diagnostics (diag branch only)
+on:
+  push:
+    branches: [diag/claude-v356-carousel]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    if: github.ref == 'refs/heads/diag/claude-v356-carousel'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install the same browser harness as the DEV QA
+        run: |
+          python -m pip install -r frontend/tests/requirements.txt
+          python -m playwright install --with-deps chromium webkit
+      - name: Carousel timeline (diagnostics only)
+        continue-on-error: true
+        run: python -B tools/diag-v356-carousel.py --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: claude-v356-diag-${{ matrix.browser }}
+          path: deliveries/diag/
+          retention-days: 14
