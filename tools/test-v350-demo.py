@@ -2,19 +2,19 @@
 import json,sys,shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-R=Path(__file__).resolve().parents[1];f=R/'frontend/demo-standalone.html';out=R/'deliveries/V3.6.6/qa';sys.path.insert(0,str(R/'frontend/tests'))
+R=Path(__file__).resolve().parents[1];f=R/'frontend/demo-standalone.html';out=R/'deliveries/V3.6.7/qa';sys.path.insert(0,str(R/'frontend/tests'))
 from browser_support import launch
 from v350_support import check_dashboard_tips
 results=[]
 out.mkdir(parents=True,exist_ok=True)
 # Preserve the exact generated demo separately from test results, including on failure.
-shutil.copy2(f,out/'Weather-Station-Premium-V3.6.6-DEV-Demo.html')
+shutil.copy2(f,out/'Weather-Station-Premium-V3.6.7-DEV-Demo.html')
 with sync_playwright() as pw:
     for name in ('chromium','webkit'):
         b=launch(getattr(pw,name));p=b.new_page(viewport={'width':1024,'height':900},has_touch=True,reduced_motion='reduce');errors=[];external=[]
         p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:external.append(r.url) if r.url.startswith(('http://','https://')) else None)
         p.route('http://**/*',lambda route:route.abort());p.route('https://**/*',lambda route:route.abort())
-        p.goto(f.as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.6.6 DEV'",timeout=60000);p.wait_for_load_state('load',timeout=60000)
+        p.goto(f.as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.6.7 DEV'",timeout=60000);p.wait_for_load_state('load',timeout=60000)
         c=p.locator('weather-station-premium');c.screenshot(path=str(out/('standalone-'+name+'.png')))
         # Dismiss the actual first-run welcome dialog through its visible close control.
         welcome=c.locator('.menu[data-aie-dialog=configuration]')
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
         p.wait_for_function("(()=>{const f=demoCard.shadowRoot.querySelector('[data-wsp-project-hub]');const r=f.contentDocument.getElementById('contact').getBoundingClientRect();return r.top>=-1&&r.bottom<=f.clientHeight+1})()",timeout=10000)
         dialog.locator('[data-aie-tab=license]').tap()
         assert 'Der ursprüngliche Urheber muss' in dialog.locator('.wsp-legal').inner_text()
-        assert '3.6.6 DEV' in dialog.locator('.wsp-about-version').inner_text()
+        assert '3.6.7 DEV' in dialog.locator('.wsp-about-version').inner_text()
         dialog.locator('.wsp-license-details summary').tap();assert dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible()
         dialog.locator('.me-back').tap();assert dialog.get_attribute('data-aie-dialog')=='about'
         dialog.locator('[data-close-menu]').tap()

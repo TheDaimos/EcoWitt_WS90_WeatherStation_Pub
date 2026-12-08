@@ -1,3 +1,10 @@
+# V3.6.7 DEV · Zeitraum-Knöpfe und -Fenster, kompaktere Kacheln, Außenklima
+
+- **Zeitraum-Knöpfe:** Der goldene Karussell-Chevron zeigt nach unten. Eine große Tippfläche (rechtes Drittel) öffnet die Auswahl; ein Tipp auf den Rest schaltet wie bisher zum nächsten Zeitraum. Alle Knöpfe unter den Kacheln (auch WINDVERLAUF) haben jetzt das Maß des Wind-Knopfs (33 px, 12 px Schrift).
+- **Zeitraum-Fenster:** Glas des Mondfensters, Überschrift eingerückt, alle Auswahlknöpfe in Höhe und Stil wie der Wind-Knopf.
+- **Kompaktere Kacheln (Master u. a.):** Die Windwerte bleiben bis 280 px Breite neben dem Kompass, statt darunter zu rutschen; die obere Reihe wird dadurch deutlich niedriger (z. B. 761 → 556 px). Die reinen Linien-Legenden unter den Kachel-Diagrammen entfallen (Achsen und Farben zeigen es bereits; in der Detailansicht bleiben sie).
+- **Außenklima:** Der Titel behält das ß auch in Großbuchstaben.
+
 # V3.6.6 DEV · Gläserne Instrumente, Karussell überall
 
 - **Gläserne Instrumente** (Einstellungen › Wetterdarstellung, Aus/An, pro Browser und Karte; YAML-Vorgabe `weather_effects: {glass_instruments: true}`): Alle Kacheln in allen Ansichten werden zu Glas nach Art des Mondfensters. Sterne, Sternschnuppen, Meteore, Polarlichter und Wolken laufen hinter den Instrumenten weiter, statt an der Kachelkante zu enden. Aus = die bisherigen Kacheln, unverändert.

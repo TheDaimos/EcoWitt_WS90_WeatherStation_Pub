@@ -119,6 +119,38 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .shell[data-glass-instruments=on] :is(section.panel,.view-hero,.detail-panel,.detail-card)>.ambient-sky{opacity:.55}
 .shell[data-glass-instruments=on] section.panel .climate-status{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%),rgba(10,17,30,.42)!important}
 @media (prefers-reduced-transparency:reduce){.shell[data-glass-instruments=on] :is(section.panel,.view-hero,.detail-panel,.detail-card){-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* V3.6.6 (operator): period buttons under the tiles — the carousel's gold chevron, pointing down, on a large touch
+   zone (right third of the button) that opens the period choice; the rest of the button keeps tap = next period. */
+.period{position:relative}
+.period.period>ha-icon{position:absolute!important;font-size:0!important;line-height:0!important;top:0;right:0;bottom:0;width:34%;min-width:44px;margin:0!important;display:block!important;--mdc-icon-size:0px;color:transparent!important;-webkit-text-fill-color:transparent;cursor:pointer;border-radius:0 7px 7px 0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1ce'/%3E%3Cstop offset='.3' stop-color='%23e9cf96'/%3E%3Cstop offset='.55' stop-color='%238f6a3c'/%3E%3Cstop offset='.78' stop-color='%23f3dcb0'/%3E%3Cstop offset='1' stop-color='%2376502e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 6 L20 19 L35 6' fill='none' stroke='url(%23g)' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5 6 L20 19 L35 6' fill='none' stroke='%23fff5cd' stroke-opacity='.5' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' transform='translate(-.6 -.6)'/%3E%3C/svg%3E") no-repeat calc(100% - 12px) 50%/18px 11px;border-left:1px solid rgba(233,207,150,.16);-webkit-tap-highlight-color:transparent}
+.period.period>ha-icon:hover{background-color:rgba(233,207,150,.07)}
+.period.period>ha-icon:active{background-size:15px 9px}
+/* every button under the tiles takes the Wind tile's period button as its pattern (height, type size, padding) */
+.overview:not([data-preset=one_pager]) .grid :is(.period,.wind-history-head){min-height:33px;height:33px;box-sizing:border-box;padding:0 10px;font-size:12px;letter-spacing:.065em;align-items:center}
+/* period choice window: the lunar window's glass, heading indented, choices like the Wind tile's period button */
+.menu:has(>.menubox>.choice[data-choice])>.menubox{border:2px solid transparent!important;border-radius:22px!important;padding:14px 16px 16px!important;
+ background:linear-gradient(116deg,transparent 16%,rgba(255,255,255,.075) 25%,rgba(255,255,255,.02) 33%,transparent 40%) padding-box,
+  radial-gradient(140% 50% at 50% 0%,rgba(255,255,255,.085),transparent 58%) padding-box,
+  linear-gradient(0deg,rgba(186,208,255,.07),transparent 24%) padding-box,
+  radial-gradient(120% 75% at 50% -12%,rgba(150,176,228,.14),transparent 62%) padding-box,
+  linear-gradient(160deg,rgba(22,30,48,.9),rgba(8,12,24,.93) 52%,rgba(18,25,42,.91)) padding-box,conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff) border-box!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
+ box-shadow:0 0 1px rgba(255,255,255,.7),0 0 6px rgba(226,236,255,.38),0 0 20px rgba(172,198,255,.3),0 0 64px rgba(120,152,226,.13),0 22px 48px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 36px rgba(160,186,255,.09)!important;display:flex;flex-direction:column;gap:8px}
+.menu:has(>.menubox>.choice[data-choice])>.menubox>.menutitle{padding:2px 4px 10px 18px!important;margin:0 0 2px!important;background:linear-gradient(90deg,transparent 2%,rgba(226,236,255,.42) 50%,transparent 98%) bottom/100% 1px no-repeat!important;border:0!important;text-shadow:0 0 10px rgba(190,212,255,.35)}
+.menu:has(>.menubox>.choice[data-choice])>.menubox>.choice{min-height:33px!important;height:33px;box-sizing:border-box;margin:0!important;padding:0 12px!important;font-size:12px!important;letter-spacing:.065em!important;display:flex;align-items:center;justify-content:flex-start}
+/* V3.6.6: wind values stay beside the compass down to 280 px (the stacked layout made the whole Master row far too tall) */
+@container windmain (min-width:280px) and (max-width:360px){
+ .overview:not([data-preset=one_pager]) .wind-module .windbody[data-size]{grid-template-columns:minmax(0,1fr) minmax(112px,auto)!important;grid-template-areas:'dial values'!important;gap:8px!important}
+ .overview:not([data-preset=one_pager]) .wind-module .windbody[data-side=left][data-size]{grid-template-columns:minmax(112px,auto) minmax(0,1fr)!important;grid-template-areas:'values dial'!important}
+ .overview:not([data-preset=one_pager]) .wind-module .windbody[data-size=premium] .dial{max-width:150px}
+ .overview:not([data-preset=one_pager]) .wind-module .windbody[data-size=maximized] .dial{max-width:100%}
+ .overview:not([data-preset=one_pager]) .wind-module .windread .reading{font-size:20px}
+ .overview:not([data-preset=one_pager]) .wind-module .windread [data-beaufort]{white-space:normal}}
+/* V3.6.6: tiles without empty rows — the line key under a tile chart repeats what the chart and its axis labels show */
+.overview:not([data-preset=one_pager]) .grid>.panel .summary .series-key{display:none!important}
+/* titles keep the ß (uppercase would turn Außenklima into AUSSENKLIMA) */
+.wsp-eszett{text-transform:none!important}
 `;
 /* V3.6.6: Gläserne Instrumente — stored per browser and card next to the weather display choice; YAML default
    weather_effects.glass_instruments (off when absent). */
@@ -160,6 +192,8 @@ export function syncLunarUp(card){
 /* V3.6.4: every panel title shares one size. Wind and Außenklima size their titles against their own module container
    (cqw), which made "Wind" smaller in Master and larger in the One-Pager; they now take the reference panel's computed
    title size. The sun/moon header uses the same title size and the reference panel's emblem size. */
+/* V3.6.6: keep ß in uppercase titles (CSS uppercase maps ß to SS); the text content stays unchanged. */
+function keepEszett(root){for(const n of root?.querySelectorAll('.panel-header .name,.skytitle span,.instrument-heading .name')||[]){if(n.children.length||!n.textContent.includes('ß'))continue;const t=n.textContent;n.textContent='';for(const [k,part] of t.split('ß').entries()){if(k){const e=document.createElement('span');e.className='wsp-eszett';e.textContent='ß';n.append(e);}n.append(part);}}}
 export function syncPanelHeads(card){
  const root=card.shadowRoot,ref=root?.querySelector('.grid>.panel:not(.wind-module):not(.humidity-module) .panel-header .name');
  const odd=[...(root?.querySelectorAll('.grid>.panel:is(.wind-module,.humidity-module) .panel-header .name')||[])],sky=root?.querySelector('.sky-panel .skytitle[data-sky-title=pair]');
@@ -171,7 +205,7 @@ export function syncPanelHeads(card){
   const e=Math.max(22,Math.min(fit?30:80,w||56));sky.style.setProperty('--sky-emblem',e+'px');sky.style.setProperty('--sky-name',size);sky.style.setProperty('--sky-name-ls',ls);}
 }
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});

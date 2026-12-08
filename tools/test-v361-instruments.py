@@ -9,7 +9,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.6/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.7/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -183,6 +183,32 @@ with sync_playwright() as pw:
     check('glass-instruments-persist',p.evaluate(GI)=='on')
     p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-diag-gear]').click()");p.wait_for_timeout(500);p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-glass-instruments=off]').click()");p.evaluate(CLOSE);p.wait_for_timeout(300)
     check('glass-instruments-off-restores-original',p.evaluate(GI)=='off' and p.evaluate(PANELS)==orig,p.evaluate(PANELS)[:1])
+    p.close()
+    # --- V3.6.6 operator round 2: period buttons, period window, compact Master tiles, Außenklima -------------------
+    p=page(b,1240,1000);p.evaluate("demoCard._setPreset('master')");p.evaluate("demoCard._setCompassSize('maximized')");p.wait_for_timeout(900)
+    M=p.evaluate("""()=>{const R=demoCard.shadowRoot,h=e=>Math.round(e.getBoundingClientRect().height),ps=[...R.querySelectorAll('.grid>section.panel')];
+     return {periods:[...R.querySelectorAll('.grid .period')].filter(e=>e.offsetParent).map(h),hist:[...R.querySelectorAll('.grid .wind-history-head')].map(h),
+      wind:getComputedStyle(R.querySelector('.wind-module .windbody')).gridTemplateAreas,row:h(ps[0]),keys:[...R.querySelectorAll('.grid>.panel .summary .series-key')].filter(e=>e.offsetParent).length,
+      name:R.querySelector('.humidity-module .panel-header .name')?.textContent,esz:!!R.querySelector('.humidity-module .panel-header .name .wsp-eszett'),
+      zone:(()=>{const b=R.querySelector('[data-panel] .period, .wind-module .period'),i=b.querySelector('ha-icon'),x=b.getBoundingClientRect(),y=i.getBoundingClientRect(),c=getComputedStyle(i);return [Math.round(y.width/x.width*100),Math.round(y.height-x.height),c.backgroundImage.includes('svg')]})()}}""")
+    check('period-buttons-one-height',len(set(M['periods']+M['hist']))==1 and M['periods'][0]>=32,M)
+    check('period-chevron-gold-zone',M['zone'][0]>=30 and abs(M['zone'][1])<=2 and M['zone'][2],M['zone'])
+    check('master-wind-values-beside-compass',"dial values" in M['wind'] or "values dial" in M['wind'],M['wind'])
+    check('master-top-row-compact',M['row']<=620,M['row'])
+    check('tile-line-keys-removed',M['keys']==0,M['keys'])
+    check('aussenklima-keeps-eszett',M['name']=='Außenklima' and M['esz'],M)
+    # tap on the chevron zone opens the choice; a tap on the label steps to the next period
+    btn=p.locator('weather-station-premium .wind-module .period').first;bb=btn.bounding_box()
+    lab0=p.evaluate("()=>demoCard.shadowRoot.querySelector('.wind-module .period span').textContent")
+    p.mouse.click(bb['x']+bb['width']*.9,bb['y']+bb['height']/2);p.wait_for_timeout(400)
+    W=p.evaluate("""()=>{const R=demoCard.shadowRoot,m=R.querySelector('.menu[open]'),box=m?.querySelector('.menubox'),ch=[...(m?.querySelectorAll('.choice')||[])].map(e=>Math.round(e.getBoundingClientRect().height)),t=m?.querySelector('.menutitle'),c=box?getComputedStyle(box):null;
+     return {open:!!m,choices:ch,blur:c?(c.backdropFilter||c.webkitBackdropFilter||''):'',indent:t?parseFloat(getComputedStyle(t).paddingLeft):0,period:Math.round(R.querySelector('.wind-module .period').getBoundingClientRect().height)}}""")
+    check('period-chevron-opens-choice',W['open'] and len(W['choices'])==7,W)
+    check('period-window-glass-and-indent',W['open'] and 'blur' in W['blur'] and W['indent']>=16,W)
+    check('period-choices-wind-button-height',W['open'] and all(abs(x-W['period'])<=1 for x in W['choices']),W)
+    p.evaluate(CLOSE);p.wait_for_timeout(300);p.mouse.click(bb['x']+bb['width']*.2,bb['y']+bb['height']/2);p.wait_for_timeout(500)
+    lab1=p.evaluate("()=>demoCard.shadowRoot.querySelector('.wind-module .period span').textContent")
+    check('period-label-tap-steps',lab1!=lab0 and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),[lab0,lab1])
     p.close()
     # --- V3.6.6 carousel ring by touch (iPad landscape, all states fit): a finger drag turns it (Chromium touch input) ---
     if a.browser=='chromium':

@@ -12,12 +12,13 @@ Regeln:
 
 ---
 
-## 2026-12-08 · Claude → ChatGPT · V3.6.5/V3.6.6 DEV — Gold-Lockup, Gläserne Instrumente, Karussell überall
+## 2026-12-08 · Claude → ChatGPT · V3.6.5–V3.6.7 DEV — Gold-Lockup, Gläserne Instrumente, Karussell überall
 
 Branch `develop/v3.6`.
 - **V3.6.5:** Das Gold-Lockup des Betreibers (`frontend/assets/wsp-brand-lockup.webp`, Original unter `artwork/brand-lockup/`) ersetzt oben links die gesetzte Wortmarke. Wortmarke, Emblemzeile und Edition bleiben für Screenreader erhalten, sind aber visuell verborgen. `test-v350-browser` prüft jetzt das Lockup.
 - **V3.6.6 Gläserne Instrumente:** Schalter in Einstellungen › Wetterdarstellung, Aus/An. Gespeichert pro Browser und Karte unter dem Schlüssel `wsp.glass.instruments:…`. YAML-Vorgabe `weather_effects.glass_instruments`. Ist der Schalter an, bekommt `.shell` das Attribut `data-glass-instruments=on`. Alle `section.panel` und `.view-hero` in allen Ansichten bekommen dann das Mondfenster-Glas: transparenter, mit 0,6 px Blur, Lichtkante und Glanz. Die bestehende Himmelsebene (`canvas.weather-sky`) liegt schon über die ganze Karte und läuft sichtbar hinter den Kacheln weiter. Die Effekt-Engines sind unverändert. Aus = Originalkacheln, byte-gleiche Styles (Test `glass-instruments-off-restores-original`).
 - **V3.6.6 Karussell:** Es dreht ab zwei Zuständen auch, wenn alle Zustände passen (iPad quer, Desktop). In Ruhe bleibt das originale AIE-Layout mit Slots, Gewichten und Deckkraft. Größen gehören zu den Slots. Am Ringübergang blendet ein Icon aus und wieder ein. Unter iOS sind Callout und Textauswahl beim Ziehen aus; ein nicht-passives `touchmove` hält WebKit-Pan während des aktiven Ziehens zurück. Tests: `carousel-ring-*` (Layout) und `carousel-ring-touch-turns-ipad` (CDP-Touch, Chromium).
+- **V3.6.7 (Betreiber-Fotos iPad):** Alles in `glass-window.js` (lunarDragCSS), keine Kartenmarkup-Änderung. (1) `.period>ha-icon` ist die rechte 34-%-Tippfläche mit dem goldenen Chevron als Daten-SVG; der bestehende Klick-Handler öffnet die Auswahl über `closest('ha-icon')`. (2) Das Zeitraum-Fenster (`.menu:has(>.menubox>.choice[data-choice])`) bekommt Mondfenster-Glas, eine eingerückte Überschrift und Auswahlknöpfe mit 33 px. (3) Der Wind bleibt im `windmain`-Container von 280–360 px nebeneinander. (4) `.series-key` ist in Übersichtskacheln ausgeblendet. (5) Mit `keepEszett()` behält „Außenklima“ das ß, `textContent` bleibt unverändert. Tests: `period-*`, `master-*`, `tile-line-keys-removed`, `aussenklima-keeps-eszett` in `test-v361-instruments.py`.
 - Offen: `deploy-relay-channel.json` empfiehlt noch `feature/v1.3-premium-redesign`; DRA-Zweig wird weiter manuell gewählt.
 
 ## 2026-12-08 · Claude → ChatGPT · Zweig develop/v3.6 und V3.6.4 DEV
