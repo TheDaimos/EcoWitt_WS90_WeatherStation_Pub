@@ -91,6 +91,21 @@ def check():
     (O/'preservation.json').write_text(json.dumps({'baseline':BASE,'runtime_files':len(files),'existing_assets_unchanged':True,'engine_change':'source identity comparison only','added_author_project_hub_and_header_emblem_assets_only':True,'catalog_numeric_contract_unchanged_except_retired_solar_radiation':True,'paths':paths},indent=2)+'\n')
 check()
 results.append({'test':'runtime-and-preservation','passed':True})
+# Operator decision 08.12.2026: every DEV push is a fast delivery. The preservation gate, the Node tests and the
+# DRA checks always run; browser and HA suites run in Chromium only, and only those whose files changed since the
+# previous push. Full QA (Chromium + WebKit, every suite) runs on request: WSP_QA=full (workflow input or
+# "[full-qa]" in the commit message).
+FULL=os.environ.get('WSP_QA','full')!='quick'
+def changed():
+    before=os.environ.get('WSP_BEFORE','')
+    try:
+        if before and set(before)!={'0'}:return git('diff','--name-only',before,'HEAD').decode().split()
+    except subprocess.CalledProcessError:pass
+    return None  # unknown range (new branch, force-pushed base): treat everything as changed
+CHANGED=None if FULL else changed()
+def touched(*parts):return CHANGED is None or any(any(x in f for x in parts) for f in CHANGED)
+(O/'qa-mode.json').write_text(json.dumps({'mode':'full' if FULL else 'quick','changed':CHANGED},indent=2)+'\n')
+print('QA mode','full' if FULL else 'quick',CHANGED if CHANGED is not None else '(all)',flush=True)
 run('sensor-intelligence-profile',[sys.executable,'tools/test-sensor-intelligence-profile.py'])
 for name in ['test-v350-about.mjs','test-v311-terminology.mjs','test-v310-sensor-status.mjs','test-history.mjs','test-effects-astronomy.mjs','test-aie-journal.mjs','test-moon-selection.mjs']:
     run(name,['node',str(R/'frontend/tests'/name)])
@@ -103,14 +118,14 @@ with tempfile.TemporaryDirectory(prefix='wsp-ha317-') as tmp:
     for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.6.2'",1),("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1)]:
         assert s.count(before)==count,before;s=s.replace(before,after)
     p.write_text(s)
-    run('native-ha-core',[sys.executable,'-m','pytest','-q','tests/integration','--junitxml='+str(O/'ha-junit.xml')],t,{**os.environ,'PYTHONPATH':str(t)})
-for browser in ('chromium','webkit'):
-    run('weather-effects-'+browser,[sys.executable,'frontend/tests/test-v350-effects.py','--browser',browser,'--out',str(O/browser/'effects')])
-    run('terminology-'+browser,[sys.executable,'tools/test-v350-browser.py','--browser',browser])
-    run('layout-v351-'+browser,[sys.executable,'tools/test-v351-layout.py','--browser',browser])
-    run('instruments-v361-'+browser,[sys.executable,'tools/test-v361-instruments.py','--browser',browser])
+    if FULL or touched('custom_components/weather_station_premium/','tests/integration/'):run('native-ha-core',[sys.executable,'-m','pytest','-q','tests/integration','--junitxml='+str(O/'ha-junit.xml')],t,{**os.environ,'PYTHONPATH':str(t)})
+for browser in (('chromium','webkit') if FULL else ('chromium',)):
+    if FULL or touched('weather-effects','effects','astronomy','test-v350-effects'):run('weather-effects-'+browser,[sys.executable,'frontend/tests/test-v350-effects.py','--browser',browser,'--out',str(O/browser/'effects')])
+    if FULL or touched('sensor-ui','weather-catalog','AIE-settings','about','terminology','test-v350-browser'):run('terminology-'+browser,[sys.executable,'tools/test-v350-browser.py','--browser',browser])
+    if FULL or touched('weather-station-premium.js','station-controls','glass-window','lunar','astronomy','weather-astro','menu-elegance','premium-buttons','aie.js','test-v351-layout'):run('layout-v351-'+browser,[sys.executable,'tools/test-v351-layout.py','--browser',browser])
+    if FULL or touched('compass','aie.js','glass-window','weather-station-premium.js','test-v361-instruments'):run('instruments-v361-'+browser,[sys.executable,'tools/test-v361-instruments.py','--browser',browser])
 run('dra-consumer',[sys.executable,'tools/test-v350-dra.py'])
 run('dra-remote',[sys.executable,'tools/verify-v350-remote.py'])
 run('standalone-demo-build',[sys.executable,'frontend/build-demo.py'])
-run('standalone-demo-smoke',[sys.executable,'tools/test-v350-demo.py'])
+if FULL:run('standalone-demo-smoke',[sys.executable,'tools/test-v350-demo.py'])
 print('PASS',len(results),'test groups')
