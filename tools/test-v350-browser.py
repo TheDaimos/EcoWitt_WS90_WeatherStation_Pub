@@ -8,7 +8,7 @@ sys.path.insert(0,str(R/'frontend/tests'))
 from browser_support import launch
 from v350_support import runtime_server,open_fixture,check_dashboard_tips
 a=argparse.ArgumentParser();a.add_argument('--browser',required=True);a=a.parse_args()
-out=R/'deliveries/V3.6.5/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.6/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 cases=[]
 def ok(name,test=True):
     assert test,name
@@ -27,12 +27,12 @@ with runtime_server() as url,sync_playwright() as pw:
     b=launch(getattr(pw,a.browser))
     # Cold, isolated frontend start: no native sidebar or Lovelace resource import.
     cold=b.new_page();cold.goto(url.rsplit('/',1)[0]+'/empty')
-    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.6.5')}""")
+    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.6.6')}""")
     cold.wait_for_timeout(100)
     ok('automatic-loader-waits-for-ha-root',cold.evaluate("!customElements.get('weather-station-premium')"))
     cold.evaluate("customElements.define('home-assistant',class extends HTMLElement{})")
     cold.wait_for_function("!!customElements.get('weather-station-premium')",timeout=30000)
-    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.6.5 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
+    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.6.6 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
     cold.close()
     p,c=open_fixture(b,url,width=1024);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     p.evaluate("demoCard._setPreset('master')")
@@ -80,7 +80,8 @@ with runtime_server() as url,sync_playwright() as pw:
             p.evaluate('demoCard._skyMinute=null;demoCard._updateSky()')
             ok(preset+'-width-'+str(width),p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
             ok(preset+'-event-labels-'+str(width),c.locator('.solar-events .event-item').count()==5)
-            ok(preset+'-brand-single-row-'+str(width),c.locator('header').evaluate("""h=>{const b=h.querySelector('.wsp-brand-lockup'),d=h.querySelector('.system-controls'),w=b.querySelector('.wsp-wordmark'),e=b.querySelector('.wsp-edition'),i=b.querySelector('.wsp-header-emblem'),r=b.getBoundingClientRect(),q=d.getBoundingClientRect(),s=getComputedStyle(e);return !!i.naturalWidth&&!b.querySelector('.brandimg')&&w.textContent==='Weather Station'&&e.textContent==='Precision Instruments'&&getComputedStyle(w).textAlign==='center'&&s.textAlign==='center'&&Math.abs(w.getBoundingClientRect().left-r.left)<=4&&Math.abs(b.querySelector('.wsp-brand-stack').getBoundingClientRect().left-h.getBoundingClientRect().left-parseFloat(getComputedStyle(h).paddingLeft))<=4&&s.color==='rgb(208, 186, 137)'&&s.fontWeight==='400'&&w.scrollWidth<=w.clientWidth+1&&e.scrollWidth<=e.clientWidth+1&&r.right<=q.left+1&&Math.min(r.bottom,q.bottom)>Math.max(r.top,q.top)}"""))
+            # V3.6.6: the operator's gold lockup image replaces the typeset wordmark/edition (kept, visually hidden, for screen readers).
+            ok(preset+'-brand-single-row-'+str(width),c.locator('header').evaluate("""h=>{const b=h.querySelector('.wsp-brand-lockup'),d=h.querySelector('.system-controls'),L=b.querySelector('.wsp-brand-lockup-img'),w=b.querySelector('.wsp-wordmark'),e=b.querySelector('.wsp-edition'),r=b.getBoundingClientRect(),q=d.getBoundingClientRect(),l=L?L.getBoundingClientRect():{width:0,height:1};return !!L&&!!L.naturalWidth&&l.width>=90&&Math.abs(l.width/l.height-1080/377)<.06&&!b.querySelector('.brandimg')&&w.textContent==='Weather Station'&&e.textContent==='Precision Instruments'&&w.getBoundingClientRect().width<=1&&e.getBoundingClientRect().width<=1&&Math.abs(b.querySelector('.wsp-brand-stack').getBoundingClientRect().left-h.getBoundingClientRect().left-parseFloat(getComputedStyle(h).paddingLeft))<=4&&l.left>=r.left-1&&r.right<=q.left+1&&Math.min(r.bottom,q.bottom)>Math.max(r.top,q.top)}"""))
             if width in (320,390,1024):c.locator('header').screenshot(path=str(out/('header-'+preset+'-'+str(width)+'.png')))
             if width in (390,1024):c.locator('.sky-panel').screenshot(path=str(out/(preset+'-'+str(width)+'.png')))
     # UI-01: original graphics occupy the middle header cell on wide cards.
@@ -126,7 +127,7 @@ with runtime_server() as url,sync_playwright() as pw:
         ok('project-hub-navigation-'+str(width))
         dialog.locator('[data-aie-tab=license]').tap()
         ok('about-legal-'+str(width),dialog.get_attribute('data-aie-dialog')=='license' and 'Der ursprüngliche Urheber muss' in dialog.locator('.wsp-legal').inner_text())
-        ok('about-version-'+str(width),'3.6.5 DEV' in dialog.locator('.wsp-about-version').inner_text())
+        ok('about-version-'+str(width),'3.6.6 DEV' in dialog.locator('.wsp-about-version').inner_text())
         dialog.locator('.wsp-license-details summary').tap()
         ok('about-license-'+str(width),dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible() and 'ausnahmslos an erster Stelle' in dialog.locator('[data-wsp-license-text]').inner_text())
         ok('about-no-write-'+str(width),p.evaluate("JSON.stringify(demoCard._rawHass.states['sensor.wetterstation_konfiguration'])")==before)

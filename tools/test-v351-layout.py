@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.5/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.6/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -119,8 +119,16 @@ with sync_playwright() as pw:
         check(f'carousel-rotates-{w}',before!=after and not g2['cut'] and g2['lines']==0 and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),g2)
         if w in (1440,390):p.screenshot(path=str(out/f'carousel-{w}.png'),clip={'x':0,'y':0,'width':w,'height':260})
         p.close()
-    # few states: original layout, no chevrons
-    p=page(b,1440,900);g=p.evaluate(CAR);check('carousel-off-with-few-states',g['carousel']!='true' and g['navShown']==0 and not g['cut'],g);p.close()
+    # V3.6.6 (operator 08.12.2026): with few states that all fit, the carousel still turns (iPad/desktop), but at rest it
+    # keeps the original AIE layout exactly: original slots and weights, no fading; a full turn returns to that picture.
+    RING="()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>[b.dataset.aieOpen,b.style.getPropertyValue('--slot'),b.style.getPropertyValue('--weight'),b.style.opacity,b.dataset.aieRank,b.dataset.aieWeight])"
+    p=page(b,1440,900);settle=p.evaluate(SETTLE);g=p.evaluate(CAR);r0=p.evaluate(RING)
+    orig=all(int(x[1])==(0 if int(x[4])==0 else (-(int(x[4])+1)//2 if int(x[4])%2 else int(x[4])//2)) and x[2]==x[5] and x[3]=='' for x in r0)
+    check('carousel-ring-with-few-states',len(r0)>=2 and g['carousel']=='true' and g['navShown']==2 and g['navInCard'] and not g['cut'] and orig,{'g':g,'ring':r0})
+    p.evaluate(CLOSE);p.locator('weather-station-premium .aie-next').click(timeout=8000);p.wait_for_timeout(250);p.evaluate(SETTLE);r1=p.evaluate(RING);g1=p.evaluate(CAR)
+    check('carousel-ring-turns',[x[1] for x in r1]!=[x[1] for x in r0] and not g1['cut'] and not g1['overlap'] and all(x[3]=='' for x in r1),r1)
+    for _ in range(len(r0)-1):p.locator('weather-station-premium .aie-next').click(timeout=8000);p.wait_for_timeout(250);p.evaluate(SETTLE)
+    check('carousel-ring-full-turn-original',p.evaluate(RING)==r0,p.evaluate(RING));p.close()
     for w in [1920,1440,1024]:
         p=page(b,w,900)
         g=p.evaluate("""()=>{const r=demoCard.shadowRoot,b=r.querySelector('.wsp-brand-lockup').getBoundingClientRect(),d=r.querySelector('.system-controls').getBoundingClientRect(),cw=r.querySelector('ha-card').clientWidth;return {cw,brandTop:b.top,ctrlTop:d.top}}""")
@@ -237,7 +245,7 @@ with sync_playwright() as pw:
     p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.6.5');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.6.6');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()

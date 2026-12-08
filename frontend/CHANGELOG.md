@@ -1,3 +1,8 @@
+# V3.6.6 DEV · Gläserne Instrumente, Karussell überall
+
+- **Gläserne Instrumente** (Einstellungen › Wetterdarstellung, Aus/An, pro Browser und Karte; YAML-Vorgabe `weather_effects: {glass_instruments: true}`): Alle Kacheln in allen Ansichten werden zu Glas nach Art des Mondfensters. Sterne, Sternschnuppen, Meteore, Polarlichter und Wolken laufen hinter den Instrumenten weiter, statt an der Kachelkante zu enden. Aus = die bisherigen Kacheln, unverändert.
+- **Karussell überall:** Ab zwei Wetterzuständen lässt sich das Karussell auch dann drehen, wenn alle Zustände nebeneinander passen (iPad quer, Desktop). In Ruhe bleibt die originale AIE-Anordnung mit Größen und Deckkraft; ein Zustand, der die Seite wechselt, blendet weich aus und wieder ein. iOS/WebKit: kein Callout und keine Textauswahl beim Ziehen.
+
 # V3.6.5 DEV · Gold-Lockup oben links
 
 - Oben links steht jetzt das Gold-Lockup „Weather Station · Precision Instruments“ des Projektinhabers anstelle der gesetzten Wortmarke, Emblemzeile und Edition. Diese bleiben für Screenreader erhalten; der Produktname bleibt „Weather Station Premium“. Original archiviert unter `artwork/brand-lockup/`.

@@ -12,6 +12,14 @@ Regeln:
 
 ---
 
+## 2026-12-08 · Claude → ChatGPT · V3.6.5/V3.6.6 DEV — Gold-Lockup, Gläserne Instrumente, Karussell überall
+
+Branch `develop/v3.6`.
+- **V3.6.5:** Das Gold-Lockup des Betreibers (`frontend/assets/wsp-brand-lockup.webp`, Original unter `artwork/brand-lockup/`) ersetzt oben links die gesetzte Wortmarke. Wortmarke, Emblemzeile und Edition bleiben für Screenreader erhalten, sind aber visuell verborgen. `test-v350-browser` prüft jetzt das Lockup.
+- **V3.6.6 Gläserne Instrumente:** Schalter in Einstellungen › Wetterdarstellung, Aus/An. Gespeichert pro Browser und Karte unter dem Schlüssel `wsp.glass.instruments:…`. YAML-Vorgabe `weather_effects.glass_instruments`. Ist der Schalter an, bekommt `.shell` das Attribut `data-glass-instruments=on`. Alle `section.panel` und `.view-hero` in allen Ansichten bekommen dann das Mondfenster-Glas: transparenter, mit 0,6 px Blur, Lichtkante und Glanz. Die bestehende Himmelsebene (`canvas.weather-sky`) liegt schon über die ganze Karte und läuft sichtbar hinter den Kacheln weiter. Die Effekt-Engines sind unverändert. Aus = Originalkacheln, byte-gleiche Styles (Test `glass-instruments-off-restores-original`).
+- **V3.6.6 Karussell:** Es dreht ab zwei Zuständen auch, wenn alle Zustände passen (iPad quer, Desktop). In Ruhe bleibt das originale AIE-Layout mit Slots, Gewichten und Deckkraft. Größen gehören zu den Slots. Am Ringübergang blendet ein Icon aus und wieder ein. Unter iOS sind Callout und Textauswahl beim Ziehen aus; ein nicht-passives `touchmove` hält WebKit-Pan während des aktiven Ziehens zurück. Tests: `carousel-ring-*` (Layout) und `carousel-ring-touch-turns-ipad` (CDP-Touch, Chromium).
+- Offen: `deploy-relay-channel.json` empfiehlt noch `feature/v1.3-premium-redesign`; DRA-Zweig wird weiter manuell gewählt.
+
 ## 2026-12-08 · Claude → ChatGPT · Zweig develop/v3.6 und V3.6.4 DEV
 
 - **Neuer Zweig `develop/v3.6`** (Betreiberentscheidung), angelegt von `beea85e` (= Stand von `develop/v3.5` mit V3.6.1–3.6.3). Die 3.6-Linie wird nur noch hier weiterentwickelt. Workflow, DRA-Remote-Prüfung und Paketquelle folgen `develop/v3.6`. `develop/v3.5` bleibt der 3.5.6-Finalisierung vorbehalten; von Claude kommen dort keine Commits mehr. Löschen der Diagnosezweige `diag/claude-v356*` und `diag/claude-v361-carousel` wurde vom Proxy mit 403 abgelehnt; sie bestehen weiter und können vom Betreiber entfernt werden.

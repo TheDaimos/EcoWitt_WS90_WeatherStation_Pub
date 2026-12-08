@@ -9,7 +9,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.5/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.6/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -162,6 +162,40 @@ with sync_playwright() as pw:
     # other presets keep their behaviour
     p=page(b,1440,900);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(500)
     check('one-pager-lunar-unchanged',not p.evaluate(GEO)['up']);p.close()
+    # --- V3.6.6 Gläserne Instrumente: glass tiles in every preset, menu switch, persistence, off = original tiles --------
+    PANELS="()=>[...demoCard.shadowRoot.querySelectorAll('section.panel,.view-hero')].filter(e=>e.offsetParent).map(e=>{const c=getComputedStyle(e);return [c.backgroundImage,c.backdropFilter||c.webkitBackdropFilter||'',c.boxShadow]})"
+    GI="()=>demoCard.shadowRoot.querySelector('.shell').dataset.glassInstruments"
+    p=page(b,1440,900);p.evaluate("()=>localStorage.clear()");p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.wait_for_timeout(1200);p.evaluate(CLOSE)
+    orig=p.evaluate(PANELS);check('glass-instruments-default-off',p.evaluate(GI)=='off' and orig and all('rgba(22, 32, 50' not in x[0] for x in orig),p.evaluate(GI))
+    p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-diag-gear]').click()");p.wait_for_timeout(500)
+    btn=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-glass-instruments]')].map(b=>[b.dataset.aieGlassInstruments,b.getAttribute('aria-pressed'),b.textContent])")
+    check('glass-instruments-menu-switch',btn==[['off','true','Aus'],['on','false','An']],btn)
+    p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-glass-instruments=on]').click()");p.wait_for_timeout(300)
+    check('glass-instruments-menu-pressed',p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-glass-instruments=on]').getAttribute('aria-pressed')")=='true')
+    p.evaluate(CLOSE);p.wait_for_timeout(300)
+    for preset in ['one_pager','master','compact','clean','climate','wind','rain','astronomy','ambient']:
+        p.evaluate(f"demoCard._setPreset('{preset}')");p.wait_for_timeout(450);g=p.evaluate(PANELS)
+        check(f'glass-instruments-tiles-{preset}',p.evaluate(GI)=='on' and g and all('rgba(22, 32, 50, 0.46)' in x[0] and 'blur' in x[1] for x in g),g[:2])
+    # the sky layer stays below the tiles and covers the whole card, so its effects run on behind them
+    sky=p.evaluate("()=>{const r=demoCard.shadowRoot,s=r.querySelector('canvas.weather-sky').getBoundingClientRect(),c=r.querySelector('.shell').getBoundingClientRect();return [Math.round(s.top-c.top),Math.round(s.height-c.height),getComputedStyle(r.querySelector('canvas.weather-sky')).zIndex]}")
+    check('glass-instruments-sky-spans-card',sky[0]==0 and sky[1]==0,sky)
+    p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(300);p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.wait_for_timeout(1200);p.evaluate(CLOSE)
+    check('glass-instruments-persist',p.evaluate(GI)=='on')
+    p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-diag-gear]').click()");p.wait_for_timeout(500);p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-glass-instruments=off]').click()");p.evaluate(CLOSE);p.wait_for_timeout(300)
+    check('glass-instruments-off-restores-original',p.evaluate(GI)=='off' and p.evaluate(PANELS)==orig,p.evaluate(PANELS)[:1])
+    p.close()
+    # --- V3.6.6 carousel ring by touch (iPad landscape, all states fit): a finger drag turns it (Chromium touch input) ---
+    if a.browser=='chromium':
+        ctx=b.new_context(viewport={'width':1194,'height':834},has_touch=True,is_mobile=False);p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)))
+        p.goto(f'http://127.0.0.1:{srv.server_port}/demo.html');p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.wait_for_timeout(1500);p.evaluate(CLOSE)
+        p.evaluate(MANY.replace("['cold','sunny_possible','fog_possible','frost','hoarfrost_possible','mist_possible','wet_unknown','precip_recent']","['cold','fog_possible']"));p.wait_for_timeout(900);p.evaluate(CLOSE);p.evaluate(SETTLE)
+        s0=p.evaluate(STATE);cdp=ctx.new_cdp_session(p)
+        cx,cy=p.evaluate("()=>{const b=demoCard.shadowRoot.querySelector('[data-aie-center] button.aie-primary').getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}")
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':cx,'y':cy}]})
+        for i in range(1,13):cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':cx-i*14,'y':cy+1}]});p.wait_for_timeout(16)
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});p.evaluate(SETTLE);s1=p.evaluate(STATE)
+        check('carousel-ring-touch-turns-ipad',s0['carousel']=='true' and s1['rot']!=s0['rot'] and s1['free']=='' and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),{'s0':s0,'s1':s1})
+        ctx.close()
     b.close()
 srv.shutdown()
 check('no-page-errors',not errors,errors[:3])

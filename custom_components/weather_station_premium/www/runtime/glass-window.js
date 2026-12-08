@@ -103,7 +103,29 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=maximized]{--fit-dial:118px}
 /* V3.6.5: the operator's gold brand lockup replaces the typeset wordmark, emblem line and edition (kept for screen readers). */
 .shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack>.wsp-brand-lockup-img{display:block;width:100%;max-width:214px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
-.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack:has(>.wsp-brand-lockup-img)>:is(.wsp-wordmark,.wsp-emblem-line,.wsp-edition){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}`;
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack:has(>.wsp-brand-lockup-img)>:is(.wsp-wordmark,.wsp-emblem-line,.wsp-edition){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}/* V3.6.6 Gläserne Instrumente (operator option, Wetterdarstellung): every instrument tile becomes the lunar window's
+   glass, more open, so the sky layer behind the tiles (stars, shooting stars, meteors, aurora, clouds) stays visible and
+   glides on behind the instruments instead of ending at the tile edge. Off = the original opaque tiles, unchanged. */
+.shell[data-glass-instruments=on] :is(section.panel,.view-hero,.detail-panel,.detail-card){
+ background:linear-gradient(116deg,transparent 16%,rgba(255,255,255,.06) 25%,rgba(255,255,255,.016) 33%,transparent 40%),
+  linear-gradient(116deg,transparent 53%,rgba(255,255,255,.028) 57%,transparent 62%),
+  radial-gradient(140% 50% at 50% 0%,rgba(255,255,255,.07),transparent 58%),
+  linear-gradient(0deg,rgba(186,208,255,.055),transparent 24%),
+  radial-gradient(120% 75% at 50% -12%,rgba(150,176,228,.11),transparent 62%),
+  linear-gradient(160deg,rgba(22,32,50,.46),rgba(8,13,25,.54) 52%,rgba(18,26,43,.5))!important;
+ -webkit-backdrop-filter:blur(.6px) saturate(1.3);backdrop-filter:blur(.6px) saturate(1.3);
+ border-color:rgba(214,228,255,.34)!important;
+ box-shadow:0 0 1px rgba(255,255,255,.55),0 0 10px rgba(172,198,255,.14),0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.06),inset 0 0 30px rgba(160,186,255,.07)!important}
+.shell[data-glass-instruments=on] :is(section.panel,.view-hero,.detail-panel,.detail-card)>.ambient-sky{opacity:.55}
+.shell[data-glass-instruments=on] section.panel .climate-status{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 55%),rgba(10,17,30,.42)!important}
+@media (prefers-reduced-transparency:reduce){.shell[data-glass-instruments=on] :is(section.panel,.view-hero,.detail-panel,.detail-card){-webkit-backdrop-filter:none;backdrop-filter:none}}
+`;
+/* V3.6.6: Gläserne Instrumente — stored per browser and card next to the weather display choice; YAML default
+   weather_effects.glass_instruments (off when absent). */
+function glassInstrumentsKey(card){return (card._weatherEngineKey?.()||'wsp.weather.engine:card').replace('wsp.weather.engine:','wsp.glass.instruments:');}
+export function glassInstrumentsOn(card){let v=null;try{v=localStorage.getItem(glassInstrumentsKey(card));}catch{}return v==='on'?true:v==='off'?false:card._config?.weather_effects?.glass_instruments===true;}
+export function syncGlassInstruments(card){const shell=card.shadowRoot?.querySelector('.shell');if(!shell)return;const v=glassInstrumentsOn(card)?'on':'off';if(shell.dataset.glassInstruments!==v)shell.dataset.glassInstruments=v;}
+export function setGlassInstruments(card,on){try{localStorage.setItem(glassInstrumentsKey(card),on?'on':'off');}catch{}syncGlassInstruments(card);card._coverageMask?.invalidate?.();}
 function lunarShiftKey(card){const c=card._yamlConfig||card._config||{};return 'wsp.lunar.shift:'+JSON.stringify([c.storage_key||c.title||'Wetterstation',card._preset||'']);}
 function lunarBounds(card,btn){
  const panel=btn.closest('.sky-panel');if(!panel)return null;
@@ -149,7 +171,7 @@ export function syncPanelHeads(card){
   const e=Math.max(22,Math.min(fit?30:80,w||56));sky.style.setProperty('--sky-emblem',e+'px');sky.style.setProperty('--sky-name',size);sky.style.setProperty('--sky-name-ls',ls);}
 }
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});
