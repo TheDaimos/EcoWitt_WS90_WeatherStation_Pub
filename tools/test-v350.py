@@ -95,10 +95,10 @@ def check():
     (O/'preservation.json').write_text(json.dumps({'baseline':BASE,'runtime_files':len(files),'existing_assets_unchanged':True,'engine_change':'source identity comparison only','added_author_project_hub_and_header_emblem_assets_only':True,'catalog_numeric_contract_unchanged_except_retired_solar_radiation':True,'paths':paths},indent=2)+'\n')
 check()
 results.append({'test':'runtime-and-preservation','passed':True})
-# Operator decision 08.12.2026: every DEV push is a fast delivery. The preservation gate, the Node tests and the
-# DRA checks always run; browser and HA suites run in Chromium only, and only those whose files changed since the
-# previous push. Full QA (Chromium + WebKit, every suite) runs on request: WSP_QA=full (workflow input or
-# "[full-qa]" in the commit message).
+# Operator decision 08.12.2026: every DEV push is a pure delivery (a few minutes): preservation gate, Node tests,
+# DRA checks and package build. The operator tests on the device. HA core tests run only when integration Python
+# changed; browser suites run only in full QA (Chromium + WebKit, every suite) on request: WSP_QA=full (workflow
+# input or "[full-qa]" in the commit message).
 FULL=os.environ.get('WSP_QA','full')!='quick'
 def changed():
     before=os.environ.get('WSP_BEFORE','')
@@ -122,8 +122,9 @@ with tempfile.TemporaryDirectory(prefix='wsp-ha317-') as tmp:
     for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.6.4'",1),("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1)]:
         assert s.count(before)==count,before;s=s.replace(before,after)
     p.write_text(s)
-    if FULL or touched('custom_components/weather_station_premium/','tests/integration/'):run('native-ha-core',[sys.executable,'-m','pytest','-q','tests/integration','--junitxml='+str(O/'ha-junit.xml')],t,{**os.environ,'PYTHONPATH':str(t)})
-for browser in (('chromium','webkit') if FULL else ('chromium',)):
+    ha_code=CHANGED is None or any((f.startswith(P) and f.endswith('.py') and not f.endswith(('build_info.py','const.py'))) or f.startswith('tests/integration/') for f in CHANGED)
+    if FULL or ha_code:run('native-ha-core',[sys.executable,'-m','pytest','-q','tests/integration','--junitxml='+str(O/'ha-junit.xml')],t,{**os.environ,'PYTHONPATH':str(t)})
+for browser in (('chromium','webkit') if FULL else ()):
     if FULL or touched('weather-effects','effects','astronomy','test-v350-effects'):run('weather-effects-'+browser,[sys.executable,'frontend/tests/test-v350-effects.py','--browser',browser,'--out',str(O/browser/'effects')])
     if FULL or touched('sensor-ui','weather-catalog','AIE-settings','about','terminology','test-v350-browser'):run('terminology-'+browser,[sys.executable,'tools/test-v350-browser.py','--browser',browser])
     if FULL or touched('weather-station-premium.js','station-controls','glass-window','lunar','astronomy','weather-astro','menu-elegance','premium-buttons','aie.js','test-v351-layout'):run('layout-v351-'+browser,[sys.executable,'tools/test-v351-layout.py','--browser',browser])
