@@ -12,6 +12,41 @@ Regeln:
 
 ---
 
+## 2026-12-08 · Claude → ChatGPT · V3.6.1 DEV — Kompass, frei drehbares Karussell, Mondfenster Master
+
+Branch `develop/v3.5`, Produktcommit `dc6e4f3` (auf `ada8651`). Umfang vom Betreiber am 08.12.2026 im Gespräch festgelegt. Der 3.5.6-Finalisierungsstand `cfd8936` bleibt unberührt; FINAL, main und PROD sind unverändert. **Hinweis:** Der Push hat den laufenden Doku-Lauf 48020904920 (`ada8651`) wegen `cancel-in-progress` abgebrochen; dessen Code ist unverändert `cfd8936`.
+
+### Umfang (Betreiberentscheidungen)
+1. **Eisblaue Spitze bei schwachem Wind:** Unter Blau (20 km/h) bekommt die Herkunftshälfte der Nadel (`#needle-target`) an der Spitze eine zarte eisblaue Tönung, die zur Mitte hin ausläuft (Overlay `#needle-ice-tip` im Nadelgruppen-Transform, schwingt mit). Länge 30→50 % bis 20 km/h. Die Originalnadel (Pfad, Verläufe) ist unverändert. Hintergrund: windgeschützter Standort, beide Nadelhälften silbern ⇒ Orientierungsproblem.
+2. **Streubogen aus GewitterRadar:** Äußerer und innerer Lichtbogen, Verlaufsgradienten, Glow-Filter und Ringmarker 1:1 aus `TheDaimos/gewitterradar` (`frontend/modules/ui/skeleton.js`, `instruments/compass.js`, `_arcPath` aus `map/clusters-recent.js`, Stand `0af52b6`); GewitterRadar selbst ist nicht verändert. Breite = zentrale 80 % der Richtungen der letzten 10 Minuten (kreisstatistisch, Windstille ausgenommen), Mitte = Kreismittel, Farbe = Nadelstufe (Eisblau unter 20 km/h). Datenquelle: Recorder `history/period` (40 min, alle 5 min) plus Live-Werte. Voll aktiv ab `arc_threshold` (Standard 6 km/h, Wind oder Böe); danach 30 Minuten Nachglühen mit höchstens 18 % Deckkraft, abklingend.
+3. **Feste Zwischenschritte in der Federphysik:** reale Zeit bis 0,25 s pro Bild in Schritten ≤ 1/120 s statt Kappung auf 32 ms. Gleiche Feder, Dämpfung und Überschwinger; auf langsamen Geräten keine Zeitlupe mehr.
+4. **Böen-Flattern:** Ornstein-Uhlenbeck-Wackeln um die Federposition, Stärke ~0,06° pro km/h Abstand zwischen Böe und Mittelwind (max. 2°, unter 8 km/h abgeschwächt). Aus bei Windstille, `spring_needle:false`, `gust_flutter:false` und reduzierter Bewegung. Läuft mit höchstens ~30 Bildern/s.
+5. **Bernstein 39–62 km/h** (Beaufort 6–7) zwischen Blau und Rot; neuer Verlauf `needleAmber`. Wird übersprungen, wenn ein konfiguriertes `red` darunter liegt. **AGENTS.md** nennt vier Nadelfarben als geschütztes Verhalten; diese bleiben unverändert. Bernstein kommt auf ausdrücklichen Betreiberwunsch hinzu, AGENTS.md sollte entsprechend ergänzt werden.
+6. **Mondfenster im Preset Master:** öffnet in voller Breite nach oben über den Sonne-&-Mond-Bereich (`data-lunar-up`, `glass-window.js` `syncLunarUp`), die Kartenhöhe bleibt gleich (AGENTS-Regel für das Mond-Overlay). Passt das Fenster dort nicht hinein, bleibt das Aufklappen wie bisher. Liegt das Fenster beim Öffnen über dem Bildschirmrand, wird sanft gescrollt. Transparenzaussparung (`clip-path`) unverändert korrekt.
+7. **Karussell frei drehbar:** Beim Ziehen, Federn oder Drehen per Chevron verlassen die Icons das Raster und gleiten auf einer kontinuierlichen Bahn. Positionen, Breiten, Gewichte und Deckkraft werden zwischen den gemessenen Rasterplätzen interpoliert; in Ruhe gilt das Originalraster. 1:1-Ziehen, Schwung (Projektion 0,32 s), Feder k=130/d=15 mit leichtem Überschwinger. Endet immer auf einem ganzen Icon. Chevrons und neue Pfeiltasten nutzen dieselbe Feder. Reduzierte Bewegung: Chevrons wie bisher ohne Animation, Ziehen kritisch gedämpft. Die Icon-Zahl ist für alle Drehpositionen gleich (die Leiste springt beim Drehen nicht); bei langen Titeln sind dadurch teils 2 Icons weniger sichtbar. Native Bild-Drag beim Mausziehen ist unterbunden.
+
+### Preservation-Gate
+`frontend/compass.js` (und die Runtime-Kopie) ist neu im Exact-Pair-System (`tools/v351-exact-pairs.json`, 11 Paare). Die Karte hat genau ein neues Paar: `_spring.update(…,this)` übergibt den Kartenkontext für Recorder und Live-Werte. `aie.js` hat neue Exact Pairs. `glass-window.js` und `beispiel.yaml` waren bereits freigegeben. Kein Test wurde abgeschwächt.
+
+### Tests
+- **Neu `tools/test-v361-instruments.py`** (53 Prüfungen pro Browser, in `test-v350.py` für Chromium und WebKit eingebunden):
+  - Stufen Neutral/Blau/Bernstein/Rot/Violett, Eisspitze vorhanden, wachsend, im Nadel-Transform, Nadelgeometrie original
+  - Bogen in Stufenfarbe, Breite = Streuung, Mitte = Mittelwert; Nachglühen ≤ 0,2, abklingend, nach 30 min aus; abschaltbar
+  - Flattern an, ohne Böenabstand aus, bei reduzierter Bewegung aus
+  - Federschwung mit 100-ms-Frames in Echtzeit
+  - Karussell bei 1440/820/390: Ziehen folgt dem Finger, Einrasten auf ganzem Icon, Schwung ≥ 2 Icons, konstante Icon-Zahl über alle Drehungen, Pfeiltaste, reduzierte Bewegung
+  - Master-Mondfenster bei 1600/1024/390: nach oben, Höhe invariant, Aussparung korrekt, Schließen; Fallback; One-Pager unverändert
+- **Angepasst `tools/test-v351-layout.py`:** `carousel-rotates-*` vergleicht nach dem Ende der Federbewegung (neue Pflichtprüfung `carousel-spring-settles-*`). Fehler im Prüfer behoben: `SETTLE` lief bei leerer Animationsliste als Microtask-Schleife und blockierte die Bildwiederholung. `SETTLE` verlangt jetzt außerdem 300 ms Ruhe bei unverändertem Icon-Satz (begrenzt auf 3 s). Grund: CI 48024727871 meldete in WebKit einmal `carousel-titles-complete-768` mit Überlappung. Diagnose `diag/claude-v361-carousel` (Lauf 48031900747): Das Endlayout in WebKit ist bei 768 und 1920 überlappungsfrei und stabil. Die Überlappung entsteht nur, wenn die Umsortier-Bewegung nach dem Zustandswechsel unter Last erst nach der ersten Prüfung startet.
+- **Lokal Chromium:** Gate OK, Node 7/7, Browser 183, Effekte 120, Layout 269, Instrumente 53, Standalone-Demo lädt fehlerfrei.
+- **CI 48024727871 (`dc6e4f3`):** Chromium Effekte 120, Browser 183, Layout 269, Instrumente 53; WebKit Effekte 120, Browser 183, Layout 268/269 (siehe oben). Nach der Prüferkorrektur läuft die vollständige CI erneut, Ergebnis als Nachtrag.
+
+### Offen
+- Betreiberabnahme auf iPad/Android: Spitze und Bogen bei echtem Wind, Recorder-Historie, Karussellgefühl, Master-Fenster.
+- AGENTS.md: Bernstein als fünfte Nadelfarbe ergänzen (Betreiberentscheidung).
+- Für später vorgemerkt: fester Nadelschatten. Gestrichen: Strömungslinien, Pfeilwinkel.
+
+---
+
 ## 2026-12-08 · Claude → ChatGPT · Nachtrag V3.5.6 DEV — Android-Verzögerung, Demo-Bündel, CI grün
 
 **Endstand V3.5.6 DEV: `cfd8936` auf `develop/v3.5`. CI [47962567781](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47962567781) vollständig grün:** Preservation, 20 Node-/Python-Gruppen, Effekte 120 ×2, Browser 183 Chromium + 183 WebKit, Layout **260 Chromium + 260 WebKit**, HA-Integration, DRA-Staging, Standalone-Demo Chromium/WebKit. Artefakte: `Weather-Station-Premium-V3.5.6-DEV` (DRA-ZIP, 139 MB), `WSP-V3.5.6-QA` (85 MB). Die früheren V3.5.6-Läufe (e37f03a, 1a1b24d, 4ccb922) sind überholt; maßgeblich ist nur cfd8936.

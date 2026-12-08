@@ -97,7 +97,11 @@ with sync_playwright() as pw:
       navShown:nav.filter(n=>!n.hidden&&n.offsetParent).length,navInCard:nav.filter(n=>!n.hidden).every(n=>{const r=n.getBoundingClientRect(),c=demoCard.shadowRoot.querySelector('ha-card').getBoundingClientRect();return r.left>=c.left-1&&r.right<=c.right+1}),
       overlap:vis.some((b,i)=>vis.some((o,j)=>j>i&&(()=>{const x=b.getBoundingClientRect(),y=o.getBoundingClientRect();return x.left<y.right-1&&y.left<x.right-1})()))}}"""
     SETTLE="""()=>new Promise(res=>{const t0=performance.now(),el=demoCard.shadowRoot.querySelector('[data-aie-center]'),run=()=>[...el.querySelectorAll(':scope>button[data-aie-open]')].flatMap(b=>b.getAnimations()).filter(a=>a.playState==='running'||a.playState==='pending');
-     const step=()=>{const a=run(),free=el.dataset.free==='true';if((!a.length&&!free)||performance.now()-t0>3000)return res({ms:Math.round(performance.now()-t0),left:a.length+(free?1:0)});(a.length?Promise.race([Promise.all(a.map(x=>x.finished.catch(()=>0))),new Promise(r=>setTimeout(r,200))]):new Promise(r=>setTimeout(r,50))).then(step)};step()})"""
+     // V3.6.1: settled = no running motion of the carousel itself for 300 ms with an unchanged icon set (under WebKit load the
+     // state change can render, and start its reorder motion, only after the first check).
+     let quiet=null,html=el._aieHTML;
+     const step=()=>{const a=run(),free=el.dataset.free==='true',now=performance.now();if(a.length||free||el._aieHTML!==html){quiet=null;html=el._aieHTML;}else if(quiet===null)quiet=now;
+      if((quiet!==null&&now-quiet>=300)||now-t0>3000)return res({ms:Math.round(now-t0),left:a.length+(free?1:0)});(a.length?Promise.race([Promise.all(a.map(x=>x.finished.catch(()=>0))),new Promise(r=>setTimeout(r,200))]):new Promise(r=>setTimeout(r,50))).then(step)};step()})"""
     for w in [1920,1440,1194,1024,834,768,600,390,360]:
         p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
         # V3.5.6: the state change reorders the icons with the original FLIP motion (240 ms, translate). Under WebKit load it can
