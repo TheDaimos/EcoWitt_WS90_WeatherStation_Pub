@@ -139,12 +139,15 @@ with sync_playwright() as pw:
     ZONE="""()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass'),c=cv.style.clipPath||cv.style.webkitClipPath||'',m=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||'');
      if(m.includes('fill%3D%22black%22'))return true;if(!/^path\\(evenodd/.test(c))return false;const n=(c.match(/-?\\d+(\\.\\d+)?/g)||[]).map(Number),me=r.querySelector('.moon-cycle'),mc=me.getBoundingClientRect(),
      t=getComputedStyle(me).transform,ty=t&&t!=='none'?new DOMMatrixReadOnly(t).m42:0,o=cv.getBoundingClientRect(),x=Math.round(mc.left-o.left)-3,y=Math.round(Math.min(mc.top,mc.top-ty)-o.top)-3;return n.length>=7&&n[5]>=x&&n[5]<=x+60&&Math.abs(n[6]-y)<=1}"""
+    STABLE="""()=>Promise.all([...demoCard.shadowRoot.querySelectorAll('img')].map(i=>i.decode().catch(()=>0))).then(()=>new Promise(res=>{const c=demoCard.shadowRoot.querySelector('ha-card'),t0=performance.now();let h=c.getBoundingClientRect().height,since=t0;
+     (function f(){const now=performance.now(),x=c.getBoundingClientRect().height;if(x!==h){h=x;since=now;}if(now-since>=500||now-t0>5000)return res(Math.round(now-t0));setTimeout(f,50)})()}))"""
     GEO="""()=>{const r=demoCard.shadowRoot,R=e=>{const b=e.getBoundingClientRect();return {t:Math.round(b.top),b:Math.round(b.bottom),l:Math.round(b.left),r:Math.round(b.right)}};
      return {card:R(r.querySelector('ha-card')),sky:R(r.querySelector('.sky-panel')),cyc:R(r.querySelector('.moon-cycle')),tog:R(r.querySelector('.sky-panel [data-lunar-toggle]')),up:r.querySelector('.lunar-dock').hasAttribute('data-lunar-up'),open:r.querySelector('.lunar-dock').dataset.open}}"""
     for w in (1600,1024,390):
         p=page(b,w,900);p.evaluate("()=>{localStorage.setItem('wsp.lunar.glass','off')}");p.evaluate("demoCard._setPreset('master')");p.wait_for_timeout(600)
         if p.evaluate("demoCard.shadowRoot.querySelector('.lunar-dock').dataset.open")=='true':p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').click()");p.wait_for_timeout(500)
-        g0=p.evaluate(GEO);p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').click()");p.wait_for_timeout(600);g1=p.evaluate(GEO)
+        # measure on a settled card: every image decoded and the card height unchanged for 500 ms (WebKit CI loads late)
+        p.evaluate(STABLE);g0=p.evaluate(GEO);p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').click()");p.wait_for_timeout(600);g1=p.evaluate(GEO)
         check(f'master-lunar-opens-upwards-{w}',g1['up'] and g1['open']=='true' and g1['cyc']['b']<=g1['tog']['t'] and g1['cyc']['t']>=g1['sky']['t'],g1)
         check(f'master-lunar-height-invariant-{w}',g1['card']['b']-g1['card']['t']==g0['card']['b']-g0['card']['t'] and g1['tog']==g0['tog'],[g0,g1])
         check(f'master-lunar-clear-zone-{w}',p.evaluate(ZONE))
