@@ -20,7 +20,7 @@ paths=subprocess.check_output(['git','ls-tree','-r','--name-only',commit,P],cwd=
 entries={p:canonical_bytes(R/p) for p in paths}
 managed={p:rec(b) for p,b in entries.items()}
 remote=json.loads((Q/'dra-remote.json').read_text());assert remote['source_commit']==commit and remote['payload']==managed
-source={'source_commit':commit,'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'develop/v3.5','version':'3.6.3 DEV','requires_pkg':False,'personal_configuration_included':False,'real_device_acceptance':'open','dra_mode':'repository_contents'}
+source={'source_commit':commit,'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'develop/v3.6','version':'3.6.3 DEV','requires_pkg':False,'personal_configuration_included':False,'real_device_acceptance':'open','dra_mode':'repository_contents'}
 report='V3.6.3 DEV – ausgeführte QA ('+('vollständig' if mode=='full' else 'Schnellbereitstellung: Gate, Node, DRA und nur betroffene Chromium-Suiten')+')\n\nCommit: '+commit+'\n\n'+'\n'.join('- PASS '+r['test'] for r in result['tests'])+'\n\nReal HA device/VM109, iPad and phone acceptance remain open. No live installation or FINAL release.\n'
 (O/'TESTS.md').write_text(report)
 entries.update({'beispiel.yaml':canonical_bytes(R/'frontend/beispiel.yaml'),'deploy-relay.json':canonical_bytes(R/'deploy-relay.json'),'deploy-relay-channel.json':canonical_bytes(R/'deploy-relay-channel.json'),'INSTALLATION.md':canonical_bytes(R/'docs/V3.5.0-INSTALLATION.md'),'SOURCE.json':(json.dumps(source,indent=2)+'\n').encode(),'VALIDATION.json':(json.dumps(result,indent=2)+'\n').encode(),'TESTS.md':report.encode()})

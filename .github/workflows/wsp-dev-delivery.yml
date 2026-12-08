@@ -1,7 +1,7 @@
 name: WSP V3.6.3 DEV delivery
 on:
   push:
-    branches: [develop/v3.5]
+    branches: [develop/v3.6]
     paths-ignore:
       - 'docs/**'
   workflow_dispatch:
@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: github.ref == 'refs/heads/develop/v3.5'
+    if: github.ref == 'refs/heads/develop/v3.6'
     runs-on: ubuntu-latest
     # V3.5.6: full Chromium+WebKit QA plus HA, DRA and demo needs ~45 min alone; runner setup varied 1–19 min.
     timeout-minutes: 90
@@ -47,7 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
-          last=$(gh run list -R "$GITHUB_REPOSITORY" -w wsp-dev-delivery.yml -b develop/v3.5 -s success -L 1 --json headSha -q '.[0].headSha' 2>/dev/null || true)
+          last=$(gh run list -R "$GITHUB_REPOSITORY" -w wsp-dev-delivery.yml -b develop/v3.6 -s success -L 1 --json headSha -q '.[0].headSha' 2>/dev/null || true)
           if [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null; then base="$last"; else base="$PUSH_BEFORE"; fi
           echo "WSP_BEFORE=$base" >> "$GITHUB_ENV"; echo "changes since $base"
       - name: Fetch pinned original DRA

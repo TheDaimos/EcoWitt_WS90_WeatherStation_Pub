@@ -8,7 +8,7 @@ spec=importlib.util.spec_from_file_location('consumer',R/'tools/test-v350-dra.py
 
 async def main():
     remote=consumer.load('remote_source');catalog=consumer.load('project_catalog');client_mod=consumer.load('v1_engine.github_client');markers=consumer.load('v1_engine.version_markers')
-    repo='TheDaimos/EcoWitt_WS90_WeatherStation_Pub';branch='develop/v3.5';project=catalog.proposal(repo,'Weather Station Premium',origin='manual')
+    repo='TheDaimos/EcoWitt_WS90_WeatherStation_Pub';branch='develop/v3.6';project=catalog.proposal(repo,'Weather Station Premium',origin='manual')
     token=os.environ.get('GITHUB_TOKEN') or subprocess.check_output(['gh','auth','token'],text=True).strip()
     local=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
     async with aiohttp.ClientSession() as session:
