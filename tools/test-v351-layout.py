@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.5.6/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.1/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -97,7 +97,7 @@ with sync_playwright() as pw:
       navShown:nav.filter(n=>!n.hidden&&n.offsetParent).length,navInCard:nav.filter(n=>!n.hidden).every(n=>{const r=n.getBoundingClientRect(),c=demoCard.shadowRoot.querySelector('ha-card').getBoundingClientRect();return r.left>=c.left-1&&r.right<=c.right+1}),
       overlap:vis.some((b,i)=>vis.some((o,j)=>j>i&&(()=>{const x=b.getBoundingClientRect(),y=o.getBoundingClientRect();return x.left<y.right-1&&y.left<x.right-1})()))}}"""
     SETTLE="""()=>new Promise(res=>{const t0=performance.now(),el=demoCard.shadowRoot.querySelector('[data-aie-center]'),run=()=>[...el.querySelectorAll(':scope>button[data-aie-open]')].flatMap(b=>b.getAnimations()).filter(a=>a.playState==='running'||a.playState==='pending');
-     const step=()=>{const a=run();if(!a.length||performance.now()-t0>3000)return res({ms:Math.round(performance.now()-t0),left:a.length});Promise.race([Promise.all(a.map(x=>x.finished.catch(()=>0))),new Promise(r=>setTimeout(r,200))]).then(step)};step()})"""
+     const step=()=>{const a=run(),free=el.dataset.free==='true';if((!a.length&&!free)||performance.now()-t0>3000)return res({ms:Math.round(performance.now()-t0),left:a.length+(free?1:0)});(a.length?Promise.race([Promise.all(a.map(x=>x.finished.catch(()=>0))),new Promise(r=>setTimeout(r,200))]):new Promise(r=>setTimeout(r,50))).then(step)};step()})"""
     for w in [1920,1440,1194,1024,834,768,600,390,360]:
         p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
         # V3.5.6: the state change reorders the icons with the original FLIP motion (240 ms, translate). Under WebKit load it can
@@ -108,7 +108,9 @@ with sync_playwright() as pw:
         check(f'carousel-active-{w}',g['carousel']=='true' and g['navShown']==2 and g['navInCard'],g)
         check(f'carousel-titles-complete-{w}',not g['cut'] and g['lines']==0 and not g['overlap'],g)
         before=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
-        p.evaluate(CLOSE);p.locator('weather-station-premium .aie-next').click(timeout=8000);p.wait_for_timeout(250);g2=p.evaluate(CAR)
+        p.evaluate(CLOSE);p.locator('weather-station-premium .aie-next').click(timeout=8000);p.wait_for_timeout(250)
+        # V3.6.1: the chevron turns the carousel through a spring (with a slight overshoot); compare the settled grid.
+        settle=p.evaluate(SETTLE);check(f'carousel-spring-settles-{w}',settle['left']==0 and settle['ms']<3000,settle);g2=p.evaluate(CAR)
         after=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
         check(f'carousel-rotates-{w}',before!=after and not g2['cut'] and g2['lines']==0 and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),g2)
         if w in (1440,390):p.screenshot(path=str(out/f'carousel-{w}.png'),clip={'x':0,'y':0,'width':w,'height':260})
@@ -231,7 +233,7 @@ with sync_playwright() as pw:
     p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.5.6');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.6.1');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()

@@ -1,3 +1,14 @@
+# V3.6.1 DEV · Kompass, frei drehbares Karussell, Mondfenster im Master nach oben
+
+- Kompass, schwacher Wind: Unter 20 km/h färbt sich die Nadelspitze zur Herkunftsrichtung zart eisblau; die Tönung beginnt an der Spitze, läuft zur Mitte hin aus und wird mit dem Wind etwas länger. Die Originalnadel bleibt unverändert.
+- Kompass, Streubogen: Lichtbogen und Ringmarkierung aus GewitterRadar zeigen die Richtungsschwankung der letzten 10 Minuten (Recorder-Historie plus Live-Werte) in der Nadelfarbe. Nach der letzten Böe glüht der Bogen 30 Minuten zart nach und blendet dann aus.
+- Kompass, Bernstein: neue Farbstufe für 39–62 km/h (Beaufort 6–7) zwischen Blau und Rot; Blau, Rot und Violett bleiben an ihren Grenzen.
+- Kompass, Böen-Flattern: Zwischen zwei Messwerten zittert die Nadel dezent mit dem Abstand zwischen Böe und Mittelwind; aus bei Windstille und bei reduzierter Bewegung.
+- Kompass, Federphysik: feste Zwischenschritte; die Nadel schwingt auch auf schwachen oder ausgelasteten Geräten in Echtzeit statt in Zeitlupe.
+- Wetter-Karussell: frei drehbar statt Slot-Sprüngen; folgt beim Ziehen dem Finger, läuft mit Schwung aus und rastet per Feder mit leichtem Nachschwingen immer auf einem Icon in der Mitte ein; Chevrons und Pfeiltasten drehen über dieselbe Feder. Alle Drehpositionen zeigen gleich viele Icons, damit die Leiste beim Drehen nicht springt. Reduzierte Bewegung: ruhiges Einrasten ohne Nachschwingen.
+- Mondfenster im Preset Master: öffnet in voller Breite nach oben über den Sonne-&-Mond-Bereich, die Kartenhöhe bleibt gleich. Passt es dort nicht hinein, bleibt das bisherige Aufklappen.
+- Neue optionale YAML-Optionen unter `compass:` (dokumentiert in `beispiel.yaml`): `light_wind_tip`, `gust_flutter`, `spread_arc`, `arc_threshold`, `color_thresholds.amber`.
+
 # V3.5.6 DEV · Mondfenster-Maske synchron, Layoutprüfung zeitstabil
 
 - Mondfenster mit Transparenz aus: Die wetterfreie Aussparung folgt dem Öffnen/Schließen jetzt synchron im selben Ablauf (vorher Zeitgeber, unter WebKit-Last erst nach ~300 ms). Auch in „Vollflächig“ wird die Aussparung beim Wiedereinschalten der Transparenz sofort entfernt (vorher blieb sie stehen), und sie erscheint beim Öffnen sofort statt erst nach dem Einblenden.

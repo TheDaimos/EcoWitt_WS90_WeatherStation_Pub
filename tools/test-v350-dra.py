@@ -28,9 +28,9 @@ async def main():
     tree=[{'path':p,'type':'blob','mode':'100644','size':len(b),'sha':preflight.git_blob_sha(b)} for p,b in blobs.items()]
     selected=preflight.inspect_tree(light,tree);assert len(selected)==len(blobs)
     marker=versions.extract_version_markers('integration','build_info.py',blobs[prefix+'build_info.py'])
-    assert max(marker,key=lambda m:m.rank).value=='3.5.6'
+    assert max(marker,key=lambda m:m.rank).value=='3.6.1'
     # Current product, one temporary unpublished predecessor, no fake release/job.
-    out=ROOT/'deliveries/V3.5.6/qa';out.mkdir(parents=True,exist_ok=True)
+    out=ROOT/'deliveries/V3.6.1/qa';out.mkdir(parents=True,exist_ok=True)
     # Keep Windows test paths short; production target is Linux /config.
     with tempfile.TemporaryDirectory(prefix='wsp3-') as folder:
         target=Path(folder).resolve();assert target.is_relative_to(Path(tempfile.gettempdir()).resolve())
@@ -63,7 +63,7 @@ async def main():
         assert (component/'brand/icon.png').exists()
         assert (target/'packages/personal.yaml').read_bytes()==b'private fixture untouched'
         assert (other/'keep.txt').read_bytes()==b'other-product'
-    report={'dra_commit':'acd3bab4d87411cbdec6f1e76ea4f132ea98465e','project_id':manifest.project_id,'domain':'weather_station_premium','mode':'repository_contents','managed_files':len(blobs),'catalog_proposal':'passed','manifest_and_tree':'passed','version_discovery':'3.5.6','staging_install_backup_restore':'real frozen V3.0.17 payload to V3.5.0 and back; isolated directory with local byte transport','previous_source_commit':'cf52186bf2ba8b680f61ad6e73d737830a734e45','other_products_and_personal_pkg':'unchanged','real_HA_installation':'not performed'}
+    report={'dra_commit':'acd3bab4d87411cbdec6f1e76ea4f132ea98465e','project_id':manifest.project_id,'domain':'weather_station_premium','mode':'repository_contents','managed_files':len(blobs),'catalog_proposal':'passed','manifest_and_tree':'passed','version_discovery':'3.6.1','staging_install_backup_restore':'real frozen V3.0.17 payload to V3.5.0 and back; isolated directory with local byte transport','previous_source_commit':'cf52186bf2ba8b680f61ad6e73d737830a734e45','other_products_and_personal_pkg':'unchanged','real_HA_installation':'not performed'}
     (out/'dra-consumer.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 
 if __name__=='__main__':asyncio.run(main())

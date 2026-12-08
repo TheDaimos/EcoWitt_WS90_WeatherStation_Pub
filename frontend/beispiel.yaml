@@ -1,3 +1,4 @@
+# V3.6.1 DEV · neue optionale Kompass-Optionen: light_wind_tip, gust_flutter, spread_arc, arc_threshold und color_thresholds.amber (Standardwerte siehe Abschnitt KOMPASS).
 # V3.5.6 DEV · keine neue YAML-Option; Fehlerbehebung Mondfenster-Transparenz und Prüfungen.
 # V3.5.4 DEV · Standard der Wetterdarstellung ohne YAML-Angabe: weather_effects.engine: auto (vorher living); eine gespeicherte Auswahl bleibt erhalten.
 # V3.5.3 DEV · keine neue YAML-Option. Himmels-Effekte (Zufallsmodus, Hinweis-Symbol) werden im Menü „Himmels-Effekte“ pro Gerät eingestellt.
@@ -183,11 +184,21 @@ compass:
   # wind_gust = Farbe anhand Böen.
   color_source: wind_speed
   # Grenzwerte in km/h, unabhängig von wind_unit; aufsteigend einstellen.
-  # Unter blue = Silber/Grau; ab blue = Blau; ab red = Rot; ab purple = Violett.
+  # Unter blue = Silber/Grau; ab blue = Blau; ab amber = Bernstein; ab red = Rot; ab purple = Violett.
   color_thresholds:
     blue: 20
+    amber: 39
     red: 62
     purple: 118
+  # true = unter blue färbt sich die Nadelspitze zur Herkunftsrichtung zart eisblau (Standard).
+  light_wind_tip: true
+  # true = Nadel flattert zwischen zwei Messwerten dezent mit den Böen (Standard); aus bei reduzierter Bewegung.
+  gust_flutter: true
+  # true = Lichtbogen am Ring zeigt die Richtungsschwankung der letzten 10 Minuten (Standard),
+  # nach der letzten Böe 30 Minuten zartes Nachglühen.
+  spread_arc: true
+  # Wind oder Böe in km/h, ab der der Bogen voll leuchtet und das Nachglühen startet.
+  arc_threshold: 6
 
 # =====================================================================
 # WEATHER EFFECTS – Optische Simulationen auf Instrumentenglas

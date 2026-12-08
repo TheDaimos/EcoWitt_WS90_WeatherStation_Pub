@@ -69,7 +69,14 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .sky-panel .lunar-toggle[data-lunar-toggle] img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 .overview:not([data-preset=one_pager]) .sky-panel .lunar-dock>.lunar-toggle[data-lunar-toggle]{width:auto;margin-inline:auto;padding-inline:14px}
 .sky-panel .lunar-toggle[data-lunar-toggle].lunar-dragging{cursor:grabbing;filter:drop-shadow(0 0 8px #edc66dcc) brightness(1.12)}
-@media(prefers-reduced-motion:no-preference){.sky-panel .lunar-toggle[data-lunar-toggle]:not(.lunar-dragging){transition:translate .18s ease}}`;
+@media(prefers-reduced-motion:no-preference){.sky-panel .lunar-toggle[data-lunar-toggle]:not(.lunar-dragging){transition:translate .18s ease}}
+/* V3.6.1: Master preset — the full-width lunar window opens upwards over the sky area like in the One-Pager, so the
+   card keeps its height. Applied only when the window fits inside the sky panel (data-lunar-up, set by syncLunarUp);
+   otherwise the original in-flow layout stays. */
+.overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up]{position:relative;z-index:8}
+.overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up]>.moon-cycle{display:block;position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:1;margin:0;transform:translateY(12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s}
+.overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up][data-open=true]>.moon-cycle{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .24s ease,transform .24s ease}
+@media(prefers-reduced-motion:reduce){.overview[data-preset=master] .sky-panel .lunar-dock[data-lunar-up]>.moon-cycle{transition:none}}`;
 function lunarShiftKey(card){const c=card._yamlConfig||card._config||{};return 'wsp.lunar.shift:'+JSON.stringify([c.storage_key||c.title||'Wetterstation',card._preset||'']);}
 function lunarBounds(card,btn){
  const panel=btn.closest('.sky-panel');if(!panel)return null;
@@ -91,8 +98,19 @@ function lunarSnap(card,btn,b,shift){
  return shift;
 }
 function setLunarShift(btn,shift){const v=Math.round(shift)+'px';if(btn.style.getPropertyValue('--lunar-shift')!==v)btn.style.setProperty('--lunar-shift',v);}
+/* V3.6.1: decide per layout whether the Master window can open upwards inside the sky panel. */
+export function syncLunarUp(card){
+ const root=card.shadowRoot,ov=root?.querySelector('.overview'),dock=root?.querySelector('.sky-panel .lunar-dock'),sky=dock?.closest('.sky-panel'),cyc=dock?.querySelector('.moon-cycle');
+ if(!dock||!cyc)return;
+ if(ov?.dataset.preset!=='master'){if(dock.hasAttribute('data-lunar-up'))dock.removeAttribute('data-lunar-up');return;}
+ const was=dock.hasAttribute('data-lunar-up');if(!was)dock.setAttribute('data-lunar-up','');
+ const room=dock.getBoundingClientRect().top-sky.getBoundingClientRect().top-10,need=cyc.offsetHeight;
+ const fits=need>0&&need<=room;if(!fits)dock.removeAttribute('data-lunar-up');
+ if(was!==fits)card._coverageMask?.invalidate?.();
+}
 export function bindLunarDrag(card){
  const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');if(!btn)return;
+ syncLunarUp(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});
   root.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
@@ -107,7 +125,12 @@ export function bindLunarDrag(card){
   root.addEventListener('contextmenu',e=>{if(e.target.closest?.('[data-lunar-toggle]'))e.preventDefault();});
   // Re-apply the stored position when the sun/moon area is laid out or resized.
   if(typeof ResizeObserver==='function'){let w=0;root._lunarObserver=new ResizeObserver(()=>{const panel=root.querySelector('.sky-panel'),now=Math.round(panel?.getBoundingClientRect().width||0);if(now!==w){w=now;bindLunarDrag(card);}});const panel=root.querySelector('.sky-panel');if(panel)root._lunarObserver.observe(panel);}
+  // V3.6.1: follow preset changes, and keep an upward-opening Master window fully in view when it opens.
+  const ov=root.querySelector('.overview');if(ov&&typeof MutationObserver==='function'){root._lunarPresetObserver=new MutationObserver(()=>syncLunarUp(card));root._lunarPresetObserver.observe(ov,{attributes:true,attributeFilter:['data-preset']});}
+  root.addEventListener('click',e=>{if(!e.target.closest?.('[data-lunar-toggle]'))return;setTimeout(()=>{const dock=root.querySelector('.sky-panel .lunar-dock[data-lunar-up][data-open=true]'),cyc=dock?.querySelector('.moon-cycle');if(!cyc)return;const top=cyc.getBoundingClientRect().top-(parseFloat(cyc.style.translate)||0);if(top<0)try{cyc.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}catch{}},0);});
  }
+ // V3.6.1: a re-rendered sun/moon area gets observed again (preset changes rebuild it).
+ const skyNow=root.querySelector('.sky-panel');if(root._lunarObserver&&skyNow&&root._lunarObserved!==skyNow){root._lunarObserver.disconnect();root._lunarObserver.observe(skyNow);root._lunarObserved=skyNow;}
  if(btn.classList.contains('lunar-dragging')||btn.hidden)return;
  let fraction=0;try{fraction=Number(localStorage.getItem(lunarShiftKey(card)))||0;}catch{}
  if(!fraction){if(btn.style.getPropertyValue('--lunar-shift'))btn.style.removeProperty('--lunar-shift');return;}

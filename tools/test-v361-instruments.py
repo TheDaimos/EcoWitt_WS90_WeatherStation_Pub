@@ -1,0 +1,163 @@
+"""V3.6.1 DEV instrument regression (Claude): compass (ice-blue light-wind tip, amber stage, GewitterRadar
+spread arc with afterglow, gust flutter, real-time spring on slow frames), freely turning weather carousel with
+spring and momentum, and the upward-opening lunar window in the Master preset. Real HA/iPad acceptance stays
+with the operator."""
+import argparse,functools,http.server,json,sys,threading
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];F=R/'frontend'
+sys.path.insert(0,str(F/'tests'))
+from playwright.sync_api import sync_playwright
+from browser_support import launch
+ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
+out=R/'deliveries/V3.6.1/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*x):pass
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+results={};errors=[]
+def check(name,ok,info=None):
+    results[name]=bool(ok)
+    if not ok:print('FAIL',name,json.dumps(info,ensure_ascii=False)[:600],flush=True)
+def page(b,w,h,reduced=False):
+    p=b.new_page(viewport={'width':w,'height':h},reduced_motion='reduce' if reduced else 'no-preference');p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(f'http://127.0.0.1:{srv.server_port}/demo.html');p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000)
+    p.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')")
+    p.evaluate(CLOSE);return p
+CLOSE="()=>{for(const m of demoCard.shadowRoot.querySelectorAll('dialog.menu[open]'))m.querySelector('[data-close-menu]')?.click();}"
+# Wind in km/h, written in each entity's own unit (the demo reports m/s); every call is a fresh recorder sample.
+WIND="""([d,s,g,dt=0])=>{const h=demoCard._rawHass,c=demoCard._config.entities,F={'m/s':3.6,'km/h':1,mph:1.609344,kn:1.852,kt:1.852,knots:1.852,'ft/s':1.09728};
+ const t=new Date(Date.now()+dt).toISOString(),put=(k,v)=>{const st=h.states[c[k]],f=k==='wind_direction'?1:F[String(st.attributes?.unit_of_measurement||'').toLowerCase()]||1;st.state=String(k==='wind_direction'?v:v/f);st.last_updated=t;st.last_changed=t;};
+ put('wind_direction',d);put('wind_speed',s);put('wind_gust',g);demoCard.hass={...h,states:{...h.states}};}"""
+COMP="""()=>{const v=demoCard.shadowRoot.querySelector('#compass'),q=id=>v.querySelector('#'+id),main=q('outer-bearing-arc-group').querySelectorAll('path')[1];
+ return {stage:v.dataset.stage,arc:v.dataset.arc||'',color:v.dataset.arcColor||'',spread:Number(v.dataset.spread||0),tip:Number(q('needle-ice-tip').getAttribute('opacity')),
+  tipInNeedle:!!q('compass-needle').querySelector('#needle-ice-tip'),fill:q('needle-target').getAttribute('fill'),targetD:q('needle-target').getAttribute('d'),
+  outer:Number(q('outer-bearing-arc-group').getAttribute('opacity')),main:Number(main.getAttribute('opacity')||0),stroke:main.getAttribute('stroke'),
+  marker:Number(q('bearing-target').getAttribute('opacity')),arcRot:q('outer-bearing-arc-group').getAttribute('transform'),needle:q('compass-needle').getAttribute('transform')}}"""
+ANGLE="()=>{const m=/rotate\\(([-0-9.e]+)/.exec(demoCard.shadowRoot.querySelector('#compass-needle').getAttribute('transform'));return m?Number(m[1]):NaN}"
+with sync_playwright() as pw:
+    b=launch(getattr(pw,a.browser))
+    # --- compass stages, ice tip and original needle ---------------------------------------------------------
+    p=page(b,1440,1000);p.evaluate("demoCard._setPreset('compact')");p.wait_for_timeout(400)
+    orig=p.evaluate("()=>demoCard.shadowRoot.querySelector('#needle-target').getAttribute('d')")
+    stages={}
+    for kmh in (3,12,25,45,80,130):
+        p.evaluate(WIND,[210,kmh,kmh]);p.wait_for_timeout(250);g=p.evaluate(COMP);stages[kmh]=g
+    check('needle-original-geometry',all(g['targetD']==orig=='M140 34 L154 124 Q156 132 146 140 L140 132 L134 140 Q124 132 126 124 Z' for g in stages.values()),orig)
+    check('stage-light-wind-neutral-with-ice-tip',stages[3]['stage']=='Neutral' and stages[3]['fill']=='url(#needleNeutral)' and stages[3]['tip']>.5 and stages[3]['tipInNeedle'],stages[3])
+    check('ice-tip-grows-with-wind',stages[12]['tip']>stages[3]['tip'],[stages[3]['tip'],stages[12]['tip']])
+    check('stage-blue-no-tip',stages[25]['stage']=='Blue' and stages[25]['tip']==0,stages[25])
+    check('stage-amber-39-62',stages[45]['stage']=='Amber' and stages[45]['fill']=='url(#needleAmber)',stages[45])
+    check('stage-red-and-purple-unchanged',stages[80]['stage']=='Red' and stages[130]['stage']=='Purple',[stages[80]['stage'],stages[130]['stage']])
+    tip=p.evaluate("()=>{const s=[...demoCard.shadowRoot.querySelectorAll('#needleIceTip stop')].map(e=>[+e.getAttribute('offset'),+e.getAttribute('stop-opacity')]);return s}")
+    check('ice-tip-starts-at-tip-and-fades',tip[0][0]==0 and tip[0][1]>.8 and tip[-1][1]==0 and 0<tip[-1][0]<=.5,tip)
+    # Amber is skipped (never wrong) when an operator configured red below 39 km/h.
+    p.evaluate("()=>{demoCard._config={...demoCard._config,compass:{...(demoCard._config.compass||{}),color_thresholds:{blue:10,red:30,purple:60}}}}")
+    p.evaluate(WIND,[210,35,35]);p.wait_for_timeout(200);check('amber-respects-custom-red',p.evaluate(COMP)['stage']=='Red')
+    p.close()
+    # --- spread arc (GewitterRadar arcs + ring marker), afterglow ----------------------------------------------
+    p=page(b,1440,1000);p.evaluate("demoCard._setPreset('compact')");p.wait_for_timeout(300)
+    p.evaluate("()=>{const t=demoCard._spring.trail;t.dir.length=t.spd.length=t.gust.length=0;t.fetched=Date.now();}")
+    for i,d in enumerate([200,215,190,230,205,220,195]):p.evaluate(WIND,[d,30,42,i*1000]);p.wait_for_timeout(60)
+    g=p.evaluate(COMP)
+    check('arc-active-in-needle-colour',g['arc']=='active' and g['outer']==1 and g['main']>.9 and g['color']=='Blue' and g['stroke']=='url(#arcBlueFade)' and g['marker']>.9,g)
+    check('arc-width-is-direction-spread',20<=g['spread']<=60,g['spread'])
+    rot=float(g['arcRot'].split('(')[1].split()[0]);check('arc-centred-on-mean-direction',190<=rot<=230,rot)
+    p.evaluate(WIND,[210,1,2,8000]);p.wait_for_timeout(200);g=p.evaluate(COMP)
+    check('afterglow-faint-after-last-gust',g['arc']=='afterglow' and 0<g['main']<=.2 and g['outer']==1,g)
+    g=p.evaluate("()=>{demoCard._spring._arcs(Date.now()+31*60000);return demoCard.shadowRoot.querySelector('#outer-bearing-arc-group').getAttribute('opacity')}")
+    check('afterglow-gone-after-30-min',g=='0',g)
+    g=p.evaluate("()=>{demoCard._spring._arcs(Date.now()+15*60000);const v=demoCard.shadowRoot.querySelector('#outer-bearing-arc-group path:nth-child(2)');return Number(v.getAttribute('opacity'))}")
+    check('afterglow-decays',0<g<.1,g)
+    p.evaluate("()=>{demoCard._config={...demoCard._config,compass:{...(demoCard._config.compass||{}),spread_arc:false}}}");p.evaluate(WIND,[210,30,40,9000]);p.wait_for_timeout(200)
+    check('arc-can-be-switched-off',p.evaluate(COMP)['outer']==0)
+    p.close()
+    # --- gust flutter and real-time spring ----------------------------------------------------------------------
+    p=page(b,1440,1000);p.evaluate("demoCard._setPreset('compact')");p.evaluate(WIND,[90,20,45]);p.wait_for_timeout(2500)
+    ang=p.evaluate(f"()=>new Promise(r=>{{const v=[],f={ANGLE};const t=setInterval(()=>{{v.push(f());if(v.length>=30){{clearInterval(t);r(v)}}}},60)}})")
+    spread=max(ang)-min(ang);check('gust-flutter-moves-needle',0.15<spread<12 and all(abs(((x-90+540)%360)-180)<12 for x in ang),[round(spread,2),ang[:5]])
+    p.evaluate(WIND,[90,20,20]);p.wait_for_timeout(2500)
+    ang=p.evaluate(f"()=>new Promise(r=>{{const v=[],f={ANGLE};const t=setInterval(()=>{{v.push(f());if(v.length>=15){{clearInterval(t);r(v)}}}},60)}})")
+    check('no-flutter-without-gust-gap',max(ang)-min(ang)<.05,[max(ang)-min(ang)])
+    # Real time: a 180° swing settles in about the same time with 100 ms frames as with normal frames.
+    SWING="""(slow)=>new Promise(res=>{const sc=demoCard._spring,raf=window.requestAnimationFrame;
+     if(slow)window.requestAnimationFrame=cb=>setTimeout(()=>cb(performance.now()),100);
+     sc.stop();sc._compassVisualAzimuth=0;sc._compassTargetAzimuth=0;sc._flutterX=0;const t0=performance.now();sc._animateCompassAzimuth(180,a=>sc._render(a));
+     (function w(){const v=sc._compassVisualAzimuth;if(Math.abs(v-180)<2&&!sc._compassAnimationFrame||performance.now()-t0>8000){window.requestAnimationFrame=raf;return res(Math.round(performance.now()-t0));}setTimeout(w,20)})()})"""
+    p.evaluate(WIND,[0,0,0]);p.wait_for_timeout(300)
+    fast=p.evaluate(SWING,False);slow=p.evaluate(SWING,True)
+    check('spring-real-time-on-slow-frames',slow<8000 and fast<8000 and slow<=fast*1.6+250,{'normal_ms':fast,'slow_ms':slow})
+    p.close()
+    p=page(b,1440,1000,reduced=True);p.evaluate("demoCard._setPreset('compact')");p.evaluate(WIND,[120,20,45]);p.wait_for_timeout(600)
+    ang=p.evaluate(f"()=>new Promise(r=>{{const v=[],f={ANGLE};const t=setInterval(()=>{{v.push(f());if(v.length>=12){{clearInterval(t);r(v)}}}},60)}})")
+    check('reduced-motion-no-flutter',max(ang)-min(ang)<.01 and abs(ang[0]-120)<.01,ang[:3])
+    p.close()
+    # --- carousel: free drag, momentum, spring onto a whole icon ------------------------------------------------
+    MANY="""()=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state='dew_possible';st.attributes.nebenzustaende=['cold','sunny_possible','fog_possible','frost','hoarfrost_possible','mist_possible','wet_unknown','precip_recent'];demoCard.hass={...h,states:{...h.states}}}"""
+    STATE="""()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),vis=[...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none');
+     const box=el.getBoundingClientRect();return {free:el.dataset.free||'',carousel:el.dataset.carousel,rot:demoCard._aieRotation||0,phi:el._phi,height:Math.round(box.height),
+      slots:vis.map(b=>b.style.getPropertyValue('--slot')),primary:vis.filter(b=>b.classList.contains('aie-primary')).map(b=>b.dataset.aieOpen),
+      x:Object.fromEntries(vis.map(b=>{const r=b.getBoundingClientRect();return [b.dataset.aieOpen,Math.round(r.left+r.width/2)]})),count:vis.length}}"""
+    # weather icons load asynchronously: measure the strip only once every icon image is decoded
+    IMGS="""()=>Promise.all([...demoCard.shadowRoot.querySelectorAll('[data-aie-center] img')].map(i=>i.decode().catch(()=>0))).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))"""
+    SETTLE="""()=>new Promise(res=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),t0=performance.now();(function f(){if(el.dataset.free!=='true'||performance.now()-t0>4000)return res(Math.round(performance.now()-t0));setTimeout(f,30)})()})"""
+    for w in (1440,820,390):
+        p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(900);p.evaluate(CLOSE);p.evaluate(IMGS)
+        s0=p.evaluate(STATE)
+        if s0['carousel']!='true':check(f'carousel-present-{w}',False,s0);p.close();continue
+        center=p.evaluate("()=>{const b=demoCard.shadowRoot.querySelector('[data-aie-center] button.aie-primary').getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}")
+        x,y=center;name=[k for k,v in s0['x'].items() if abs(v-x)<3]
+        p.mouse.move(x,y);p.mouse.down();p.mouse.move(x-20,y,steps=2);p.mouse.move(x-40,y,steps=3)
+        mid=p.evaluate(STATE)
+        moved=(s0['x'][name[0]]-mid['x'].get(name[0],s0['x'][name[0]])) if name else 0
+        check(f'carousel-drag-follows-finger-{w}',mid['free']=='true' and 20<=moved<=70 and abs(mid['height']-s0['height'])<=1,{'moved':moved,'mid':mid})
+        p.mouse.move(x-45,y,steps=2);p.wait_for_timeout(120);p.mouse.up()
+        ms=p.evaluate(SETTLE);s1=p.evaluate(STATE)
+        check(f'carousel-settles-on-whole-icon-{w}',ms<4000 and s1['free']=='' and float(s1['phi'] or 0)==round(float(s1['phi'] or 0)) and len(s1['primary'])==1 and all(v.lstrip('-').isdigit() for v in s1['slots']),{'ms':ms,'s1':s1})
+        # The grid row height follows the centred icon (only the main state carries its subtitle): at most 1 px, as before V3.6.1.
+        check(f'carousel-height-steady-{w}',abs(s1['height']-s0['height'])<=1,[s0['height'],s1['height']])
+        # fling: a quick swipe keeps turning (momentum) and still ends on a whole icon
+        r0=s1['rot'];p.mouse.move(x,y);p.mouse.down()
+        for i in range(1,7):p.mouse.move(x-i*50,y);p.wait_for_timeout(16)
+        p.mouse.up();p.evaluate(SETTLE);s2=p.evaluate(STATE)
+        check(f'carousel-fling-momentum-{w}',s2['free']=='' and s2['rot']-r0>=2,{'from':r0,'to':s2['rot']})
+        # every rotation shows the same number of icons (the strip never changes its slots while it turns)
+        counts=set()
+        for i in range(s0['count']+3):
+            p.evaluate("()=>demoCard.shadowRoot.querySelector('.aie-next').click()");p.evaluate(SETTLE);counts.add(p.evaluate(STATE)['count'])
+        check(f'carousel-constant-icon-count-{w}',len(counts)==1,sorted(counts))
+        # keyboard
+        r=p.evaluate(STATE)['rot'];p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-center] button.aie-primary').focus()");p.keyboard.press('ArrowRight');p.evaluate(SETTLE)
+        check(f'carousel-arrow-key-{w}',p.evaluate(STATE)['rot']==r+1)
+        p.close()
+    p=page(b,1440,900,reduced=True);p.evaluate(MANY);p.wait_for_timeout(900);p.evaluate(CLOSE)
+    r=p.evaluate(STATE)['rot'];p.evaluate("()=>demoCard.shadowRoot.querySelector('.aie-next').click()");g=p.evaluate(STATE)
+    check('carousel-reduced-motion-calm-step',g['free']=='' and g['rot']==r+1,g);p.close()
+    # --- lunar window in Master opens upwards --------------------------------------------------------------------
+    ZONE="""()=>{const r=demoCard.shadowRoot,cv=r.querySelector('canvas.weather-glass'),c=cv.style.clipPath||cv.style.webkitClipPath||'',m=(cv.style.maskImage||'')+(cv.style.webkitMaskImage||'');
+     if(m.includes('fill%3D%22black%22'))return true;if(!/^path\\(evenodd/.test(c))return false;const n=(c.match(/-?\\d+(\\.\\d+)?/g)||[]).map(Number),me=r.querySelector('.moon-cycle'),mc=me.getBoundingClientRect(),
+     t=getComputedStyle(me).transform,ty=t&&t!=='none'?new DOMMatrixReadOnly(t).m42:0,o=cv.getBoundingClientRect(),x=Math.round(mc.left-o.left)-3,y=Math.round(Math.min(mc.top,mc.top-ty)-o.top)-3;return n.length>=7&&n[5]>=x&&n[5]<=x+60&&Math.abs(n[6]-y)<=1}"""
+    GEO="""()=>{const r=demoCard.shadowRoot,R=e=>{const b=e.getBoundingClientRect();return {t:Math.round(b.top),b:Math.round(b.bottom),l:Math.round(b.left),r:Math.round(b.right)}};
+     return {card:R(r.querySelector('ha-card')),sky:R(r.querySelector('.sky-panel')),cyc:R(r.querySelector('.moon-cycle')),tog:R(r.querySelector('.sky-panel [data-lunar-toggle]')),up:r.querySelector('.lunar-dock').hasAttribute('data-lunar-up'),open:r.querySelector('.lunar-dock').dataset.open}}"""
+    for w in (1600,1024,390):
+        p=page(b,w,900);p.evaluate("()=>{localStorage.setItem('wsp.lunar.glass','off')}");p.evaluate("demoCard._setPreset('master')");p.wait_for_timeout(600)
+        if p.evaluate("demoCard.shadowRoot.querySelector('.lunar-dock').dataset.open")=='true':p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').click()");p.wait_for_timeout(500)
+        g0=p.evaluate(GEO);p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').click()");p.wait_for_timeout(600);g1=p.evaluate(GEO)
+        check(f'master-lunar-opens-upwards-{w}',g1['up'] and g1['open']=='true' and g1['cyc']['b']<=g1['tog']['t'] and g1['cyc']['t']>=g1['sky']['t'],g1)
+        check(f'master-lunar-height-invariant-{w}',g1['card']['b']-g1['card']['t']==g0['card']['b']-g0['card']['t'] and g1['tog']==g0['tog'],[g0,g1])
+        check(f'master-lunar-clear-zone-{w}',p.evaluate(ZONE))
+        p.evaluate("demoCard.shadowRoot.querySelector('.sky-panel [data-lunar-toggle]').click()");p.wait_for_timeout(600)
+        check(f'master-lunar-closes-{w}',p.evaluate(GEO)['open']=='false' and not p.evaluate(ZONE))
+        p.close()
+    # fallback: if the window does not fit above, the original in-flow layout stays (re-checked on every sensor update and resize)
+    p=page(b,1440,900);p.evaluate("demoCard._setPreset('master')");p.wait_for_timeout(500)
+    p.evaluate("()=>{const s=document.createElement('style');s.textContent='.moon-cycle{min-height:2400px!important}';demoCard.shadowRoot.appendChild(s)}");p.evaluate('demoCard._update()');p.wait_for_timeout(300)
+    check('master-lunar-fallback-in-flow',not p.evaluate(GEO)['up'],p.evaluate(GEO));p.close()
+    # other presets keep their behaviour
+    p=page(b,1440,900);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(500)
+    check('one-pager-lunar-unchanged',not p.evaluate(GEO)['up']);p.close()
+    b.close()
+srv.shutdown()
+check('no-page-errors',not errors,errors[:3])
+(out/'instruments-v361.json').write_text(json.dumps({'browser':a.browser,'results':results},indent=1)+'\n')
+bad=[k for k,v in results.items() if not v]
+print(('FAIL' if bad else 'PASS'),a.browser,len(results),'instrument checks',bad[:12])
+sys.exit(1 if bad else 0)
