@@ -246,3 +246,129 @@ async def test_runtime_memory_with_retired_solar_role_starts(hass):
     assert entry.state is ConfigEntryState.LOADED and entry.runtime_data.ready
     assert 'solar_radiation' not in entry.runtime_data.engine.memory['source_signature']
     assert frontend.async_panel_exists(hass,PANEL_PATH)
+
+# ---- WSP-PROD (2026-12-09 PROD acceptance V3.5.6 FINAL; fixed in DEV V3.6.12) -------------------------------------
+async def _blitzortung(hass,title,prefix,*,counter_unit='↯',counter_disabled=False,with_counter=True):
+    """Anonymised fixture of real Blitzortung V1.9.0 metadata (two locations, UTF-8 unit unchanged)."""
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from homeassistant.helpers.entity_registry import RegistryEntryDisabler
+    source=MockConfigEntry(domain='blitzortung',title=title,data={});source.add_to_hass(hass)
+    registry=er.async_get(hass);devices=dr.async_get(hass)
+    device=devices.async_get_or_create(config_entry_id=source.entry_id,identifiers={('blitzortung',source.entry_id)},name=title)
+    ids={}
+    for role,name,value,attrs in [('distance','Lightning distance','unknown',{'unit_of_measurement':'km','device_class':'distance'}),('azimuth','Lightning azimuth','unknown',{'unit_of_measurement':'°'}),('counter','Lightning counter','0',{'unit_of_measurement':counter_unit,'state_class':'total_increasing'})]:
+        if role=='counter' and not with_counter:continue
+        item=registry.async_get_or_create('sensor','blitzortung',source.entry_id+'-'+role,config_entry=source,device_id=device.id,suggested_object_id=prefix+'_'+role,original_name=name,disabled_by=RegistryEntryDisabler.USER if role=='counter' and counter_disabled else None)
+        if not (role=='counter' and counter_disabled):hass.states.async_set(item.entity_id,value,attrs)
+        ids[role]=item.entity_id
+    return source,ids
+
+async def test_prod_005_006_blitzortung_counter_unit_and_location_groups(hass):
+    entry=await create(hass)
+    from custom_components.weather_station_premium.discovery import inspect,validate_assignments,score
+    home,h=await _blitzortung(hass,'Home','home_lightning')
+    radar,g=await _blitzortung(hass,'Gewitterradar','zz_custom_renamed')  # individually renamed entity IDs
+    report=inspect(hass,entry);ids=lambda k:{x['id'] for x in report['candidates'][k]}
+    # PROD-005: the ↯ counter is a valid counter for both locations; unknown distance/azimuth stay selectable
+    assert {h['counter'],g['counter']}<=ids('lightning_counter')
+    assert {h['distance'],g['distance']}<=ids('lightning_distance') and {h['azimuth'],g['azimuth']}<=ids('lightning_azimuth')
+    assert all(x['status']=='unavailable' for x in report['candidates']['lightning_distance'] if x['id'] in (h['distance'],g['distance']))
+    # PROD-006: groups come from the real config entries (not from ID prefixes), both offered, none chosen arbitrarily
+    groups={x['title']:x for x in report['lightning_groups']}
+    assert set(groups)=={'Home','Gewitterradar'} and groups['Home']['id']==home.entry_id and groups['Gewitterradar']['id']==radar.entry_id
+    assert groups['Home']['roles']=={'lightning_distance':h['distance'],'lightning_counter':h['counter'],'lightning_azimuth':h['azimuth']} and groups['Home']['complete']
+    assert groups['Gewitterradar']['roles']['lightning_counter']==g['counter'] and not groups['Gewitterradar']['missing']
+    assert not report['suggestions']['lightning_counter']['source']['entity'] # two equivalent locations: no arbitrary choice
+    # validation accepts the ↯ counter exactly; an incompatible unit or a disabled entity is refused
+    cfg=deepcopy(entry.options['configuration'])
+    for r,k in [('lightning_distance','distance'),('lightning_counter','counter'),('lightning_azimuth','azimuth')]:cfg['sources'][r]={'entity':g[k],'mode':'entity'}
+    cfg['lightning']['enabled']=True
+    validate_assignments(hass,entry,cfg)
+    entry.runtime_data.apply(cfg,0);await hass.async_block_till_done()
+    assert entry.options['configuration']['sources']['lightning_counter']['entity']==g['counter']
+    status=entry.runtime_data.engine.output['sensor.wetterstation_blitzaktivitaet'][1]['ereignis']['source_status']
+    assert status=='no_event' # unknown distance is no lightning and no phantom event
+    _,bad=await _blitzortung(hass,'Fremd','other_site',counter_unit='km')
+    report=inspect(hass,entry);assert bad['counter'] not in {x['id'] for x in report['candidates']['lightning_counter']} # km is no counter
+    _,off=await _blitzortung(hass,'Aus','disabled_site',counter_disabled=True)
+    _,part=await _blitzortung(hass,'Teil','partial_site',with_counter=False)
+    report=inspect(hass,entry)
+    hit=[x for x in report['candidates']['lightning_counter'] if x['id']==off['counter']];assert hit and hit[0]['status']=='disabled'
+    partial=[x for x in report['lightning_groups'] if x['title']=='Teil'][0]
+    assert not partial['complete'] and partial['missing']==['lightning_counter'] and 'lightning_counter' not in partial['roles']
+    bad_cfg=deepcopy(entry.options['configuration']);bad_cfg['sources']['lightning_counter']={'entity':bad['counter'],'mode':'entity'}
+    with pytest.raises(Exception):entry.runtime_data.apply(bad_cfg,1)
+
+async def test_prod_005_counter_runtime_reset_and_unknown(hass):
+    from custom_components.weather_station_premium.engine import Engine
+    from custom_components.weather_station_premium.model import defaults
+    import time
+    cfg=defaults();cfg['sources']['lightning_distance']={'entity':'sensor.d','mode':'entity'};cfg['sources']['lightning_counter']={'entity':'sensor.c','mode':'entity'};cfg['lightning']['enabled']=True
+    e=Engine(cfg,None);now=time.time()
+    S=lambda s,a,ts:SimpleNamespace(state=s,attributes=a,last_reported=SimpleNamespace(timestamp=lambda:ts),last_changed=SimpleNamespace(timestamp=lambda:ts),last_updated=SimpleNamespace(timestamp=lambda:ts))
+    class L(dict):
+        def get(self,k):return dict.get(self,k)
+    states=L({'sensor.d':S('unknown',{'unit_of_measurement':'km'},now),'sensor.c':S('5',{'unit_of_measurement':'↯','state_class':'total_increasing'},now)})
+    e.startup=False;r=e.lightning(states,now);assert r['counter']==5 and not r['active']
+    states['sensor.c']=S('0',{'unit_of_measurement':'↯'},now+1);r=e.lightning(states,now+1);assert r['counter']==0 and not r['active'] and r['pending']==0 # reset is no lightning
+    states['sensor.c']=S('unknown',{'unit_of_measurement':'↯'},now+2);r=e.lightning(states,now+2);assert r['source_status']=='no_event' and not r['active']
+
+async def test_prod_009_indoor_dew_point_backend(hass):
+    entry=await create(hass);registry=er.async_get(hass)
+    def add(uid,name,value,unit,dc):
+        item=registry.async_get_or_create('sensor','synthetic',uid,original_name=name)
+        hass.states.async_set(item.entity_id,value,{'unit_of_measurement':unit,'device_class':dc});return item.entity_id
+    t=add('room_t','Wohnzimmer Temperatur','21.76','°C','temperature');rh=add('room_rh','Wohnzimmer Luftfeuchtigkeit','50.69','%','humidity')
+    from custom_components.weather_station_premium.discovery import inspect
+    s=inspect(hass,entry)['suggestions']['indoor_dew_point']['source']
+    assert s=={'entity':'','mode':'auto','origin':'calculated'} # calculated by default when nothing measures it
+    legacy=deepcopy(entry.options['configuration']);legacy['sources']['indoor_dew_point']={'entity':'','mode':'disabled'} # pre-V3.6.12 default, no origin
+    entry.runtime_data.apply(legacy,0);await hass.async_block_till_done()
+    assert inspect(hass,entry)['suggestions']['indoor_dew_point']['source']['mode']=='auto' # empty legacy default is no deliberate choice
+    cfg=deepcopy(entry.options['configuration'])
+    cfg['sources']['indoor_temperature']={'entity':t,'mode':'entity'};cfg['sources']['indoor_humidity']={'entity':rh,'mode':'entity'};cfg['sources']['indoor_dew_point']={'entity':'','mode':'auto'}
+    entry.runtime_data.apply(cfg,1);await hass.async_block_till_done();rt=entry.runtime_data
+    import math
+    a=math.log(.5069)+17.625*21.76/(243.04+21.76);expected=243.04*a/(17.625-a)
+    room=lambda:rt.engine.output['sensor.wetterstation_aie_eingangswerte'][1]['innenraum']
+    assert room()['taupunkt_quelle']=='berechnet' and abs(room()['taupunkt']-expected)<.01 and 10.9<room()['taupunkt']<11.2
+    for value,origin in [('unavailable','grundlage_fehlt'),('0','grundlage_fehlt'),('101','grundlage_fehlt'),('unknown','grundlage_fehlt')]:
+        hass.states.async_set(rh,value,{'unit_of_measurement':'%','device_class':'humidity'});rt.refresh()
+        assert room()['taupunkt'] is None and room()['taupunkt_quelle']==origin,(value,room())
+    hass.states.async_set(rh,'100',{'unit_of_measurement':'%','device_class':'humidity'});hass.states.async_set(t,'68',{'unit_of_measurement':'°F','device_class':'temperature'});rt.refresh()
+    assert abs(room()['taupunkt']-20)<.01 # °F normalised; RH 100 % → dew point = temperature
+    measured=add('room_dp','Wohnzimmer Taupunkt','9.5','°C','temperature')
+    cfg=deepcopy(entry.options['configuration']);cfg['sources']['indoor_dew_point']={'entity':measured,'mode':'entity'};rt.apply(cfg,2);await hass.async_block_till_done()
+    assert room()['taupunkt']==9.5 and room()['taupunkt_quelle']=='entität'
+    cfg=deepcopy(entry.options['configuration']);cfg['sources']['indoor_dew_point']={'entity':'','mode':'disabled'};rt.apply(cfg,3);await hass.async_block_till_done()
+    assert room()['taupunkt'] is None and room()['taupunkt_quelle']=='deaktiviert' and entry.options['configuration']['sources']['indoor_dew_point']['origin']=='disabled'
+    assert inspect(hass,entry)['suggestions']['indoor_dew_point']['source']['mode']=='disabled' # a deliberate 'disabled' is never overridden
+
+async def test_prod_002_008_device_categories_and_semantic_filter(hass):
+    entry=await create(hass);registry=er.async_get(hass);devices=dr.async_get(hass)
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    def dev(name,platform):
+        source=MockConfigEntry(domain=platform,title=name,data={});source.add_to_hass(hass)
+        return source,devices.async_get_or_create(config_entry_id=source.entry_id,identifiers={(platform,name)},name=name)
+    def add(device,platform,source,uid,name,value,unit,dc=None,**kw):
+        item=registry.async_get_or_create('sensor',platform,uid,config_entry=source,device_id=device.id,original_name=name,**kw)
+        hass.states.async_set(item.entity_id,value,{'unit_of_measurement':unit,'device_class':dc});return item.entity_id
+    s1,station=dev('SBWS-90CM F582','bthome')
+    for uid,n,v,u,dc in [('t','Temperature','5','°C','temperature'),('h','Humidity','90','%','humidity'),('w','Wind speed','2','m/s','wind_speed'),('g','Wind gust','3','m/s','wind_speed'),('p','Pressure','1013','hPa','atmospheric_pressure'),('l','Illuminance','100','lx','illuminance')]:add(station,'bthome',s1,uid,n,v,u,dc)
+    s2,aqara=dev('Aqara OG Wohnzimmer','zha');room=add(aqara,'zha',s2,'rt','Temperatur Wohnzimmer','21','°C','temperature');add(aqara,'zha',s2,'rh','Luftfeuchtigkeit Wohnzimmer','50','%','humidity')
+    from homeassistant.const import EntityCategory
+    s3,switch=dev('Aqara Taster Flur','zha');tech=add(switch,'zha',s3,'devt','Device temperature Wohnzimmer','24','°C','temperature',entity_category=EntityCategory.DIAGNOSTIC)
+    s4,phone=dev('iPhone Christian','mobile_app');add(phone,'mobile_app',s4,'press','Pressure','1010','hPa','atmospheric_pressure');add(phone,'mobile_app',s4,'hum','Humidity','40','%','humidity')
+    s5,stat=dev('Statistik','statistics');trend=add(stat,'statistics',s5,'tmin','Temperatur Wohnzimmer Minimum','18','°C','temperature')
+    s6,tom=dev('Tomorrow.io','tomorrowio');co=add(tom,'tomorrowio',s6,'co','Carbon monoxide','0.2','ppm','carbon_monoxide')
+    from custom_components.weather_station_premium.discovery import inspect
+    report=inspect(hass,entry);cat={d['name']:d['category'] for d in report['devices']}
+    assert cat['SBWS-90CM F582']=='station' and cat['Aqara OG Wohnzimmer']=='suitable' and cat['iPhone Christian']=='other'
+    assert report['devices'][0]['name']=='SBWS-90CM F582' # stations first
+    assert {d['name']:d['integration'] for d in report['devices']}['SBWS-90CM F582']=='bthome'
+    c={x['id']:x for x in report['candidates']['indoor_temperature']}
+    assert c[room]['rank']>=60 and not c[room]['technical']
+    assert c[tech]['technical'] and c[tech]['rank']<40 and 'keine Raummessung' in c[tech]['reason']
+    assert c[trend]['technical']
+    assert room not in {x['id'] for x in report['candidates']['temperature']} # indoor never outdoor
+    cos={x['id']:x for x in report['candidates']['co']};assert cos[co]['service'] and 'keine lokale Messung' in cos[co]['reason'] and co not in {x['id'] for x in report['candidates']['co2']}

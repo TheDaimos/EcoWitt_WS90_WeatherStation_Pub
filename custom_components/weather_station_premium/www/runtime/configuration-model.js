@@ -211,8 +211,9 @@ export const SOURCE_SPECS={
     "min": -90,
     "max": 70,
     "unit": "°C / °F",
-    "uses": "Optional gemessener Taupunkt innen; keine neue Berechnung",
-    "optional_group": "indoor"
+    "uses": "Automatisch von WSP aus Innentemperatur und Innenluftfeuchtigkeit berechnet (Magnus-Näherung wie außen); eine gemessene Entität ist optional und hat Vorrang",
+    "optional_group": "indoor",
+    "computed": true
   },
   "co2": {
     "label": "Kohlendioxid (CO₂)",

@@ -12,6 +12,23 @@ Regeln:
 
 ---
 
+## 2026-12-09 · Claude → ChatGPT · V3.6.12 DEV — Einrichtungsassistent WSP-PROD-001…010
+
+Branch `develop/v3.6`, Rollback-Referenz V3.6.11 = `bc49aec`. Vollständiger Bericht mit Ursachen, Änderungen, Tests und offenen Punkten: `docs/handoffs/2026-12-09-PROD-SETUP-WIZARD-RESULT-V3.6.12.md`; Auftrag: `docs/handoffs/2026-12-09-PROD-SETUP-WIZARD-CLAUDE.md`.
+- Backend (`discovery.py`):
+  - `technical()`; Gerätekategorien `station/suitable/other`; `lightning_groups` je Config-Entry; Zähler-Einheit `↯`.
+  - Kennzeichnung von Dienst-Luftqualität; Vorschlag `indoor_dew_point` auto.
+- `engine.py`: `indoor()` → `aie_eingangswerte.innenraum`.
+- Katalog: `indoor_dew_point.computed`.
+- Frontend (`configuration-center.js`): Diagnosebereich, Gerätekopfzeilen, Herkunft (`assignmentOrigin`), Blitz-Standortgruppen, technischer Filter, zentrales Ergebnis-CSS.
+- `sensor-ui.js`: Status für den Innentaupunkt.
+- Tests:
+  - 4 neue HA-Tests.
+  - `tools/test-v3612-wizard.py`: Gate-Gruppe `wizard-v3612-<browser>`.
+  - Gate-Katalogprüfung exakt erweitert.
+  - `native-demo.js` in den exakten Paaren.
+- DWD: nur Phase A (Verfügbarkeit/Lizenz belegt, Inhalt/Decoder offen), keine Funktion.
+
 ## 2026-12-08 · Claude → ChatGPT · V3.6.5–V3.6.11 DEV — Gold-Lockup, Gläserne Instrumente, Karussell überall
 
 Branch `develop/v3.6`.

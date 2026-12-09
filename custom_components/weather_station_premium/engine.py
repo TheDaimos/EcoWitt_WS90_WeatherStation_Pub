@@ -67,6 +67,21 @@ class Engine:
         result=dict(configured=configured,active=active,distance_entity=de,counter_entity=ce,radius_km=radius,timeout_minutes=timeout,counter=count if valid else None,pending=pending,used_distance=used,last_near=last,last_near_km=last_km,last_near_azimuth=last_az,source_status=status)
         self.memory['lightning']=result;return result
 
+    def indoor(self,states):
+        """WSP-PROD-009: indoor dew point, one backend authority. Measured entity first (auto/entity), otherwise the
+        same Magnus approximation as outdoors from indoor temperature and humidity; never an invented value."""
+        src=self.config['sources'];get=lambda k:converted(states.get(src[k]['entity']),SOURCES[k]) if src[k]['mode'] in ['entity','auto'] and src[k]['entity'] else None
+        t=get('indoor_temperature');rh=get('indoor_humidity');ds=src['indoor_dew_point'];d=None;origin='deaktiviert'
+        if ds['mode']!='disabled':
+            d=get('indoor_dew_point');origin='entität' if d is not None else 'grundlage_fehlt'
+            if d is None and ds['mode'] in ['auto','calculated']:
+                if t is not None and rh is not None and -45<=t<=60 and 0<rh<=100:
+                    a=math.log(rh/100)+17.625*t/(243.04+t);d=round(243.04*a/(17.625-a),2);origin='berechnet'
+                elif ds['mode']=='entity':origin='entität_nicht_verfügbar'
+            elif d is None:origin='entität_nicht_verfügbar'
+            if d is not None and t is not None and d>t+.5:d=None;origin='unplausibel'
+        return {'temperatur':t,'feuchte':rh,'taupunkt':d,'taupunkt_quelle':origin}
+
     def features(self,v,p,now,age,communication):
         rows=self.memory.get('short',[]);pr=self.memory.get('pressure',[])
         f=dict(zip(['temperature','humidity','dew_point','wind_now','gust_now','rain_counter','lux','wet','sun_elevation','pressure','uv'],[v[k] for k in ['t','rh','d','w','g','r','lx','wet','sun','p','uv']]))
@@ -226,7 +241,7 @@ class Engine:
         put('blitzaktivitaet','active' if lightning['active'] else 'idle' if lightning['configured'] else 'disabled',{'ereignis':lightning})
         put('ws90_heartbeat',heartbeat,{'timestamp':reported or None,'quelle':report_source,'hinweis':'Letzter tatsächlich gemeldeter WS90-Zustand; unveränderte Reports zählen. Keine Sonnen-/Helfer-Updates.'})
         put('aie_datenalter',age);put('ws90_kommunikation',communication,{'warn_seconds':warn,'offline_seconds':offline});put('ws90_online',online)
-        put('aie_eingangswerte',communication,{'werte':v,'quellenstatus':status});put('aie_parameter',profile,{'werte':p})
+        put('aie_eingangswerte',communication,{'werte':v,'quellenstatus':status,'innenraum':self.indoor(states)});put('aie_parameter',profile,{'werte':p})
         for key,name in [('short','aie_kurzfenster'),('pressure','aie_druckfenster')]:
             rows=self.memory.get(key,[]);put(name,rows[-1][0] if rows else None,{'samples':rows,'source_signature':deepcopy(src),**({'quelle':'WS90 · 1-Minuten-Stichprobe'} if key=='short' else {})})
         rows=self.memory.get('short',[]);put('aie_merkmale','aktuell' if rows and 0<=now-rows[-1][0]<=120 else 'wartet',{'werte':f})

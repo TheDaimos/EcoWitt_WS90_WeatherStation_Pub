@@ -1,3 +1,14 @@
+# V3.6.12 DEV · Einrichtungsassistent: Befunde der PROD-Abnahme behoben
+
+- **Technische Diagnose** zeigt im Assistenten einen eigenen Bereich mit Backend, Frontend, Entitäten, Revision und gespeicherter Station; der Entwurf bleibt erhalten.
+- **Geräteauswahl:** Erkannte Wetterstationen stehen zuerst, dann weitere geeignete Geräte. Telefone und andere HA-Geräte erscheinen nur über „Alle“. Der Gerätename auf der Schaltfläche wechselt sofort.
+- **Herkunft:** „Manuell zugeordnet“ erscheint nur noch bei echter manueller Wahl. Übernommene Altzuordnungen heißen „Herkunft unbekannt“, Änderungen „Entwurf, noch nicht bestätigt“.
+- **Blitzortung:** Der Zähler mit der Einheit ↯ ist wählbar. Für jeden Standort gibt es „Standort übernehmen“ (Entfernung, Zähler, Azimut gemeinsam). Einzelne Rollen bleiben manuell änderbar und werden nie still überschrieben.
+- **Auswahllisten:** Zeilenlayout zentral gegen Überlagerung abgesichert; Optik unverändert.
+- **Innenraum:** Gerätetemperaturen und Statistik-/Trendsensoren sind ausgeblendet und lassen sich einblenden. Wetterdienste sind bei Luftqualität als regionale Daten gekennzeichnet.
+- **Innentaupunkt:** Wird aus Innentemperatur und -feuchte berechnet (Magnus, wie außen); ein gemessener Sensor hat Vorrang.
+- **DWD-Straßenwetter:** Nur Machbarkeitsprüfung (Phase A), noch keine Funktion. Siehe docs/handoffs/2026-12-09-PROD-SETUP-WIZARD-RESULT-V3.6.12.md.
+
 # V3.6.11 DEV · Außenklima: Werte in einer Zeile, Historie nur wo sinnvoll
 
 - **Digital/Historie:** In Ansichten, die das Diagramm ohnehin immer zeigen (z. B. Master), sahen „Historie“ und „Digital“ gleich aus. Dort entfällt der Historie-Schritt: Digital → Edelstahl → Bronze. Wo das Diagramm sonst verborgen ist (z. B. Klar), bleibt er erhalten.

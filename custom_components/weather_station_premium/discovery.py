@@ -8,6 +8,21 @@ from .model import SOURCES,ENTITIES,UNITS,source_identity
 from .device_profiles import identify,profile_score
 
 EXTERNAL={'sun','moon','weather','lightning_distance','lightning_counter','lightning_azimuth'}
+TECHNICAL_ROLES={'temperature','humidity','indoor_temperature','indoor_humidity','indoor_dew_point'}
+COUNTER_UNITS={None,'','count','strikes','\u21af'}
+LIGHTNING_ROLES=('lightning_distance','lightning_counter','lightning_azimuth')
+STATION_ROLES={'temperature','humidity','wind_speed','wind_gust','wind_direction','rain','pressure','illuminance','uv_index'}
+# WSP-PROD-008: technical or statistical temperature/humidity readings are no room/outdoor measurement.
+TECHNICAL_PLATFORMS={'statistics','derivative','min_max','trend','filter','integration','utility_meter','history_stats','threshold','compensation'}
+TECHNICAL_WORDS=r'device.?temperat|ger(ä|ae)tetemperat|chip|cpu|soc\b|board|intern(e|al).?temperat|core.?temp|trend|delta|(ä|ae)nderung|change|minimum|maximum|\bmin\b|\bmax\b|mittelwert|average|\bmean\b|statisti|gradient|rate.of'
+# Weather/air-quality services deliver regional data, never a local indoor measurement.
+SERVICE_PLATFORMS={'tomorrowio','openweathermap','waqi','airvisual','airvisual_pro','met','met_eireann','accuweather','google_air_quality','open_meteo','pirate_weather','weatherbit','dwd_weather_warnings','nws','buienradar','smhi','ipma','aemet','environment_canada','airly','airnow','gios','luftdaten','sensor_community','nam','nina','iqvia'}
+
+def technical(entry,state):
+    attrs=state.attributes if state else {}
+    name=' '.join(str(x or '') for x in [entry.entity_id,getattr(entry,'name',None),getattr(entry,'original_name',None),attrs.get('friendly_name')]).lower().replace('_',' ')
+    category=str(getattr(entry,'entity_category',None) or '').split('.')[-1].lower()
+    return category=='diagnostic' or getattr(entry,'translation_key',None) in {'device_temperature','internal_temperature','cpu_temperature'} or getattr(entry,'platform',None) in TECHNICAL_PLATFORMS or bool(re.search(TECHNICAL_WORDS,name))
 
 def score(role,entry,state,*,inside=False):
     attrs=state.attributes if state else {}
@@ -21,8 +36,12 @@ def score(role,entry,state,*,inside=False):
     if role.startswith('indoor_'):
         if outdoor:return 0,''
         rank,reason=score(role.removeprefix('indoor_'),entry,state,inside=True)
+        if rank and technical(entry,state):return 25,'Technische oder statistische Messung (z. B. Gerätetemperatur, Trend, Min/Max) · keine Raummessung; nur bewusst manuell'
         return (rank,reason+' · Innenraumindiz') if indoor and rank else (min(rank,60),reason+' · Innenraumzugehörigkeit manuell prüfen') if rank else (0,'')
     if not inside and role in {'temperature','humidity','dew_point'} and indoor:return 0,''
+    if not inside and role in {'temperature','humidity'} and technical(entry,state):
+        rank,reason=_score(role,entry,state)
+        return (25,'Technische oder statistische Messung · keine Außenmessung; nur bewusst manuell') if rank else (0,'')
     if SOURCES[role].get('optional_group')=='air':
         dc=attrs.get('device_class') or getattr(entry,'device_class',None) or getattr(entry,'original_device_class',None)
         unit=attrs.get('unit_of_measurement',getattr(entry,'unit_of_measurement',None))
@@ -31,7 +50,10 @@ def score(role,entry,state,*,inside=False):
         words={'co':r'\bco\b|carbon.monoxide|kohlenmonoxid','co2':r'co2|co₂|carbon.dioxide|kohlendioxid','voc':r'voc|volatile|flüchtig','pm25':r'pm.?2[.,_]?5','pm10':r'pm.?10'}[role]
         if role=='co' and re.search(r'co2|co₂|dioxide|dioxid',name):return 0,''
         if role=='voc' and re.search(r'index|iaq|mass',name):return 0,''
-        return (95,'Eindeutige Geräteklasse und Konzentrationseinheit') if dc==expected else (60,'Konzentrationseinheit und Bezeichnung; Messgröße prüfen') if re.search(words,name.replace('_',' ')) else (0,'')
+        rank,reason=(95,'Eindeutige Geräteklasse und Konzentrationseinheit') if dc==expected else (60,'Konzentrationseinheit und Bezeichnung; Messgröße prüfen') if re.search(words,name.replace('_',' ')) else (0,'')
+        # WSP-PROD-008: regional service data is never a local measurement
+        if rank and getattr(entry,'platform',None) in SERVICE_PLATFORMS:return 50,'Externer Wetter-/Luftdienst · regionale Daten, keine lokale Messung'
+        return rank,reason
     attrs=state.attributes if state else {}
     dc=attrs.get('device_class') or getattr(entry,'device_class',None) or getattr(entry,'original_device_class',None)
     classes={'temperature':{'temperature'},'dew_point':{'temperature'},'humidity':{'humidity'},'battery':{'battery'},'wind_speed':{'wind_speed','speed'},'wind_gust':{'wind_speed','speed'},'wind_direction':{'wind_direction'},'rain':{'precipitation'},'rain_total':{'precipitation'},'rain_rate':{'precipitation_intensity'},'pressure':{'pressure','atmospheric_pressure'},'illuminance':{'illuminance'},'voltage':{'voltage'},'signal_strength':{'signal_strength'},'lightning_distance':{'distance'},'rain_detected':{'moisture'}}
@@ -80,7 +102,9 @@ def _score(role,entry,state):
         if not match('lightning|blitz'):return 0,''
         if role=='lightning_distance':return (95,'Blitzentfernung') if match('distance|entfern') else (0,'')
         if role=='lightning_azimuth':return (95,'Blitzazimut') if match('azimuth|azimut|richtung') else (0,'')
-        return (95,'Expliziter Blitzzähler') if unit in {None,'','count','strikes'} and match('counter|count|z.hler') else (0,'')
+        # WSP-PROD-005: Blitzortung (V1.9.0) reports its counter with the unit "↯" (U+21AF) and state_class
+        # total_increasing. Accept exactly the known counter units; any other unit stays incompatible.
+        return (95,'Expliziter Blitzzähler') if unit in COUNTER_UNITS and match('counter|count|z.hler') and sc in {None,'total','total_increasing','measurement'} else (0,'')
     return 0,''
 
 def sort_key(name,identity=''):
@@ -96,28 +120,34 @@ def inspect(hass,entry,device_id=None,*,replace=False):
     rows=[x for x in registry.entities.values() if x.entity_id not in owned]
     all_rows=list(registry.entities.values())
     profiles={i:identify(devices.async_get(i),all_rows) for i in {x.device_id for x in rows if x.device_id}}
+    station_devices=set()
     def ranked(role,item,state):
         result=profile_score(profiles.get(item.device_id),role,item,state)
         return result if result is not None else score(role,item,state)
-    current=entry.options.get('configuration',{}).get('sources',{});suggestions={};candidates={};weather_devices=set()
+    current=entry.options.get('configuration',{}).get('sources',{});suggestions={};candidates={};weather_devices=set();station_roles={}
     def metadata(item,state,rank,reason):
         device=devices.async_get(item.device_id) if item.device_id else None
         attrs=state.attributes if state else {}
-        return {'id':item.entity_id,'name':item.name or attrs.get('friendly_name') or item.original_name or item.entity_id,'device_id':item.device_id,'device':(device.name_by_user or device.name) if device else '', 'manufacturer':device.manufacturer if device else '', 'model':device.model if device else '', 'integration':item.platform,'value':state.state if state else None,'unit':attrs.get('unit_of_measurement',getattr(item,'unit_of_measurement',None)),'status':'disabled' if item.disabled_by is not None else 'unavailable' if state is None or state.state in {'unknown','unavailable'} else 'available','rank':rank,'reason':reason,'possible':rank<80}
+        return {'id':item.entity_id,'name':item.name or attrs.get('friendly_name') or item.original_name or item.entity_id,'device_id':item.device_id,'config_entry_id':item.config_entry_id,'technical':rank<40 and role in TECHNICAL_ROLES,'service':item.platform in SERVICE_PLATFORMS,'device':(device.name_by_user or device.name) if device else '', 'manufacturer':device.manufacturer if device else '', 'model':device.model if device else '', 'integration':item.platform,'value':state.state if state else None,'unit':attrs.get('unit_of_measurement',getattr(item,'unit_of_measurement',None)),'status':'disabled' if item.disabled_by is not None else 'unavailable' if state is None or state.state in {'unknown','unavailable'} else 'available','rank':rank,'reason':reason,'possible':rank<80}
     for role in SOURCES:
         hits=[];all_hits=[]
         for item in rows:
             state=hass.states.get(item.entity_id);rank,reason=ranked(role,item,state)
             if rank:
                 all_hits.append(metadata(item,state,rank,reason))
-                if rank>=80 and role in {'humidity','wind_speed','rain','pressure'} and item.device_id:weather_devices.add(item.device_id)
+                if item.device_id and (rank>=80 and role in {'humidity','wind_speed','rain','pressure'} or rank>=60 and item.platform not in SERVICE_PLATFORMS):weather_devices.add(item.device_id)
+                if rank>=80 and role in STATION_ROLES and item.device_id:station_roles.setdefault(item.device_id,set()).add(role)
                 if item.disabled_by is None and rank>=80 and (role in EXTERNAL or device_id and item.device_id==device_id):hits.append((rank,item.entity_id,reason,state))
         candidates[role]=sorted(all_hits,key=lambda x:sort_key(x['name'],x['id']))
         hits.sort(key=lambda x:(-x[0],x[1]));top=[x for x in hits if x[0]==hits[0][0]] if hits else []
         previous=current.get(role,{})
         origin=previous.get('origin','legacy_unknown') if previous else 'unassigned'
         protected=bool(previous) and (origin in {'manual','legacy_unknown','disabled','calculated'} or (origin=='auto' and not replace and bool(previous.get('entity'))))
-        proposal={'entity':'','mode':'calculated' if role in {'sun','moon'} else 'auto' if role=='dew_point' else 'disabled','origin':'calculated' if role in {'sun','moon','dew_point'} else 'unassigned'}
+        # WSP-PROD-009: before V3.6.12 the indoor dew point could only be measured, so an empty default (not a deliberate
+        # 'disabled' choice) is no reason to withhold the new calculation proposal. The draft still needs confirmation.
+        if role=='indoor_dew_point' and not previous.get('entity') and previous.get('mode','disabled')=='disabled' and origin in {'unassigned','legacy_unknown'}:protected=False
+        # WSP-PROD-009: the indoor dew point is calculated by WSP (backend) by default when nothing measures it
+        proposal={'entity':'','mode':'calculated' if role in {'sun','moon'} else 'auto' if role in {'dew_point','indoor_dew_point'} else 'disabled','origin':'calculated' if role in {'sun','moon','dew_point','indoor_dew_point'} else 'unassigned'}
         if len(top)==1:
             proposal={'entity':top[0][1],'mode':'entity','origin':'auto','method':'profile' if top[0][0]==110 else 'metadata'}
             if top[0][0]==110:
@@ -134,12 +164,44 @@ def inspect(hass,entry,device_id=None,*,replace=False):
         if correction:
             suggestions[role]['correction_proposal']={'source':correction,'reason':top[0][2],'requires_confirmation':True}
 
-    available_devices=[{'id':d.id,'name':d.name_by_user or d.name or 'HA-Gerät','manufacturer':d.manufacturer,'model':d.model,'area':d.area_id or '', 'weather':d.id in weather_devices} for d in devices.devices if any(x.device_id==d.id for x in rows)]
+    station_devices.update(d for d,r in station_roles.items() if len(r)>=4 and r&{'wind_speed','wind_gust','wind_direction','rain'})
+    # WSP-PROD-002: recognised weather stations first, then other suitable devices (single sensors); everything else
+    # only on the explicit "all HA devices" choice. Phones (mobile_app) are never treated as a weather source by default.
+    platforms={}
+    for x in rows:
+        if x.device_id:platforms.setdefault(x.device_id,{}).setdefault(x.platform,0);platforms.setdefault(x.device_id,{})[x.platform]+=1
+    def category(d):
+        if d.id in station_devices or profiles.get(d.id):return 'station'
+        if d.id in weather_devices and 'mobile_app' not in platforms.get(d.id,{}):return 'suitable'
+        return 'other'
+    available_devices=[{'id':d.id,'name':d.name_by_user or d.name or 'HA-Gerät','manufacturer':d.manufacturer,'model':d.model,'area':d.area_id or '','integration':max(platforms.get(d.id,{'':1}).items(),key=lambda x:x[1])[0],'category':category(d),'weather':category(d)!='other'} for d in devices.devices if any(x.device_id==d.id for x in rows)]
     for d in available_devices:
         area=areas.async_get_area(d['area']) if d['area'] else None
         d['area']=area.name if area else ''
-    available_devices.sort(key=lambda d:sort_key(d['name'],d['id']))
-    return {'devices':available_devices,'device_id':device_id,'suggestions':suggestions,'candidates':candidates}
+    available_devices.sort(key=lambda d:({'station':0,'suitable':1}.get(d['category'],2),sort_key(d['name'],d['id'])))
+    return {'devices':available_devices,'device_id':device_id,'suggestions':suggestions,'candidates':candidates,'lightning_groups':lightning_groups(hass,candidates)}
+
+def lightning_groups(hass,candidates):
+    """WSP-PROD-006: group the three lightning roles by their real HA config entry (fallback: device), never by name."""
+    groups={}
+    for role in LIGHTNING_ROLES:
+        for item in candidates.get(role,[]):
+            key=item.get('config_entry_id') or item.get('device_id')
+            if not key or item['rank']<80:continue
+            group=groups.setdefault(key,{'id':key,'roles':{},'status':{},'ambiguous':[]})
+            if role in group['roles'] and group['roles'][role]!=item['id']:group['ambiguous'].append(role);continue
+            group['roles'][role]=item['id'];group['status'][role]=item['status']
+            if not group.get('device'):group['device']=item.get('device') or ''
+    out=[]
+    for key,group in groups.items():
+        entry=hass.config_entries.async_get_entry(key) if group['roles'] else None
+        group['title']=(entry.title if entry else '') or group.get('device') or 'Blitzquelle'
+        group['integration']=entry.domain if entry else ''
+        for role in set(group['ambiguous']):group['roles'].pop(role,None)
+        group['complete']=all(r in group['roles'] for r in ('lightning_distance','lightning_counter'))
+        group['missing']=[r for r in LIGHTNING_ROLES if r not in group['roles']]
+        if len(group['roles'])>=1:out.append(group)
+    return sorted(out,key=lambda g:(not g['complete'],sort_key(g['title'],g['id'])))
 
 def validate_assignments(hass,entry,candidate):
     """Validate changed inputs only. Preserve existing mappings if metadata disappears."""

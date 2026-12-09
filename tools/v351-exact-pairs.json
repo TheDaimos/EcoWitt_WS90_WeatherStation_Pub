@@ -1,8 +1,8 @@
 {
  "frontend/aie.js": [
   [
-   "s} from './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.",
-   "s} from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.11';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.11';\n/* Weather Station Premium · V2.2."
+   "from './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 D",
+   "from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.12';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.12';\n/* Weather Station Premium · V2.2.4 D"
   ],
   [
    "schlag\", \"precip_recent\": \"Niederschlag zuletzt\", \"snow_possible\": \"Schnee möglich\", \"",
@@ -61,8 +61,12 @@
  ],
  "frontend/sensor-ui.js": [
   [
+   "CS[k],h);if(s.status==='computed'&&k==='dew_point'){const t=sourceStatus(v.sourc",
+   "CS[k],h);if(s.status==='computed'&&k==='indoor_dew_point'){const t=sourceStatus(v.sources.indoor_temperature,SOURCE_SPECS.indoor_temperature,h),rh=sourceStatus(v.sources.indoor_humidity,SOURCE_SPECS.indoor_humidity,h);return t.status==='ready'&&rh.status==='ready'&&t.value>=-45&&t.value<=60&&rh.value>0;}if(s.status==='computed'&&k==='dew_point'){const t=sourceStatus(v.sourc"
+  ],
+  [
    "· externer Statistikzähler optional'};\n const source=v.sources[k],s=sourceStatus",
-   "· externer Statistikzähler optional'};\n // V3.5.1: without an own mm/h sensor WSP derives the intensity from the cumulative counter (WS90 has none).\n if(k==='rain_rate'&&!v.sources[k]?.entity&&v.sources.rain?.mode==='entity'&&v.sources.rain.entity&&(c._rawHass||c._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.backend==='native')return {status:'computed',warn:false,kind:'computed',text:'Aus kumulativem Zähler berechnet · externe mm/h-Anzeige optional'};\n const source=v.sources[k],s=sourceStatus"
+   "· externer Statistikzähler optional'};\n // V3.5.1: without an own mm/h sensor WSP derives the intensity from the cumulative counter (WS90 has none).\n if(k==='rain_rate'&&!v.sources[k]?.entity&&v.sources.rain?.mode==='entity'&&v.sources.rain.entity&&(c._rawHass||c._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.backend==='native')return {status:'computed',warn:false,kind:'computed',text:'Aus kumulativem Zähler berechnet · externe mm/h-Anzeige optional'};\n // WSP-PROD-009: indoor dew point calculated by the backend from indoor temperature and humidity (no UI calculation)\n if(k==='indoor_dew_point'){const x=v.sources[k],h=c._rawHass||c._hass,calc=x.mode==='calculated'||x.mode==='auto'&&!x.entity,unassigned=x.mode==='disabled'&&!x.entity&&(!x.origin||x.origin==='unassigned');\n  if(calc||unassigned){const ok=sourceReady(c,{sources:{...v.sources,[k]:{entity:'',mode:'calculated'}}},k),some=['indoor_temperature','indoor_humidity'].some(r=>v.sources[r]?.mode!=='disabled'&&v.sources[r]?.entity);\n   const live=h?.states?.['sensor.wetterstation_aie_eingangswerte']?.attributes?.innenraum,value=calc&&live?.taupunkt_quelle==='berechnet'&&Number.isFinite(live.taupunkt)?' · '+String(live.taupunkt).replace('.',',')+' °C':'';\n   if(calc)return ok?{status:'computed',warn:false,kind:'computed',text:'Wird vom System berechnet · manuelle Zuweisung möglich'+value}:some?{status:'computed',warn:true,kind:'warning',text:'Berechnung benötigt gültige Innentemperatur und Innenluftfeuchtigkeit'}:{status:'computed',warn:false,kind:'computed',text:'Wird berechnet, sobald Innentemperatur und -feuchte zugeordnet sind · manuelle Zuweisung möglich'};\n   if(ok)return {status:'disabled',warn:false,kind:'neutral',text:'Automatische Berechnung möglich · Zahnrad → „Automatisch“'};}}\n const source=v.sources[k],s=sourceStatus"
   ]
  ],
  "frontend/station-controls.js": [
@@ -191,6 +195,16 @@
   [
    " L135 123 Z\" fill=\"rgba(255,255,255,.31)\"/><g clip-path=\"url(#targetNeedleClip)\"",
    " L135 123 Z\" fill=\"rgba(255,255,255,.31)\"/><path id=\"needle-ice-tip\" d=\"M140 34 L154 124 Q156 132 146 140 L140 132 L134 140 Q124 132 126 124 Z\" fill=\"url(#needleIceTip)\" opacity=\"0\" pointer-events=\"none\"/><g clip-path=\"url(#targetNeedleClip)\""
+  ]
+ ],
+ "frontend/tests/native-demo.js": [
+  [
+   "ation',manufacturer:'Demo',model:'F582',weather:true},{id:'station_2',name:'Station 2',manufacturer:'Demo',weather:true},{id:'pc',name:'Arbeitsplatz PC',manufacturer:'Demo',weather:false}],candidates:Object.fromEntries(Object.k",
+   "ation',manufacturer:'Demo',model:'F582',integration:'simulation',category:'station',weather:true},{id:'station_2',name:'Station 2',manufacturer:'Demo',integration:'simulation',category:'suitable',weather:true},{id:'pc',name:'Arbeitsplatz PC',manufacturer:'Demo',integration:'simulation',category:'other',weather:false}],lightning_groups:[],candidates:Object.fromEntries(Object.k"
+  ],
+  [
+   "k==='sun'||k==='moon'?'calculated':k==='dew_point'?'auto':'disabled'}:sources[k]",
+   "k==='sun'||k==='moon'?'calculated':k==='dew_point'||k==='indoor_dew_point'?'auto':'disabled'}:sources[k]"
   ]
  ]
 }
