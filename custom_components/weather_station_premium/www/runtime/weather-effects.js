@@ -2,9 +2,9 @@
    V3.5.0 world, glass and sky extensions live in weather-effects-extras.js and are driven from the hooks below.
    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
-import {WeatherExtras} from './weather-effects-extras.js?v=3.6.15';
-import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.6.15';
-import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.6.15';
+import {WeatherExtras} from './weather-effects-extras.js?v=3.6.16';
+import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.6.16';
+import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.6.16';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const fin=v=>typeof v==='number'&&Number.isFinite(v);
@@ -164,12 +164,16 @@ export class WeatherGlass{
   for(const c of [this.canvas,this.stat,this.frost,this.fogc,this.sky].filter(Boolean)){c.width=cw;c.height=ch}
   for(const x of [this.gx,this.sxs,this.fxs,this.fgs,this.sx].filter(Boolean))x.setTransform(this.DPR,0,0,this.DPR,0,0);
   if(keep){this.sxs.drawImage(keep[0],0,0,w,h);this.fxs.drawImage(keep[1],0,0,w,h)}
-  const ogw=this.GW,ogh=this.GH,old=this.fog;this.CELL=w*h>9e5?8:6;this.GW=Math.ceil(w/this.CELL);this.GH=Math.ceil(h/this.CELL);
+  const ogw=this.GW,ogh=this.GH,old=this.fog;this._fogNOld=this.fogN;this.CELL=w*h>9e5?8:6;this.GW=Math.ceil(w/this.CELL);this.GH=Math.ceil(h/this.CELL);
   this.fog=new Float32Array(this.GW*this.GH);this.fogN=new Float32Array(this.GW*this.GH);this.prot=new Uint8Array(this.GW*this.GH);
-  for(let i=0;i<this.fogN.length;i++)this.fogN[i]=.7+.3*Math.random();
+  for(let i=0;i<this.fogN.length;i++)this.fogN[i]=ogw?this._fogNOld?.[Math.min(ogh-1,Math.floor(Math.floor(i/this.GW)*ogh/this.GH))*ogw+Math.min(ogw-1,Math.floor((i%this.GW)*ogw/this.GW))]??.7+.3*Math.random():.7+.3*Math.random();
   if(ogw)for(let y=0;y<this.GH;y++)for(let x=0;x<this.GW;x++)this.fog[y*this.GW+x]=old[Math.min(ogh-1,Math.floor(y*ogh/this.GH))*ogw+Math.min(ogw-1,Math.floor(x*ogw/this.GW))];
   this.fogLow.width=this.GW;this.fogLow.height=this.GH;this.fogImg=this.flx.createImageData(this.GW,this.GH);
-  this.buildPattern();this.buildSky();this.zones();this.extras?.resize();this.still();
+  // V3.6.16: a small size change (e.g. a tile a few px taller) keeps the glass droplet pattern and the stars; they are
+  // only rebuilt on the first layout or when the pixel density really changes.
+  if(!this.pattern||Math.abs((this._patternDPR||0)-this.DPR)>.15){this.buildPattern();this._patternDPR=this.DPR;}
+  if(!this.stars||!this._skyW||Math.abs(w-this._skyW)>40||Math.abs(h-this._skyH)>Math.max(60,this._skyH*.08)){this.buildSky();this._skyW=w;this._skyH=h;}
+  this.zones();this.extras?.resize();this.still();
  }
  zones(){this.zoneT=0;this.prot.fill(0);if(!this.protectSel||!this.W)return;const root=this.canvas.getRootNode?.()||document,r0=this.canvas.getBoundingClientRect();if(!r0.width)return;let list=[];
   try{list=[...root.querySelectorAll(this.protectSel)]}catch{return}

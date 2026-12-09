@@ -1,3 +1,10 @@
+# V3.6.16 DEV · Ruhige Wind-Kachel, Statistik in einer Zeile, größerer Verlauf auf Wunsch
+
+- **Wind:** Wechselt der Wind zwischen Windstille und Wind (oder ändern sich Geschwindigkeit und Richtung), bleibt der Kompass gleich groß. Vorher passte sich die Wertespalte dem Text an, der Kompass wurde schmaler und die ganze Karte ein paar Pixel niedriger. Die Ansicht ruckte, und der Wassertropfen-Effekt baute sich mit neuem Muster auf. Die Windwerte haben jetzt eine feste Breite für den längsten Fall („88,8 km/h · WSW“).
+- **Glas-Effekt:** Kleine Größenänderungen behalten Tropfenmuster, Sterne und Nebelstruktur; neu aufgebaut wird nur bei echter Größen- oder Auflösungsänderung.
+- **Detailansichten:** Minimum, Maximum, Ø Tag und Ø Nacht stehen in einer Zeile (auf sehr schmalen Karten 2 × 2). Die gesparte Höhe bekommt der Verlauf.
+- **Verlauf vergrößern:** Rechts über der letzten Uhrzeit sitzt der goldene Chevron aus dem Karussell. Ein Tipp lässt den Verlauf zusätzlich die freie Fläche neben dem aktuellen Wert nutzen; ein zweiter Tipp schaltet zurück. Die Wahl wird pro Browser gespeichert. Das gilt bei Temperatur, Luftdruck, Helligkeit und Niederschlag; bei Wind und Außenklima steht zwischen Wert und Verlauf ein Knopf, dort bleibt es wie bisher.
+
 # V3.6.15 DEV · Karussell: Federbewegung auch bei langsamen Bildern in Echtzeit
 
 - Die Federbewegung des Wetterkarussells rechnete pro Bild höchstens 0,1 s Zeit. Bei sehr langsamen Bildern (z. B. WebKit unter Last, rund 200 ms pro Bild) lief sie deshalb nur halb so schnell und brauchte über 3 s bis zum Stillstand. Jetzt zählt pro Bild bis zu 0,25 s, die Bewegung bleibt in Echtzeit. Bei normalen 16–33 ms pro Bild ändert sich nichts. Optik und Funktion sind sonst unverändert gegenüber V3.6.14.

@@ -207,6 +207,24 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual :is(.reading){display:flex!important;align-items:center;justify-content:center;min-height:30px;text-align:center;white-space:nowrap}
 .humidity-module .wsp-hum-cell .reading{font-size:26px;color:#7cc4ff}
 .humidity-module .wsp-short{display:none}
+/* V3.6.16: wind values keep one stable width (reserved for "88,8 km/h · WSW"), so calm <-> wind, a longer value or another
+   direction never resizes the compass and the card height (which made the whole view jump and the glass rebuild). */
+@container windmain (min-width:280px) and (max-width:360px){.overview:not([data-preset=one_pager]) .wind-module .windread[data-wsp-stable]{contain:inline-size;width:var(--wsp-wr)}}
+@container oneinstrument (min-width:261px){.overview[data-preset=one_pager] .wind-module .windread[data-wsp-stable]{contain:inline-size;width:var(--wsp-wr)}}
+.wind-module .windread[data-wsp-stable] [data-beaufort]>span:first-child{white-space:nowrap}
+/* V3.6.16: details — four statistics in one row (2 x 2 on very narrow cards); the saved row goes to the chart. A gold
+   chevron above the right time label lets the chart also use the free area beside the current value (stored per browser). */
+.detail .panel>.statgrid[data-wsp-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.detail .panel>.statgrid[data-wsp-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.detail .panel>.chart{position:relative}
+.detail .panel[data-wsp-extra]>.chart{height:calc(var(--wsp-ch) + var(--wsp-extra,0px))!important}
+.detail .panel[data-wsp-chart=tall]>.value{position:relative;z-index:2;text-shadow:0 0 10px #0b1522,0 0 4px #0b1522,0 0 2px #0b1522}
+.detail .panel[data-wsp-chart=tall]>.chart{margin-top:calc(-1 * var(--wsp-vh,0px) - 4px);height:calc(var(--wsp-ch) + var(--wsp-extra,0px) + var(--wsp-vh,0px) + 4px)!important}
+.detail .panel[data-wsp-chart=tall]>.chart .axis-high{left:auto!important;right:0}
+.detail .panel>.chart>.wsp-chart-size{position:absolute;right:-6px;bottom:16px;z-index:4;width:38px;height:34px;margin:0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 2px 3px #000b);-webkit-tap-highlight-color:transparent}
+.detail .panel>.chart>.wsp-chart-size svg{width:12px;height:22px;transform:rotate(-90deg);transition:transform .2s}
+.detail .panel[data-wsp-chart=tall]>.chart>.wsp-chart-size svg{transform:rotate(90deg)}
+.detail .panel>.chart>.wsp-chart-size:hover svg{filter:drop-shadow(0 0 4px #f4c36899) brightness(1.12)}
 /* V3.6.13: One-Pager — wind values on the left, the compass on the right where the tile has room (operator request);
    on very narrow tiles the original stacked layout stays. */
 @container oneinstrument (min-width:261px){.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size]{grid-template-areas:'values dial'!important;grid-template-columns:minmax(0,max-content) minmax(0,1fr)!important}
@@ -339,8 +357,35 @@ export function syncPanelHeads(card){
  if(sky){const icon=ref.closest('.panel-header')?.querySelector('.instrument-icon,.medal'),w=icon?Math.round(icon.getBoundingClientRect().width):0,fit=root.querySelector('.overview[data-preset=one_pager]');
   const e=Math.max(22,Math.min(fit?30:80,w||56));sky.style.setProperty('--sky-emblem',e+'px');sky.style.setProperty('--sky-name',size);sky.style.setProperty('--sky-name-ls',ls);}
 }
+// V3.6.16: reserve the wind value width once per layout (see CSS); the card's own fit then works inside it.
+function windStable(card){const root=card.shadowRoot;for(const read of root?.querySelectorAll('.wind-module .windread')||[]){const body=read.closest('.windbody'),live=read.querySelector('[data-live=wind_speed]');if(!body||!live)continue;
+  const key=[Math.round(body.getBoundingClientRect().width),body.dataset.size,root.querySelector('.overview')?.dataset.preset,live.querySelector('small')?.textContent].join('|');if(read._wspStableKey===key)continue;
+  const max=({compact:25,premium:23,maximized:21})[body.dataset.size]||23,probe=live.cloneNode(false),unit=document.createElement('small');probe.removeAttribute('data-live');
+  probe.style.cssText='position:absolute;visibility:hidden;left:0;top:0;width:max-content;white-space:nowrap;pointer-events:none';
+  const m=document.createElement('span');m.className='wind-measure';m.append('88,8');unit.textContent=live.querySelector('small')?.textContent||'km/h';m.append(unit);
+  const sep=document.createElement('span');sep.className='wind-separator';sep.textContent='·';const dir=document.createElement('span');dir.className='wind-cardinal metal-gold';dir.style.fontSize=max+'px';dir.textContent='WSW';
+  probe.append(m,sep,dir);live.parentElement.appendChild(probe);const need=Math.ceil(Math.max(probe.getBoundingClientRect().width,...[...read.querySelectorAll('.label')].map(l=>l.scrollWidth)))+2;probe.remove();
+  read._wspStableKey=key;read.style.setProperty('--wsp-wr',need+'px');if(!read.hasAttribute('data-wsp-stable'))read.setAttribute('data-wsp-stable','');}}
+const CHART_CHEV=`<svg viewBox="0 0 24 40" aria-hidden="true"><defs><linearGradient id="wspChartGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ce"/><stop offset=".3" stop-color="#e9cf96"/><stop offset=".55" stop-color="#8f6a3c"/><stop offset=".78" stop-color="#f3dcb0"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs><path d="M7 4 L19 20 L7 36" fill="none" stroke="url(#wspChartGold)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 4 L19 20 L7 36" fill="none" stroke="#fff5cd" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.6 -.6)"/></svg>`;
+function chartKey(card){return 'wsp.detail.chart:'+(card._config?.storage_key||card._config?.title||'card');}
+function chartTall(card){try{return localStorage.getItem(chartKey(card))==='tall'}catch{return false}}
+// V3.6.16: detail tiles — chart height = original + saved statistics row (+ value height when expanded).
+function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?.querySelectorAll('.detail .panel')||[]){const chart=pan.querySelector(':scope>.chart'),val=pan.querySelector(':scope>.value');if(!chart)continue;
+  if(!pan._wspChartBase||pan._wspChartBase.chart!==chart){const prev={...pan.dataset};delete pan.dataset.wspExtra;delete pan.dataset.wspChart;pan._wspChartBase={chart,h:chart.getBoundingClientRect().height};if(prev.wspChart)pan.dataset.wspChart=prev.wspChart;}
+  const base=pan._wspChartBase.h;if(!base)continue;pan.style.setProperty('--wsp-ch',base+'px');
+  const g=pan.querySelector(':scope>.statgrid'),cells=g?[...g.children].filter(x=>x.offsetParent):[];let extra=0;
+  if(g){const want=cells.length===4?(g.getBoundingClientRect().width>=290?'4':'2'):'';if((g.dataset.wspCols||'')!==want){if(want)g.dataset.wspCols=want;else delete g.dataset.wspCols;}}
+  if(cells.length===4){const rows=new Set(cells.map(x=>Math.round(x.getBoundingClientRect().top))).size,w=g.getBoundingClientRect().width,cols=Math.max(1,Math.floor((w+8)/(95+8))),before=Math.ceil(4/cols),rowH=cells[0].getBoundingClientRect().height+parseFloat(getComputedStyle(g).rowGap||'5');extra=Math.max(0,(before-rows)*rowH);}
+  pan.style.setProperty('--wsp-extra',Math.round(extra)+'px');if(!pan.hasAttribute('data-wsp-extra'))pan.setAttribute('data-wsp-extra','');
+  if(val)pan.style.setProperty('--wsp-vh',Math.round(val.getBoundingClientRect().height)+'px');
+  const flows=!!val&&[...pan.children].filter(x=>getComputedStyle(x).position!=='absolute'&&x.getBoundingClientRect().height).indexOf(chart)-[...pan.children].filter(x=>getComputedStyle(x).position!=='absolute'&&x.getBoundingClientRect().height).indexOf(val)===1;
+  const tall=chartTall(card)&&flows;if(tall)pan.dataset.wspChart='tall';else delete pan.dataset.wspChart;
+  let btn=chart.querySelector(':scope>.wsp-chart-size');if(btn&&!flows){btn.remove();btn=null;}if(!btn&&flows){btn=document.createElement('button');btn.type='button';btn.className='wsp-chart-size';btn.innerHTML=CHART_CHEV;chart.appendChild(btn);}
+  if(btn){const t=tall?'Verlauf wieder unter den Wert setzen':'Verlauf neben den Wert vergrößern';btn.setAttribute('aria-label',t);btn.title=t;btn.setAttribute('aria-pressed',String(tall));}}
+ if(root&&!root._wspChartBound){root._wspChartBound=true;root.addEventListener('click',e=>{const b=e.target.closest?.('.wsp-chart-size');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  try{localStorage.setItem(chartKey(card),chartTall(card)?'normal':'tall')}catch{}syncDetailChart(card);},true);}}
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);windStable(card);syncDetailChart(card);if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});

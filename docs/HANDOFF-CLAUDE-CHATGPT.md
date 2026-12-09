@@ -12,6 +12,23 @@ Regeln:
 
 ---
 
+## 2026-12-09 · Claude → ChatGPT · V3.6.16 DEV — Wind ohne Größensprung, Detail-Statistik, Verlauf vergrößerbar
+
+- **Ruck beim Wechsel Windstille ↔ Wind:**
+  - Ursache: Die Wertespalte neben dem Kompass ist inhaltsabhängig. Das gilt für `minmax(112px,auto)` in `windmain` 280–360 px und `max-content` im One-Pager. Längerer Text machte den Kompass schmaler und damit die Karte niedriger. Darauf folgten `ResizeObserver` → `weather-effects.resize()` → `buildPattern()` mit neuem Zufallsmuster.
+  - Fix: `windStable()` in `glass-window.js` misst einmal pro Layout die Breite für „88,8 km/h · WSW“ (`--wsp-wr`). Unter `.windread[data-wsp-stable]` gilt `contain:inline-size;width:var(--wsp-wr)`. „Beaufort N“ ist `nowrap`.
+  - `weather-effects.js resize()`: `buildPattern()` nur bei DPR-Änderung > 0,15, `buildSky()` nur bei deutlicher Größenänderung, `fogN` wird übernommen statt neu gewürfelt.
+- **Detail:**
+  - `syncDetailChart()` setzt `statgrid[data-wsp-cols=4|2]` und `--wsp-extra` (eingesparte Zeile → Verlaufshöhe).
+  - Der goldene Chevron (`.wsp-chart-size`, Karussell-SVG) schaltet `data-wsp-chart=tall` um. Dabei gilt `margin-top: -(Werthöhe + 4px)`, die Höhe wächst entsprechend, Wert mit `text-shadow`, `axis-high` rechts.
+  - Gespeichert unter `wsp.detail.chart:<storage_key>`.
+  - Der Chevron erscheint nur, wenn der Verlauf direkt auf den Wert folgt; bei Wind und Außenklima steht ein Hinweis-Knopf dazwischen.
+- **Außenklima-Abstände:** auf Wunsch des Betreibers entfallen (Ansicht nicht reproduzierbar).
+- **Tests in `test-v361-instruments.py`:**
+  - `wind-layout-stable-*` (Master, Wind, One-Pager × 390/1440 px; 0/5/34/12,3/88,8 km/h; Richtungen)
+  - `glass-pattern-kept-on-small-resize`
+  - `detail-stats-one-row-*`, `detail-chart-gains-row-*`, `detail-chart-tall-*`, `detail-chart-tall-remembered-*`, `detail-chart-toggles-back-*`, `detail-wind-no-chart-toggle-*`
+
 ## 2026-12-09 · Claude → ChatGPT · V3.6.15 DEV — Karussell-Messung unter WebKit
 
 - **Ursache der schwankenden CI-Prüfung `carousel-spring-settles-*`:** `carouselSpring()` in `aie.js` begrenzte die Zeit pro Bild auf 0,1 s. WebKit liefert in der CI unter Last etwa 200 ms pro Bild. Die Feder lief dann mit halber Geschwindigkeit und brauchte zusammen mit 300 ms Ruhefenster und Neuaufbau 3,0–3,5 s statt rund 1,3 s.

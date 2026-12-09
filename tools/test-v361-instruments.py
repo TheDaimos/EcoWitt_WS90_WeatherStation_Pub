@@ -180,6 +180,43 @@ with sync_playwright() as pw:
         check(f'one-pager-climate-values-prominent-{w}',len(g['hum'])>=2 and g['ref'] and all(x['fs']>=min(max(g['ref']),24)-0.5 and not x['over'] and x['small'] for x in g['hum']),g)
         if w==834:p.screenshot(path=str(out/'one-pager-wind-climate-834.png'))
         p.close()
+    # --- V3.6.16: calm <-> wind never resizes the compass / card (the jump that rebuilt the glass), any speed or direction ---
+    WSTATE="""()=>{const r=demoCard.shadowRoot,q=s=>r.querySelector(s),H=e=>Math.round(e.getBoundingClientRect().height*10)/10;return {dial:H(q('.wind-module .dial')),shell:H(q('.shell')),wrap:[...r.querySelectorAll('.wind-module .windread [data-beaufort]>span:first-child')].some(e=>e.getClientRects().length>1)}}"""
+    for w,h in [(390,844),(1440,900)]:
+        for preset in ['master','wind','one_pager']:
+            p=page(b,w,h);p.evaluate(f"demoCard._setPreset('{preset}')");p.wait_for_timeout(500);seen=[]
+            for sp,ang in [(0,250),(5,250),(34,250),(12.3,0),(0,90),(88.8,200)]:
+                p.evaluate(f"()=>window.changeWind({ang},{sp},{sp})");p.wait_for_timeout(900);seen.append(p.evaluate(WSTATE))
+            check(f'wind-layout-stable-{preset}-{w}',len({x['dial'] for x in seen})==1 and len({x['shell'] for x in seen})==1 and not any(x['wrap'] for x in seen),seen)
+            p.close()
+    # the glass keeps its droplet pattern on a small size change
+    p=page(b,390,844);p.evaluate("demoCard._setPreset('master')");p.wait_for_timeout(500)
+    g0=p.evaluate("()=>{const g=demoCard._glass;window.__pat=g?.pattern;return !!g}")
+    if g0:
+        p.evaluate("()=>{const s=document.createElement('style');s.textContent='.wind-module{padding-bottom:14px!important}';demoCard.shadowRoot.appendChild(s)}");p.wait_for_timeout(800)
+        check('glass-pattern-kept-on-small-resize',p.evaluate("()=>demoCard._glass.pattern===window.__pat&&!!window.__pat"))
+    p.close()
+    # --- V3.6.16: detail tiles — four statistics in one row, chart gains the row; gold chevron enlarges the chart ---
+    DET="""()=>{const pan=demoCard.shadowRoot.querySelector('.detail .panel'),q=s=>pan.querySelector(s),R=e=>e.getBoundingClientRect(),g=q(':scope>.statgrid'),cells=g?[...g.children]:[];
+     return {tall:pan.dataset.wspChart||'',panel:Math.round(R(pan).height),chart:Math.round(R(q(':scope>.chart')).height),chartTop:Math.round(R(q(':scope>.chart')).top),valTop:Math.round(R(q(':scope>.value')).top),valBottom:Math.round(R(q(':scope>.value')).bottom),
+      rows:new Set(cells.map(x=>Math.round(R(x).top))).size,n:cells.length,cut:cells.some(x=>x.scrollWidth>x.clientWidth+1),btn:!!q('.wsp-chart-size'),detail:!!demoCard.shadowRoot.querySelector('.detail'),history:!!demoCard.shadowRoot.querySelector('.detail [data-history-view],.history-view')}}"""
+    for w in (390,1024):
+        p=page(b,w,900);p.evaluate("()=>{try{localStorage.removeItem([...Object.keys(localStorage)].find(k=>k.startsWith('wsp.detail.chart'))||'-')}catch{}}")
+        p.evaluate("()=>demoCard.shadowRoot.querySelector('.panel [data-open=temperature]').click()");p.wait_for_function("()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')",timeout=20000);p.wait_for_timeout(500);a0=p.evaluate(DET)
+        check(f'detail-stats-one-row-{w}',a0['n']==4 and a0['rows']==1 and not a0['cut'],a0)
+        check(f'detail-chart-gains-row-{w}',a0['chart']>=(225 if w==390 else 205) and a0['btn'] and not a0['tall'],a0)
+        p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(500);a1=p.evaluate(DET)
+        check(f'detail-chart-tall-{w}',a1['tall']=='tall' and a1['detail'] and a1['chart']>a0['chart']+40 and a1['chartTop']<=a1['valTop']+6 and a1['panel']==a0['panel'],[a0,a1])
+        p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.wait_for_timeout(800);p.evaluate(CLOSE)
+        p.evaluate("()=>demoCard.shadowRoot.querySelector('.panel [data-open=temperature]').click()");p.wait_for_function("()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')",timeout=20000);p.wait_for_timeout(500)
+        check(f'detail-chart-tall-remembered-{w}',p.evaluate(DET)['tall']=='tall')
+        p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(400)
+        check(f'detail-chart-toggles-back-{w}',p.evaluate(DET)['tall']=='' and p.evaluate(DET)['chart']==a0['chart'])
+        p.wait_for_function("()=>demoCard.shadowRoot.querySelector('[data-back]')",timeout=20000);p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-back]').click()");p.wait_for_function("()=>[...demoCard.shadowRoot.querySelectorAll('.panel [data-open=wind_speed]')].some(b=>b.offsetParent)",timeout=20000);p.wait_for_timeout(500)
+        p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('.panel [data-open=wind_speed]')].find(b=>b.offsetParent).click()");p.wait_for_function("()=>demoCard.shadowRoot.querySelector('.detail .panel[data-panel^=wind]>.chart')||demoCard.shadowRoot.querySelector('.detail .wind-module')",timeout=20000);p.wait_for_timeout(800)
+        check(f'detail-wind-no-chart-toggle-{w}',not p.evaluate(DET)['btn'])
+        if w==390:p.screenshot(path=str(out/'detail-v3616-390.png'))
+        p.close()
     # other presets keep values right of the compass unless configured
     p=page(b,1440,900);p.evaluate("demoCard._setPreset('wind')");p.wait_for_timeout(500)
     check('wind-preset-layout-unchanged',p.evaluate("()=>getComputedStyle(demoCard.shadowRoot.querySelector('.wind-module .windbody')).gridTemplateAreas")!='"values dial"');p.close()
