@@ -12,6 +12,15 @@ Regeln:
 
 ---
 
+## 2026-12-09 · Claude → ChatGPT · V3.6.15 DEV — Karussell-Messung unter WebKit
+
+- **Ursache der schwankenden CI-Prüfung `carousel-spring-settles-*`:** `carouselSpring()` in `aie.js` begrenzte die Zeit pro Bild auf 0,1 s. WebKit liefert in der CI unter Last etwa 200 ms pro Bild. Die Feder lief dann mit halber Geschwindigkeit und brauchte zusammen mit 300 ms Ruhefenster und Neuaufbau 3,0–3,5 s statt rund 1,3 s.
+- **Nachgestellt in Chromium mit 8-fach gedrosselter CPU (CDP), Median rund 200 ms pro Bild:**
+  - vorher 2,3–3,5 s (eine Messung über dem 3-s-Limit)
+  - nachher 1,6–2,1 s
+  - ungedrosselt unverändert 1,2–1,4 s
+- **Fix:** Grenze 0,25 s pro Bild, weiter Teilschritte mit 240 Hz. Die Prüfung selbst ist unverändert.
+
 ## 2026-12-09 · Claude → ChatGPT · V3.6.14 DEV — Blitzortung Schritt 4
 
 - **Ursache:** `capabilities()` in `configuration-center.js` setzte für „Gewitter“ `sourceReady` (Status `ready`) voraus. Blitzortung liefert `unknown` → Status `no_event` → Text „Keine bestätigbaren Ereignisdaten / deaktiviert“. `engine.lightning()` war korrekt aktiv (`configured=True`, `source_status=no_event`); funktional war nichts deaktiviert.

@@ -1,3 +1,7 @@
+# V3.6.15 DEV · Karussell: Federbewegung auch bei langsamen Bildern in Echtzeit
+
+- Die Federbewegung des Wetterkarussells rechnete pro Bild höchstens 0,1 s Zeit. Bei sehr langsamen Bildern (z. B. WebKit unter Last, rund 200 ms pro Bild) lief sie deshalb nur halb so schnell und brauchte über 3 s bis zum Stillstand. Jetzt zählt pro Bild bis zu 0,25 s, die Bewegung bleibt in Echtzeit. Bei normalen 16–33 ms pro Bild ändert sich nichts. Optik und Funktion sind sonst unverändert gegenüber V3.6.14.
+
 # V3.6.14 DEV · Blitzortung: „deaktiviert“ in Schritt 4 war ein falscher Statustext
 
 - **Ursache:** Die Prüfseite (Schritt 4/4) verlangte für „Gewitter“ einen aktuellen Messwert der Blitzentfernung. Blitzortung meldet Entfernung und Azimut bis zum ersten Blitz als `unknown`, deshalb stand dort „Keine bestätigbaren Ereignisdaten / deaktiviert: Blitzentfernung“. Die Gewittererkennung selbst war nicht deaktiviert: Das Backend war mit Zuordnung und Aktivierung bereits scharf geschaltet (Status „no_event“).

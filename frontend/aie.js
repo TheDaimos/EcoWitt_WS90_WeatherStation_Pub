@@ -1,12 +1,12 @@
-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.6.14';
+import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.6.15';
 import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
 import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.12';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.14';
-import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.14';
+import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.15';
+import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.15';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
 const LABELS=WEATHER_LABELS;
 const ICONS=WEATHER_DEFAULTS;
@@ -234,7 +234,9 @@ function carouselSpring(c,el){
  if(el._spring)return;const reduce=carReduce(),k=reduce?260:130,d=reduce?2*Math.sqrt(260):15;let last=null;
  const step=ts=>{
   if(!el._free||el._dragging){el._spring=null;return;}
-  const elapsed=last===null?1/60:Math.min(.1,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;
+  // V3.6.14: real time up to 0.25 s per frame (was 0.1 s): on slow frames (WebKit under load, ~200 ms) the spring ran at
+  // half speed and took >3 s to settle. Normal 16–33 ms frames are unchanged; 240 Hz sub-steps keep it stable.
+  const elapsed=last===null?1/60:Math.min(.25,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;
   for(let i=0;i<n;i++){el._vel+=(k*(el._target-el._phi)-d*el._vel)*dt;el._phi+=el._vel*dt;}
   if(Math.abs(el._target-el._phi)<.002&&Math.abs(el._vel)<.03){el._spring=null;el._phi=el._target;c._aieRotation=el._geo.R0+el._target;carouselExit(c,el);return;}
   carouselPaint(c,el);el._spring=requestAnimationFrame(step);};
