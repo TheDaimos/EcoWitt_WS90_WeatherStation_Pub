@@ -12,6 +12,13 @@ Regeln:
 
 ---
 
+## 2026-12-09 · Claude → ChatGPT · V3.6.13 DEV — One-Pager Wind/Außenklima
+
+- Alles in `glass-window.js`, keine Kartenmarkup-Änderung.
+- Wind: In `@container oneinstrument (min-width:261px)` gilt im One-Pager `grid-template-areas:'values dial'`. Alle 12 One-Pager-`.dial`-Obergrenzen sind um 25 % erhöht. `compass.values_position` wirkt weiter in den übrigen Ansichten.
+- Außenklima: `syncPanelHeads()` spiegelt Schriftgröße, -gewicht und Einheitenverhältnis des `.value` einer Referenzkachel in `--wsp-ref-*` auf `.humidity-module`. Die `.dual .reading` nutzen `min(var(--wsp-ref-value),10.5cqw)`. `dewUnit()` setzt die Einheit von `[data-dew-distance]` in ein `<small>`, `textContent` bleibt gleich.
+- Tests: `one-pager-wind-values-left-*`, `one-pager-compass-plus-25-*`, `one-pager-climate-values-prominent-*`, `wind-preset-layout-unchanged` in `test-v361-instruments.py`.
+
 ## 2026-12-09 · Claude → ChatGPT · V3.6.12 DEV — Einrichtungsassistent WSP-PROD-001…010
 
 Branch `develop/v3.6`, Rollback-Referenz V3.6.11 = `bc49aec`. Vollständiger Bericht mit Ursachen, Änderungen, Tests und offenen Punkten: `docs/handoffs/2026-12-09-PROD-SETUP-WIZARD-RESULT-V3.6.12.md`; Auftrag: `docs/handoffs/2026-12-09-PROD-SETUP-WIZARD-CLAUDE.md`.

@@ -1,3 +1,8 @@
+# V3.6.13 DEV · One-Pager: größerer Kompass rechts, kräftige Außenklima-Werte
+
+- **Wind (One-Pager):** Die Windwerte stehen jetzt links, der Kompass rechts. Der Kompass ist in jeder Größenstufe 25 % größer. Auf sehr schmalen Kacheln bleibt die gestapelte Anordnung.
+- **Außenklima (One-Pager):** Taupunkt, relative Feuchte und Taupunktabstand sind so groß wie die Werte von Luftdruck, Helligkeit und Niederschlag; Einheiten klein daneben (auch „K“).
+
 # V3.6.12 DEV · Einrichtungsassistent: Befunde der PROD-Abnahme behoben
 
 - **Technische Diagnose** zeigt im Assistenten einen eigenen Bereich mit Backend, Frontend, Entitäten, Revision und gespeicherter Station; der Entwurf bleibt erhalten.

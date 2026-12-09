@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.6.12",
+  "frontend_version": "3.6.13",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,7 +18,7 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "d42be0fd35f7ccae4657a98caca28193d3080d268b4a97a62b8aab167a2a1580",
+      "sha256": "5a99e949451913a6d228240f6dd30c86bb59755327f946c80befefcf32670dff",
       "bytes": 74719
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
@@ -894,8 +894,8 @@
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
     "glass-window.js": {
-      "sha256": "f5cf65941a0e1b70284d914dea1b9df1bcbf08afb0c7b93b2bebdcf0d595dde2",
-      "bytes": 117128
+      "sha256": "02d77f42088cbcab6e6c29fd94f1d72e6fefadccf0456fe466d9c07bdfbf0a49",
+      "bytes": 119408
     },
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
@@ -958,7 +958,7 @@
       "bytes": 53864
     },
     "weather-astro.js": {
-      "sha256": "d5e93315b433a63dacd98590a7467dd7acc15a5db5e17eeb36f50efe62b1e0c1",
+      "sha256": "9b3047b8806705f4550ddc76de0c50190b17eb525bd387839f215543f4716e2d",
       "bytes": 53842
     },
     "weather-catalog.js": {
@@ -970,20 +970,20 @@
       "bytes": 9412
     },
     "weather-effects-extras.js": {
-      "sha256": "80e7a17da50e3588d5b8a0ca4bd6e02175447d83b79127adfeebae24759ff350",
+      "sha256": "e22a1360b8427028992d253908f6330ddc6a25016c974e6bf244e2420457fddb",
       "bytes": 42685
     },
     "weather-effects-plus.js": {
-      "sha256": "35583497fd4013e081b7474250a9127dbb0db08460ad4ca0ce4793107d66a854",
+      "sha256": "5a40b61c021e083f63563544dfff795cac7454daf02e5d450c71c34ff3381795",
       "bytes": 16947
     },
     "weather-effects.js": {
-      "sha256": "de6fe9b321dee6d0c1020759aca8599d1d67e6085326ee711177b86c79457093",
+      "sha256": "4a52300453c0c85f5558d68dd2dc6284b114687d38824826602f895adae2e302",
       "bytes": 60273
     },
     "weather-station-premium.js": {
       "bytes": 178260,
-      "sha256": "56ba2978380fafcdf60978b2518031cc6094f6ad6984505ffe3e9093a46a4bb8"
+      "sha256": "db4cab3840f4df5efeb118f40162963cbed4820e6a8fab54dfb55bd0ec54b581"
     }
   }
 }

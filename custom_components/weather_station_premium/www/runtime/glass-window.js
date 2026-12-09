@@ -85,19 +85,19 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .sky-panel .skytitle .sky-emblem{width:var(--sky-emblem,56px);height:var(--sky-emblem,56px);flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px #0009)}
 /* V3.6.4: Beaufort description engraved like the panel titles instead of the heavy sans gold. */
 .wind-module [data-beaufort] .beaufort-description.metal-gold{font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:600;letter-spacing:.07em;background:linear-gradient(180deg,#fff0c8 0%,#f1d395 48%,#c9a463 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #3b2a1199)}
-/* V3.6.4: One-Pager compass about a third larger in every size step and fit mode. */
-.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:92px}
-.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:132px}
-.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:190px}
-.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:78px}
-.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:106px}
-.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:138px}
-.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:68px}
-.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:90px}
-.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:116px}
-.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:58px}
-.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:78px}
-.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:98px}
+/* V3.6.4: One-Pager compass about a third larger in every size step and fit mode; V3.6.13: another 25 % (values now on the left). */
+.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:115px}
+.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:165px}
+.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:238px}
+.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:98px}
+.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:132px}
+.overview[data-preset=one_pager][data-one-tight=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:172px}
+.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:85px}
+.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:112px}
+.overview[data-preset=one_pager][data-one-ultra=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:145px}
+.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:72px}
+.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:98px}
+.overview[data-preset=one_pager][data-one-wide=true] .wind-module.wind-module .windbody[data-size=maximized] .dial{max-width:122px}
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size]{--fit-dial:96px}
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=compact]{--fit-dial:74px}
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=maximized]{--fit-dial:118px}
@@ -207,6 +207,13 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual :is(.reading){display:flex!important;align-items:center;justify-content:center;min-height:30px;text-align:center;white-space:nowrap}
 .humidity-module .wsp-hum-cell .reading{font-size:26px;color:#7cc4ff}
 .humidity-module .wsp-short{display:none}
+/* V3.6.13: One-Pager — wind values on the left, the compass on the right where the tile has room (operator request);
+   on very narrow tiles the original stacked layout stays. */
+@container oneinstrument (min-width:261px){.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size]{grid-template-areas:'values dial'!important;grid-template-columns:minmax(0,max-content) minmax(0,1fr)!important}
+ .overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size] .dial{justify-self:center;width:100%}}
+/* V3.6.13: One-Pager — the three climate values as prominent as pressure, light and rain (size mirrored from those tiles). */
+.overview[data-preset=one_pager] .humidity-module .dual .reading{font-size:min(var(--wsp-ref-value,26px),10.5cqw)!important;font-weight:var(--wsp-ref-weight,inherit);line-height:1.05;min-height:0!important}
+.overview[data-preset=one_pager] .humidity-module .dual .reading small{font-size:var(--wsp-ref-unit,.5em)!important;margin-left:2px}
 @container wspdual (max-width:470px){.humidity-module .dual .wsp-hum-cell .wsp-long{display:none}.humidity-module .dual .wsp-hum-cell .wsp-short{display:inline}}
 @container wspdual (max-width:330px){.humidity-module .dual>div:last-child .wsp-long{display:none}.humidity-module .dual>div:last-child .wsp-short{display:inline}}
 `;
@@ -314,6 +321,9 @@ function nightStatus(card){const root=card.shadowRoot;for(const item of root?.qu
 function goldChevronLinks(root){for(const b of root?.querySelectorAll('.detail .hint[data-open]')||[]){const t=b.textContent;if(b.querySelector('.wsp-chev')||!/›\s*$/.test(t))continue;b.textContent=t.replace(/\s*›\s*$/,'');const c=document.createElement('span');c.className='wsp-chev';c.setAttribute('aria-hidden','true');b.append(c);b.classList.add('wsp-chev-link');}}
 /* V3.6.6: keep ß in uppercase titles (CSS uppercase maps ß to SS); the text content stays unchanged. */
 function keepEszett(root){for(const n of root?.querySelectorAll('.panel-header .name,.skytitle span,.instrument-heading .name')||[]){if(n.children.length||!n.textContent.includes('ß'))continue;const t=n.textContent;n.textContent='';for(const [k,part] of t.split('ß').entries()){if(k){const e=document.createElement('span');e.className='wsp-eszett';e.textContent='ß';n.append(e);}n.append(part);}}}
+// V3.6.13: "0,60 K" → "0,60 <small>K</small>" like the other readings; textContent stays identical for the card's own updates.
+function dewUnit(d){const fix=()=>{if(d.querySelector('small'))return;const m=/^(.*?\d)(\s*)(K|°F|°C)\s*$/.exec(d.textContent);if(!m)return;const sm=document.createElement('small');sm.textContent=m[3];d.replaceChildren(document.createTextNode(m[1]+m[2]),sm);};
+ fix();if(!d._wspUnit&&typeof MutationObserver==='function'){d._wspUnit=new MutationObserver(fix);d._wspUnit.observe(d,{childList:true,characterData:true,subtree:true});}}
 export function syncPanelHeads(card){
  const root=card.shadowRoot,ref=root?.querySelector('.grid>.panel:not(.wind-module):not(.humidity-module) .panel-header .name');
  const odd=[...(root?.querySelectorAll('.grid>.panel:is(.wind-module,.humidity-module) .panel-header .name')||[])],sky=root?.querySelector('.sky-panel .skytitle[data-sky-title=pair]');
@@ -321,6 +331,11 @@ export function syncPanelHeads(card){
  for(const n of odd){n.style.removeProperty('font-size');n.style.removeProperty('letter-spacing');}
  const cs=getComputedStyle(ref),size=cs.fontSize,ls=cs.letterSpacing;
  for(const n of odd){if(getComputedStyle(n).fontSize!==size)n.style.setProperty('font-size',size);if(getComputedStyle(n).letterSpacing!==ls)n.style.setProperty('letter-spacing',ls);}
+ // V3.6.13: the climate values take the value size of the same reference tiles (pressure, light, rain).
+ const val=ref.closest('.panel')?.querySelector(':scope>.value'),hum=root.querySelector('.humidity-module');
+ if(hum&&val){const vs=getComputedStyle(val),sm=val.querySelector('small'),unit=sm?(parseFloat(getComputedStyle(sm).fontSize)/parseFloat(vs.fontSize)).toFixed(3)+'em':'.5em';
+  for(const [k,v] of [['--wsp-ref-value',vs.fontSize],['--wsp-ref-weight',vs.fontWeight],['--wsp-ref-unit',unit]])if(hum.style.getPropertyValue(k)!==v)hum.style.setProperty(k,v);}
+ for(const d of root.querySelectorAll('.humidity-module [data-dew-distance]'))dewUnit(d);
  if(sky){const icon=ref.closest('.panel-header')?.querySelector('.instrument-icon,.medal'),w=icon?Math.round(icon.getBoundingClientRect().width):0,fit=root.querySelector('.overview[data-preset=one_pager]');
   const e=Math.max(22,Math.min(fit?30:80,w||56));sky.style.setProperty('--sky-emblem',e+'px');sky.style.setProperty('--sky-name',size);sky.style.setProperty('--sky-name-ls',ls);}
 }

@@ -8,7 +8,8 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.12/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+VERSION=(R/'VERSION').read_text().split()[0]
+out=R/('deliveries/V'+VERSION+'/qa')/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -51,7 +52,7 @@ with sync_playwright() as pw:
     click(p,'[data-cc-action=native-system]');p.wait_for_function(f"()=>{Q}.querySelector('#cc-diagnosis')",timeout=20000)
     d=p.evaluate(f"""()=>{{const x={Q}.querySelector('#cc-diagnosis'),r=x.getBoundingClientRect(),w={Q}.querySelector('.cc-wizard .cc-content').getBoundingClientRect();
      return {{text:x.textContent,visible:r.height>20&&r.bottom>w.top&&r.top<w.bottom,focus:{Q}.activeElement===x,step:{Q}.querySelector('.cc-wizard .cc-step').textContent,wizard:demoCard._ccNativeWizard}}}}""")
-    check('prod001-diagnosis-visible',d['visible'] and 'Backend' in d['text'] and 'Frontend' in d['text'] and '3.6.12' in d['text'],d)
+    check('prod001-diagnosis-visible',d['visible'] and 'Backend' in d['text'] and 'Frontend' in d['text'] and VERSION in d['text'],d)
     check('prod001-diagnosis-in-wizard',d['step']==step and d['wizard']==1 and d['focus'],d)
     check('prod001-diagnosis-reads-setup',p.evaluate("()=>window.__wsCalls.filter(x=>x==='weather_station_premium/setup').length>=1"))
     click(p,'[data-cc-action=native-system-close]')

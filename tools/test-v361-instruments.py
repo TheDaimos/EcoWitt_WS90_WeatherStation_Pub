@@ -162,6 +162,27 @@ with sync_playwright() as pw:
     # other presets keep their behaviour
     p=page(b,1440,900);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(500)
     check('one-pager-lunar-unchanged',not p.evaluate(GEO)['up']);p.close()
+    # --- V3.6.13 One-Pager: wind values left / compass right, compass +25 %, climate values as large as pressure/light/rain ---
+    OPW="""()=>{const r=demoCard.shadowRoot,q=s=>r.querySelector(s),b=q('.wind-module .windbody'),d=q('.wind-module .dial').getBoundingClientRect(),v=q('.wind-module .windread').getBoundingClientRect(),pan=q('.wind-module').getBoundingClientRect();
+     const ref=[...r.querySelectorAll('.grid>.panel:not(.wind-module):not(.humidity-module)>.value')].filter(e=>e.offsetParent).map(e=>parseFloat(getComputedStyle(e).fontSize));
+     const hum=[...r.querySelectorAll('.humidity-module .dual .reading')].filter(e=>e.offsetParent).map(e=>({fs:parseFloat(getComputedStyle(e).fontSize),over:e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>e.closest('.panel').getBoundingClientRect().right+1,small:!!e.querySelector('small'),text:e.textContent}));
+     return {areas:getComputedStyle(b).gridTemplateAreas,size:b.dataset.size,dialMax:parseFloat(getComputedStyle(q('.wind-module .dial')).maxWidth),valuesLeft:v.right<=d.left+2,inPanel:d.right<=pan.right+1&&d.left>=pan.left-1,ref,hum,
+      overflow:Math.max(0,q('.overview').scrollHeight-q('.overview').clientHeight)}}"""
+    BASE_DIAL={'':{'compact':92,'premium':132,'maximized':190},'tight':{'compact':78,'premium':106,'maximized':138},'ultra':{'compact':68,'premium':90,'maximized':116},'wide':{'compact':58,'premium':78,'maximized':98}}
+    for w,h in [(1440,900),(1194,834),(834,1194),(390,844)]:
+        p=page(b,w,h);p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(700)
+        ov=p.evaluate("()=>demoCard.shadowRoot.querySelector('.overview').dataset");mode='wide' if ov.get('oneWide')=='true' else 'ultra' if ov.get('oneUltra')=='true' else 'tight' if ov.get('oneTight')=='true' else ''
+        for size in ['compact','premium','maximized']:
+            p.evaluate(f"()=>{{demoCard.shadowRoot.querySelector('.windbody').dataset.size='{size}'}}");p.wait_for_timeout(250);g=p.evaluate(OPW)
+            check(f'one-pager-wind-values-left-{w}-{size}',g['areas']=='"values dial"' and g['valuesLeft'] and g['inPanel'],g)
+            check(f'one-pager-compass-plus-25-{w}-{size}',g['dialMax']==round(BASE_DIAL[mode][size]*1.25),[mode,g['dialMax']])
+        g=p.evaluate(OPW)
+        check(f'one-pager-climate-values-prominent-{w}',len(g['hum'])>=2 and g['ref'] and all(x['fs']>=min(max(g['ref']),24)-0.5 and not x['over'] and x['small'] for x in g['hum']),g)
+        if w==834:p.screenshot(path=str(out/'one-pager-wind-climate-834.png'))
+        p.close()
+    # other presets keep values right of the compass unless configured
+    p=page(b,1440,900);p.evaluate("demoCard._setPreset('wind')");p.wait_for_timeout(500)
+    check('wind-preset-layout-unchanged',p.evaluate("()=>getComputedStyle(demoCard.shadowRoot.querySelector('.wind-module .windbody')).gridTemplateAreas")!='"values dial"');p.close()
     # --- V3.6.6 Gläserne Instrumente: glass tiles in every preset, menu switch, persistence, off = original tiles --------
     PANELS="()=>[...demoCard.shadowRoot.querySelectorAll('section.panel,.view-hero')].filter(e=>e.offsetParent).map(e=>{const c=getComputedStyle(e);return [c.backgroundImage,c.backdropFilter||c.webkitBackdropFilter||'',c.boxShadow]})"
     GI="()=>demoCard.shadowRoot.querySelector('.shell').dataset.glassInstruments"
