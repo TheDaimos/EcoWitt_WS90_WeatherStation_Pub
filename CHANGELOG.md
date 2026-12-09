@@ -1,3 +1,9 @@
+# V3.6.10 DEV · Platin-Marker, Feinskala, Edelstahl zurück
+
+- **Außenklima-Instrument:** Ein Tipp schaltet weiter: Digital → Edelstahl → Bronze → Historie. Ein Doppeltipp auf das Spektrum wechselt den Marker zwischen **Lupen-Läufer** und **Doppelzeiger**. Der Lupen-Läufer ist ein Platinring mit Glaslinse, feiner 1-%-Skala und dem Messwert im Glas. Der Doppelzeiger hat zwei facettierte Platin-Spitzen, einen Lichtstrich und ein Wertschild. Rahmen und Marker werden pro Browser und Karte gespeichert.
+- **Feinskala:** Die Röhre trägt eine eingravierte Skala mit Strichen alle 2/5/10 % und winzigen Ziffern alle 10 %.
+- **Edelstahl-Rahmen:** Die originale Lünette ist zurück, jetzt vollständig: Ihr rechtes Ende war in der Grafik abgeschnitten und wirkte, als rage sie über den Rand. Sie passt in jede Breite; die Originaldatei bleibt unverändert.
+
 # V3.6.9 DEV · Bronze-Rahmen fürs Spektrum, ehrlicher Nachtstatus
 
 - **Außenklima-Spektrum:** Die Stahl-Lünette weicht einem Rahmen aus altem, massivem Bronze. Er hat Riefen und Einkerbungen, einen speckigen, ungleichmäßigen Glanz, Patina in den Vertiefungen, Lichtreflexe und tiefe Schatten. Gebaut ist er als Neun-Teile-Grafik, damit die Ecken auf jeder Breite erhalten bleiben. Er passt jetzt auch auf schmale Handys und bei vergrößerter Systemschrift in die Kachel. Die Originalgrafik bleibt im Projekt erhalten; das Generatorskript liegt unter `tools/generate-humidity-bronze-bezel.py`.

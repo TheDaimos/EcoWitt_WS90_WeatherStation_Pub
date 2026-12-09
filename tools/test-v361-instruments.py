@@ -9,7 +9,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.6.9/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.6.10/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -219,14 +219,31 @@ with sync_playwright() as pw:
     check('history-back-button-roomy',D['back'][0]>=38 and D['back'][1]<=13,D)
     p.close()
     # --- V3.6.9: humidity spectrum frame (old bronze nine-slice) fits narrow phones, also with enlarged system text -------------
-    for w in (360,390,412):
-        p=page(b,w,900);p.evaluate("demoCard._setPreset('master')");p.wait_for_timeout(700)
+    HK="(s=>'wsp.humidity.'+s+':'+(demoCard._id('humidity')||demoCard._config.title||'card'))"
+    for w,frame in ((360,'bronze'),(390,'bronze'),(412,'bronze'),(360,'steel'),(390,'steel'),(412,'steel')):
+        p=page(b,w,900);p.evaluate(f"()=>{{localStorage.setItem({HK}('frame'),'{frame}');demoCard._setPreset('master')}}");p.wait_for_timeout(700);p.evaluate("demoCard._update()");p.wait_for_timeout(200)
         for big in (False,True):
             if big:p.evaluate("()=>{const st=document.createElement('style');st.textContent='.humidity-module .spectrum-ticks{font-size:14px!important}.humidity-module .humidity-instrument .value{font-size:64px!important}.humidity-module .label{font-size:17px!important}';demoCard.shadowRoot.appendChild(st)}");p.wait_for_timeout(300)
             H=p.evaluate("""()=>{const R=demoCard.shadowRoot,m=R.querySelector('.humidity-module'),w=m.querySelector('.spectrum-wrap'),i=m.querySelector('.humidity-instrument'),t=m.querySelector('.spectrum-ticks'),pa=m.getBoundingClientRect(),a=w.getBoundingClientRect(),b=i.getBoundingClientRect(),c=t.getBoundingClientRect(),cs=getComputedStyle(w);
-             return {fits:a.left>=b.left-.5&&a.right<=b.right+.5&&b.right<=pa.right&&c.right<=pa.right&&t.scrollWidth<=t.clientWidth+1,steel:cs.backgroundImage.includes('steel-bezel'),bronze:cs.borderImageSource.includes('data:image/webp'),h:Math.round(a.height),a:[a.left,a.right],b:[b.left,b.right],p:[pa.left,pa.right]}}""")
-            check(f'humidity-frame-fits-{w}'+('-large-text' if big else ''),H['fits'] and not H['steel'] and H['bronze'] and 60<=H['h']<=74,H)
+             return {fits:a.left>=b.left-.5&&a.right<=b.right+.5&&b.right<=pa.right&&c.right<=pa.right&&t.scrollWidth<=t.clientWidth+1,steel:cs.backgroundImage.includes('steel-bezel'),bronze:cs.borderImageSource.includes('data:image/webp'),frame:i.dataset.frame,h:Math.round(a.height),a:[a.left,a.right],b:[b.left,b.right],p:[pa.left,pa.right]}}""")
+            check(f'humidity-frame-fits-{frame}-{w}'+('-large-text' if big else ''),H['fits'] and not H['steel'] and H['bronze'] and H['frame']==frame and 60<=H['h']<=74,H)
         p.close()
+    # --- V3.6.10: tap cycles Digital → Edelstahl → Bronze → Historie; double tap on the spectrum switches the platinum marker ---
+    p=page(b,1240,900);p.evaluate(f"()=>{{for(const k of ['frame','marker'])localStorage.removeItem({HK}(k));localStorage.setItem(demoCard._humidityKey(),'digital');demoCard._setPreset('master')}}");p.wait_for_timeout(600);p.evaluate("demoCard._restoreHumidity();demoCard._update()");p.wait_for_timeout(300)
+    ST="()=>{const b=demoCard.shadowRoot.querySelector('.humidity-instrument');return [b.dataset.mode,b.dataset.mode==='spectrum'?b.dataset.frame:'',b.dataset.marker]}"
+    inst=p.locator('weather-station-premium .humidity-instrument .label').first
+    seq=[p.evaluate(ST)[0]]
+    for _ in range(4):
+        inst.click();p.wait_for_timeout(450);x=p.evaluate(ST);seq.append(x[0] if x[0]!='spectrum' else x[1])
+    check('humidity-tap-cycle',seq==['digital','steel','bronze','history','digital'],seq)
+    inst.click();p.wait_for_timeout(450)
+    m0=p.evaluate(ST);wl=p.locator('weather-station-premium .humidity-instrument .spectrum-wrap');wl.scroll_into_view_if_needed();p.wait_for_timeout(150);bb=wl.bounding_box()
+    p.mouse.dblclick(bb['x']+bb['width']*.4,bb['y']+bb['height']/2);p.wait_for_timeout(450);m1=p.evaluate(ST)
+    check('humidity-double-tap-marker',m0[0]=='spectrum' and m0[1]=='steel' and m1[:2]==m0[:2] and m1[2]!=m0[2] and m0[2]=='lens',[m0,m1])
+    MK=p.evaluate("""()=>{const R=demoCard.shadowRoot,b=R.querySelector('.humidity-instrument'),l=b.querySelector('.wsp-lens'),n=b.querySelector('.wsp-needles'),sc=b.querySelector('.wsp-scale');return {lens:getComputedStyle(l).display,needles:getComputedStyle(n).display,lsrc:l.src.startsWith('data:image/svg+xml'),nums:sc?sc.querySelectorAll('i').length:0,v:b.querySelector('.wsp-marker').dataset.v,hum:b.querySelector('.spectrum-pointer').style.getPropertyValue('--hum')}}""")
+    check('humidity-platinum-markers',MK['needles']=='block' and MK['lens']=='none' and MK['lsrc'] and MK['nums']==9 and MK['v']==str(round(float(MK['hum'].rstrip('%')))),MK)
+    p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.wait_for_timeout(1200);p.evaluate("demoCard._setPreset('master')");p.wait_for_timeout(500)
+    check('humidity-choices-persist',p.evaluate(ST)==['spectrum','steel','needles'],p.evaluate(ST));p.close()
     # --- V3.6.9: after civil dusk the sun's highlighted event reads as the night state, not "Es wird dunkel" ---------------
     import datetime as _dt
     for hh,expect in ((21,'night'),(11,'day')):
