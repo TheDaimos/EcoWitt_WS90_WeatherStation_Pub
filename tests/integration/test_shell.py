@@ -372,3 +372,87 @@ async def test_prod_002_008_device_categories_and_semantic_filter(hass):
     assert c[trend]['technical']
     assert room not in {x['id'] for x in report['candidates']['temperature']} # indoor never outdoor
     cos={x['id']:x for x in report['candidates']['co']};assert cos[co]['service'] and 'keine lokale Messung' in cos[co]['reason'] and co not in {x['id'] for x in report['candidates']['co2']}
+
+# ---- V3.6.14: Blitzortung on real DEV – "Schritt 4 meldet deaktiviert" (cause: step-4 text only; backend stays armed) ----
+def _lx(e,states,now):
+    return e.lightning(states,now)
+def _bo_engine(prefix='gewitterradar',enabled=True,radius=30,timeout=10):
+    from custom_components.weather_station_premium.engine import Engine
+    from custom_components.weather_station_premium.model import defaults
+    cfg=defaults()
+    for r in ('distance','counter','azimuth'):cfg['sources']['lightning_'+r]={'entity':f'sensor.{prefix}_lightning_{r}','mode':'entity'}
+    cfg['lightning'].update(enabled=enabled,radius_km=radius,timeout_minutes=timeout)
+    e=Engine(cfg,None);e.startup=False;return e
+class _St:
+    def __init__(self,state,unit,ts,**attrs):
+        from datetime import datetime,timezone
+        self.state=state;self.attributes={'unit_of_measurement':unit,**attrs};t=datetime.fromtimestamp(ts,timezone.utc)
+        self.last_reported=self.last_changed=self.last_updated=t
+def _bo_states(prefix,now,count,distance='unknown',azimuth='unknown',dist_ts=None,count_ts=None,**kw):
+    return {f'sensor.{prefix}_lightning_counter':_St(str(count),'↯',count_ts or now,state_class='total_increasing'),
+            f'sensor.{prefix}_lightning_distance':_St(str(distance),'km',dist_ts or now),
+            f'sensor.{prefix}_lightning_azimuth':_St(str(azimuth),'°',dist_ts or now),**kw}
+
+async def test_v3614_01_assigned_counter0_unknown_is_ready_waiting(hass):
+    entry=await create(hass);_,ids=await _blitzortung(hass,'Gewitterradar','gewitterradar')
+    cfg=deepcopy(entry.options['configuration'])
+    for r in ('distance','counter','azimuth'):cfg['sources']['lightning_'+r]={'entity':ids[r],'mode':'entity'}
+    cfg['lightning'].update(enabled=True,radius_km=25,timeout_minutes=20)
+    entry.runtime_data.apply(cfg,0);await hass.async_block_till_done();rt=entry.runtime_data
+    state,attrs=rt.engine.output['sensor.wetterstation_blitzaktivitaet']
+    assert state=='idle' and attrs['ereignis']['configured'] and attrs['ereignis']['source_status']=='no_event' and not attrs['ereignis']['active']
+    assert attrs['ereignis']['last_near_km'] is None # unknown is never 0 km
+    assert not any('Gewitter' in m for m in rt.engine.output['sensor.wetterstation_aie_bewertung'][1].get('nicht_bewertbar',[]) or [])
+    # 08: HA restart without lightning events – configuration, radius and delay survive, detection stays armed
+    assert await hass.config_entries.async_reload(entry.entry_id);await hass.async_block_till_done()
+    rt=entry.runtime_data;rt.refresh();state,attrs=rt.engine.output['sensor.wetterstation_blitzaktivitaet']
+    assert state=='idle' and attrs['ereignis']['source_status']=='no_event' and not attrs['ereignis']['active']
+    assert entry.options['configuration']['lightning']=={**entry.options['configuration']['lightning'],'enabled':True,'radius_km':25,'timeout_minutes':20}
+    # 06 (entity level): unavailable vs. missing entity are reported separately
+    hass.states.async_set(ids['counter'],'unavailable',{'unit_of_measurement':'↯'});rt.refresh()
+    assert rt.engine.output['sensor.wetterstation_blitzaktivitaet'][1]['ereignis']['source_status']=='unavailable'
+    hass.states.async_remove(ids['counter']);rt.refresh()
+    assert rt.engine.output['sensor.wetterstation_blitzaktivitaet'][1]['ereignis']['source_status']=='missing'
+    hass.states.async_set(ids['counter'],'0',{'unit_of_measurement':'↯','state_class':'total_increasing'});await hass.async_block_till_done()
+    assert rt.engine.output['sensor.wetterstation_blitzaktivitaet'][1]['ereignis']['source_status']=='no_event' # recovers by itself (state listener)
+
+async def test_v3614_02_to_05_first_strike_radius_and_expiry():
+    import time
+    e=_bo_engine(radius=30,timeout=10);P='gewitterradar';t=int(time.time())-3600 # whole seconds: datetime round-trip of fractional stamps can land a hair after 'now'
+    r=e.lightning(_bo_states(P,t,0),t);assert r['source_status']=='no_event' and not r['active']
+    # 02/03 first valid strike after the wizard, inside the radius
+    r=e.lightning(_bo_states(P,t+10,1,12.4,215,dist_ts=t+10,count_ts=t+10),t+10)
+    assert r['active'] and r['last_near_km']==12.4 and r['last_near_azimuth']==215 and r['source_status']=='ready',repr(r)
+    # 04 strike outside the radius does not extend or create activity
+    r=e.lightning(_bo_states(P,t+20,2,80,90,dist_ts=t+20,count_ts=t+20),t+20)
+    assert r['active'] and r['last_near_km']==12.4 # still the earlier near strike within the delay
+    e2=_bo_engine(radius=30,timeout=10);e2.lightning(_bo_states(P,t,0),t)
+    r=e2.lightning(_bo_states(P,t+10,1,80,90,dist_ts=t+10,count_ts=t+10),t+10);assert not r['active'] and r['last_near_km'] is None and r['source_status']=='ready'
+    # 05 after the delay activity ends; Blitzortung returns to unknown → ready/waiting again, nothing invented
+    later=t+10+10*60+1
+    r=e.lightning(_bo_states(P,later,2,dist_ts=later,count_ts=t+20),later)
+    assert not r['active'] and r['source_status']=='no_event'
+
+async def test_v3614_06_07_09_10_outage_disabled_other_site_invalid_distance():
+    import time
+    t=int(time.time())-3600
+    # 06 communication outage and automatic recovery: a strike after recovery is detected without re-setup
+    e=_bo_engine();P='gewitterradar'
+    e.lightning(_bo_states(P,t,3),t)
+    down=_bo_states(P,t+10,3);down[f'sensor.{P}_lightning_counter']=_St('unavailable','↯',t+10)
+    r=e.lightning(down,t+10);assert r['source_status']=='unavailable' and not r['active']
+    r=e.lightning(_bo_states(P,t+20,3),t+20);assert r['source_status']=='no_event'
+    r=e.lightning(_bo_states(P,t+30,4,8,10,dist_ts=t+30,count_ts=t+30),t+30);assert r['active'] and r['last_near_km']==8
+    # 07 detection disabled by the operator: never active, status disabled, entities stay assigned
+    e=_bo_engine(enabled=False);e.lightning(_bo_states(P,t,0),t)
+    r=e.lightning(_bo_states(P,t+10,1,5,10,dist_ts=t+10,count_ts=t+10),t+10)
+    assert r['source_status']=='disabled' and not r['active'] and not r['configured'] and r['distance_entity']==f'sensor.{P}_lightning_distance'
+    # 09 a differing Blitzortung location (renamed entity IDs) works the same way
+    e=_bo_engine(prefix='zz_custom_renamed');Q='zz_custom_renamed';e.lightning(_bo_states(Q,t,7),t)
+    r=e.lightning(_bo_states(Q,t+10,8,20,300,dist_ts=t+10,count_ts=t+10),t+10);assert r['active'] and r['last_near_km']==20
+    # 10 counter rises but the distance is missing/invalid: no event and never 0 km
+    for bad in ('unknown','unavailable','abc','-3'):
+        e=_bo_engine();e.lightning(_bo_states(P,t,0),t)
+        r=e.lightning(_bo_states(P,t+10,1,bad,dist_ts=t+10,count_ts=t+10),t+10)
+        assert not r['active'] and r['last_near_km'] is None,(bad,r)
+        assert r['source_status'] in ({'no_event'} if bad=='unknown' else {'unavailable'} if bad=='unavailable' else {'invalid_distance'}),(bad,r['source_status'])

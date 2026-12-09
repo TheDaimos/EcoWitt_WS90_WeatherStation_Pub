@@ -2,7 +2,7 @@
  "frontend/aie.js": [
   [
    "from './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 D",
-   "from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.13';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.13';\n/* Weather Station Premium · V2.2.4 D"
+   "from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.14';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.14';\n/* Weather Station Premium · V2.2.4 D"
   ],
   [
    "schlag\", \"precip_recent\": \"Niederschlag zuletzt\", \"snow_possible\": \"Schnee möglich\", \"",
@@ -31,6 +31,10 @@
   [
    "l bleiben unverändert.</small></div>`;}\nfunction general(c,asset){return `<div class=\"info-section\">${weatherEngineContent(c)}<div class=\"aie-setting\"><span>Wette",
    "l bleiben unverändert.</small></div>`;}\n// V3.6.6: Gläserne Instrumente (operator): glass tiles so the sky effects glide on behind every instrument.\nfunction glassInstrumentsSetting(c){const on=glassInstrumentsOn(c);return `<div class=\"aie-setting aie-glass-instruments\"><span>Gläserne Instrumente</span><div class=\"aie-size-options\" role=\"group\" aria-label=\"Gläserne Instrumente\">${[['off','Aus'],['on','An']].map(([v,l])=>`<button type=\"button\" data-aie-glass-instruments=\"${v}\" aria-pressed=\"${(v==='on')===on}\">${l}</button>`).join('')}</div><small>Instrumente aus Glas: Sterne, Sternschnuppen, Polarlichter und Wolken ziehen hinter allen Kacheln weiter. Wirkt mit Lebendig und Lebendig+; Speicherung pro Browser und Karte.</small></div>`;}\nfunction general(c,asset){return `<div class=\"info-section\">${weatherEngineContent(c)}${glassInstrumentsSetting(c)}<div class=\"aie-setting\"><span>Wette"
+  ],
+  [
+   "iguration ungültig',unavailable:'Quelle nicht verfügbar',ready:'Empfangsbereit',invalid_distance:'Entfernung ungültig',invalid_counter:'Zähler ungültig',no_event:'Zugeordnet · derzeit keine Blitzdaten'}[s.source_status]||'Nicht e",
+   "iguration ungültig',unavailable:'Quelle vorübergehend nicht verfügbar',missing:'Entität fehlt in HA',ready:'Empfangsbereit',invalid_distance:'Entfernung ungültig',invalid_counter:'Zähler ungültig',no_event:'Bereit – wartet auf Blitzdaten'}[s.source_status]||'Nicht e"
   ],
   [
    "ettereffekte',preview:'Effekt-Vorschau',configuration:'Sensoren & Einrichtung',s",

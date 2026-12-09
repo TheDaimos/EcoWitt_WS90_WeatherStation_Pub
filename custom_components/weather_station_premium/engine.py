@@ -63,7 +63,9 @@ class Engine:
             if d<=radius:
                 last=dt;last_km=d;az=states.get(ae);az=numeric(az.state) if az else None;last_az=az if az is not None and 0<=az<=360 else None
         active=configured and last>0 and 0<=now-last<timeout*60
-        status='disabled' if not cfg['enabled'] else 'invalid_config' if not configured else 'unavailable' if ds is None or cs is None or ds.state=='unavailable' or cs.state=='unavailable' else 'no_event' if cs.state=='unknown' or ds.state=='unknown' else 'invalid_counter' if not valid else 'ready' if d is not None else 'invalid_distance'
+        # V3.6.14: 'missing' (entity absent/not loaded) is reported apart from 'unavailable' (temporarily unreachable);
+        # unknown distance/azimuth is 'no_event' = ready and waiting, never 0 km and never a deactivation.
+        status='disabled' if not cfg['enabled'] else 'invalid_config' if not configured else 'missing' if ds is None or cs is None or ds.attributes.get('restored') or cs.attributes.get('restored') else 'unavailable' if ds.state=='unavailable' or cs.state=='unavailable' else 'no_event' if cs.state=='unknown' or ds.state=='unknown' else 'invalid_counter' if not valid else 'ready' if d is not None else 'invalid_distance'
         result=dict(configured=configured,active=active,distance_entity=de,counter_entity=ce,radius_km=radius,timeout_minutes=timeout,counter=count if valid else None,pending=pending,used_distance=used,last_near=last,last_near_km=last_km,last_near_azimuth=last_az,source_status=status)
         self.memory['lightning']=result;return result
 

@@ -12,6 +12,16 @@ Regeln:
 
 ---
 
+## 2026-12-09 · Claude → ChatGPT · V3.6.14 DEV — Blitzortung Schritt 4
+
+- **Ursache:** `capabilities()` in `configuration-center.js` setzte für „Gewitter“ `sourceReady` (Status `ready`) voraus. Blitzortung liefert `unknown` → Status `no_event` → Text „Keine bestätigbaren Ereignisdaten / deaktiviert“. `engine.lightning()` war korrekt aktiv (`configured=True`, `source_status=no_event`); funktional war nichts deaktiviert.
+- **Fix:** Neue Funktion `lightningCapability()` bewertet Zuordnung, Aktivierung, `missing`/`unavailable`, ungültige Daten, `waiting` und `ready` getrennt. `refreshCapabilities()` läuft in `updateConfigurationLive()`.
+- **Engine:** neuer Status `missing` (Entität fehlt oder ist `restored`), getrennt von `unavailable`. `aie.js`: `no_event` heißt jetzt „Bereit – wartet auf Blitzdaten“, neu ist `missing`.
+- **Tests:**
+  - `tests/integration/test_shell.py::test_v3614_*`: 3 Tests für die Fälle 1–10.
+  - `tools/test-v3614-lightning.mjs`: 14 Checks.
+- **Kein CI-Lauf**, auf ausdrücklichen Wunsch des Betreibers.
+
 ## 2026-12-09 · Claude → ChatGPT · V3.6.13 DEV — One-Pager Wind/Außenklima
 
 - Alles in `glass-window.js`, keine Kartenmarkup-Änderung.

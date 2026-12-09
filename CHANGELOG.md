@@ -1,3 +1,10 @@
+# V3.6.14 DEV · Blitzortung: „deaktiviert“ in Schritt 4 war ein falscher Statustext
+
+- **Ursache:** Die Prüfseite (Schritt 4/4) verlangte für „Gewitter“ einen aktuellen Messwert der Blitzentfernung. Blitzortung meldet Entfernung und Azimut bis zum ersten Blitz als `unknown`, deshalb stand dort „Keine bestätigbaren Ereignisdaten / deaktiviert: Blitzentfernung“. Die Gewittererkennung selbst war nicht deaktiviert: Das Backend war mit Zuordnung und Aktivierung bereits scharf geschaltet (Status „no_event“).
+- **Jetzt:** Zuordnung, vorhandene Entität, erreichbare Quelle und Aktivierung werden getrennt bewertet. Ohne Blitzdaten heißt es „Bereit – wartet auf Blitzdaten“. Die Zeile wertet sich beim Anhaken der Aktivierung und bei eintreffenden Daten sofort neu aus.
+- `unknown` wird nie als 0 km gewertet. „Vorübergehend nicht verfügbar“ (`unavailable`) und „Entität fehlt in HA“ werden getrennt gemeldet, auch im AIE-Detail.
+- Zuordnungen, Radius, Nachlaufzeit und Einstellungen bleiben unverändert. Abweichende Blitzortung-Standorte funktionieren wie bisher.
+
 # V3.6.13 DEV · One-Pager: größerer Kompass rechts, kräftige Außenklima-Werte
 
 - **Wind (One-Pager):** Die Windwerte stehen jetzt links, der Kompass rechts. Der Kompass ist in jeder Größenstufe 25 % größer. Auf sehr schmalen Kacheln bleibt die gestapelte Anordnung.
