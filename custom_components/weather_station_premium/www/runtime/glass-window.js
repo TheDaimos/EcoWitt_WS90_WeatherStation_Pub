@@ -371,6 +371,7 @@ function chartKey(card){return 'wsp.detail.chart:'+(card._config?.storage_key||c
 function chartTall(card){try{return localStorage.getItem(chartKey(card))==='tall'}catch{return false}}
 // V3.6.16: detail tiles — chart height = original + saved statistics row (+ value height when expanded).
 function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?.querySelectorAll('.detail .panel')||[]){const chart=pan.querySelector(':scope>.chart'),val=pan.querySelector(':scope>.value');if(!chart)continue;
+  if((!pan._wspChartBase||pan._wspChartBase.chart!==chart)&&!chart.getBoundingClientRect().height){if((pan._wspRetry=(pan._wspRetry||0)+1)<=20)requestAnimationFrame(()=>syncDetailChart(card));continue;}
   if(!pan._wspChartBase||pan._wspChartBase.chart!==chart){const prev={...pan.dataset};delete pan.dataset.wspExtra;delete pan.dataset.wspChart;pan._wspChartBase={chart,h:chart.getBoundingClientRect().height};if(prev.wspChart)pan.dataset.wspChart=prev.wspChart;}
   const base=pan._wspChartBase.h;if(!base)continue;pan.style.setProperty('--wsp-ch',base+'px');
   const g=pan.querySelector(':scope>.statgrid'),cells=g?[...g.children].filter(x=>x.offsetParent):[];let extra=0;
@@ -378,7 +379,10 @@ function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?
   if(cells.length===4){const rows=new Set(cells.map(x=>Math.round(x.getBoundingClientRect().top))).size,w=g.getBoundingClientRect().width,cols=Math.max(1,Math.floor((w+8)/(95+8))),before=Math.ceil(4/cols),rowH=cells[0].getBoundingClientRect().height+parseFloat(getComputedStyle(g).rowGap||'5');extra=Math.max(0,(before-rows)*rowH);}
   pan.style.setProperty('--wsp-extra',Math.round(extra)+'px');if(!pan.hasAttribute('data-wsp-extra'))pan.setAttribute('data-wsp-extra','');
   if(val)pan.style.setProperty('--wsp-vh',Math.round(val.getBoundingClientRect().height)+'px');
-  const flows=!!val&&[...pan.children].filter(x=>getComputedStyle(x).position!=='absolute'&&x.getBoundingClientRect().height).indexOf(chart)-[...pan.children].filter(x=>getComputedStyle(x).position!=='absolute'&&x.getBoundingClientRect().height).indexOf(val)===1;
+  // DOM order, not measured heights (WebKit may not have laid the panel out yet): the chart must follow the value,
+  // with only the absolutely positioned ambient art (or hidden nodes) in between.
+  let before=chart.previousElementSibling;while(before&&before!==val&&(before.classList.contains('ambient-art')||before.hidden||getComputedStyle(before).display==='none'||getComputedStyle(before).position==='absolute'))before=before.previousElementSibling;
+  const flows=!!val&&before===val;
   const tall=chartTall(card)&&flows;if(tall)pan.dataset.wspChart='tall';else delete pan.dataset.wspChart;
   let btn=chart.querySelector(':scope>.wsp-chart-size');if(btn&&!flows){btn.remove();btn=null;}if(!btn&&flows){btn=document.createElement('button');btn.type='button';btn.className='wsp-chart-size';btn.innerHTML=CHART_CHEV;chart.appendChild(btn);}
   if(btn){const t=tall?'Verlauf wieder unter den Wert setzen':'Verlauf neben den Wert vergrößern';btn.setAttribute('aria-label',t);btn.title=t;btn.setAttribute('aria-pressed',String(tall));}}

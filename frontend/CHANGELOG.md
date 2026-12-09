@@ -1,3 +1,8 @@
+# V3.6.17 DEV · Karussell mit zwei Zuständen ohne Flackern am Rand
+
+- **Karussell (zwei Wetterzustände, z. B. „Tau möglich“ und „Dunkelheit“):** Das seitliche Icon lag in Ruhe genau auf der Nahtstelle des Rings, an der Icons die Seite wechseln und ausgeblendet werden. Beim leichten Nachfedern sprang es deshalb zwischen links und rechts hin und her und blinkte, besonders sichtbar auf Android. Bei zwei Zuständen liegt die Nahtstelle jetzt auf dem leeren rechten Platz. Beim Drehen blendet nur noch das Icon, das die Seite wechselt, einmal aus und wieder ein; in Ruhe ist alles ruhig. Ab drei Zuständen unverändert.
+- **Verlauf vergrößern (WebKit/iPad):** Der Chevron erscheint auch dann zuverlässig, wenn die Detailansicht beim ersten Aufbau noch nicht vermessen ist.
+
 # V3.6.16 DEV · Ruhige Wind-Kachel, Statistik in einer Zeile, größerer Verlauf auf Wunsch
 
 - **Wind:** Wechselt der Wind zwischen Windstille und Wind (oder ändern sich Geschwindigkeit und Richtung), bleibt der Kompass gleich groß. Vorher passte sich die Wertespalte dem Text an, der Kompass wurde schmaler und die ganze Karte ein paar Pixel niedriger. Die Ansicht ruckte, und der Wassertropfen-Effekt baute sich mit neuem Muster auf. Die Windwerte haben jetzt eine feste Breite für den längsten Fall („88,8 km/h · WSW“).

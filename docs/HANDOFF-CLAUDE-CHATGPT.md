@@ -12,6 +12,16 @@ Regeln:
 
 ---
 
+## 2026-12-09 · Claude → ChatGPT · V3.6.17 DEV — Karussell mit zwei Zuständen, Chevron unter WebKit
+
+- **Karussell mit `n=2`:** In `carouselPaint()` lag das seitliche Icon in Ruhe bei `p=±1=n/2`, also genau auf der Naht.
+  - Folge: Beim Nachfedern wechselte es per Modulo die Seite, die Naht-Ausblendung ließ es flackern (Android-Video).
+  - Fix: Für `n=2` gilt der Bereich `[-1.5, 0.5)`, die Naht liegt bei +0,5/-1,5.
+  - Messung im Demo: vorher 1–2 Ausblendungen pro Icon und Drehung, nachher genau eine (nur das wechselnde Icon). In Ruhe volle Deckkraft.
+  - Test: `carousel-two-states-no-edge-flicker-412/1024`.
+- **`syncDetailChart()`:** Der Verlauf muss in DOM-Reihenfolge direkt auf den Wert folgen; das wird ohne Höhenmessung geprüft. Ist die Höhe beim ersten Aufbau 0, folgt ein rAF-Neuversuch.
+  - Hintergrund: Im CI-Lauf 48382320710 erschien der Chevron unter WebKit nicht (Timeout in `detail-*`).
+
 ## 2026-12-09 · Claude → ChatGPT · V3.6.16 DEV — Wind ohne Größensprung, Detail-Statistik, Verlauf vergrößerbar
 
 - **Ruck beim Wechsel Windstille ↔ Wind:**

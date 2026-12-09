@@ -224,6 +224,26 @@ with sync_playwright() as pw:
         check(f'detail-wind-no-chart-toggle-{w}',not p.evaluate(DET)['btn'])
         if w==390:p.screenshot(path=str(out/'detail-v3616-390.png'))
         p.close()
+    # --- V3.6.16: two weather states (Android video): the side icon must not flicker or flip at the ring's seam ---
+    TWO="""()=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state='dew_possible';st.attributes.nebenzustaende=['dark'];demoCard.hass={...h,states:{...h.states}};}"""
+    REC="""(dir)=>new Promise(res=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),out=[];const t0=performance.now();
+     const f=()=>{const bs=[...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none');const box=el.getBoundingClientRect();
+      out.push(bs.map(b=>{const r=b.getBoundingClientRect();return [b.querySelector('.name')?.textContent,Math.round(r.left+r.width/2-box.left-box.width/2),+(getComputedStyle(b).opacity)]}));
+      if(performance.now()-t0<1800)requestAnimationFrame(f);else res(out)};
+     demoCard.shadowRoot.querySelector(dir==='next'?'.aie-next':'.aie-prev').click();requestAnimationFrame(f);})"""
+    for w in (412,1024):
+        p=page(b,w,900);p.evaluate(TWO);p.wait_for_timeout(1200);p.evaluate(CLOSE)
+        ring=p.evaluate("()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]');return [el.dataset.carousel,el.querySelectorAll(':scope>button[data-aie-open]').length]}")
+        res=[]
+        for d in ['next','next','prev']:
+            fr=p.evaluate(REC,d);fades={};low={}
+            for f in fr:
+                for nme,x,o in f:
+                    if o<.5 and not low.get(nme):fades[nme]=fades.get(nme,0)+1
+                    low[nme]=o<.5
+            res.append({'fades':fades,'end':fr[-1],'tailmin':min((o for f in fr[-20:] for _,_,o in f),default=1)})
+        check(f'carousel-two-states-no-edge-flicker-{w}',ring==['true',2] and all(sum(r['fades'].values())<=1 and r['tailmin']>.95 and len(r['end'])==2 for r in res),[ring,res])
+        p.close()
     # other presets keep values right of the compass unless configured
     p=page(b,1440,900);p.evaluate("demoCard._setPreset('wind')");p.wait_for_timeout(500)
     check('wind-preset-layout-unchanged',p.evaluate("()=>getComputedStyle(demoCard.shadowRoot.querySelector('.wind-module .windbody')).gridTemplateAreas")!='"values dial"');p.close()

@@ -1,12 +1,12 @@
-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.6.16';
+import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.6.17';
 import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
 import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.12';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.16';
-import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.16';
+import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.17';
+import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.17';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
 const LABELS=WEATHER_LABELS;
 const ICONS=WEATHER_DEFAULTS;
@@ -213,13 +213,17 @@ function carouselFree(c,el){
 function carLerp(m,e,h){e=Math.max(-(h+1),Math.min(h+1,e));const a=Math.floor(e),b=Math.ceil(e),t=e-a;return a===b?m[a]:m[a]+(m[b]-m[a])*t;}
 function carouselPaint(c,el){
  const g=el._geo;if(!g)return;const rot=g.R0+el._phi;
- g.order.forEach((b,j)=>{let p=((j-g.center-rot)%g.n+g.n)%g.n;if(p>=g.n/2)p-=g.n;const a=Math.abs(p),show=a<g.half+.999;
+ // V3.6.16: with two states the side icon rests exactly on the ring's seam (p = ±1 = n/2): any spring overshoot flipped it
+ // between left and right and faded it out (visible jitter at the edges, Android). For n = 2 the seam lies at +0.5/-1.5,
+ // i.e. on the empty right slot, so both resting icons are well away from it.
+ const two=g.n===2&&!g.over;
+ g.order.forEach((b,j)=>{let p=((j-g.center-rot)%g.n+g.n)%g.n;if(two?p>=.5:p>=g.n/2)p-=g.n;const a=Math.abs(p),show=a<g.half+.999;
   b.style.display=show?'flex':'none';if(!show)return;
   const w=carLerp(g.W,p,g.half);b.style.left=(carLerp(g.X,p,g.half)-w/2).toFixed(2)+'px';b.style.top=carLerp(g.T,p,g.half).toFixed(2)+'px';b.style.width=w.toFixed(2)+'px';
   const i=Math.min(4,Math.floor(a)),f=a-Math.floor(a),wt=!g.over?carLerp(g.WT,p,g.half):a>=4?CAR_WEIGHT[4]:CAR_WEIGHT[i]+(CAR_WEIGHT[Math.min(4,i+1)]-CAR_WEIGHT[i])*f;
   b.style.setProperty('--weight',wt.toFixed(3));
   // V3.6.6 ring: full opacity as at rest; an icon passing the ring's seam (where it changes sides) fades out and in.
-  if(!g.over){const seam=Math.max(0,Math.min(1,(g.n/2-a)/.35)),moving=Math.abs(p-Math.round(p))>.001;b.style.opacity=moving&&seam<1?seam.toFixed(3):'';return;}
+  if(!g.over){const seam=Math.max(0,Math.min(1,(two?Math.min(Math.abs(p-.5),Math.abs(p+1.5)):g.n/2-a)/.35)),moving=Math.abs(p-Math.round(p))>.001;b.style.opacity=moving&&seam<1?seam.toFixed(3):'';return;}
   const op=Math.max(.62,1-.14*a)*(a>g.half?Math.max(0,1-(a-g.half)):1);b.style.opacity=a<.001?'':op.toFixed(3);});
 }
 function carouselExit(c,el){
