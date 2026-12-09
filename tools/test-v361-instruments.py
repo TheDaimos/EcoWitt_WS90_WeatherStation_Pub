@@ -201,27 +201,41 @@ with sync_playwright() as pw:
         # the native demo may (re)open its setup wizard after a reload: close dialogs and retry the tile tap
         for _ in range(4):
             p.evaluate(CLOSE);p.evaluate(f"()=>[...demoCard.shadowRoot.querySelectorAll('.panel [data-open={key}]')].find(b=>b.offsetParent)?.click()")
-            try:p.wait_for_function(ready,timeout=6000);p.wait_for_timeout(500);return
+            try:p.wait_for_function(ready,timeout=6000);p.wait_for_timeout(500);return True
             except Exception:p.wait_for_timeout(500)
-        p.wait_for_function(ready,timeout=6000)
+        diag=p.evaluate("""()=>{const r=demoCard.shadowRoot,d=r.querySelector('.detail'),pan=r.querySelector('.detail .panel');return {err:demoCard._wspSyncError||'',detail:!!d&&!d.hidden,ov:!!r.querySelector('.overview')?.hidden,
+         kids:pan?[...pan.children].map(c=>[c.className,Math.round(c.getBoundingClientRect().height),getComputedStyle(c).position]):null,base:pan?._wspChartBase?.h??null,retry:pan?._wspRetry??null,
+         ds:pan?{...pan.dataset}:null,btn:!!r.querySelector('.wsp-chart-size'),dialogs:[...r.querySelectorAll('dialog[open]')].length}}""")
+        print('OPEN_DETAIL_FAILED',key,json.dumps(diag,ensure_ascii=False)[:1500],flush=True);return False
     DET="""()=>{const pan=demoCard.shadowRoot.querySelector('.detail .panel'),q=s=>pan.querySelector(s),R=e=>e.getBoundingClientRect(),g=q(':scope>.statgrid'),cells=g?[...g.children]:[];
      return {tall:pan.dataset.wspChart||'',panel:Math.round(R(pan).height),chart:Math.round(R(q(':scope>.chart')).height),chartTop:Math.round(R(q(':scope>.chart')).top),valTop:Math.round(R(q(':scope>.value')).top),valBottom:Math.round(R(q(':scope>.value')).bottom),
       rows:new Set(cells.map(x=>Math.round(R(x).top))).size,n:cells.length,cut:cells.some(x=>x.scrollWidth>x.clientWidth+1),btn:!!q('.wsp-chart-size'),detail:!!demoCard.shadowRoot.querySelector('.detail'),history:!!demoCard.shadowRoot.querySelector('.detail [data-history-view],.history-view')}}"""
     for w in (390,1024):
         p=page(b,w,900);p.evaluate("()=>{try{localStorage.removeItem([...Object.keys(localStorage)].find(k=>k.startsWith('wsp.detail.chart'))||'-')}catch{}}")
-        open_detail(p,'temperature',"()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')");a0=p.evaluate(DET)
+        if not open_detail(p,'temperature',"()=>demoCard.shadowRoot.querySelector('.detail .panel>.wsp-chart-size')"):check(f'detail-open-{w}',False);p.close();continue
+        a0=p.evaluate(DET)
+        # Root cause V3.6.17 (WebKit CI): the chevron lived INSIDE .chart; when history data arrives the card repaints the chart
+        # (_paint: innerHTML!==html -> rewrite), which dropped the chevron until the next sensor update. In WebKit the data
+        # arrived after the last update, so it never came back. Now it is the chart's sibling and survives every repaint.
+        keep=p.evaluate("""async()=>{const r=demoCard.shadowRoot,lost=[];
+         for(let i=0;i<2;i++){r.querySelector('.detail [data-period=temperature]').click();await new Promise(x=>setTimeout(x,1500));lost.push(!r.querySelector('.detail .panel>.wsp-chart-size'));}
+         const c=r.querySelector('.detail .panel>.chart'),b=r.querySelector('.detail .panel>.wsp-chart-size'),cb=c.getBoundingClientRect(),bb=b?.getBoundingClientRect();
+         return {lost,inChart:!!c.querySelector('.wsp-chart-size'),btn:!!b,inside:!!bb&&bb.left>=cb.left-8&&bb.right<=cb.right+8&&bb.top>=cb.top&&bb.bottom<=cb.bottom+2}}""")
+        check(f'detail-chevron-survives-chart-repaint-{w}',not any(keep['lost']) and not keep['inChart'] and keep['btn'] and keep['inside'],keep)
+        p.evaluate("""async()=>{const r=demoCard.shadowRoot;for(let n=0;n<12&&!/heute/i.test(r.querySelector('.detail [data-period-label=temperature]')?.textContent||'heute');n++){r.querySelector('.detail [data-period=temperature]').click();await new Promise(x=>setTimeout(x,800));}}""")
+        p.wait_for_timeout(800);a0=p.evaluate(DET)
         check(f'detail-stats-one-row-{w}',a0['n']==4 and a0['rows']==1 and not a0['cut'],a0)
         check(f'detail-chart-gains-row-{w}',a0['chart']>=(225 if w==390 else 205) and a0['btn'] and not a0['tall'],a0)
         p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(500);a1=p.evaluate(DET)
         check(f'detail-chart-tall-{w}',a1['tall']=='tall' and a1['detail'] and a1['chart']>a0['chart']+40 and a1['chartTop']<=a1['valTop']+6 and a1['panel']==a0['panel'],[a0,a1])
         p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.wait_for_timeout(800);p.evaluate(CLOSE)
-        open_detail(p,'temperature',"()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')")
+        if not open_detail(p,'temperature',"()=>demoCard.shadowRoot.querySelector('.detail .panel>.wsp-chart-size')"):check(f'detail-reopen-{w}',False);p.close();continue
         check(f'detail-chart-tall-remembered-{w}',p.evaluate(DET)['tall']=='tall')
         p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(400)
         check(f'detail-chart-toggles-back-{w}',p.evaluate(DET)['tall']=='' and p.evaluate(DET)['chart']==a0['chart'])
         p.wait_for_function("()=>demoCard.shadowRoot.querySelector('[data-back]')",timeout=20000);p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-back]').click()");p.wait_for_function("()=>[...demoCard.shadowRoot.querySelectorAll('.panel [data-open=wind_speed]')].some(b=>b.offsetParent)",timeout=20000);p.wait_for_timeout(500)
-        open_detail(p,'wind_speed',"()=>demoCard.shadowRoot.querySelector('.detail .panel[data-panel^=wind]>.chart')||demoCard.shadowRoot.querySelector('.detail .wind-module')")
-        check(f'detail-wind-no-chart-toggle-{w}',not p.evaluate(DET)['btn'])
+        ok=open_detail(p,'wind_speed',"()=>demoCard.shadowRoot.querySelector('.detail .panel[data-panel^=wind]>.chart')||demoCard.shadowRoot.querySelector('.detail .wind-module')")
+        check(f'detail-wind-no-chart-toggle-{w}',ok and not p.evaluate(DET)['btn'])
         if w==390:p.screenshot(path=str(out/'detail-v3616-390.png'))
         p.close()
     # --- V3.6.16: two weather states (Android video): the side icon must not flicker or flip at the ring's seam ---

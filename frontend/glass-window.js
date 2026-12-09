@@ -221,10 +221,10 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .detail .panel[data-wsp-chart=tall]>.value{position:relative;z-index:2;text-shadow:0 0 10px #0b1522,0 0 4px #0b1522,0 0 2px #0b1522}
 .detail .panel[data-wsp-chart=tall]>.chart{margin-top:calc(-1 * var(--wsp-vh,0px) - 4px);height:calc(var(--wsp-ch) + var(--wsp-extra,0px) + var(--wsp-vh,0px) + 4px)!important}
 .detail .panel[data-wsp-chart=tall]>.chart .axis-high{left:auto!important;right:0}
-.detail .panel>.chart>.wsp-chart-size{position:absolute;right:-6px;bottom:16px;z-index:4;width:38px;height:34px;margin:0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 2px 3px #000b);-webkit-tap-highlight-color:transparent}
-.detail .panel>.chart>.wsp-chart-size svg{width:12px;height:22px;transform:rotate(-90deg);transition:transform .2s}
-.detail .panel[data-wsp-chart=tall]>.chart>.wsp-chart-size svg{transform:rotate(90deg)}
-.detail .panel>.chart>.wsp-chart-size:hover svg{filter:drop-shadow(0 0 4px #f4c36899) brightness(1.12)}
+.detail .panel>.wsp-chart-size{position:absolute;z-index:4;width:38px;height:34px;margin:0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 2px 3px #000b);-webkit-tap-highlight-color:transparent}
+.detail .panel>.wsp-chart-size svg{width:12px;height:22px;transform:rotate(-90deg);transition:transform .2s}
+.detail .panel[data-wsp-chart=tall]>.wsp-chart-size svg{transform:rotate(90deg)}
+.detail .panel>.wsp-chart-size:hover svg{filter:drop-shadow(0 0 4px #f4c36899) brightness(1.12)}
 /* V3.6.13: One-Pager — wind values on the left, the compass on the right where the tile has room (operator request);
    on very narrow tiles the original stacked layout stays. */
 @container oneinstrument (min-width:261px){.overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size]{grid-template-areas:'values dial'!important;grid-template-columns:minmax(0,max-content) minmax(0,1fr)!important}
@@ -384,12 +384,17 @@ function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?
   let before=chart.previousElementSibling;while(before&&before!==val&&(before.classList.contains('ambient-art')||before.hidden||getComputedStyle(before).display==='none'||getComputedStyle(before).position==='absolute'))before=before.previousElementSibling;
   const flows=!!val&&before===val;
   const tall=chartTall(card)&&flows;if(tall)pan.dataset.wspChart='tall';else delete pan.dataset.wspChart;
-  let btn=chart.querySelector(':scope>.wsp-chart-size');if(btn&&!flows){btn.remove();btn=null;}if(!btn&&flows){btn=document.createElement('button');btn.type='button';btn.className='wsp-chart-size';btn.innerHTML=CHART_CHEV;chart.appendChild(btn);}
-  if(btn){const t=tall?'Verlauf wieder unter den Wert setzen':'Verlauf neben den Wert vergrößern';btn.setAttribute('aria-label',t);btn.title=t;btn.setAttribute('aria-pressed',String(tall));}}
+  // V3.6.17: the chevron is the chart's SIBLING, never its child. The card compares each chart's innerHTML with its own
+  // markup on every update (set(): innerHTML!==html -> rewrite); a button inside the chart made them differ, so every
+  // update rewrote the chart and dropped the button again (WebKit CI: the chevron never stayed). Placed absolutely over
+  // the chart's lower right corner, measured against the common offset parent; it takes no space in the layout.
+  for(const old of chart.querySelectorAll(':scope>.wsp-chart-size'))old.remove();
+  let btn=pan.querySelector(':scope>.wsp-chart-size');if(btn&&!flows){btn.remove();btn=null;}if(!btn&&flows){btn=document.createElement('button');btn.type='button';btn.className='wsp-chart-size';btn.innerHTML=CHART_CHEV;chart.after(btn);}
+  if(btn){const top=Math.round(chart.offsetTop+chart.offsetHeight-50)+'px',left=Math.round(chart.offsetLeft+chart.offsetWidth-32)+'px';if(btn.style.top!==top)btn.style.top=top;if(btn.style.left!==left)btn.style.left=left;const t=tall?'Verlauf wieder unter den Wert setzen':'Verlauf neben den Wert vergrößern';btn.setAttribute('aria-label',t);btn.title=t;btn.setAttribute('aria-pressed',String(tall));}}
  if(root&&!root._wspChartBound){root._wspChartBound=true;root.addEventListener('click',e=>{const b=e.target.closest?.('.wsp-chart-size');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   try{localStorage.setItem(chartKey(card),chartTall(card)?'normal':'tall')}catch{}syncDetailChart(card);},true);}}
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);windStable(card);syncDetailChart(card);if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);for(const f of [windStable,syncDetailChart])try{f(card)}catch(e){card._wspSyncError=f.name+': '+(e?.message||e);}if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});

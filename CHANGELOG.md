@@ -1,3 +1,8 @@
+# V3.6.18 DEV · Verlauf-Chevron bleibt nach dem Laden der Verlaufsdaten erhalten
+
+- **Ursache des WebKit-CI-Fehlers (V3.6.16/3.6.17):** Der Chevron zum Vergrößern des Verlaufs saß im Verlaufsbereich selbst. Sobald die Verlaufsdaten eintreffen oder der Zeitraum wechselt, zeichnet die Karte diesen Bereich neu. Sie vergleicht dabei den Inhalt mit ihrem eigenen Markup, und der zusätzliche Chevron machte beide verschieden. Dadurch wurde der Bereich neu geschrieben und der Chevron entfernt, bis zur nächsten Sensoraktualisierung. Unter WebKit (iPad/iPhone) kamen die Daten nach der letzten Aktualisierung an, deshalb erschien der Chevron dort nie. Auf jedem Gerät verschwand er außerdem nach einem Zeitraumwechsel kurz.
+- **Jetzt:** Der Chevron steht neben dem Verlauf und liegt nur optisch über dessen rechter unterer Ecke. Er übersteht jedes Neuzeichnen. Optik und Funktion sind unverändert; der Karussell-Fix aus V3.6.17 bleibt erhalten.
+
 # V3.6.17 DEV · Karussell mit zwei Zuständen ohne Flackern am Rand
 
 - **Karussell (zwei Wetterzustände, z. B. „Tau möglich“ und „Dunkelheit“):** Das seitliche Icon lag in Ruhe genau auf der Nahtstelle des Rings, an der Icons die Seite wechseln und ausgeblendet werden. Beim leichten Nachfedern sprang es deshalb zwischen links und rechts hin und her und blinkte, besonders sichtbar auf Android. Bei zwei Zuständen liegt die Nahtstelle jetzt auf dem leeren rechten Platz. Beim Drehen blendet nur noch das Icon, das die Seite wechselt, einmal aus und wieder ein; in Ruhe ist alles ruhig. Ab drei Zuständen unverändert.
