@@ -1,3 +1,8 @@
+# V3.6.19 DEV · Statistik einzeilig auch auf iPad/iPhone
+
+- **Detailansicht unter WebKit (iPad/iPhone):** Die vier Statistikwerte blieben dort zweizeilig, und der Verlauf bekam die gesparte Höhe nicht. Für die Sichtbarkeit der Werte wurde eine Layout-Eigenschaft (`offsetParent`) gelesen, die unter WebKit in dieser Ansicht leer war. Jetzt zählt der berechnete Stil. Ist die Ansicht beim ersten Aufbau noch nicht vermessen, wird im nächsten Bild erneut geprüft.
+- Verlauf-Chevron (V3.6.18) und Karussell-Fix (V3.6.17) bleiben erhalten.
+
 # V3.6.18 DEV · Verlauf-Chevron bleibt nach dem Laden der Verlaufsdaten erhalten
 
 - **Ursache des WebKit-CI-Fehlers (V3.6.16/3.6.17):** Der Chevron zum Vergrößern des Verlaufs saß im Verlaufsbereich selbst. Sobald die Verlaufsdaten eintreffen oder der Zeitraum wechselt, zeichnet die Karte diesen Bereich neu. Sie vergleicht dabei den Inhalt mit ihrem eigenen Markup, und der zusätzliche Chevron machte beide verschieden. Dadurch wurde der Bereich neu geschrieben und der Chevron entfernt, bis zur nächsten Sensoraktualisierung. Unter WebKit (iPad/iPhone) kamen die Daten nach der letzten Aktualisierung an, deshalb erschien der Chevron dort nie. Auf jedem Gerät verschwand er außerdem nach einem Zeitraumwechsel kurz.

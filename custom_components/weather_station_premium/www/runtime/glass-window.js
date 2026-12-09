@@ -374,7 +374,8 @@ function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?
   if((!pan._wspChartBase||pan._wspChartBase.chart!==chart)&&!chart.getBoundingClientRect().height){if((pan._wspRetry=(pan._wspRetry||0)+1)<=20)requestAnimationFrame(()=>syncDetailChart(card));continue;}
   if(!pan._wspChartBase||pan._wspChartBase.chart!==chart){const prev={...pan.dataset};delete pan.dataset.wspExtra;delete pan.dataset.wspChart;pan._wspChartBase={chart,h:chart.getBoundingClientRect().height};if(prev.wspChart)pan.dataset.wspChart=prev.wspChart;}
   const base=pan._wspChartBase.h;if(!base)continue;pan.style.setProperty('--wsp-ch',base+'px');
-  const g=pan.querySelector(':scope>.statgrid'),cells=g?[...g.children].filter(x=>x.offsetParent):[];let extra=0;
+  const g=pan.querySelector(':scope>.statgrid'),cells=g?[...g.children].filter(x=>getComputedStyle(x).display!=='none'):[]/* V3.6.19: computed style, not offsetParent (layout-dependent; null under WebKit here in CI run 48411239999) */;let extra=0;
+  if(g&&!g.getBoundingClientRect().width&&(pan._wspRetry=(pan._wspRetry||0)+1)<=20){requestAnimationFrame(()=>syncDetailChart(card));continue;}
   if(g){const want=cells.length===4?(g.getBoundingClientRect().width>=290?'4':'2'):'';if((g.dataset.wspCols||'')!==want){if(want)g.dataset.wspCols=want;else delete g.dataset.wspCols;}}
   if(cells.length===4){const rows=new Set(cells.map(x=>Math.round(x.getBoundingClientRect().top))).size,w=g.getBoundingClientRect().width,cols=Math.max(1,Math.floor((w+8)/(95+8))),before=Math.ceil(4/cols),rowH=cells[0].getBoundingClientRect().height+parseFloat(getComputedStyle(g).rowGap||'5');extra=Math.max(0,(before-rows)*rowH);}
   pan.style.setProperty('--wsp-extra',Math.round(extra)+'px');if(!pan.hasAttribute('data-wsp-extra'))pan.setAttribute('data-wsp-extra','');

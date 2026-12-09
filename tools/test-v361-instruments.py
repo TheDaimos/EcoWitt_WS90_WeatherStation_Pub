@@ -209,7 +209,7 @@ with sync_playwright() as pw:
         print('OPEN_DETAIL_FAILED',key,json.dumps(diag,ensure_ascii=False)[:1500],flush=True);return False
     DET="""()=>{const pan=demoCard.shadowRoot.querySelector('.detail .panel'),q=s=>pan.querySelector(s),R=e=>e.getBoundingClientRect(),g=q(':scope>.statgrid'),cells=g?[...g.children]:[];
      return {tall:pan.dataset.wspChart||'',panel:Math.round(R(pan).height),chart:Math.round(R(q(':scope>.chart')).height),chartTop:Math.round(R(q(':scope>.chart')).top),valTop:Math.round(R(q(':scope>.value')).top),valBottom:Math.round(R(q(':scope>.value')).bottom),
-      rows:new Set(cells.map(x=>Math.round(R(x).top))).size,n:cells.length,cut:cells.some(x=>x.scrollWidth>x.clientWidth+1),btn:!!q('.wsp-chart-size'),detail:!!demoCard.shadowRoot.querySelector('.detail'),history:!!demoCard.shadowRoot.querySelector('.detail [data-history-view],.history-view')}}"""
+      rows:new Set(cells.map(x=>Math.round(R(x).top))).size,n:cells.length,gw:g?Math.round(R(g).width):0,gcols:g?.dataset.wspCols||'',gtc:g?getComputedStyle(g).gridTemplateColumns:'',err:demoCard._wspSyncError||'',cut:cells.some(x=>x.scrollWidth>x.clientWidth+1),btn:!!q('.wsp-chart-size'),detail:!!demoCard.shadowRoot.querySelector('.detail'),history:!!demoCard.shadowRoot.querySelector('.detail [data-history-view],.history-view')}}"""
     for w in (390,1024):
         p=page(b,w,900);p.evaluate("()=>{try{localStorage.removeItem([...Object.keys(localStorage)].find(k=>k.startsWith('wsp.detail.chart'))||'-')}catch{}}")
         if not open_detail(p,'temperature',"()=>demoCard.shadowRoot.querySelector('.detail .panel>.wsp-chart-size')"):check(f'detail-open-{w}',False);p.close();continue
@@ -255,8 +255,11 @@ with sync_playwright() as pw:
                 for nme,x,o in f:
                     if o<.5 and not low.get(nme):fades[nme]=fades.get(nme,0)+1
                     low[nme]=o<.5
-            res.append({'fades':fades,'end':fr[-1],'tailmin':min((o for f in fr[-20:] for _,_,o in f),default=1)})
-        check(f'carousel-two-states-no-edge-flicker-{w}',ring==['true',2] and all(sum(r['fades'].values())<=1 and r['tailmin']>.95 and len(r['end'])==2 for r in res),[ring,res])
+            # at rest (carousel no longer free-turning), sampled over ~0.5 s: both icons fully visible and in place
+            rest=p.evaluate("""()=>new Promise(res=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),t0=performance.now();const wait=()=>{if(el.dataset.free!=='true'||performance.now()-t0>4000){const out=[],t1=performance.now();
+              const f=()=>{out.push([...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none').map(b=>+getComputedStyle(b).opacity));if(performance.now()-t1<500)requestAnimationFrame(f);else res(out)};requestAnimationFrame(f);}else requestAnimationFrame(wait)};wait();})""")
+            res.append({'fades':fades,'end':fr[-1],'tailmin':min((o for f in rest for o in f),default=0),'restcount':sorted({len(f) for f in rest})})
+        check(f'carousel-two-states-no-edge-flicker-{w}',ring==['true',2] and all(sum(r['fades'].values())<=1 and r['tailmin']>.95 and r['restcount']==[2] for r in res),[ring,res])
         p.close()
     # other presets keep values right of the compass unless configured
     p=page(b,1440,900);p.evaluate("demoCard._setPreset('wind')");p.wait_for_timeout(500)
