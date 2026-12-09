@@ -197,23 +197,30 @@ with sync_playwright() as pw:
         check('glass-pattern-kept-on-small-resize',p.evaluate("()=>demoCard._glass.pattern===window.__pat&&!!window.__pat"))
     p.close()
     # --- V3.6.16: detail tiles — four statistics in one row, chart gains the row; gold chevron enlarges the chart ---
+    def open_detail(p,key,ready):
+        # the native demo may (re)open its setup wizard after a reload: close dialogs and retry the tile tap
+        for _ in range(4):
+            p.evaluate(CLOSE);p.evaluate(f"()=>[...demoCard.shadowRoot.querySelectorAll('.panel [data-open={key}]')].find(b=>b.offsetParent)?.click()")
+            try:p.wait_for_function(ready,timeout=6000);p.wait_for_timeout(500);return
+            except Exception:p.wait_for_timeout(500)
+        p.wait_for_function(ready,timeout=6000)
     DET="""()=>{const pan=demoCard.shadowRoot.querySelector('.detail .panel'),q=s=>pan.querySelector(s),R=e=>e.getBoundingClientRect(),g=q(':scope>.statgrid'),cells=g?[...g.children]:[];
      return {tall:pan.dataset.wspChart||'',panel:Math.round(R(pan).height),chart:Math.round(R(q(':scope>.chart')).height),chartTop:Math.round(R(q(':scope>.chart')).top),valTop:Math.round(R(q(':scope>.value')).top),valBottom:Math.round(R(q(':scope>.value')).bottom),
       rows:new Set(cells.map(x=>Math.round(R(x).top))).size,n:cells.length,cut:cells.some(x=>x.scrollWidth>x.clientWidth+1),btn:!!q('.wsp-chart-size'),detail:!!demoCard.shadowRoot.querySelector('.detail'),history:!!demoCard.shadowRoot.querySelector('.detail [data-history-view],.history-view')}}"""
     for w in (390,1024):
         p=page(b,w,900);p.evaluate("()=>{try{localStorage.removeItem([...Object.keys(localStorage)].find(k=>k.startsWith('wsp.detail.chart'))||'-')}catch{}}")
-        p.evaluate("()=>demoCard.shadowRoot.querySelector('.panel [data-open=temperature]').click()");p.wait_for_function("()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')",timeout=20000);p.wait_for_timeout(500);a0=p.evaluate(DET)
+        open_detail(p,'temperature',"()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')");a0=p.evaluate(DET)
         check(f'detail-stats-one-row-{w}',a0['n']==4 and a0['rows']==1 and not a0['cut'],a0)
         check(f'detail-chart-gains-row-{w}',a0['chart']>=(225 if w==390 else 205) and a0['btn'] and not a0['tall'],a0)
         p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(500);a1=p.evaluate(DET)
         check(f'detail-chart-tall-{w}',a1['tall']=='tall' and a1['detail'] and a1['chart']>a0['chart']+40 and a1['chartTop']<=a1['valTop']+6 and a1['panel']==a0['panel'],[a0,a1])
         p.reload();p.wait_for_function('window.demoCard&&demoCard.shadowRoot.querySelector(".overview")',timeout=60000);p.wait_for_timeout(800);p.evaluate(CLOSE)
-        p.evaluate("()=>demoCard.shadowRoot.querySelector('.panel [data-open=temperature]').click()");p.wait_for_function("()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')",timeout=20000);p.wait_for_timeout(500)
+        open_detail(p,'temperature',"()=>demoCard.shadowRoot.querySelector('.detail .panel>.chart>.wsp-chart-size')")
         check(f'detail-chart-tall-remembered-{w}',p.evaluate(DET)['tall']=='tall')
         p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(400)
         check(f'detail-chart-toggles-back-{w}',p.evaluate(DET)['tall']=='' and p.evaluate(DET)['chart']==a0['chart'])
         p.wait_for_function("()=>demoCard.shadowRoot.querySelector('[data-back]')",timeout=20000);p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-back]').click()");p.wait_for_function("()=>[...demoCard.shadowRoot.querySelectorAll('.panel [data-open=wind_speed]')].some(b=>b.offsetParent)",timeout=20000);p.wait_for_timeout(500)
-        p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('.panel [data-open=wind_speed]')].find(b=>b.offsetParent).click()");p.wait_for_function("()=>demoCard.shadowRoot.querySelector('.detail .panel[data-panel^=wind]>.chart')||demoCard.shadowRoot.querySelector('.detail .wind-module')",timeout=20000);p.wait_for_timeout(800)
+        open_detail(p,'wind_speed',"()=>demoCard.shadowRoot.querySelector('.detail .panel[data-panel^=wind]>.chart')||demoCard.shadowRoot.querySelector('.detail .wind-module')")
         check(f'detail-wind-no-chart-toggle-{w}',not p.evaluate(DET)['btn'])
         if w==390:p.screenshot(path=str(out/'detail-v3616-390.png'))
         p.close()
