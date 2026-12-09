@@ -195,6 +195,20 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 @keyframes wspMarkerFlash{0%{filter:brightness(1.8)}100%{filter:none}}
 .overview[data-preset=one_pager] .humidity-module .wsp-marker{transform:scale(.62)}
 .overview[data-preset=one_pager] .humidity-module .wsp-scale>i{display:none}
+/* V3.6.11 (operator): with Edelstahl/Bronze the humidity value leaves the space above the scale and stands between dew point
+   and dew-point spread; all three labels sit above their values, centred. Narrow tiles use "Rel. Feuchte" and "ΔT". */
+.humidity-module .humidity-instrument[data-mode=spectrum]>.label,.humidity-module .humidity-instrument[data-mode=spectrum]>.value{display:none!important}
+.humidity-module .dual>.wsp-hum-cell{display:none}
+.humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual{grid-template-columns:1fr 1.15fr 1fr!important;align-items:start;container-type:inline-size;container-name:wspdual;gap:6px}
+.humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual>.wsp-hum-cell{display:block}
+.humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual>div{text-align:center;min-width:0;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start}
+.humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual>div>button[data-open]{display:flex!important;flex-direction:column;align-items:center;width:100%}
+.humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual :is(.label){display:block;text-align:center;white-space:nowrap;margin:0 0 1px}
+.humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual :is(.reading){display:flex!important;align-items:center;justify-content:center;min-height:30px;text-align:center;white-space:nowrap}
+.humidity-module .wsp-hum-cell .reading{font-size:26px;color:#7cc4ff}
+.humidity-module .wsp-short{display:none}
+@container wspdual (max-width:470px){.humidity-module .dual .wsp-hum-cell .wsp-long{display:none}.humidity-module .dual .wsp-hum-cell .wsp-short{display:inline}}
+@container wspdual (max-width:330px){.humidity-module .dual>div:last-child .wsp-long{display:none}.humidity-module .dual>div:last-child .wsp-short{display:inline}}
 `;
 /* V3.6.6: Gläserne Instrumente — stored per browser and card next to the weather display choice; YAML default
    weather_effects.glass_instruments (off when absent). */
@@ -260,11 +274,20 @@ function needlesURI(v){return svgURI(`<svg xmlns='http://www.w3.org/2000/svg' vi
  `<circle cy='-26' r='2' fill='url(#ptd)' stroke='#3a4049' stroke-width='.35'/><circle cx='-.5' cy='-26.6' r='.6' fill='#fff' opacity='.85'/><circle cy='26' r='2' fill='url(#ptd)' stroke='#3a4049' stroke-width='.35'/>`+
  `<line x1='0' y1='-12' x2='0' y2='12' stroke='#f6f9fc' stroke-width='.6'/><line x1='-.5' y1='-12' x2='-.5' y2='12' stroke='#0a0e14' stroke-opacity='.5' stroke-width='.3'/>`+
  `<g transform='translate(5 -28)'><rect x='0' y='0' width='17' height='7' rx='3.5' fill='#0a1220' fill-opacity='.85' stroke='#dfe5ee' stroke-opacity='.5' stroke-width='.3'/><text x='8.5' y='5.1' font-size='5' font-family='Georgia,serif' text-anchor='middle' fill='#eef2f7'>${Math.round(v)} %</text></g></svg>`);}
+/* V3.6.11: "Historie" only where it shows something more (some presets show the chart all the time, then the history step
+   looked exactly like "Digital"); the humidity value moves between dew point and spread in the spectrum modes. */
+function humHistoryRedundant(card){const m=card.shadowRoot?.querySelector('.humidity-module'),c=m?.querySelector('.chart');if(!m||!c)return false;const v=m.dataset.view;if(v!=='history')return getComputedStyle(c).display!=='none';m.dataset.view='digital';const d=getComputedStyle(c).display;m.dataset.view=v;return d!=='none';}
+function humDual(card,b){const m=b.closest('.humidity-module'),dual=m?.querySelector('.dual');if(!dual||dual.children.length<2)return;
+ let cell=dual.querySelector('.wsp-hum-cell');if(!cell){cell=document.createElement('div');cell.className='wsp-hum-cell';cell.innerHTML='<div class="label"><span class="wsp-long">Relative Luftfeuchtigkeit</span><span class="wsp-short">Rel. Feuchte</span></div><div class="reading"></div>';dual.insertBefore(cell,dual.children[1]);}
+ const spread=dual.children[2]?.querySelector('.label');if(spread&&!spread.querySelector('.wsp-long')&&spread.textContent.trim()==='Taupunktabstand')spread.innerHTML='<span class="wsp-long">Taupunktabstand</span><span class="wsp-short" title="Taupunktabstand">ΔT</span>';
+ const src=b.querySelector('.value[data-live=humidity]'),dst=cell.querySelector('.reading');if(src&&dst&&dst.innerHTML!==src.innerHTML)dst.innerHTML=src.innerHTML;
+ if(src&&!src._wspMirror&&typeof MutationObserver==='function'){src._wspMirror=true;new MutationObserver(()=>{const d=b.closest('.humidity-module')?.querySelector('.wsp-hum-cell .reading');if(d&&d.innerHTML!==src.innerHTML)d.innerHTML=src.innerHTML;}).observe(src,{childList:true,characterData:true,subtree:true});}}
 function humState(card,b){const m=b.dataset.mode;return m==='spectrum'?humGet(card,'frame','bronze',HUM_FRAMES):m;}
 function humLabel(card,b){const l=b.querySelector('[data-humidity-label]');if(!l||b.dataset.mode!=='spectrum')return;const t=(b.dataset.frame==='steel'?'Edelstahl':'Bronze')+' · Antippen: weiter · Doppeltipp: Zeiger';if(l.textContent!==t)l.textContent=t;}
 export function syncHumidity(card){const root=card.shadowRoot,b=root?.querySelector('.humidity-instrument');if(!b)return;
  const frame=humGet(card,'frame','bronze',HUM_FRAMES),marker=humGet(card,'marker','lens',HUM_MARKERS);
- if(b.dataset.frame!==frame)b.dataset.frame=frame;if(b.dataset.marker!==marker)b.dataset.marker=marker;humLabel(card,b);
+ if(b.dataset.mode==='history'&&humHistoryRedundant(card))card._humidityView('digital');
+ if(b.dataset.frame!==frame)b.dataset.frame=frame;if(b.dataset.marker!==marker)b.dataset.marker=marker;humLabel(card,b);humDual(card,b);
  const track=b.querySelector('.spectrum-track'),ptr=b.querySelector('.spectrum-pointer');if(!track||!ptr)return;
  if(!track.querySelector('.wsp-scale')){const sc=document.createElement('span');sc.className='wsp-scale';sc.setAttribute('aria-hidden','true');sc.innerHTML=[10,20,30,40,50,60,70,80,90].map(v=>`<i style="left:${v}%">${v}</i>`).join('');track.prepend(sc);}
  let mk=ptr.querySelector('.wsp-marker');if(!mk){mk=document.createElement('span');mk.className='wsp-marker';mk.setAttribute('aria-hidden','true');mk.innerHTML='<img class="wsp-lens" alt=""><img class="wsp-needles" alt="">';ptr.append(mk);}
@@ -272,7 +295,7 @@ export function syncHumidity(card){const root=card.shadowRoot,b=root?.querySelec
  if(mk.dataset.v!==key){mk.dataset.v=key;mk.querySelector('.wsp-lens').src=lensURI(+key);mk.querySelector('.wsp-needles').src=needlesURI(+key);}
  if(ptr._wspObserved!==true&&typeof MutationObserver==='function'){ptr._wspObserved=true;new MutationObserver(()=>syncHumidity(card)).observe(ptr,{attributes:true,attributeFilter:['style']});}
  if(!root._humTapBound){root._humTapBound=true;root.addEventListener('click',e=>{const t=e.target.closest?.('[data-humidity-mode]');if(!t||card._suppress)return;e.stopImmediatePropagation();e.preventDefault();
-  const advance=()=>{const order=['digital','steel','bronze','history'],cur=humState(card,t),next=order[(order.indexOf(cur)+1)%order.length];
+  const advance=()=>{const order=humHistoryRedundant(card)?['digital','steel','bronze']:['digital','steel','bronze','history'],cur=humState(card,t),next=order[(Math.max(0,order.indexOf(cur))+1)%order.length];
    if(next==='steel'||next==='bronze'){humSet(card,'frame',next);card._humidityView('spectrum');try{localStorage.setItem(card._humidityKey(),'spectrum');}catch{}}
    else{card._humidityView(next);try{localStorage.setItem(card._humidityKey(),next);}catch{}}
    syncHumidity(card);card._update?.();};

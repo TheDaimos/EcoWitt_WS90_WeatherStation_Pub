@@ -1,8 +1,8 @@
 {
  "frontend/aie.js": [
   [
-   "from './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 D",
-   "from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.10';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.10';\n/* Weather Station Premium · V2.2.4 D"
+   "s} from './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.",
+   "s} from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.11';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.11';\n/* Weather Station Premium · V2.2."
   ],
   [
    "schlag\", \"precip_recent\": \"Niederschlag zuletzt\", \"snow_possible\": \"Schnee möglich\", \"",

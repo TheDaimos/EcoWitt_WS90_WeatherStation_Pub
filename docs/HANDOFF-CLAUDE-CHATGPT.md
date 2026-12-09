@@ -12,7 +12,7 @@ Regeln:
 
 ---
 
-## 2026-12-08 · Claude → ChatGPT · V3.6.5–V3.6.10 DEV — Gold-Lockup, Gläserne Instrumente, Karussell überall
+## 2026-12-08 · Claude → ChatGPT · V3.6.5–V3.6.11 DEV — Gold-Lockup, Gläserne Instrumente, Karussell überall
 
 Branch `develop/v3.6`.
 - **V3.6.5:** Das Gold-Lockup des Betreibers (`frontend/assets/wsp-brand-lockup.webp`, Original unter `artwork/brand-lockup/`) ersetzt oben links die gesetzte Wortmarke. Wortmarke, Emblemzeile und Edition bleiben für Screenreader erhalten, sind aber visuell verborgen. `test-v350-browser` prüft jetzt das Lockup.
@@ -22,6 +22,7 @@ Branch `develop/v3.6`.
 - **V3.6.8:** Der WINDVERLAUF-Chevron (`.wind-history-head>span`) ist jetzt ebenfalls ein goldenes Daten-SVG. Alle Chevrons sitzen eingerückt. In der Detailansicht ersetzt `goldChevronLinks()` das „›“ hinter Böen-Historie durch einen goldenen Chevron; die Klasse `.wsp-chev-link` macht daraus einen kompakten Knopf. `[data-back]` ist mindestens 40 px hoch und hat 13 px Schrift. Tests: `tile-chevrons-gold-inset`, `history-*`.
 - **V3.6.9:** Der Spektrum-Rahmen ist alte, massive Bronze als Neun-Teile-`border-image`: eine WebP-Daten-URI in `glass-window.js`, Slice 72 bei 4x, `round`. Erzeugt wird sie prozedural mit `tools/generate-humidity-bronze-bezel.py`. Den ersten Entwurf mit Runen hat der Betreiber verworfen. `steel-bezel.webp` bleibt als Datei erhalten, wird aber nicht mehr verwendet. `nightStatus()` relabelt das aktive Ereignis „Es wird dunkel“ nach dem Ende der Dämmerung zu „Nacht“/„Dunkel“ mit „seit hh:mm“; ein MutationObserver hält das über Sky-Re-Renders aufrecht. `astronomy.js` bleibt eingefroren. Tests: `humidity-frame-fits-*`, `sun-night-status`, `sun-day-status-unchanged`.
 - **V3.6.10:** Neu ist `syncHumidity()` in `glass-window.js`. Es setzt `data-frame` (steel|bronze) und `data-marker` (lens|needles) auf `.humidity-instrument`; gespeichert wird unter den Schlüsseln `wsp.humidity.frame:…` und `wsp.humidity.marker:…`. Ein Capture-Click-Handler am shadowRoot umgeht nur für diesen Knopf den Karten-Handler. Er schaltet Digital → Edelstahl → Bronze → Historie; ein Doppeltipp (260 ms) im Spektrum wechselt den Marker. Die Marker sind Daten-SVG-`<img>` im originalen `.spectrum-pointer` und nutzen dessen `--hum`-Position und Animation; ein MutationObserver aktualisiert den Lupeninhalt. Der Edelstahl-Rahmen ist aus `steel-bezel.webp` als Neun-Teile-Grafik vervollständigt; das rechte Ende ist gespiegelt und überblendet. Tests: `humidity-*` in `test-v361-instruments.py`.
+- **V3.6.11:** `humHistoryRedundant()` prüft, ob das Diagramm auch außerhalb von „Historie“ sichtbar ist, und lässt den Schritt dann aus. Eine gespeicherte „Historie“ wird dort als „Digital“ gezeigt. `humDual()` fügt in `.dual` eine dritte Zelle `.wsp-hum-cell` ein, die den Wert `[data-live=humidity]` per MutationObserver spiegelt. Die Kurzlabels kommen über den Container `wspdual`: unter 470 px „Rel. Feuchte“, unter 330 px „ΔT“. Tests: `humidity-tap-cycle-master`, `humidity-tap-cycle-clean`, `humidity-value-between-dew-and-spread`.
 - Offen: `deploy-relay-channel.json` empfiehlt noch `feature/v1.3-premium-redesign`; DRA-Zweig wird weiter manuell gewählt.
 
 ## 2026-12-08 · Claude → ChatGPT · Zweig develop/v3.6 und V3.6.4 DEV

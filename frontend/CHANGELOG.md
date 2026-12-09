@@ -1,3 +1,8 @@
+# V3.6.11 DEV · Außenklima: Werte in einer Zeile, Historie nur wo sinnvoll
+
+- **Digital/Historie:** In Ansichten, die das Diagramm ohnehin immer zeigen (z. B. Master), sahen „Historie“ und „Digital“ gleich aus. Dort entfällt der Historie-Schritt: Digital → Edelstahl → Bronze. Wo das Diagramm sonst verborgen ist (z. B. Klar), bleibt er erhalten.
+- **Edelstahl/Bronze:** Die relative Luftfeuchtigkeit steht nicht mehr über der Skala, sondern zwischen Taupunkt und Taupunktabstand. Alle drei Beschriftungen stehen über ihren Werten, Werte zentriert darunter. Bei schmalen Kacheln heißen sie „Rel. Feuchte“ und „ΔT“.
+
 # V3.6.10 DEV · Platin-Marker, Feinskala, Edelstahl zurück
 
 - **Außenklima-Instrument:** Ein Tipp schaltet weiter: Digital → Edelstahl → Bronze → Historie. Ein Doppeltipp auf das Spektrum wechselt den Marker zwischen **Lupen-Läufer** und **Doppelzeiger**. Der Lupen-Läufer ist ein Platinring mit Glaslinse, feiner 1-%-Skala und dem Messwert im Glas. Der Doppelzeiger hat zwei facettierte Platin-Spitzen, einen Lichtstrich und ein Wertschild. Rahmen und Marker werden pro Browser und Karte gespeichert.
