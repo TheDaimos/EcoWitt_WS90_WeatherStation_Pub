@@ -76,8 +76,9 @@ export function step(P,dt,t,wind,hooks){
   if(tb>0){turb(px[i],py[i],pz[i],t+P.phase[i],tv);ax+=tb*tv[0];ay+=tb*tv[1];az+=tb*tv[2];}
   const fl=P.flags[i];
   if(fl&F.FISH){const s=P.phase[i],w=7+3*Math.sin(s*3.1);ax+=Math.cos(t*w+s*9)*38;ay+=Math.sin(t*w*1.3+s*5)*30;az+=Math.sin(t*w*.8+s)*20;}
-  if(fl&F.SPIN){const s=P.phase[i],w=11+s*4,R=22;ax+=-Math.sin(t*w+s*6)*R*w*.18;az+=Math.cos(t*w+s*6)*R*w*.18;ay+=4;}
-  if(fl&F.LEAF){const s=P.phase[i];ax+=Math.sin(t*1.7+s*7)*7;az+=Math.cos(t*1.3+s*5)*4;}
+  // spinner: the velocity rotates about the vertical axis (a = ω × v) while a fading thrust lifts it → spatial helix
+  if(fl&F.SPIN){const w=2.6+(P.phase[i]%1.6);ax+=-w*vz[i];az+=w*vx[i];ay+=16*Math.max(0,1-a/P.life[i]);}
+  if(fl&F.LEAF){const s=P.phase[i];ax+=Math.sin(t*1.5+s*7)*20;az+=Math.cos(t*1.1+s*5)*12;}
   // semi-implicit Euler: velocity first, then position (stable for the drag model at 1/120 s)
   vx[i]+=ax*dt;vy[i]+=ay*dt;vz[i]+=az*dt;
   px[i]+=vx[i]*dt;py[i]+=vy[i]*dt;pz[i]+=vz[i]*dt;
