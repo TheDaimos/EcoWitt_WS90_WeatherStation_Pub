@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.7.1/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.7.2/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -100,9 +100,10 @@ with sync_playwright() as pw:
     SETTLE="""()=>new Promise(res=>{const t0=performance.now(),el=demoCard.shadowRoot.querySelector('[data-aie-center]'),run=()=>[...el.querySelectorAll(':scope>button[data-aie-open]')].flatMap(b=>b.getAnimations()).filter(a=>a.playState==='running'||a.playState==='pending');
      // V3.6.1: settled = no running motion of the carousel itself for 300 ms with an unchanged icon set (under WebKit load the
      // state change can render, and start its reorder motion, only after the first check).
-     let quiet=null,html=el._aieHTML;
-     const step=()=>{const a=run(),free=el.dataset.free==='true',now=performance.now();if(a.length||free||el._aieHTML!==html){quiet=null;html=el._aieHTML;}else if(quiet===null)quiet=now;
-      if((quiet!==null&&now-quiet>=300)||now-t0>3000)return res({ms:Math.round(now-t0),left:a.length+(free?1:0)});(a.length?Promise.race([Promise.all(a.map(x=>x.finished.catch(()=>0))),new Promise(r=>setTimeout(r,200))]):new Promise(r=>setTimeout(r,50))).then(step)};step()})"""
+     let quiet=null,html=el._aieHTML;const why={anim:0,free:0,html:0,last:''};
+     // V3.7.2 diagnostics only (same pass criterion): what kept the carousel busy, and when it was last busy.
+     const step=()=>{const a=run(),free=el.dataset.free==='true',now=performance.now(),hc=el._aieHTML!==html;if(a.length||free||hc){if(a.length)why.anim++;if(free)why.free++;if(hc)why.html++;why.last=Math.round(now-t0)+'ms:'+(a.length?a.map(x=>x.animationName||x.transitionProperty||x.constructor.name).join('+'):free?'free':'html');quiet=null;html=el._aieHTML;}else if(quiet===null)quiet=now;
+      if((quiet!==null&&now-quiet>=300)||now-t0>3000)return res({ms:Math.round(now-t0),left:a.length+(free?1:0),why});(a.length?Promise.race([Promise.all(a.map(x=>x.finished.catch(()=>0))),new Promise(r=>setTimeout(r,200))]):new Promise(r=>setTimeout(r,50))).then(step)};step()})"""
     for w in [1920,1440,1194,1024,834,768,600,390,360]:
         p=page(b,w,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
         # V3.5.6: the state change reorders the icons with the original FLIP motion (240 ms, translate). Under WebKit load it can
@@ -169,8 +170,9 @@ with sync_playwright() as pw:
     check('weather-icons-steady',g['changes']==0,g);p.close()
     # V3.5.3: precip_recent label, brand opens About, sky badge + menu
     p=page(b,1440,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
-    g=p.evaluate("()=>{const t=demoCard.shadowRoot.textContent+[...demoCard.shadowRoot.querySelectorAll('[title],[aria-label]')].map(e=>(e.title||'')+(e.getAttribute('aria-label')||'')).join(' ');return {old:t.includes('Niederschlag zuletzt'),neu:t.includes('Niederschlag erkannt')}}")
-    check('label-precip-erkannt',not g['old'] and g['neu'],g)
+    # V3.7.2 (operator): measured rain never says "möglich"/"zuletzt" – precip_recent reads "Es regnet" / "Regen gemessen"
+    g=p.evaluate("()=>{const t=demoCard.shadowRoot.textContent+[...demoCard.shadowRoot.querySelectorAll('[title],[aria-label],[data-wsp-long]')].map(e=>(e.title||'')+(e.getAttribute('aria-label')||'')+(e.getAttribute('data-wsp-long')||'')).join(' ');return {old:t.includes('Niederschlag zuletzt'),neu:t.includes('Es regnet')||t.includes('Regen gemessen')}}")
+    check('label-precip-measured',not g['old'] and g['neu'],g)
     p.locator('weather-station-premium .wsp-wordmark').click(timeout=8000);p.wait_for_timeout(500)
     check('brand-opens-about',p.evaluate("demoCard.shadowRoot.querySelector('.menu').dataset.aieDialog")=='about');p.evaluate(CLOSE)
     p.evaluate("()=>{localStorage.setItem('wsp.sky.prefs',JSON.stringify({astro:true,random:true,badge:'loop'}));demoCard._update()}");p.wait_for_timeout(300)
@@ -248,7 +250,7 @@ with sync_playwright() as pw:
     p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.7.1');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.7.2');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()

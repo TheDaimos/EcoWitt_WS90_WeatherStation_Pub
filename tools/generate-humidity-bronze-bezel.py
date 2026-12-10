@@ -1,4 +1,4 @@
-# V3.7.1 DEV (Claude): procedural old-bronze nine-slice bezel for the humidity spectrum (embedded as WebP data URI in frontend/glass-window.js).
+# V3.7.2 DEV (Claude): procedural old-bronze nine-slice bezel for the humidity spectrum (embedded as WebP data URI in frontend/glass-window.js).
 # Output: 384x240 RGBA at 4x, slice 72 px (18 px display), repeating middle tiles are seamless (torus noise).
 import numpy as np
 from PIL import Image

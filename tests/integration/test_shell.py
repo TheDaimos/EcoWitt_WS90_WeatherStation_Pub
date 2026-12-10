@@ -487,3 +487,16 @@ async def test_v370_reset_menu_labels_and_restore_preserves_identity(hass):
     assert entry.options['configuration']['sources']['temperature']==first['sources']['temperature']
     assert entry.options['backup']==changed and entry.options['revision']==2
     assert entry.options['card_config']['title']=='Keep me' and owned()==identities
+
+async def test_v372_additive_states_from_measurements_only():
+    from custom_components.weather_station_premium.engine import extra_states
+    from custom_components.weather_station_premium.model import HIDES,defaults
+    assert extra_states(27,12,5,10,1,40)==['summer_day']
+    assert extra_states(27,17,5,10,1,40)==['muggy']                      # muggy, therefore no "Sommertag"
+    assert extra_states(31,21,5,10,1,40,heat=30)==['muggy']               # hot: "Hitze" takes over from "Sommertag"
+    assert extra_states(10,5,12,34,None,None)==['gusty']
+    assert extra_states(10,5,20,34,None,None)==[]                         # gusts only 14 km/h above the mean
+    assert extra_states(10,5,40,80,None,None)==[]                         # storm gusts are a separate state
+    assert extra_states(18,8,3,5,6.2,35)==['uv_high'] and extra_states(18,8,3,5,6.2,8)==[] and extra_states(18,8,3,5,2.9,35)==[]
+    assert extra_states(None,None,None,None,None,None)==[]                # missing values: nothing invented
+    assert {'summer_day','muggy','gusty','uv_high'}<=set(HIDES) and all(defaults()['helpers']['hide_'+k] is False for k in ('summer_day','muggy','gusty','uv_high'))

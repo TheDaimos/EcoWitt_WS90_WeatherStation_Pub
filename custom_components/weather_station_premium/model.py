@@ -11,7 +11,7 @@ SOURCES = CATALOG['source_specs']
 PARAMETERS = CATALOG['parameter_specs']
 HELPERS = CATALOG['helper_specs']
 ENTITIES = CATALOG['entities']
-HIDES = ('sunrise_ice_possible thunderstorm fog_possible mist_possible dew_possible wet_unknown drizzle_possible light_rain moderate_rain heavy_rain precip_recent snow_possible sleet_possible freezing_rain_possible frost hoarfrost_possible ice cold heat extreme_heat severe_frost windy stormy storm storm_gust calm night twilight sunny_possible overcast_possible partly_cloudy_possible low_sun dark').split()
+HIDES = ('sunrise_ice_possible thunderstorm fog_possible mist_possible dew_possible wet_unknown drizzle_possible light_rain moderate_rain heavy_rain precip_recent snow_possible sleet_possible freezing_rain_possible frost hoarfrost_possible ice cold heat extreme_heat severe_frost windy stormy storm storm_gust calm night twilight sunny_possible overcast_possible partly_cloudy_possible low_sun dark summer_day muggy gusty uv_high').split()
 UNITS = {'temp':['°C','°F'],'wind':['km/h','m/s','mph','kn','kt','knots'],'pressure':['hPa','mbar','Pa'],'pct':['%'],'rain':['mm'],'rate':['mm/h'],'lux':['lx'],'uv':[None,'','UVI','UV index','UV-Index'],'angle':['°','deg'],'voltage':['V'],'rssi':['dBm'],'distance':['km','mi','m'],'co':['ppm'],'co2':['ppm'],'voc':['ppm','ppb'],'pm':['µg/m³','μg/m³']}
 
 def number(value):

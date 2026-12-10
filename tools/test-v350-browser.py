@@ -8,7 +8,7 @@ sys.path.insert(0,str(R/'frontend/tests'))
 from browser_support import launch
 from v350_support import runtime_server,open_fixture,check_dashboard_tips
 a=argparse.ArgumentParser();a.add_argument('--browser',required=True);a=a.parse_args()
-out=R/'deliveries/V3.7.1/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.7.2/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 cases=[]
 def ok(name,test=True):
     assert test,name
@@ -27,20 +27,22 @@ with runtime_server() as url,sync_playwright() as pw:
     b=launch(getattr(pw,a.browser))
     # Cold, isolated frontend start: no native sidebar or Lovelace resource import.
     cold=b.new_page();cold.goto(url.rsplit('/',1)[0]+'/empty')
-    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.7.1')}""")
+    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.7.2')}""")
     cold.wait_for_timeout(100)
     ok('automatic-loader-waits-for-ha-root',cold.evaluate("!customElements.get('weather-station-premium')"))
     cold.evaluate("customElements.define('home-assistant',class extends HTMLElement{})")
     cold.wait_for_function("!!customElements.get('weather-station-premium')",timeout=30000)
-    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.7.1 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
+    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.7.2 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
     cold.close()
     p,c=open_fixture(b,url,width=1024);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     p.evaluate("demoCard._setPreset('master')")
     e=p.evaluate("""async()=>{const {dayEvents}=await import('/custom_components/weather_station_premium/www/runtime/astronomy.js?v=3.0.11');const t=Date.parse('2026-12-04T23:00:00Z');const c=demoCard._hass.config;const {dawn,rise,set,dusk}=dayEvents(t,t+86400000,c.latitude,c.longitude);return {dawn,rise,set,dusk}}""")
-    for t,k,label in [(e['dawn']+120000,'twilight','Es wird hell'),(e['set']+120000,'twilight','Es wird dunkel'),(e['dusk']+120000,'night','Nacht')]:
-        update(p,t,k)
-        ok('live-'+label,c.locator('[data-aie-open='+k+'] .name').inner_text()==label)
-        ok('solar-'+label,label in c.locator('[data-solar-phase]').inner_text())
+    # V3.7.2 (operator): human light phase, one source for icon and astronomy line (0/-6/-12 ° bands, sunset band at -0.833 °)
+    for t,k,label,words in [(e['dawn']+120000,'twilight','dawn',('Morgendämmerung','Es wird hell','Morgengrauen')),(e['set']+120000,'twilight','sunset',('Sonnenuntergang','Die Sonne geht')),(e['dusk']+120000,'night','late-eve',('Einbrechende Nacht','Später Abend','Blaue Stunde'))]:
+        update(p,t,k);p.wait_for_timeout(300);p.clock.run_for(100) if hasattr(p.clock,'run_for') else None
+        icon=c.locator('[data-aie-open='+k+'] .name').get_attribute('data-wsp-long');solar=c.locator('[data-solar-phase] b').inner_text()
+        ok('live-'+label,icon in words)
+        ok('solar-'+label,solar==icon)
     update(p,datetime(2026,12,5,21,52,tzinfo=timezone.utc).timestamp()*1000,'night')
     # V3.6.9: the night relabel follows the sky render (same frame or the next one); wait for it, bounded.
     try:p.wait_for_function("()=>{const s=[...demoCard.shadowRoot.querySelectorAll('.solar-events .event-item>span')];return s.length===5&&s[4].textContent==='Nacht'}",timeout=4000)
@@ -132,7 +134,7 @@ with runtime_server() as url,sync_playwright() as pw:
         ok('project-hub-navigation-'+str(width))
         dialog.locator('[data-aie-tab=license]').tap()
         ok('about-legal-'+str(width),dialog.get_attribute('data-aie-dialog')=='license' and 'Der ursprüngliche Urheber muss' in dialog.locator('.wsp-legal').inner_text())
-        ok('about-version-'+str(width),'3.7.1 DEV' in dialog.locator('.wsp-about-version').inner_text())
+        ok('about-version-'+str(width),'3.7.2 DEV' in dialog.locator('.wsp-about-version').inner_text())
         dialog.locator('.wsp-license-details summary').tap()
         ok('about-license-'+str(width),dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible() and 'ausnahmslos an erster Stelle' in dialog.locator('[data-wsp-license-text]').inner_text())
         ok('about-no-write-'+str(width),p.evaluate("JSON.stringify(demoCard._rawHass.states['sensor.wetterstation_konfiguration'])")==before)
