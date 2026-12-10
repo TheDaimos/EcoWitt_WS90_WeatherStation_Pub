@@ -1,3 +1,8 @@
+# V3.7.5 DEV · Portable Demo: Einstellungsmenü wieder vollständig
+
+- Behoben (seit V3.7.1): In der portablen Einzeldatei-Demo fehlten die Funktionen für „Astronomische Hinweise“; das Einstellungsmenü brach dort still ab und zeigte die Einrichtung (CI 48615975463, `test-v350-demo.py`). Das Demo-Bauskript reicht sie jetzt weiter; alle Importe der gebündelten Module wurden gegen die Bündelliste geprüft – es fehlten genau diese zwei.
+- Keine Änderung an Karte, Integration oder Verhalten im installierten Zustand.
+
 # V3.7.4 DEV · Silvester-Feuerwerk live
 
 - **Feuerwerk über die ganze Karte:** An Silvester läuft das Feuerwerk dort, wo auch Regen und Schnee erscheinen – auf dem Handy über die volle Kartenlänge. Neue Bomben starten bevorzugt im sichtbaren Bereich; die Welt hängt an der Karte, eine Kugel scrollt mit. Die Ebene liegt direkt unter dem Wetterglas und übernimmt dessen Maske: „Wetterglas-Überdeckung“, „Räumliche Wetterdarstellung“ und das Mondfenster gelten unverändert.

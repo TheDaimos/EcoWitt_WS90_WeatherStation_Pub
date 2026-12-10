@@ -2,7 +2,7 @@
  "frontend/aie.js": [
   [
    "m './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS=WEATHER_LABELS;\nconst ICONS=WEATHER_DEFAULTS;\nconst PARAMS=Object.freeze({\"rh\": {\"la",
-   "m './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.4';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.4';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.4';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};\nconst ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};\nconst PARAMS=Object.freeze({\"rh\": {\"la"
+   "m './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.5';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.5';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.5';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};\nconst ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};\nconst PARAMS=Object.freeze({\"rh\": {\"la"
   ],
   [
    "chneehoehe']);\nconst MEASURED=new Set(['light_rain','moderate_rain','heavy_rain'",

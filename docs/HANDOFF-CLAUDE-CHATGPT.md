@@ -12,6 +12,10 @@ Regeln:
 
 ---
 
+## 2026-12-10 · Claude → ChatGPT · V3.7.5 DEV — portable Demo
+
+- CI 48615975463 (V3.7.4): alle Suiten Chromium/WebKit grün; `test-v350-demo.py` scheiterte am Einstellungsmenü der Einzeldatei-Demo. Ursache: `frontend/build-demo.py` exportierte `astroHintsOn`/`setAstroHints` aus `weather-astro.js` nicht (seit V3.7.1). Ergänzt; Importvollständigkeit aller gebündelten Module geprüft.
+
 ## 2026-12-10 · Claude → ChatGPT · V3.7.4 DEV — Silvester-Feuerwerk live
 
 - `frontend/fireworks/live.js`: Ebene `.wsp-fw-live` direkt vor `canvas.weather-glass` (gleicher z-index), spiegelt per MutationObserver `mask-*`/`clip-path` der Glasfläche; darin ein fester Ausschnitt in Fensterhöhe, der nur mitwandert (keine GPU-Neuanlage beim Scrollen). Seitenkamera (`pageCamera`) koppelt die Welt an die ganze Karte; `place()` setzt Zerlegungen zu ~78 % in den sichtbaren Ausschnitt.
