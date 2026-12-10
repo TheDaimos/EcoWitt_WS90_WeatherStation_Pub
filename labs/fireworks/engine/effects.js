@@ -16,6 +16,16 @@ const GA=Math.PI*(3-Math.sqrt(5));
 function sphere(n,R,jit=.35){const out=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),th=i*GA+R.range(-jit,jit)*GA;let x=Math.cos(th)*r,z=Math.sin(th)*r,yy=y+R.range(-jit,jit)*.6/Math.sqrt(n);const l=Math.hypot(x,yy,z);out.push([x/l,yy/l,z/l]);}return out;}
 // ring on a plane with fixed spatial orientation (tilt about x, yaw about y) – projected ellipse, no rotated bitmap
 function ring(n,R,tilt,yaw,jit=.02){const out=[],ct=Math.cos(tilt),st=Math.sin(tilt),cy=Math.cos(yaw),sy=Math.sin(yaw);for(let i=0;i<n;i++){const a=i/n*2*Math.PI+R.range(-jit,jit);let x=Math.cos(a),y=0,z=Math.sin(a);const y2=y*ct-z*st,z2=y*st+z*ct;out.push([x*cy+z2*sy,y2,-x*sy+z2*cy]);}return out;}
+// pattern shells: points along a planar outline (heart, five-point star, smiley), plane mostly facing the viewer.
+// Speed ∝ outline radius, so with linear drag the figure grows and falls without distortion.
+function outline(kind,n){const pts=[];
+ if(kind==='heart'){for(let i=0;i<n;i++){const t=i/n*2*Math.PI,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);pts.push([x/17,(y+2)/17]);}}
+ else if(kind==='star'){const V=[];for(let k=0;k<10;k++){const a=Math.PI/2+k*Math.PI/5,r=k%2?.42:1;V.push([Math.cos(a)*r,Math.sin(a)*r]);}
+  for(let i=0;i<n;i++){const u=i/n*10,k=Math.floor(u),f=u-k,a=V[k],b=V[(k+1)%10];pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);}}
+ else if(kind==='smiley'){const m=Math.round(n*.6);for(let i=0;i<m;i++){const a=i/m*2*Math.PI;pts.push([Math.cos(a),Math.sin(a)]);}
+  const e=Math.round(n*.08);for(let i=0;i<e;i++){pts.push([-.35+.06*Math.cos(i/e*6.28),.3+.06*Math.sin(i/e*6.28)]);pts.push([.35+.06*Math.cos(i/e*6.28),.3+.06*Math.sin(i/e*6.28)]);}
+  const r=n-pts.length;for(let i=0;i<r;i++){const a=Math.PI*(1.15+.7*i/Math.max(1,r-1));pts.push([.55*Math.cos(a),.55*Math.sin(a)-.02]);}}
+ return pts;}
 function rot(v,ax,ay){const [x,y,z]=v,c=Math.cos(ax),s=Math.sin(ax),y2=y*c-z*s,z2=y*s+z*c,c2=Math.cos(ay),s2=Math.sin(ay);return [x*c2+z2*s2,y2,-x*s2+z2*c2];}
 
 // ---- profile table ---------------------------------------------------------------------------------------------------
@@ -50,6 +60,12 @@ export const PROFILES={
  fallingLeaves:P({label:'Falling Leaves',n:22,v:78,k:1.7,gs:.3,life:[6,8.5],tlen:.9,curve:CURVE.EMBER,size:3,b:1.1,sr:4,fl:F.TRAIL|F.LIGHT|F.LEAF|F.GLITTER,tier:1,R:[25,40],fixed:'gold-blue'}),
  flyingFish:P({label:'Flying Fish',n:60,v:52,vj:.3,k:1.8,gs:.25,life:[1.6,2.3],tlen:.4,curve:CURVE.COMET,size:1.3,b:1.6,fl:F.TRAIL|F.LIGHT|F.FISH,tier:1,R:[40,55],fixed:'silver'}),
  tourbillon:P({label:'Tourbillon / Silver Spinner',n:7,v:26,vj:.2,k:.35,gs:.4,life:[2.6,3.4],tlen:1.4,curve:CURVE.COMET,size:1.7,b:1.25,sr:40,fl:F.TRAIL|F.LIGHT|F.SPIN|F.GLITTER,tier:0,R:[25,40],fixed:'silver'}),
+ silverWillow:P({label:'Silberweide (Glitzer)',family:'silver',n:170,v:84,vj:.1,k:1.25,gs:.45,life:[7.5,10.5],tlen:4.5,curve:CURVE.EMBER,size:.95,b:1,sr:3.5,fl:F.TRAIL|F.LIGHT|F.GLITTER|F.TWINKLE,ramp:2.4,tb:1.6,tier:2,smoke:12,R:[90,120],fixed:'silver',shimmer:true,shower:{t:[3.2,4.6],col:'silver',rate:6}}),
+ goldRain:P({label:'Goldregen (Glitzerregen)',family:'gold',jd:[.08,.3],n:150,v:96,k:1.6,gs:.55,life:[5.5,7],tlen:1.4,curve:CURVE.EMBER,size:1.2,b:1.1,sr:1.5,fl:F.TRAIL|F.LIGHT|F.GLITTER,tier:2,smoke:12,R:[75,95],fixed:'gold',shower:{t:[1.6,2.4],col:'gold',rate:9}}),
+ silverRain:P({label:'Silberregen (Glitzerregen)',n:150,v:96,k:1.6,gs:.55,life:[5.5,7],tlen:1.2,curve:CURVE.STAR,size:1.2,b:1.1,tier:2,smoke:12,R:[75,95],shower:{t:[1.6,2.4],col:'silver',rate:9}}),
+ heart:P({label:'Herz (Musterbombe)',n:72,v:118,vj:0,k:1.7,gs:.7,life:[2.8,3.4],tlen:.22,size:1.7,b:1.3,shape:'heart',tier:1,R:[55,75],fixed:'red',jd:[.6,.8]}),
+ star:P({label:'Stern (Musterbombe)',n:84,v:122,vj:0,k:1.7,gs:.7,life:[2.8,3.4],tlen:.22,size:1.6,b:1.25,shape:'star',tier:1,R:[55,75],jd:[.6,.8]}),
+ smiley:P({label:'Smiley (Musterbombe)',n:78,v:114,vj:0,k:1.7,gs:.7,life:[2.6,3.2],tlen:.2,size:1.6,b:1.25,shape:'smiley',tier:1,R:[55,75],fixed:'gold',jd:[.6,.8]}),
  bouquet:P({label:'Bouquet',n:5,shape:'bouquet',tier:1,R:[70,90],sub:'mini'}),
  multibreak:P({label:'Multibreak',n:3,shape:'multibreak',tier:2,R:[60,80],sub:'peony'}),
  mini:P({label:'mini',n:55,v:62,k:1.9,life:[1.8,2.4],tlen:.12,size:1.25,b:1.1,smoke:3,R:[30,40]}),
@@ -57,7 +73,7 @@ export const PROFILES={
  glitterComet:P({label:'Glitter Comet',comet:'glitter',tier:0}),
  coloredComet:P({label:'Colored Comet',comet:'color',tier:0}),
 };
-export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
+export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','silverWillow','goldRain','silverRain','heart','star','smiley','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
 export const PLIST=Object.keys(PROFILES);
 
 // ---- the effect layer: knows how breaks, secondaries and sparks look --------------------------------------------------
@@ -112,10 +128,13 @@ export class Effects{
    case 'saturn':{const a=sphere(Math.round(N*.55),R),b=ring(Math.round(N*.45),R,R.range(.9,1.3),yaw);dirs=a.concat(b);layer=a.map(()=>0).concat(b.map(()=>2));break;}
    case 'pistil':{const a=sphere(Math.round(N*.3),R),b=sphere(Math.round(N*.7),R);dirs=a.concat(b);layer=a.map(()=>1).concat(b.map(()=>0));break;}
    case 'pistil3':{const a=sphere(Math.round(N*.18),R),b=sphere(Math.round(N*.3),R),c=sphere(Math.round(N*.52),R);dirs=a.concat(b,c);layer=a.map(()=>1).concat(b.map(()=>2),c.map(()=>0));break;}
+   case 'heart':case 'star':case 'smiley':{const pts=outline(pr.shape,N),ya=R.range(-.45,.45),pa=R.range(-.22,.22),ro=pr.shape==='heart'?R.range(-.18,.18):R.range(-.5,.5);
+    for(const [px,py] of pts){const x=px*Math.cos(ro)-py*Math.sin(ro),y=px*Math.sin(ro)+py*Math.cos(ro);dirs.push(rot([x,y,0],pa,ya));}break;}
    case 'palm':{for(let s=0;s<N;s++){const az=s/N*2*Math.PI+R.range(-.15,.15),el=R.range(.55,1.05);dirs.push([Math.cos(az)*Math.cos(el),Math.sin(el),Math.sin(az)*Math.cos(el)]);}break;}
    case 'horsetail':{for(let s=0;s<N;s++){const az=R.range(0,2*Math.PI),el=R.range(-1.1,.2);dirs.push([Math.cos(az)*Math.cos(el)*.7,Math.sin(el),Math.sin(az)*Math.cos(el)*.7]);}break;}
    default:dirs=sphere(N,R);}
-  if(pr.shape!=='ring'&&pr.shape!=='saturn')dirs=dirs.map(d=>rot(d,tilt*.2,yaw));
+  const planar=pr.shape==='ring'||pr.shape==='saturn'||pr.shape==='heart'||pr.shape==='star'||pr.shape==='smiley';
+  if(!planar)dirs=dirs.map(d=>rot(d,tilt*.2,yaw));
   for(let s=0;s<dirs.length;s++){
    const j=P.spawn(KIND.STAR);if(j<0)break;const d=dirs[s],L=layer[s]||0;
    // layered spheres: separate radii and palettes (pistil core slower/brighter, outer ring faster)
@@ -129,6 +148,8 @@ export class Effects{
    P.sr[j]=pr.sr*this.sparkScale()*(pr.rain?0:1);P.sjr[j]=J(pr.family==='gold'?'gold':pr.fixed==='silver'?'silver':'white-amber-ember');P.eid[j]=eid;
    if(pr.rain){P.sr[j]=pr.sr*this.sparkScale();P.flags[j]|=F.GLITTER;}
    if(pr.sec){P.sec[j]=R.range(pr.sec.t[0],pr.sec.t[1]);P.secType[j]=1;P.life[j]=P.sec[j]+.05;}
+   if(pr.shower){P.sec[j]=R.range(pr.shower.t[0],pr.shower.t[1]);P.secType[j]=4;P.grow[j]=pr.shower.rate;P.lt[j]=J(pr.shower.col==='gold'?'gold':'silver');}
+   if(pr.shimmer)P.flags[j]|=F.SHIMMER;
    if(pr.crackle)P.secType[j]=pr.eggs?3:2;
    P.dens[j]=pr.crackle||0;}
   // trunk: palm shows a thick rising stem (the rising shell already drew it); coconut gets a small inner core
@@ -144,6 +165,8 @@ export class Effects{
  onSecondary(i){
   const P=this.P;
   this.secCount++;
+  if(P.secType[i]===4){ // glitter rain: from here on the star sheds slowly falling, individually shimmering flakes
+   P.flags[i]|=F.RAIN;P.sr[i]=P.grow[i]*this.sparkScale()*5;P.sjr[i]=P.lt[i];P.gs[i]=1.4;P.k[i]=.45;P.life[i]=Math.max(P.life[i],P.age[i]+3.2);return;}  // heavier burning star sinks and drags the curtain
   if(P.secType[i]===1){ // crossette: four new independent stars in a cross
    const R=eventStream(this.seed,P.eid[i]*997+i,'cross'),x=P.px[i],y=P.py[i],z=P.pz[i],vx=P.vx[i],vy=P.vy[i],vz=P.vz[i];
    const sp=Math.hypot(vx,vy,vz)||1,dx=vx/sp,dy=vy/sp,dz=vz/sp;let ux=-dz,uy=0,uz=dx;const ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;
@@ -164,11 +187,14 @@ export class Effects{
  // glitter / brocade / comet tails: independent sparks with their own life (they do not move with the head)
  emitSpark(i,dt){
   // global spark budget per quality level: emission fades out softly as the budget fills (primary stars untouched)
-  const P=this.P,R=this.o._sparkR,cap=[2200,4000,6500,9000][this.q()],ns=P.counts[KIND.SPARK],thr=Math.min(1,Math.max(0,(cap-ns)/(cap*.35)));if(thr<=0)return;
+  const P=this.P,R=this.o._sparkR,cap=[2500,5000,8000,12000][this.q()],ns=P.counts[KIND.SPARK],thr=Math.min(1,Math.max(0,(cap-ns)/(cap*.35)));if(thr<=0)return;
   const rate=thr*P.sr[i]*(P.flags[i]&F.COMET?1:(P.kind[i]===KIND.STAR?Math.min(1,P.age[i]/.25):1));
   let n=rate*dt;const fl=P.flags[i];
   while(n>0){if(n<1&&R.next()>n)break;n-=1;
    const j=P.spawn(KIND.SPARK,.9);if(j<0)return;
+   if(fl&F.RAIN){const s=2.2;P.set(j,P.px[i]+R.range(-.6,.6),P.py[i]+R.range(-.6,.6),P.pz[i]+R.range(-.6,.6),P.vx[i]*.05+R.range(-s,s),P.vy[i]*.05+R.range(-s,.5),P.vz[i]*.05+R.range(-s,s));
+    P.k[j]=2.2;P.gs[j]=.55;P.ramp[j]=.6;P.life[j]=R.range(3,5);P.curve[j]=CURVE.EMBER;P.size[j]=R.range(.55,.85);P.bright[j]=R.range(.55,1.15);
+    P.jr[j]=P.sjr[i];P.jrate[j]=R.range(.5,.9);P.jdelay[j]=R.range(.4,1.4);P.flags[j]=F.SHIMMER;P.phase[j]=R.range(0,500);P.tb[j]=0;continue;}
    const s=fl&F.COMET?5:2.5;P.set(j,P.px[i]+R.range(-.4,.4),P.py[i]+R.range(-.4,.4),P.pz[i]+R.range(-.4,.4),P.vx[i]*.12+R.range(-s,s),P.vy[i]*.12+R.range(-s,s),P.vz[i]*.12+R.range(-s,s));
    P.k[j]=3.2;P.gs[j]=.55;P.ramp[j]=0;P.life[j]=fl&F.COMET?R.range(.45,1):R.range(.35,1.2);P.curve[j]=CURVE.SPARK;P.size[j]=fl&F.COMET?1.05:.6;
    P.bright[j]=(fl&F.COMET?1.7:.9)*R.range(.6,1.2)*(fl&F.HIDDEN?0:1);P.jr[j]=P.sjr[i];P.jrate[j]=R.range(.6,1);P.jdelay[j]=0;P.flags[j]=fl&F.TWINKLE?F.TWINKLE:0;P.phase[j]=R.range(0,50);P.tb[j]=0;}}

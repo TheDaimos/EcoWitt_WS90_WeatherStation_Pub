@@ -4,7 +4,7 @@
 // Struct-of-arrays pool, no allocations per frame, hard capacity; trails are timestamped ring buffers that stay where
 // they were recorded (never attached rigidly to the head).
 export const KIND={NONE:0,SHELL:1,STAR:2,SPARK:3,SMOKE:4,FLASH:5};
-export const F={TRAIL:1,GLITTER:2,CRACKLE:4,STROBE:8,TWINKLE:16,LIGHT:32,COMET:64,SMOKE:128,FISH:256,SPIN:512,LEAF:1024,SPARKTRAIL:2048,HIDDEN:4096};
+export const F={TRAIL:1,GLITTER:2,CRACKLE:4,STROBE:8,TWINKLE:16,LIGHT:32,COMET:64,SMOKE:128,FISH:256,SPIN:512,LEAF:1024,SPARKTRAIL:2048,HIDDEN:4096,SHIMMER:8192,RAIN:16384};
 export const CURVE={STAR:0,EMBER:1,SPARK:2,FLASH:3,LATE:4,COMET:5,SMOKE:6,BURST:7};
 export const TS=32;                     // trail slots per particle
 export const TST=5;                     // x,y,z,t,emitted brightness

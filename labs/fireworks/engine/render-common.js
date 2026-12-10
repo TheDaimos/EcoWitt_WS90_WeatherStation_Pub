@@ -32,6 +32,8 @@ function brightness(P,i,t,opts){
  const u=P.age[i]/P.life[i];let b=P.bright[i]*lum(P.curve[i],u);const fl=P.flags[i];
  if(fl&F.HIDDEN)return 0;
  if(fl&F.STROBE){const ph=P.phase[i];b*=((t*9.5+ph)%1)<.38?1.15:.06;}
+ // shimmer: every glitter flake scintillates on its own phase (calmer twinkle when strobe/flash reduction is on)
+ if(fl&F.SHIMMER){const ph=P.phase[i];if(opts.strobe){const s=Math.max(0,Math.sin(t*(26+ph%9)+ph*13));b*=.12+1.5*s*s*s;}else b*=.55+.35*Math.sin(t*5+ph*7);}
  if(fl&F.TWINKLE){const ph=P.phase[i];b*=.58+.42*Math.sin(t*23+ph*7)*Math.sin(t*11.3+ph*3.1);}
  if(P.kind[i]===KIND.SHELL&&u>.86&&!(fl&F.COMET))b*=Math.max(0,(1-u)/.14);   // decelerating approach, short dark pause before the break
  return b;}
