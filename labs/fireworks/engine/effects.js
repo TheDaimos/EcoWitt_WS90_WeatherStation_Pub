@@ -171,7 +171,7 @@ export class Effects{
    const j=P.spawn(KIND.SPARK,.9);if(j<0)return;
    const s=fl&F.COMET?5:2.5;P.set(j,P.px[i]+R.range(-.4,.4),P.py[i]+R.range(-.4,.4),P.pz[i]+R.range(-.4,.4),P.vx[i]*.12+R.range(-s,s),P.vy[i]*.12+R.range(-s,s),P.vz[i]*.12+R.range(-s,s));
    P.k[j]=3.2;P.gs[j]=.55;P.ramp[j]=0;P.life[j]=fl&F.COMET?R.range(.45,1):R.range(.35,1.2);P.curve[j]=CURVE.SPARK;P.size[j]=fl&F.COMET?1.05:.6;
-   P.bright[j]=(fl&F.COMET?1.7:.9)*R.range(.6,1.2)*(fl&F.HIDDEN?0:1);P.jr[j]=P.sjr[i];P.jrate[j]=R.range(.6,1);P.jdelay[j]=0;P.flags[j]=fl&F.TWINKLE?F.TWINKLE:0;P.phase[j]=R.range(0,50);P.tb[j]=.6;}}
+   P.bright[j]=(fl&F.COMET?1.7:.9)*R.range(.6,1.2)*(fl&F.HIDDEN?0:1);P.jr[j]=P.sjr[i];P.jrate[j]=R.range(.6,1);P.jdelay[j]=0;P.flags[j]=fl&F.TWINKLE?F.TWINKLE:0;P.phase[j]=R.range(0,50);P.tb[j]=0;}}
  // rising shells/comets leave a faint smoke ribbon
  emitSmoke(i,dt){
   const P=this.P,R=this.o._sparkR;if(R.next()>dt*(P.flags[i]&F.COMET?7:4)*this.o.smoke)return;

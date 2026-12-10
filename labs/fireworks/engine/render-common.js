@@ -35,6 +35,10 @@ function brightness(P,i,t,opts){
 export function build(P,t,cam,opts,lights,list){
  const segs=list.segs,smoke=list.smoke;let ns=0,nm=0;const maxS=list.maxSeg,maxM=list.maxSmoke;
  const glow=opts.glow,sizeK=opts.pxScale||1;let load=0;
+ // trail sampling budget: quality sets the base stride, a frame-to-frame hysteresis protects dense finales
+ const q=opts.quality??3,budget=[26000,42000,65000,90000][q];let dyn=list.dyn||1;
+ if((list.ns||0)>budget)dyn=Math.min(4,dyn+1);else if((list.ns||0)<budget*.55&&dyn>1)dyn--;list.dyn=dyn;
+ const stride=Math.max([3,2,1,1][q],dyn);
  for(let i=0;i<P.cap;i++){
   const kd=P.kind[i];if(!kd)continue;
   if(kd===KIND.SMOKE){
@@ -64,13 +68,13 @@ export function build(P,t,cam,opts,lights,list){
   if((P.flags[i]&F.TRAIL)&&P.tn[i]>0&&P.tlen[i]>0){
    const tl=P.tlen[i];let px=A[0],py=A[1],pa=1,pb=b*depth*.62*glow;const n=P.tn[i];let h=P.thead[i];
    for(let k=0;k<n;k++){
-    h=(h+TS-1)%TS;const off=(i*TS+h)*TST,ts=P.trail[off+3],ag=(t-ts)/tl;if(ag>=1)break;
+    h=(h+TS-1)%TS;if(stride>1&&k%stride!==stride-1&&k!==n-1)continue;const off=(i*TS+h)*TST,ts=P.trail[off+3],ag=(t-ts)/tl;if(ag>=1)break;
     if(!project(cam,P.trail[off],P.trail[off+1],P.trail[off+2],B))break;
     const fa=Math.pow(1-ag,1.7);o=ns*SEG;
     segs[o]=B[0];segs[o+1]=B[1];segs[o+2]=px;segs[o+3]=py;
     col(P.jr[i],cu(P,i,age-(t-ts)),o+4,segs);
     // the tail ages on its own: brightness emitted at sample time × age fade (not tied to the head's current light)
-    const tb=P.trail[off+4]*depth*(P.flags[i]&F.COMET?.95:.62)*glow;segs[o+7]=tb*fa;segs[o+8]=Math.max(tb,pb)*pa;segs[o+9]=rad*(P.flags[i]&F.COMET?.55+.35*pa:.34+.4*pa);pb=tb;
+    const tb=P.trail[off+4]*depth*(P.flags[i]&F.COMET?.95:.62)*glow;if(tb*fa<.006&&pb*pa<.006){px=B[0];py=B[1];pa=fa;pb=tb;continue;}segs[o+7]=tb*fa;segs[o+8]=Math.max(tb,pb)*pa;segs[o+9]=rad*(P.flags[i]&F.COMET?.55+.35*pa:.34+.4*pa);pb=tb;
     ns++;px=B[0];py=B[1];pa=fa;if(ns>=maxS)break;}
   }
  }
