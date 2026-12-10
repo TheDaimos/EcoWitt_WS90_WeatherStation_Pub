@@ -74,6 +74,7 @@ export const PROFILES={
  star:P({label:'Stern (Musterbombe)',n:84,v:122,vj:0,k:1.7,gs:.7,life:[2.8,3.4],tlen:.22,size:1.6,b:1.25,shape:'star',tier:1,R:[55,75],jd:[.6,.8]}),
  smiley:P({label:'Smiley (Musterbombe)',n:78,v:114,vj:0,k:1.7,gs:.7,life:[2.6,3.2],tlen:.2,size:1.6,b:1.25,shape:'smiley',tier:1,R:[55,75],fixed:'gold',jd:[.6,.8]}),
  yinyang:P({label:'Yin und Yang (Musterbombe)',n:120,v:122,vj:0,k:1.7,gs:.65,life:[3,3.6],tlen:.2,size:1.5,b:1.3,shape:'yinyang',tier:1,R:[60,80],jd:[.75,.9]}),
+ yinyangGlitter:P({label:'Yin und Yang · Glitzer',n:110,v:122,vj:0,k:1.7,gs:.65,life:[1.9,2.2],tlen:.45,curve:CURVE.COMET,size:1.4,b:1.25,sr:5,fl:F.TRAIL|F.LIGHT|F.GLITTER|F.SHIMMER,shape:'yinyang',tier:1,R:[60,80],jd:[.9,.95],cluster:{t:[1.35,1.75],n:[9,13],inherit:true}}),
  bouquet:P({label:'Bouquet',n:5,shape:'bouquet',tier:1,R:[70,90],sub:'mini'}),
  multibreak:P({label:'Multibreak',n:3,shape:'multibreak',tier:2,R:[60,80],sub:'peony'}),
  mini:P({label:'mini',n:55,v:62,k:1.9,life:[1.8,2.4],tlen:.12,size:1.25,b:1.1,smoke:3,R:[30,40]}),
@@ -81,7 +82,7 @@ export const PROFILES={
  glitterComet:P({label:'Glitter Comet',comet:'glitter',tier:0}),
  coloredComet:P({label:'Colored Comet',comet:'color',tier:0}),
 };
-export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','kugelblitz','silverWillow','goldRain','silverRain','heart','star','smiley','yinyang','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
+export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','kugelblitz','silverWillow','goldRain','silverRain','heart','star','smiley','yinyang','yinyangGlitter','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
 export const PLIST=Object.keys(PROFILES);
 
 // ---- the effect layer: knows how breaks, secondaries and sparks look --------------------------------------------------
@@ -136,12 +137,12 @@ export class Effects{
    case 'saturn':{const a=sphere(Math.round(N*.55),R),b=ring(Math.round(N*.45),R,R.range(.9,1.3),yaw);dirs=a.concat(b);layer=a.map(()=>0).concat(b.map(()=>2));break;}
    case 'pistil':{const a=sphere(Math.round(N*.3),R),b=sphere(Math.round(N*.7),R);dirs=a.concat(b);layer=a.map(()=>1).concat(b.map(()=>0));break;}
    case 'pistil3':{const a=sphere(Math.round(N*.18),R),b=sphere(Math.round(N*.3),R),c=sphere(Math.round(N*.52),R);dirs=a.concat(b,c);layer=a.map(()=>1).concat(b.map(()=>2),c.map(()=>0));break;}
-   case 'heart':case 'star':case 'smiley':case 'yinyang':{const pts=outline(pr.shape,N),ya=R.range(-.45,.45),pa=R.range(-.22,.22),ro=pr.shape==='heart'?R.range(-.18,.18):R.range(-.5,.5);
+   case 'heart':case 'star':case 'smiley':case 'yinyang':case 'yinyangGlitter':{const pts=outline(pr.shape==='yinyangGlitter'?'yinyang':pr.shape,N),ya=R.range(-.45,.45),pa=R.range(-.22,.22),ro=pr.shape==='heart'?R.range(-.18,.18):R.range(-.5,.5);
     for(const [px,py,c] of pts){const x=px*Math.cos(ro)-py*Math.sin(ro),y=px*Math.sin(ro)+py*Math.cos(ro);dirs.push(rot([x,y,0],pa,ya));layer.push(c?'j:'+c:0);}break;}
    case 'palm':{for(let s=0;s<N;s++){const az=s/N*2*Math.PI+R.range(-.15,.15),el=R.range(.55,1.05);dirs.push([Math.cos(az)*Math.cos(el),Math.sin(el),Math.sin(az)*Math.cos(el)]);}break;}
    case 'horsetail':{for(let s=0;s<N;s++){const az=R.range(0,2*Math.PI),el=R.range(-1.1,.2);dirs.push([Math.cos(az)*Math.cos(el)*.7,Math.sin(el),Math.sin(az)*Math.cos(el)*.7]);}break;}
    default:dirs=sphere(N,R);}
-  const planar=pr.shape==='ring'||pr.shape==='saturn'||pr.shape==='heart'||pr.shape==='star'||pr.shape==='smiley'||pr.shape==='yinyang';
+  const planar=pr.shape==='ring'||pr.shape==='saturn'||pr.shape==='heart'||pr.shape==='star'||pr.shape==='smiley'||pr.shape==='yinyang'||pr.shape==='yinyangGlitter';
   if(!planar)dirs=dirs.map(d=>rot(d,tilt*.2,yaw));
   for(let s=0;s<dirs.length;s++){
    const j=P.spawn(KIND.STAR);if(j<0)break;const d=dirs[s],LJ=typeof layer[s]==='string'?J(layer[s].slice(2)):-1,L=LJ>=0?0:layer[s]||0;
@@ -158,7 +159,8 @@ export class Effects{
    if(pr.sec){P.sec[j]=R.range(pr.sec.t[0],pr.sec.t[1]);P.secType[j]=1;P.life[j]=P.sec[j]+.05;}
    if(pr.shower){P.sec[j]=R.range(pr.shower.t[0],pr.shower.t[1]);P.secType[j]=4;P.grow[j]=pr.shower.rate;P.lt[j]=J(pr.shower.col==='gold'?'gold':'silver');}
    if(pr.shimmer)P.flags[j]|=F.SHIMMER;
-   if(pr.cluster){P.sec[j]=R.range(pr.cluster.t[0],pr.cluster.t[1]);P.secType[j]=5;P.grow[j]=R.int(pr.cluster.n[0],pr.cluster.n[1]);}
+   if(pr.cluster){P.sec[j]=R.range(pr.cluster.t[0],pr.cluster.t[1]);P.secType[j]=5;P.grow[j]=R.int(pr.cluster.n[0],pr.cluster.n[1]);P.lt[j]=pr.cluster.inherit?P.jr[j]:-1;}
+   if(pr.shape==='yinyangGlitter')P.sjr[j]=P.jr[j];
    if(pr.crackle)P.secType[j]=pr.eggs?3:2;
    P.dens[j]=pr.crackle||0;}
   // trunk: palm shows a thick rising stem (the rising shell already drew it); coconut gets a small inner core
@@ -179,7 +181,7 @@ export class Effects{
    for(let c=0;c<n;c++){const j=P.spawn(KIND.STAR);if(j<0)break;const a=R.range(0,6.283),e=Math.acos(R.range(-1,1)),s=R.range(12,26);
     P.set(j,x,y,z,vx*.25+Math.sin(e)*Math.cos(a)*s,vy*.25+Math.cos(e)*s,vz*.25+Math.sin(e)*Math.sin(a)*s);
     P.k[j]=3;P.gs[j]=.5;P.ramp[j]=0;P.life[j]=R.range(.6,1.2);P.curve[j]=CURVE.STAR;P.size[j]=R.range(.6,.85);P.bright[j]=R.range(.8,1.35);
-    P.jr[j]=J('sparkle');P.jdelay[j]=.2;P.jrate[j]=1;P.flags[j]=F.TRAIL|F.SHIMMER|(R.chance(.35)?F.CRACKLE:0);P.tlen[j]=.12*this.o.trail;P.dens[j]=2;P.secType[j]=2;P.phase[j]=R.range(0,400);P.eid[j]=P.eid[i];}
+    P.jr[j]=P.lt[i]>=0?P.lt[i]:J('sparkle');P.jdelay[j]=.2;P.jrate[j]=1;P.flags[j]=F.TRAIL|F.SHIMMER|(R.chance(.35)?F.CRACKLE:0);P.tlen[j]=.12*this.o.trail;P.dens[j]=2;P.secType[j]=2;P.phase[j]=R.range(0,400);P.eid[j]=P.eid[i];}
    if(R.chance(.08))this.light(x,y,z,STAR.white,.18,.15,25);
    // the copper tail stays and ages on its own; only the head goes dark
    P.bright[i]*=.12;P.life[i]=P.age[i]+P.tlen[i]*.9;P.sr[i]=0;return;}
