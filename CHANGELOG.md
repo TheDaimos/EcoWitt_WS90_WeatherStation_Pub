@@ -1,3 +1,8 @@
+# V3.6.20 DEV · Statistik-Layout folgt spät eintreffenden Verlaufsdaten
+
+- **Detailansicht (v. a. iPad/iPhone):** Statistikwerte und Verlauf werden erst gefüllt, wenn die Verlaufsdaten eintreffen. Kam das nach der letzten Kartenaktualisierung, blieb die Statistik zweizeilig und der Verlauf ohne Zusatzhöhe. Jetzt beobachtet die Ansicht Statistik und Verlauf und passt sich bei neuen Inhalten selbst an.
+- Alle Verbesserungen aus V3.6.16–3.6.19 bleiben erhalten.
+
 # V3.6.19 DEV · Statistik einzeilig auch auf iPad/iPhone
 
 - **Detailansicht unter WebKit (iPad/iPhone):** Die vier Statistikwerte blieben dort zweizeilig, und der Verlauf bekam die gesparte Höhe nicht. Für die Sichtbarkeit der Werte wurde eine Layout-Eigenschaft (`offsetParent`) gelesen, die unter WebKit in dieser Ansicht leer war. Jetzt zählt der berechnete Stil. Ist die Ansicht beim ersten Aufbau noch nicht vermessen, wird im nächsten Bild erneut geprüft.

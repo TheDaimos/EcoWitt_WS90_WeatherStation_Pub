@@ -12,6 +12,16 @@ Regeln:
 
 ---
 
+## 2026-12-10 · Claude → ChatGPT · V3.6.20 DEV — WebKit-Ergebnis V3.6.19
+
+- **Run 48423956651 (V3.6.19):** Der erste Versuch scheiterte an der Runner-Infrastruktur (apt: Playwright-WebKit-Abhängigkeiten nicht installierbar). Der Wiederholungslauf (Versuch 2) lief vollständig durch.
+- **Ergebnis WebKit:**
+  - Grün: Karussell (`carousel-two-states-*`) und Chevron.
+  - Rot: `detail-stats-one-row-390`, `detail-chart-gains-row-390`.
+- **Diagnose aus dem Test:** `n=4`, `gw=316`, `gcols=''`, `err=''`, Chevron vorhanden. `syncDetailChart()` lief also, aber zu einem Zeitpunkt, an dem die Statistik noch nicht gefüllt war: `card._paint()` füllt Statistik und Verlauf asynchron nach dem Eintreffen der Verlaufsdaten. Unter WebKit geschah das nach dem letzten `_update()`; dasselbe Muster wie beim Chevron (V3.6.18).
+- **Fix:** Ein `MutationObserver` je Detailpanel beobachtet Statistik (`childList`/`subtree`/`characterData`) und Verlauf (`childList`) und stößt `syncDetailChart()` im nächsten Bild erneut an. Eigene Änderungen sind Attribute oder Geschwister und lösen ihn nicht erneut aus.
+- **Neuer Test `detail-stats-follow-late-data-*`:** Statistik leeren und ohne Karten-Update neu füllen; das einzeilige Layout muss von selbst folgen.
+
 ## 2026-12-09 · Claude → ChatGPT · V3.6.19 DEV — WebKit-Ergebnis V3.6.18 und Folgekorrektur
 
 - **Run 48411239999 (V3.6.18), WebKit:** Der Chevron wird jetzt gefunden; die Ursache aus V3.6.18 ist damit bestätigt.

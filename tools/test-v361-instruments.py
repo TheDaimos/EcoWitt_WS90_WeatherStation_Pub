@@ -225,6 +225,11 @@ with sync_playwright() as pw:
         p.evaluate("""async()=>{const r=demoCard.shadowRoot;for(let n=0;n<12&&!/heute/i.test(r.querySelector('.detail [data-period-label=temperature]')?.textContent||'heute');n++){r.querySelector('.detail [data-period=temperature]').click();await new Promise(x=>setTimeout(x,800));}}""")
         p.wait_for_timeout(800);a0=p.evaluate(DET)
         check(f'detail-stats-one-row-{w}',a0['n']==4 and a0['rows']==1 and not a0['cut'],a0)
+        # V3.6.19 (WebKit CI 48423956651): statistics may arrive after the last card update; the layout must follow by itself
+        late=p.evaluate("""async()=>{const g=demoCard.shadowRoot.querySelector('.detail .panel>.statgrid'),html=g.innerHTML;delete g.dataset.wspCols;g.innerHTML='';
+         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));g.innerHTML=html;await new Promise(r=>setTimeout(r,300));
+         return {cols:g.dataset.wspCols||'',rows:new Set([...g.children].map(x=>Math.round(x.getBoundingClientRect().top))).size}}""")
+        check(f'detail-stats-follow-late-data-{w}',late['rows']==1 and (late['cols']=='4' or w!=390),late)
         check(f'detail-chart-gains-row-{w}',a0['chart']>=(225 if w==390 else 205) and a0['btn'] and not a0['tall'],a0)
         p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(500);a1=p.evaluate(DET)
         check(f'detail-chart-tall-{w}',a1['tall']=='tall' and a1['detail'] and a1['chart']>a0['chart']+40 and a1['chartTop']<=a1['valTop']+6 and a1['panel']==a0['panel'],[a0,a1])

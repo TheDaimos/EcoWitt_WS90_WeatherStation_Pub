@@ -374,6 +374,11 @@ function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?
   if((!pan._wspChartBase||pan._wspChartBase.chart!==chart)&&!chart.getBoundingClientRect().height){if((pan._wspRetry=(pan._wspRetry||0)+1)<=20)requestAnimationFrame(()=>syncDetailChart(card));continue;}
   if(!pan._wspChartBase||pan._wspChartBase.chart!==chart){const prev={...pan.dataset};delete pan.dataset.wspExtra;delete pan.dataset.wspChart;pan._wspChartBase={chart,h:chart.getBoundingClientRect().height};if(prev.wspChart)pan.dataset.wspChart=prev.wspChart;}
   const base=pan._wspChartBase.h;if(!base)continue;pan.style.setProperty('--wsp-ch',base+'px');
+  // V3.6.19: statistics and chart are filled asynchronously when the history data arrives (card._paint), possibly after the
+  // last card update (WebKit CI 48423956651: four cells arrived after the last sync, so the one-row layout never applied).
+  // Re-evaluate whenever their content changes; our own changes are attributes/siblings and do not retrigger this.
+  if(!pan._wspMO&&typeof MutationObserver==='function'){let queued=false;pan._wspMO=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;if(pan.isConnected)syncDetailChart(card);});});}
+  if(pan._wspMO){const watch=[pan.querySelector(':scope>.statgrid'),chart].filter(Boolean);if(!pan._wspWatch||pan._wspWatch.length!==watch.length||pan._wspWatch.some((x,i)=>x!==watch[i])){pan._wspMO.disconnect();for(const x of watch)pan._wspMO.observe(x,x===chart?{childList:true}:{childList:true,subtree:true,characterData:true});pan._wspWatch=watch;}}
   const g=pan.querySelector(':scope>.statgrid'),cells=g?[...g.children].filter(x=>getComputedStyle(x).display!=='none'):[]/* V3.6.19: computed style, not offsetParent (layout-dependent; null under WebKit here in CI run 48411239999) */;let extra=0;
   if(g&&!g.getBoundingClientRect().width&&(pan._wspRetry=(pan._wspRetry||0)+1)<=20){requestAnimationFrame(()=>syncDetailChart(card));continue;}
   if(g){const want=cells.length===4?(g.getBoundingClientRect().width>=290?'4':'2'):'';if((g.dataset.wspCols||'')!==want){if(want)g.dataset.wspCols=want;else delete g.dataset.wspCols;}}
