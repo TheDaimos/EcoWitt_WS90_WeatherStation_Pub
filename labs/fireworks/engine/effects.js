@@ -25,6 +25,12 @@ function outline(kind,n){const pts=[];
  else if(kind==='smiley'){const m=Math.round(n*.6);for(let i=0;i<m;i++){const a=i/m*2*Math.PI;pts.push([Math.cos(a),Math.sin(a)]);}
   const e=Math.round(n*.08);for(let i=0;i<e;i++){pts.push([-.35+.06*Math.cos(i/e*6.28),.3+.06*Math.sin(i/e*6.28)]);pts.push([.35+.06*Math.cos(i/e*6.28),.3+.06*Math.sin(i/e*6.28)]);}
   const r=n-pts.length;for(let i=0;i<r;i++){const a=Math.PI*(1.15+.7*i/Math.max(1,r-1));pts.push([.55*Math.cos(a),.55*Math.sin(a)-.02]);}}
+ else if(kind==='yinyang'){ // circle (gold half / silver half), S-line of two half circles, two opposite dots
+  const m=Math.round(n*.5),q=Math.round(n*.14),d=Math.round(n*.09);
+  for(let i=0;i<m;i++){const a=i/m*2*Math.PI,x=Math.cos(a),y=Math.sin(a);pts.push([x,y,x<0?'gold':'silver']);}
+  for(let i=0;i<q;i++){const a=Math.PI/2-i/(q-1)*Math.PI;pts.push([.5*Math.cos(a)*-1,.5+.5*Math.sin(a),'gold']);}
+  for(let i=0;i<q;i++){const a=Math.PI/2-i/(q-1)*Math.PI;pts.push([.5*Math.cos(a),-.5+.5*Math.sin(a),'silver']);}
+  for(let i=0;i<d;i++){const a=i/d*2*Math.PI;pts.push([.13*Math.cos(a),.5+.13*Math.sin(a),'silver']);pts.push([.13*Math.cos(a),-.5+.13*Math.sin(a),'gold']);}}
  return pts;}
 function rot(v,ax,ay){const [x,y,z]=v,c=Math.cos(ax),s=Math.sin(ax),y2=y*c-z*s,z2=y*s+z*c,c2=Math.cos(ay),s2=Math.sin(ay);return [x*c2+z2*s2,y2,-x*s2+z2*c2];}
 
@@ -67,6 +73,7 @@ export const PROFILES={
  heart:P({label:'Herz (Musterbombe)',n:72,v:118,vj:0,k:1.7,gs:.7,life:[2.8,3.4],tlen:.22,size:1.7,b:1.3,shape:'heart',tier:1,R:[55,75],fixed:'red',jd:[.6,.8]}),
  star:P({label:'Stern (Musterbombe)',n:84,v:122,vj:0,k:1.7,gs:.7,life:[2.8,3.4],tlen:.22,size:1.6,b:1.25,shape:'star',tier:1,R:[55,75],jd:[.6,.8]}),
  smiley:P({label:'Smiley (Musterbombe)',n:78,v:114,vj:0,k:1.7,gs:.7,life:[2.6,3.2],tlen:.2,size:1.6,b:1.25,shape:'smiley',tier:1,R:[55,75],fixed:'gold',jd:[.6,.8]}),
+ yinyang:P({label:'Yin und Yang (Musterbombe)',n:120,v:122,vj:0,k:1.7,gs:.65,life:[3,3.6],tlen:.2,size:1.5,b:1.3,shape:'yinyang',tier:1,R:[60,80],jd:[.75,.9]}),
  bouquet:P({label:'Bouquet',n:5,shape:'bouquet',tier:1,R:[70,90],sub:'mini'}),
  multibreak:P({label:'Multibreak',n:3,shape:'multibreak',tier:2,R:[60,80],sub:'peony'}),
  mini:P({label:'mini',n:55,v:62,k:1.9,life:[1.8,2.4],tlen:.12,size:1.25,b:1.1,smoke:3,R:[30,40]}),
@@ -74,7 +81,7 @@ export const PROFILES={
  glitterComet:P({label:'Glitter Comet',comet:'glitter',tier:0}),
  coloredComet:P({label:'Colored Comet',comet:'color',tier:0}),
 };
-export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','kugelblitz','silverWillow','goldRain','silverRain','heart','star','smiley','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
+export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','kugelblitz','silverWillow','goldRain','silverRain','heart','star','smiley','yinyang','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
 export const PLIST=Object.keys(PROFILES);
 
 // ---- the effect layer: knows how breaks, secondaries and sparks look --------------------------------------------------
@@ -129,15 +136,15 @@ export class Effects{
    case 'saturn':{const a=sphere(Math.round(N*.55),R),b=ring(Math.round(N*.45),R,R.range(.9,1.3),yaw);dirs=a.concat(b);layer=a.map(()=>0).concat(b.map(()=>2));break;}
    case 'pistil':{const a=sphere(Math.round(N*.3),R),b=sphere(Math.round(N*.7),R);dirs=a.concat(b);layer=a.map(()=>1).concat(b.map(()=>0));break;}
    case 'pistil3':{const a=sphere(Math.round(N*.18),R),b=sphere(Math.round(N*.3),R),c=sphere(Math.round(N*.52),R);dirs=a.concat(b,c);layer=a.map(()=>1).concat(b.map(()=>2),c.map(()=>0));break;}
-   case 'heart':case 'star':case 'smiley':{const pts=outline(pr.shape,N),ya=R.range(-.45,.45),pa=R.range(-.22,.22),ro=pr.shape==='heart'?R.range(-.18,.18):R.range(-.5,.5);
-    for(const [px,py] of pts){const x=px*Math.cos(ro)-py*Math.sin(ro),y=px*Math.sin(ro)+py*Math.cos(ro);dirs.push(rot([x,y,0],pa,ya));}break;}
+   case 'heart':case 'star':case 'smiley':case 'yinyang':{const pts=outline(pr.shape,N),ya=R.range(-.45,.45),pa=R.range(-.22,.22),ro=pr.shape==='heart'?R.range(-.18,.18):R.range(-.5,.5);
+    for(const [px,py,c] of pts){const x=px*Math.cos(ro)-py*Math.sin(ro),y=px*Math.sin(ro)+py*Math.cos(ro);dirs.push(rot([x,y,0],pa,ya));layer.push(c?'j:'+c:0);}break;}
    case 'palm':{for(let s=0;s<N;s++){const az=s/N*2*Math.PI+R.range(-.15,.15),el=R.range(.55,1.05);dirs.push([Math.cos(az)*Math.cos(el),Math.sin(el),Math.sin(az)*Math.cos(el)]);}break;}
    case 'horsetail':{for(let s=0;s<N;s++){const az=R.range(0,2*Math.PI),el=R.range(-1.1,.2);dirs.push([Math.cos(az)*Math.cos(el)*.7,Math.sin(el),Math.sin(az)*Math.cos(el)*.7]);}break;}
    default:dirs=sphere(N,R);}
-  const planar=pr.shape==='ring'||pr.shape==='saturn'||pr.shape==='heart'||pr.shape==='star'||pr.shape==='smiley';
+  const planar=pr.shape==='ring'||pr.shape==='saturn'||pr.shape==='heart'||pr.shape==='star'||pr.shape==='smiley'||pr.shape==='yinyang';
   if(!planar)dirs=dirs.map(d=>rot(d,tilt*.2,yaw));
   for(let s=0;s<dirs.length;s++){
-   const j=P.spawn(KIND.STAR);if(j<0)break;const d=dirs[s],L=layer[s]||0;
+   const j=P.spawn(KIND.STAR);if(j<0)break;const d=dirs[s],LJ=typeof layer[s]==='string'?J(layer[s].slice(2)):-1,L=LJ>=0?0:layer[s]||0;
    // layered spheres: separate radii and palettes (pistil core slower/brighter, outer ring faster)
    const lv=L===1?.48:L===2?1.15:pr.shape==='saturn'?.62:1;const v=pr.v*GS*sp*sc*lv*(1+R.range(-pr.vj,pr.vj));
    P.set(j,x,y,z,vx+d[0]*v,vy+d[1]*v,vz+d[2]*v);
@@ -145,7 +152,7 @@ export class Effects{
    P.life[j]=R.range(pr.life[0],pr.life[1])*(L===1?.85:1);P.tlen[j]=pr.tlen*o.trail;P.curve[j]=pr.curve;
    P.size[j]=pr.size*(L===1?1.1:1)*(.85+R.range(0,.3));P.bright[j]=pr.b*(L===1?1.2:1)*(.8+R.range(0,.4));
    P.flags[j]=pr.fl|(pr.tip&&R.chance(.22)?F.TWINKLE:0);if(!o.strobe&&(P.flags[j]&F.STROBE))P.flags[j]=(P.flags[j]&~F.STROBE)|F.TWINKLE;
-   P.jr[j]=L===1?jC===jA?jB:jC:L===2?jB:(pr.tip?jA:(R.chance(.82)?jA:jB));P.jdelay[j]=P.life[j]*R.range(pr.jd[0],pr.jd[1]);P.jrate[j]=pr.jr*R.range(.7,1.3);
+   P.jr[j]=LJ>=0?LJ:L===1?jC===jA?jB:jC:L===2?jB:(pr.tip?jA:(R.chance(.82)?jA:jB));P.jdelay[j]=P.life[j]*R.range(pr.jd[0],pr.jd[1]);P.jrate[j]=pr.jr*R.range(.7,1.3);
    P.sr[j]=pr.sr*this.sparkScale()*(pr.rain?0:1);P.sjr[j]=J(pr.family==='gold'?'gold':pr.fixed==='silver'?'silver':'white-amber-ember');P.eid[j]=eid;
    if(pr.rain){P.sr[j]=pr.sr*this.sparkScale();P.flags[j]|=F.GLITTER;}
    if(pr.sec){P.sec[j]=R.range(pr.sec.t[0],pr.sec.t[1]);P.secType[j]=1;P.life[j]=P.sec[j]+.05;}

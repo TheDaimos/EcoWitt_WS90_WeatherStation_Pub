@@ -102,7 +102,7 @@ export function planProgramme(name,seed){
   return p.done();}
  const until=(PROGRAMMES[name]||PROGRAMMES.classic).dur-8;
  const mix={
-  classic:[['kugelblitz',1],['heart',.5],['star',.5],['smiley',.25],['peony',3],['chrysanthemum',3],['dahlia',1.5],['willow',1],['palm',1.2],['crossette',1],['ring',.6],['glitter',1],['risingComet',1],['crackling',.8],['strobe',.6],['bouquet',.6],['pistil',1]],
+  classic:[['kugelblitz',1],['yinyang',.3],['heart',.5],['star',.5],['smiley',.25],['peony',3],['chrysanthemum',3],['dahlia',1.5],['willow',1],['palm',1.2],['crossette',1],['ring',.6],['glitter',1],['risingComet',1],['crackling',.8],['strobe',.6],['bouquet',.6],['pistil',1]],
   golden:[['willow',3],['brocade',3],['kamuro',2.4],['nishiki',1.6],['palm',1.4],['horsetail',1],['timeRain',1],['peony',.6],['glitter',.8],['glitterComet',.8]],
   japanese:[['chrysanthemum',3],['peony',2.5],['pistil',2.2],['pistil3',1.6],['ring',.7],['saturn',.8],['dahlia',1],['kamuro',.8],['willow',.6]],
   silver:[['glitter',2.5],['strobe',1.4],['horsetail',1.2],['flyingFish',1.2],['spider',1.2],['peony',1],['chrysanthemum',1],['tourbillon',.8],['ring',.7]],
