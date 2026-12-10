@@ -437,7 +437,7 @@ export const previewLayoutCSS=`.wgp.wgp-shell{display:block;container:wgp/inline
 .wgp-i{flex:none;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:50%}.wgp-i:focus-visible{outline:2px solid #ddbc7b;outline-offset:1px}.wgp-i img{width:19px;height:19px;object-fit:contain;opacity:.85}.wgp-i:hover img{opacity:1}.wgp-i[aria-pressed=true] img{opacity:1;filter:drop-shadow(0 0 3px #d4b06a88)}
 .wgp-infotext{margin:0;font-size:11px;line-height:1.45;color:#9fb0c4}.wgp-infotext[hidden]{display:none}.wgp-infotext p,.wgp-infotext small{display:block;margin:0 0 4px;font-size:11px;color:#9fb0c4}
 .wgp-fixed-row{display:flex;align-items:center;gap:6px;min-height:30px}.wgp-fixed-row .wgp-infotext{flex:1}
-.wgp-panel .aie-coverage-section{margin:0}.wgp-panel .wgp-sky{border-top:0;padding-top:0}`;
+.wgp-fw-select{flex:1;min-width:0;min-height:44px;background:#0c151f;color:#e6edf5;border:1px solid #a0bee652;border-radius:10px;padding:0 10px;font:inherit;font-size:14px}.wgp-fw-one{flex-wrap:nowrap}.wgp-fw-one>button{flex:none;white-space:nowrap}.wgp-panel .aie-coverage-section{margin:0}.wgp-panel .wgp-sky{border-top:0;padding-top:0}`;
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function infoButton(label,nodes){const b=el('span','wgp-i');b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','Info: '+label);b.setAttribute('aria-pressed','false');b.innerHTML=`<img src="${ART.info}" alt="">`;
  const t=el('div','wgp-infotext');t.hidden=true;for(const n of nodes)if(n)t.append(n);b.dataset.wgpInfo='';b._wgpText=t;return [b,t]}
@@ -446,6 +446,34 @@ function accordion(id,title,nodes,{sub=false,open,info=[]}={}){const st=readAcc(
  const b=el('div','wgp-acc-b');b.hidden=!isOpen;
  if(info.some(Boolean)){const [ib,it]=infoButton(title,info);h.append(ib);b.prepend(it)}
  for(const n of nodes)if(n)b.append(n);s.append(h,b);return s}
+/* V3.7.3 DEV (Claude): Silvester-Feuerwerk in der Effekt-Vorschau. Die Engine (frontend/fireworks/, Labs-Stand
+   feature/fireworks-engine 3d2b9b5) wird erst beim ersten Klick geladen und zeichnet transparent im feststehenden
+   Vorschaubild unter der Beschriftung, ohne Klicks abzufangen. Nur Vorschau · simuliert; kein Live-Kalender. */
+const FW_PROGS=[['grand','Grand Show'],['classic','Klassisch'],['golden','Goldene Eleganz'],['japanese','Japanisch'],['silver','Silber & Eis'],['bombardment','Bombardement'],['mega','Mega-Bombardement'],['ambient','Ruhiges Neujahr']];
+function fireworksSection(stage){
+ const progs=el('div','wgp-chips');for(const [k,l] of FW_PROGS){const b=el('button','',l);b.type='button';b.dataset.wgpFw=k;progs.append(b)}
+ const ctl=el('div','wgp-chips');for(const [k,l] of [['finale','Finale ▸'],['midnight','Ab 23:59'],['stop','Stopp']]){const b=el('button','',l);b.type='button';b.dataset.wgpFwCmd=k;ctl.append(b)}
+ const one=el('div','wgp-chips wgp-fw-one'),sel=el('select','wgp-fw-select');sel.setAttribute('aria-label','Einzeleffekt');const go=el('button','','Zünden');go.type='button';go.dataset.wgpFwCmd='single';one.append(sel,go);
+ import('./fireworks/effects.js?v=3.7.3').then(m=>{for(const k of m.FAMILY_ORDER){const o=document.createElement('option');o.value=k;o.textContent=m.PROFILES[k].label;sel.append(o)}sel.value='kugelblitz'}).catch(()=>{one.hidden=true});
+ const status=el('p','wgp-infotext wgp-fw-status');status.dataset.wgpFwStatus='';
+ const intro=el('p','','Feuerwerk als simulierte Vorschau: Programme, Finale, Einzeleffekte und die Silvester-Dramaturgie ab 23:59. Es wird nichts beobachtet und kein Kalender aktiviert.');
+ const sec=accordion('silvester','Silvester',[progs,ctl,one,status],{info:[intro]});
+ let fw=null,loading=null,cal=null,calChunk=0;
+ const engine=()=>fw?Promise.resolve(fw):loading||(loading=import('./fireworks/engine.js?v=3.7.3').then(async m=>{
+  const red=matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  fw=await m.Engine.create(stage,{seed:'wsp-preview',opts:{strobe:!red,flash:red?.35:.7},onStats:st=>{status.textContent=st.renderer==='webgl2'?'':'Darstellung: '+st.renderer;if(cal)calTick(m)}});
+  const ui=stage.querySelector('.wgp-ui');if(ui&&fw.canvas)stage.insertBefore(fw.canvas,ui);fw.canvas?.classList.add('wgp-fw-canvas');fw._m=m;return fw}));
+ const calTick=m=>{while(fw.sim.t+5>calChunk*60){const start=new Date(cal.getTime()+calChunk*60000),ev=m.planCalendarChunk('wsp-preview',start,60);for(const e of ev){e.t+=calChunk*60;e.eid+=(calChunk+1)*100000}fw.sim.events.push(...ev);calChunk++}};
+ const mark=k=>{for(const b of sec.querySelectorAll('[data-wgp-fw]'))b.classList.toggle('on',b.dataset.wgpFw===k)};
+ sec.addEventListener('click',async e=>{const b=e.target.closest?.('button');if(!b)return;const prog=b.dataset.wgpFw,cmd=b.dataset.wgpFwCmd;if(!prog&&!cmd)return;e.stopPropagation();
+  const f=await engine();cal=null;
+  if(prog){f.sim.reset();f.sim.programme(prog);mark(prog);f.start();f.resume()}
+  else if(cmd==='finale'){f.sim.reset();f.sim.programme('grand');mark('grand');f.sim.advance(69);f.start();f.resume()}
+  else if(cmd==='midnight'){f.sim.reset();f.sim.load([]);mark('');cal=new Date(new Date().getFullYear(),11,31,23,59,0);calChunk=0;calTick(f._m);f.start();f.resume()}
+  else if(cmd==='single'){f.start();f.resume();f.sim.single(sel.value||'peony',Math.floor(Math.random()*8),0)}
+  else if(cmd==='stop'){f.stop();f.sim.reset();f.sim.load([]);f.render();mark('')}});
+ sec._wgpDestroy=()=>{fw?.destroy();fw=null};
+ return sec}
 export function layoutPreview(box){
  if(!box||box.classList.contains('wgp-shell'))return;const host=box.parentElement;if(!host)return;
  const q=s=>box.querySelector(s),stage=q('[data-wgp-stage]');if(!stage)return;
@@ -472,6 +500,7 @@ export function layoutPreview(box){
   accordion('wetter','Wetter',[presets,stormRow,fine]),
   accordion('himmel','Himmel',[skySwitch,...skySubs],{info:[skyHead,skyStatus]}),
   accordion('gimmicks','Gimmicks',[fun,gimmicks]),
+  fireworksSection(stage),
   accordion('darstellung','Darstellung',[tiers,fpsRow,...cov,diag],{info:[intro,note,...covNotes]}));
  grid.append(fixed,panel);
  for(const n of [sky,extras,sliderWrap!==box?sliderWrap:null,presets?.parentElement===box?null:null])if(n&&n!==box&&!n.querySelector('button,input,select,[data-wgp-stats]'))n.remove();
@@ -485,7 +514,7 @@ export function layoutPreview(box){
   else if(b.dataset.wgpInfo!==undefined){e.stopPropagation();const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b._wgpText.hidden=!on;if(on){const sec=b.closest('.wgp-acc');const body=sec?.querySelector(':scope>.wgp-acc-b');if(body&&body.hidden)sec.querySelector(':scope>.wgp-acc-h>.wgp-acc-t')?.click()}}};
  const onKey=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('wgp-i')){e.preventDefault();e.target.click()}};
  box.addEventListener('click',onClick);box.addEventListener('keydown',onKey);
- return ()=>{ro?.disconnect();box.removeEventListener('click',onClick);box.removeEventListener('keydown',onKey)}}
+ return ()=>{box.querySelector('[data-wgp-acc=silvester]')?._wgpDestroy?.();ro?.disconnect();box.removeEventListener('click',onClick);box.removeEventListener('keydown',onKey)}}
 export function previewMarkup(tiers=null,active='living'){const f=(v,d)=>Number(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
  return `<style>${previewCSS}${previewLayoutCSS}</style><div class="wgp" data-wgp><p class="wgp-note">Simulierte Werte – keine Live-Messung und keine Wetterbestätigung. Die Vorschau nutzt dieselbe Engine wie die Karte; die Live-Effekte bleiben unverändert.</p>
 <div class="wgp-stage" data-wgp-stage><canvas class="weather-sky" aria-hidden="true"></canvas><div class="wgp-ui"><div class="wgp-protect"><div class="wgp-big"><span data-wgp-v="t">–</span><small>°C</small></div><div class="wgp-state" data-wgp-v="state"></div></div>

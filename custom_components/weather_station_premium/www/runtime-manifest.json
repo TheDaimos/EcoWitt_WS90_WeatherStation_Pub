@@ -893,6 +893,50 @@
       "bytes": 27944,
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
+    "fireworks/calendar.js": {
+      "sha256": "6b96eac1ac043468ca6b9bb4feb94ac007495ef2fcbb549643f8890b147e4129",
+      "bytes": 2303
+    },
+    "fireworks/color.js": {
+      "sha256": "7501c8d9c986f91494af0cdc2f9d871d397285ac104f3e08858d4cbfce6f54cf",
+      "bytes": 3025
+    },
+    "fireworks/director.js": {
+      "sha256": "35f3265d292e96e251d65b4e49cf6371ea5c92db7bfae34b312156afb5fc6ddf",
+      "bytes": 12239
+    },
+    "fireworks/effects.js": {
+      "sha256": "fe2e19edda845634aa64cf6375e6dc310f3ef2154906366a3814f97af7c0066c",
+      "bytes": 26135
+    },
+    "fireworks/engine.js": {
+      "sha256": "e243d3b8718db4cfa93908b059ed61c0fea3d20670ef52b966bafd96c3f3cef8",
+      "bytes": 7630
+    },
+    "fireworks/physics.js": {
+      "sha256": "a2d8c90ade35efd58adce8734d814feb9bf5ef3ceaea771692ef20492aaee806",
+      "bytes": 6741
+    },
+    "fireworks/render-2d.js": {
+      "sha256": "00988b0bc65855f0a52a86efaa23c00e88e142e4a8a06b6dea0c33df149595d1",
+      "bytes": 2926
+    },
+    "fireworks/render-common.js": {
+      "sha256": "da62c6d5a4e4d21733bed9f74302484aab5768f4ac4a330ecb97a0d9bfc34954",
+      "bytes": 7011
+    },
+    "fireworks/render-gl.js": {
+      "sha256": "7faf71b3a9acddcbd0726ccc0c174075c1efd9c32cf6a11e5113fc751c0238b7",
+      "bytes": 10481
+    },
+    "fireworks/rng.js": {
+      "sha256": "87d25628db7193e5fe13bf0554b6372c0d9ee035aa33afbaf188c5a92e1bf325",
+      "bytes": 1645
+    },
+    "fireworks/wind.js": {
+      "sha256": "9e3f09c5259d6228d69989ca4c1f4576e61bef02fbbcccd9239db173024a245a",
+      "bytes": 2639
+    },
     "glass-window.js": {
       "sha256": "055135bac75b8a44686b9d2efdf6856f88d7958064a156c3e549f839479bb309",
       "bytes": 141215
@@ -978,8 +1022,8 @@
       "bytes": 16946
     },
     "weather-effects.js": {
-      "sha256": "57ff3b3930bea999a29aba5a3e742cb0f6514d1d1abd9f30af2855642f53365d",
-      "bytes": 70202
+      "sha256": "8cb1bf0820ab9b618cfb912b838da790a435176c242756b724fbf2ba4a9b05ee",
+      "bytes": 74097
     },
     "weather-station-premium.js": {
       "bytes": 178251,

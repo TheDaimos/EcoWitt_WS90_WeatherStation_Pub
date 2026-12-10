@@ -194,6 +194,13 @@ try:
     check('preview_sections_all_open',card.locator('[data-wgp-acc-toggle][aria-expanded=false]').count()==0)
     pin=page.evaluate("(()=>{const sr=demoCard.shadowRoot,mb=sr.querySelector('.menubox');mb.scrollTop=mb.scrollHeight;const st=sr.querySelector('.wgp-stage').getBoundingClientRect(),b=mb.getBoundingClientRect();const r={top:st.top-b.top,bottom:b.bottom-st.bottom,scrolled:mb.scrollTop>200};mb.scrollTop=0;return r})()")
     check('preview_stage_stays_in_view',pin['scrolled'] and pin['top']>=0 and pin['bottom']>=0,pin)
+    # V3.7.3 DEV: Silvester category – the fireworks engine loads on first use, draws in the fixed stage below the labels,
+    # never takes clicks, and is released with the preview
+    card.locator('[data-wgp-fw=grand]').first.click()
+    page.wait_for_function("!!demoCard.shadowRoot.querySelector('.wgp-stage .wgp-fw-canvas')",timeout=20000)
+    fwc=page.evaluate("(()=>{const st=demoCard.shadowRoot.querySelector('.wgp-stage'),c=st.querySelector('.wgp-fw-canvas');return {pe:getComputedStyle(c).pointerEvents,below:c.nextElementSibling===st.querySelector('.wgp-ui'),on:!!demoCard.shadowRoot.querySelector('[data-wgp-fw=grand].on')}})()")
+    check('preview_fireworks_mounted',fwc['pe']=='none' and fwc['below'] and fwc['on'],fwc)
+    card.locator('[data-wgp-fw-cmd=stop]').first.click()
     check('preview_sections_remembered',page.evaluate("(()=>{const v=JSON.parse(localStorage.getItem('wsp.preview.sections')||'{}');return v.himmel===true&&v.darstellung===true})()"))
     expect={'Glatteis':['Glatteis'],'Eiszapfen':['Eiszapfen'],'Neuschnee':['Schneedecke','Schnee'],'Nassschnee':['Nassschnee'],'Tauwetter':['Schneemann','Eiszapfen'],'Bodenfrost':['Bodenfrost'],'Hagelschauer':['Hagel'],'Graupel':['Graupel'],'Nachtglanz':['Nacht'],'Mondkorona':['Korona'],'Halo & Nebensonnen':['Halo'],'Diamantstaub':['Diamantstaub'],'Sonnenstrahlen':['Strahlen'],'Hitzeflimmern':['Flimmern'],'Adventsnacht':['Schneemann','Schlitten']}
     page.locator('weather-station-premium [data-wgp-tier=livingplus]').click()
