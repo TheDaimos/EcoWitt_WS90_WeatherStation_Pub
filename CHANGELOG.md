@@ -1,3 +1,12 @@
+# V3.7.3 DEV · Effekt-Vorschau neu geordnet
+
+- **Vorschaubild steht fest:** Auf Desktop und iPad quer bleibt das Vorschaubild links stehen, auf Handy und iPad hoch oben. Nur die Bedienung scrollt, jede Auswahl ist sofort im Bild zu sehen.
+- **Kategorien mit Chevron:** Wetter · Himmel · Gimmicks · Darstellung, jeweils mit dem silbernen Premium-Chevron ein- und ausklappbar. Untergruppen (Feinregler, Sternschnuppen, Finsternisse, Kometen, Himmelslichter, Mond/Planeten/Satelliten, Diagnose) klappen genauso. Beim ersten Öffnen ist nur „Wetter“ offen; danach merkt sich die Vorschau die offenen Bereiche.
+- **Erklärtexte hinter dem Info-i:** Hinweise zur Vorschau, zur Überdeckung und zu den Himmelsereignissen liegen hinter einem kleinen goldenen Info-i (gleiche Grafik, kleiner).
+- Inhalte und Funktionen unverändert: alle Knöpfe, Regler, Live-Schalter und Einstellungen sind dieselben, nur neu angeordnet. Die Kartendatei bleibt bis auf Versionsmarker unverändert.
+- CI: Der Wort-Test rechnet fest in der Zeitzone seines Referenzorts (Europe/Berlin); bisher scheiterte er auf dem UTC-Runner (CI 48559703680).
+- Tests: Effekt-Suite um Kategorien, feststehendes Bild und gemerkte Bereiche erweitert (bestehende Prüfungen unverändert).
+
 # V3.7.2 DEV · Sprachsystem: menschliche Wetterbegriffe, Leitspruch und Lichtphase
 
 - **Wetterbegriffe folgen der Messung:** Statt immer „… möglich“ richtet sich das Wort nach der Eindeutigkeit der Werte („Tau möglich“ → „Taubildung“ → „Taunass“; „Nebel möglich“ → „Nebelwand“). Gemessenes (Regen, Wind, Temperatur, Blitz) sagt nie „möglich“. Je Stufe gibt es mehrere Begriffe; gewürfelt wird einmal pro Tag, alle Ansichten und Geräte zeigen dasselbe Wort.

@@ -2,9 +2,9 @@
    V3.5.0 world, glass and sky extensions live in weather-effects-extras.js and are driven from the hooks below.
    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
-import {WeatherExtras} from './weather-effects-extras.js?v=3.7.2';
-import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.2';
-import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.2';
+import {WeatherExtras} from './weather-effects-extras.js?v=3.7.3';
+import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.3';
+import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.3';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const fin=v=>typeof v==='number'&&Number.isFinite(v);
@@ -415,8 +415,79 @@ export const previewCSS=`.wgp{display:grid;gap:12px}.wgp-note{margin:0;color:#c2
 @media(max-width:460px){.wgp-sl{grid-template-columns:88px minmax(0,1fr) 62px}}
 .wgp-sky{display:grid;gap:8px;padding-top:10px;border-top:1px solid #a0bee624}.wgp-sky-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.wgp-sky-head b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#e5ca95}.wgp-sky-head small,.wgp-sky-status{font-size:11px;color:#9fb0c4;margin:0}.wgp-sky-group{display:grid;gap:4px}.wgp-sky-group>span{font-size:11px;color:#aab8c7;letter-spacing:.06em}.wgp select{font:500 13px/1.1 var(--primary-font-family,system-ui,sans-serif);color:#e6edf3;background:#0f1822;border:1px solid #6b7886;border-radius:9px;min-height:36px;padding:0 8px;max-width:100%}`;
 const TIER_LABELS={classic:'Classic',living:'Living',livingplus:'Living+'};
+/* V3.7.3 DEV (Claude): Effekt-Vorschau neu geordnet – das Vorschaubild steht fest (Desktop/iPad quer links, Handy/iPad hoch
+   oben), nur die Bedienung scrollt. Kategorien und Untergruppen klappen mit dem Premium-Chevron; Erklärtexte liegen hinter
+   einem kleinen Info-i. Reine DOM-Umordnung: alle Knöpfe bleiben dieselben Elemente innerhalb von .wgp (Event-Delegation),
+   Funktionen und Inhalte unverändert. Geöffnete Bereiche werden gemerkt. */
+const ACC_KEY='wsp.preview.sections',ACC_DEFAULT={wetter:true};
+const readAcc=()=>{try{const v=JSON.parse(localStorage.getItem(ACC_KEY)||'null');return v&&typeof v==='object'?v:{...ACC_DEFAULT}}catch{return {...ACC_DEFAULT}}};
+const writeAcc=v=>{try{localStorage.setItem(ACC_KEY,JSON.stringify(v))}catch{}};
+const ART={chev:new URL('./assets/system-chevron-silver.webp',import.meta.url).href,info:new URL('./assets/info.webp',import.meta.url).href};
+export const previewLayoutCSS=`.wgp.wgp-shell{display:block;container:wgp/inline-size}
+.wgp-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
+.wgp-fixed{position:sticky;top:var(--wgp-top,0px);z-index:6;display:grid;gap:8px;padding:4px 0 10px;background:var(--wgp-bg,#16212f);box-shadow:0 10px 14px -12px #000c}
+.wgp-fixed .wgp-stage{height:clamp(200px,33vh,340px)}.wgp-fixed .wgp-ui{padding-top:44px;justify-content:flex-start;gap:6px}
+.wgp-panel{display:grid;gap:10px;min-width:0}
+@container wgp (min-width:820px){.wgp-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}.wgp-fixed{padding:0;box-shadow:none;background:none}.wgp-fixed .wgp-stage{height:clamp(300px,calc(100dvh - 250px),560px)}.wgp-fixed .wgp-ui{padding-top:16px;justify-content:center;gap:10px}}
+.wgp-acc{border:1px solid #a0bee62e;border-radius:12px;background:#0c151f8c}.wgp-acc>.wgp-acc-h{display:flex;align-items:center;gap:8px;padding:0 6px 0 0}
+.wgp .wgp-acc-t{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;min-height:44px;padding:0 10px 0 14px;text-align:left;font:600 14px/1.2 Georgia,serif;letter-spacing:.04em;color:#e5ca95}
+.wgp .wgp-acc-t:hover{border:0;color:#f4dfae}.wgp-chev{width:18px;height:18px;object-fit:contain;transform:rotate(-90deg);transition:transform .2s ease;opacity:.9}.wgp-acc-t[aria-expanded=true] .wgp-chev{transform:rotate(90deg)}
+.wgp-acc-b{display:grid;gap:10px;padding:2px 12px 14px}.wgp-acc-b[hidden]{display:none}
+.wgp-sub{border-top:1px solid #a0bee61f}.wgp-sub>.wgp-acc-h{display:flex;align-items:center;gap:6px}.wgp .wgp-sub .wgp-acc-t{min-height:38px;padding:0 4px;font:500 12px/1.2 var(--primary-font-family,system-ui,sans-serif);letter-spacing:.06em;color:#aab8c7}.wgp-sub .wgp-chev{width:14px;height:14px}.wgp-sub>.wgp-acc-b{padding:0 0 10px}
+.wgp-i{flex:none;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:50%}.wgp-i:focus-visible{outline:2px solid #ddbc7b;outline-offset:1px}.wgp-i img{width:19px;height:19px;object-fit:contain;opacity:.85}.wgp-i:hover img{opacity:1}.wgp-i[aria-pressed=true] img{opacity:1;filter:drop-shadow(0 0 3px #d4b06a88)}
+.wgp-infotext{margin:0;font-size:11px;line-height:1.45;color:#9fb0c4}.wgp-infotext[hidden]{display:none}.wgp-infotext p,.wgp-infotext small{display:block;margin:0 0 4px;font-size:11px;color:#9fb0c4}
+.wgp-fixed-row{display:flex;align-items:center;gap:6px;min-height:30px}.wgp-fixed-row .wgp-infotext{flex:1}
+.wgp-panel .aie-coverage-section{margin:0}.wgp-panel .wgp-sky{border-top:0;padding-top:0}`;
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function infoButton(label,nodes){const b=el('span','wgp-i');b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-label','Info: '+label);b.setAttribute('aria-pressed','false');b.innerHTML=`<img src="${ART.info}" alt="">`;
+ const t=el('div','wgp-infotext');t.hidden=true;for(const n of nodes)if(n)t.append(n);b.dataset.wgpInfo='';b._wgpText=t;return [b,t]}
+function accordion(id,title,nodes,{sub=false,open,info=[]}={}){const st=readAcc(),isOpen=open??!!st[id];const s=el('section',sub?'wgp-acc wgp-sub':'wgp-acc');s.dataset.wgpAcc=id;
+ const h=el('div','wgp-acc-h'),t=el('button','wgp-acc-t');t.type='button';t.setAttribute('aria-expanded',String(isOpen));t.dataset.wgpAccToggle=id;t.append(el('span','',title));const ch=el('img','wgp-chev');ch.src=ART.chev;ch.alt='';t.append(ch);h.append(t);
+ const b=el('div','wgp-acc-b');b.hidden=!isOpen;
+ if(info.some(Boolean)){const [ib,it]=infoButton(title,info);h.append(ib);b.prepend(it)}
+ for(const n of nodes)if(n)b.append(n);s.append(h,b);return s}
+export function layoutPreview(box){
+ if(!box||box.classList.contains('wgp-shell'))return;const host=box.parentElement;if(!host)return;
+ const q=s=>box.querySelector(s),stage=q('[data-wgp-stage]');if(!stage)return;
+ const intro=host.querySelector(':scope>p.aie-quality'),cov=[...host.querySelectorAll(':scope>.aie-coverage-section')],note=q('.wgp-note');
+ const presets=q('[data-wgp-preset]')?.parentElement,sliders=[...box.querySelectorAll('.wgp-sl')],sliderWrap=sliders[0]?.parentElement;
+ const sky=q('[data-wgp-sky]'),tiers=q('[data-wgp-tiers]'),storm=q('[data-wgp-storm]'),extras=storm?.parentElement,sleigh=q('[data-wgp-sleigh]'),lights=q('[data-wgp-lights]'),fps=q('[data-wgp-fps]'),tags=q('[data-wgp-tags]'),stats=q('[data-wgp-stats]');
+ // sky: live switches, groups; head text and calendar status become info
+ const skyHead=sky?.querySelector('.wgp-sky-head small'),skyStatus=sky?.querySelector('[data-wgp-sky-status]'),skySwitch=sky?.querySelector(':scope>.wgp-chips');
+ const groups=sky?[...sky.querySelectorAll(':scope>.wgp-sky-group')]:[];let fun=null;const skySubs=[];const meteor=groups.find(g=>g.querySelector('[data-wgp-meteor]'));
+ for(const g of groups){if(g===meteor)continue;const name=g.querySelector(':scope>span')?.textContent||'';const chips=g.querySelector('.wgp-chips');
+  if(/gimmick/i.test(name)){fun=chips;continue}
+  if(/sternschnuppen/i.test(name)&&meteor){const mc=meteor.querySelector('.wgp-chips');if(mc&&chips)mc.append(...chips.children);continue}
+  skySubs.push(accordion('himmel.'+name.toLowerCase().replace(/[^a-zäöü]+/g,'-'),name,[chips],{sub:true}))}
+ if(meteor){const mc=meteor.querySelector('.wgp-chips');skySubs.unshift(accordion('himmel.sternschnuppen','Sternschnuppen',[mc],{sub:true}))}
+ // weather: presets + thunderstorm toggle, fine sliders folded
+ const stormRow=el('div','wgp-chips');if(storm)stormRow.append(storm);
+ const fine=accordion('wetter.feinregler','Feinregler',sliders,{sub:true});
+ const fixed=el('div','wgp-fixed'),row=el('div','wgp-fixed-row'),panel=el('div','wgp-panel'),grid=el('div','wgp-grid');
+ fixed.append(stage);
+ const gimmicks=el('div','wgp-chips');if(sleigh)gimmicks.append(sleigh);if(lights)gimmicks.append(lights);
+ const covNotes=cov.map(c=>c.querySelector(':scope>small')).filter(Boolean);
+ const diag=accordion('darstellung.diagnose','Diagnose',[tags,stats],{sub:true});const fpsRow=el('div','wgp-chips');if(fps)fpsRow.append(fps);
+ panel.append(
+  accordion('wetter','Wetter',[presets,stormRow,fine]),
+  accordion('himmel','Himmel',[skySwitch,...skySubs],{info:[skyHead,skyStatus]}),
+  accordion('gimmicks','Gimmicks',[fun,gimmicks]),
+  accordion('darstellung','Darstellung',[tiers,fpsRow,...cov,diag],{info:[intro,note,...covNotes]}));
+ grid.append(fixed,panel);
+ for(const n of [sky,extras,sliderWrap!==box?sliderWrap:null,presets?.parentElement===box?null:null])if(n&&n!==box&&!n.querySelector('button,input,select,[data-wgp-stats]'))n.remove();
+ sky?.remove();extras?.remove();if(sliderWrap&&sliderWrap!==box&&!sliderWrap.children.length)sliderWrap.remove();
+ box.prepend(grid);box.classList.add('wgp-shell');
+ // sticky offset below the dialog title; background matches the dialog
+ const title=host.querySelector(':scope>.menutitle');const fit=()=>{box.style.setProperty('--wgp-top',(title?title.offsetHeight:0)+'px');const bg=getComputedStyle(host).backgroundColor;if(bg&&bg!=='rgba(0, 0, 0, 0)')box.style.setProperty('--wgp-bg',bg)};fit();
+ const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(fit):null;ro?.observe(host);
+ const onClick=e=>{const b=e.target.closest?.('button,.wgp-i');if(!b||!box.contains(b))return;
+  if(b.dataset.wgpAccToggle!==undefined){e.stopPropagation();const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.closest('.wgp-acc').querySelector(':scope>.wgp-acc-b').hidden=!open;const st=readAcc();st[b.dataset.wgpAccToggle]=open;writeAcc(st)}
+  else if(b.dataset.wgpInfo!==undefined){e.stopPropagation();const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b._wgpText.hidden=!on;if(on){const sec=b.closest('.wgp-acc');const body=sec?.querySelector(':scope>.wgp-acc-b');if(body&&body.hidden)sec.querySelector(':scope>.wgp-acc-h>.wgp-acc-t')?.click()}}};
+ const onKey=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('wgp-i')){e.preventDefault();e.target.click()}};
+ box.addEventListener('click',onClick);box.addEventListener('keydown',onKey);
+ return ()=>{ro?.disconnect();box.removeEventListener('click',onClick);box.removeEventListener('keydown',onKey)}}
 export function previewMarkup(tiers=null,active='living'){const f=(v,d)=>Number(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
- return `<style>${previewCSS}</style><div class="wgp" data-wgp><p class="wgp-note">Simulierte Werte – keine Live-Messung und keine Wetterbestätigung. Die Vorschau nutzt dieselbe Engine wie die Karte; die Live-Effekte bleiben unverändert.</p>
+ return `<style>${previewCSS}${previewLayoutCSS}</style><div class="wgp" data-wgp><p class="wgp-note">Simulierte Werte – keine Live-Messung und keine Wetterbestätigung. Die Vorschau nutzt dieselbe Engine wie die Karte; die Live-Effekte bleiben unverändert.</p>
 <div class="wgp-stage" data-wgp-stage><canvas class="weather-sky" aria-hidden="true"></canvas><div class="wgp-ui"><div class="wgp-protect"><div class="wgp-big"><span data-wgp-v="t">–</span><small>°C</small></div><div class="wgp-state" data-wgp-v="state"></div></div>
 <div class="wgp-row wgp-protect"><div><span>Luftfeuchte</span><b data-wgp-v="rh">–</b></div><div><span>Taupunkt</span><b data-wgp-v="td">–</b></div><div><span>Wind</span><b data-wgp-v="wind">–</b></div></div>
 <div class="wgp-row wgp-protect"><div><span>Regenrate</span><b data-wgp-v="rain">–</b></div><div><span>Abstand</span><b data-wgp-v="spread">–</b></div><div><span>Effekt</span><b data-wgp-v="mode">–</b></div></div></div>
@@ -458,6 +529,7 @@ export function mountPreview(root,live={},cfg={}){const q=s=>root.querySelector(
   else if(d.wgpTier!==undefined){e.stopPropagation();if(d.wgpTier===glass.previewTier)return;const fps=glass.fps;glass.destroy();glass=make(d.wgpTier);glass.fps=fps;qa('[data-wgp-tier]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sky=q('.wgp-stage canvas.weather-sky');if(sky)sky.hidden=d.wgpTier==='classic';const w=q('[data-wgp-wipe]');if(w){w.setAttribute('aria-pressed','false');w.textContent='Wischen'}glass.setMode('off');sync();glass.warm?.(3);glass.schedule?.()}};
  box.addEventListener('input',onInput);box.addEventListener('change',onInput);box.addEventListener('click',onClick);
  let n=0;const stats=setInterval(()=>{const st=q('[data-wgp-stats]');if(st)st.textContent=glass.drops?`${TIER_LABELS[glass.previewTier]||''} · ${glass.drops.length} Tropfen · ${glass.drops.filter(d=>d.mov).length} laufen · Eis ${glass.fronds?glass.fronds.length+glass.flowers.length:glass.tips.length} · Auflösung ×${fmt(glass.DPR,2)}`:`${TIER_LABELS[glass.previewTier]||''} · Standbild`;if(++n%2===0)glass.tick()},1000);
+ const unlayout=cfg.layout===false?null:layoutPreview(box);
  sync();skySync();glass.warm?.(3);glass.schedule?.();
- api.destroy=()=>{clearInterval(stats);box.removeEventListener('input',onInput);box.removeEventListener('change',onInput);box.removeEventListener('click',onClick);glass.destroy()};return api;
+ api.destroy=()=>{unlayout?.();clearInterval(stats);box.removeEventListener('input',onInput);box.removeEventListener('change',onInput);box.removeEventListener('click',onClick);glass.destroy()};return api;
 }

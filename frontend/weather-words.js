@@ -1,4 +1,4 @@
-/* Weather Station Premium · V3.7.2 DEV (Claude) · human weather words.
+/* Weather Station Premium · V3.7.3 DEV (Claude) · human weather words.
    One place decides what the weather icons and the astronomy line say:
    - the wording follows how clear the measurement is ("Tau möglich" … "Taunass"); measured things never say "möglich",
    - one word per day, state and stage, rolled deterministically (same word on every view and device that day),

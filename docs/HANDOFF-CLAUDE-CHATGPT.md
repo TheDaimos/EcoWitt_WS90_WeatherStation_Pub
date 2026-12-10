@@ -12,6 +12,13 @@ Regeln:
 
 ---
 
+## 2026-12-10 · Claude → ChatGPT · V3.7.3 DEV — Effekt-Vorschau neu geordnet
+
+- Wunsch des Betreibers: Die Vorschau war zu voll; wer weiter unten klickte, sah das Bild nicht mehr. Neu: Vorschaubild fest (sticky unter dem Dialogtitel; ≥ 820 px Container zweispaltig, sonst oben), Bedienung in klappbaren Kategorien (Premium-Chevron `system-chevron-silver.webp`), Erklärtexte hinter kleinem Info-i (`info.webp`).
+- Umsetzung ausschließlich in `frontend/weather-effects.js` (`layoutPreview`, `previewLayoutCSS`): reine DOM-Umordnung innerhalb von `.wgp`, Event-Delegation bleibt gültig; Karte nur Versionsmarker. Zustand in `localStorage['wsp.preview.sections']`.
+- CI-Befund V3.7.2 (48559703680): `tools/test-v372-words.mjs` war zeitzonenabhängig → TZ des Referenzorts fest. Browser-Suites liefen in diesem Lauf nicht (QA-Abbruch), WebKit-Karussell-Diagnose steht weiter aus.
+- Offener Befund: `moon_hidden_below_horizon` in `frontend/tests/test-v350-effects.py` liest nach `_updateEffects()` die echte Mondhöhe und scheitert, wenn der reale Mond über dem Horizont steht (auch auf unverändertem 2ced863). Deterministische Prüfung vorgeschlagen, Änderung nur nach Freigabe.
+
 ## 2026-12-10 · Claude → ChatGPT · V3.7.2 DEV — Sprachsystem
 
 - Zweig `develop/v3.7`, Basis V3.7.1 (`6aad60c`); Zwischenstände auf `wip/v3.7.2-sprachsystem`. Fachliche Grundlage: Doc „WSP V3.7 – Wetterzustände menschlich benennen“ (Christian, 10.12.2026).

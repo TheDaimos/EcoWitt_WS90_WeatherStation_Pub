@@ -3,7 +3,7 @@
    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
-import {lightPhase} from './weather-words.js?v=3.7.2';
+import {lightPhase} from './weather-words.js?v=3.7.3';
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
 export const glassWindowCSS=`
