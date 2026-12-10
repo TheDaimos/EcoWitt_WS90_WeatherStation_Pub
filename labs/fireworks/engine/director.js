@@ -67,7 +67,7 @@ export function planProgramme(name,seed){
   p.fan(5.2,7,{profile:'glitterComet',spread:1.4});p.add(7.5,'chrysanthemum',{x:0,variant:V('blue-gold'),tier:'high'});
   // 10–25 colour play: ruby, green, pistil, crossette
   p.group(10.5,'chrysanthemum',3,'line',{variant:V('ruby-gold'),dt:.35});p.add(13.4,'pistil',{x:-90,variant:V('emerald-silver')}).add(14.1,'pistil',{x:90,variant:V('ruby-gold')});
-  p.group(16.2,'crossette',2,'mirror',{spread:360,variant:V('purple-gold')});p.add(18.6,'pistil3',{x:0,variant:V('blue-silver')});
+  p.group(16.2,'crossette',2,'mirror',{spread:360,variant:V('purple-gold')});p.add(17.4,'kugelblitz',{x:0,tier:'high'});p.add(18.6,'pistil3',{x:0,variant:V('blue-silver')});
   p.group(20.5,'peony',5,'wave',{variant:V('red-white-gold'),dt:.22});p.add(22.2,'heart',{x:-150}).add(22.9,'star',{x:150,variant:V('blue-gold')});p.add(23.2,'dahlia',{x:-60,variant:V('emerald-silver')}).add(23.6,'dahlia',{x:70,variant:V('ruby-gold')});
   // 25–40 symmetric fans, palms, saturn, silver
   p.fan(25.4,9,{profile:'coloredComet',spread:1.6});p.group(27.8,'palm',2,'mirror',{spread:320});p.add(30.2,'saturn',{x:0,variant:V('ice-silver')});
@@ -82,7 +82,7 @@ export function planProgramme(name,seed){
   // 70–84 grand finale: several brocade crowns, coloured chrysanthemums, gold curtains, silver glitter
   // colourful and mixed: every salvo blends crowns, chrysanthemums, peonies, pistils, glitter and crackle in different
   // palettes; only one deliberate symmetric moment (k=3) remains, as in professional shows now and then
-  const fin=[['brocade',2.2],['chrysanthemum',3],['peony',2.6],['pistil',1.4],['dahlia',1.2],['glitter',1.2],['crackling',.8],['dahliaCrackle',.9],['crossette',.8],['saturn',.5],['ring',.4],['palm',.6],['strobe',.5]];
+  const fin=[['kugelblitz',1.4],['brocade',2.2],['chrysanthemum',3],['peony',2.6],['pistil',1.4],['dahlia',1.2],['glitter',1.2],['crackling',.8],['dahliaCrackle',.9],['crossette',.8],['saturn',.5],['ring',.4],['palm',.6],['strobe',.5]];
   for(let k=0;k<6;k++){const t=70+k*2.1;p.mixed(t,k<2?5:k<4?7:9,fin,{dur:1.8+k*.1});if(k===3)p.group(t+1.2,'brocade',2,'mirror',{spread:420});if(k%2)p.mixed(t+1.3,3,[['glitterComet',1],['coloredComet',1],['risingComet',1]],{dur:.6,tiers:['low']});}
   p.mixed(80.4,6,[['kamuro',2],['nishiki',1.5],['brocade',1],['horsetail',1],['chrysanthemum',1.2],['willow',1]],{dur:1.6,spread:560});
   p.mixed(82,5,[['kamuro',1],['nishiki',.8],['goldRain',1.2],['silverRain',1],['silverWillow',.8]],{dur:1,tiers:['high','mid']});
@@ -90,7 +90,7 @@ export function planProgramme(name,seed){
   return p.done();}
  if(name==='mega'){
   // build-up → huge mixed bombardment → the falling stars dissolve into shimmering gold and silver rain → silent afterglow
-  const all=[['peony',3],['chrysanthemum',3],['brocade',2],['pistil',1.2],['dahlia',1],['crossette',1],['glitter',1.2],['crackling',1],['dahliaCrackle',1],['spider',.8],['saturn',.6],['strobe',.6],['palm',.8]];
+  const all=[['kugelblitz',1.8],['peony',3],['chrysanthemum',3],['brocade',2],['pistil',1.2],['dahlia',1],['crossette',1],['glitter',1.2],['crackling',1],['dahliaCrackle',1],['spider',.8],['saturn',.6],['strobe',.6],['palm',.8]];
   p.fan(.3,7,{profile:'glitterComet',spread:1.5});p.add(3,'silverWillow',{x:0});
   for(let t=6;t<20;t+=R.range(2,3))p.mixed(t,R.int(3,5),all,{dur:1.6});
   p.add(20.5,'silverWillow',{x:-160}).add(21.3,'silverWillow',{x:170});
@@ -102,11 +102,11 @@ export function planProgramme(name,seed){
   return p.done();}
  const until=(PROGRAMMES[name]||PROGRAMMES.classic).dur-8;
  const mix={
-  classic:[['heart',.5],['star',.5],['smiley',.25],['peony',3],['chrysanthemum',3],['dahlia',1.5],['willow',1],['palm',1.2],['crossette',1],['ring',.6],['glitter',1],['risingComet',1],['crackling',.8],['strobe',.6],['bouquet',.6],['pistil',1]],
+  classic:[['kugelblitz',1],['heart',.5],['star',.5],['smiley',.25],['peony',3],['chrysanthemum',3],['dahlia',1.5],['willow',1],['palm',1.2],['crossette',1],['ring',.6],['glitter',1],['risingComet',1],['crackling',.8],['strobe',.6],['bouquet',.6],['pistil',1]],
   golden:[['willow',3],['brocade',3],['kamuro',2.4],['nishiki',1.6],['palm',1.4],['horsetail',1],['timeRain',1],['peony',.6],['glitter',.8],['glitterComet',.8]],
   japanese:[['chrysanthemum',3],['peony',2.5],['pistil',2.2],['pistil3',1.6],['ring',.7],['saturn',.8],['dahlia',1],['kamuro',.8],['willow',.6]],
   silver:[['glitter',2.5],['strobe',1.4],['horsetail',1.2],['flyingFish',1.2],['spider',1.2],['peony',1],['chrysanthemum',1],['tourbillon',.8],['ring',.7]],
-  bombardment:[['peony',3],['chrysanthemum',3],['brocade',2],['crackling',1.5],['dahliaCrackle',1.2],['crossette',1.2],['glitter',1.2],['spider',1],['palm',1],['strobe',.8],['multibreak',.8]],
+  bombardment:[['kugelblitz',1.5],['peony',3],['chrysanthemum',3],['brocade',2],['crackling',1.5],['dahliaCrackle',1.2],['crossette',1.2],['glitter',1.2],['spider',1],['palm',1],['strobe',.8],['multibreak',.8]],
   ambient:[['heart',.4],['star',.4],['peony',2],['chrysanthemum',1.2],['glitter',1],['willow',.8],['risingComet',1],['fallingLeaves',.6]]}[name]||[];
  const vfor={golden:['gold-tips','blue-gold','purple-gold','ice-silver'],silver:['ice-silver','blue-silver','emerald-silver'],japanese:VLIST}[name]||VLIST;
  let t=.4;

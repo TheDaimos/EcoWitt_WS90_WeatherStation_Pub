@@ -63,6 +63,7 @@ export const PROFILES={
  silverWillow:P({label:'Silberweide (Glitzer)',family:'silver',n:170,v:84,vj:.1,k:1.25,gs:.45,life:[7.5,10.5],tlen:4.5,curve:CURVE.EMBER,size:.95,b:1,sr:3.5,fl:F.TRAIL|F.LIGHT|F.GLITTER|F.TWINKLE,ramp:2.4,tb:1.6,tier:2,smoke:12,R:[90,120],fixed:'silver',shimmer:true,shower:{t:[3.2,4.6],col:'silver',rate:6}}),
  goldRain:P({label:'Goldregen (Glitzerregen)',family:'gold',jd:[.08,.3],n:150,v:96,k:1.6,gs:.55,life:[5.5,7],tlen:1.4,curve:CURVE.EMBER,size:1.2,b:1.1,sr:1.5,fl:F.TRAIL|F.LIGHT|F.GLITTER,tier:2,smoke:12,R:[75,95],fixed:'gold',shower:{t:[1.6,2.4],col:'gold',rate:9}}),
  silverRain:P({label:'Silberregen (Glitzerregen)',n:150,v:96,k:1.6,gs:.55,life:[5.5,7],tlen:1.2,curve:CURVE.STAR,size:1.2,b:1.1,tier:2,smoke:12,R:[75,95],shower:{t:[1.6,2.4],col:'silver',rate:9}}),
+ kugelblitz:P({label:'Kugelblitz (Crackling-Chrysantheme)',n:100,v:108,vj:.06,k:1.45,gs:.55,life:[1.35,1.65],tlen:1.35,curve:CURVE.COMET,size:1.15,b:1.45,sr:5,fl:F.TRAIL|F.LIGHT|F.GLITTER,tier:2,smoke:12,R:[70,90],fixed:'ember-red',jd:[.05,.15],jr:1.4,cluster:{t:[.95,1.3],n:[10,15]}}),
  heart:P({label:'Herz (Musterbombe)',n:72,v:118,vj:0,k:1.7,gs:.7,life:[2.8,3.4],tlen:.22,size:1.7,b:1.3,shape:'heart',tier:1,R:[55,75],fixed:'red',jd:[.6,.8]}),
  star:P({label:'Stern (Musterbombe)',n:84,v:122,vj:0,k:1.7,gs:.7,life:[2.8,3.4],tlen:.22,size:1.6,b:1.25,shape:'star',tier:1,R:[55,75],jd:[.6,.8]}),
  smiley:P({label:'Smiley (Musterbombe)',n:78,v:114,vj:0,k:1.7,gs:.7,life:[2.6,3.2],tlen:.2,size:1.6,b:1.25,shape:'smiley',tier:1,R:[55,75],fixed:'gold',jd:[.6,.8]}),
@@ -73,7 +74,7 @@ export const PROFILES={
  glitterComet:P({label:'Glitter Comet',comet:'glitter',tier:0}),
  coloredComet:P({label:'Colored Comet',comet:'color',tier:0}),
 };
-export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','silverWillow','goldRain','silverRain','heart','star','smiley','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
+export const FAMILY_ORDER=['peony','chrysanthemum','dahlia','willow','brocade','kamuro','nishiki','kugelblitz','silverWillow','goldRain','silverRain','heart','star','smiley','palm','coconut','horsetail','pistil','pistil3','ring','saturn','crossette','spider','dahliaCrackle','dragonEggs','crackling','strobe','glitter','timeRain','fallingLeaves','flyingFish','tourbillon','bouquet','multibreak','risingComet','glitterComet','coloredComet'];
 export const PLIST=Object.keys(PROFILES);
 
 // ---- the effect layer: knows how breaks, secondaries and sparks look --------------------------------------------------
@@ -150,6 +151,7 @@ export class Effects{
    if(pr.sec){P.sec[j]=R.range(pr.sec.t[0],pr.sec.t[1]);P.secType[j]=1;P.life[j]=P.sec[j]+.05;}
    if(pr.shower){P.sec[j]=R.range(pr.shower.t[0],pr.shower.t[1]);P.secType[j]=4;P.grow[j]=pr.shower.rate;P.lt[j]=J(pr.shower.col==='gold'?'gold':'silver');}
    if(pr.shimmer)P.flags[j]|=F.SHIMMER;
+   if(pr.cluster){P.sec[j]=R.range(pr.cluster.t[0],pr.cluster.t[1]);P.secType[j]=5;P.grow[j]=R.int(pr.cluster.n[0],pr.cluster.n[1]);}
    if(pr.crackle)P.secType[j]=pr.eggs?3:2;
    P.dens[j]=pr.crackle||0;}
   // trunk: palm shows a thick rising stem (the rising shell already drew it); coconut gets a small inner core
@@ -165,6 +167,15 @@ export class Effects{
  onSecondary(i){
   const P=this.P;
   this.secCount++;
+  if(P.secType[i]===5){ // crackling head: the star bursts into a small white-silver cluster of shimmering micro-stars
+   const R=eventStream(this.seed,P.eid[i]*1009+i,'cluster'),x=P.px[i],y=P.py[i],z=P.pz[i],vx=P.vx[i],vy=P.vy[i],vz=P.vz[i],n=Math.round(P.grow[i]*[.5,.7,.9,1][this.q()]);
+   for(let c=0;c<n;c++){const j=P.spawn(KIND.STAR);if(j<0)break;const a=R.range(0,6.283),e=Math.acos(R.range(-1,1)),s=R.range(12,26);
+    P.set(j,x,y,z,vx*.25+Math.sin(e)*Math.cos(a)*s,vy*.25+Math.cos(e)*s,vz*.25+Math.sin(e)*Math.sin(a)*s);
+    P.k[j]=3;P.gs[j]=.5;P.ramp[j]=0;P.life[j]=R.range(.6,1.2);P.curve[j]=CURVE.STAR;P.size[j]=R.range(.6,.85);P.bright[j]=R.range(.8,1.35);
+    P.jr[j]=J('sparkle');P.jdelay[j]=.2;P.jrate[j]=1;P.flags[j]=F.TRAIL|F.SHIMMER|(R.chance(.35)?F.CRACKLE:0);P.tlen[j]=.12*this.o.trail;P.dens[j]=2;P.secType[j]=2;P.phase[j]=R.range(0,400);P.eid[j]=P.eid[i];}
+   if(R.chance(.08))this.light(x,y,z,STAR.white,.18,.15,25);
+   // the copper tail stays and ages on its own; only the head goes dark
+   P.bright[i]*=.12;P.life[i]=P.age[i]+P.tlen[i]*.9;P.sr[i]=0;return;}
   if(P.secType[i]===4){ // glitter rain: from here on the star sheds slowly falling, individually shimmering flakes
    P.flags[i]|=F.RAIN;P.sr[i]=P.grow[i]*this.sparkScale()*5;P.sjr[i]=P.lt[i];P.gs[i]=1.4;P.k[i]=.45;P.life[i]=Math.max(P.life[i],P.age[i]+3.2);return;}  // heavier burning star sinks and drags the curtain
   if(P.secType[i]===1){ // crossette: four new independent stars in a cross
