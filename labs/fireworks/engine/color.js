@@ -22,7 +22,7 @@ export const STAR={
 // colour journeys of one star (spec: Rot→Gold, Blau→Silber, Violett→Weiß, Gold→Blau, Rot→Grün, Weiß→Amber→Rotglut)
 export const JOURNEYS={
  'red-gold':['red','gold'],'blue-silver':['blue','silver'],'violet-white':['violet','white'],'gold-blue':['gold','blue'],'red-green':['red','green'],
- 'white-amber-ember':['white','amber','ember'],whitegold:['whitegold','gold','amber'],'ember-red':['amber','copper','red','rose'],sparkle:['white','silver','champagne'],gold:['gold','amber','ember'],silver:['white','silver','ice'],
+ 'white-amber-ember':['white','amber','ember'],whitegold:['whitegold','gold','amber'],'ember-red':['amber','copper','red','rose'],sparkle:['white','silver','champagne'],platinum:['white','silver','silver'],gold:['gold','amber','ember'],silver:['white','silver','ice'],
  red:['red','rose'],blue:['blue','sky'],green:['green','mint'],purple:['purple','violet'],champagne:['champagne','gold','amber','ember']};
 export const VARIANTS={
  'ruby-gold':['red-gold','gold'],'blue-silver':['blue-silver','silver'],'blue-gold':['blue','gold'],'emerald-silver':['green','silver'],

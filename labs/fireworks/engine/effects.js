@@ -181,7 +181,7 @@ export class Effects{
    for(let c=0;c<n;c++){const j=P.spawn(KIND.STAR);if(j<0)break;const a=R.range(0,6.283),e=Math.acos(R.range(-1,1)),s=R.range(12,26);
     P.set(j,x,y,z,vx*.25+Math.sin(e)*Math.cos(a)*s,vy*.25+Math.cos(e)*s,vz*.25+Math.sin(e)*Math.sin(a)*s);
     P.k[j]=3;P.gs[j]=.5;P.ramp[j]=0;P.life[j]=R.range(.6,1.2);P.curve[j]=CURVE.STAR;P.size[j]=R.range(.6,.85);P.bright[j]=R.range(.8,1.35);
-    P.jr[j]=P.lt[i]>=0?P.lt[i]:J('sparkle');P.jdelay[j]=.2;P.jrate[j]=1;P.flags[j]=F.TRAIL|F.SHIMMER|(R.chance(.35)?F.CRACKLE:0);P.tlen[j]=.12*this.o.trail;P.dens[j]=2;P.secType[j]=2;P.phase[j]=R.range(0,400);P.eid[j]=P.eid[i];}
+    P.jr[j]=P.lt[i]>=0?(P.lt[i]===J('silver')?J('platinum'):P.lt[i]):J('sparkle');P.jdelay[j]=.2;P.jrate[j]=1;P.flags[j]=F.TRAIL|F.SHIMMER|(R.chance(.35)?F.CRACKLE:0);P.tlen[j]=.12*this.o.trail;P.dens[j]=2;P.secType[j]=2;P.phase[j]=R.range(0,400);P.eid[j]=P.eid[i];}
    if(R.chance(.08))this.light(x,y,z,STAR.white,.18,.15,25);
    // the copper tail stays and ages on its own; only the head goes dark
    P.bright[i]*=.12;P.life[i]=P.age[i]+P.tlen[i]*.9;P.sr[i]=0;return;}
@@ -203,7 +203,9 @@ export class Effects{
   for(let c=0;c<n;c++){const j=P.spawn(KIND.SPARK,.92);if(j<0)break;const s=eggs?18:10;
    P.set(j,P.px[i],P.py[i],P.pz[i],P.vx[i]*.3+R.range(-s,s),P.vy[i]*.3+R.range(-s,s),P.vz[i]*.3+R.range(-s,s));
    P.k[j]=5;P.gs[j]=.4;P.life[j]=(eggs?R.range(.5,1.2):R.range(.25,.55));P.curve[j]=CURVE.LATE;P.size[j]=eggs?1.35:.95;P.bright[j]=eggs?2.4:2;
-   P.jr[j]=J(R.chance(.6)?'white-amber-ember':'gold');P.jrate[j]=.6;P.flags[j]=0;}}
+   // pops keep the colour family of their star: silver/platinum stays silver, everything else white-gold
+   const pj=P.jr[i],silv=pj===J('platinum')||pj===J('silver')||pj===J('ice-silver');
+   P.jr[j]=silv?J('platinum'):J(R.chance(.6)?'white-amber-ember':'gold');P.jrate[j]=.6;P.flags[j]=0;}}
  // glitter / brocade / comet tails: independent sparks with their own life (they do not move with the head)
  emitSpark(i,dt){
   // global spark budget per quality level: emission fades out softly as the budget fills (primary stars untouched)
