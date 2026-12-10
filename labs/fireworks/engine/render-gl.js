@@ -13,7 +13,7 @@ void main(){ vec2 a=seg.xy,b=seg.zw; vec2 d=b-a; float L=length(d); vec2 t=L>1e-
 const FS_SEG=`#version 300 es
 precision highp float; in vec2 vP; flat in vec4 vSeg; flat in vec3 vCol; flat in vec2 vA; flat in float vR; out vec4 o;
 void main(){ vec2 a=vSeg.xy,b=vSeg.zw,ba=b-a; float h=clamp(dot(vP-a,ba)/max(dot(ba,ba),1e-4),0.,1.); float d=length(vP-a-ba*h);
- float r=max(vR,.5); float core=exp(-d*d/(r*r)*1.6); float corona=.16*exp(-d/(r*1.7)); float I=mix(vA.x,vA.y,h);
+ float r=max(vR,.5); float e=vR*3.2+1.5; float core=exp(-d*d/(r*r)*1.6); float corona=.16*exp(-d/(r*1.7))*smoothstep(e,e*.55,d); float I=mix(vA.x,vA.y,h);
  // narrow light core (whiter), saturated band, soft aura
  vec3 c=vCol*(core+corona)+vec3(core*core*.35*max(0.,I-.6));
  o=vec4(c*I,0.); }`;
@@ -28,7 +28,7 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fbm(vec2 p){float s=0.,a=.5;for(int k=0;k<4;k++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
 void main(){ float r=length(vUV); if(r>1.)discard; vec2 q=vUV*1.6+vec2(vDS.y*.37,vDS.y*.11)+vec2(time*.03,-time*.02);
  float f=fbm(q+fbm(q*1.7+vDS.y)); float m=smoothstep(1.,.15,r)*smoothstep(.25,.75,f+.25*(1.-r)); float d=vDS.x*m;
- o=vec4(vCol*d*.22,d*.07); }`;
+ o=vec4(vCol*d*.13,d*.035); }`;
 const VS_FS=`#version 300 es
 layout(location=0) in vec2 corner; out vec2 uv; void main(){uv=corner*.5+.5;gl_Position=vec4(corner,0,1);}`;
 const FS_DOWN=`#version 300 es
@@ -90,6 +90,6 @@ export class GLRenderer{
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
   for(let i=nb-1;i>0;i--){const s=this.chain[i],d=this.chain[i-1];this.pass(this.pUp,d,u=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform1i(u.src,0);gl.uniform2f(u.texel,1/s.w,1/s.h);});}
   gl.disable(gl.BLEND);
-  this.pass(this.pTone,null,u=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.hdr.t);gl.uniform1i(u.hdr,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,(nb?this.chain[0]:this.hdr).t);gl.uniform1i(u.bloom,1);gl.uniform1f(u.exposure,opts.exposure);gl.uniform1f(u.bloomK,nb?opts.bloom:0);});
+  this.pass(this.pTone,null,u=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.hdr.t);gl.uniform1i(u.hdr,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,(nb?this.chain[0]:this.hdr).t);gl.uniform1i(u.bloom,1);gl.uniform1f(u.exposure,opts.exposure*(list.expK??1));gl.uniform1f(u.bloomK,nb?opts.bloom:0);});
  }
 }

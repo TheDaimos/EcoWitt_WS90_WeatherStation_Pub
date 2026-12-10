@@ -7,6 +7,7 @@ export const KIND={NONE:0,SHELL:1,STAR:2,SPARK:3,SMOKE:4,FLASH:5};
 export const F={TRAIL:1,GLITTER:2,CRACKLE:4,STROBE:8,TWINKLE:16,LIGHT:32,COMET:64,SMOKE:128,FISH:256,SPIN:512,LEAF:1024,SPARKTRAIL:2048,HIDDEN:4096};
 export const CURVE={STAR:0,EMBER:1,SPARK:2,FLASH:3,LATE:4,COMET:5,SMOKE:6,BURST:7};
 export const TS=32;                     // trail slots per particle
+export const TST=5;                     // x,y,z,t,emitted brightness
 export const G=-9.81;                   // m/s² in the virtual world (metres are image metres)
 
 // luminosity curves u=age/life → 0..1. Soft rise, individual plateau, no common abrupt cut-off.
@@ -37,7 +38,7 @@ export class Pool{
   this.kind=new Uint8Array(cap);this.curve=new Uint8Array(cap);this.jr=new Uint8Array(cap);this.sjr=new Uint8Array(cap);
   this.flags=new Uint16Array(cap);this.secType=new Uint8Array(cap);this.thead=new Uint8Array(cap);this.tn=new Uint8Array(cap);
   this.eid=new Uint32Array(cap);this.prof=new Uint8Array(cap);this.var=new Uint8Array(cap);         // event id of the figure the particle belongs to (secondary bookkeeping)
-  this.trail=new Float32Array(cap*TS*4); // x,y,z,t
+  this.trail=new Float32Array(cap*TS*TST); // x,y,z,t,b – each sample keeps the light it was emitted with
   this.free=new Int32Array(cap);for(let i=0;i<cap;i++)this.free[i]=cap-1-i;this.nfree=cap;
   this.alive=0;this.peak=0;this.dropped=0;this.counts=new Uint32Array(8);
  }
@@ -52,7 +53,8 @@ export class Pool{
  kill(i){if(!this.kind[i])return;this.counts[this.kind[i]]--;this.kind[i]=0;this.free[this.nfree++]=i;this.alive--;}
  set(i,x,y,z,vx,vy,vz){this.px[i]=x;this.py[i]=y;this.pz[i]=z;this.vx[i]=vx;this.vy[i]=vy;this.vz[i]=vz;}
  // copy the particle's current position into its trail ring (time-stamped)
- sample(i,t){const h=this.thead[i],o=(i*TS+h)*4;this.trail[o]=this.px[i];this.trail[o+1]=this.py[i];this.trail[o+2]=this.pz[i];this.trail[o+3]=t;this.thead[i]=(h+1)%TS;if(this.tn[i]<TS)this.tn[i]++;this.tlast[i]=t;}
+ sample(i,t){const h=this.thead[i],o=(i*TS+h)*TST;this.trail[o]=this.px[i];this.trail[o+1]=this.py[i];this.trail[o+2]=this.pz[i];this.trail[o+3]=t;
+  const u=this.age[i]/this.life[i];this.trail[o+4]=this.flags[i]&F.HIDDEN?0:this.bright[i]*Math.max(lum(this.curve[i],u),this.kind[i]===KIND.SHELL?.6:0);this.thead[i]=(h+1)%TS;if(this.tn[i]<TS)this.tn[i]++;this.tlast[i]=t;}
 }
 
 // One fixed step. hooks: {onBreak(i), onSecondary(i), onDeath(i), emitSpark(i,dt), emitSmoke(i,dt)} – the effect
@@ -80,7 +82,7 @@ export function step(P,dt,t,wind,hooks){
   vx[i]+=ax*dt;vy[i]+=ay*dt;vz[i]+=az*dt;
   px[i]+=vx[i]*dt;py[i]+=vy[i]*dt;pz[i]+=vz[i]*dt;
   // trail resampling by time AND distance (not by FPS): fast early motion gets dense samples, slow fall sparse ones
-  if(fl&F.TRAIL){const dtS=t-P.tlast[i];if(dtS>=P.tlen[i]/(TS-1))P.sample(i,t);else if(dtS>=1/60){const o=(i*TS+(P.thead[i]+TS-1)%TS)*4,dx=px[i]-P.trail[o],dy=py[i]-P.trail[o+1],dz=pz[i]-P.trail[o+2];const dm=2+1.2*P.tlen[i];if(dx*dx+dy*dy+dz*dz>dm*dm)P.sample(i,t);}}
+  if(fl&F.TRAIL){const dtS=t-P.tlast[i];if(dtS>=P.tlen[i]/(TS-1))P.sample(i,t);else if(dtS>=1/60){const o=(i*TS+(P.thead[i]+TS-1)%TS)*TST,dx=px[i]-P.trail[o],dy=py[i]-P.trail[o+1],dz=pz[i]-P.trail[o+2];const dm=2+1.2*P.tlen[i];if(dx*dx+dy*dy+dz*dz>dm*dm)P.sample(i,t);}}
   if(P.sec[i]>=0&&a>=P.sec[i]){P.sec[i]=-1;hooks.onSecondary(i);if(!P.kind[i])continue;}  // exactly once (sec cleared before the hook)
   if(P.sr[i]>0)hooks.emitSpark(i,dt);
   if(fl&F.SMOKE)hooks.emitSmoke(i,dt);

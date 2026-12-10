@@ -20,7 +20,7 @@ export class Canvas2DRenderer{
    c.globalCompositeOperation='lighter';c.globalAlpha=Math.min(1,d*.6);c.fillStyle=`rgb(${enc(M[o+3]*e)},${enc(M[o+4]*e)},${enc(M[o+5]*e)})`;
    c.beginPath();c.arc(M[o],M[o+1],r*.75,0,6.283);c.globalAlpha=Math.min(.35,d*.25);c.fill();c.globalCompositeOperation='source-over';}
   c.globalCompositeOperation='lighter';c.lineCap='round';
-  for(let i=0;i<list.ns;i++){const o=i*SEG,a=Math.max(S[o+7],S[o+8])*opts.exposure;if(a<.01)continue;const k=a/(1+a);
+  for(let i=0;i<list.ns;i++){const o=i*SEG,a=Math.max(S[o+7],S[o+8])*opts.exposure*(list.expK??1);if(a<.01)continue;const k=a/(1+a);
    const col=`rgb(${enc(S[o+4]*k*1.4)},${enc(S[o+5]*k*1.4)},${enc(S[o+6]*k*1.4)})`,r=S[o+9];
    if(S[o]===S[o+2]&&S[o+1]===S[o+3]){const R=r*4;c.globalAlpha=Math.min(1,k*1.2);c.drawImage(this.glow,S[o]-R,S[o+1]-R,2*R,2*R);
     c.globalAlpha=Math.min(1,k);c.fillStyle=col;c.beginPath();c.arc(S[o],S[o+1],Math.max(.6,r*.7),0,6.283);c.fill();continue;}
