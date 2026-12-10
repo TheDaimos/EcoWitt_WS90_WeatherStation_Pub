@@ -111,6 +111,11 @@ const SPECIAL={
  sunglasses:S('Sonnenbrille',['Sonnenbrillenwetter','Zu hell für ohne','~Sonnenbrille auf, Coolness an','~Blinzeln ist kein Plan','~Sunglasses, Baby']),
  glare:S('Blendsonne',['Achtung, Blendsonne!','Sonne auf Augenhöhe','Sonnenbrille ins Auto!'],true)};
 export const WORD_STATES=Object.keys(W);
+// V3.7.2 additive states: kept out of the protected weather catalog (its ids/icons stay byte-identical); the card merges these.
+export const EXTRA_STATES={
+ labels:{summer_day:'Sommertag',muggy:'Schwül',gusty:'Böig',uv_high:'UV erhöht'},
+ details:{summer_day:'Sommertag · Lufttemperatur 25 bis unter 30 °C, nicht schwül (meteorologischer Sommertag)',muggy:'Schwül · Taupunkt ab 16 °C, drückend ab 20 °C (übliche Wetterdienst-Schwelle)',gusty:'Böig · Böen ab 30 km/h und mindestens 18 km/h über dem 10-Minuten-Mittel, unterhalb von Sturmböen',uv_high:'UV erhöht · gemessener UV-Index ab 3 bei Sonnenhöhe über 10° (WHO-Stufen mittel, hoch, sehr hoch, extrem)'},
+ icons:{summer_day:'aie-02-sonnenstrahlen-durch-wolken',muggy:'aie-01-waerme',gusty:'wind',uv_high:'aie-02-sonnenstrahlen-durch-wolken'}};
 
 function stateOf(c){const h=c?._rawHass||c?._hass;return h?.states?.['sensor.wetterstation_wetterzustand'];}
 function stage(k,f,a,ctx){

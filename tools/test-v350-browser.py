@@ -37,10 +37,12 @@ with runtime_server() as url,sync_playwright() as pw:
     p,c=open_fixture(b,url,width=1024);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     p.evaluate("demoCard._setPreset('master')")
     e=p.evaluate("""async()=>{const {dayEvents}=await import('/custom_components/weather_station_premium/www/runtime/astronomy.js?v=3.0.11');const t=Date.parse('2026-12-04T23:00:00Z');const c=demoCard._hass.config;const {dawn,rise,set,dusk}=dayEvents(t,t+86400000,c.latitude,c.longitude);return {dawn,rise,set,dusk}}""")
-    for t,k,label in [(e['dawn']+120000,'twilight','Es wird hell'),(e['set']+120000,'twilight','Es wird dunkel'),(e['dusk']+120000,'night','Nacht')]:
-        update(p,t,k)
-        ok('live-'+label,c.locator('[data-aie-open='+k+'] .name').inner_text()==label)
-        ok('solar-'+label,label in c.locator('[data-solar-phase]').inner_text())
+    # V3.7.2 (operator): human light phase, one source for icon and astronomy line (0/-6/-12 ° bands, sunset band at -0.833 °)
+    for t,k,label,words in [(e['dawn']+120000,'twilight','dawn',('Morgendämmerung','Es wird hell','Morgengrauen')),(e['set']+120000,'twilight','sunset',('Sonnenuntergang','Die Sonne geht')),(e['dusk']+120000,'night','late-eve',('Einbrechende Nacht','Später Abend','Blaue Stunde'))]:
+        update(p,t,k);p.wait_for_timeout(300);p.clock.run_for(100) if hasattr(p.clock,'run_for') else None
+        icon=c.locator('[data-aie-open='+k+'] .name').get_attribute('data-wsp-long');solar=c.locator('[data-solar-phase] b').inner_text()
+        ok('live-'+label,icon in words)
+        ok('solar-'+label,solar==icon)
     update(p,datetime(2026,12,5,21,52,tzinfo=timezone.utc).timestamp()*1000,'night')
     # V3.6.9: the night relabel follows the sky render (same frame or the next one); wait for it, bounded.
     try:p.wait_for_function("()=>{const s=[...demoCard.shadowRoot.querySelectorAll('.solar-events .event-item>span')];return s.length===5&&s[4].textContent==='Nacht'}",timeout=4000)

@@ -170,8 +170,9 @@ with sync_playwright() as pw:
     check('weather-icons-steady',g['changes']==0,g);p.close()
     # V3.5.3: precip_recent label, brand opens About, sky badge + menu
     p=page(b,1440,900);p.evaluate(MANY);p.wait_for_timeout(500);p.evaluate(CLOSE)
-    g=p.evaluate("()=>{const t=demoCard.shadowRoot.textContent+[...demoCard.shadowRoot.querySelectorAll('[title],[aria-label]')].map(e=>(e.title||'')+(e.getAttribute('aria-label')||'')).join(' ');return {old:t.includes('Niederschlag zuletzt'),neu:t.includes('Niederschlag erkannt')}}")
-    check('label-precip-erkannt',not g['old'] and g['neu'],g)
+    # V3.7.2 (operator): measured rain never says "möglich"/"zuletzt" – precip_recent reads "Es regnet" / "Regen gemessen"
+    g=p.evaluate("()=>{const t=demoCard.shadowRoot.textContent+[...demoCard.shadowRoot.querySelectorAll('[title],[aria-label],[data-wsp-long]')].map(e=>(e.title||'')+(e.getAttribute('aria-label')||'')+(e.getAttribute('data-wsp-long')||'')).join(' ');return {old:t.includes('Niederschlag zuletzt'),neu:t.includes('Es regnet')||t.includes('Regen gemessen')}}")
+    check('label-precip-measured',not g['old'] and g['neu'],g)
     p.locator('weather-station-premium .wsp-wordmark').click(timeout=8000);p.wait_for_timeout(500)
     check('brand-opens-about',p.evaluate("demoCard.shadowRoot.querySelector('.menu').dataset.aieDialog")=='about');p.evaluate(CLOSE)
     p.evaluate("()=>{localStorage.setItem('wsp.sky.prefs',JSON.stringify({astro:true,random:true,badge:'loop'}));demoCard._update()}");p.wait_for_timeout(300)

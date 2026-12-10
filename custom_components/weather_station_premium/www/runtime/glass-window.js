@@ -454,7 +454,10 @@ function syncOverviewStats(card){const root=card.shadowRoot;for(const pan of roo
   if(extra)pan.setAttribute('data-wsp-ov-extra',grow?'grow':'fixed');}}
 // V3.7.2: the astronomy line names the same light phase as the weather icons ("Abenddämmerung", "Einbrechende Nacht" …);
 // the technical twilight term, the solar altitude and the measured light stay available in the tooltip.
-function syncSolarPhase(card){const el=card.shadowRoot?.querySelector('[data-solar-phase]');if(!el)return;if(!el.innerHTML){el.removeAttribute('title');return;}
+function syncSolarPhase(card){const el=card.shadowRoot?.querySelector('[data-solar-phase]');if(!el)return;
+ // the card may rewrite this line after our pass (sky render in a later frame): follow every rewrite, one frame later
+ if(!el._wspPhaseMO&&typeof MutationObserver==='function'){let q=false;el._wspPhaseMO=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;if(el.isConnected)syncSolarPhase(card);});});el._wspPhaseMO.observe(el,{childList:true,subtree:true,characterData:true});}
+if(!el.innerHTML){el.removeAttribute('title');return;}
  const lp=lightPhase(card);if(!lp)return;const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const html=' · <b>'+esc(lp.text)+'</b>',title=lp.tech+(lp.measured?' · '+lp.measured:'');if(el.innerHTML!==html)el.innerHTML=html;if(el.title!==title){el.title=title;el.setAttribute('aria-description',title);}}
 // V3.7.2 (operator): the astronomy badge floats instead of taking its own layout row – on the iPad below the gear, on

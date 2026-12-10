@@ -1,8 +1,8 @@
 {
  "frontend/aie.js": [
   [
-   "from './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 D",
-   "from './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.2';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.2';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun} from './weather-words.js?v=3.7.2';\n/* Weather Station Premium · V2.2.4 D"
+   "m './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS=WEATHER_LABELS;\nconst ICONS=WEATHER_DEFAULTS;\nconst PARAMS=Object.freeze({\"rh\": {\"la",
+   "m './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.2';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.2';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.2';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};\nconst ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};\nconst PARAMS=Object.freeze({\"rh\": {\"la"
   ],
   [
    "chneehoehe']);\nconst MEASURED=new Set(['light_rain','moderate_rain','heavy_rain'",
@@ -69,8 +69,20 @@
    ">Sicherung / Wiederherstellung</button></div></section><section class=\"me-group wsp-reset-group\"><h3 class=\"wsp-reset-title\">Zurücksetzen</h3><div class=\"aie-menu-nav\"><button data-aie-config-action=\"wizard\">Einrichtung erneut durchlaufen …</button><button data-aie-config-action=\"reinitialize\">Sensorzuordnung zurücksetzen …</button><button data-aie-config-action=\"backup\" ${hasBackup?'':'disabled title=\"Noch keine vorherige Zuordnung gesichert\"'}>Letzte Zuordnung wiederherstellen …</button><button class=\"aie-action\" data-aie-reset=\"all\">Werkseinstellungen …</button></div><p>Zurücksetzen und Wiederherstellen erzeugen zunächst einen prüfbaren Entwurf. Erst „Bestätigen und speichern“ übernimmt ihn; der vorherige Stand wird dabei automatisch gesichert. Verlauf, Entitäts-IDs und Einstellungen bleiben erhalten. Werkseinstellungen besitzen eine separ"
   ],
   [
+   "(c,'input_boolean.wsp_aie_hide_'+k,L(k),WEATHER_DETAILS[k])).join('')}</div></div>`}\nfun",
+   "(c,'input_boolean.wsp_aie_hide_'+k,L(k),DETAILS[k])).join('')}</div></div>`}\nfun"
+  ],
+  [
    "iguration ungültig',unavailable:'Quelle nicht verfügbar',ready:'Empfangsbereit',invalid_distance:'Entfernung ungültig',invalid_counter:'Zähler ungültig',no_event:'Zugeordnet · derzeit keine Blitzdaten'}[s.source_status]||'Nicht e",
    "iguration ungültig',unavailable:'Quelle vorübergehend nicht verfügbar',missing:'Entität fehlt in HA',ready:'Empfangsbereit',invalid_distance:'Entfernung ungültig',invalid_counter:'Zähler ungültig',no_event:'Bereit – wartet auf Blitzdaten'}[s.source_status]||'Nicht e"
+  ],
+  [
+   ">${ESC(liveLabel(c,v))}</b><small>${ESC(WEATHER_DETAILS[v]||type(v))}</small></div>`).jo",
+   ">${ESC(liveLabel(c,v))}</b><small>${ESC(DETAILS[v]||type(v))}</small></div>`).jo"
+  ],
+  [
+   "{k}\">${ESC(liveLabel(c,k))}</b> · ${ESC(WEATHER_DETAILS[k]||type(k))}<br>${ESC(explanati",
+   "{k}\">${ESC(liveLabel(c,k))}</b> · ${ESC(DETAILS[k]||type(k))}<br>${ESC(explanati"
   ],
   [
    "ettereffekte',preview:'Effekt-Vorschau',configuration:'Sensoren & Einrichtung',s",
@@ -183,32 +195,12 @@
   [
    "schlag\", \"precip_recent\": \"Niederschlag zuletzt gemessen\", \"snow_possible\": \"Schneefall möglich\"",
    "schlag\", \"precip_recent\": \"Niederschlag erkannt\", \"snow_possible\": \"Schneefall möglich\""
-  ],
-  [
-   "le\": \"Blitzeis bei Sonnenaufgang möglich\"};\nexport const WEATHER_DEFAULTS={\"thun",
-   "le\": \"Blitzeis bei Sonnenaufgang möglich\", \"summer_day\": \"Sommertag\", \"muggy\": \"Schwül\", \"gusty\": \"Böig\", \"uv_high\": \"UV erhöht\"};\nexport const WEATHER_DEFAULTS={\"thun"
-  ],
-  [
-   "e_ice_possible\": \"aie-v309-flash_ice_10\"};\nexport const WEATHER_EN={sunrise_ice_possible:\"Possible black ice around sunrise\"};\n\n// Display text only. Stable state ",
-   "e_ice_possible\": \"aie-v309-flash_ice_10\", \"summer_day\": \"aie-02-sonnenstrahlen-durch-wolken\", \"muggy\": \"aie-01-waerme\", \"gusty\": \"wind\", \"uv_high\": \"aie-02-sonnenstrahlen-durch-wolken\"};\nexport const WEATHER_EN={sunrise_ice_possible:\"Possible black ice around sunrise\", \"summer_day\": \"Summer day\", \"muggy\": \"Muggy\", \"gusty\": \"Gusty\", \"uv_high\": \"UV high\"};\n\n// Display text only. Stable state "
-  ],
-  [
-   "lnd / aufgelockert möglich · Lichtindex\"};\nexport const WEATHER_ALIASES={\"twilig",
-   "lnd / aufgelockert möglich · Lichtindex\", \"summer_day\": \"Sommertag · Lufttemperatur 25 bis unter 30 °C, nicht schwül (meteorologischer Sommertag)\", \"muggy\": \"Schwül · Taupunkt ab 16 °C, drückend ab 20 °C (übliche Wetterdienst-Schwelle)\", \"gusty\": \"Böig · Böen ab 30 km/h und mindestens 18 km/h über dem 10-Minuten-Mittel, unterhalb von Sturmböen\", \"uv_high\": \"UV erhöht · gemessener UV-Index ab 3 bei Sonnenhöhe über 10° (WHO-Stufen mittel, hoch, sehr hoch, extrem)\"};\nexport const WEATHER_ALIASES={\"twilig"
-  ],
-  [
-   "lkt\",\"thunderstorm\":\"Gewitter im Radius\"};\nexport const weatherSearchText=k=>[WE",
-   "lkt\",\"thunderstorm\":\"Gewitter im Radius\", \"summer_day\": \"sommer warm 25 grad\", \"muggy\": \"schwuel feuchtwarm drückend taupunkt\", \"gusty\": \"böen boeig auffrischend\", \"uv_high\": \"uv sonnenschutz sonnenbrand lsf\"};\nexport const weatherSearchText=k=>[WE"
   ]
  ],
  "frontend/AIE-settings.json": [
   [
    "ag\",\n    \"precip_recent\": \"Niederschlag zuletzt gemessen\",\n    \"snow_possible\": \"Schneefall mögl",
    "ag\",\n    \"precip_recent\": \"Niederschlag erkannt\",\n    \"snow_possible\": \"Schneefall mögl"
-  ],
-  [
-   "el\",\n    \"low_sun\": \"Tief stehende Sonne\"\n  },\n  \"parameters\": {\n    \"rh\": {\n   ",
-   "el\",\n    \"low_sun\": \"Tief stehende Sonne\",\n    \"summer_day\": \"Sommertag\",\n    \"muggy\": \"Schwül\",\n    \"gusty\": \"Böig\",\n    \"uv_high\": \"UV erhöht\"\n  },\n  \"parameters\": {\n    \"rh\": {\n   "
   ]
  ],
  "frontend/compass.js": [

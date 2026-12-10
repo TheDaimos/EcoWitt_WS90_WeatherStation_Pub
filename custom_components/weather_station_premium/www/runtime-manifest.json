@@ -10,16 +10,16 @@
       "bytes": 14437
     },
     "AIE-settings.json": {
-      "sha256": "93f9fa2b0754233725f773a409b82b805bfedbc87e62ee2665c70f3bd7ff5cc9",
-      "bytes": 4305
+      "sha256": "1c88d7dd39687d913dd354b7b25ba1603320d38f8f658e1f0ed0534299b87b3f",
+      "bytes": 4199
     },
     "about.js": {
       "sha256": "165e6c2666f0c3f068fe4b67989bb5daab0830816d6dd891270da41451439a85",
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "2daba028a5aaecceb36221b276da6671d130e0fbd925e0e1d52a2ef1795023f2",
-      "bytes": 82782
+      "sha256": "75b22e29d1d802872ecc82e46153efbba6be7a55b7c34c151bc68370487fd8ae",
+      "bytes": 82879
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -894,8 +894,8 @@
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
     "glass-window.js": {
-      "sha256": "cc8492d1a27f30e4ba8e1f69dac508e8c0e4e32e7a8811862cff7f018be6ad41",
-      "bytes": 140806
+      "sha256": "c65c77af5936f80f3bb99b0a2e8c716061c7d05789462645cd98a6dba3f04261",
+      "bytes": 141215
     },
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
@@ -962,8 +962,8 @@
       "bytes": 54240
     },
     "weather-catalog.js": {
-      "sha256": "5e74e20caa6ea7e5665748f2a050af30c61f25d9883782e8646fbccc59ef8cdf",
-      "bytes": 5296
+      "sha256": "bbec7720ab8c52b18ca2ac5fdae6c04bdcb9e7e8895d6e5ba44a77cc8711b30e",
+      "bytes": 4361
     },
     "weather-effects-classic.js": {
       "sha256": "39694df79a669a6f36340ee376a6f8ed1fd1bce4ffb62ab9c649129632b69b53",
@@ -986,8 +986,8 @@
       "sha256": "adac9db88b516fdec1804694f9ba18622867face56a31d03a0cf1fe4c4796d32"
     },
     "weather-words.js": {
-      "sha256": "e1c2507990b8979b931824773083f4d5ab75ce87aebf10df0a33ca148552ecf1",
-      "bytes": 27083
+      "sha256": "985b61b7fe18309b138383992e70901c54b84f6ff14c75d02379d4930701942f",
+      "bytes": 27905
     }
   }
 }
