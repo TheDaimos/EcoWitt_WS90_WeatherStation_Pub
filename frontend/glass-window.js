@@ -3,7 +3,14 @@
    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
-import {lightPhase} from './weather-words.js?v=3.7.3';
+import {lightPhase} from './weather-words.js?v=3.7.4';
+import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.4';
+// V3.7.4 DEV (Claude): Silvester-Feuerwerk live – the engine module is only loaded when the New Year's Eve calendar asks
+// for fireworks (31.12. to the morning of 01.01.) or a live layer exists; otherwise this costs one date check per update.
+let fwLive=null;
+function syncFireworks(card){const on=card._wspFireworks||(()=>{try{if(localStorage.getItem('wsp.fireworks.live')==='0')return false;const o=JSON.parse(localStorage.getItem('wsp.fireworks.at')||'null'),run=o?Date.now()-(o.set||Date.now()):0;const d=o&&Number.isFinite(o.at)&&run<20*60000?new Date(o.at+run):new Date();return fireworksIntensity(d).value>0}catch{return false}})();
+ if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.4')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
+ if(!card._wspFwTimer){card._wspFwTimer=setInterval(()=>{if(!card.isConnected){clearInterval(card._wspFwTimer);card._wspFwTimer=null;card._wspFireworks?.destroy();card._wspFireworks=null;return}syncFireworks(card)},30000)}}
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
 export const glassWindowCSS=`
@@ -477,7 +484,7 @@ function floatSkyBadge(card){const root=card.shadowRoot,hd=root?.querySelector('
 function fitMotto(card){const m=card.shadowRoot?.querySelector('[data-aie-center]>.wsp-motto'),sp=m?.firstElementChild;if(!sp)return;sp.style.removeProperty('font-size');if(!sp.textContent)return;
  const avail=m.clientWidth-2*(Number(m.dataset.reserve)||0)-8,need=sp.scrollWidth;if(need>avail&&avail>0){const fs=parseFloat(getComputedStyle(sp).fontSize);sp.style.fontSize=Math.max(11,Math.floor(fs*avail/need*10)/10)+'px';}}
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);for(const f of [windStable,syncOverviewStats,syncDetailChart,centerLastRow,syncSolarPhase,floatSkyBadge,fitMotto])try{f(card)}catch(e){card._wspSyncError=f.name+': '+(e?.message||e);}if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);for(const f of [windStable,syncOverviewStats,syncDetailChart,centerLastRow,syncSolarPhase,floatSkyBadge,fitMotto,syncFireworks])try{f(card)}catch(e){card._wspSyncError=f.name+': '+(e?.message||e);}if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});

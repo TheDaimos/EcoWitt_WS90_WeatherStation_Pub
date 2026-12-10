@@ -4,6 +4,8 @@
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
 // darkness: minutes relative to local sunset (negative = before). Fallback 16:00 if no sun data (northern winter).
+// plain alias for the card (the standalone demo bundles modules without import aliases)
+export const fireworksIntensity=(d,o)=>intensity(d,o);
 export function intensity(date,{sunsetMinutes=16*60}={}){
  const d=new Date(date),M=d.getMonth()+1,D=d.getDate(),m=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
  const hourPeak=x=>{const into=x%60;return into<6?Math.exp(-into/2.2):0;};   // short swell after every full hour

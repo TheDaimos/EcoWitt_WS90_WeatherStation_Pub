@@ -1,3 +1,13 @@
+# V3.7.4 DEV · Silvester-Feuerwerk live
+
+- **Feuerwerk über die ganze Karte:** An Silvester läuft das Feuerwerk dort, wo auch Regen und Schnee erscheinen – auf dem Handy über die volle Kartenlänge. Neue Bomben starten bevorzugt im sichtbaren Bereich; die Welt hängt an der Karte, eine Kugel scrollt mit. Die Ebene liegt direkt unter dem Wetterglas und übernimmt dessen Maske: „Wetterglas-Überdeckung“, „Räumliche Wetterdarstellung“ und das Mondfenster gelten unverändert.
+- **Dramaturgie:** 31.12. tagsüber selten, zur Dunkelheit mehr, ab 21 Uhr durchgehend, ab 23:30 deutlich mehr, letzte fünf Minuten immer mehr, Höhepunkt um Mitternacht, Ausklang bis zum Morgen des 01.01. Wind der WS90 treibt Rauch und Funken.
+- **Schalter „Feuerwerk live“** (Standard: an) in der Kategorie Silvester der Effekt-Vorschau.
+- **Live-Test:** „Live-Test 21:00 / 23:55 / 00:00“ stellt eine simulierte Silvester-Uhrzeit ein und schließt die Vorschau, damit das Feuerwerk auf der ganzen Karte verprobt werden kann; „Test beenden“ oder nach 20 Minuten automatisch zurück zur echten Uhrzeit.
+- Sparsam: außerhalb von Silvester nur eine Datumsprüfung (Engine wird nicht geladen); nur der sichtbare Ausschnitt wird gezeichnet; bei geöffneter Effekt-Vorschau pausiert das Live-Feuerwerk (immer nur eine Engine).
+- Tests: Effekt-Suite um das Live-Feuerwerk erweitert (nur an Silvester, gleiche Maske und Ebene wie das Wetterglas, keine Klicks, Schalter aus).
+- Behoben (seit V3.7.2): Die portable Einzeldatei-Demo enthielt das Sprachsystem nicht und startete nicht (CI 48601865592, „EXTRA_STATES is not defined“). Chevron- und Info-Grafik der Effekt-Vorschau sind dort jetzt eingebettet; das Feuerwerk selbst braucht die installierten Moduldateien und steht in der Einzeldatei-Demo nicht zur Verfügung.
+
 # V3.7.3 DEV · Effekt-Vorschau neu geordnet
 
 - **Vorschaubild steht fest:** Auf Desktop und iPad quer bleibt das Vorschaubild links stehen, auf Handy und iPad hoch oben. Nur die Bedienung scrollt, jede Auswahl ist sofort im Bild zu sehen.

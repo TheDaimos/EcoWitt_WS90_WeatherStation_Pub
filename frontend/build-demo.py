@@ -8,6 +8,8 @@ mods['menu-elegance.js']='menuEleganceCSS,menuHome,menuBack,sensorOverview'
 mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k not in {'aie.js','menu-elegance.js'}],('menu-elegance.js',mods['menu-elegance.js']),('aie.js',mods['aie.js'])]}
 mods['premium-dropdown.js']='mountPremiumDropdowns'
 mods['tests/native-demo.js']='installNativeDemo'
+# V3.7.2/V3.7.4: language system (aie.js reads EXTRA_STATES at evaluation) and the fireworks calendar check of the card
+mods={'weather-words.js':'funOn,setFun,phaseKey,lightPhase,WORD_STATES,EXTRA_STATES,holiday,occasion,stateWord,occasionWord,mottoWord,shortFits,fitNames,WORDS_CSS','fireworks/calendar.js':'fireworksIntensity',**mods}
 mods={'weather-catalog.js':'WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_EN,WEATHER_DETAILS,WEATHER_ALIASES,weatherSearchText','weather-artwork.js':'WEATHER_ARTWORK',**mods}
 mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k!='aie.js'],('icon-library.js','iconPreferenceKey,iconPreferences,writeIconPreferences,iconMode,iconValid,iconPool,resolveWeatherIcon,iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback'),('aie.js',mods['aie.js'])]}
 mods={'about.js':'LICENSE_TEXT,PRODUCT_NAME,displayStationTitle,aboutContent,projectHubContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips',**mods}
@@ -15,6 +17,10 @@ for fn,names in mods.items():
  s=(p/fn).read_text(encoding='utf-8')
  if fn=='station-controls.js':
   s=s.replace("new URL('./assets/system-chevron-silver.webp',import.meta.url).href",repr('data:image/webp;base64,'+base64.b64encode((p/'assets/system-chevron-silver.webp').read_bytes()).decode()))
+ if fn=='weather-effects.js':
+  # V3.7.3: the effect preview's chevron and info artwork are embedded like all other artwork (no asset folder)
+  for n in ['system-chevron-silver','info']:
+   t=f"new URL('./assets/{n}.webp',import.meta.url).href";assert s.count(t)==1;s=s.replace(t,repr('data:image/webp;base64,'+base64.b64encode((p/'assets'/f'{n}.webp').read_bytes()).decode()))
  if fn=='weather-astro.js':
   amap={n:'data:image/webp;base64,'+base64.b64encode((p/'assets'/n).read_bytes()).decode() for n in [f'moon-{i}.webp' for i in range(8)]+['astronomy/blood-moon/'+x.name for x in sorted((p/'assets/astronomy/blood-moon').glob('*.webp'))]}
   t="n=>new URL('./assets/'+n,import.meta.url).href";assert s.count(t)==1;s=s.replace(t,'n=>('+json.dumps(amap)+')[n]')

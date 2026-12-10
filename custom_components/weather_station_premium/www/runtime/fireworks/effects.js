@@ -96,7 +96,7 @@ export class Effects{
  launch(t,{x,z,h,riseT,profile,variant=0,eid,lean=0,hidden=false,rocket=true}){
   const P=this.P,pr=PROFILES[profile],i=P.spawn(KIND.SHELL);if(i<0)return -1;
   // apex exactly at riseT: vy0 = g'·T, h = ½ g' T²  → g' = 2h/T²  (image dynamics, decelerating ascent)
-  const g2=2*h/(riseT*riseT);P.set(i,x,0,z,lean,g2*riseT,0);P.gs[i]=g2/9.81;P.k[i]=0;P.life[i]=riseT;P.ramp[i]=0;
+  const y0=arguments[1].y0||0,rh=Math.max(10,h-y0),g2=2*rh/(riseT*riseT);P.set(i,x,y0,z,lean,g2*riseT,0);  // y0: start height (live card: launches from lower on the page)P.gs[i]=g2/9.81;P.k[i]=0;P.life[i]=riseT;P.ramp[i]=0;
   P.prof[i]=PLIST.indexOf(profile);P.var[i]=variant;P.eid[i]=eid;P.tlen[i]=pr.comet?1.1:.75;P.phase[i]=eid*.37;
   const trunk=!!pr.trunk;if(trunk)hidden=false;   // palm: the visible stem is the rising shell itself
   P.flags[i]=F.TRAIL|(hidden?F.HIDDEN:0)|(pr.comet||trunk?F.COMET:0)|F.SMOKE;P.curve[i]=CURVE.COMET;P.size[i]=pr.comet?2.4:trunk?2.8:1.5;P.bright[i]=pr.comet?1.6:trunk?1.5:(hidden?.0:.9);if(trunk)P.tlen[i]=1.6;

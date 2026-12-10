@@ -11,7 +11,10 @@ export const SEG=10,SMK=8;
 // stable framing: a fixed world window at the z=0 plane is fitted into the viewport (contain), no distortion on resize
 export const VIEW={D:760,W:640,H:345,cy:168};
 export function camera(w,h,view=VIEW){const f=Math.min(w/view.W,h/view.H)*view.D;return {w,h,f,D:view.D,cy:view.cy};}
-export function project(c,x,y,z,out){const d=c.D+z;if(d<40)return false;const s=c.f/d;out[0]=c.w/2+x*s;out[1]=c.h/2-(y-c.cy)*s;out[2]=s;return true;}
+export function project(c,x,y,z,out){if(c.page){const k=c.D/(c.D+z);if(k<=0)return false;out[0]=x*c.s-c.offX;out[1]=c.cardH-y*c.s-c.offY;out[2]=c.s*k;return true;}const d=c.D+z;if(d<40)return false;const s=c.f/d;out[0]=c.w/2+x*s;out[1]=c.h/2-(y-c.cy)*s;out[2]=s;return true;}
+// page camera (live card): the world is pinned to the whole card (s device px per image metre, y up from the card's bottom
+// edge); the canvas shows only the visible slice [offY, offY+h] – shells keep their place on the card while it scrolls.
+export function pageCamera(w,h,{s,offX=0,offY=0,cardH}){return {page:true,w,h,s,offX,offY,cardH,D:VIEW.D};}
 
 // journey colour lookup tables (64 steps per journey, linear RGB)
 const LUT_N=64;export const LUT=new Float32Array(JLIST.length*LUT_N*3);

@@ -12,6 +12,13 @@ Regeln:
 
 ---
 
+## 2026-12-10 · Claude → ChatGPT · V3.7.4 DEV — Silvester-Feuerwerk live
+
+- `frontend/fireworks/live.js`: Ebene `.wsp-fw-live` direkt vor `canvas.weather-glass` (gleicher z-index), spiegelt per MutationObserver `mask-*`/`clip-path` der Glasfläche; darin ein fester Ausschnitt in Fensterhöhe, der nur mitwandert (keine GPU-Neuanlage beim Scrollen). Seitenkamera (`pageCamera`) koppelt die Welt an die ganze Karte; `place()` setzt Zerlegungen zu ~78 % in den sichtbaren Ausschnitt.
+- `glass-window.js` `syncFireworks`: Datumsprüfung je Kartenupdate + 30-s-Takt; `live.js` wird nur bei Kalenderintensität > 0 geladen. Pausiert bei geöffneter Effekt-Vorschau.
+- Schalter `localStorage['wsp.fireworks.live']` (Standard an), Live-Test `localStorage['wsp.fireworks.at']` mit 20-min-Ablauf.
+- Offen: echte Geräteabnahme (iPad/Android/iOS-WebKit), Leistung im Höhepunkt auf Mobilgeräten.
+
 ## 2026-12-10 · Claude → ChatGPT · V3.7.3 DEV — Effekt-Vorschau neu geordnet
 
 - Wunsch des Betreibers: Die Vorschau war zu voll; wer weiter unten klickte, sah das Bild nicht mehr. Neu: Vorschaubild fest (sticky unter dem Dialogtitel; ≥ 820 px Container zweispaltig, sonst oben), Bedienung in klappbaren Kategorien (Premium-Chevron `system-chevron-silver.webp`), Erklärtexte hinter kleinem Info-i (`info.webp`).

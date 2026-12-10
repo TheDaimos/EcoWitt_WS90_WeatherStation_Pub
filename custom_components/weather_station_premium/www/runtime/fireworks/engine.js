@@ -7,7 +7,7 @@ import {Effects,PROFILES,VLIST,PLIST} from './effects.js';
 import {WindField,windInput} from './wind.js';
 import {Stream} from './rng.js';
 import {planProgramme,planCalendarChunk,PROGRAMMES} from './director.js';
-import {camera,build,DrawList} from './render-common.js';
+import {camera,pageCamera,build,DrawList} from './render-common.js';
 
 export const VERSION='0.1.0-labs';
 export const DEFAULTS={quality:3,size:1,speed:1,trail:1,density:1,smoke:1,sparks:1,glow:1,bloom:.55,exposure:1.05,vibrance:1.3,flash:.7,strobe:true,ambient:[.004,.005,.008],reducedMotion:false};
@@ -26,7 +26,7 @@ export class Sim{
   this.events.splice(this.cursor,0,ev);this.events.sort((a,b)=>a.t-b.t);return ev;}
  stepOnce(){
   const h=this.h,t=this.t;this.fx.t=t;
-  while(this.cursor<this.events.length&&this.events[this.cursor].t<=t){const ev=this.events[this.cursor++];this.fx.launch(t,ev);this.fired.push(ev.eid);}
+  while(this.cursor<this.events.length&&this.events[this.cursor].t<=t){const ev=this.events[this.cursor++];if(this.place)this.place(ev);this.fx.launch(t,ev);this.fired.push(ev.eid);}
   step(this.P,h,t,this.wind.at(t),this.hooks);
   const L=this.fx.lights;while(L.length&&L[0].i*Math.exp(-(t-L[0].t0)/L[0].tau)<.01&&t-L[0].t0>L[0].tau)L.shift();
   this.t=t+h;}
@@ -59,14 +59,14 @@ export class Engine{
  stop(){this.running=false;cancelAnimationFrame(this.raf);this.raf=0;}
  destroy(){this.stop();this._ro.disconnect();document.removeEventListener('visibilitychange',this._vis);if(this.r)this.r.destroy();if(this.canvas)this.canvas.remove();this.r=null;this.canvas=null;}
  frame(now){
-  const t0=performance.now();
+  const t0=performance.now();if(this.beforeFrame)this.beforeFrame(now);
   if(!this.paused&&!document.hidden){
    if(this.last){let dt=(now-this.last)/1000*this.timeScale;dt=Math.min(dt,.1);this.acc+=dt;}       // limited catch-up (≤ 100 ms)
    this.last=now;let n=0;while(this.acc>=this.sim.h&&n<16){this.sim.stepOnce();this.acc-=this.sim.h;n++;}if(n>=16)this.acc=0;}
   this.render();
   const ft=performance.now()-t0;this.frameTimes.push(ft);if(this.frameTimes.length>240)this.frameTimes.shift();this.adapt(now);
   if(this.onStats&&(!this._st||now-this._st>250)){this._st=now;this.onStats(this.stats());}}
- render(){if(!this.r)return;const cam=camera(this.r.w,this.r.h);this.opts.pxScale=1;build(this.sim.P,this.sim.t,cam,this.opts,this.sim.fx.lights,this.list);this.r.draw(this.list,this.opts,this.sim.t);}
+ render(){if(!this.r)return;const cam=this.page?pageCamera(this.r.w,this.r.h,this.page(this.dpr)):camera(this.r.w,this.r.h);this.opts.pxScale=1;build(this.sim.P,this.sim.t,cam,this.opts,this.sim.fx.lights,this.list);this.r.draw(this.list,this.opts,this.sim.t);}
  // adaptive quality with hysteresis: reduce sparks, smoke resolution, glow layers, glitter density first – primary forms stay
  adapt(now){const q=this.q;if(!q.auto||this.frameTimes.length<60)return;const s=[...this.frameTimes].sort((a,b)=>a-b),p95=s[Math.floor(s.length*.95)];
   if(p95>14){q.bad++;q.good=0;}else if(p95<7){q.good++;q.bad=0;}else{q.bad=Math.max(0,q.bad-1);q.good=Math.max(0,q.good-1);}

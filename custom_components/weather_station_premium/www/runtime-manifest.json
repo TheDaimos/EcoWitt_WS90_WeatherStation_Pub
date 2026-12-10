@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.7.3",
+  "frontend_version": "3.7.4",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,7 +18,7 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "6af10c215704ccbfbb298a5f87da8e75f96c68ed2127f65b1ac9ca2e501905ec",
+      "sha256": "91a20bb00a393a79d77d2204e33c56b6df39cd5c96d3fee6abe21e0f6f4dcab2",
       "bytes": 82879
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
@@ -894,8 +894,8 @@
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
     "fireworks/calendar.js": {
-      "sha256": "6b96eac1ac043468ca6b9bb4feb94ac007495ef2fcbb549643f8890b147e4129",
-      "bytes": 2303
+      "sha256": "9281cd45a0a378889aa8f2d1098ee3c35e89d5b76e6141efd7faafd8100653b4",
+      "bytes": 2447
     },
     "fireworks/color.js": {
       "sha256": "7501c8d9c986f91494af0cdc2f9d871d397285ac104f3e08858d4cbfce6f54cf",
@@ -906,12 +906,16 @@
       "bytes": 12239
     },
     "fireworks/effects.js": {
-      "sha256": "fe2e19edda845634aa64cf6375e6dc310f3ef2154906366a3814f97af7c0066c",
-      "bytes": 26135
+      "sha256": "43c80482a8498dea5d266cd6223eb847b42a3de4c9e18b13c3d9521d337c4ee9",
+      "bytes": 26246
     },
     "fireworks/engine.js": {
-      "sha256": "e243d3b8718db4cfa93908b059ed61c0fea3d20670ef52b966bafd96c3f3cef8",
-      "bytes": 7630
+      "sha256": "419ad00297de6541e72da8820b83eb935e586f42e39f4adb61a36c2837d23eee",
+      "bytes": 7772
+    },
+    "fireworks/live.js": {
+      "sha256": "d4e67ad159c52c54738ca1cfbb438cf97c66afeb95b5211792eb8e93d300caab",
+      "bytes": 6938
     },
     "fireworks/physics.js": {
       "sha256": "a2d8c90ade35efd58adce8734d814feb9bf5ef3ceaea771692ef20492aaee806",
@@ -922,8 +926,8 @@
       "bytes": 2926
     },
     "fireworks/render-common.js": {
-      "sha256": "da62c6d5a4e4d21733bed9f74302484aab5768f4ac4a330ecb97a0d9bfc34954",
-      "bytes": 7011
+      "sha256": "c84d902b8170e2228fe20048ebfc1ed200943bc83c027015f547c92adb36ae7d",
+      "bytes": 7492
     },
     "fireworks/render-gl.js": {
       "sha256": "7faf71b3a9acddcbd0726ccc0c174075c1efd9c32cf6a11e5113fc751c0238b7",
@@ -938,8 +942,8 @@
       "bytes": 2639
     },
     "glass-window.js": {
-      "sha256": "055135bac75b8a44686b9d2efdf6856f88d7958064a156c3e549f839479bb309",
-      "bytes": 141215
+      "sha256": "11553841161e16acfecefb2b816693e777e57f504efb0e8259759d51c825cf34",
+      "bytes": 142321
     },
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
@@ -1002,7 +1006,7 @@
       "bytes": 53864
     },
     "weather-astro.js": {
-      "sha256": "e154f2a5702ad9f1f86192f9e903afa229695dde431510d8a5b168f33b32e715",
+      "sha256": "bd07c8fad4b3865cacf13b352aaffdc9e9febaa700908c6f6d6ee77900e20a83",
       "bytes": 54240
     },
     "weather-catalog.js": {
@@ -1014,23 +1018,23 @@
       "bytes": 9412
     },
     "weather-effects-extras.js": {
-      "sha256": "cd65a77b4eae33fb07a58a530fbb796a1e4f06536388a818fa09697d17bd6ff3",
+      "sha256": "735cded1414fb33ca51734e2baed44cd622c67bfa2677e2c8ba43d44d42cac6f",
       "bytes": 42684
     },
     "weather-effects-plus.js": {
-      "sha256": "95c108e077c063e599915dbe769161372142d418140374d69c5ac263f0db63e8",
+      "sha256": "47827307cc21dddae8fda429f9a0b59a11f23d6fb524e212153de89eb688eb09",
       "bytes": 16946
     },
     "weather-effects.js": {
-      "sha256": "8cb1bf0820ab9b618cfb912b838da790a435176c242756b724fbf2ba4a9b05ee",
-      "bytes": 74097
+      "sha256": "01c27ea36473ffe9203aa451598944b4d1daaa542a3fd49070f7b0e405fa1125",
+      "bytes": 75962
     },
     "weather-station-premium.js": {
       "bytes": 178251,
-      "sha256": "4a99182a70a92cc3d0c1af08e08f05ce34ecc034636179a2841e3edaac926e27"
+      "sha256": "1925b803bded2bf8bcf5f6c4fc238abc3ffa31cace4bd58f591ab28188fdc51c"
     },
     "weather-words.js": {
-      "sha256": "d88b56386ed4db5c6c76ea97fc63c6111c8bcbcfab3426dfedb95003e371772b",
+      "sha256": "452c065dc0154584d4afd333afca7ffd66075b119568a66da9038e3d73c3a78c",
       "bytes": 27881
     }
   }
