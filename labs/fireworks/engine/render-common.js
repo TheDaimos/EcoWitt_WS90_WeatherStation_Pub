@@ -16,7 +16,11 @@ export function project(c,x,y,z,out){const d=c.D+z;if(d<40)return false;const s=
 // journey colour lookup tables (64 steps per journey, linear RGB)
 const LUT_N=64;export const LUT=new Float32Array(JLIST.length*LUT_N*3);
 JLIST.forEach((n,j)=>{for(let k=0;k<LUT_N;k++){const c=journeyColor(n,k/(LUT_N-1));LUT.set(c,(j*LUT_N+k)*3);}});
-function col(j,u,o,arr){const k=Math.min(LUT_N-1,Math.max(0,Math.round(u*(LUT_N-1)))),b=(j*LUT_N+k)*3;arr[o]=LUT[b];arr[o+1]=LUT[b+1];arr[o+2]=LUT[b+2];}
+let VIB=1;
+// colour intensity: pushes each colour away from its own luminance (more luminous colours, gold stays gold, white stays white)
+function col(j,u,o,arr){const k=Math.min(LUT_N-1,Math.max(0,Math.round(u*(LUT_N-1)))),b=(j*LUT_N+k)*3;let r=LUT[b],g=LUT[b+1],bl=LUT[b+2];
+ if(VIB!==1){const y=.2126*r+.7152*g+.0722*bl,v=r>=g&&g>=bl&&g>.35*r?1+(VIB-1)*.3:VIB;  // gold/amber barely: gold must not turn flat yellow
+  r=Math.max(0,y+(r-y)*v);g=Math.max(0,y+(g-y)*v);bl=Math.max(0,y+(bl-y)*v);}arr[o]=r;arr[o+1]=g;arr[o+2]=bl;}
 
 export class DrawList{
  constructor(maxSeg=160000,maxSmoke=6000){this.segs=new Float32Array(maxSeg*SEG);this.smoke=new Float32Array(maxSmoke*SMK);this.ns=0;this.nm=0;this.maxSeg=maxSeg;this.maxSmoke=maxSmoke;}
@@ -34,7 +38,7 @@ function brightness(P,i,t,opts){
 
 export function build(P,t,cam,opts,lights,list){
  const segs=list.segs,smoke=list.smoke;let ns=0,nm=0;const maxS=list.maxSeg,maxM=list.maxSmoke;
- const glow=opts.glow,sizeK=opts.pxScale||1;let load=0;
+ const glow=opts.glow,sizeK=opts.pxScale||1;let load=0;VIB=opts.vibrance??1;
  // trail sampling budget: quality sets the base stride, a frame-to-frame hysteresis protects dense finales
  const q=opts.quality??3,budget=[26000,42000,65000,90000][q];let dyn=list.dyn||1;
  if((list.ns||0)>budget)dyn=Math.min(4,dyn+1);else if((list.ns||0)<budget*.55&&dyn>1)dyn--;list.dyn=dyn;

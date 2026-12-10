@@ -37,7 +37,17 @@ export class Plan{
    if(pattern==='inside-out'){const k=Math.ceil(i/2);x=(i%2?1:-1)*k*spread/(n+1);tt=t+k*dt;}
    if(pattern==='wave'){hi=hh+Math.sin(u*Math.PI)*25;}
    if(pattern==='diagonal'){hi=hh-40+i*80/Math.max(1,n-1);}
-   this.add(tt,profile,{x,z:R.range(-30,30),h:hi,variant:v,tier});}
+   const vi=variant!=null||pattern==='mirror'?v:(v+i*3+R.int(0,2))%VLIST.length;
+   this.add(tt,profile,{x,z:R.range(-30,30),h:hi,variant:vi,tier});}
+  return this;}
+ // mixed salvo: different figures, palettes, heights and places in an irregular rhythm (no left-to-right rows)
+ mixed(t,n,pool,{dur=1.6,spread=520,tiers=['low','mid','high']}={}){
+  const R=this.R,slots=[];for(let i=0;i<n;i++)slots.push((i+.5)/n-.5);
+  for(let i=slots.length-1;i>0;i--){const j=R.int(0,i);[slots[i],slots[j]]=[slots[j],slots[i]];}
+  let lastP=null,lastV=-1;
+  for(let i=0;i<n;i++){let pr=pickW(R,pool);if(pr===lastP)pr=pickW(R,pool);let v=R.int(0,VLIST.length-1);if(v===lastV)v=(v+3)%VLIST.length;lastP=pr;lastV=v;
+   const tr=PROFILES[pr].tier===2&&R.chance(.5)?'high':R.pick(tiers);
+   this.add(t+R.range(0,dur)*Math.pow(R.next(),.7),pr,{x:slots[i]*spread+R.range(-35,35),z:R.range(-90,90),variant:v,tier:tr});}
   return this;}
  // comet fan: several visible ascent paths, symmetric or offset (an image formation, no real firing control)
  fan(t,n,{profile='risingComet',spread=1.1,x=0,dt=.06,variant}={}){
@@ -69,8 +79,12 @@ export function planProgramme(name,seed){
   p.add(60.5,'dragonEggs',{x:0});p.group(61.8,'spider',3,'inside-out',{spread:420});p.add(63.4,'dahliaCrackle',{x:-60,variant:V('purple-gold')}).add(63.8,'dahliaCrackle',{x:70,variant:V('blue-gold')});
   p.fan(65.2,7,{profile:'glitterComet'});p.group(66.4,'chrysanthemum',5,'outside-in',{variant:V('gold-tips'),spread:460});p.add(68.8,'timeRain',{x:0});
   // 70–84 grand finale: several brocade crowns, coloured chrysanthemums, gold curtains, silver glitter
-  for(let k=0;k<6;k++){const t=70+k*2.2;p.group(t,'brocade',k<3?3:5,k%2?'outside-in':'inside-out',{spread:480,dt:.12});p.group(t+.9,'chrysanthemum',3,'line',{variant:R.int(0,VLIST.length-1),spread:420,dt:.15});if(k%2)p.group(t+1.4,'glitter',4,'wave',{spread:500,tier:'low'});}
-  p.group(80.5,'kamuro',5,'line',{spread:520,dt:.1});p.group(81.6,'horsetail',4,'mirror',{spread:440});p.group(82.4,'nishiki',3,'line',{spread:380,dt:.08});
+  // colourful and mixed: every salvo blends crowns, chrysanthemums, peonies, pistils, glitter and crackle in different
+  // palettes; only one deliberate symmetric moment (k=3) remains, as in professional shows now and then
+  const fin=[['brocade',2.2],['chrysanthemum',3],['peony',2.6],['pistil',1.4],['dahlia',1.2],['glitter',1.2],['crackling',.8],['dahliaCrackle',.9],['crossette',.8],['saturn',.5],['ring',.4],['palm',.6],['strobe',.5]];
+  for(let k=0;k<6;k++){const t=70+k*2.1;p.mixed(t,k<2?5:k<4?7:9,fin,{dur:1.8+k*.1});if(k===3)p.group(t+1.2,'brocade',2,'mirror',{spread:420});if(k%2)p.mixed(t+1.3,3,[['glitterComet',1],['coloredComet',1],['risingComet',1]],{dur:.6,tiers:['low']});}
+  p.mixed(80.4,6,[['kamuro',2],['nishiki',1.5],['brocade',1],['horsetail',1],['chrysanthemum',1.2],['willow',1]],{dur:1.6,spread:560});
+  p.mixed(82,4,[['kamuro',1],['nishiki',1],['glitter',1],['peony',1]],{dur:.9,tiers:['high','mid']});
   // 84–90: nothing new – natural afterglow until dark (no white flash end)
   return p.done();}
  const until=(PROGRAMMES[name]||PROGRAMMES.classic).dur-8;

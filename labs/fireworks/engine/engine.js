@@ -10,7 +10,7 @@ import {planProgramme,planCalendarChunk,PROGRAMMES} from './director.js';
 import {camera,build,DrawList} from './render-common.js';
 
 export const VERSION='0.1.0-labs';
-export const DEFAULTS={quality:3,size:1,speed:1,trail:1,density:1,smoke:1,sparks:1,glow:1,bloom:.55,exposure:1.05,flash:.7,strobe:true,ambient:[.004,.005,.008],reducedMotion:false};
+export const DEFAULTS={quality:3,size:1,speed:1,trail:1,density:1,smoke:1,sparks:1,glow:1,bloom:.55,exposure:1.05,vibrance:1.3,flash:.7,strobe:true,ambient:[.004,.005,.008],reducedMotion:false};
 
 export class Sim{
  constructor({seed=2027,cap=26000,opts={},h=1/120}={}){

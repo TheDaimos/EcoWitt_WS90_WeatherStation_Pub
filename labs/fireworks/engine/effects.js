@@ -99,11 +99,11 @@ export class Effects{
   const jA=J(pr.fixed||vr[0]),jB=J(pr.fixed?(pr.tip?'red-gold':pr.fixed):vr[1]||vr[0]),jC=J(vr[2]||vr[0]);
   const flashCol=pr.family==='gold'?STAR.whitegold:STAR.white;
   // 1) local short white-gold or coloured light impulse (no full-screen flash; intensity limited by flash reduction)
-  const f=P.spawn(KIND.FLASH);if(f>=0){P.set(f,x,y,z,0,0,0);P.life[f]=.16;P.size[f]=pr.R[1]*.42*GS*scale;P.bright[f]=1.3*o.flash*scale;P.curve[f]=CURVE.FLASH;P.jr[f]=J(pr.family==='gold'?'gold':'white-amber-ember');P.jrate[f]=50;}
+  const f=P.spawn(KIND.FLASH);if(f>=0){P.set(f,x,y,z,0,0,0);P.life[f]=.16;P.size[f]=pr.R[1]*.2*GS*scale;P.bright[f]=1.3*o.flash*scale;P.curve[f]=CURVE.FLASH;P.jr[f]=J(pr.family==='gold'?'gold':'white-amber-ember');P.jrate[f]=50;}
   const sc=this.o.size*scale,sp=this.o.speed;
   // light for re-lighting smoke: the burst's star cloud keeps glowing for a while
   const lc=PROFILES[name].fixed?JOURNEYS[pr.fixed]?STAR[JOURNEYS[pr.fixed][0]]:flashCol:STAR[JOURNEYS[vr[0]]?JOURNEYS[vr[0]][0]:'gold'];
-  this.light(x,y,z,flashCol,2.2*o.flash*scale,.22,pr.R[1]*1.4*GS*sc);this.light(x,y,z,lc,.3*scale,pr.life[1]*.5,pr.R[1]*1.6*GS*sc);
+  this.light(x,y,z,flashCol,1.3*o.flash*scale,.2,pr.R[1]*1.4*GS*sc);this.light(x,y,z,lc,.3*scale,pr.life[1]*.5,pr.R[1]*1.6*GS*sc);
   // 2) primary star directions per shape
   let dirs=[],layer=[];const N=Math.max(4,Math.round(pr.n*o.density*(q===0?.7:1)));
   const tilt=R.range(-.9,.9),yaw=R.range(0,Math.PI);
@@ -135,7 +135,7 @@ export class Effects{
   if(pr.core)this.burst('mini',x,y,z,vx,vy,vz,eid*16+9,variant+1,eventStream(this.seed,eid,'core'),.55);
   // 3) smoke: soft procedural puffs, expanding, wind-driven, NOT self-luminous (lit in the renderer)
   const nS=Math.round(pr.smoke*o.smoke*[.35,.6,.85,1][q]*scale),RS=eventStream(this.seed,eid,'smoke');
-  const smokeCap=[300,500,750,1000][q];
+  const smokeCap=[220,380,560,720][q];
   for(let s=0;s<nS;s++){if(P.counts[KIND.SMOKE]>=smokeCap)break;const j=P.spawn(KIND.SMOKE,.97);if(j<0)break;const d=[RS.range(-1,1),RS.range(-1,1),RS.range(-1,1)],r=RS.range(.15,.7)*pr.R[0]*GS*sc;
    P.set(j,x+d[0]*r,y+d[1]*r,z+d[2]*r,d[0]*6,d[1]*4,d[2]*6);P.k[j]=.9;P.gs[j]=-.02;P.tb[j]=2.2;P.phase[j]=RS.range(0,100);
    P.life[j]=RS.range(10,17);P.size[j]=RS.range(16,30)*sc;P.grow[j]=RS.range(3,5.5)*sc;P.dens[j]=RS.range(.5,1)*o.smoke;P.curve[j]=CURVE.SMOKE;}
