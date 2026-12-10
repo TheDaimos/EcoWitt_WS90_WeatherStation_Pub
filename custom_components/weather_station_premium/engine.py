@@ -15,6 +15,16 @@ def stamp(state,field,default=0):
     v=getattr(state,field,None)
     return v.timestamp() if isinstance(v,datetime) else numeric(v) or default
 
+
+def extra_states(t,dp,w,g,uvi,sun,heat=30):
+    """V3.7.2 additive AIE states from measured values only (None = not evaluable, never invented)."""
+    out=[]
+    if t is not None and 25<=t<heat and (dp is None or dp<16):out.append('summer_day')
+    if dp is not None and dp>=16 and t is not None and t>=20:out.append('muggy')
+    if g is not None and w is not None and 30<=g<75 and g-w>=18:out.append('gusty')
+    if uvi is not None and uvi>=3 and sun is not None and sun>10:out.append('uv_high')
+    return out
+
 class Engine:
     def __init__(self,configuration,saved=None):
         self.config=deepcopy(configuration);self.memory=deepcopy(saved or {})
@@ -215,6 +225,9 @@ class Engine:
         elif light is not None and sun is not None and sun>10:
             cs.append('partly_cloudy_possible' if lrange is not None and lrange>=.45 else 'sunny_possible' if light>=p['light_high'] else 'overcast_possible' if light<=p['light_low'] else 'partly_cloudy_possible')
         add('calm',w is not None and w<1);add('cold',t is not None and 0<=t<=5)
+        # V3.7.2: additive states (existing ids unchanged). Sommertag 25–<30 °C and not muggy; Schwül from dew point 16 °C;
+        # Böig = gust peaks ≥30 km/h and ≥18 km/h above the 10-min mean, below storm gusts; UV from a measured index ≥3 (WHO).
+        cs.extend(extra_states(t,f['dew_point'],w,g,f['uv'],sun,p['heat']))
         cs=list(dict.fromkeys(k for k in cs if not h.get('hide_'+k,False)))
         cs=['unavailable'] if not online else ['disabled'] if h.get('pause',False) else cs or ['unknown'];self.memory['candidates']=cs
         old=self.memory.get('since',{});since={};confirmed=[]

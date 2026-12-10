@@ -31,7 +31,11 @@
     "overcast_possible": "Wahrscheinlich bedeckt",
     "partly_cloudy_possible": "Wechselnd bewölkt möglich",
     "dark": "Dunkel",
-    "low_sun": "Tief stehende Sonne"
+    "low_sun": "Tief stehende Sonne",
+    "summer_day": "Sommertag",
+    "muggy": "Schwül",
+    "gusty": "Böig",
+    "uv_high": "UV erhöht"
   },
   "parameters": {
     "rh": {
