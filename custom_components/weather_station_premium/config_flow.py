@@ -36,7 +36,7 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
     async def async_step_init(self,user_input=None):
         if self.config_entry.data.get('migration_status')=='handover_required' and not self.config_entry.data.get('legacy_handover_confirmed'):
             return await self.async_step_migration()
-        return self.async_show_menu(step_id='init',menu_options=['wizard','reinitialize','station','sources','restore','parameters','system','display'])
+        return self.async_show_menu(step_id='init',menu_options=['wizard','station','sources','parameters','display','system','reinitialize','restore'])
     async def async_step_reinitialize(self,user_input=None):
         self.draft()
         from .model import defaults

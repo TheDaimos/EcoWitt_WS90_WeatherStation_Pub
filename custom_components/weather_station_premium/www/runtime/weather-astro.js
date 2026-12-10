@@ -7,7 +7,7 @@
    PREVIEW – every effect independently, looping, clearly marked as preview.
    Fun-Gimmicks (UFOs) are pure fun, off by default, switchable in the preview menu. Everything is drawn on
    the sky canvas behind the tiles: readings, graphs and premium artwork are never covered or distorted. */
-import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.7.0';
+import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.7.1';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fin=Number.isFinite;
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
@@ -328,6 +328,10 @@ ${sw('random','Zufällige Himmels-Effekte','Thematische Effekte gelegentlich auc
 ${sw('fun','Fun-Gimmicks live','UFOs zusätzlich auch ohne Zufallsmodus.')}
 </div></section>
 <section class="aie-section"><h3>Hinweis-Symbol</h3><p>Erscheint unter dem Schriftzug, wenn ein Himmelsereignis ansteht. Antippen öffnet diese Übersicht.</p><div class="wsp-sky-styles">${[['loop','Farbwechsel'],['gold','Gold'],['blue','Blau']].map(([k,l])=>`<button data-sky-badge-style="${k}" aria-pressed="${p.badge===k}">${l}</button>`).join('')}</div></section>`}
+// V3.7.0: "Astronomische Hinweise" in the AIE settings – the same preference as "Himmelsereignisse live" (per browser),
+// reachable even when the hint symbol is hidden.
+export function astroHintsOn(){return readSkyPrefs().astro!==false}
+export function setAstroHints(card,on){const p=readSkyPrefs();p.astro=!!on;writeSkyPrefs(p);card?._glass?.extras?.astro?.setPrefs?.(p);updateSkyBadge(card);}
 export function skyEffectsClick(card,b){const d=b.dataset;
  if(d.skyDismiss!==undefined){if(d.skyDismiss==='session')sessionDismissed=true;else{const {lat,lon}=cardPos(card);let list=[];try{list=skyHighlights(Date.now(),lat,lon)}catch{}try{localStorage.setItem(DISMISS_KEY,eventKey(list))}catch{}}
   updateSkyBadge(card);const st=b.closest('.menu')?.querySelector('[data-sky-dismiss-state]');if(st)st.textContent=d.skyDismiss==='session'?'Ausgeblendet bis zum nächsten Start der Ansicht.':'Ausgeblendet bis zum nächsten Himmelsereignis.';return true}

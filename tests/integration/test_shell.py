@@ -456,3 +456,34 @@ async def test_v3614_06_07_09_10_outage_disabled_other_site_invalid_distance():
         r=e.lightning(_bo_states(P,t+10,1,bad,dist_ts=t+10,count_ts=t+10),t+10)
         assert not r['active'] and r['last_near_km'] is None,(bad,r)
         assert r['source_status'] in ({'no_event'} if bad=='unknown' else {'unavailable'} if bad=='unavailable' else {'invalid_distance'}),(bad,r['source_status'])
+
+async def test_v370_reset_menu_labels_and_restore_preserves_identity(hass):
+    import json,pathlib
+    base=pathlib.Path(__file__).parents[2]/'custom_components'/'weather_station_premium'
+    for fn in ['strings.json','translations/de.json','translations/en.json']:
+        init=json.loads((base/fn).read_text())['options']['step']['init']
+        assert init['menu_options']['wizard']=='Einrichtung erneut durchlaufen'
+        assert init['menu_options']['reinitialize']=='Sensorzuordnung zurücksetzen …'
+        assert init['menu_options']['restore']=='Letzte Zuordnung wiederherstellen …'
+        assert 'automatisch gesichert' in init['description'] and 'Entitäts-IDs' in init['description']
+    entry=await create(hass,{'show_sidebar_panel':False,'card_config':{'title':'Keep me'}})
+    reg=er.async_get(hass);reg.async_get_or_create('sensor','synthetic','manual',suggested_object_id='manual_temperature',original_name='Temperature')
+    hass.states.async_set('sensor.manual_temperature','12',{'unit_of_measurement':'°C','device_class':'temperature'})
+    owned=lambda:sorted((x.unique_id,x.entity_id) for x in reg.entities.values() if x.config_entry_id==entry.entry_id)
+    identities=owned();assert identities
+    flow=await hass.config_entries.options.async_init(entry.entry_id)
+    assert flow['type'] is FlowResultType.MENU and flow['menu_options']==['wizard','station','sources','parameters','display','system','reinitialize','restore']
+    first=deepcopy(entry.options['configuration'])
+    r=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'sources'})
+    r=await hass.config_entries.options.async_configure(r['flow_id'],{'temperature':'sensor.manual_temperature','temperature_mode':'entity'})
+    r=await hass.config_entries.options.async_configure(r['flow_id'],{'confirm':True});await hass.async_block_till_done()
+    assert entry.options['backup']==first and entry.options['revision']==1
+    changed=deepcopy(entry.options['configuration'])
+    flow=await hass.config_entries.options.async_init(entry.entry_id)
+    r=await hass.config_entries.options.async_configure(flow['flow_id'],{'next_step_id':'restore'})
+    assert r['step_id']=='summary' and entry.options['configuration']==changed
+    r=await hass.config_entries.options.async_configure(r['flow_id'],{'confirm':True});await hass.async_block_till_done()
+    assert r['type'] is FlowResultType.CREATE_ENTRY
+    assert entry.options['configuration']['sources']['temperature']==first['sources']['temperature']
+    assert entry.options['backup']==changed and entry.options['revision']==2
+    assert entry.options['card_config']['title']=='Keep me' and owned()==identities

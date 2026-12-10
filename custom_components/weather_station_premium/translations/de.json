@@ -29,15 +29,16 @@
     "step": {
       "init": {
         "title": "Weather Station Premium konfigurieren",
+        "description": "Zurücksetzen und Wiederherstellen werden erst nach Bestätigung in der Zusammenfassung übernommen. Der vorherige Stand wird dabei automatisch gesichert; Verlauf, Entitäts-IDs und Einstellungen bleiben erhalten.",
         "menu_options": {
-          "wizard": "Einrichtungsassistent erneut starten",
+          "wizard": "Einrichtung erneut durchlaufen",
           "station": "Wetterstation wechseln",
           "sources": "Alle Sensorzuordnungen manuell bearbeiten",
           "parameters": "AIE-Parameter, Helfer und Effekte",
-          "system": "Native Systemdiagnose",
           "display": "Sidebar und Darstellungsoptionen",
-          "reinitialize": "Quellen neu initialisieren (Entwurf)",
-          "restore": "Vorherige Konfiguration wiederherstellen (Entwurf)"
+          "system": "Native Systemdiagnose",
+          "reinitialize": "Sensorzuordnung zurücksetzen …",
+          "restore": "Letzte Zuordnung wiederherstellen …"
         }
       },
       "wizard": {

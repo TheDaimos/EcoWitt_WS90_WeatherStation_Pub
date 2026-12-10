@@ -4,7 +4,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 @contextlib.contextmanager
 def runtime_server(component=None):
- html=(R/'frontend/demo.html').read_text(encoding='utf-8').replace("import './weather-station-premium.js';","import '/custom_components/weather_station_premium/www/runtime/weather-station-premium.js?v=3.7.0';").replace("from './tests/native-demo.js'","from '/frontend/tests/native-demo.js'").replace('show_diagnostics:true,','').replace('installNativeDemo(card,hass,entities,states,','card._nativeSetupSeen=true;installNativeDemo(card,hass,entities,states,')
+ html=(R/'frontend/demo.html').read_text(encoding='utf-8').replace("import './weather-station-premium.js';","import '/custom_components/weather_station_premium/www/runtime/weather-station-premium.js?v=3.7.1';").replace("from './tests/native-demo.js'","from '/frontend/tests/native-demo.js'").replace('show_diagnostics:true,','').replace('installNativeDemo(card,hass,entities,states,','card._nativeSetupSeen=true;installNativeDemo(card,hass,entities,states,')
  class Handler(http.server.SimpleHTTPRequestHandler):
   def log_message(self,*args):pass
   def do_GET(self):
@@ -19,7 +19,7 @@ def runtime_server(component=None):
  try:yield f'http://127.0.0.1:{server.server_port}/fixture'
  finally:server.shutdown()
 def open_fixture(browser,url,width=390):
- page=browser.new_page(viewport={'width':width,'height':844},has_touch=True,reduced_motion='reduce');page.set_default_timeout(30000);page.goto(url,wait_until='domcontentloaded',timeout=60000);page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.0 DEV'",timeout=60000);page.wait_for_load_state('load',timeout=60000);return page,page.locator('weather-station-premium').first
+ page=browser.new_page(viewport={'width':width,'height':844},has_touch=True,reduced_motion='reduce');page.set_default_timeout(30000);page.goto(url,wait_until='domcontentloaded',timeout=60000);page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.1 DEV'",timeout=60000);page.wait_for_load_state('load',timeout=60000);return page,page.locator('weather-station-premium').first
 
 def check_dashboard_tips(page,frame,width,shot=None):
  """Real rendered guide and user taps. Spy on clipboard, not an actual OS clipboard write."""
@@ -61,7 +61,7 @@ def check_dashboard_tips(page,frame,width,shot=None):
     print('COPY FAILURE',width,k,flush=True)
     print('IFRAME TRACE',button.evaluate("""b=>{const d=b.ownerDocument,w=d.defaultView,r=b.getBoundingClientRect();return {events:w.__wspEvents,rect:r.toJSON(),hit:d.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML?.slice(0,500),viewport:[w.innerWidth,w.innerHeight],scroll:[w.scrollX,w.scrollY],active:d.activeElement?.outerHTML?.slice(0,200),ready:d.readyState,status:d.querySelector('#wsp-copy-status-'+b.dataset.wspCopy)?.textContent}}"""),flush=True)
     print('HOST TRACE',page.evaluate("""()=>{const f=demoCard.shadowRoot.querySelector('[data-wsp-project-hub]');return {frame:f.getBoundingClientRect().toJSON(),dialog:demoCard.shadowRoot.querySelector('.menu').getBoundingClientRect().toJSON(),clipboard:window.__wspClip,viewport:[innerWidth,innerHeight],frameDoc:f.contentDocument?.readyState}}"""),flush=True)
-    page.screenshot(path=str(R/'deliveries/V3.7.0/qa/clipboard-failure.png'))
+    page.screenshot(path=str(R/'deliveries/V3.7.1/qa/clipboard-failure.png'))
     raise
    assert page.evaluate('window.__wspClip')==[vals[j] for j in ids[:i+1]]
   # Force the unavailable/denied API path. Verify the actual fallback text

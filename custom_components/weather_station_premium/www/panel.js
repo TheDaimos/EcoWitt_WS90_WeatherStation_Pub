@@ -1,7 +1,7 @@
-/* V3.7.0 DEV: native host of the shared frontend; report the actually loaded class. */
-const EXPECTED_FRONTEND='3.7.0';
+/* V3.7.1 DEV: native host of the shared frontend; report the actually loaded class. */
+const EXPECTED_FRONTEND='3.7.1';
 const TAG='weather-station-premium',PANEL='weather-station-premium-panel';
-const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.7.0',import.meta.url).href;
+const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.7.1',import.meta.url).href;
 let loaded;
 function ensureCard(){return loaded??=(customElements.get(TAG)?Promise.resolve():import(RESOURCE)).then(()=>customElements.whenDefined(TAG));}
 class WeatherStationPremiumPanel extends HTMLElement{

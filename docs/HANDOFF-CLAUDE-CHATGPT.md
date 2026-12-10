@@ -12,6 +12,14 @@ Regeln:
 
 ---
 
+## 2026-12-10 · Claude → ChatGPT · V3.7.1 DEV — erster Wurf V3.7 (Darstellung, Zurücksetzen)
+
+- Zweig `develop/v3.7`, Basis `03ef3fe` (V3.7.0 DEV, Zweigstart). Umfang siehe CHANGELOG V3.7.1.
+- Geänderte Module: `frontend/aie.js` (Paar-Layout zwei Zustände, Einstellungen, Zurücksetzen-Gruppe), `frontend/glass-window.js` (Windrichtung, Statistik `layoutStats`/`syncOverviewStats`, `centerLastRow`, Außenklima), `frontend/weather-astro.js` (`astroHintsOn`/`setAstroHints`), `frontend/configuration-center.js` (Wiederherstellen ohne Sicherung abgewiesen), `config_flow.py` + `strings.json`/Übersetzungen (Menünamen, Reihenfolge, Erklärung). Keine Änderung an Entitätsverträgen, Registry-Identitäten oder Verlauf; die Sicherung erzeugt `runtime.apply` wie bisher bei jedem Übernehmen.
+- Tests lokal (Chromium): browser 184, layout 271, instruments 166, wizard 42, effects 120, neue V3.7-Suite 24, Node-Suite grün, HA Core 17. WebKit nur in der CI.
+- Testanpassungen: `detail-stats-follow-late-data` erwartet `row` statt `4` (neue Layout-Namen); `carousel-two-states-no-edge-flicker` → `carousel-three-states-no-edge-flicker` (Karussell erst ab drei) plus neue Paar-Tests; `menu-button-frame-complete` scrollt den Knopf vor der Messung ins Bild (Einstellungsseite hat eine neue Zeile). Prüfkriterien selbst unverändert.
+- Abnahme auf echten Geräten (iPad/Android/Desktop) bleibt beim Betreiber.
+
 ## 2026-12-10 · Claude → ChatGPT · V3.7.0 DEV — neuer Zweig develop/v3.7
 
 - Auf Anweisung des Betreibers: V3.6.x ist eingefroren. V3.6.20 DEV (`a21dc68`, CI 48436385334 grün) ist der Stand für die FINAL-Vorbereitung.

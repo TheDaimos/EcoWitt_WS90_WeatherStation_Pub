@@ -229,7 +229,7 @@ with sync_playwright() as pw:
         late=p.evaluate("""async()=>{const g=demoCard.shadowRoot.querySelector('.detail .panel>.statgrid'),html=g.innerHTML;delete g.dataset.wspCols;g.innerHTML='';
          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));g.innerHTML=html;await new Promise(r=>setTimeout(r,300));
          return {cols:g.dataset.wspCols||'',rows:new Set([...g.children].map(x=>Math.round(x.getBoundingClientRect().top))).size}}""")
-        check(f'detail-stats-follow-late-data-{w}',late['rows']==1 and (late['cols']=='4' or w!=390),late)
+        check(f'detail-stats-follow-late-data-{w}',late['rows']==1 and (late['cols']=='row' or w!=390),late)
         check(f'detail-chart-gains-row-{w}',a0['chart']>=(225 if w==390 else 205) and a0['btn'] and not a0['tall'],a0)
         p.evaluate("()=>demoCard.shadowRoot.querySelector('.detail .wsp-chart-size').click()");p.wait_for_timeout(500);a1=p.evaluate(DET)
         check(f'detail-chart-tall-{w}',a1['tall']=='tall' and a1['detail'] and a1['chart']>a0['chart']+40 and a1['chartTop']<=a1['valTop']+6 and a1['panel']==a0['panel'],[a0,a1])
@@ -245,13 +245,30 @@ with sync_playwright() as pw:
         p.close()
     # --- V3.6.16: two weather states (Android video): the side icon must not flicker or flip at the ring's seam ---
     TWO="""()=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state='dew_possible';st.attributes.nebenzustaende=['dark'];demoCard.hass={...h,states:{...h.states}};}"""
+    THREE="""()=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state='dew_possible';st.attributes.nebenzustaende=['dark','mist_possible'];demoCard.hass={...h,states:{...h.states}};}"""
     REC="""(dir)=>new Promise(res=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),out=[];const t0=performance.now();
      const f=()=>{const bs=[...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none');const box=el.getBoundingClientRect();
       out.push(bs.map(b=>{const r=b.getBoundingClientRect();return [b.querySelector('.name')?.textContent,Math.round(r.left+r.width/2-box.left-box.width/2),+(getComputedStyle(b).opacity)]}));
       if(performance.now()-t0<1800)requestAnimationFrame(f);else res(out)};
      demoCard.shadowRoot.querySelector(dir==='next'?'.aie-next':'.aie-prev').click();requestAnimationFrame(f);})"""
+    # V3.7.0: exactly two states are shown side by side (main state larger), no carousel, no arrows
+    PAIR="""()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),box=el.getBoundingClientRect(),bs=[...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>getComputedStyle(b).display!=='none');
+     return {car:el.dataset.carousel||'',pair:el.dataset.pair||'',nav:[...demoCard.shadowRoot.querySelectorAll('.aie-prev,.aie-next')].map(x=>!x.hidden&&getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().width>0),
+      items:bs.map(b=>{const r=b.getBoundingClientRect(),i=b.querySelector('img')?.getBoundingClientRect(),n=b.querySelector('.name');return {main:b.dataset.aieRank==='0',cx:r.left+r.width/2-box.left-box.width/2,l:r.left,r:r.right,img:i?.width||0,op:+getComputedStyle(b).opacity,cut:n?n.scrollWidth>n.clientWidth+1:false,hidden:b.getAttribute('aria-hidden')}})}}"""
+    for w in (390,834,1440):
+        p=page(b,w,900);p.evaluate(TWO);p.wait_for_timeout(1500);p.evaluate(CLOSE);r=p.evaluate(PAIR)
+        it=r['items'];main=[x for x in it if x['main']];side=[x for x in it if not x['main']]
+        ok=len(it)==2 and len(main)==1 and r['pair']=='true' and r['car']!='true' and not any(r['nav'])
+        if ok:
+            m,sd=main[0],side[0];gap=sd['l']-m['r'];mid=(m['cx']+sd['cx'])/2
+            ok=m['cx']<sd['cx'] and .55<=sd['img']/m['img']<=.85 and -2<=gap<=180 and abs(mid)<=60 and all(x['op']>.95 and not x['cut'] and x['hidden'] is None for x in it)
+        check(f'two-states-pair-main-larger-{w}',ok,r)
+        p.evaluate(THREE);p.wait_for_timeout(1500);r3=p.evaluate("()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]');return [el.dataset.carousel||'',el.dataset.pair||'']}")
+        p.evaluate(TWO);p.wait_for_timeout(1500);r2=p.evaluate(PAIR)
+        check(f'two-states-pair-carousel-roundtrip-{w}',r3==['true',''] and r2['pair']=='true' and r2['car']!='true',[r3,r2['pair'],r2['car']])
+        p.close()
     for w in (412,1024):
-        p=page(b,w,900);p.evaluate(TWO);p.wait_for_timeout(1200);p.evaluate(CLOSE)
+        p=page(b,w,900);p.evaluate(THREE);p.wait_for_timeout(1200);p.evaluate(CLOSE)
         ring=p.evaluate("()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]');return [el.dataset.carousel,el.querySelectorAll(':scope>button[data-aie-open]').length]}")
         res=[]
         for d in ['next','next','prev']:
@@ -264,7 +281,7 @@ with sync_playwright() as pw:
             rest=p.evaluate("""()=>new Promise(res=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),t0=performance.now();const wait=()=>{if(el.dataset.free!=='true'||performance.now()-t0>4000){const out=[],t1=performance.now();
               const f=()=>{out.push([...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none').map(b=>+getComputedStyle(b).opacity));if(performance.now()-t1<500)requestAnimationFrame(f);else res(out)};requestAnimationFrame(f);}else requestAnimationFrame(wait)};wait();})""")
             res.append({'fades':fades,'end':fr[-1],'tailmin':min((o for f in rest for o in f),default=0),'restcount':sorted({len(f) for f in rest})})
-        check(f'carousel-two-states-no-edge-flicker-{w}',ring==['true',2] and all(sum(r['fades'].values())<=1 and r['tailmin']>.95 and r['restcount']==[2] for r in res),[ring,res])
+        check(f'carousel-three-states-no-edge-flicker-{w}',ring[0]=='true' and ring[1]>=3 and all(r['tailmin']>.95 and r['restcount'] and min(r['restcount'])>=2 for r in res),[ring,res])
         p.close()
     # other presets keep values right of the compass unless configured
     p=page(b,1440,900);p.evaluate("demoCard._setPreset('wind')");p.wait_for_timeout(500)

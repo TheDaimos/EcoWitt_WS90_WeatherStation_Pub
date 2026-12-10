@@ -1,3 +1,14 @@
+# V3.7.1 DEV · Darstellung und Zurücksetzen (erster Wurf V3.7)
+
+- **Wetterzustände:** Bei genau zwei Zuständen stehen beide nebeneinander, der Hauptzustand deutlich größer. Das Karussell beginnt erst ab drei Zuständen; keine Pfeile bei zwei.
+- **Windrichtung (NNO, WSW …):** dieselbe gealterte Gold-Serifenschrift wie „Windstill“/„Leiser Zug“, Großbuchstaben bleiben.
+- **Statistikblöcke (Übersicht und Detail, alle Ansichten):** zentriert. Minimum/Maximum/Ø Tag/Ø Nacht stehen in einer Zeile, wenn sie passen, sonst zentriert 2 × 2; das Verhalten ergibt sich je Breite (Handy, iPad, Desktop). Die gesparte Höhe bekommt der Verlauf.
+- **Außenklima (Klima-Ansicht):** Taupunkt, Luftfeuchte und Taupunktabstand größer und näher an der Skala; im Digital-Modus zentrierte Spalten mit Beschriftung darüber.
+- **Kleine Kacheln:** Eine allein stehende letzte Kachel (bzw. eine unvollständige letzte Reihe) wird zentriert; Wert und Einheit brechen nicht mehr um.
+- **Einstellungen:** „Astronomische Hinweise“ An/Aus neben „Gläserne Instrumente“ (Desktop/iPad zwei Spalten, Handy untereinander), Erklärungen zentriert darunter; auch der Erklärtext der „Wetter-Icon-Größe“ steht jetzt unter den Knöpfen. Der Schalter nutzt dieselbe Einstellung wie „Himmelsereignisse live“.
+- **Zurücksetzen aufgeräumt:** In den HA-Integrationsoptionen heißen die Punkte jetzt „Einrichtung erneut durchlaufen“, „Sensorzuordnung zurücksetzen …“ und „Letzte Zuordnung wiederherstellen …“ (am Ende des Menüs, mit Erklärung). Dieselben Funktionen stehen im Zahnrad unter „Sicherung & Verwaltung → Zurücksetzen“. Beides erzeugt zuerst einen prüfbaren Entwurf; erst die Bestätigung übernimmt ihn, und der vorherige Stand wird dabei automatisch gesichert. Verlauf, Entitäts-IDs und Einstellungen bleiben erhalten. „Wiederherstellen“ ist gesperrt, solange keine Sicherung existiert.
+- Tests: neue Suite `tools/test-v370-layout.py` (24 Prüfungen), neuer HA-Test für Menü, Sicherung und Identitätserhalt; der Karussell-Kantentest läuft jetzt mit drei Zuständen, für zwei Zustände prüft ein neuer Test das Nebeneinander.
+
 # V3.7.0 DEV · Neuer Entwicklungszweig develop/v3.7
 
 - Start der Version 3.7 auf dem eigenen Zweig `develop/v3.7`, abgezweigt von V3.6.20 DEV (`a21dc68`). Der Zweig `develop/v3.6` bleibt unverändert.
