@@ -1,3 +1,14 @@
+# V3.7.3 DEV · Effekt-Vorschau neu geordnet
+
+- **Vorschaubild steht fest:** Auf Desktop und iPad quer bleibt das Vorschaubild links stehen, auf Handy und iPad hoch oben. Nur die Bedienung scrollt, jede Auswahl ist sofort im Bild zu sehen.
+- **Kategorien mit Chevron:** Wetter · Himmel · Gimmicks · Silvester · Darstellung, jeweils mit dem silbernen Premium-Chevron ein- und ausklappbar. Untergruppen (Feinregler, Sternschnuppen, Finsternisse, Kometen, Himmelslichter, Mond/Planeten/Satelliten, Diagnose) klappen genauso. Beim ersten Öffnen ist nur „Wetter“ offen; danach merkt sich die Vorschau die offenen Bereiche.
+- **Neue Kategorie „Silvester“:** das Feuerwerk als simulierte Vorschau im feststehenden Vorschaubild – acht Programme (Grand Show bis Mega-Bombardement), „Finale ▸“, „Ab 23:59“ (Silvester-Dramaturgie bis Mitternacht), Einzeleffekte zum Zünden und „Stopp“. Die Engine (`fireworks/`) lädt erst beim ersten Klick, zeichnet transparent unter der Beschriftung und fängt keine Klicks ab. Kein Live-Kalender (folgt nach gesonderter Freigabe).
+- **Erklärtexte hinter dem Info-i:** Hinweise zur Vorschau, zur Überdeckung und zu den Himmelsereignissen liegen hinter einem kleinen goldenen Info-i (gleiche Grafik, kleiner).
+- Inhalte und Funktionen unverändert: alle Knöpfe, Regler, Live-Schalter und Einstellungen sind dieselben, nur neu angeordnet. Die Kartendatei bleibt bis auf Versionsmarker unverändert.
+- CI: Der Wort-Test rechnet fest in der Zeitzone seines Referenzorts (Europe/Berlin); bisher scheiterte er auf dem UTC-Runner (CI 48559703680).
+- Test-Korrektur (freigegeben): „Mond unter dem Horizont“ prüft direkt nach dem Setzen auf −20°; bisher entschied die echte Mondposition zum Testzeitpunkt über das Ergebnis.
+- Tests: Effekt-Suite um Kategorien, feststehendes Bild, gemerkte Bereiche und das Feuerwerk erweitert (bestehende Prüfungen unverändert); Gate erlaubt genau die elf neuen `fireworks/`-Module.
+
 # V3.7.2 DEV · Sprachsystem: menschliche Wetterbegriffe, Leitspruch und Lichtphase
 
 - **Wetterbegriffe folgen der Messung:** Statt immer „… möglich“ richtet sich das Wort nach der Eindeutigkeit der Werte („Tau möglich“ → „Taubildung“ → „Taunass“; „Nebel möglich“ → „Nebelwand“). Gemessenes (Regen, Wind, Temperatur, Blitz) sagt nie „möglich“. Je Stufe gibt es mehrere Begriffe; gewürfelt wird einmal pro Tag, alle Ansichten und Geräte zeigen dasselbe Wort.

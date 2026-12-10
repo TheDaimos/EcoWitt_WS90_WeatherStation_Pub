@@ -1,5 +1,7 @@
 // V3.7.2 DEV (Claude): human weather words – logic regression without a browser.
 import {phaseKey,holiday,occasion,stateWord,occasionWord,mottoWord,WORD_STATES} from '../frontend/weather-words.js';
+// the reference site is Hamburg: wall-clock times below are local times there, independent of the runner's zone (CI = UTC)
+process.env.TZ='Europe/Berlin';
 let n=0,bad=[];const check=(name,ok,info)=>{n++;if(!ok){bad.push(name);console.log('FAIL',name,JSON.stringify(info));}};
 // a card with a fixed site (Hamburg area, public city coordinates) and a given AIE state
 const card=(main,others=[],mw={},extra={})=>({_hass:{config:{latitude:53.55,longitude:10.0},states:{'sensor.wetterstation_wetterzustand':{state:main,attributes:{nebenzustaende:others,messwerte:mw,...extra}}}}});

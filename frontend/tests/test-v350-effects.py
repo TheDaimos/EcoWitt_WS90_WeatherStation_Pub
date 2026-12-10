@@ -39,11 +39,11 @@ try:
     if welcome.count() and welcome.is_visible():welcome.locator('[data-close-menu]').first.click();welcome.wait_for(state='hidden')
     page.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')")
     # Season rules (local calendar).
-    s=page.evaluate("""(async()=>{const m=await import('/weather-effects-extras.js?v=3.7.2');const a=m.adventStart(2026),b=m.adventStart(2027);
+    s=page.evaluate("""(async()=>{const m=await import('/weather-effects-extras.js?v=3.7.3');const a=m.adventStart(2026),b=m.adventStart(2027);
       return {a:[a.getMonth(),a.getDate()],b:[b.getMonth(),b.getDate()],eve:m.seasonOf(new Date(2026,11,24,22).getTime()),jan:m.seasonOf(new Date(2027,0,6,22).getTime()),late:m.seasonOf(new Date(2027,0,7,22).getTime()),jul:m.seasonOf(new Date(2026,6,1).getTime())}})()""")
     check('season_advent_start',s['a']==[10,29] and s['b']==[10,28],s)
     check('season_sleigh_window',s['eve']['sleigh'] and s['eve']['eve'] and s['eve']['advent'] and s['jan']['sleigh'] and not s['late']['sleigh'] and not s['jul']['sleigh'] and not s['jul']['advent'],s)
-    off=page.evaluate("""(async()=>{const m=await import('/weather-effects.js?v=3.7.2');const c=document.createElement('canvas');document.body.append(c);const g=new m.WeatherGlass(c,{extended_effects:false,seasonal:false});const r={enabled:g.extras.enabled,seasonal:g.extras.seasonal,lights:g.extras.lights};g.destroy();c.remove();return r})()""")
+    off=page.evaluate("""(async()=>{const m=await import('/weather-effects.js?v=3.7.3');const c=document.createElement('canvas');document.body.append(c);const g=new m.WeatherGlass(c,{extended_effects:false,seasonal:false});const r={enabled:g.extras.enabled,seasonal:g.extras.seasonal,lights:g.extras.lights};g.destroy();c.remove();return r})()""")
     check('config_switches',off=={'enabled':False,'seasonal':False,'lights':False},off)
     # Classic stays untouched by the extensions.
     page.evaluate("demoCard._setWeatherEngine('classic',false)")
@@ -130,8 +130,10 @@ try:
     check('moon_visible_in_free_sky',mo['vis']>.9 and mo['y']+mo['R']<=mo['top'],mo)
     check('corona_on_fogged_glass',mo['corona'] and mo['before']>.3,mo)
     check('wipe_clears_corona_area',mo['after']<mo['before']*.5,mo)
-    page.evaluate("(()=>{const g=demoCard._glass;g.extras.reset();g.update({moonAltitude:-20});g.pause(false);demoCard._updateEffects()})()")
-    check('moon_hidden_below_horizon',page.evaluate("demoCard._glass.extras.E.moonVis===0"))
+    # V3.7.3 (operator-approved): read the state right after the moon is set below the horizon; returning to the live demo
+    # environment afterwards must not decide the check (the real moon may stand above the horizon at test time).
+    hid=page.evaluate("(()=>{const g=demoCard._glass;g.extras.reset();g.update({moonAltitude:-20});const v=g.extras.E.moonVis;g.pause(false);demoCard._updateEffects();return v})()")
+    check('moon_hidden_below_horizon',hid==0,hid)
     # Glass window of the lunar phases (chevron): material, rim ring, glints, layout untouched.
     tg=card.locator('[data-lunar-toggle]').first;tg.scroll_into_view_if_needed();tg.click();page.wait_for_timeout(400)
     gw=page.evaluate("""(()=>{const m=demoCard.shadowRoot.querySelector('.lunar-dock>.moon-cycle'),cs=getComputedStyle(m),b=getComputedStyle(m,'::before'),a=getComputedStyle(m,'::after'),cur=m.querySelector('.moon-cycle-item.is-current');
@@ -145,7 +147,7 @@ try:
     # Headless WebKit on Linux paints canvases in software (no GPU); its bound only catches runaway costs.
     results['livingplus_winter_ms_per_frame']=round(cost,2);check('frame_cost_bound',cost<(60 if args.browser=='chromium' else 250),cost)
     # Astronomy engine: catalog, calendar maths and the live gate (preview kept separate).
-    am=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.2'),A=await import('./weather-astro.js?v=3.7.2'),D=(y,m,d,h=0)=>Date.UTC(y,m-1,d,h);
+    am=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.3'),A=await import('./weather-astro.js?v=3.7.3'),D=(y,m,d,h=0)=>Date.UTC(y,m-1,d,h);
       const per=C.METEOR_SHOWERS.find(s=>s.iau==='PER'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA'),st=A.skyStatus(D(2026,12,14,1),52.5,13.4),km=[A.moonDistanceKm(D(2026,12,24)),A.moonDistanceKm(D(2027,1,7))];
       const ids=C.SKY_PREVIEW_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
       return {met:C.METEOR_SHOWERS.length,lun:C.LUNAR_ECLIPSES.length,sol:C.SOLAR_ECLIPSES.length,noContacts:C.LUNAR_ECLIPSES.every(e=>!e.contacts),
@@ -155,7 +157,7 @@ try:
     check('astro_shower_profile',am['perPeak']>.9 and am['perOff']==0 and am['quaPeak']>.9 and am['quaWrap']>0,am)
     check('astro_sky_status',am['gem']=='active_possible' and am['below'] and am['nextLunar'],am)
     check('astro_moon_distance',all(356000<k<407500 for k in am['km']) and am['km'][0]!=am['km'][1],am['km'])
-    acc=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.2'),A=await import('./weather-astro.js?v=3.7.2'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA');
+    acc=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.3'),A=await import('./weather-astro.js?v=3.7.3'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA');
       const leap=A.skyStatus(new Date(2028,1,29,23).getTime(),52.5,13.4),dst=[A.skyStatus(new Date(2027,2,28,1,30).getTime(),52.5,13.4),A.skyStatus(new Date(2027,2,28,3,30).getTime(),52.5,13.4)],
         q=[A.showerProfile(qua,new Date(2027,11,31,23).getTime()),A.showerProfile(qua,new Date(2028,0,1,1).getTime())],tt=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>/TT|TD/.test(JSON.stringify(e))),
         win=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>{const d=JSON.stringify(e).match(/20(2[7-9]|3[0-6])-\\d\\d-\\d\\d/);return !!d});
@@ -183,6 +185,25 @@ try:
     # Preview: every new scene, the sleigh button and distant lights; live choice untouched.
     card.locator('[data-diag-gear]').first.click() if card.locator('[data-diag-gear]').first.is_visible() else (card.locator('[data-system-toggle]').first.click(),card.locator('[data-diag-gear]').first.click())
     card.locator('[data-aie-tab=preview]').first.click();page.wait_for_function('demoCard._effectsPreview')
+    # V3.7.3 DEV: fixed preview + collapsible categories. First visit: only 'Wetter' is open; the stage stays in view while the
+    # controls scroll; the user opens the categories by their chevron headers (all checks below stay unchanged).
+    acc=page.evaluate("[...demoCard.shadowRoot.querySelectorAll('[data-wgp-acc-toggle]')].map(b=>[b.dataset.wgpAccToggle,b.getAttribute('aria-expanded')])")
+    check('preview_sections_default',dict(acc).get('wetter')=='true' and all(v=='false' for k,v in acc if k!='wetter') and {'wetter','himmel','gimmicks','darstellung'}<=set(dict(acc)),acc)
+    for _ in range(3):
+        for i in range(card.locator('[data-wgp-acc-toggle][aria-expanded=false]').count()):
+            t=card.locator('[data-wgp-acc-toggle][aria-expanded=false]').first
+            if t.is_visible():t.click()
+    check('preview_sections_all_open',card.locator('[data-wgp-acc-toggle][aria-expanded=false]').count()==0)
+    pin=page.evaluate("(()=>{const sr=demoCard.shadowRoot,mb=sr.querySelector('.menubox');mb.scrollTop=mb.scrollHeight;const st=sr.querySelector('.wgp-stage').getBoundingClientRect(),b=mb.getBoundingClientRect();const r={top:st.top-b.top,bottom:b.bottom-st.bottom,scrolled:mb.scrollTop>200};mb.scrollTop=0;return r})()")
+    check('preview_stage_stays_in_view',pin['scrolled'] and pin['top']>=0 and pin['bottom']>=0,pin)
+    # V3.7.3 DEV: Silvester category – the fireworks engine loads on first use, draws in the fixed stage below the labels,
+    # never takes clicks, and is released with the preview
+    card.locator('[data-wgp-fw=grand]').first.click()
+    page.wait_for_function("!!demoCard.shadowRoot.querySelector('.wgp-stage .wgp-fw-canvas')",timeout=20000)
+    fwc=page.evaluate("(()=>{const st=demoCard.shadowRoot.querySelector('.wgp-stage'),c=st.querySelector('.wgp-fw-canvas');return {pe:getComputedStyle(c).pointerEvents,below:c.nextElementSibling===st.querySelector('.wgp-ui'),on:!!demoCard.shadowRoot.querySelector('[data-wgp-fw=grand].on')}})()")
+    check('preview_fireworks_mounted',fwc['pe']=='none' and fwc['below'] and fwc['on'],fwc)
+    card.locator('[data-wgp-fw-cmd=stop]').first.click()
+    check('preview_sections_remembered',page.evaluate("(()=>{const v=JSON.parse(localStorage.getItem('wsp.preview.sections')||'{}');return v.himmel===true&&v.darstellung===true})()"))
     expect={'Glatteis':['Glatteis'],'Eiszapfen':['Eiszapfen'],'Neuschnee':['Schneedecke','Schnee'],'Nassschnee':['Nassschnee'],'Tauwetter':['Schneemann','Eiszapfen'],'Bodenfrost':['Bodenfrost'],'Hagelschauer':['Hagel'],'Graupel':['Graupel'],'Nachtglanz':['Nacht'],'Mondkorona':['Korona'],'Halo & Nebensonnen':['Halo'],'Diamantstaub':['Diamantstaub'],'Sonnenstrahlen':['Strahlen'],'Hitzeflimmern':['Flimmern'],'Adventsnacht':['Schneemann','Schlitten']}
     page.locator('weather-station-premium [data-wgp-tier=livingplus]').click()
     for name,tags in expect.items():
