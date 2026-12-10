@@ -2,7 +2,7 @@
 import hashlib,json,subprocess,zipfile,shutil
 from pathlib import Path
 from delivery_support import canonical_bytes
-R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.1';Q=O/'qa';P='custom_components/weather_station_premium/'
+R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.2';Q=O/'qa';P='custom_components/weather_station_premium/'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def rec(b):return {'sha256':sha(b),'bytes':len(b)}
 def archive(path,entries):
@@ -20,17 +20,17 @@ paths=subprocess.check_output(['git','ls-tree','-r','--name-only',commit,P],cwd=
 entries={p:canonical_bytes(R/p) for p in paths}
 managed={p:rec(b) for p,b in entries.items()}
 remote=json.loads((Q/'dra-remote.json').read_text());assert remote['source_commit']==commit and remote['payload']==managed
-source={'source_commit':commit,'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'develop/v3.7','version':'3.7.1 DEV','requires_pkg':False,'personal_configuration_included':False,'real_device_acceptance':'open','dra_mode':'repository_contents'}
-report='V3.7.1 DEV – ausgeführte QA ('+('vollständig' if mode=='full' else 'Schnellbereitstellung: Gate, Node, DRA und nur betroffene Chromium-Suiten')+')\n\nCommit: '+commit+'\n\n'+'\n'.join('- PASS '+r['test'] for r in result['tests'])+'\n\nReal HA device/VM109, iPad and phone acceptance remain open. No live installation or FINAL release.\n'
+source={'source_commit':commit,'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'develop/v3.7','version':'3.7.2 DEV','requires_pkg':False,'personal_configuration_included':False,'real_device_acceptance':'open','dra_mode':'repository_contents'}
+report='V3.7.2 DEV – ausgeführte QA ('+('vollständig' if mode=='full' else 'Schnellbereitstellung: Gate, Node, DRA und nur betroffene Chromium-Suiten')+')\n\nCommit: '+commit+'\n\n'+'\n'.join('- PASS '+r['test'] for r in result['tests'])+'\n\nReal HA device/VM109, iPad and phone acceptance remain open. No live installation or FINAL release.\n'
 (O/'TESTS.md').write_text(report)
 entries.update({'beispiel.yaml':canonical_bytes(R/'frontend/beispiel.yaml'),'deploy-relay.json':canonical_bytes(R/'deploy-relay.json'),'deploy-relay-channel.json':canonical_bytes(R/'deploy-relay-channel.json'),'INSTALLATION.md':canonical_bytes(R/'docs/V3.5.0-INSTALLATION.md'),'SOURCE.json':(json.dumps(source,indent=2)+'\n').encode(),'VALIDATION.json':(json.dumps(result,indent=2)+'\n').encode(),'TESTS.md':report.encode()})
 for name in ['LICENSE','LICENSE.md','AUTHORS.md','COPYRIGHT.md','BRANDING.md','THIRD_PARTY_NOTICES.md']:
     entries[name]=canonical_bytes(R/name);assert entries[name]==entries[P+name]
 entries['SHA256SUMS.json']=(json.dumps({p:rec(b) for p,b in entries.items()},indent=2)+'\n').encode()
-archive(O/'Weather-Station-Premium-V3.7.1-DEV.zip',entries)
-shutil.copyfile(R/'frontend/demo-standalone.html',O/'Weather-Station-Premium-V3.7.1-DEV-Demo.html')
+archive(O/'Weather-Station-Premium-V3.7.2-DEV.zip',entries)
+shutil.copyfile(R/'frontend/demo-standalone.html',O/'Weather-Station-Premium-V3.7.2-DEV-Demo.html')
 pictures={p.relative_to(Q).as_posix():p.read_bytes() for p in Q.rglob('*.png')};assert pictures or mode!='full'
-if pictures:archive(O/'Weather-Station-Premium-V3.7.1-Previews.zip',pictures)
+if pictures:archive(O/'Weather-Station-Premium-V3.7.2-Previews.zip',pictures)
 shutil.copyfile(R/'docs/V3.5.0-INSTALLATION.md',O/'INSTALLATION.md')
 shutil.copyfile(R/'frontend/beispiel.yaml',O/'BEISPIEL.yaml')
 artifacts={p.name:rec(p.read_bytes()) for p in O.iterdir() if p.is_file()}

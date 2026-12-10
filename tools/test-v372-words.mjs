@@ -1,5 +1,5 @@
 // V3.7.2 DEV (Claude): human weather words – logic regression without a browser.
-import {phaseKey,holiday,occasion,stateWord,occasionWord,WORD_STATES} from '../frontend/weather-words.js';
+import {phaseKey,holiday,occasion,stateWord,occasionWord,mottoWord,WORD_STATES} from '../frontend/weather-words.js';
 let n=0,bad=[];const check=(name,ok,info)=>{n++;if(!ok){bad.push(name);console.log('FAIL',name,JSON.stringify(info));}};
 // a card with a fixed site (Hamburg area, public city coordinates) and a given AIE state
 const card=(main,others=[],mw={},extra={})=>({_hass:{config:{latitude:53.55,longitude:10.0},states:{'sensor.wetterstation_wetterzustand':{state:main,attributes:{nebenzustaende:others,messwerte:mw,...extra}}}}});
@@ -33,7 +33,7 @@ check('dew-stages',['Tau möglich','Feuchte Luft'].includes(W('dew_possible',{hu
 check('rain-never-moeglich',['light_rain','moderate_rain','heavy_rain','precip_recent','drizzle_possible'].every(k=>!/möglich/.test(W(k,{rain_rate:5}).text)),null);
 check('storm-warn',W('storm',{wind10:80}).warn===true&&W('storm',{wind10:120}).short==='Orkan',null);
 check('ice-warn-all-stages',[{temperature:1.5},{temperature:-.5},{temperature:-2,rain15:.2}].every(mw=>W('ice',mw).warn),null);
-check('uv-stages',W('uv_high',{uv:4}).short==='Sonnenschutz'&&W('uv_high',{uv:9}).warn&&W('uv_high',{uv:12}).short==='UV extrem',null);
+check('uv-stages',W('uv_high',{uv:4}).short==='UV mittel'&&W('uv_high',{uv:9}).warn&&W('uv_high',{uv:12}).short==='UV extrem',null);
 check('thunder-distance',W('thunderstorm',{},[],{blitzaktivitaet:{last_near_km:25}}).short==='Fernes Gewitter'&&W('thunderstorm',{},[],{blitzaktivitaet:{last_near_km:5}}).warn,null);
 check('raureif',W('hoarfrost_possible',{temperature:-3,humidity:96},['fog_possible']).text==='Raureif',null);
 check('system-states',W('unavailable',{}).text==='Wetterstation offline'&&W('disabled',{}).text==='Wettererkennung pausiert',null);
@@ -44,4 +44,9 @@ const a1=W('moderate_rain',{rain_rate:5}).text,a2=W('moderate_rain',{rain_rate:5
 check('no-occasion-with-warning',occasionWord(card('dew_possible',['storm'],{wind10:80}),'dew_possible',at(2026,12,24,18))===null,null);
 check('occasion-on-harmless',occasionWord(card('cold',[],{temperature:3}),'cold',at(2026,12,24,18))?.occasion==='xmas',null);
 
+// motto line: warning first, then occasion, then a saying of the main state; icons keep plain terms
+{const c=card('dew_possible',['storm'],{wind10:80});const m=mottoWord(c,['storm','dew_possible'],at(2026,12,24,18));check('motto-warning-first',m&&m.warn&&/Sturm/.test(m.text),m);}
+{const m=mottoWord(card('cold',[],{temperature:3}),['cold'],at(2026,12,24,18));check('motto-occasion',m&&m.occasion==='xmas'&&!m.warn,m);}
+{const m=mottoWord(card('summer_day',[],{temperature:27,dew_point:12}),['summer_day'],at(2026,7,7,11));check('motto-saying',m&&!m.warn&&m.text&&m.text!=='Sommertag',m);}
+check('icons-plain-terms',['storm','heat','summer_day','uv_high','thunderstorm','extreme_heat'].every(k=>{const t=W(k,{wind10:80,temperature:39,uv:7}).text;return !/!$/.test(t)&&!/^(Achtung|Vorsicht)/.test(t);}),null);
 const tag=bad.length?'FAIL':'PASS';console.log(tag,'V3.7.2 word checks',n,bad);process.exit(bad.length?1:0);

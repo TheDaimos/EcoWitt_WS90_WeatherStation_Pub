@@ -10,7 +10,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.7.1/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.7.2/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -25,7 +25,7 @@ def page(b,w,h=900):
     p.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')");p.wait_for_timeout(600);p.evaluate(CLOSE);return p
 def preset(p,name):p.evaluate(f"demoCard._setPreset('{name}')");p.wait_for_timeout(900);p.evaluate(CLOSE)
 VERSION="""async()=>{const v=[...document.querySelectorAll('script[type=module]')].map(s=>s.src).join(' ');return v}"""
-DIALOG="""async(tab)=>{const m=await import('./aie.js?v=3.7.1');m.aieDialog(demoCard,n=>'assets/'+n+'.webp',tab);await new Promise(r=>setTimeout(r,400));}"""
+DIALOG="""async(tab)=>{const m=await import('./aie.js?v=3.7.2');m.aieDialog(demoCard,n=>'assets/'+n+'.webp',tab);await new Promise(r=>setTimeout(r,400));}"""
 with sync_playwright() as pw:
     b=launch(getattr(pw,a.browser))
     # --- wind direction text: serif aged gold like the Beaufort label, capitals kept, glyphs not clipped -----------
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         check(f'aie-settings-pair-{vw}',s['astro'] and (two if cols==2 else stacked),s)
         check(f'aie-icon-size-explanation-below-{vw}',s['smallBelow'] and s['smallCenter']=='center',s)
         if vw==1280:
-            t=p.evaluate("""async()=>{const m=demoCard.shadowRoot.querySelector('.menu'),btn=v=>m.querySelector(`[data-aie-astro-hints="${v?'on':'off'}"]`);const a=await import('./weather-astro.js?v=3.7.1');const before=a.astroHintsOn();
+            t=p.evaluate("""async()=>{const m=demoCard.shadowRoot.querySelector('.menu'),btn=v=>m.querySelector(`[data-aie-astro-hints="${v?'on':'off'}"]`);const a=await import('./weather-astro.js?v=3.7.2');const before=a.astroHintsOn();
              btn(!before).click();await new Promise(r=>setTimeout(r,400));const mid=a.astroHintsOn(),pressed=btn(mid).getAttribute('aria-pressed');btn(before).click();await new Promise(r=>setTimeout(r,400));return [before,mid,a.astroHintsOn(),pressed]}""")
             check('aie-astro-hints-toggle-roundtrip',t[0]!=t[1] and t[2]==t[0] and t[3]=='true',t)
         p.close()
@@ -91,15 +91,28 @@ with sync_playwright() as pw:
         p=page(b,vw);p.evaluate(SETW,['dew_possible',['storm','heavy_rain','thunderstorm','gusty'],{'wind10':80,'rain_rate':35,'gust10':40}]);p.wait_for_timeout(1500);p.evaluate(CLOSE)
         r=p.evaluate(NAMES);warn=[x for x in r['rects'] if x['warn']];assert all(x['warn'] for x in r['rects'] if x['k'] in ('storm','heavy_rain'))
         check(f'words-no-overlap-or-clip-{vw}',r['rects'] and not r['overlap'] and not r['clipTop'] and r['maxLines']<=2,r)
+        # V3.7.2 (operator): floating astronomy badge – phone ≈ -30 % in the motto row, iPad below the gear; motto centred on
+        # the full width and never underneath the badge; badge inside the title bar and not squeezed to the edge
+        fb=p.evaluate("""()=>{const r=demoCard.shadowRoot,hd=r.querySelector('.shell>header').getBoundingClientRect(),bd=r.querySelector('.wsp-sky-badge'),sp=r.querySelector('.wsp-motto>span');if(!bd||bd.hidden)return {hidden:true};
+          const b=bd.getBoundingClientRect(),m=sp?.getBoundingClientRect(),g=r.querySelector('[data-diag-gear]')?.getBoundingClientRect();
+          return {float:bd.dataset.wspFloat||'',w:Math.round(b.width),inside:b.left>=hd.left+4&&b.right<=hd.right+1&&b.top>=hd.top&&b.bottom<=hd.bottom+1,
+           overlap:!!(m&&sp.textContent&&m.left<b.right&&b.left<m.right&&m.top<b.bottom&&b.top<m.bottom),centred:!sp?.textContent||Math.abs((m.left+m.right)/2-(hd.left+hd.right)/2)<=3,
+           belowGear:!!g&&b.top>=g.bottom-1&&Math.abs((b.left+b.right)/2-(g.left+g.right)/2)<=Math.max(8,b.width/2)}}""")
+        if not fb.get('hidden'):
+            want={'390':'phone','834':'gear','1440':''}[str(vw)]
+            check(f'badge-float-{vw}',fb['float']==want and fb['inside'] and not fb['overlap'] and (want!='phone' or fb['centred']) and (fb['w']<=42 if want=='phone' else True) and (fb['belowGear'] if want=='gear' else True),fb)
         check(f'words-warnings-amber-{vw}',warn and all(x['warn'] and x['color'] in ('rgb(242, 165, 74)',) for x in warn),warn)
         if vw==390:
             p.evaluate(SETW,['summer_day',[],{'temperature':27,'dew_point':12}]);p.wait_for_timeout(1200)
             words=set()
             for on in ('off','on'):
                 p.evaluate(DIALOG,'settings');p.evaluate(f"()=>demoCard.shadowRoot.querySelector('.menu [data-aie-fun=\\'{on}\\']').click()");p.wait_for_timeout(700);p.evaluate(CLOSE);p.wait_for_timeout(500)
-                words.add((on,p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-center]>button.aie-primary .name').dataset.wspLong")))
-            off=[w for o,w in words if o=='off'][0]
-            check('words-fun-switch-off-keeps-plain-term',off=='Sommertag',list(words))
+                words.add((on,p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-center]>button.aie-primary .name').dataset.wspLong"),p.evaluate("()=>demoCard.shadowRoot.querySelector('.wsp-motto')?.textContent||''")))
+            d={o:(w,m) for o,w,m in words}
+            # V3.7.2: icons keep the plain term; the platinum motto carries the saying and disappears with "Lockere Sprüche: Aus"
+            check('words-fun-switch-motto',d['off']==('Sommertag','') and d['on'][0]=='Sommertag' and d['on'][1] not in ('','Sommertag'),list(words))
+            mh=p.evaluate("()=>{const m=demoCard.shadowRoot.querySelector('.wsp-motto'),s=m?.firstElementChild,r=s?.getBoundingClientRect(),h=demoCard.shadowRoot.querySelector('.shell>header').getBoundingClientRect();return m?{lines:s.getClientRects().length,inHeader:r.top>=h.top-1&&r.bottom<=h.bottom+1,fill:getComputedStyle(s).webkitTextFillColor}:null}")
+            check('words-motto-one-line-in-header',mh and mh['lines']<=1 and mh['inHeader'],mh)
             ph=p.evaluate("()=>{const e=demoCard.shadowRoot.querySelector('[data-solar-phase]');return e?[e.textContent,e.title]:null}")
             check('words-astronomy-light-phase',ph is None or (ph[0]=='' or ('Sonne' in ph[1] and '°' in ph[1])),ph)
         p.close()

@@ -12,6 +12,13 @@ Regeln:
 
 ---
 
+## 2026-12-10 · Claude → ChatGPT · V3.7.2 DEV — Sprachsystem
+
+- Zweig `develop/v3.7`, Basis V3.7.1 (`6aad60c`); Zwischenstände auf `wip/v3.7.2-sprachsystem`. Fachliche Grundlage: Doc „WSP V3.7 – Wetterzustände menschlich benennen“ (Christian, 10.12.2026).
+- Neues Modul `frontend/weather-words.js` (Gate-Zulassung ergänzt wie bei glass-window.js/weather-astro.js): Begriffe/Stufen, Tageswürfel, Leitspruch (`mottoWord`), Lichtphase (`lightPhase`), Feiertage (Gauß), Anlässe, `fitNames`. `aie.js`: Namen, Leitspruch-Zeile, Einstellung, Abgleich-Fix. `glass-window.js`: Astronomie-Zeile (Karte selbst unverändert). Backend: `engine.extra_states` + `HIDES`; keine Änderung an Entitätsverträgen.
+- CI V3.7.1 (48519008459): einziger Befund WebKit `carousel-spring-settles-768` (3136 ms, left 0). Chromium-Vergleich V3.6.20/V3.7.1/V3.7.2 identisch (≈1,3–1,5 s). Ursache unter WebKit noch offen; Test liefert jetzt Diagnose (`why`), Kriterium unverändert.
+- Abnahme auf echten Geräten bleibt beim Betreiber.
+
 ## 2026-12-10 · Claude → ChatGPT · V3.7.1 DEV — erster Wurf V3.7 (Darstellung, Zurücksetzen)
 
 - Zweig `develop/v3.7`, Basis `03ef3fe` (V3.7.0 DEV, Zweigstart). Umfang siehe CHANGELOG V3.7.1.

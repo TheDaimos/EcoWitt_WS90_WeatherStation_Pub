@@ -1,3 +1,14 @@
+# V3.7.2 DEV · Sprachsystem: menschliche Wetterbegriffe, Leitspruch und Lichtphase
+
+- **Wetterbegriffe folgen der Messung:** Statt immer „… möglich“ richtet sich das Wort nach der Eindeutigkeit der Werte („Tau möglich“ → „Taubildung“ → „Taunass“; „Nebel möglich“ → „Nebelwand“). Gemessenes (Regen, Wind, Temperatur, Blitz) sagt nie „möglich“. Je Stufe gibt es mehrere Begriffe; gewürfelt wird einmal pro Tag, alle Ansichten und Geräte zeigen dasselbe Wort.
+- **Leitspruch über dem Karussell:** eine schmale, feste Zeile in Platin-Silber (kursiv) für lockere Sprüche („Flip-Flop-Wetter!“, „Das meiste fällt daneben“) und Anlässe („Endlich Freitag!“, „Weiße Weihnachten!“, „HAPPY NEW YEAR!“, bundeseinheitliche Feiertage). **Warnungen** („Achtung, Sturm!“, „Glätte wahrscheinlich!“) stehen dort in Bernstein und haben Vorrang. Die Zeile ist immer reserviert, die Titelleiste springt nicht.
+- **Namen an den Icons:** schlichte Begriffe; passt ein Begriff nicht luftig, erscheint seine Kurzform (mit Hysterese). Namen gefährlicher Lagen in Bernstein.
+- **Lichtphase:** Kopfzeile und Astronomie nutzen dieselbe Bestimmung aus Sonnenhöhe, Richtung und Messung: Sonnenaufgang/-untergang, Morgen-/Abenddämmerung (0° bis −6°), Erstes Morgenlicht/Einbrechende Nacht (−6° bis −12°), Nacht (unter −12°). Fachbegriff, Sonnenhöhe und Messung stehen im Tooltip der Astronomie-Zeile.
+- **Neue Zustände (Backend, additiv):** Sommertag (25 bis unter 30 °C, nicht schwül), Schwül (Taupunkt ab 16 °C), Böig (Böen ab 30 km/h und ≥ 18 km/h über dem Mittel), UV erhöht (UV-Index ab 3, WHO-Stufen). Bestehende Kennungen, Entitäten und Automationen bleiben unverändert; die neuen Zustände sind wie alle anderen ausblendbar.
+- **Einstellung „Lockere Sprüche“** (Standard: An) neben „Gläserne Instrumente“ und „Astronomische Hinweise“. Bei „Aus“ bleiben Wetterbegriffe und Warnungen.
+- Behoben: Beim Abgleich der Wetter-Icons wurden geänderte Namensattribute nicht übernommen.
+- Tests: Logik `tools/test-v372-words.mjs` (32), Layout-Suite erweitert (33), HA-Test für die neuen Zustände (18 gesamt). Diagnosewerte im Karussell-Test (Kriterium unverändert) für den WebKit-Befund aus CI 48519008459.
+
 # V3.7.1 DEV · Darstellung und Zurücksetzen (erster Wurf V3.7)
 
 - **Wetterzustände:** Bei genau zwei Zuständen stehen beide nebeneinander, der Hauptzustand deutlich größer. Das Karussell beginnt erst ab drei Zuständen; keine Pfeile bei zwei.

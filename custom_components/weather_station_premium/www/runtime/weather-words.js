@@ -24,7 +24,10 @@ export function setFun(card,on){try{localStorage.setItem(FUN_KEY,on?'on':'off')}
 // ---- deterministic daily dice ------------------------------------------------------------------------------------
 function dayKey(now){const d=new Date(now);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function pick(list,seed){const fun=funOn(),pool=list.filter(t=>fun||!t.startsWith('~'));const use=pool.length?pool:list.filter(t=>!t.startsWith('~'));if(!use.length)return '';return use[hash(seed)%use.length].replace(/^~/,'');}
+const SHOUT=t=>/^(Achtung|Vorsicht|Raus)\b|Warnung|!$/.test(t.replace(/^~/,''));
+// icon: plain terms only (no sayings, no shouted warnings) · motto: sayings (with the fun switch) and warnings
+function pick(list,seed,mode='icon'){const fun=funOn();let use=mode==='icon'?list.filter(t=>!t.startsWith('~')&&!SHOUT(t)):mode==='warn'?list.filter(t=>SHOUT(t)&&!t.startsWith('~')):list.filter(t=>t.startsWith('~')&&fun);
+ if(!use.length)return '';return use[hash(seed+'|'+mode)%use.length].replace(/^~/,'');}
 
 // ---- light phase (shared by header and astronomy) ------------------------------------------------------------------
 const PHASES={
@@ -57,7 +60,7 @@ export function lightPhase(card,now=Date.now()){
  const dark=a.licht==='dark'||(lux!==null&&lux<=10&&c.alt<0);
  const clear=rh===null||rh<90;let key=phaseKey(c.alt,rising,{dark,clear});
  if(key==='deep_eve'&&!clear)key='night';
- const p=PHASES[key],text=pick(p.words,dayKey(now)+'|lp|'+key);
+ const p=PHASES[key],text=pick(p.words,dayKey(now)+'|lp|'+key)||p.s;
  const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:1,minimumFractionDigits:1});
  let measured='';if(lux!==null&&c.alt<6){measured=dark&&c.alt>-6?'Gemessen: schon dunkler als für den Sonnenstand üblich':lux>50&&c.alt<-6?'Gemessen: heller als für den Sonnenstand üblich (Kunstlicht?)':'';}
  const summer=c.alt<-6&&key!=='deep_eve'&&key!=='deep_morn'&&Math.abs(card?._hass?.config?.latitude||0)>48&&isSummerNight(now)?' · im Sommer keine astronomische Nacht':'';
@@ -98,7 +101,7 @@ const W={
  summer_day:[S('Sommertag',['Sommertag','~Flip-Flop-Wetter!','~Kurze-Hosen-Wetter','~Biergartenwetter','~Eis geht immer','~Barfuß-Alarm'])],
  muggy:[S('Schwül',['Schwül','Feuchtwarm','Klebrige Luft']),S('Drückend',['Drückend schwül','Tropenluft','Wie im Gewächshaus','~Deo-Härtetest'])],
  gusty:[S('Böig',['Böig','Auffrischende Böen','~Hut festhalten'])],
- uv_high:[S('Sonnenschutz',['~Cap nicht vergessen',"~Nimm 'ne Cappy mit",'~Sunglasses, Baby','Sonnenschutz empfohlen']),S('UV hoch',['Eincremen nicht vergessen!','LSF 30 empfehlenswert!','Heute lieber mit Sunblocker!']),S('UV sehr hoch',['Achtung, starke Sonne!','LSF 50 und Schatten!','Mittags lieber drinnen'],true),S('UV extrem',['UV-Warnung!','Extreme Sonne – Schatten suchen!'],true)],
+ uv_high:[S('UV mittel',['~Cap nicht vergessen',"~Nimm 'ne Cappy mit",'~Sunglasses, Baby','Sonnenschutz empfohlen']),S('UV hoch',['Eincremen nicht vergessen!','LSF 30 empfehlenswert!','Heute lieber mit Sunblocker!']),S('UV sehr hoch',['Achtung, starke Sonne!','LSF 50 und Schatten!','Mittags lieber drinnen'],true),S('UV extrem',['UV-Warnung!','Extreme Sonne – Schatten suchen!'],true)],
  unavailable:[S('Offline',['Wetterstation offline'])],
  disabled:[S('Pausiert',['Wettererkennung pausiert'])],
  unknown:[S('Unklar',['Wetterlage unklar'])]};
@@ -189,7 +192,7 @@ export function stateWord(c,k,now=Date.now()){
  else if(LIGHT.has(k)){if(!lp)return null;entry=PHASES[lp.key];id='lp|'+lp.key;return {text:lp.text,short:entry.s,warn:false,fun:false,light:true};}
  else if(W[k]){st=stage(k,f,a,ctx);entry=W[k][Math.min(st,W[k].length-1)];id=k+'|'+st;}
  else return null;
- const text=pick(entry.words,day+'|'+id);return {text,short:entry.s,warn:!!entry.w||/!$/.test(text)&&/Achtung|Vorsicht|Warnung|Raus/.test(text),fun:false};}
+ const text=pick(entry.words,day+'|'+id)||entry.s;return {text,short:entry.s,warn:!!entry.w,fun:false,entry,id,day};}
 // The main state may carry an occasion (festive days always, ordinary ones on every second time window).
 export function occasionWord(c,mainKey,now=Date.now()){
  if(!funOn())return null;const a=obj(stateOf(c)?.attributes),f=obj(a.messwerte),cands=[stateOf(c)?.state,...(Array.isArray(a.nebenzustaende)?a.nebenzustaende:[])].filter(Boolean);
@@ -197,7 +200,15 @@ export function occasionWord(c,mainKey,now=Date.now()){
  const ow=stateWord(c,mainKey,now);if(ow?.warn)return null;
  const o=occasion(now,cands,f);if(!o)return null;const d=new Date(now),win=dayKey(now)+'|'+o.id+'|'+(o.festive?'':Math.floor(d.getHours()/3));
  if(!o.festive&&hash(win+'|show')%2)return null;
- return {text:pick(o.words,win),short:o.words[0].length<=16?o.words[0]:o.words[0].split(/[ –!?]/)[0],warn:false,fun:true,occasion:o.id};}
+ return {text:o.words[hash(win)%o.words.length],short:o.words[0].length<=16?o.words[0]:o.words[0].split(/[ –!?]/)[0],warn:false,fun:true,occasion:o.id};}
+
+// ---- the motto line ---------------------------------------------------------------------------------------------------
+export function mottoWord(c,keys,now=Date.now()){
+ const words=keys.map(k=>({k,w:(()=>{try{return stateWord(c,k,now)}catch{return null}})()})).filter(x=>x.w&&x.w.entry);
+ for(const {k,w} of words)if(w.warn){const t=pick(w.entry.words,w.day+'|'+w.id,'warn')||('Achtung, '+w.short+'!');return {text:t,warn:true,key:k};}
+ const occ=keys.length?occasionWord(c,keys[0],now):null;if(occ)return {text:occ.text,warn:false,key:keys[0],occasion:occ.occasion};
+ for(const {k,w} of words.slice(0,1)){const t=pick(w.entry.words,w.day+'|'+w.id,'fun');if(t)return {text:t,warn:false,key:k};}
+ return null;}
 
 // ---- fit: long word only where it fits luftig, short form otherwise (hysteresis 24 px); ≥3 words may wrap to 2 lines
 const PAD=6,HYST=24;
@@ -213,6 +224,7 @@ function options(n,pair,room){const long=n.dataset.wspLong,short=n.dataset.wspSh
  if(!pair&&room){const bl=balancedLines(n,long);if(bl)o.push({mode:'two',w:bl.m,bl});}
  if(short!==long)o.push({mode:'short',w:textWidth(n,short)});else if(o.length===1)o.push({mode:'short',w:o[0].w});
  return o.sort((a,b)=>({long:0,two:1,short:2}[a.mode]-{long:0,two:1,short:2}[b.mode]));}
+export function shortFits(n){const b=n.parentElement;return !b||textWidth(n,n.dataset.wspShort||n.textContent)<=b.clientWidth+1;}
 export function fitNames(root){
  const center=root?.querySelector('[data-aie-center]');if(!center)return;
  const items=[...center.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>getComputedStyle(b).display!=='none'&&b.getClientRects().length).map(b=>({b,n:b.querySelector(':scope>span.name[data-wsp-long]')})).filter(x=>x.n);
@@ -231,6 +243,17 @@ export function fitNames(root){
   if(n.style.width!==w)n.style.width=w;if(n.style.marginLeft!==ml){n.style.marginLeft=ml;n.style.marginRight=ml;}
   if(pair){const img=it.b.querySelector('img'),iw=img?Math.ceil(img.getBoundingClientRect().width):0,bw=Math.max(need,iw)+6+'px';if(it.b.style.width!==bw)it.b.style.width=bw;}}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const WORDS_CSS=`.shell>header>[data-aie-center]>button>span.name[data-wsp-fit=two]{white-space:normal!important;line-height:1.12!important;text-wrap:balance;overflow:visible!important;margin-top:-1.12em}
+export const WORDS_CSS=`.shell>header{position:relative}
+.shell>header .wsp-sky-badge[data-wsp-float]{position:absolute!important;margin:0!important;z-index:14}
+.shell>header .wsp-sky-badge[data-wsp-float=phone]{width:40px!important}
+.shell>header .wsp-sky-badge[data-wsp-float=gear]{width:52px!important}
+@media(prefers-reduced-motion:no-preference){.shell>header .wsp-sky-badge[data-wsp-float]>svg{animation:wspBadgeFloat 5.5s ease-in-out infinite}}
+@keyframes wspBadgeFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
+.shell>header>[data-aie-center]:has(>.wsp-motto){position:relative;padding-top:calc(var(--wsp-motto-size,13.5px)*1.85 + 2px)}
+.shell>header>[data-aie-center]>.wsp-motto{position:absolute;left:0;right:0;top:0;height:calc(var(--wsp-motto-size,13.5px)*1.85);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2;overflow:visible}
+.shell>header>[data-aie-center]>.wsp-motto>span{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:var(--wsp-motto-size,13.5px);line-height:1.2;letter-spacing:.03em;white-space:nowrap;padding:0 .2em;background:linear-gradient(180deg,#ffffff 0%,#e9eef4 45%,#b8c3cf 78%,#9aa6b4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #10161ecc)}
+.shell>header>[data-aie-center]>.wsp-motto[data-warn]>span{background:linear-gradient(180deg,#ffe2b0 0%,#f6b45a 50%,#d98a2c 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 #3d1e06cc)}
+@container station (min-width:760px){.shell>header>[data-aie-center]{--wsp-motto-size:15px}}
+.shell>header>[data-aie-center]>button>span.name[data-wsp-fit=two]{white-space:normal!important;line-height:1.12!important;text-wrap:balance;overflow:visible!important;margin-top:-1.12em}
 .shell>header>[data-aie-center]>button>span.name[data-wsp-long]{overflow:visible!important;text-overflow:clip!important;flex:none}
 .shell>header>[data-aie-center]>button>span.name[data-wsp-warn]{color:#f2a54a!important;-webkit-text-fill-color:#f2a54a;text-shadow:0 1px 0 #4a2508,0 0 6px #f08a2440}`;

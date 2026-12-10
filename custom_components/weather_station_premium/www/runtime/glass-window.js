@@ -3,7 +3,7 @@
    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
-import {lightPhase} from './weather-words.js?v=3.7.1';
+import {lightPhase} from './weather-words.js?v=3.7.2';
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
 export const glassWindowCSS=`
@@ -457,8 +457,24 @@ function syncOverviewStats(card){const root=card.shadowRoot;for(const pan of roo
 function syncSolarPhase(card){const el=card.shadowRoot?.querySelector('[data-solar-phase]');if(!el)return;if(!el.innerHTML){el.removeAttribute('title');return;}
  const lp=lightPhase(card);if(!lp)return;const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const html=' · <b>'+esc(lp.text)+'</b>',title=lp.tech+(lp.measured?' · '+lp.measured:'');if(el.innerHTML!==html)el.innerHTML=html;if(el.title!==title){el.title=title;el.setAttribute('aria-description',title);}}
+// V3.7.2 (operator): the astronomy badge floats instead of taking its own layout row – on the iPad below the gear, on
+// phones smaller (≈ -30 %) at the left end of the motto row (the motto moves aside, never underneath). Desktop unchanged.
+// A gentle hover (±2 px) unless reduced motion; positions are computed from the real layout, so it never covers names.
+function floatSkyBadge(card){const root=card.shadowRoot,hd=root?.querySelector('.shell>header'),bd=hd?.querySelector('.wsp-sky-badge');if(!hd||!bd)return;
+ const H=hd.getBoundingClientRect(),hw=H.width,mode=hw<=720?'phone':hw<=1200?'gear':'';const center=hd.querySelector('[data-aie-center]'),motto=center?.querySelector(':scope>.wsp-motto');
+ if(bd.dataset.wspFloat!==mode){if(mode)bd.dataset.wspFloat=mode;else delete bd.dataset.wspFloat;}
+ if(!mode||bd.hidden){for(const k of ['left','top'])bd.style.removeProperty(k);if(motto)delete motto.dataset.reserve;return;}
+ const w=bd.getBoundingClientRect().width,h=bd.getBoundingClientRect().height;let x,y;
+ if(mode==='gear'){const g=hd.querySelector('[data-diag-gear]')?.getBoundingClientRect();if(!g)return;x=Math.min(g.left+g.width/2-w/2,g.right-w)-H.left;y=g.bottom+10-H.top;if(y+h>H.height-2)y=Math.max(0,H.height-h-2);}
+ else{const c=center?.getBoundingClientRect(),m=motto?.getBoundingClientRect();if(!c)return;x=c.left-H.left+12;y=(m?m.top+m.height/2:c.top+12)-h/2-H.top;
+  // the motto stays centred on the full width; it only keeps clear of the badge on both sides (symmetric reserve)
+  if(motto){const r=String(Math.ceil(w+12+10));if(motto.dataset.reserve!==r)motto.dataset.reserve=r;}}
+ const L=Math.round(x)+'px',T=Math.round(y)+'px';if(bd.style.left!==L)bd.style.left=L;if(bd.style.top!==T)bd.style.top=T;}
+// the motto keeps one line: if a long saying does not fit its row (e.g. next to the badge), its type steps down (≥ 11 px)
+function fitMotto(card){const m=card.shadowRoot?.querySelector('[data-aie-center]>.wsp-motto'),sp=m?.firstElementChild;if(!sp)return;sp.style.removeProperty('font-size');if(!sp.textContent)return;
+ const avail=m.clientWidth-2*(Number(m.dataset.reserve)||0)-8,need=sp.scrollWidth;if(need>avail&&avail>0){const fs=parseFloat(getComputedStyle(sp).fontSize);sp.style.fontSize=Math.max(11,Math.floor(fs*avail/need*10)/10)+'px';}}
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);for(const f of [windStable,syncOverviewStats,syncDetailChart,centerLastRow,syncSolarPhase])try{f(card)}catch(e){card._wspSyncError=f.name+': '+(e?.message||e);}if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);for(const f of [windStable,syncOverviewStats,syncDetailChart,centerLastRow,syncSolarPhase,floatSkyBadge,fitMotto])try{f(card)}catch(e){card._wspSyncError=f.name+': '+(e?.message||e);}if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});
