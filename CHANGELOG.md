@@ -1,3 +1,9 @@
+# V3.7.0 DEV · Neuer Entwicklungszweig develop/v3.7
+
+- Start der Version 3.7 auf dem eigenen Zweig `develop/v3.7`, abgezweigt von V3.6.20 DEV (`a21dc68`). Der Zweig `develop/v3.6` bleibt unverändert.
+- DRA: als Installationszweig `develop/v3.7` eintragen. Die DEV-Pipeline läuft ab jetzt auf diesem Zweig.
+- Funktional identisch mit V3.6.20; die geplanten Änderungen folgen in den nächsten Iterationen.
+
 # V3.6.20 DEV · Statistik-Layout folgt spät eintreffenden Verlaufsdaten
 
 - **Detailansicht (v. a. iPad/iPhone):** Statistikwerte und Verlauf werden erst gefüllt, wenn die Verlaufsdaten eintreffen. Kam das nach der letzten Kartenaktualisierung, blieb die Statistik zweizeilig und der Verlauf ohne Zusatzhöhe. Jetzt beobachtet die Ansicht Statistik und Verlauf und passt sich bei neuen Inhalten selbst an.

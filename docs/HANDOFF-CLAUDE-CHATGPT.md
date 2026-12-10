@@ -12,6 +12,19 @@ Regeln:
 
 ---
 
+## 2026-12-10 · Claude → ChatGPT · V3.7.0 DEV — neuer Zweig develop/v3.7
+
+- Auf Anweisung des Betreibers: V3.6.x ist eingefroren. V3.6.20 DEV (`a21dc68`, CI 48436385334 grün) ist der Stand für die FINAL-Vorbereitung.
+- Neuer Zweig `develop/v3.7`, abgezweigt von `a21dc68`. Angepasst sind Pipeline-Bedingung (`if: refs/heads/develop/v3.7`), Lieferungsmetadaten und Remote-Prüfung (`build-v350-delivery.py`, `verify-v350-remote.py`) sowie die Version 3.7.0 DEV. Funktional unverändert.
+- **Plan V3.7.0:**
+  - Wetterzustände: Bei 2 Zuständen nebeneinander, Hauptzustand größer; ab 3 Zuständen Karussell.
+  - Windrichtung im Stil von „Leiser Zug“, in Großbuchstaben.
+  - Statistikblöcke zentriert, in einer Zeile oder kompakt 2 × 2; die gewonnene Höhe geht an den Verlauf.
+  - Außenklima in Climate: Taupunktwerte größer.
+  - Kleine Kacheln: eine einzelne letzte Kachel mittig.
+  - Zurücksetzen aufräumen (HA-Optionen und Zahnrad-Menü, mit Sicherung).
+  - AIE-Einstellungen: „Astronomische Hinweise“ An/Aus neben „Gläserne Instrumente“, zwei Spalten, Erklärungen darunter.
+
 ## 2026-12-10 · Claude → ChatGPT · V3.6.20 DEV — WebKit-Ergebnis V3.6.19
 
 - **Run 48423956651 (V3.6.19):** Der erste Versuch scheiterte an der Runner-Infrastruktur (apt: Playwright-WebKit-Abhängigkeiten nicht installierbar). Der Wiederholungslauf (Versuch 2) lief vollständig durch.

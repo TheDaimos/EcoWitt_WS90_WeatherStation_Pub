@@ -8,7 +8,7 @@ spec=importlib.util.spec_from_file_location('consumer',R/'tools/test-v350-dra.py
 
 async def main():
     remote=consumer.load('remote_source');catalog=consumer.load('project_catalog');client_mod=consumer.load('v1_engine.github_client');markers=consumer.load('v1_engine.version_markers')
-    repo='TheDaimos/EcoWitt_WS90_WeatherStation_Pub';branch='develop/v3.6';project=catalog.proposal(repo,'Weather Station Premium',origin='manual')
+    repo='TheDaimos/EcoWitt_WS90_WeatherStation_Pub';branch='develop/v3.7';project=catalog.proposal(repo,'Weather Station Premium',origin='manual')
     token=os.environ.get('GITHUB_TOKEN') or subprocess.check_output(['gh','auth','token'],text=True).strip()
     local=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
     async with aiohttp.ClientSession() as session:
@@ -25,8 +25,8 @@ async def main():
             assert raw==canonical_bytes(R/path),path
             verified[path]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
         build=await client.async_get_file_bytes(repo,'custom_components/weather_station_premium/build_info.py',ref=local,max_bytes=4096)
-        found=markers.extract_version_markers('integration','build_info.py',build);assert max(found,key=lambda m:m.rank).value=='3.6.20'
-    proof={'source_commit':local,'repository':repo,'branch':branch,'project':project,'source_choices':choices,'managed_files_downloaded_and_verified':len(verified),'payload':verified,'version':'3.6.20','preview':preview,'authentication':'GitHub read access; token never exported','live_HA_catalog_registration':'not performed; requires operator approval','live_installation':'not performed'}
-    out=R/'deliveries/V3.6.20/qa/dra-remote.json';out.write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps({k:v for k,v in proof.items() if k not in {'payload','preview','source_choices'}},indent=2))
+        found=markers.extract_version_markers('integration','build_info.py',build);assert max(found,key=lambda m:m.rank).value=='3.7.0'
+    proof={'source_commit':local,'repository':repo,'branch':branch,'project':project,'source_choices':choices,'managed_files_downloaded_and_verified':len(verified),'payload':verified,'version':'3.7.0','preview':preview,'authentication':'GitHub read access; token never exported','live_HA_catalog_registration':'not performed; requires operator approval','live_installation':'not performed'}
+    out=R/'deliveries/V3.7.0/qa/dra-remote.json';out.write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps({k:v for k,v in proof.items() if k not in {'payload','preview','source_choices'}},indent=2))
 
 if __name__=='__main__':asyncio.run(main())

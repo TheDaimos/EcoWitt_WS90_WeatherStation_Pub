@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.6.20",
+  "frontend_version": "3.7.0",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,8 +18,8 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "eae6d3d42303523136fc087de7d59d4beed521e719e5a3de7685713ca8aacddf",
-      "bytes": 75406
+      "sha256": "f914baf871d36f4327f6c82ac57efb995d1065f602639f64b385aa226ef5c5f6",
+      "bytes": 75403
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -958,8 +958,8 @@
       "bytes": 53864
     },
     "weather-astro.js": {
-      "sha256": "03b3d214260b0bc372777e08c4416f43bf900603ec6b01300507993912200605",
-      "bytes": 53842
+      "sha256": "49236f30bda160364341ab52c28d8bb5e1a1966763f94b76f891b68f80af81b8",
+      "bytes": 53841
     },
     "weather-catalog.js": {
       "sha256": "bbec7720ab8c52b18ca2ac5fdae6c04bdcb9e7e8895d6e5ba44a77cc8711b30e",
@@ -970,20 +970,20 @@
       "bytes": 9412
     },
     "weather-effects-extras.js": {
-      "sha256": "02e36f5acb66e96c6ac15fe329efabb4f22b33fd1dd19611d52222dc3e2d54c0",
-      "bytes": 42685
+      "sha256": "ad1ca88d53bc2fbc35259980e607c582f7e77ddfe64723216563caed8ed4b0d6",
+      "bytes": 42684
     },
     "weather-effects-plus.js": {
-      "sha256": "45d5f85e17f5985fff93faacb224b97e4de250c1772ae796539496a9cb1521da",
-      "bytes": 16947
+      "sha256": "3fc884c6728c03d975899c39c22a9d0c3ae9e977ef7b44f8f86fb862157dd269",
+      "bytes": 16946
     },
     "weather-effects.js": {
-      "sha256": "ef6b63e2a39418364a5aa4ad7ea146cb20b800392cd4b6a43ad015a0a5c0ef18",
-      "bytes": 60889
+      "sha256": "469e97850317f48757a02800b86fe779c8243cf420c2f0903912b3cd36417175",
+      "bytes": 60886
     },
     "weather-station-premium.js": {
-      "bytes": 178260,
-      "sha256": "0acc6b8a8448b3534d40b60b044f956cdbcf995a94f6befb34ba62de1c630987"
+      "bytes": 178251,
+      "sha256": "8e5229cc1e0f639314cc1fe78afef637ac50df882f887450cba12795bccb0c79"
     }
   }
 }
