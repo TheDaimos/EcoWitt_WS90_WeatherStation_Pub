@@ -200,21 +200,37 @@ export function occasionWord(c,mainKey,now=Date.now()){
  return {text:pick(o.words,win),short:o.words[0].length<=16?o.words[0]:o.words[0].split(/[ –!?]/)[0],warn:false,fun:true,occasion:o.id};}
 
 // ---- fit: long word only where it fits luftig, short form otherwise (hysteresis 24 px); ≥3 words may wrap to 2 lines
-const PAD=8,HYST=24;
+const PAD=6,HYST=24;
 let measureCtx=null;
 function textWidth(el,text){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(el);measureCtx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const ls=parseFloat(cs.letterSpacing)||0;return measureCtx.measureText(text).width+ls*text.length;}
 function balancedLines(el,text){const words=text.split(' ');if(words.length<3)return null;let best=null;for(let i=1;i<words.length;i++){const l1=words.slice(0,i).join(' '),l2=words.slice(i).join(' ');if(words.slice(i).length<2&&i<words.length-1)continue;const m=Math.max(textWidth(el,l1),textWidth(el,l2));if(!best||m<best.m)best={m,l1,l2,single:words.slice(i).length===1};}return best&&!best.single?best:null;}
+// Names may be wider than their icon column as long as neighbouring names keep a gap (adjacent half-widths + GAP ≤ pitch).
+// Every name starts with its day word; on conflict the less important state (higher rank) gives way first:
+// long → two balanced lines (≥3 words, not in the pair layout) → short form. Hysteresis: a name only grows back once
+// HYST px more than needed are free, so nothing flips back and forth.
+const GAP=14;
+function options(n,pair,room){const long=n.dataset.wspLong,short=n.dataset.wspShort||long,o=[{mode:'long',w:textWidth(n,long)}];
+ if(!pair&&room){const bl=balancedLines(n,long);if(bl)o.push({mode:'two',w:bl.m,bl});}
+ if(short!==long)o.push({mode:'short',w:textWidth(n,short)});else if(o.length===1)o.push({mode:'short',w:o[0].w});
+ return o.sort((a,b)=>({long:0,two:1,short:2}[a.mode]-{long:0,two:1,short:2}[b.mode]));}
 export function fitNames(root){
- for(const n of root?.querySelectorAll('[data-aie-center]>button>span.name[data-wsp-long]')||[]){
-  const b=n.parentElement,center=b.parentElement,long=n.dataset.wspLong,short=n.dataset.wspShort||long;
-  let avail=b.clientWidth;if(center?.dataset.pair){const gap=parseFloat(getComputedStyle(center).columnGap)||24;avail=Math.max(60,(center.clientWidth-gap)/2-12);}
-  if(!avail)continue;const need=textWidth(n,long)+2*PAD,was=n.dataset.wspFit||'long';
-  let mode=need<=avail-(was==='long'?0:HYST)?'long':'';
-  if(!mode){const bl=balancedLines(n,long);if(bl&&bl.m+2*PAD<=avail-(was==='two'?0:HYST))mode='two';}
-  if(!mode)mode='short';
-  const html=mode==='two'?(()=>{const bl=balancedLines(n,long);return esc(bl.l1)+'<br>'+esc(bl.l2);})():esc(mode==='long'?long:short);
-  if(n.dataset.wspFit!==mode||n._wspHtml!==html){n.dataset.wspFit=mode;n._wspHtml=html;n.innerHTML=html;}
-  if(center?.dataset.pair){const w=Math.ceil(mode==='two'?balancedLines(n,long).m:textWidth(n,mode==='long'?long:short))+2*PAD;const img=b.querySelector('img');const iw=img?Math.ceil(img.getBoundingClientRect().width):0;const bw=Math.max(w,iw)+6+'px';if(b.style.width!==bw)b.style.width=bw;}}}
+ const center=root?.querySelector('[data-aie-center]');if(!center)return;
+ const items=[...center.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>getComputedStyle(b).display!=='none'&&b.getClientRects().length).map(b=>({b,n:b.querySelector(':scope>span.name[data-wsp-long]')})).filter(x=>x.n);
+ if(!items.length)return;const head=center.closest('header')||center,room=it=>{const lh=parseFloat(getComputedStyle(it.n).lineHeight)||16;return it.b.getBoundingClientRect().top-head.getBoundingClientRect().top>=lh+4;};const pair=!!center.dataset.pair,cs=getComputedStyle(center),gapC=parseFloat(cs.columnGap)||0;
+ for(const it of items){it.slot=parseFloat(it.b.style.getPropertyValue('--slot'))||0;it.rank=+it.b.dataset.aieRank||0;it.opts=options(it.n,pair,room(it));it.k=0;it.prev=it.n.dataset.wspFit||'long';it.cw=it.b.clientWidth;}
+ items.sort((a,b)=>a.slot-b.slot);
+ const pitch=items.length>1?(pair?center.clientWidth/2:Math.max(...items.map(x=>x.cw))+gapC):center.clientWidth;
+ const wOf=it=>it.opts[it.k].w+2*PAD+(it.opts[it.k].mode===it.prev?0:(it.k<it.opts.findIndex(o=>o.mode===it.prev)?HYST:0));
+ const limit=it=>Math.max(it.cw,pair?pitch-GAP:Math.min(center.clientWidth,pitch*1.9));
+ for(const it of items)while(it.k<it.opts.length-1&&wOf(it)>limit(it))it.k++;
+ for(let guard=0;guard<40;guard++){let bad=null;for(let i=0;i+1<items.length;i++){const a=items[i],c=items[i+1],dist=(c.slot-a.slot)*pitch;if(wOf(a)/2+wOf(c)/2+GAP>dist){bad=[a,c];break;}}
+  if(!bad)break;const [a,c]=bad,lo=(a.rank>c.rank?a:c),hi=lo===a?c:a,step=x=>x.k<x.opts.length-1?(x.k++,true):false;if(!step(lo)&&!step(hi))break;}
+ for(const it of items){const o=it.opts[it.k],n=it.n,html=o.mode==='two'?esc(o.bl.l1)+'<br>'+esc(o.bl.l2):esc(o.mode==='long'?n.dataset.wspLong:(n.dataset.wspShort||n.dataset.wspLong));
+  if(n.dataset.wspFit!==o.mode||n._wspHtml!==html){n.dataset.wspFit=o.mode;n._wspHtml=html;n.innerHTML=html;}
+  const need=Math.ceil(o.w+2*PAD),over=!pair&&need>it.cw;const w=over?need+'px':'',ml=over?Math.floor((it.cw-need)/2)+'px':'';
+  if(n.style.width!==w)n.style.width=w;if(n.style.marginLeft!==ml){n.style.marginLeft=ml;n.style.marginRight=ml;}
+  if(pair){const img=it.b.querySelector('img'),iw=img?Math.ceil(img.getBoundingClientRect().width):0,bw=Math.max(need,iw)+6+'px';if(it.b.style.width!==bw)it.b.style.width=bw;}}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const WORDS_CSS=`.shell>header>[data-aie-center]>button>span.name[data-wsp-fit=two]{white-space:normal!important;line-height:1.12!important;text-wrap:balance;overflow:visible!important}
+export const WORDS_CSS=`.shell>header>[data-aie-center]>button>span.name[data-wsp-fit=two]{white-space:normal!important;line-height:1.12!important;text-wrap:balance;overflow:visible!important;margin-top:-1.12em}
+.shell>header>[data-aie-center]>button>span.name[data-wsp-long]{overflow:visible!important;text-overflow:clip!important;flex:none}
 .shell>header>[data-aie-center]>button>span.name[data-wsp-warn]{color:#f2a54a!important;-webkit-text-fill-color:#f2a54a;text-shadow:0 1px 0 #4a2508,0 0 6px #f08a2440}`;

@@ -119,7 +119,11 @@ function reconcileWeatherIcons(el,html){
   if(!b)b=next;
   else{
    for(const attr of next.attributes)if(b.getAttribute(attr.name)!==attr.value)b.setAttribute(attr.name,attr.value);
-   const name=b.querySelector('.name'),n=next.querySelector('.name');if(name.textContent!==n.textContent)name.textContent=n.textContent;
+   const name=b.querySelector('.name'),n=next.querySelector('.name');
+   // V3.7.2: the word attributes travel with the kept button (long/short day word, warning, occasion); a new word is fitted again
+   if(name.dataset.wspLong!==n.dataset.wspLong||name.dataset.wspShort!==n.dataset.wspShort){delete name.dataset.wspFit;name._wspHtml='';}
+   for(const k of ['data-wsp-long','data-wsp-short','data-wsp-warn','data-wsp-occasion']){const v=n.getAttribute(k);if(v===null)name.removeAttribute(k);else if(name.getAttribute(k)!==v)name.setAttribute(k,v);}
+   if(!name.dataset.wspFit&&name.textContent!==n.textContent)name.textContent=n.textContent;
    const img=b.querySelector('img'),src=next.querySelector('img').getAttribute('src');if(img.getAttribute('src')!==src)img.setAttribute('src',src);
    const small=b.querySelector('small'),ns=next.querySelector('small');if(small&&ns){if(small.textContent!==ns.textContent)small.textContent=ns.textContent;}else if(small)small.remove();else if(ns)b.append(ns);
   }

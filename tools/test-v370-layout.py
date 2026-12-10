@@ -43,8 +43,9 @@ with sync_playwright() as pw:
          const sz=m.querySelector('.aie-setting:has(.aie-size-options)'),sm=sz?.querySelector(':scope>small'),opts=sz?.querySelector('.aie-size-options');
          return {n:kids.length,tops:kids.map(k=>Math.round(R(k).top)),lefts:kids.map(k=>Math.round(R(k).left)),astro:!!m.querySelector('[data-aie-astro-hints]'),glass:!!pair?.querySelector('[data-aie-glass],[data-aie-glass-instruments]'),
           smallBelow:!!sm&&!!opts&&R(sm).top>=R(opts).bottom-1,smallCenter:sm?getComputedStyle(sm).textAlign:''}}""")
-        two=s['n']==2 and len(set(s['tops']))==1 and s['lefts'][0]<s['lefts'][1]
-        stacked=s['n']==2 and s['tops'][1]>s['tops'][0]
+        # V3.7.2: a third switch ("Lockere Sprüche") sits centred in its own row below the pair on wide dialogs
+        two=s['n']==3 and s['tops'][0]==s['tops'][1] and s['lefts'][0]<s['lefts'][1] and s['tops'][2]>s['tops'][0]
+        stacked=s['n']==3 and s['tops'][0]<s['tops'][1]<s['tops'][2]
         check(f'aie-settings-pair-{vw}',s['astro'] and (two if cols==2 else stacked),s)
         check(f'aie-icon-size-explanation-below-{vw}',s['smallBelow'] and s['smallCenter']=='center',s)
         if vw==1280:
@@ -79,6 +80,28 @@ with sync_playwright() as pw:
          return {rows:ks.length,first:full.length,last:last.length,off:Math.round((L+Rr)/2-(bb.left+bb.width/2)),wrap:tiles.some(x=>{const r=x.querySelector('.reading');return r&&r.getClientRects().length>1})}}""")
         ok=t and not t['wrap'] and (t['last']==t['first'] or abs(t['off'])<=8)
         check(f'mini-tiles-last-row-centered-{vw}',ok,t)
+        p.close()
+    # --- V3.7.2: human weather words over the icons: no clipped or colliding names, warnings amber, fun switch ---------
+    SETW="""([main,others,mw])=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state=main;st.attributes.nebenzustaende=others;st.attributes.messwerte={...(st.attributes.messwerte||{}),...mw};demoCard.hass={...h,states:{...h.states}};}"""
+    NAMES="""()=>{const v=[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].filter(b=>getComputedStyle(b).display!=='none'&&b.getClientRects().length);const head=demoCard.shadowRoot.querySelector('.shell>header').getBoundingClientRect();
+     const rects=v.map(b=>{const n=b.querySelector('.name'),rg=document.createRange();rg.selectNodeContents(n);const r=rg.getBoundingClientRect();return {k:b.dataset.aieOpen,t:n.textContent,fit:n.dataset.wspFit||'',warn:n.hasAttribute('data-wsp-warn'),color:getComputedStyle(n).color,l:r.left,r:r.right,top:r.top,bot:r.bottom,lines:n.getClientRects().length?Math.round(r.height/(parseFloat(getComputedStyle(n).lineHeight)||14)):0}});
+     rects.sort((a,b)=>a.l-b.l);let overlap=false;for(let i=0;i+1<rects.length;i++)if(rects[i].r>rects[i+1].l-4&&rects[i].bot>rects[i+1].top&&rects[i+1].bot>rects[i].top)overlap=true;
+     return {rects,overlap,clipTop:rects.some(x=>x.top<head.top-1),maxLines:Math.max(0,...rects.map(x=>x.lines))}}"""
+    for vw in (390,834,1440):
+        p=page(b,vw);p.evaluate(SETW,['dew_possible',['storm','heavy_rain','thunderstorm','gusty'],{'wind10':80,'rain_rate':35,'gust10':40}]);p.wait_for_timeout(1500);p.evaluate(CLOSE)
+        r=p.evaluate(NAMES);warn=[x for x in r['rects'] if x['warn']];assert all(x['warn'] for x in r['rects'] if x['k'] in ('storm','heavy_rain'))
+        check(f'words-no-overlap-or-clip-{vw}',r['rects'] and not r['overlap'] and not r['clipTop'] and r['maxLines']<=2,r)
+        check(f'words-warnings-amber-{vw}',warn and all(x['warn'] and x['color'] in ('rgb(242, 165, 74)',) for x in warn),warn)
+        if vw==390:
+            p.evaluate(SETW,['summer_day',[],{'temperature':27,'dew_point':12}]);p.wait_for_timeout(1200)
+            words=set()
+            for on in ('off','on'):
+                p.evaluate(DIALOG,'settings');p.evaluate(f"()=>demoCard.shadowRoot.querySelector('.menu [data-aie-fun=\\'{on}\\']').click()");p.wait_for_timeout(700);p.evaluate(CLOSE);p.wait_for_timeout(500)
+                words.add((on,p.evaluate("()=>demoCard.shadowRoot.querySelector('[data-aie-center]>button.aie-primary .name').dataset.wspLong")))
+            off=[w for o,w in words if o=='off'][0]
+            check('words-fun-switch-off-keeps-plain-term',off=='Sommertag',list(words))
+            ph=p.evaluate("()=>{const e=demoCard.shadowRoot.querySelector('[data-solar-phase]');return e?[e.textContent,e.title]:null}")
+            check('words-astronomy-light-phase',ph is None or (ph[0]=='' or ('Sonne' in ph[1] and '°' in ph[1])),ph)
         p.close()
     # --- gear menu: reset functions with clear names; restore disabled without a saved assignment ------------------
     p=page(b,1280);p.evaluate(DIALOG,'management')

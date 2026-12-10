@@ -226,7 +226,7 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
    wide enough (stacked on phones); every setting: title, buttons, then its explanation centred underneath. */
 .menu[data-aie-dialog] .info-section:has(>.aie-setting-pair){container:wspaieset/inline-size}
 .menu[data-aie-dialog] .aie-setting-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;align-items:start}
-@container wspaieset (min-width:540px){.menu[data-aie-dialog] .aie-setting-pair{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #8799aa22;margin:9px 0}
+@container wspaieset (min-width:540px){.menu[data-aie-dialog] .aie-setting-pair{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #8799aa22;margin:9px 0}.menu[data-aie-dialog] .aie-setting-pair>.aie-fun-sayings{grid-column:1/-1;justify-self:center;width:min(100%,calc(50% - 14px));border-top:1px solid #8799aa22;padding-top:10px;margin-top:4px}
  .menu[data-aie-dialog] .aie-setting-pair>.aie-setting{height:100%;align-content:flex-start;border-bottom:0;margin:0}}
 .menu[data-aie-dialog] .aie-setting:has(.aie-size-options)>small{flex:0 0 100%;text-align:center;margin-top:2px}
 /* V3.6.16: wind values keep one stable width (reserved for "88,8 km/h · WSW"), so calm <-> wind, a longer value or another

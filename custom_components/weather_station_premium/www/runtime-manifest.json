@@ -18,8 +18,8 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "90e7006a51e749d6e8df38ac40bb7a1847488e4f4843999022ad1d439be5f71f",
-      "bytes": 81471
+      "sha256": "9712ad926bf23edd9a2048031038e6bb134a93c8c9bc13d889dc6d4d087a9884",
+      "bytes": 81976
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -894,8 +894,8 @@
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
     "glass-window.js": {
-      "sha256": "4d20b5e879ba75e23d6232fb6ea476b35f67027211341d4583b0505c300cfcc9",
-      "bytes": 138306
+      "sha256": "94415312434539d3ddb11a83ea7af4027a4e5299e9b42079bcc51cf06a6c11b6",
+      "bytes": 138497
     },
     "history.js": {
       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
@@ -986,8 +986,8 @@
       "sha256": "1ab543a44b4062235c61a37134c5d751ad2914d0dde15f81a41d51a8b5e18494"
     },
     "weather-words.js": {
-      "sha256": "d53c4a4edda395e457dbb8faddaba2f57a00b67e45a96540f2d269f230244672",
-      "bytes": 22176
+      "sha256": "e9f2178aa6310fc52361bfef266b14b47ddc5219d20bf8eff32f1cf659e4eaca",
+      "bytes": 24352
     }
   }
 }

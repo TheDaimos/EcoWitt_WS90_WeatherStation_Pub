@@ -117,6 +117,7 @@ print('QA mode','full' if FULL else 'quick',CHANGED if CHANGED is not None else 
 run('sensor-intelligence-profile',[sys.executable,'tools/test-sensor-intelligence-profile.py'])
 for name in ['test-v350-about.mjs','test-v311-terminology.mjs','test-v310-sensor-status.mjs','test-history.mjs','test-effects-astronomy.mjs','test-aie-journal.mjs','test-moon-selection.mjs']:
     run(name,['node',str(R/'frontend/tests'/name)])
+run('words-v372',['node',str(R/'tools/test-v372-words.mjs')])
 # Existing historical HA test had 3.0.3 / 31-role assumptions. Use an isolated
 # copy of the exact current integration; adapt only those documented constants.
 with tempfile.TemporaryDirectory(prefix='wsp-ha317-') as tmp:
