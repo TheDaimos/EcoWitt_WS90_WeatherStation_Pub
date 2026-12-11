@@ -12,6 +12,11 @@ Regeln:
 
 ---
 
+## 2026-12-12 · Claude → ChatGPT · V3.7.10 DEV — Karussell-Namen zweizeilig reserviert
+
+- CI 48871069027 (V3.7.9 full, 2 Versuche): Chromium komplett grün; WebKit 18 bzw. 25 Layoutbefunde (One-Pager `return-*` 1920/1366/1194, `carousel-titles-complete` Überlappung). Vermutete Ursache: Tageswort-Zweizeilenmodus (V3.7.2) wuchs per `margin-top:-1.12em` nach oben und kippte in WebKit (abweichende Textbreite) zwischen Modi.
+- Betreiberentscheidung: Namen reservieren immer zwei Zeilen (`margin-block:.56em` bei einzeiligen, 0 bei `two`), `room`-Bedingung entfällt, `textWidth` mit 3 % + 1 px Reserve (`weather-words.js`). Tests unverändert.
+
 ## 2026-12-11 · Claude → ChatGPT · V3.7.9 DEV — Karussell-Prüfung
 
 - CI 48856168426 (V3.7.8 full): Gate, Node, HA (18), Effekte (129), Chromium-Browser (184) grün; 4/271 Layoutprüfungen rot (`carousel-titles-complete-834/360`, `carousel-rotates-834/390`, `lines:1`). Ursache: tagesabhängiges Wort „Nebel zieht auf“ im Zweizeilen-Modus von `fitNames` (V3.7.2); identisch auf V3.7.5 nachgestellt. Mit Betreiberfreigabe zählt `tools/test-v351-layout.py` Namen mit `data-wsp-fit="two"` erst ab mehr als zwei Zeilen.

@@ -1,7 +1,7 @@
 """Run current-source checks; report actual results, never import old pass records."""
 import ast,hashlib,json,os,shutil,subprocess,sys,tempfile
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.9/qa';O.mkdir(parents=True,exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.10/qa';O.mkdir(parents=True,exist_ok=True)
 BASE='c41941aa2cdd439926cfab02afd02abf14bff27b';P='custom_components/weather_station_premium/'
 results=[]
 def run(name,args,cwd=R,env=None):
@@ -13,7 +13,7 @@ def git(*a):return subprocess.check_output(['git',*a],cwd=R)
 # V3.5.1 operator improvements (Claude): protected frontend files change ONLY by these exact, unique pairs.
 V351=json.loads((R/'tools/v351-exact-pairs.json').read_text(encoding='utf-8'))
 def exact(prev,name):
-    content=git('show',prev+':'+name).decode().replace('3.0.17','3.7.9')
+    content=git('show',prev+':'+name).decode().replace('3.0.17','3.7.10')
     for a,b in V351.get(name,[]):
         assert content.count(a)==1,(name,a[:80]);content=content.replace(a,b)
     return content.encode()
@@ -65,10 +65,10 @@ def check():
     # V3.7.6/3.7.7 (operator): availability markup – short form '16/16 ✓' on narrow cards (CSS in glass-window.js); text content unchanged.
     for a,b in [('this._set(\'.status-row > [data-status]\',`<i class="dot" style="background:${valid.length===vals.length?\'#79cb96\':\'#d5a861\'}"></i>${valid.length}/${vals.length} verfügbar`);','this._set(\'.status-row > [data-status]\',valid.length===vals.length?`<i class="dot status-dot-ok" style="background:#79cb96"></i>${valid.length}/${vals.length}<span class="status-word"> verfügbar</span><i class="status-ok" aria-hidden="true"></i>`:`<i class="dot" style="background:#d5a861"></i>${valid.length}/${vals.length}<span class="status-word"> verfügbar</span>`);')]:
         assert card.count(a.encode())==1,a;card=card.replace(a.encode(),b.encode())
-    card=card.replace(b'3.5.0',b'3.7.9') # version step 3.5.0 -> 3.7.9 (markers only; no other 3.5.0 text in the card)
+    card=card.replace(b'3.5.0',b'3.7.10') # version step 3.5.0 -> 3.7.10 (markers only; no other 3.5.0 text in the card)
     assert (R/'frontend/weather-station-premium.js').read_bytes()==card,'Card changed beyond version markers and documented effect wiring'
     for name in ['frontend/weather-effects-classic.js',P+'www/runtime/weather-effects-classic.js','frontend/aie.js','frontend/demo.html','frontend/tests/native-demo.js',P+'build_info.py',P+'const.py',P+'www/panel.js',P+'www/card-loader.js']:
-        expected=exact(prev,name) if name in V351 else git('show',prev+':'+name).replace(b'3.0.17',b'3.7.9')
+        expected=exact(prev,name) if name in V351 else git('show',prev+':'+name).replace(b'3.0.17',b'3.7.10')
         if name==P+'const.py':expected=expected.replace(b'CARD_LOADER_URL = f"{STATIC_PATH}/card-loader.js?v={FRONTEND_VERSION}"\n',b'CARD_LOADER_URL = f"{STATIC_PATH}/card-loader.js?v={FRONTEND_VERSION}"\n# V3.5.1: the frontend is served below a content-derived build path, so every changed\n# runtime gets new module URLs (no stale browser/WebView cache, even within one version).\nBUILD_PATH = "/weather_station_premium_build"\n')
         assert (R/name).read_bytes()==expected,'Changed beyond version/cache markers: '+name
     assert (R/'frontend/about.js').read_bytes()==exact(prev,'frontend/about.js'),'About changed beyond V3.5.1 exact pairs'
@@ -85,8 +85,8 @@ def check():
         assert changed<=allowed|hires|emblem_art,(path,changed)
     assert set(git('diff','--name-only',BASE,'HEAD','--','frontend/assets',P+'www/runtime/assets').decode().splitlines())==allowed
     assert not git('diff','--name-only',BASE,'HEAD','--','frontend/astronomy.js','frontend/icon-library.js',P+'api.py').strip() # sensor-ui.js: V3.5.1 exact pairs asserted above
-    assert (R/'VERSION').read_text().strip()=='3.7.9 DEV' and m['frontend_version']=='3.7.9'
-    assert json.loads((R/P/'manifest.json').read_text())['version']=='3.7.9'
+    assert (R/'VERSION').read_text().strip()=='3.7.10 DEV' and m['frontend_version']=='3.7.10'
+    assert json.loads((R/P/'manifest.json').read_text())['version']=='3.7.10'
     # Native catalog metadata changes may only affect label/help strings.
     a=json.loads(git('show',BASE+':'+P+'catalog.json'));b=json.loads((R/P/'catalog.json').read_text())
     for name in ('parameter_specs',):
@@ -129,7 +129,7 @@ with tempfile.TemporaryDirectory(prefix='wsp-ha317-') as tmp:
     t=Path(tmp);shutil.copytree(R/P,t/P);shutil.copytree(R/'tests',t/'tests');shutil.copyfile(R/'pytest.ini',t/'pytest.ini')
     p=t/'tests/integration/test_shell.py';s=p.read_text()
     # V3.5 role model: 32 configured sources / 64 option fields (CI-verified 3b3de7e; solar_radiation retired, optional roles added).
-    for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.7.9'",1),("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1)]:
+    for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.7.10'",1),("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1)]:
         assert s.count(before)==count,before;s=s.replace(before,after)
     p.write_text(s)
     ha_code=CHANGED is None or any((f.startswith(P) and f.endswith('.py') and not f.endswith(('build_info.py','const.py'))) or f.startswith('tests/integration/') for f in CHANGED)

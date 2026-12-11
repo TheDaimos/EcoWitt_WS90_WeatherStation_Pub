@@ -1,3 +1,9 @@
+# V3.7.10 DEV · Wetter-Karussell: Namen immer mit Platz für zwei Zeilen
+
+- **Kein Springen mehr:** Jeder Name über einem Wetter-Icon reserviert Platz für zwei Zeilen. Wechselt ein Tageswort zwischen ein- und zweizeiliger Darstellung (z. B. „Nebel / zieht auf“), bleiben Icons und Kopfzeile stehen. Kurze Namen stehen mittig in diesem Platz.
+- **Safari/iPad:** Die Breitenmessung der Namen rechnet mit 3 % + 1 px Reserve, weil WebKit Text etwas breiter setzt als gemessen; benachbarte Namen überlappen nicht mehr.
+- Behebt die WebKit-Befunde aus CI 48871069027 (One-Pager nach Rückkehr aus einem Instrument anders hoch, Namen überlappend), die an Tagen mit langen Tageswörtern auftraten.
+
 # V3.7.9 DEV · Karussell-Prüfung kennt zweizeilige Tageswörter
 
 - Keine sichtbare Änderung. Seit V3.7.2 darf ein Tageswort im Karussell bewusst zweizeilig stehen (z. B. „Nebel / zieht auf“). Die Layoutprüfung aus V3.5.1 verlangte immer eine Zeile und schlug an Tagen mit langen Wörtern fehl (CI 48856168426). Mit Freigabe des Betreibers: Namen im Zweizeilen-Modus dürfen höchstens zwei Zeilen haben; alle anderen bleiben einzeilig, Abschneiden und Überlappen bleiben verboten.

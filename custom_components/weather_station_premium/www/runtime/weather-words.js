@@ -218,7 +218,7 @@ export function mottoWord(c,keys,now=Date.now()){
 // ---- fit: long word only where it fits luftig, short form otherwise (hysteresis 24 px); ≥3 words may wrap to 2 lines
 const PAD=6,HYST=24;
 let measureCtx=null;
-function textWidth(el,text){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(el);measureCtx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const ls=parseFloat(cs.letterSpacing)||0;return measureCtx.measureText(text).width+ls*text.length;}
+function textWidth(el,text){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(el);measureCtx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const ls=parseFloat(cs.letterSpacing)||0;return (measureCtx.measureText(text).width+ls*text.length)*1.03+1;} // V3.7.10: 3 % + 1 px safety (WebKit lays text out slightly wider than the canvas measures)
 function balancedLines(el,text){const words=text.split(' ');if(words.length<3)return null;let best=null;for(let i=1;i<words.length;i++){const l1=words.slice(0,i).join(' '),l2=words.slice(i).join(' ');if(words.slice(i).length<2&&i<words.length-1)continue;const m=Math.max(textWidth(el,l1),textWidth(el,l2));if(!best||m<best.m)best={m,l1,l2,single:words.slice(i).length===1};}return best&&!best.single?best:null;}
 // Names may be wider than their icon column as long as neighbouring names keep a gap (adjacent half-widths + GAP ≤ pitch).
 // Every name starts with its day word; on conflict the less important state (higher rank) gives way first:
@@ -226,7 +226,7 @@ function balancedLines(el,text){const words=text.split(' ');if(words.length<3)re
 // HYST px more than needed are free, so nothing flips back and forth.
 const GAP=14;
 function options(n,pair,room){const long=n.dataset.wspLong,short=n.dataset.wspShort||long,o=[{mode:'long',w:textWidth(n,long)}];
- if(!pair&&room){const bl=balancedLines(n,long);if(bl)o.push({mode:'two',w:bl.m,bl});}
+ if(!pair){const bl=balancedLines(n,long);if(bl)o.push({mode:'two',w:bl.m,bl});}
  if(short!==long)o.push({mode:'short',w:textWidth(n,short)});else if(o.length===1)o.push({mode:'short',w:o[0].w});
  return o.sort((a,b)=>({long:0,two:1,short:2}[a.mode]-{long:0,two:1,short:2}[b.mode]));}
 export function shortFits(n){const b=n.parentElement;return !b||textWidth(n,n.dataset.wspShort||n.textContent)<=b.clientWidth+1;}
@@ -259,6 +259,9 @@ export const WORDS_CSS=`.shell>header{position:relative}
 .shell>header>[data-aie-center]>.wsp-motto>span{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:var(--wsp-motto-size,13.5px);line-height:1.2;letter-spacing:.03em;white-space:nowrap;padding:0 .2em;background:linear-gradient(180deg,#ffffff 0%,#e9eef4 45%,#b8c3cf 78%,#9aa6b4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #10161ecc)}
 .shell>header>[data-aie-center]>.wsp-motto[data-warn]>span{background:linear-gradient(180deg,#ffe2b0 0%,#f6b45a 50%,#d98a2c 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 #3d1e06cc)}
 @container station (min-width:760px){.shell>header>[data-aie-center]{--wsp-motto-size:15px}}
-.shell>header>[data-aie-center]>button>span.name[data-wsp-fit=two]{white-space:normal!important;line-height:1.12!important;text-wrap:balance;overflow:visible!important;margin-top:-1.12em}
+/* V3.7.10 (operator): every carousel name reserves two lines, so the header never changes height when a word switches between
+   one and two lines; single-line names sit vertically centred in that space. */
+.shell>header>[data-aie-center]>button>span.name{line-height:1.12!important;margin-top:.56em!important;margin-bottom:.56em!important}
+.shell>header>[data-aie-center]>button>span.name[data-wsp-fit=two]{white-space:normal!important;line-height:1.12!important;text-wrap:balance;overflow:visible!important;margin-top:0!important;margin-bottom:0!important}
 .shell>header>[data-aie-center]>button>span.name[data-wsp-long]{overflow:visible!important;text-overflow:clip!important;flex:none}
 .shell>header>[data-aie-center]>button>span.name[data-wsp-warn]{color:#f2a54a!important;-webkit-text-fill-color:#f2a54a;text-shadow:0 1px 0 #4a2508,0 0 6px #f08a2440}`;
