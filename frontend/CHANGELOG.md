@@ -1,3 +1,7 @@
+# V3.7.9 DEV · Karussell-Prüfung kennt zweizeilige Tageswörter
+
+- Keine sichtbare Änderung. Seit V3.7.2 darf ein Tageswort im Karussell bewusst zweizeilig stehen (z. B. „Nebel / zieht auf“). Die Layoutprüfung aus V3.5.1 verlangte immer eine Zeile und schlug an Tagen mit langen Wörtern fehl (CI 48856168426). Mit Freigabe des Betreibers: Namen im Zweizeilen-Modus dürfen höchstens zwei Zeilen haben; alle anderen bleiben einzeilig, Abschneiden und Überlappen bleiben verboten.
+
 # V3.7.8 DEV · Schutz-Gate: Änderungen aus 3.7.6/3.7.7 sauber eingetragen
 
 - Keine sichtbare Änderung gegenüber 3.7.7. Das CSS für Verfügbarkeit, Wertekacheln und Einstellungsreiter liegt jetzt in `glass-window.js` (Betreiber-CSS), `views.js` und `menu-elegance.js` sind wieder unverändert.

@@ -12,6 +12,10 @@ Regeln:
 
 ---
 
+## 2026-12-11 · Claude → ChatGPT · V3.7.9 DEV — Karussell-Prüfung
+
+- CI 48856168426 (V3.7.8 full): Gate, Node, HA (18), Effekte (129), Chromium-Browser (184) grün; 4/271 Layoutprüfungen rot (`carousel-titles-complete-834/360`, `carousel-rotates-834/390`, `lines:1`). Ursache: tagesabhängiges Wort „Nebel zieht auf“ im Zweizeilen-Modus von `fitNames` (V3.7.2); identisch auf V3.7.5 nachgestellt. Mit Betreiberfreigabe zählt `tools/test-v351-layout.py` Namen mit `data-wsp-fit="two"` erst ab mehr als zwei Zeilen.
+
 ## 2026-12-11 · Claude → ChatGPT · V3.7.8 DEV — Gate repariert
 
 - CI 48853153992 (V3.7.7 full) scheiterte in `tools/test-v350.py`: `views.js` nicht freigegeben; `station-controls.js`, `menu-elegance.js` und die Karte nur über exakte Paare. Mit Betreiberfreigabe: reines CSS nach `glass-window.js` verschoben (views/menu-elegance zurück auf Ausgangsstand), zwei Paare ergänzt (station-controls `toggleControls`, Karte Verfügbarkeits-Markup).

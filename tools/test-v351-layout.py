@@ -7,7 +7,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.7.8/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.7.9/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -90,11 +90,13 @@ with sync_playwright() as pw:
     # 4) V3.5.1 operator improvements: carousel (titles never cut, single line), gold chevrons, brand top-left,
     #    drawer glass + original platinum separators, movable lunar chevron, native rain counter.
     CLOSE="()=>{for(const m of demoCard.shadowRoot.querySelectorAll('dialog.menu[open]'))m.querySelector('[data-close-menu]')?.click();}"
+    # V3.7.9 (operator approval 11.12.2026): since V3.7.2 a day word may be set deliberately in two lines (fitNames mode 'two',
+    # explicit <br>); such names may take at most two lines. Every other name stays single-line; cut and overlap stay forbidden.
     MANY="""()=>{const h=demoCard._rawHass,st=h.states['sensor.wetterstation_wetterzustand'];st.state='dew_possible';st.attributes.nebenzustaende=['cold','sunny_possible','fog_possible','frost','hoarfrost_possible','mist_possible','wet_unknown','precip_recent'];demoCard.hass={...h,states:{...h.states}}}"""
     CAR="""()=>{const el=demoCard.shadowRoot.querySelector('[data-aie-center]'),vis=[...el.querySelectorAll(':scope>button[data-aie-open]')].filter(b=>b.style.display!=='none'&&b.offsetParent);
      const names=vis.map(b=>b.querySelector('.name'));const nav=[...el.querySelectorAll('.aie-nav')];
      return {carousel:el.dataset.carousel,visible:vis.length,cut:names.filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.textContent),
-      lines:names.filter(n=>n.getClientRects().length>1||n.getBoundingClientRect().height>parseFloat(getComputedStyle(n).lineHeight)*1.6).length,
+      lines:names.filter(n=>{const h=n.getBoundingClientRect().height,lh=parseFloat(getComputedStyle(n).lineHeight);return n.dataset.wspFit==='two'?(n.getClientRects().length>1||h>lh*2.6):(n.getClientRects().length>1||h>lh*1.6)}).length,
       navShown:nav.filter(n=>!n.hidden&&n.offsetParent).length,navInCard:nav.filter(n=>!n.hidden).every(n=>{const r=n.getBoundingClientRect(),c=demoCard.shadowRoot.querySelector('ha-card').getBoundingClientRect();return r.left>=c.left-1&&r.right<=c.right+1}),
       overlap:vis.some((b,i)=>vis.some((o,j)=>j>i&&(()=>{const x=b.getBoundingClientRect(),y=o.getBoundingClientRect();return x.left<y.right-1&&y.left<x.right-1})()))}}"""
     SETTLE="""()=>new Promise(res=>{const t0=performance.now(),el=demoCard.shadowRoot.querySelector('[data-aie-center]'),run=()=>[...el.querySelectorAll(':scope>button[data-aie-open]')].flatMap(b=>b.getAnimations()).filter(a=>a.playState==='running'||a.playState==='pending');
@@ -250,7 +252,7 @@ with sync_playwright() as pw:
     p.close()
     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
     p=page(b,1440,900)
-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.7.8');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.7.9');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
     p.close()
     b.close()
