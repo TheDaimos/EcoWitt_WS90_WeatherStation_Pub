@@ -2,9 +2,9 @@
    V3.5.0 world, glass and sky extensions live in weather-effects-extras.js and are driven from the hooks below.
    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
-import {WeatherExtras} from './weather-effects-extras.js?v=3.7.6';
-import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.6';
-import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.6';
+import {WeatherExtras} from './weather-effects-extras.js?v=3.7.7';
+import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.7';
+import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.7';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const fin=v=>typeof v==='number'&&Number.isFinite(v);
@@ -456,21 +456,21 @@ function fireworksSection(stage){
  const test=el('div','wgp-chips');for(const [k,l] of [['21:00','Live-Test 21:00'],['23:55','Live-Test 23:55'],['00:00','Live-Test 00:00'],['end','Test beenden']]){const b=el('button','',l);b.type='button';b.dataset.wgpFwTest=k;test.append(b)}
  const ctl=el('div','wgp-chips');for(const [k,l] of [['finale','Finale ▸'],['midnight','Ab 23:59'],['stop','Stopp']]){const b=el('button','',l);b.type='button';b.dataset.wgpFwCmd=k;ctl.append(b)}
  const one=el('div','wgp-chips wgp-fw-one'),sel=el('select','wgp-fw-select');sel.setAttribute('aria-label','Einzeleffekt');const go=el('button','','Zünden');go.type='button';go.dataset.wgpFwCmd='single';one.append(sel,go);
- import('./fireworks/effects.js?v=3.7.6').then(m=>{for(const k of m.FAMILY_ORDER){const o=document.createElement('option');o.value=k;o.textContent=m.PROFILES[k].label;sel.append(o)}sel.value='kugelblitz'}).catch(()=>{one.hidden=true});
+ import('./fireworks/effects.js?v=3.7.7').then(m=>{for(const k of m.FAMILY_ORDER){const o=document.createElement('option');o.value=k;o.textContent=m.PROFILES[k].label;sel.append(o)}sel.value='kugelblitz'}).catch(()=>{one.hidden=true});
  const status=el('p','wgp-infotext wgp-fw-status');status.dataset.wgpFwStatus='';
  const intro=el('p','','Feuerwerk als simulierte Vorschau: Programme, Finale, Einzeleffekte und die Silvester-Dramaturgie ab 23:59. Es wird nichts beobachtet und kein Kalender aktiviert.');
  const testInfo=el('p','','Live-Test: stellt eine simulierte Silvester-Uhrzeit ein und schließt die Vorschau – das Feuerwerk läuft dann wie an Silvester auf der ganzen Karte. „Test beenden“ oder nach 20 Minuten automatisch zurück zur echten Uhrzeit.');
  const liveInfo=el('p','','„Feuerwerk live“ (Standard: an): an Silvester über die ganze Karte, wo auch Regen und Schnee erscheinen – tagsüber selten, ab 21 Uhr mehr, Höhepunkt um Mitternacht, Ausklang bis zum Morgen des 01.01.');
  const sec=accordion('silvester','Silvester',[live,test,progs,ctl,one,status],{info:[intro,liveInfo,testInfo]});
  let fw=null,loading=null,cal=null,calChunk=0;
- const engine=()=>fw?Promise.resolve(fw):loading||(loading=import('./fireworks/engine.js?v=3.7.6').then(async m=>{
+ const engine=()=>fw?Promise.resolve(fw):loading||(loading=import('./fireworks/engine.js?v=3.7.7').then(async m=>{
   const red=matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   fw=await m.Engine.create(stage,{seed:'wsp-preview',opts:{strobe:!red,flash:red?.35:.7},onStats:st=>{status.textContent=st.renderer==='webgl2'?'':'Darstellung: '+st.renderer;if(cal)calTick(m)}});
   const ui=stage.querySelector('.wgp-ui');if(ui&&fw.canvas)stage.insertBefore(fw.canvas,ui);fw.canvas?.classList.add('wgp-fw-canvas');fw._m=m;return fw}));
  const calTick=m=>{while(fw.sim.t+5>calChunk*60){const start=new Date(cal.getTime()+calChunk*60000),ev=m.planCalendarChunk('wsp-preview',start,60);for(const e of ev){e.t+=calChunk*60;e.eid+=(calChunk+1)*100000}fw.sim.events.push(...ev);calChunk++}};
  const mark=k=>{for(const b of sec.querySelectorAll('[data-wgp-fw]'))b.classList.toggle('on',b.dataset.wgpFw===k)};
  sec.addEventListener('click',async e=>{const b=e.target.closest?.('button');if(!b)return;if(b.dataset.wgpFwTest!==undefined){e.stopPropagation();const k=b.dataset.wgpFwTest,card=stage.getRootNode()?.host;
-   import('./fireworks/live.js?v=3.7.6').then(m=>{if(k==='end'){m.endTest()}else{const y=new Date().getFullYear(),[h,mi]=k.split(':').map(Number);m.startTest(k==='00:00'?new Date(y+1,0,1,0,0,0).getTime()-2000:new Date(y,11,31,h,mi,0).getTime());try{localStorage.setItem('wsp.fireworks.live','1')}catch{}}
+   import('./fireworks/live.js?v=3.7.7').then(m=>{if(k==='end'){m.endTest()}else{const y=new Date().getFullYear(),[h,mi]=k.split(':').map(Number);m.startTest(k==='00:00'?new Date(y+1,0,1,0,0,0).getTime()-2000:new Date(y,11,31,h,mi,0).getTime());try{localStorage.setItem('wsp.fireworks.live','1')}catch{}}
     const close=stage.closest('.menu')?.querySelector('[data-close-menu]');close?.click();setTimeout(()=>card&&m.syncLive(card),400)});return}
   if(b.dataset.wgpFwLive!==undefined){e.stopPropagation();const on=!liveOn();try{localStorage.setItem('wsp.fireworks.live',on?'1':'0')}catch{}b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on);return}const prog=b.dataset.wgpFw,cmd=b.dataset.wgpFwCmd;if(!prog&&!cmd)return;e.stopPropagation();
   const f=await engine();cal=null;

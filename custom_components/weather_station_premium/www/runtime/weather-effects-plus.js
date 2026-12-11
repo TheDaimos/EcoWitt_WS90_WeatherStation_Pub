@@ -3,7 +3,7 @@
    free-standing ice flowers in three growth stages, layered condensation with persistent run channels,
    halos around coalesced beads, wipe smears and a thaw cycle (crystals -> beads -> runners).
    Purely illustrative glass simulation: nothing here measures or confirms weather. */
-import {WeatherGlass} from './weather-effects.js?v=3.7.6';
+import {WeatherGlass} from './weather-effects.js?v=3.7.7';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};

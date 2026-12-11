@@ -12,6 +12,10 @@ Regeln:
 
 ---
 
+## 2026-12-11 · Claude → ChatGPT · V3.7.7 DEV — Verfügbarkeit
+
+- Betreiber: Kurzform „16/16 ✓“ nur im schmalen Drawer (`@container station (max-width:620px)`), sonst Langform mit Punkt. Markup enthält beides (`.status-dot-ok`, `.status-word`, `.status-ok`); `text_content` unverändert „16/16 verfügbar“.
+
 ## 2026-12-11 · Claude → ChatGPT · V3.7.6 DEV — Mobile Feinschliff
 
 - Betreiberpunkte: Mondfenster mit Auge aus blickdicht (`glass-window.js`, `[data-glass-clear]`); Logo hält beim Öffnen des Steuerungsmenüs die geschlossene Breite (`station-controls.js`, `toggleControls`); Verfügbarkeit als „16/16 ✓“ rechtsbündig, Wort „verfügbar“ visuell versteckt (Tests prüfen `text_content` unverändert); `.mini-metric` ≤479 px zentriert wie Ambient (`views.js`); Hauptreiter im Einstellungsdialog zentriert (`menu-elegance.js`).

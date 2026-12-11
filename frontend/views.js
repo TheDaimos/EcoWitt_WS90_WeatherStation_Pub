@@ -11,7 +11,7 @@ export const viewCSS=`
 .overview[data-preset=wind] .wind-module .windread .reading{font-size:clamp(23px,6cqw,48px)}
 @container(min-width:480px){.overview[data-preset=climate] .grid:not([data-cols='1']),.overview[data-preset=rain] .grid:not([data-cols='1']){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container(max-width:479px){.overview[data-preset=clean] .hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.overview[data-preset=ambient] .hero-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.overview[data-preset=ambient] .mini-metric{grid-template-columns:1fr;text-align:center;padding:5px}.overview[data-preset=ambient] .mini-metric ha-icon{grid-row:auto;margin:auto}.overview[data-preset=ambient] .mini-metric .reading{font-size:17px}}
-/* V3.7.6 (operator): on mobile every small value tile is laid out like Ambient – icon above, label and value centered. */
+/* V3.7.7 (operator): on mobile every small value tile is laid out like Ambient – icon above, label and value centered. */
 @container(max-width:479px){.overview[data-preset] .mini-metric{grid-template-columns:1fr;justify-items:center;text-align:center}.overview[data-preset] .mini-metric ha-icon{grid-row:auto;margin:auto}}
 
 /* V1.3.4: flexible wind layout, full-width astronomy and atmospheric surfaces. */

@@ -3,8 +3,8 @@
 // glass and mirrors that surface's coverage mask and clip (Wetterglas-Überdeckung, Räumliche Wetterdarstellung, lunar
 // window). Only the visible slice of the card is simulated on screen; the world is pinned to the card, so a burst scrolls
 // with the page. Density follows the New Year's Eve calendar (calendar.js). Switch "Feuerwerk live" (default on).
-import {Engine,planCalendarChunk,windInput} from './engine.js?v=3.7.6';
-import {intensity} from './calendar.js?v=3.7.6';
+import {Engine,planCalendarChunk,windInput} from './engine.js?v=3.7.7';
+import {intensity} from './calendar.js?v=3.7.7';
 const KEY='wsp.fireworks.live',SIM='wsp.fireworks.at';
 export const liveEnabled=()=>{try{return localStorage.getItem(KEY)!=='0'}catch{return true}};
 export const setLiveEnabled=on=>{try{localStorage.setItem(KEY,on?'1':'0')}catch{}};

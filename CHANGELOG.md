@@ -1,3 +1,7 @@
+# V3.7.7 DEV · Verfügbarkeit: Kurzform nur im Hochformat
+
+- „16/16 ✓“ nur bei schmaler Karte (Handy hoch, bis 620 px); im Querformat, auf Tablet und Desktop wieder „● 16/16 verfügbar“. Rechtsbündig in beiden Fällen.
+
 # V3.7.6 DEV · Mobile Feinschliff: Mondfenster, Logo, Verfügbarkeit, Wertekacheln, Reiter
 
 - **Mondfenster (Auge aus):** Die Scheibe wird blickdicht dunkelblau; Silberrahmen, Glanz und Sterne bleiben, Weichzeichner und Durchsicht entfallen. Wettereffekte bleiben wie bisher draußen. Auge an = Glas wie bisher (bisher blieb das Fenster in beiden Stellungen glasig).
