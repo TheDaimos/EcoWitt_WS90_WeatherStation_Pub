@@ -39,11 +39,11 @@ try:
     if welcome.count() and welcome.is_visible():welcome.locator('[data-close-menu]').first.click();welcome.wait_for(state='hidden')
     page.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')")
     # Season rules (local calendar).
-    s=page.evaluate("""(async()=>{const m=await import('/weather-effects-extras.js?v=3.7.7');const a=m.adventStart(2026),b=m.adventStart(2027);
+    s=page.evaluate("""(async()=>{const m=await import('/weather-effects-extras.js?v=3.7.8');const a=m.adventStart(2026),b=m.adventStart(2027);
       return {a:[a.getMonth(),a.getDate()],b:[b.getMonth(),b.getDate()],eve:m.seasonOf(new Date(2026,11,24,22).getTime()),jan:m.seasonOf(new Date(2027,0,6,22).getTime()),late:m.seasonOf(new Date(2027,0,7,22).getTime()),jul:m.seasonOf(new Date(2026,6,1).getTime())}})()""")
     check('season_advent_start',s['a']==[10,29] and s['b']==[10,28],s)
     check('season_sleigh_window',s['eve']['sleigh'] and s['eve']['eve'] and s['eve']['advent'] and s['jan']['sleigh'] and not s['late']['sleigh'] and not s['jul']['sleigh'] and not s['jul']['advent'],s)
-    off=page.evaluate("""(async()=>{const m=await import('/weather-effects.js?v=3.7.7');const c=document.createElement('canvas');document.body.append(c);const g=new m.WeatherGlass(c,{extended_effects:false,seasonal:false});const r={enabled:g.extras.enabled,seasonal:g.extras.seasonal,lights:g.extras.lights};g.destroy();c.remove();return r})()""")
+    off=page.evaluate("""(async()=>{const m=await import('/weather-effects.js?v=3.7.8');const c=document.createElement('canvas');document.body.append(c);const g=new m.WeatherGlass(c,{extended_effects:false,seasonal:false});const r={enabled:g.extras.enabled,seasonal:g.extras.seasonal,lights:g.extras.lights};g.destroy();c.remove();return r})()""")
     check('config_switches',off=={'enabled':False,'seasonal':False,'lights':False},off)
     # Classic stays untouched by the extensions.
     page.evaluate("demoCard._setWeatherEngine('classic',false)")
@@ -147,7 +147,7 @@ try:
     # Headless WebKit on Linux paints canvases in software (no GPU); its bound only catches runaway costs.
     results['livingplus_winter_ms_per_frame']=round(cost,2);check('frame_cost_bound',cost<(60 if args.browser=='chromium' else 250),cost)
     # Astronomy engine: catalog, calendar maths and the live gate (preview kept separate).
-    am=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.7'),A=await import('./weather-astro.js?v=3.7.7'),D=(y,m,d,h=0)=>Date.UTC(y,m-1,d,h);
+    am=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.8'),A=await import('./weather-astro.js?v=3.7.8'),D=(y,m,d,h=0)=>Date.UTC(y,m-1,d,h);
       const per=C.METEOR_SHOWERS.find(s=>s.iau==='PER'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA'),st=A.skyStatus(D(2026,12,14,1),52.5,13.4),km=[A.moonDistanceKm(D(2026,12,24)),A.moonDistanceKm(D(2027,1,7))];
       const ids=C.SKY_PREVIEW_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
       return {met:C.METEOR_SHOWERS.length,lun:C.LUNAR_ECLIPSES.length,sol:C.SOLAR_ECLIPSES.length,noContacts:C.LUNAR_ECLIPSES.every(e=>!e.contacts),
@@ -157,7 +157,7 @@ try:
     check('astro_shower_profile',am['perPeak']>.9 and am['perOff']==0 and am['quaPeak']>.9 and am['quaWrap']>0,am)
     check('astro_sky_status',am['gem']=='active_possible' and am['below'] and am['nextLunar'],am)
     check('astro_moon_distance',all(356000<k<407500 for k in am['km']) and am['km'][0]!=am['km'][1],am['km'])
-    acc=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.7'),A=await import('./weather-astro.js?v=3.7.7'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA');
+    acc=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.8'),A=await import('./weather-astro.js?v=3.7.8'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA');
       const leap=A.skyStatus(new Date(2028,1,29,23).getTime(),52.5,13.4),dst=[A.skyStatus(new Date(2027,2,28,1,30).getTime(),52.5,13.4),A.skyStatus(new Date(2027,2,28,3,30).getTime(),52.5,13.4)],
         q=[A.showerProfile(qua,new Date(2027,11,31,23).getTime()),A.showerProfile(qua,new Date(2028,0,1,1).getTime())],tt=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>/TT|TD/.test(JSON.stringify(e))),
         win=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>{const d=JSON.stringify(e).match(/20(2[7-9]|3[0-6])-\\d\\d-\\d\\d/);return !!d});
@@ -264,7 +264,7 @@ try:
     check('preview_closed_resumes',page.evaluate("demoCard._effectsPreview===null&&demoCard._glass.paused===false"))
     # V3.7.4 DEV: Silvester-Feuerwerk live (simulated wall clock) – only on New Year's Eve, directly below the live weather glass
     # with the same coverage mask/clip, never takes clicks, switch "Feuerwerk live" turns it off
-    live=lambda at:page.evaluate("async at=>{localStorage.setItem('wsp.fireworks.at',JSON.stringify({at,set:Date.now()}));const m=await import('./fireworks/live.js?v=3.7.7');m.syncLive(demoCard);await new Promise(r=>setTimeout(r,1500));return !!demoCard._wspFireworks}",at)
+    live=lambda at:page.evaluate("async at=>{localStorage.setItem('wsp.fireworks.at',JSON.stringify({at,set:Date.now()}));const m=await import('./fireworks/live.js?v=3.7.8');m.syncLive(demoCard);await new Promise(r=>setTimeout(r,1500));return !!demoCard._wspFireworks}",at)
     check('fireworks_live_off_other_days',live(page.evaluate("new Date(2026,11,10,12,0).getTime()"))==False)
     check('fireworks_live_on_new_years_eve',live(page.evaluate("new Date(2026,11,31,23,58).getTime()")))
     page.wait_for_function("demoCard._wspFireworks&&demoCard._wspFireworks.engine",timeout=30000)

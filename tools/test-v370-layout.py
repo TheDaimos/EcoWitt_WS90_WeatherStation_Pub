@@ -10,7 +10,7 @@ sys.path.insert(0,str(F/'tests'))
 from playwright.sync_api import sync_playwright
 from browser_support import launch
 ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
-out=R/'deliveries/V3.7.7/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+out=R/'deliveries/V3.7.8/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*x):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -25,7 +25,7 @@ def page(b,w,h=900):
     p.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')");p.wait_for_timeout(600);p.evaluate(CLOSE);return p
 def preset(p,name):p.evaluate(f"demoCard._setPreset('{name}')");p.wait_for_timeout(900);p.evaluate(CLOSE)
 VERSION="""async()=>{const v=[...document.querySelectorAll('script[type=module]')].map(s=>s.src).join(' ');return v}"""
-DIALOG="""async(tab)=>{const m=await import('./aie.js?v=3.7.7');m.aieDialog(demoCard,n=>'assets/'+n+'.webp',tab);await new Promise(r=>setTimeout(r,400));}"""
+DIALOG="""async(tab)=>{const m=await import('./aie.js?v=3.7.8');m.aieDialog(demoCard,n=>'assets/'+n+'.webp',tab);await new Promise(r=>setTimeout(r,400));}"""
 with sync_playwright() as pw:
     b=launch(getattr(pw,a.browser))
     # --- wind direction text: serif aged gold like the Beaufort label, capitals kept, glyphs not clipped -----------
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         check(f'aie-settings-pair-{vw}',s['astro'] and (two if cols==2 else stacked),s)
         check(f'aie-icon-size-explanation-below-{vw}',s['smallBelow'] and s['smallCenter']=='center',s)
         if vw==1280:
-            t=p.evaluate("""async()=>{const m=demoCard.shadowRoot.querySelector('.menu'),btn=v=>m.querySelector(`[data-aie-astro-hints="${v?'on':'off'}"]`);const a=await import('./weather-astro.js?v=3.7.7');const before=a.astroHintsOn();
+            t=p.evaluate("""async()=>{const m=demoCard.shadowRoot.querySelector('.menu'),btn=v=>m.querySelector(`[data-aie-astro-hints="${v?'on':'off'}"]`);const a=await import('./weather-astro.js?v=3.7.8');const before=a.astroHintsOn();
              btn(!before).click();await new Promise(r=>setTimeout(r,400));const mid=a.astroHintsOn(),pressed=btn(mid).getAttribute('aria-pressed');btn(before).click();await new Promise(r=>setTimeout(r,400));return [before,mid,a.astroHintsOn(),pressed]}""")
             check('aie-astro-hints-toggle-roundtrip',t[0]!=t[1] and t[2]==t[0] and t[3]=='true',t)
         p.close()

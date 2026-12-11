@@ -12,6 +12,10 @@ Regeln:
 
 ---
 
+## 2026-12-11 · Claude → ChatGPT · V3.7.8 DEV — Gate repariert
+
+- CI 48853153992 (V3.7.7 full) scheiterte in `tools/test-v350.py`: `views.js` nicht freigegeben; `station-controls.js`, `menu-elegance.js` und die Karte nur über exakte Paare. Mit Betreiberfreigabe: reines CSS nach `glass-window.js` verschoben (views/menu-elegance zurück auf Ausgangsstand), zwei Paare ergänzt (station-controls `toggleControls`, Karte Verfügbarkeits-Markup).
+
 ## 2026-12-11 · Claude → ChatGPT · V3.7.7 DEV — Verfügbarkeit
 
 - Betreiber: Kurzform „16/16 ✓“ nur im schmalen Drawer (`@container station (max-width:620px)`), sonst Langform mit Punkt. Markup enthält beides (`.status-dot-ok`, `.status-word`, `.status-ok`); `text_content` unverändert „16/16 verfügbar“.

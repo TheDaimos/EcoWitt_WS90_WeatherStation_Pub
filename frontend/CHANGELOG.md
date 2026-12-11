@@ -1,3 +1,9 @@
+# V3.7.8 DEV · Schutz-Gate: Änderungen aus 3.7.6/3.7.7 sauber eingetragen
+
+- Keine sichtbare Änderung gegenüber 3.7.7. Das CSS für Verfügbarkeit, Wertekacheln und Einstellungsreiter liegt jetzt in `glass-window.js` (Betreiber-CSS), `views.js` und `menu-elegance.js` sind wieder unverändert.
+- Die zwei Logik-Änderungen (Logobreite beim Öffnen des Menüs, Verfügbarkeitstext) sind als exakte Paare im Schutz-Gate eingetragen (`tools/v351-exact-pairs.json`, `tools/test-v350.py`); das Gate bleibt sonst unverändert streng.
+- Behoben: QA-Lauf 48853153992 brach im Gate ab, weil diese Änderungen nicht eingetragen waren.
+
 # V3.7.7 DEV · Verfügbarkeit: Kurzform nur im Hochformat
 
 - „16/16 ✓“ nur bei schmaler Karte (Handy hoch, bis 620 px); im Querformat, auf Tablet und Desktop wieder „● 16/16 verfügbar“. Rechtsbündig in beiden Fällen.

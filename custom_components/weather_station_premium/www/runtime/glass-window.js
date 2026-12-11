@@ -3,13 +3,13 @@
    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
-import {lightPhase} from './weather-words.js?v=3.7.7';
-import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.7';
+import {lightPhase} from './weather-words.js?v=3.7.8';
+import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.8';
 // V3.7.4 DEV (Claude): Silvester-Feuerwerk live – the engine module is only loaded when the New Year's Eve calendar asks
 // for fireworks (31.12. to the morning of 01.01.) or a live layer exists; otherwise this costs one date check per update.
 let fwLive=null;
 function syncFireworks(card){const on=card._wspFireworks||(()=>{try{if(localStorage.getItem('wsp.fireworks.live')==='0')return false;const o=JSON.parse(localStorage.getItem('wsp.fireworks.at')||'null'),run=o?Date.now()-(o.set||Date.now()):0;const d=o&&Number.isFinite(o.at)&&run<20*60000?new Date(o.at+run):new Date();return fireworksIntensity(d).value>0}catch{return false}})();
- if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.7')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
+ if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.8')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
  if(!card._wspFwTimer){card._wspFwTimer=setInterval(()=>{if(!card.isConnected){clearInterval(card._wspFwTimer);card._wspFwTimer=null;card._wspFireworks?.destroy();card._wspFireworks=null;return}syncFireworks(card)},30000)}}
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
@@ -520,7 +520,16 @@ export const lunarGlassCSS=`.moon-cycle>.wsp-glass-toggle{position:absolute;righ
 .moon-cycle>.wsp-glass-toggle:hover img{filter:drop-shadow(0 0 5px #f4c368aa) brightness(1.12)}
 .moon-cycle>.wsp-glass-toggle:active img{transform:scale(.9)}
 .moon-cycle>.wsp-glass-toggle:focus-visible{outline:2px solid #e9cf96;outline-offset:1px}
-/* V3.7.7 (operator): eye off = solid pane. The window becomes opaque deep blue; rim, glints and sheen stay, blur and see-through go. */
+/* V3.7.6/3.7.7 (operator): availability always right-aligned. Wide drawers (landscape, tablet, desktop) keep '● 16/16 verfügbar';
+   narrow drawers (phone portrait) switch to the short form '16/16 ✓'. The word stays for screen readers and tests. */
+[data-system-controls] .system-drawer .status-row{justify-content:flex-end}
+.status-row>[data-status]{margin-left:auto;white-space:nowrap}.status-row>[data-status] .status-ok{display:none;width:14px;height:14px;margin-left:7px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.6l3.6 3.6L13.6 4' fill='none' stroke='%2379cb96' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px #79cb96aa)}
+@container station (max-width:620px){.system-drawer .status-row>[data-status] .status-word{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}.system-drawer .status-row>[data-status] .status-dot-ok{display:none}.system-drawer .status-row>[data-status] .status-ok{display:inline-block}.system-drawer .status-row{column-gap:4px}.system-drawer .diag-meters{gap:2px!important}.system-drawer .diag-meters>.diag-button{padding-inline:1px!important}.system-drawer .status-row>[data-status]{padding-inline:9px!important}.system-drawer .status-row>[data-status] .status-ok{width:12px;height:12px;margin-left:5px}}
+/* V3.7.6 (operator): on mobile every small value tile is laid out like Ambient – icon above, label and value centered. */
+@container(max-width:479px){.shell .overview[data-preset] .mini-metric{grid-template-columns:1fr;justify-items:center;text-align:center}.shell .overview[data-preset] .mini-metric ha-icon{grid-row:auto;margin:auto}}
+/* V3.7.6 (operator): the main tabs of the settings dialog sit centered like the other buttons; auto margins keep the first tab reachable when the row scrolls. */
+.menu.menu[data-aie-dialog] .menubox .aie-primary-nav>button:first-child{margin-left:auto!important}.menu.menu[data-aie-dialog] .menubox .aie-primary-nav>button:last-child{margin-right:auto!important}
+/* V3.7.6 (operator): eye off = solid pane. The window becomes opaque deep blue; rim, glints and sheen stay, blur and see-through go. */
 .overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle[data-glass-clear]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  box-shadow:0 0 1px rgba(255,255,255,.7),0 0 6px rgba(226,236,255,.38),0 0 20px rgba(172,198,255,.3),0 22px 48px rgba(0,0,0,.58),
   inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 36px rgba(160,186,255,.09),inset 0 0 0 3000px rgba(12,19,34,.93)!important}`;
