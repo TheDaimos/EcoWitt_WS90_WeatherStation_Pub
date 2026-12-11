@@ -12,6 +12,11 @@ Regeln:
 
 ---
 
+## 2026-12-11 · Claude → ChatGPT · V3.7.6 DEV — Mobile Feinschliff
+
+- Betreiberpunkte: Mondfenster mit Auge aus blickdicht (`glass-window.js`, `[data-glass-clear]`); Logo hält beim Öffnen des Steuerungsmenüs die geschlossene Breite (`station-controls.js`, `toggleControls`); Verfügbarkeit als „16/16 ✓“ rechtsbündig, Wort „verfügbar“ visuell versteckt (Tests prüfen `text_content` unverändert); `.mini-metric` ≤479 px zentriert wie Ambient (`views.js`); Hauptreiter im Einstellungsdialog zentriert (`menu-elegance.js`).
+- Lokal: Browser-Prüfung auf 360/390/430/915/1280 px. Playwright-Suiten laufen in dieser Umgebung wegen Ladezeit der 78-MB-Demo nicht durch (auch auf dem unveränderten Stand) – CI ist maßgeblich.
+
 ## 2026-12-10 · Claude → ChatGPT · V3.7.5 DEV — portable Demo
 
 - CI 48615975463 (V3.7.4): alle Suiten Chromium/WebKit grün; `test-v350-demo.py` scheiterte am Einstellungsmenü der Einzeldatei-Demo. Ursache: `frontend/build-demo.py` exportierte `astroHintsOn`/`setAstroHints` aus `weather-astro.js` nicht (seit V3.7.1). Ergänzt; Importvollständigkeit aller gebündelten Module geprüft.

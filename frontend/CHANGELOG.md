@@ -1,3 +1,11 @@
+# V3.7.6 DEV · Mobile Feinschliff: Mondfenster, Logo, Verfügbarkeit, Wertekacheln, Reiter
+
+- **Mondfenster (Auge aus):** Die Scheibe wird blickdicht dunkelblau; Silberrahmen, Glanz und Sterne bleiben, Weichzeichner und Durchsicht entfallen. Wettereffekte bleiben wie bisher draußen. Auge an = Glas wie bisher (bisher blieb das Fenster in beiden Stellungen glasig).
+- **Logo „Weather Station“ auf dem Handy:** behält beim Öffnen des Steuerungsmenüs die Größe des geschlossenen Menüs (wuchs bisher um rund 45 %).
+- **Verfügbarkeit:** Kurzform „16/16“ mit grünem Häkchen (bei fehlenden Entitäten „15/16“ mit gelbem Punkt), immer rechtsbündig; ab ca. 390 px Breite in einer Zeile mit Kondensator, Batterie und Empfang. Das Wort „verfügbar“ bleibt für Screenreader erhalten.
+- **Untere Wertekacheln auf dem Handy:** in Clean, Climate, Wind, Rain und Astronomy wie in Ambient – Icon oben, Name und Wert zentriert. Tablet und Desktop unverändert.
+- **Einstellungsdialog:** Reiter Aktuell · Analyse · Wetterjournal · Einstellungen zentriert; beim Wischen bleibt der erste Reiter erreichbar.
+
 # V3.7.5 DEV · Portable Demo: Einstellungsmenü wieder vollständig
 
 - Behoben (seit V3.7.1): In der portablen Einzeldatei-Demo fehlten die Funktionen für „Astronomische Hinweise“; das Einstellungsmenü brach dort still ab und zeigte die Einrichtung (CI 48615975463, `test-v350-demo.py`). Das Demo-Bauskript reicht sie jetzt weiter; alle Importe der gebündelten Module wurden gegen die Bündelliste geprüft – es fehlten genau diese zwei.
