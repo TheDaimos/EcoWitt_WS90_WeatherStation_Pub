@@ -31,7 +31,7 @@ check('sofa-sunday',occasion(at(2026,12,13,14),['moderate_rain'],{temperature:6}
 
 // wording follows how clear the measurement is
 const W=(k,mw,others=[],extra={})=>stateWord(card(k,others,mw,extra),k,at(2026,12,10,12));
-check('dew-stages',['Tau möglich','Feuchte Luft'].includes(W('dew_possible',{humidity:93,dew_delta:1.4}).text)&&['Taunass','Alles nass vom Tau','Nasses Gras'].includes(W('dew_possible',{humidity:99,dew_delta:.3}).text),null);
+check('dew-stages',['Feuchte Luft','Hohe Luftfeuchte'].includes(W('dew_possible',{humidity:93,dew_delta:1.4}).text)&&['Taunass','Alles nass vom Tau','Nasses Gras'].includes(W('dew_possible',{humidity:99,dew_delta:.3}).text),null);
 check('rain-never-moeglich',['light_rain','moderate_rain','heavy_rain','precip_recent','drizzle_possible'].every(k=>!/möglich/.test(W(k,{rain_rate:5}).text)),null);
 check('storm-warn',W('storm',{wind10:80}).warn===true&&W('storm',{wind10:120}).short==='Orkan',null);
 check('ice-warn-all-stages',[{temperature:1.5},{temperature:-.5},{temperature:-2,rain15:.2}].every(mw=>W('ice',mw).warn),null);
@@ -51,4 +51,8 @@ check('occasion-on-harmless',occasionWord(card('cold',[],{temperature:3}),'cold'
 {const m=mottoWord(card('cold',[],{temperature:3}),['cold'],at(2026,12,24,18));check('motto-occasion',m&&m.occasion==='xmas'&&!m.warn,m);}
 {const m=mottoWord(card('summer_day',[],{temperature:27,dew_point:12}),['summer_day'],at(2026,7,7,11));check('motto-saying',m&&!m.warn&&m.text&&m.text!=='Sommertag',m);}
 check('icons-plain-terms',['storm','heat','summer_day','uv_high','thunderstorm','extreme_heat'].every(k=>{const t=W(k,{wind10:80,temperature:39,uv:7}).text;return !/!$/.test(t)&&!/^(Achtung|Vorsicht)/.test(t);}),null);
+// V3.7.11 (operator rule): the word catalogue never hedges – no "möglich", "wahrscheinlich", "vermutlich", "Neigung" in any shown word
+{const fs=await import('node:fs');const src=fs.readFileSync(new URL('../frontend/weather-words.js',import.meta.url),'utf8').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'');
+ const lits=[...src.matchAll(/'([^'\n]*)'/g)].map(m=>m[1]);const hedge=lits.filter(t=>/möglich|mögl\.|wahrscheinlich|vermutlich|eigung\b/i.test(t));
+ check('no-hedge-words',lits.length>200&&hedge.length===0,hedge);}
 const tag=bad.length?'FAIL':'PASS';console.log(tag,'V3.7.2 word checks',n,bad);process.exit(bad.length?1:0);

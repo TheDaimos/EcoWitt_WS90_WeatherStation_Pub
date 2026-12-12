@@ -3,13 +3,13 @@
    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
-import {lightPhase} from './weather-words.js?v=3.7.10';
-import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.10';
+import {lightPhase} from './weather-words.js?v=3.7.11';
+import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.11';
 // V3.7.4 DEV (Claude): Silvester-Feuerwerk live – the engine module is only loaded when the New Year's Eve calendar asks
 // for fireworks (31.12. to the morning of 01.01.) or a live layer exists; otherwise this costs one date check per update.
 let fwLive=null;
 function syncFireworks(card){const on=card._wspFireworks||(()=>{try{if(localStorage.getItem('wsp.fireworks.live')==='0')return false;const o=JSON.parse(localStorage.getItem('wsp.fireworks.at')||'null'),run=o?Date.now()-(o.set||Date.now()):0;const d=o&&Number.isFinite(o.at)&&run<20*60000?new Date(o.at+run):new Date();return fireworksIntensity(d).value>0}catch{return false}})();
- if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.10')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
+ if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.11')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
  if(!card._wspFwTimer){card._wspFwTimer=setInterval(()=>{if(!card.isConnected){clearInterval(card._wspFwTimer);card._wspFwTimer=null;card._wspFireworks?.destroy();card._wspFireworks=null;return}syncFireworks(card)},30000)}}
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
@@ -462,8 +462,10 @@ function syncOverviewStats(card){const root=card.shadowRoot;for(const pan of roo
 // V3.7.2: the astronomy line names the same light phase as the weather icons ("Abenddämmerung", "Einbrechende Nacht" …);
 // the technical twilight term, the solar altitude and the measured light stay available in the tooltip.
 function syncSolarPhase(card){const el=card.shadowRoot?.querySelector('[data-solar-phase]');if(!el)return;
- // the card may rewrite this line after our pass (sky render in a later frame): follow every rewrite, one frame later
- if(!el._wspPhaseMO&&typeof MutationObserver==='function'){let q=false;el._wspPhaseMO=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;if(el.isConnected)syncSolarPhase(card);});});el._wspPhaseMO.observe(el,{childList:true,subtree:true,characterData:true});}
+ // the card may rewrite this line after our pass (sky render in a later frame): follow every rewrite before the next paint.
+ // V3.7.11: microtask instead of the next animation frame – the technical label never shows for a frame, and frozen or
+ // throttled frames (WebKit, background tabs) no longer leave it standing. Equal content ends the exchange.
+ if(!el._wspPhaseMO&&typeof MutationObserver==='function'){let q=false;el._wspPhaseMO=new MutationObserver(()=>{if(q)return;q=true;queueMicrotask(()=>{q=false;if(el.isConnected)syncSolarPhase(card);});});el._wspPhaseMO.observe(el,{childList:true,subtree:true,characterData:true});}
 if(!el.innerHTML){el.removeAttribute('title');return;}
  const lp=lightPhase(card);if(!lp)return;const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const html=' · <b>'+esc(lp.text)+'</b>',title=lp.tech+(lp.measured?' · '+lp.measured:'');if(el.innerHTML!==html)el.innerHTML=html;if(el.title!==title){el.title=title;el.setAttribute('aria-description',title);}}

@@ -1,3 +1,11 @@
+# V3.7.11 DEV · Klare Wetterwörter ohne „möglich“, Lichtphase ohne Flackern
+
+- **Keine Absicherungswörter mehr:** Der Sprachkatalog sagt nie mehr „möglich“, „wahrscheinlich“, „vermutlich“ oder „Neigung“. Die erste Stufe beschreibt, was gemessen wird; Gefahren sind klare Warnungen:
+  Feuchte Luft (statt Tau möglich) · Trübe Luft (statt Nebel möglich) · Leicht diesig (statt Dunst möglich) · Kalter Boden (statt Reif möglich) · Winterluft (statt Schnee möglich) · Nasskalt (statt Schneeregen möglich) · Vorsicht, rutschig (statt Glätte möglich) · Spiegelglatt / Vorsicht, Glatteis · Vorsicht, Blitzeis · Vorsicht, Eisregen.
+- Wort-Test prüft den ganzen Katalog: kein Absicherungswort in irgendeinem angezeigten Wort.
+- **Lichtphase:** Die Astronomie-Zeile übernimmt das Wort der Wetter-Icons vor dem nächsten Bildaufbau statt einen Frame später – kein kurzes Aufblitzen des Fachbegriffs mehr, auch nicht in Safari (WebKit-Befund `solar-dawn` aus CI 48898930148).
+- Noch offen (zweiter Schritt): Grundnamen im geschützten Wetterkatalog (z. B. in Erklärtexten und Wetterjournal).
+
 # V3.7.10 DEV · Wetter-Karussell: Namen immer mit Platz für zwei Zeilen
 
 - **Kein Springen mehr:** Jeder Name über einem Wetter-Icon reserviert Platz für zwei Zeilen. Wechselt ein Tageswort zwischen ein- und zweizeiliger Darstellung (z. B. „Nebel / zieht auf“), bleiben Icons und Kopfzeile stehen. Kurze Namen stehen mittig in diesem Platz.

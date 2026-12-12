@@ -1,6 +1,7 @@
 /* Weather Station Premium · V3.7.2 DEV (Claude) · human weather words.
    One place decides what the weather icons and the astronomy line say:
-   - the wording follows how clear the measurement is ("Tau möglich" … "Taunass"); measured things never say "möglich",
+   - the wording follows how clear the measurement is ("Feuchte Luft" … "Taunass"). V3.7.11 (operator rule): no hedge words at all –
+     never "möglich", "wahrscheinlich", "vermutlich" or "Neigung"; words describe what is measured, hazards are plain warnings ("Vorsicht, …"),
    - one word per day, state and stage, rolled deterministically (same word on every view and device that day),
    - every stage has a short form; fitNames() shows the long word only where it fits without squeezing (with hysteresis),
    - warnings are marked (amber), playful sayings and occasions can be switched off ("Lockere Sprüche"),
@@ -69,24 +70,24 @@ function isSummerNight(now){const m=new Date(now).getMonth();return m>=4&&m<=7;}
 
 // ---- weather words ---------------------------------------------------------------------------------------------------
 const W={
- dew_possible:[S('Tau möglich',['Tau möglich','Feuchte Luft']),S('Taubildung',['Tau bildet sich','Taubildung','Feucht vom Tau']),S('Taunass',['Taunass','Alles nass vom Tau','Nasses Gras'])],
+ dew_possible:[S('Feuchte Luft',['Feuchte Luft','Hohe Luftfeuchte']),S('Taubildung',['Tau bildet sich','Taubildung','Feucht vom Tau']),S('Taunass',['Taunass','Alles nass vom Tau','Nasses Gras'])],
  wet_unknown:[S('Feucht',['Es ist feucht','Nasse Oberflächen']),S('Noch nass',['Noch nass vom Regen'])],
- fog_possible:[S('Nebel möglich',['Nebel möglich','Leichte Nebelneigung']),S('Neblig',['Nebel zieht auf','Nebelneigung','Neblig-trüb','Milchglas']),S('Nebel',['Nebel','Nebelsuppe','Waschküche','Nebelwand','~Blindflug','~Dicke Luft'])],
- mist_possible:[S('Diesig',['Etwas diesig','Dunst möglich']),S('Dunstig',['Diesig','Dunstig','Milchige Luft'])],
- hoarfrost_possible:[S('Reif möglich',['Reif möglich','Bodenfrost möglich']),S('Reifbildung',['Reif bildet sich','Reifbildung']),S('Reif',['Reif','Weiß bereift'])],
+ fog_possible:[S('Trübe Luft',['Trübe Luft','Feucht-kühl']),S('Neblig',['Nebel zieht auf','Neblig-trüb','Milchglas']),S('Nebel',['Nebel','Nebelsuppe','Waschküche','Nebelwand','~Blindflug','~Dicke Luft'])],
+ mist_possible:[S('Diesig',['Etwas diesig','Leicht diesig']),S('Dunstig',['Diesig','Dunstig','Milchige Luft'])],
+ hoarfrost_possible:[S('Kalter Boden',['Kalter Boden','Frostiger Boden']),S('Reifbildung',['Reif bildet sich','Reifbildung']),S('Reif',['Reif','Weiß bereift'])],
  drizzle_possible:[S('Niesel',['Es nieselt','Nieselregen','Feiner Regen'])],
  light_rain:[S('Tröpfeln',['Es tröpfelt','Ein paar Tropfen','~Das meiste fällt daneben']),S('Leichter Regen',['Leichter Regen','Es regnet leicht'])],
  moderate_rain:[S('Regen',['Es regnet','Regen','Ordentlicher Regen','~Schirmwetter','~Gummistiefelwetter','~Gut fürs Gras'])],
  heavy_rain:[S('Starkregen',['Starkregen','Es schüttet','Kräftiger Regen'],true),S('Wolkenbruch',['Wolkenbruch','Es gießt in Strömen','Es gießt aus Eimern','Achtung, Starkregen!'],true)],
  precip_recent:[S('Regen',['Es regnet','Regen gemessen'])],
- snow_possible:[S('Schnee möglich',['Schnee möglich','Nasser Schnee möglich']),S('Schneeflocken',['Schnee liegt in der Luft','Schneeflocken unterwegs']),S('Schnee',['Es schneit','Schneefall','Flockenwirbel'])],
- sleet_possible:[S('Schneeregen mögl.',['Schneeregen möglich','Regen mit Flocken möglich']),S('Schneeregen',['Schneeregen im Anflug','Schneematsch von oben'])],
+ snow_possible:[S('Winterluft',['Winterluft','Kalt & feucht']),S('Schneeflocken',['Schnee liegt in der Luft','Schneeflocken unterwegs']),S('Schnee',['Es schneit','Schneefall','Flockenwirbel'])],
+ sleet_possible:[S('Nasskalt',['Nasskalt','Kalt & nass']),S('Schneeregen',['Schneeregen im Anflug','Schneematsch von oben'])],
  cold:[S('Kühl',['Frisch','Kühl']),S('Kalt',['Kalt','Knapp über null'])],
  frost:[S('Frostig',['Leichter Frost','Frostig','~Handschuhwetter']),S('Frost',['Frost','Es friert','Knackig kalt','~Mütze auf!','~Scheibe kratzen einplanen'])],
  severe_frost:[S('Strenger Frost',['Strenger Frost','Klirrende Kälte'],true),S('Bitterkalt',['Eisige Kälte','Bitterkalt','Achtung, bitterkalt!'],true)],
- ice:[S('Glätte möglich',['Glätte möglich','Vorsicht, rutschig','Achtung, Glatteis möglich'],true),S('Glättegefahr',['Glättegefahr','Vorsicht, glatt','Vorsicht, Glätte!'],true),S('Glatteis',['Glatteisgefahr','Spiegelglatt möglich'],true)],
- sunrise_ice_possible:[S('Blitzeis möglich',['Blitzeis am Morgen möglich','Morgens Glättegefahr','Blitz- & Glatteis'],true)],
- freezing_rain_possible:[S('Eisregen möglich',['Eisregen möglich','Gefrierender Regen möglich'],true),S('Eisregen',['Eisregen','Gefrierender Regen – Vorsicht'],true)],
+ ice:[S('Rutschig',['Vorsicht, rutschig','Rutschige Stellen'],true),S('Glättegefahr',['Glättegefahr','Vorsicht, glatt','Vorsicht, Glätte!'],true),S('Glatteis',['Glatteisgefahr','Vorsicht, Glatteis','Spiegelglatt'],true)],
+ sunrise_ice_possible:[S('Blitzeis',['Vorsicht, Blitzeis','Morgens Glättegefahr','Blitz- & Glatteis'],true)],
+ freezing_rain_possible:[S('Eisregen',['Vorsicht, Eisregen','Gefrierende Nässe'],true),S('Eisregen',['Eisregen','Gefrierender Regen – Vorsicht'],true)],
  sunny_possible:[S('Sonnig',['Sonnig','Freundlich','Sonnenschein']),S('Sonne satt',['Strahlender Sonnenschein','Sonne satt','Wolkenlos wirkend'])],
  partly_cloudy_possible:[S('Wechselhaft',['Wechselhaft','Sonne und Wolken','Mal Sonne, mal Wolken']),S('Wolkig',['Heiter bis wolkig','Gedämpfte Sonne'])],
  overcast_possible:[S('Bedeckt',['Bedeckt','Grauer Himmel','Wolkenverhangen']),S('Trüb',['Düster','Trüber Tag','Grau in grau'])],
@@ -218,7 +219,7 @@ export function mottoWord(c,keys,now=Date.now()){
 // ---- fit: long word only where it fits luftig, short form otherwise (hysteresis 24 px); ≥3 words may wrap to 2 lines
 const PAD=6,HYST=24;
 let measureCtx=null;
-function textWidth(el,text){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(el);measureCtx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const ls=parseFloat(cs.letterSpacing)||0;return (measureCtx.measureText(text).width+ls*text.length)*1.03+1;} // V3.7.10: 3 % + 1 px safety (WebKit lays text out slightly wider than the canvas measures)
+function textWidth(el,text){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(el);measureCtx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const ls=parseFloat(cs.letterSpacing)||0;return (measureCtx.measureText(text).width+ls*text.length)*1.03+1;} // V3.7.11: 3 % + 1 px safety (WebKit lays text out slightly wider than the canvas measures)
 function balancedLines(el,text){const words=text.split(' ');if(words.length<3)return null;let best=null;for(let i=1;i<words.length;i++){const l1=words.slice(0,i).join(' '),l2=words.slice(i).join(' ');if(words.slice(i).length<2&&i<words.length-1)continue;const m=Math.max(textWidth(el,l1),textWidth(el,l2));if(!best||m<best.m)best={m,l1,l2,single:words.slice(i).length===1};}return best&&!best.single?best:null;}
 // Names may be wider than their icon column as long as neighbouring names keep a gap (adjacent half-widths + GAP ≤ pitch).
 // Every name starts with its day word; on conflict the less important state (higher rank) gives way first:

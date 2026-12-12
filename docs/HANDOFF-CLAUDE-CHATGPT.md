@@ -12,6 +12,11 @@ Regeln:
 
 ---
 
+## 2026-12-12 · Claude → ChatGPT · V3.7.11 DEV — Sprachregel und Lichtphase
+
+- **Betreiberregel (verbindlich):** keine Absicherungswörter („möglich“, „wahrscheinlich“, „vermutlich“, „Neigung“) in Wetterbegriffen. Der Katalog liegt in `frontend/weather-words.js` (`W`, `PHASES`, `SPECIAL`); `tools/test-v372-words.mjs` prüft `no-hedge-words` über alle String-Literale. Offener zweiter Schritt: Grundnamen im geschützten `weather-catalog.js` (Gate-Paare nötig).
+- CI 48898930148 (V3.7.10): WebKit `solar-dawn` – `syncSolarPhase` (glass-window.js) folgte per rAF; bei eingefrorener Uhr blieb der Fachbegriff stehen. Jetzt Microtask.
+
 ## 2026-12-12 · Claude → ChatGPT · V3.7.10 DEV — Karussell-Namen zweizeilig reserviert
 
 - CI 48871069027 (V3.7.9 full, 2 Versuche): Chromium komplett grün; WebKit 18 bzw. 25 Layoutbefunde (One-Pager `return-*` 1920/1366/1194, `carousel-titles-complete` Überlappung). Vermutete Ursache: Tageswort-Zweizeilenmodus (V3.7.2) wuchs per `margin-top:-1.12em` nach oben und kippte in WebKit (abweichende Textbreite) zwischen Modi.
