@@ -99,6 +99,8 @@ Die ausgeführten automatisierten Abrufe benutzten äquivalente Python-GETs mit 
 
 **Niederschlagssemantik:** `RWS_10` sind Intervallhöhen; MOSMIX `RR1c` beschreibt die vorhergehende Stunde relativ zum Vorhersagezeitpunkt. `RSK` ist ein Tagesprodukt. `RR6`/`RR6c` sind überlappende Sechsstundenfenster und dürfen nicht stündlich aufaddiert werden. Wassermasse `1 kg/m²` entspricht `1 mm` Wasseräquivalent; Schneewasseräquivalent ist keine Schneehöhe in cm. Summen nur über disjunkte, vollständig belegte Intervalle derselben Station/Quelle bilden; Lücken, Stationswechsel und Tagesgrenzen offenlegen. WSP-Gerätezähler und bestehende Statistikidentitäten bleiben unangetastet.
 
+Die zusätzlich direkt geprüfte [CDC-Niederschlagsbeschreibung](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/BESCHREIBUNG_obsgermany-climate-10min-precipitation_de.pdf), S.2–3, nennt geräteabhängige Zeitstempel/Latenzen: bei rain[e]H3 das Intervallende, bei Pluvio Ott im Mittel etwa fünf Minuten Versatz. Für eine kombinierte Nässe-/Frostregel daher Metadaten berücksichtigen und keine pauschale Zeitverschiebung für alle Stationen erfinden. Auch die Bedeutung des Niederschlagsindikators hängt vom QN ab; der DWD beschreibt einen bekannten Widerspruch bei Indikator 2 und positiver Menge in ungeprüften Daten. Solche Fälle als Qualitätskonflikt behandeln.
+
 ### 3.3 Standort und Warngebietszuordnung
 
 Ein Standortabruf ist kein „nächster Warnkreis“: Ein Punkt muss in einer gültigen Warngeometrie bzw. nachgewiesen zugehörigen Warnzelle liegen. Eine entfernte Nachbargemeinde darf nicht warnend auf den eigenen Standort übertragen werden.

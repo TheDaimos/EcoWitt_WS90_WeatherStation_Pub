@@ -52,12 +52,42 @@ $env:WSP_BEFORE='236396506a7287310cacea47027733db431c0209'
 python -B tools/test-v350.py
 ```
 
-Das bestehende Quick-Gate wird unverändert ausgeführt. Es vergleicht Commitstände, deshalb nach dem Dokumentationscommit. Vollständige Browser-/HA-/Demo-Produktabnahme gehört nicht zur Rechercheiteration; keine bestehenden Testbedingungen werden angepasst.
+Das bestehende Quick-Gate wurde unverändert nach dem ersten Dokumentationscommit `eab70a5a789b2a8e29215bfc7d5b7cfc34b3e349` ausgeführt. Es vergleicht Commitstände. Die spätere Dokumentationsvervollständigung ändert keine geprüfte Produkt-/Testdatei.
 
-**Ausführungsergebnis des Quick-Gates und finale Dokumentationsprüfung:** wird vor dem abschließenden Push unten ergänzt.
+**Ergebnis: 27/27 Dokumentationsprüfungen bestanden; Quick-Gate nicht insgesamt grün.** Zehn Testgruppen bestanden; anschließend Stopp am fehlenden externen DRA-Referenzbestand. Kein Produktfehler aus diesem Recherche-Diff abgeleitet und keine rote Prüfung unterdrückt.
+
+| Prüfung | Tatsächlicher Befund |
+|---|---|
+| Dokumente | UTF-8/JSON, relative Links, Pflichtkapitel, Codefences, Whitespace, 60/53/70-Evidenzsummen: **27 bestanden**. |
+| Produkt-/Test-/Workflow-Preservation gegen `2363965` | **Leerer Diff** für alle geschützten Verzeichnisse, VERSION, CHANGELOG und Lizenzdateien. |
+| `runtime-and-preservation` | **Bestanden** im LF-/UTF-8-Quellstand, einschließlich Runtime-Manifest/Originalassets/Katalog. |
+| `sensor-intelligence-profile` | **Bestanden**. |
+| `test-v350-about.mjs` | **Bestanden**: Lizenz-/Urheber-/Brand-Parität und Bedienhilfen. |
+| `test-v311-terminology.mjs` | **Bestanden**. |
+| `test-v310-sensor-status.mjs` | **Bestanden**. |
+| `test-history.mjs` | **Bestanden**, acht Prüfungen. |
+| `test-effects-astronomy.mjs` | **Bestanden**. |
+| `test-aie-journal.mjs` | **Bestanden**. |
+| `test-moon-selection.mjs` | **Bestanden**. |
+| `words-v372` | **Bestanden**, 36 Wortprüfungen. |
+| `dra-consumer` | **Nicht bestanden / Referenz fehlt**: `ModuleNotFoundError: _wsp_dra_reference.project_catalog`. Der Test erwartet den nicht versionierten Bestand `deliveries/V3.0.0/references/dra-v2`. Keine andere DRA-Version als Ersatz eingeschleust. |
+| `dra-remote` / Demo-Build | Vom Quick-Gate nach dessen Abbruch **nicht erreicht**. Der Remote-Test ist zudem fest an `develop/v3.7` gebunden; dieser Review-Branch wird dort weder veröffentlicht noch zum Bestehen des Tests vorgetäuscht. |
+| Browser, native HA, Companion, Installation | **Nicht ausgeführt**, keine Produktänderung und keine Phase-2-Abnahme. |
+
+**Windows-Umgebungsbefunde:** Der erste direkte Lauf stoppte bei `AIE-assets.json`: `core.autocrlf=true` wandelt Frontenddateien in CRLF um, während `.gitattributes` die installierte Runtime bytegenau in LF erhält. Runtime-Gitblob und Manifest stimmen tatsächlich überein. Deshalb wurde ausschließlich außerhalb des Worktrees ein `git -c core.autocrlf=false archive` erzeugt und entpackt, nicht der Produktcode umgeschrieben. Ein erster Archivlauf ohne diese explizite Option zeigte denselben Effekt. Danach erforderte die Windows-Standardkodierung UTF-8 sowohl für den Elternprozess als auch dessen Unterprozesse (`PYTHONUTF8=1`, `PYTHONIOENCODING=utf-8`); sonst scheiterten Umlautvergleich bzw. die Ausgabe des Häkchens. Mit diesen Umgebungswerten bestand der unveränderte Preservation-/Node-Teil. Keine Engine-Version oder Testgrenze wurde geändert.
+
+Der erfolgreiche Teil und der DRA-Abbruch sind als strukturierte Testliste und vollständiges lokales Log erhalten:
+
+```text
+C:\Git\Work\Temp\dwd-phase1-20261212\quick-gate-final.log
+C:\Git\Work\Temp\dwd-phase1-20261212\qa-lf-source\deliveries\V3.7.13\qa\results.json
+C:\Git\Work\Temp\dwd-phase1-20261212\docs-validation.json
+```
+
+Die technischen Arbeitsdateien `export_for_qa.py`, `check_line_endings.py` und `validate_docs.py` sind ebenfalls dort lokal vorhanden, nicht im öffentlichen Index. Bei Wiederholung des unveränderten Quick-Gates im LF-Export wurden `GIT_DIR` auf das Metadatenverzeichnis des Review-Worktrees und `GIT_WORK_TREE` auf den Export gesetzt, damit dessen `git show`-/Diff-Prüfungen weiterhin die echten Commitobjekte nutzen. Der Export enthält exakt dieselben Produktblobs; nur die Review-Dokumente wurden anschließend vervollständigt.
 
 ## Synchronisationsvertrag und Phase-2-Grenze
 
-Nur `review/v3.8-dwd-konzept` darf aktualisiert werden, ohne Force-Push, Merge, PR-Veröffentlichung oder Release. Der tatsächliche Remote-HEAD wird nach dem Push erneut gelesen und mit dem lokalen Commit verglichen; dessen Dateiliste muss ausschließlich `docs/dwd/` betreffen. Der abschließende Chat verlinkt den unveränderlichen Commit und das darin liegende Konzept. Die letzte Commit-ID wird nicht als Selbstreferenz in die eigene Commitdatei geschrieben.
+Nur `review/v3.8-dwd-konzept` darf aktualisiert werden, ohne Force-Push, Merge, PR-Veröffentlichung oder Release. Unmittelbar vor dem Abschluss war der Remote-Eingangsstand weiterhin `236396506a7287310cacea47027733db431c0209`. Der tatsächliche Remote-HEAD wird nach dem Push erneut gelesen und mit dem lokalen Commit verglichen; dessen Dateiliste muss ausschließlich `docs/dwd/` betreffen. Der abschließende Chat verlinkt den unveränderlichen Commit und das darin liegende Konzept. Die letzte Commit-ID wird nicht als Selbstreferenz in die eigene Commitdatei geschrieben.
 
 Keine Installation erforderlich: Dies ist ein Dokumentationsstand. Kein neues Installations-ZIP, keine neue Runtime oder private PKG, keine simulierte UI als angeblich laufendes Produkt. Echte versiongleiche ZIP-/Demo-/Browserlieferungen entstehen erst im gesondert freizugebenden Phase-2-Auftrag. Reale HA-/Companion-/Sensorabnahme bleibt offen.
