@@ -32,6 +32,7 @@ check('sofa-sunday',occasion(at(2026,12,13,14),['moderate_rain'],{temperature:6}
 // wording follows how clear the measurement is
 const W=(k,mw,others=[],extra={})=>stateWord(card(k,others,mw,extra),k,at(2026,12,10,12));
 check('dew-stages',['Feuchte Luft','Hohe Luftfeuchte'].includes(W('dew_possible',{humidity:93,dew_delta:1.4}).text)&&['Taunass','Alles nass vom Tau','Nasses Gras'].includes(W('dew_possible',{humidity:99,dew_delta:.3}).text),null);
+check('fog-floor-measured',!/möglich/.test(W('fog_possible',{humidity:99,dew_delta:.3}).text)&&W('fog_possible',{humidity:99,dew_delta:.3}).short==='Neblig',W('fog_possible',{humidity:99,dew_delta:.3}));
 check('rain-never-moeglich',['light_rain','moderate_rain','heavy_rain','precip_recent','drizzle_possible'].every(k=>!/möglich/.test(W(k,{rain_rate:5}).text)),null);
 check('storm-warn',W('storm',{wind10:80}).warn===true&&W('storm',{wind10:120}).short==='Orkan',null);
 check('ice-warn-all-stages',[{temperature:1.5},{temperature:-.5},{temperature:-2,rain15:.2}].every(mw=>W('ice',mw).warn),null);
@@ -51,8 +52,17 @@ check('occasion-on-harmless',occasionWord(card('cold',[],{temperature:3}),'cold'
 {const m=mottoWord(card('cold',[],{temperature:3}),['cold'],at(2026,12,24,18));check('motto-occasion',m&&m.occasion==='xmas'&&!m.warn,m);}
 {const m=mottoWord(card('summer_day',[],{temperature:27,dew_point:12}),['summer_day'],at(2026,7,7,11));check('motto-saying',m&&!m.warn&&m.text&&m.text!=='Sommertag',m);}
 check('icons-plain-terms',['storm','heat','summer_day','uv_high','thunderstorm','extreme_heat'].every(k=>{const t=W(k,{wind10:80,temperature:39,uv:7}).text;return !/!$/.test(t)&&!/^(Achtung|Vorsicht)/.test(t);}),null);
-// V3.7.11 (operator rule): the word catalogue never hedges – no "möglich", "wahrscheinlich", "vermutlich", "Neigung" in any shown word
+// V3.7.11 (operator rule): the word catalogue never hedges – no "wahrscheinlich", "vermutlich", "Neigung"; "möglich" only in the
+// six approved phrases, and at most one icon of the carousel says "möglich"
 {const fs=await import('node:fs');const src=fs.readFileSync(new URL('../frontend/weather-words.js',import.meta.url),'utf8').replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'');
- const lits=[...src.matchAll(/'([^'\n]*)'/g)].map(m=>m[1]);const hedge=lits.filter(t=>/möglich|mögl\.|wahrscheinlich|vermutlich|eigung\b/i.test(t));
- check('no-hedge-words',lits.length>200&&hedge.length===0,hedge);}
+ const OK=new Set(['Nebel möglich','Reif möglich','Bodenfrost möglich','Schnee möglich','Schneeregen möglich','Glätte möglich']);
+ const lits=[...src.matchAll(/'([^'\n]*)'/g)].map(m=>m[1]);const hedge=lits.filter(t=>/möglich|mögl\.|wahrscheinlich|vermutlich|eigung\b/i.test(t)&&!OK.has(t));
+ check('no-hedge-words',lits.length>200&&hedge.length===0,hedge);
+ const ks=['fog_possible','hoarfrost_possible','snow_possible','sleet_possible','ice'],seen=[];let worst=0;
+ for(const mw of [{},{temperature:.5,humidity:96},{temperature:1.5,humidity:92,dew_delta:1},{temperature:-.5,humidity:97,dew_delta:.4}])for(const main of ks){
+  const others=ks.filter(x=>x!==main);for(let d=1;d<=28;d++){const now=at(2026,12,d,8);const n=ks.map(k=>stateWord(card(main,others,mw),k,now)?.text||'').filter(t=>/möglich/.test(t));seen.push(...n);worst=Math.max(worst,n.length);}}
+ check('max-two-moeglich-over-three-icons',worst>=1&&worst<=2,{worst,used:[...new Set(seen)]});
+ const k3=['fog_possible','snow_possible','ice'];let worst3=0;
+ for(const main of k3)for(let d=1;d<=28;d++){const now=at(2026,12,d,8),o=k3.filter(x=>x!==main);worst3=Math.max(worst3,k3.map(k=>stateWord(card(main,o,{}),k,now)?.text||'').filter(t=>/möglich/.test(t)).length);}
+ check('max-one-moeglich-up-to-three-icons',worst3===1,worst3);}
 const tag=bad.length?'FAIL':'PASS';console.log(tag,'V3.7.2 word checks',n,bad);process.exit(bad.length?1:0);

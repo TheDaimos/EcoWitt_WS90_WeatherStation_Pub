@@ -1,3 +1,11 @@
+# V3.7.12 DEV · „möglich“ mit Regel statt überall
+
+- **„möglich“ nur noch gezielt:** erlaubt ausschließlich in „Nebel möglich“, „Reif möglich“, „Bodenfrost möglich“, „Schnee möglich“, „Schneeregen möglich“ und „Glätte möglich“ – und nur in der untersten Stufe, solange die Messung unklar ist.
+- **Höchstens eines im Karussell:** Nur ein Icon sagt „möglich“ (Gefahren zuerst, dann Karussell-Reihenfolge); bei mehr als drei Icons ist ein zweites erlaubt, aber nur an jedem zweiten Tag. Alle anderen zeigen ihr klares Wort (Trübe Luft, Bodenfrost, Winterluft, Nasskalt, Rutschige Stellen …).
+- **Reif:** „Bodenfrost“ statt „Kalter Boden“.
+- **Nebel mit Messwert-Untergrenze:** Ab 98 % Luftfeuchte und ≤ 0,5 K Taupunktabstand mindestens „Neblig“ (Nebel zieht auf, Neblig-trüb, Milchglas) – unabhängig von der AIE-Nebelstufe, nie „Nebel möglich“.
+- Wort-Test: erlaubte „möglich“-Begriffe, höchstens eins bis drei Icons / zwei darüber, Nebel-Untergrenze (36 Prüfungen).
+
 # V3.7.11 DEV · Klare Wetterwörter ohne „möglich“, Lichtphase ohne Flackern
 
 - **Keine Absicherungswörter mehr:** Der Sprachkatalog sagt nie mehr „möglich“, „wahrscheinlich“, „vermutlich“ oder „Neigung“. Die erste Stufe beschreibt, was gemessen wird; Gefahren sind klare Warnungen:

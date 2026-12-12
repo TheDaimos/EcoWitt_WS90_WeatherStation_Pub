@@ -1,7 +1,9 @@
 /* Weather Station Premium · V3.7.2 DEV (Claude) · human weather words.
    One place decides what the weather icons and the astronomy line say:
-   - the wording follows how clear the measurement is ("Feuchte Luft" … "Taunass"). V3.7.11 (operator rule): no hedge words at all –
-     never "möglich", "wahrscheinlich", "vermutlich" or "Neigung"; words describe what is measured, hazards are plain warnings ("Vorsicht, …"),
+   - the wording follows how clear the measurement is ("Feuchte Luft" … "Taunass"). V3.7.11 (operator rule): no hedge words –
+     never "wahrscheinlich", "vermutlich" or "Neigung"; "möglich" only for Nebel, Reif/Bodenfrost, Schnee, Schneeregen and Glätte, and at most ONE
+     icon in the carousel says "möglich" (hazards first, then carousel order) – with more than three icons a second one on every
+     other day; the others show their plain measured word,
    - one word per day, state and stage, rolled deterministically (same word on every view and device that day),
    - every stage has a short form; fitNames() shows the long word only where it fits without squeezing (with hysteresis),
    - warnings are marked (amber), playful sayings and occasions can be switched off ("Lockere Sprüche"),
@@ -15,6 +17,7 @@ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const FUN_KEY='wsp.fun.sayings';
 // '~' marks a playful saying (shown only with "Lockere Sprüche"), w:true marks a warning stage (amber name).
 const S=(s,words,w=false)=>({s,words,w});
+const MAYBE=/möglich/;
 const RAIN=['drizzle_possible','light_rain','moderate_rain','heavy_rain','precip_recent','freezing_rain_possible'];
 const SNOW=['snow_possible','sleet_possible'];
 const HAZARD=new Set(['sunrise_ice_possible','thunderstorm','freezing_rain_possible','ice','heavy_rain','storm','storm_gust','severe_frost','extreme_heat','stormy']);
@@ -72,20 +75,20 @@ function isSummerNight(now){const m=new Date(now).getMonth();return m>=4&&m<=7;}
 const W={
  dew_possible:[S('Feuchte Luft',['Feuchte Luft','Hohe Luftfeuchte']),S('Taubildung',['Tau bildet sich','Taubildung','Feucht vom Tau']),S('Taunass',['Taunass','Alles nass vom Tau','Nasses Gras'])],
  wet_unknown:[S('Feucht',['Es ist feucht','Nasse Oberflächen']),S('Noch nass',['Noch nass vom Regen'])],
- fog_possible:[S('Trübe Luft',['Trübe Luft','Feucht-kühl']),S('Neblig',['Nebel zieht auf','Neblig-trüb','Milchglas']),S('Nebel',['Nebel','Nebelsuppe','Waschküche','Nebelwand','~Blindflug','~Dicke Luft'])],
+ fog_possible:[S('Trübe Luft',['Nebel möglich','Trübe Luft','Feucht-kühl']),S('Neblig',['Nebel zieht auf','Neblig-trüb','Milchglas']),S('Nebel',['Nebel','Nebelsuppe','Waschküche','Nebelwand','~Blindflug','~Dicke Luft'])],
  mist_possible:[S('Diesig',['Etwas diesig','Leicht diesig']),S('Dunstig',['Diesig','Dunstig','Milchige Luft'])],
- hoarfrost_possible:[S('Kalter Boden',['Kalter Boden','Frostiger Boden']),S('Reifbildung',['Reif bildet sich','Reifbildung']),S('Reif',['Reif','Weiß bereift'])],
+ hoarfrost_possible:[S('Bodenfrost',['Reif möglich','Bodenfrost möglich','Bodenfrost','Frostiger Boden']),S('Reifbildung',['Reif bildet sich','Reifbildung']),S('Reif',['Reif','Weiß bereift'])],
  drizzle_possible:[S('Niesel',['Es nieselt','Nieselregen','Feiner Regen'])],
  light_rain:[S('Tröpfeln',['Es tröpfelt','Ein paar Tropfen','~Das meiste fällt daneben']),S('Leichter Regen',['Leichter Regen','Es regnet leicht'])],
  moderate_rain:[S('Regen',['Es regnet','Regen','Ordentlicher Regen','~Schirmwetter','~Gummistiefelwetter','~Gut fürs Gras'])],
  heavy_rain:[S('Starkregen',['Starkregen','Es schüttet','Kräftiger Regen'],true),S('Wolkenbruch',['Wolkenbruch','Es gießt in Strömen','Es gießt aus Eimern','Achtung, Starkregen!'],true)],
  precip_recent:[S('Regen',['Es regnet','Regen gemessen'])],
- snow_possible:[S('Winterluft',['Winterluft','Kalt & feucht']),S('Schneeflocken',['Schnee liegt in der Luft','Schneeflocken unterwegs']),S('Schnee',['Es schneit','Schneefall','Flockenwirbel'])],
- sleet_possible:[S('Nasskalt',['Nasskalt','Kalt & nass']),S('Schneeregen',['Schneeregen im Anflug','Schneematsch von oben'])],
+ snow_possible:[S('Winterluft',['Schnee möglich','Winterluft','Kalt & feucht']),S('Schneeflocken',['Schnee liegt in der Luft','Schneeflocken unterwegs']),S('Schnee',['Es schneit','Schneefall','Flockenwirbel'])],
+ sleet_possible:[S('Nasskalt',['Schneeregen möglich','Nasskalt','Kalt & nass']),S('Schneeregen',['Schneeregen im Anflug','Schneematsch von oben'])],
  cold:[S('Kühl',['Frisch','Kühl']),S('Kalt',['Kalt','Knapp über null'])],
  frost:[S('Frostig',['Leichter Frost','Frostig','~Handschuhwetter']),S('Frost',['Frost','Es friert','Knackig kalt','~Mütze auf!','~Scheibe kratzen einplanen'])],
  severe_frost:[S('Strenger Frost',['Strenger Frost','Klirrende Kälte'],true),S('Bitterkalt',['Eisige Kälte','Bitterkalt','Achtung, bitterkalt!'],true)],
- ice:[S('Rutschig',['Vorsicht, rutschig','Rutschige Stellen'],true),S('Glättegefahr',['Glättegefahr','Vorsicht, glatt','Vorsicht, Glätte!'],true),S('Glatteis',['Glatteisgefahr','Vorsicht, Glatteis','Spiegelglatt'],true)],
+ ice:[S('Rutschig',['Glätte möglich','Rutschige Stellen','Vorsicht, rutschig'],true),S('Glättegefahr',['Glättegefahr','Vorsicht, glatt','Vorsicht, Glätte!'],true),S('Glatteis',['Glatteisgefahr','Vorsicht, Glatteis','Spiegelglatt'],true)],
  sunrise_ice_possible:[S('Blitzeis',['Vorsicht, Blitzeis','Morgens Glättegefahr','Blitz- & Glatteis'],true)],
  freezing_rain_possible:[S('Eisregen',['Vorsicht, Eisregen','Gefrierende Nässe'],true),S('Eisregen',['Eisregen','Gefrierender Regen – Vorsicht'],true)],
  sunny_possible:[S('Sonnig',['Sonnig','Freundlich','Sonnenschein']),S('Sonne satt',['Strahlender Sonnenschein','Sonne satt','Wolkenlos wirkend'])],
@@ -125,7 +128,7 @@ function stage(k,f,a,ctx){
  switch(k){
  case 'dew_possible':return ge(rh,98)&&le(dd,.5)?2:ge(rh,95)&&le(dd,1)?1:0;
  case 'wet_unknown':return ge(r15,.05)?1:0;
- case 'fog_possible':return a.nebel==='sehr hoch'?2:a.nebel==='hoch'?1:0;
+ case 'fog_possible':return a.nebel==='sehr hoch'?2:a.nebel==='hoch'||(ge(rh,98)&&le(dd,.5))?1:0; // V3.7.12: measured floor – 98 % / ≤0.5 K is never "Nebel möglich"
  case 'mist_possible':return ge(rh,95)?1:0;
  case 'hoarfrost_possible':return le(t,-2)&&ge(rh,97)&&le(dd,.5)?2:lt(t,0)&&ge(rh,95)?1:0;
  case 'light_rain':return rate!==null&&rate<.3?0:1;
@@ -198,7 +201,14 @@ export function stateWord(c,k,now=Date.now()){
  else if(LIGHT.has(k)){if(!lp)return null;entry=PHASES[lp.key];id='lp|'+lp.key;return {text:lp.text,short:entry.s,warn:false,fun:false,light:true};}
  else if(W[k]){st=stage(k,f,a,ctx);entry=W[k][Math.min(st,W[k].length-1)];id=k+'|'+st;}
  else return null;
- const text=pick(entry.words,day+'|'+id)||entry.s;return {text,short:entry.s,warn:!!entry.w,fun:false,entry,id,day};}
+ // V3.7.11 (operator): at most one "möglich" in the carousel (two with more than three icons, kept rare) – only the first state (hazards first, then carousel order) whose current stage
+ // offers a "möglich" word may use it; every other state falls back to its plain words.
+ let words=entry.words;
+ if(!sp&&words.some(t=>MAYBE.test(t))){const order=[...cands.filter(x=>HAZARD.has(x)),...cands.filter(x=>!HAZARD.has(x))].filter(x=>W[x]&&W[x][Math.min(stage(x,f,a,ctx),W[x].length-1)].words.some(t=>MAYBE.test(t)));
+  // more than three icons: a second "möglich" is tolerated, but only on every other day (kept rare on purpose)
+  const i=order.indexOf(k),ok=i===0||(i===1&&cands.length>3&&hash(day+'|maybe2')%2===0);
+  if(!ok)words=words.filter(t=>!MAYBE.test(t));}
+ const text=pick(words,day+'|'+id)||entry.s;return {text,short:entry.s,warn:!!entry.w,fun:false,entry,id,day};}
 // The main state may carry an occasion (festive days always, ordinary ones on every second time window).
 export function occasionWord(c,mainKey,now=Date.now()){
  if(!funOn())return null;const a=obj(stateOf(c)?.attributes),f=obj(a.messwerte),cands=[stateOf(c)?.state,...(Array.isArray(a.nebenzustaende)?a.nebenzustaende:[])].filter(Boolean);
@@ -219,7 +229,7 @@ export function mottoWord(c,keys,now=Date.now()){
 // ---- fit: long word only where it fits luftig, short form otherwise (hysteresis 24 px); ≥3 words may wrap to 2 lines
 const PAD=6,HYST=24;
 let measureCtx=null;
-function textWidth(el,text){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(el);measureCtx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const ls=parseFloat(cs.letterSpacing)||0;return (measureCtx.measureText(text).width+ls*text.length)*1.03+1;} // V3.7.11: 3 % + 1 px safety (WebKit lays text out slightly wider than the canvas measures)
+function textWidth(el,text){measureCtx=measureCtx||document.createElement('canvas').getContext('2d');const cs=getComputedStyle(el);measureCtx.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const ls=parseFloat(cs.letterSpacing)||0;return (measureCtx.measureText(text).width+ls*text.length)*1.03+1;} // V3.7.12: 3 % + 1 px safety (WebKit lays text out slightly wider than the canvas measures)
 function balancedLines(el,text){const words=text.split(' ');if(words.length<3)return null;let best=null;for(let i=1;i<words.length;i++){const l1=words.slice(0,i).join(' '),l2=words.slice(i).join(' ');if(words.slice(i).length<2&&i<words.length-1)continue;const m=Math.max(textWidth(el,l1),textWidth(el,l2));if(!best||m<best.m)best={m,l1,l2,single:words.slice(i).length===1};}return best&&!best.single?best:null;}
 // Names may be wider than their icon column as long as neighbouring names keep a gap (adjacent half-widths + GAP ≤ pitch).
 // Every name starts with its day word; on conflict the less important state (higher rank) gives way first:

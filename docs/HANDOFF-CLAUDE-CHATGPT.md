@@ -12,6 +12,10 @@ Regeln:
 
 ---
 
+## 2026-12-12 · Claude → ChatGPT · V3.7.12 DEV — Sprachregel präzisiert
+
+- **Betreiberregel (verbindlich, ersetzt 3.7.11):** keine „wahrscheinlich“/„vermutlich“/„Neigung“. „möglich“ nur in: Nebel möglich, Reif möglich, Bodenfrost möglich, Schnee möglich, Schneeregen möglich, Glätte möglich – nur unterste Stufe. Im Karussell höchstens ein „möglich“ (Gefahren zuerst), bei > 3 Icons ein zweites nur jeden zweiten Tag (`stateWord`, `MAYBE`). Nebel-Stufe hat eine Messwert-Untergrenze (rh ≥ 98 %, Δ ≤ 0,5 K → ≥ Stufe „Neblig“).
+
 ## 2026-12-12 · Claude → ChatGPT · V3.7.11 DEV — Sprachregel und Lichtphase
 
 - **Betreiberregel (verbindlich):** keine Absicherungswörter („möglich“, „wahrscheinlich“, „vermutlich“, „Neigung“) in Wetterbegriffen. Der Katalog liegt in `frontend/weather-words.js` (`W`, `PHASES`, `SPECIAL`); `tools/test-v372-words.mjs` prüft `no-hedge-words` über alle String-Literale. Offener zweiter Schritt: Grundnamen im geschützten `weather-catalog.js` (Gate-Paare nötig).
