@@ -2,7 +2,7 @@
  "frontend/aie.js": [
   [
    "m './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS=WEATHER_LABELS;\nconst ICONS=WEATHER_DEFAULTS;\nconst PARAMS=Object.freeze({\"rh\": {\"la",
-   "m './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.12';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.12';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.12';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};\nconst ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};\nconst PARAMS=Object.freeze({\"rh\": {\"la"
+   "m './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.13';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.13';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};\nconst ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};\nconst PARAMS=Object.freeze({\"rh\": {\"la"
   ],
   [
    "chneehoehe']);\nconst MEASURED=new Set(['light_rain','moderate_rain','heavy_rain'",
@@ -99,6 +99,10 @@
   [
    "dback(c,'Heartbeat-Schwellen gespeichert.');return true;}\n if(d.aieWeatherSize){",
    "dback(c,'Heartbeat-Schwellen gespeichert.');return true;}\n if(d.aieFun){setFun(c,d.aieFun==='on');for(const n of m.querySelectorAll('[data-aie-fun]'))n.setAttribute('aria-pressed',String((n.dataset.aieFun==='on')===funOn()));c._aieHTML='';const ce=c.shadowRoot.querySelector('[data-aie-center]');if(ce)ce._aieHTML='';aieUpdate(c,asset);feedback(c,'Lockere Sprüche '+(funOn()?'an':'aus')+'.');return true;}\n if(d.aieAstroHints){setAstroHints(c,d.aieAstroHints==='on');for(const n of m.querySelectorAll('[data-aie-astro-hints]'))n.setAttribute('aria-pressed',String((n.dataset.aieAstroHints==='on')===astroHintsOn()));feedback(c,'Astronomische Hinweise '+(astroHintsOn()?'an':'aus')+'.');return true;}\n if(d.aieGlassInstruments){setGlassInstruments(c,d.aieGlassInstruments==='on');for(const n of m.querySelectorAll('[data-aie-glass-instruments]'))n.setAttribute('aria-pressed',String((n.dataset.aieGlassInstruments==='on')===glassInstrumentsOn(c)));feedback(c,'Gläserne Instrumente '+(glassInstrumentsOn(c)?'an':'aus')+'.');return true;}\n if(d.aieWeatherSize){"
+  ],
+  [
+   "if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1))b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});",
+   "if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1)){const animation=b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});/* WebKit 2405 can retain a finished FLIP transform; remove only this completed reorder effect. */animation?.finished.then(()=>animation.cancel(),()=>{});}"
   ]
  ],
  "frontend/about.js": [

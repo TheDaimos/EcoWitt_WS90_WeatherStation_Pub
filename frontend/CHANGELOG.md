@@ -1,3 +1,12 @@
+# V3.7.13 DEV · WebKit-Layout und abgeschlossene Karussellbewegungen
+
+Weather Station Premium by Christian Köhler.
+
+- **One-Pager:** Instrumente und Himmelsfeld behalten im angepassten Grid ihre volle Zeilenhöhe, auch wenn WebKit beim SVG-Austausch die automatische Füllhöhe verliert.
+- **Karussell:** Abgeschlossene FLIP-Bewegungen werden ausdrücklich entfernt; Feder, Bewegungsdauer, reduzierte Bewegung und Wetterwörter bleiben erhalten. Die geschützte Änderung ist als exaktes Gate-Paar dokumentiert.
+- **Prüfung:** Mondfenster und Solar-Nachführung werden mit dem rAF-Vergleichsstand und beiden aktuellen Engines geprüft. Ausgeführte Ergebnisse und Freigabestand stehen in `docs/V3.7.13-WEBKIT-TESTREPORT.md`.
+- Versions-/Cache-Marker 3.7.13; Frontend und installierte Runtime bytegleich. Keine neuen YAML-Optionen oder PKG-Änderung.
+
 # V3.7.12 DEV · „möglich“ mit Regel statt überall
 
 - **„möglich“ nur noch gezielt:** erlaubt ausschließlich in „Nebel möglich“, „Reif möglich“, „Bodenfrost möglich“, „Schnee möglich“, „Schneeregen möglich“ und „Glätte möglich“ – und nur in der untersten Stufe, solange die Messung unklar ist.

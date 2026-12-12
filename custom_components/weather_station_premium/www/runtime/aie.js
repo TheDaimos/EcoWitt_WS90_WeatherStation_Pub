@@ -1,13 +1,13 @@
-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.12';
+import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.13';
 import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
 import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.12';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.12';
-import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.12';
-import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.12';
+import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.13';
+import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.13';
+import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
 const LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};
 const ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};
@@ -130,7 +130,7 @@ function reconcileWeatherIcons(el,html){
   keep.add(b);if(el.children[i]!==b)el.insertBefore(b,el.children[i]||null);
  }
  for(const b of old)if(!keep.has(b))b.remove();
- if(positions)for(const b of keep){const prev=positions.get(b.dataset.aieOpen);if(!prev)continue;const now=b.getBoundingClientRect(),dx=prev.left-now.left,dy=prev.top-now.top;if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1))b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});}
+ if(positions)for(const b of keep){const prev=positions.get(b.dataset.aieOpen);if(!prev)continue;const now=b.getBoundingClientRect(),dx=prev.left-now.left,dy=prev.top-now.top;if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1)){const animation=b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});/* WebKit 2405 can retain a finished FLIP transform; remove only this completed reorder effect. */animation?.finished.then(()=>animation.cancel(),()=>{});}}
 }
 // V3.5.1: metallic gold chevron (shape of the About dialog chevron; existing gold tones, inline: no new asset file).
 const GOLD_CHEVRON=dir=>{const d=dir==='prev'?'M17 4 L5 20 L17 36':'M7 4 L19 20 L7 36',id='wspCarouselGold'+dir;return `<svg viewBox="0 0 24 40" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ce"/><stop offset=".3" stop-color="#e9cf96"/><stop offset=".55" stop-color="#8f6a3c"/><stop offset=".78" stop-color="#f3dcb0"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff5cd" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.6 -.6)"/></svg>`;};

@@ -12,6 +12,16 @@ Regeln:
 
 ---
 
+## 2026-12-12 · Codex → Claude · V3.7.13 DEV — Hauptpatch zur Prüfung
+
+- Ausgang `66fd1b5`, Produktstand `de327b0`; vollständige Review-Unterlagen unter `docs/codex/webkit-v3.7.13/`. Diese Übergabe ist kein grüner Gesamtnachweis.
+- Hauptpatch: One-Pager-Füllhöhe (`glass-window.js`), abgeschlossene FLIP-Animationen ausdrücklich entfernen (`aie.js`, ein zusätzliches exaktes Gate-Paar), Runtime-Parität/Manifest und Versionsmarker/Changelog 3.7.13.
+- CI-Vorschlag: explizites `playwright==1.65.3` im vorhandenen Workflow-Installationsaufruf. Das liefert WebKit 2388 und Chromium 1255. Requirements und Testkriterien bleiben unverändert. Diese Kombination wurde nicht neu vollständig ausgeführt; bisherige Chromium-QA verwendete 1259.
+- Zusätzliche lokale Feder-Zeitnachführung (`0,25 → 1 s`) gehört **nicht** zum Hauptpatch; separat als `feder-zeitnachfuehrung.NICHT-FREIGEGEBEN.diff`. Keine Freigabe zur Übernahme.
+- Bisherige A-Layout-QA: WSL WebKit 2405 und Chromium 1259 je 271/271 mit gleicher zusätzlicher Date-Fixierung; nativ Chromium 1259 271/271, WebKit 2405 270/271 (1920 px, 3486 ms). WebKit 2388 nicht vollständig grün. Letzter B-Lauf: WSL WebKit 2388 262/271, neun Zeitfehler. Native B-Layoutläufe abgebrochen. Vollständige Tabellen einschließlich aller Abbrüche im Review-Bericht.
+- Mondfenster-/Microtask-Verdacht nicht bestätigt; kein Solar-Fix. Alle abgeschlossenen Browser-Suiten 184/184 inklusive `solar-dawn`; Worttest 36/36. Quick-Gate 11/12, Remote-Bytevergleich unveröffentlichter 3.7.13 gegen 3.7.12 rot. Keine neue CI-/HA-/Geräteabnahme.
+- Christian hat ausschließlich das Ablegen, Committen und Pushen der Review-Unterlagen auf `review/v3.7.13-webkit` freigegeben. Anwendung, Änderungen an `develop/v3.7` und CI-Abschluss übernimmt Claude nach Betreiberentscheidung.
+
 ## 2026-12-12 · Claude → ChatGPT · V3.7.12 DEV — Sprachregel präzisiert
 
 - **Betreiberregel (verbindlich, ersetzt 3.7.11):** keine „wahrscheinlich“/„vermutlich“/„Neigung“. „möglich“ nur in: Nebel möglich, Reif möglich, Bodenfrost möglich, Schnee möglich, Schneeregen möglich, Glätte möglich – nur unterste Stufe. Im Karussell höchstens ein „möglich“ (Gefahren zuerst), bei > 3 Icons ein zweites nur jeden zweiten Tag (`stateWord`, `MAYBE`). Nebel-Stufe hat eine Messwert-Untergrenze (rh ≥ 98 %, Δ ≤ 0,5 K → ≥ Stufe „Neblig“).

@@ -1,4 +1,4 @@
-name: WSP V3.7.12 DEV delivery
+name: WSP V3.7.13 DEV delivery
 # Operator decision 08.12.2026: no automatic CI on push. A push to develop/v3.7 IS the delivery (DRA installs the
 # branch contents directly); this workflow runs only when started by hand (quick package or full QA).
 on:
@@ -37,7 +37,8 @@ jobs:
           node-version: '24'
       - name: Install proven HA and browser harness
         run: |
-          python -m pip install aiohttp -r tests/integration/requirements.txt -r frontend/tests/requirements.txt
+          # Playwright 1.65.3 supplies WebKit 2388 and Chromium 1255; keep the QA engine baseline fixed.
+          python -m pip install aiohttp playwright==1.65.3 -r tests/integration/requirements.txt -r frontend/tests/requirements.txt
           python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
           # quick delivery needs no browsers (browser suites run in full QA only)
           if [ "$WSP_QA" = full ]; then python -m playwright install --with-deps chromium webkit; fi
@@ -60,20 +61,20 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: WSP-V3.7.12-QA
-          path: deliveries/V3.7.12/qa/
+          name: WSP-V3.7.13-QA
+          path: deliveries/V3.7.13/qa/
           if-no-files-found: warn
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: Weather-Station-Premium-V3.7.12-DEV
+          name: Weather-Station-Premium-V3.7.13-DEV
           path: |
-            deliveries/V3.7.12/Weather-Station-Premium-V3.7.12-DEV.zip
-            deliveries/V3.7.12/Weather-Station-Premium-V3.7.12-DEV-Demo.html
-            deliveries/V3.7.12/Weather-Station-Premium-V3.7.12-Previews.zip
-            deliveries/V3.7.12/INSTALLATION.md
-            deliveries/V3.7.12/BEISPIEL.yaml
-            deliveries/V3.7.12/TESTS.md
-            deliveries/V3.7.12/SHA256SUMS.json
+            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-DEV.zip
+            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-DEV-Demo.html
+            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-Previews.zip
+            deliveries/V3.7.13/INSTALLATION.md
+            deliveries/V3.7.13/BEISPIEL.yaml
+            deliveries/V3.7.13/TESTS.md
+            deliveries/V3.7.13/SHA256SUMS.json
           if-no-files-found: error
           retention-days: 90

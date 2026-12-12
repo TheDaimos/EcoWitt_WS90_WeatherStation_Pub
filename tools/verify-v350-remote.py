@@ -25,8 +25,8 @@ async def main():
             assert raw==canonical_bytes(R/path),path
             verified[path]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
         build=await client.async_get_file_bytes(repo,'custom_components/weather_station_premium/build_info.py',ref=local,max_bytes=4096)
-        found=markers.extract_version_markers('integration','build_info.py',build);assert max(found,key=lambda m:m.rank).value=='3.7.12'
-    proof={'source_commit':local,'repository':repo,'branch':branch,'project':project,'source_choices':choices,'managed_files_downloaded_and_verified':len(verified),'payload':verified,'version':'3.7.12','preview':preview,'authentication':'GitHub read access; token never exported','live_HA_catalog_registration':'not performed; requires operator approval','live_installation':'not performed'}
-    out=R/'deliveries/V3.7.12/qa/dra-remote.json';out.write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps({k:v for k,v in proof.items() if k not in {'payload','preview','source_choices'}},indent=2))
+        found=markers.extract_version_markers('integration','build_info.py',build);assert max(found,key=lambda m:m.rank).value=='3.7.13'
+    proof={'source_commit':local,'repository':repo,'branch':branch,'project':project,'source_choices':choices,'managed_files_downloaded_and_verified':len(verified),'payload':verified,'version':'3.7.13','preview':preview,'authentication':'GitHub read access; token never exported','live_HA_catalog_registration':'not performed; requires operator approval','live_installation':'not performed'}
+    out=R/'deliveries/V3.7.13/qa/dra-remote.json';out.write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps({k:v for k,v in proof.items() if k not in {'payload','preview','source_choices'}},indent=2))
 
 if __name__=='__main__':asyncio.run(main())
