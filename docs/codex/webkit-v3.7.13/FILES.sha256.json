@@ -8,12 +8,16 @@
     "bytes": 6755
   },
   "FILELIST.md": {
-    "sha256": "ee6daf86597b997c383eb04cc10cf3fec30cc5c31fa998135237fba3d5eb067e",
-    "bytes": 1590
+    "sha256": "0555747ba9dfd60805fff65c62688e25eef6f5b40ae53bff0f01001668d15e5f",
+    "bytes": 1608
   },
   "HANDOFF-CLAUDE.md": {
     "sha256": "835d33ae2de477a54b5191d88c3f6bbacc24df88fbdbfdce13dbeaa5b2eb446f",
     "bytes": 6278
+  },
+  "KARUSSELL-1194.md": {
+    "sha256": "26d75f8f144cc48d86f4ef8315736ceca8d8bbd2214878ed7c6dc0d570222203",
+    "bytes": 10760
   },
   "NACHANALYSE.md": {
     "sha256": "8ffc847cd5472790deb48eaced82599b67a7522ec7da1ac2c9d1af69fcacf600",
