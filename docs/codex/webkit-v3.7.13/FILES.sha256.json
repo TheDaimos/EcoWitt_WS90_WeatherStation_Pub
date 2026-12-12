@@ -8,12 +8,16 @@
     "bytes": 6755
   },
   "FILELIST.md": {
-    "sha256": "69983d762ae76573cb9cf47d2086b71ed8aad851cca9b0a8f48c7a1fe6f34c53",
-    "bytes": 1575
+    "sha256": "ee6daf86597b997c383eb04cc10cf3fec30cc5c31fa998135237fba3d5eb067e",
+    "bytes": 1590
   },
   "HANDOFF-CLAUDE.md": {
     "sha256": "835d33ae2de477a54b5191d88c3f6bbacc24df88fbdbfdce13dbeaa5b2eb446f",
     "bytes": 6278
+  },
+  "NACHANALYSE.md": {
+    "sha256": "8ffc847cd5472790deb48eaced82599b67a7522ec7da1ac2c9d1af69fcacf600",
+    "bytes": 6761
   },
   "patch-pruefung.json": {
     "sha256": "cef2483df8dc5526054c5fa26421df034f4f7f7da3a0e2a72946674d60dbb021",

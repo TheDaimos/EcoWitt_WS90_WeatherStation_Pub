@@ -2,12 +2,13 @@
 
 Christian Köhler — ursprünglicher Schöpfer und Projektgründer.
 
-Alle 44 neuen Dateien liegen ausschließlich unter `docs/codex/webkit-v3.7.13/`. Produktcode bleibt bei 66fd1b5.
+Alle 45 neuen Dateien liegen ausschließlich unter `docs/codex/webkit-v3.7.13/`. Produktcode bleibt bei 66fd1b5.
 
 ```text
 FILELIST.md
 FILES.sha256.json
 HANDOFF-CLAUDE.md
+NACHANALYSE.md
 STATUS.md
 V3.7.13-WEBKIT-TESTREPORT.md
 belege.zip
