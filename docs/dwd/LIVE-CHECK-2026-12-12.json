@@ -1,0 +1,1329 @@
+{
+  "schema": "wsp.dwd.concept.live-evidence.v1",
+  "scope": "Phase 1 research only; no installed runtime, HA or device acceptance",
+  "date": "2026-12-12",
+  "tls": "verified; Python truststore using Windows certificate store; no verification bypass",
+  "location_privacy": "No HA server location read. Public catalog coordinates and CAP geometry omitted from evidence excerpts.",
+  "http": [
+    {
+      "key": "copyright.html",
+      "url": "https://www.dwd.de/DE/service/copyright/copyright_node.html",
+      "retrieved_at": "2026-12-12T19:42:16.329948+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "copyright-short.html",
+      "url": "https://www.dwd.de/copyright",
+      "retrieved_at": "2026-12-12T19:42:16.331452+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/service/rechtliche_hinweise/rechtliche_hinweise_node.html",
+      "bytes": 51805,
+      "sha256": "2ef27c89b42dd71535f4a72dba03b4fffbb9a0eb4f87d906874e1e9a33959475",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Last-Modified": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html;charset=utf-8"
+      }
+    },
+    {
+      "key": "opendata-readme.txt",
+      "url": "https://opendata.dwd.de/README.txt",
+      "retrieved_at": "2026-12-12T19:42:16.332456+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/README.txt",
+      "bytes": 1280,
+      "sha256": "e5f2e884e21cc5517a77969acdba3f2921da3f5b753d52526917ac8134661d3b",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "1280",
+        "Last-Modified": "Fri, 20 Feb 2026 21:27:02 GMT",
+        "ETag": "\"6998d1a6-500\""
+      }
+    },
+    {
+      "key": "cdc-terms.txt",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.txt",
+      "retrieved_at": "2026-12-12T19:42:16.332456+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.txt",
+      "bytes": 149,
+      "sha256": "2c4e111c89e9a22b8cedcc562d880816c2a06e2a3695fb1f16279de2269ce5ec",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "149",
+        "Last-Modified": "Fri, 10 May 2024 05:05:08 GMT",
+        "ETag": "\"663dab04-95\""
+      }
+    },
+    {
+      "key": "cap-index.html",
+      "url": "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/",
+      "retrieved_at": "2026-12-12T19:42:16.756546+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/",
+      "bytes": 347963,
+      "sha256": "1b7b30761470d9f8ae85c808e8fae2e2d1ccbf9429347f4d518b9e43392ac661",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "alerts-root.html",
+      "url": "https://opendata.dwd.de/weather/alerts/",
+      "retrieved_at": "2026-12-12T19:42:16.818353+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/alerts/",
+      "bytes": 512,
+      "sha256": "d0da99574d12ca6d8cfac45b4f74ffed13354d5be6c04f71b6bec728b016cc7f",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "air-index.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/now/",
+      "retrieved_at": "2026-12-12T19:42:16.828516+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "soil-index.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/recent/",
+      "retrieved_at": "2026-12-12T19:42:16.935393+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/recent/",
+      "bytes": 44430,
+      "sha256": "5dec1f68df129229344f2df7ceda87849cf3f965fc965471377b8d846945686b",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "daily-index.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/recent/",
+      "retrieved_at": "2026-12-12T19:42:16.939416+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/recent/",
+      "bytes": 77911,
+      "sha256": "28f516994928d6b1db26b02e34d18a05c59ee3587b28410c7db38e2918d02289",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "precip-index.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/now/",
+      "retrieved_at": "2026-12-12T19:42:16.987386+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/now/",
+      "bytes": 196355,
+      "sha256": "27c3ba3885b183051949d3b954f305ae1cf121f042a060889ce91aa59133d52a",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "mosmix-index.html",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/10381/kml/",
+      "retrieved_at": "2026-12-12T19:42:16.997000+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/10381/kml/",
+      "bytes": 1490,
+      "sha256": "7497aed4c2aac94a228216eb5c523ba6cbe9d26c228a5538667d9165e4d52f5e",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "road-root.html",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/",
+      "retrieved_at": "2026-12-12T19:42:17.108682+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/",
+      "bytes": 3681,
+      "sha256": "5436e8dd60dffafe69bb11ef10d5fb86b120d3feb4ccec4a4ef3c45c6e2ad67f",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:16 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "road-index.html",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SD/",
+      "retrieved_at": "2026-12-12T19:42:17.187469+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SD/",
+      "bytes": 29558,
+      "sha256": "d3fd9af4e4e1f09c466ff1a090f15fe2099612c800711eb0fc1d3088c82bd7ed",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:17 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "swsmos-index.html",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/swsmos/",
+      "retrieved_at": "2026-12-12T19:42:17.245716+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/local_forecasts/swsmos/",
+      "bytes": 7469,
+      "sha256": "37139c69b4d6815cce830e6bf015e78ec0954901ca79454553e306b3040d8841",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:42:17 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "license-templates.html",
+      "url": "https://www.dwd.de/DE/service/rechtliche_hinweise/vorlagen_quellenangabe.html",
+      "retrieved_at": "2026-12-12T19:43:09.570435+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/service/rechtliche_hinweise/vorlagen_quellenangabe.html",
+      "bytes": 50410,
+      "sha256": "5ae34a30eed24e7a8d3120ce5a608452f72e84319bb6b826664e21ca630f3781",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Last-Modified": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/html;charset=utf-8"
+      }
+    },
+    {
+      "key": "air-recent-index.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/recent/",
+      "retrieved_at": "2026-12-12T19:43:09.571994+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/recent/",
+      "bytes": 69499,
+      "sha256": "0857e4eb0a2f8c0f39aba2ddacb433d902571c514c6c2d5878a5206064fa31b3",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "temp10-index.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/now/",
+      "retrieved_at": "2026-12-12T19:43:09.573016+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/now/",
+      "bytes": 65084,
+      "sha256": "b540199cd94bcc655c6ae0d369c4949e9738bcdad9497ebb0917b5893b00e808",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "air-desc.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/",
+      "retrieved_at": "2026-12-12T19:43:09.574548+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/",
+      "bytes": 992,
+      "sha256": "2ca1813c49bda68c595413de99757a1b1e246e685fc441eaeb6fd7a606893140",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "soil-desc.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/",
+      "retrieved_at": "2026-12-12T19:43:09.975009+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/",
+      "bytes": 996,
+      "sha256": "ad227c5f2ba74bf7fce5243af7cbc938e0296b3d50be56a56782bd5f75f15403",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "kl-desc.html",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/",
+      "retrieved_at": "2026-12-12T19:43:10.023421+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/",
+      "bytes": 930,
+      "sha256": "58e06d4c8c078f50c41099d983d909b3dd127f38cc256eefe41460ede015d326",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "cap-root.html",
+      "url": "https://opendata.dwd.de/weather/alerts/cap/",
+      "retrieved_at": "2026-12-12T19:43:10.024964+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/alerts/cap/",
+      "bytes": 1725,
+      "sha256": "bbc97ebbde0d5392d9c9ed640043621993c489ed9bf4f636c0d33938a9c823f5",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "cap-notes.pdf",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_implementation_notes_de_pdf.pdf?__blob=publicationFile",
+      "retrieved_at": "2026-12-12T19:43:10.096656+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_implementation_notes_de_pdf.pdf?__blob=publicationFile",
+      "bytes": 733257,
+      "sha256": "5a6513820ed60d98047d453e071a066a144c0a7f23697a10335b8681976d03e9",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:10 GMT",
+        "Last-Modified": "Thu, 01 Apr 2021 10:09:16 GMT",
+        "ETag": "5638f9bad0c191c241aadfddbdb46e81",
+        "Content-Length": "733257",
+        "Content-Type": "application/pdf;charset=UTF-8"
+      }
+    },
+    {
+      "key": "mosmix-lib.xml",
+      "url": "https://opendata.dwd.de/weather/lib/MetElementDefinition.xml",
+      "retrieved_at": "2026-12-12T19:43:10.098758+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/lib/MetElementDefinition.xml",
+      "bytes": 26484,
+      "sha256": "dc3f5190f86bfeddcd979ab7b7e1ae86a0a64ea26e7062afe1f508d7c8509775",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:09 GMT",
+        "Content-Type": "text/xml",
+        "Content-Length": "26484",
+        "Last-Modified": "Tue, 22 Oct 2024 09:09:18 GMT",
+        "ETag": "\"67176bbe-6774\""
+      }
+    },
+    {
+      "key": "mosmix-stations.txt",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/mosmix_stationskatalog.cfg",
+      "retrieved_at": "2026-12-12T19:43:10.175294+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "mosmix-s-index.html",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_S/all_stations/kml/",
+      "retrieved_at": "2026-12-12T19:43:10.239391+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_S/all_stations/kml/",
+      "bytes": 6854,
+      "sha256": "d062a5a712fdb29fd5915968e4444ad6cbaac35f908aa577a579c65343e98ec6",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:10 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "road-report-latest.bin",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SD/swis2-ISXD70_DWSD_LATEST-BW---bin",
+      "retrieved_at": "2026-12-12T19:43:10.330716+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SD/swis2-ISXD70_DWSD_LATEST-BW---bin",
+      "bytes": 5530,
+      "sha256": "39aabe4b11c4926e69de13aa2af20c211b04b45fcf8ded162806dcaa6d4e57dc",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:10 GMT",
+        "Content-Type": "application/octet-stream",
+        "Content-Length": "5530",
+        "Last-Modified": "Sat, 12 Dec 2026 19:30:03 GMT",
+        "ETag": "\"6b1da0bb-159a\""
+      }
+    },
+    {
+      "key": "swsmos-catalog.bz2",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/swsmos/swsKatalog.csv.bz2",
+      "retrieved_at": "2026-12-12T19:43:10.373121+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/local_forecasts/swsmos/swsKatalog.csv.bz2",
+      "bytes": 31975,
+      "sha256": "e2579c81e7975c01171f1cd1fe155b73b24915ca2fe26a33ba4341493cc8cf0f",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:10 GMT",
+        "Content-Type": "application/octet-stream",
+        "Content-Length": "31975",
+        "Last-Modified": "Sat, 12 Dec 2026 18:57:02 GMT",
+        "ETag": "\"6b1d98fe-7ce7\""
+      }
+    },
+    {
+      "key": "swsmos-latest.bz2",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/swsmos/swsmos_LATEST_opendata.csv.bz2",
+      "retrieved_at": "2026-12-12T19:43:10.489970+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/local_forecasts/swsmos/swsmos_LATEST_opendata.csv.bz2",
+      "bytes": 2312698,
+      "sha256": "6f9ae0fa3e977f7ae3235ae47b170bd927d0418f5feea018acce8c3a8ae51947",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:10 GMT",
+        "Content-Type": "application/octet-stream",
+        "Content-Length": "2312698",
+        "Last-Modified": "Sat, 12 Dec 2026 18:57:02 GMT",
+        "ETag": "\"6b1d98fe-2349fa\""
+      }
+    },
+    {
+      "key": "swsmos-description.pdf",
+      "url": "https://www.dwd.de/DE/leistungen/swis_swsmos/swis_swsmos_beschreibung.pdf?__blob=publicationFile",
+      "retrieved_at": "2026-12-12T19:43:10.558222+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/swis_swsmos/swis_swsmos_beschreibung.pdf?__blob=publicationFile",
+      "bytes": 62319,
+      "sha256": "1418910cda718de60b185e7f8f51b67e3e33f980575f4c1559b93b4f6295f0de",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:10 GMT",
+        "Last-Modified": "Thu, 03 Dec 2026 15:50:25 GMT",
+        "ETag": "229e9aef0dd3c63adb4cee5198ae98e2",
+        "Content-Length": "62319",
+        "Content-Type": "application/pdf;charset=UTF-8"
+      }
+    },
+    {
+      "key": "mosmix-latest.kmz",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/10381/kml/MOSMIX_L_LATEST_10381.kmz",
+      "retrieved_at": "2026-12-12T19:43:10.558222+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/10381/kml/MOSMIX_L_LATEST_10381.kmz",
+      "bytes": 19257,
+      "sha256": "6e1dc2c2cb7b1a0b57b653a069885f12ce89b134fd6b6f49811fdf6115131ac9",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:43:10 GMT",
+        "Content-Type": "application/vnd.google-earth.kmz",
+        "Content-Length": "19257",
+        "Last-Modified": "Sat, 12 Dec 2026 16:18:05 GMT",
+        "ETag": "\"6b1d73bd-4b39\""
+      }
+    },
+    {
+      "key": "road-service.html",
+      "url": "https://www.dwd.de/DE/leistungen/swis/swis.html",
+      "retrieved_at": "2026-12-12T19:43:10.654506+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "cap-latest.zip",
+      "url": "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_DE.zip",
+      "retrieved_at": "2026-12-12T19:44:54.923789+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_DE.zip",
+      "bytes": 636405,
+      "sha256": "d312ca804c6b9c845350a53bef85fef6afe3254395ee67bbb88b8b43f600e9b7",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:54 GMT",
+        "Content-Type": "application/zip",
+        "Content-Length": "636405",
+        "Last-Modified": "Sat, 12 Dec 2026 19:34:53 GMT",
+        "ETag": "\"6b1da1dd-9b5f5\""
+      }
+    },
+    {
+      "key": "temp10-now.zip",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/now/10minutenwerte_TU_00433_now.zip",
+      "retrieved_at": "2026-12-12T19:44:54.924821+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/now/10minutenwerte_TU_00433_now.zip",
+      "bytes": 1485,
+      "sha256": "3199d33113cc81d0734a396418765643787d9b55ef8cca8ecb6d34e7f12cef27",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:54 GMT",
+        "Content-Type": "application/zip",
+        "Content-Length": "1485",
+        "Last-Modified": "Sat, 12 Dec 2026 19:20:00 GMT",
+        "ETag": "\"6b1d9e60-5cd\""
+      }
+    },
+    {
+      "key": "precip10-now.zip",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/now/10minutenwerte_nieder_00433_now.zip",
+      "retrieved_at": "2026-12-12T19:44:54.925834+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/now/10minutenwerte_nieder_00433_now.zip",
+      "bytes": 702,
+      "sha256": "3c2679a43f05115efdcf80c77e70a405d9ad6766e76b6c225aa3654d6967be4d",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:54 GMT",
+        "Content-Type": "application/zip",
+        "Content-Length": "702",
+        "Last-Modified": "Sat, 12 Dec 2026 19:40:02 GMT",
+        "ETag": "\"6b1da312-2be\""
+      }
+    },
+    {
+      "key": "soil-recent.zip",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/recent/stundenwerte_EB_00433_akt.zip",
+      "retrieved_at": "2026-12-12T19:44:54.926821+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/recent/stundenwerte_EB_00433_akt.zip",
+      "bytes": 116214,
+      "sha256": "9148ef94edb78e79856e32b57dbe194d02bf7f80591b63fa7ca58dcdbd87c24f",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:54 GMT",
+        "Content-Type": "application/zip",
+        "Content-Length": "116214",
+        "Last-Modified": "Sat, 12 Dec 2026 08:40:08 GMT",
+        "ETag": "\"6b1d0868-1c5f6\""
+      }
+    },
+    {
+      "key": "daily-recent.zip",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/recent/tageswerte_KL_00433_akt.zip",
+      "retrieved_at": "2026-12-12T19:44:55.339895+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/recent/tageswerte_KL_00433_akt.zip",
+      "bytes": 41783,
+      "sha256": "eda3d6c5f16f6e2c414bba8454e3ddaa9544dc309096c3b9acafa1131e841b29",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "application/zip",
+        "Content-Length": "41783",
+        "Last-Modified": "Sat, 12 Dec 2026 09:00:08 GMT",
+        "ETag": "\"6b1d0d18-a337\""
+      }
+    },
+    {
+      "key": "temp10-stations.txt",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/now/zehn_now_tu_Beschreibung_Stationen.txt",
+      "retrieved_at": "2026-12-12T19:44:55.340879+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/now/zehn_now_tu_Beschreibung_Stationen.txt",
+      "bytes": 467157,
+      "sha256": "d1158ebfd7800a758dce7cd6b72e581c2335dafd9f6ffba69ddd533a93e24ca4",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "467157",
+        "Last-Modified": "Sat, 12 Dec 2026 19:30:00 GMT",
+        "ETag": "\"6b1da0b8-720d5\""
+      }
+    },
+    {
+      "key": "soil-stations.txt",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/recent/EB_Stundenwerte_Beschreibung_Stationen.txt",
+      "retrieved_at": "2026-12-12T19:44:55.396923+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/recent/EB_Stundenwerte_Beschreibung_Stationen.txt",
+      "bytes": 498219,
+      "sha256": "4a96865857459a9c22e0818d235d4117b7087c45ff8f071169b5137febc760bc",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "498219",
+        "Last-Modified": "Sat, 12 Dec 2026 08:45:08 GMT",
+        "ETag": "\"6b1d0994-79a2b\""
+      }
+    },
+    {
+      "key": "daily-stations.txt",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/recent/KL_Tageswerte_Beschreibung_Stationen.txt",
+      "retrieved_at": "2026-12-12T19:44:55.451078+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/recent/KL_Tageswerte_Beschreibung_Stationen.txt",
+      "bytes": 1388997,
+      "sha256": "00789ad0da13eb9df172297ab1bf7d7decef0dc6f912b9f5950ccb0a5d3f665e",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "text/plain",
+        "Content-Length": "1388997",
+        "Last-Modified": "Sat, 12 Dec 2026 09:10:09 GMT",
+        "ETag": "\"6b1d0f71-1531c5\""
+      }
+    },
+    {
+      "key": "temp10-description.pdf",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/BESCHREIBUNG_obsgermany_climate_10min_air_temperature_de.pdf",
+      "retrieved_at": "2026-12-12T19:44:55.500145+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/BESCHREIBUNG_obsgermany_climate_10min_air_temperature_de.pdf",
+      "bytes": 32719,
+      "sha256": "50977dd59e6cb0c35e4e63a2a66f8f992be29a5229c6fcec559594398ba1e106",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "application/pdf",
+        "Content-Length": "32719",
+        "Last-Modified": "Mon, 06 May 2024 06:00:01 GMT",
+        "ETag": "\"663871e1-7fcf\""
+      }
+    },
+    {
+      "key": "soil-description.pdf",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/BESCHREIBUNG_obsgermany_climate_hourly_soil_temperature_de.pdf",
+      "retrieved_at": "2026-12-12T19:44:55.636955+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/soil_temperature/BESCHREIBUNG_obsgermany_climate_hourly_soil_temperature_de.pdf",
+      "bytes": 34083,
+      "sha256": "5d84c6bc873212e0075c175bb7a7edc052795b4ac9993c8af7f8cb1eeb41bd99",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "application/pdf",
+        "Content-Length": "34083",
+        "Last-Modified": "Mon, 06 May 2024 19:25:17 GMT",
+        "ETag": "\"66392e9d-8523\""
+      }
+    },
+    {
+      "key": "daily-description.pdf",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/BESCHREIBUNG_obsgermany-climate-daily-kl_de.pdf",
+      "retrieved_at": "2026-12-12T19:44:55.735096+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/BESCHREIBUNG_obsgermany-climate-daily-kl_de.pdf",
+      "bytes": 34789,
+      "sha256": "668db6a3541ac99f576646d5b79bfc49d8dbee6bdd4ed265031795047b359451",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "application/pdf",
+        "Content-Length": "34789",
+        "Last-Modified": "Mon, 10 Jun 2024 17:30:04 GMT",
+        "ETag": "\"6667381c-87e5\""
+      }
+    },
+    {
+      "key": "mosmix-description.pdf",
+      "url": "https://www.dwd.de/DE/leistungen/met_verfahren_mosmix/mosmix_verfahrenbeschreibung_gesamt.pdf?__blob=publicationFile&v=6",
+      "retrieved_at": "2026-12-12T19:44:55.771155+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/met_verfahren_mosmix/mosmix_verfahrenbeschreibung_gesamt.pdf?__blob=publicationFile&v=6",
+      "bytes": 2108107,
+      "sha256": "ff090737148fb9b9ce4c684fd2c7dd26a9e46f999db840f79569fa3e174b5b1e",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Last-Modified": "Wed, 18 Jun 2025 13:10:25 GMT",
+        "ETag": "246aa132e561ab98a0c23b6d1e91f7c7",
+        "Content-Length": "2108107",
+        "Content-Type": "application/pdf;charset=UTF-8"
+      }
+    },
+    {
+      "key": "weather-lib-index.html",
+      "url": "https://opendata.dwd.de/weather/lib/",
+      "retrieved_at": "2026-12-12T19:44:55.817239+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/lib/",
+      "bytes": 1034,
+      "sha256": "78a9624de20634da890c67e85f1d6d6b79b05bb2535e66bffb79d18af1911bba",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "mosmix-root.html",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/mos/",
+      "retrieved_at": "2026-12-12T19:44:55.846098+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/local_forecasts/mos/",
+      "bytes": 547,
+      "sha256": "40bc5f1f3ef7526c486fa95b1790bb6cdf5cad521c7a6961a71919e122d5ff86",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "warn-json.js",
+      "url": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+      "retrieved_at": "2026-12-12T19:44:55.899180+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json",
+      "bytes": 539599,
+      "sha256": "760d708d2afe0598eed8479017042a23171977f77ed7e0d6229271341825fac1",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Last-Modified": "Sat, 12 Dec 2026 19:34:59 GMT",
+        "ETag": "\"83bcf-66274e777efa1\"",
+        "Content-Length": "539599",
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "key": "warnings-dwd-license.html",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/opendata.html",
+      "retrieved_at": "2026-12-12T19:44:56.012210+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/opendata/opendata.html",
+      "bytes": 59064,
+      "sha256": "ac8b6bf9bd5a6fd1057a679936b2a0948fdae38cc5783b8b7ae4a154bf116aec",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Last-Modified": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "text/html;charset=utf-8"
+      }
+    },
+    {
+      "key": "sws-product.html",
+      "url": "https://www.dwd.de/DE/leistungen/swis_swsmos/swis_swsmos.html",
+      "retrieved_at": "2026-12-12T19:44:56.071791+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/swis_swsmos/swis_swsmos.html",
+      "bytes": 53416,
+      "sha256": "62431f1022f72a82157bd76cdb80f7430e16e41b952dd9a9009f1b081ab5ff00",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Last-Modified": "Sat, 12 Dec 2026 19:44:55 GMT",
+        "Content-Type": "text/html;charset=utf-8"
+      }
+    },
+    {
+      "key": "warn-cells.csv",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_warncellids_csv.csv?__blob=publicationFile",
+      "retrieved_at": "2026-12-12T19:47:01.300146+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_warncellids_csv.csv?__blob=publicationFile",
+      "bytes": 581608,
+      "sha256": "8c6c1e4c3d92d679954338b52b7fbf43e67c9af8c03dcd7933ee3a524afaff02",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:47:01 GMT",
+        "Last-Modified": "Tue, 31 Jan 2023 10:49:06 GMT",
+        "ETag": "0551f2a0b2cf86f81b2c576cff0231b3",
+        "Content-Length": "581608",
+        "Content-Type": "text/csv;charset=UTF-8"
+      }
+    },
+    {
+      "key": "cap-profile.pdf",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_profile_de_pdf.pdf?__blob=publicationFile",
+      "retrieved_at": "2026-12-12T19:47:01.300653+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "opendata-help.html",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/hilfe.html",
+      "retrieved_at": "2026-12-12T19:47:01.301674+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/opendata/hilfe.html",
+      "bytes": 106354,
+      "sha256": "fe219db8696b3a1b2671798e377cb91c91477c4eefb96913f29af657e171c79d",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:47:01 GMT",
+        "Last-Modified": "Sat, 12 Dec 2026 19:47:01 GMT",
+        "Content-Type": "text/html;charset=utf-8"
+      }
+    },
+    {
+      "key": "mosmix-catalog.txt",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/mosmix_stationskatalog.cfg",
+      "retrieved_at": "2026-12-12T19:47:01.302673+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "road-bufr-index.html",
+      "url": "https://opendata.dwd.de/weather/lib/bufr/",
+      "retrieved_at": "2026-12-12T19:47:01.687713+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/lib/bufr/",
+      "bytes": 2706,
+      "sha256": "8a3a1fb85a0e3e086436d0af843ce863ffa0549cfc6e27763e4862e14749dcdf",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:47:01 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "mosmix-s-now.kmz",
+      "url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_S/all_stations/kml/MOSMIX_S_LATEST_240.kmz",
+      "retrieved_at": "2026-12-12T19:47:01.764692+00:00",
+      "error": "30 MB research download limit exceeded"
+    },
+    {
+      "key": "road-specific-index.html",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SH/",
+      "retrieved_at": "2026-12-12T19:47:01.810297+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SH/",
+      "bytes": 29558,
+      "sha256": "5275ff339d0a35a65c4185500295f83f2c97493ffc3873d0cadf2bd20273ce18",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:47:01 GMT",
+        "Content-Type": "text/html"
+      }
+    },
+    {
+      "key": "cap-profile-current.pdf",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_profile_de_pdf_2_1_14.pdf?__blob=publicationFile&v=3",
+      "retrieved_at": "2026-12-12T19:48:10.828115+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_dwd_profile_de_pdf_2_1_14.pdf?__blob=publicationFile&v=3",
+      "bytes": 1112794,
+      "sha256": "54a9a61c9e61510005afd5b19abfb7affe5b595bfb1df69300bfe673776d8b93",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:48:10 GMT",
+        "Last-Modified": "Thu, 21 Nov 2024 15:11:29 GMT",
+        "ETag": "92c9c509550d4e526c9925ead58d2210",
+        "Content-Length": "1112794",
+        "Content-Type": "application/pdf;charset=UTF-8"
+      }
+    },
+    {
+      "key": "mosmix-catalog-live.txt",
+      "url": "https://www.dwd.de/DE/leistungen/met_verfahren_mosmix/mosmix_stationskatalog.cfg?view=nasPublication",
+      "retrieved_at": "2026-12-12T19:48:10.830160+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/met_verfahren_mosmix/mosmix_stationskatalog.cfg?view=nasPublication",
+      "bytes": 299502,
+      "sha256": "770c7cbbfdc16ef38d156a066b34801d9c1c4c1e7ae2b750f6be75126dcb36f5",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:48:10 GMT",
+        "Last-Modified": "Sat, 12 Dec 2026 19:40:25 GMT",
+        "Content-Length": "299502",
+        "Content-Type": "text/plain;charset=UTF-8"
+      }
+    },
+    {
+      "key": "road-bufr-template.pdf",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/help/schluessel_datenformate/bufr/bufr_templates_sws_national_pdf.pdf?__blob=publicationFile&v=3",
+      "retrieved_at": "2026-12-12T19:48:10.831171+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/opendata/help/schluessel_datenformate/bufr/bufr_templates_sws_national_pdf.pdf?__blob=publicationFile&v=3",
+      "bytes": 366695,
+      "sha256": "e46ef2179db6bb356cd7ea123c8756b8c3ec90b2e2156a90648f1d86c41ff1a0",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:48:10 GMT",
+        "Last-Modified": "Tue, 06 Apr 2021 11:50:36 GMT",
+        "ETag": "10894741e6c72ff4d7699e5dfcecadec",
+        "Content-Length": "366695",
+        "Content-Type": "application/pdf;charset=UTF-8"
+      }
+    },
+    {
+      "key": "road-sh10.pdf",
+      "url": "https://www.dwd.de/DE/leistungen/opendata/help/schluessel_datenformate/bufr/sws_sh10_code_pdf.pdf?__blob=publicationFile&v=4",
+      "retrieved_at": "2026-12-12T19:48:10.831171+00:00",
+      "status": 200,
+      "final_url": "https://www.dwd.de/DE/leistungen/opendata/help/schluessel_datenformate/bufr/sws_sh10_code_pdf.pdf?__blob=publicationFile&v=4",
+      "bytes": 132374,
+      "sha256": "f63e2eade79efe81f328f898f9577cefd48e9c80ee9646a165d7e401a67d9e92",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:48:10 GMT",
+        "Last-Modified": "Tue, 06 Apr 2021 11:40:23 GMT",
+        "ETag": "c9365d474de12b17f4eafd32bc3b1f97",
+        "Content-Length": "132374",
+        "Content-Type": "application/pdf;charset=UTF-8"
+      }
+    },
+    {
+      "key": "cap-cells-latest.zip",
+      "url": "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_CELLS_STAT/Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMCELLS_COMMUNEUNION_DE.zip",
+      "retrieved_at": "2026-12-12T19:48:52.861252+00:00",
+      "status": 200,
+      "final_url": "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_CELLS_STAT/Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMCELLS_COMMUNEUNION_DE.zip",
+      "bytes": 636424,
+      "sha256": "91ffc6d6caac51134b2b61e5a48116d28f2fe293196b89b5431a7280588eb296",
+      "headers": {
+        "Date": "Sat, 12 Dec 2026 19:48:52 GMT",
+        "Content-Type": "application/zip",
+        "Content-Length": "636424",
+        "Last-Modified": "Sat, 12 Dec 2026 19:45:03 GMT",
+        "ETag": "\"6b1da43f-9b608\""
+      }
+    }
+  ],
+  "inspected_products": {
+    "temp10-now.zip": {
+      "member": "produkt_zehn_now_tu_20261212_20261212_00433.txt",
+      "unpacked_bytes": 8272,
+      "rows": 114,
+      "first_time": "202612120000",
+      "latest": {
+        "STATIONS_ID": "433",
+        "MESS_DATUM": "202612121850",
+        "QN": "2",
+        "PP_10": "1008.0",
+        "TT_10": "0.7",
+        "TM5_10": "-0.4",
+        "RF_10": "84.5",
+        "TD_10": "-1.6",
+        "eor": "eor"
+      }
+    },
+    "precip10-now.zip": {
+      "member": "produkt_zehn_now_rr_20261212_20261212_00433.txt",
+      "unpacked_bytes": 6380,
+      "rows": 117,
+      "first_time": "202612120000",
+      "latest": {
+        "STATIONS_ID": "433",
+        "MESS_DATUM": "202612121920",
+        "QN": "2",
+        "RWS_DAU_10": "0",
+        "RWS_10": "0.00",
+        "RWS_IND_10": "0",
+        "eor": "eor"
+      }
+    },
+    "soil-recent.zip": {
+      "member": "produkt_eb_stunde_20250610_20261211_00433.txt",
+      "unpacked_bytes": 996517,
+      "rows": 13111,
+      "first_time": "2025061000",
+      "latest": {
+        "STATIONS_ID": "433",
+        "MESS_DATUM": "2026121123",
+        "QN_2": "1",
+        "V_TE002": "-999",
+        "V_TE005": "1.8",
+        "V_TE010": "2.3",
+        "V_TE020": "3.0",
+        "V_TE050": "4.3",
+        "V_TE100": "5.8",
+        "eor": "eor"
+      }
+    },
+    "daily-recent.zip": {
+      "member": "produkt_klima_tag_20250610_20261211_00433.txt",
+      "unpacked_bytes": 75989,
+      "rows": 550,
+      "first_time": "20250610",
+      "latest": {
+        "STATIONS_ID": "433",
+        "MESS_DATUM": "20261211",
+        "QN_3": "1",
+        "FX": "13.7",
+        "FM": "5.4",
+        "QN_4": "1",
+        "RSK": "6.2",
+        "RSKF": "8",
+        "SDK": "-999",
+        "SHK_TAG": "0",
+        "NM": "6.8",
+        "VPM": "6.6",
+        "PM": "996.38",
+        "TMK": "2.2",
+        "UPM": "91.79",
+        "TXK": "3.5",
+        "TNK": "-0.1",
+        "TGK": "-1.5",
+        "eor": "eor"
+      }
+    }
+  },
+  "cap": {
+    "cap-latest.zip": {
+      "alerts": 76,
+      "unpacked_bytes": 5763160,
+      "events": [
+        "FROST",
+        "GLÄTTE",
+        "LEICHTER SCHNEEFALL",
+        "SCHNEEFALL",
+        "SCHWERE STURMBÖEN",
+        "STURMBÖEN",
+        "WINDBÖEN"
+      ],
+      "languages": [
+        "de-DE"
+      ],
+      "polygon_count": 251,
+      "exclude_polygon_count": 56,
+      "profile_versions": [
+        "2.1.14"
+      ],
+      "license_notices": [
+        "© GeoBasis-DE / BKG 2021 (Daten modifiziert)"
+      ]
+    },
+    "cap-cells-latest.zip": {
+      "alerts": 76,
+      "unpacked_bytes": 5763160,
+      "events": [
+        "FROST",
+        "GLÄTTE",
+        "LEICHTER SCHNEEFALL",
+        "SCHNEEFALL",
+        "SCHWERE STURMBÖEN",
+        "STURMBÖEN",
+        "WINDBÖEN"
+      ],
+      "languages": [
+        "de-DE"
+      ],
+      "polygon_count": 251,
+      "exclude_polygon_count": 56,
+      "profile_versions": [
+        "2.1.14"
+      ],
+      "license_notices": [
+        "© GeoBasis-DE / BKG 2021 (Daten modifiziert)"
+      ]
+    }
+  },
+  "mosmix": {
+    "kml_bytes": 344439,
+    "issue_time": "2026-12-12T15:00:00.000Z",
+    "time_steps": 247,
+    "first_valid": "2026-12-12T16:00:00.000Z",
+    "last_valid": "2026-12-22T22:00:00.000Z",
+    "element_count": 114,
+    "sample_values_first_timestep": {
+      "TTT": "276.15",
+      "Td": "275.25",
+      "T5cm": "275.95",
+      "TG": "-",
+      "RR1c": "0.10",
+      "RRS1c": "0.00",
+      "ww": "61.00",
+      "wwF": "0.00",
+      "wwS": "2.00"
+    },
+    "normalization_example": {
+      "TTT_celsius": 3.0,
+      "T5cm_celsius": 2.8
+    }
+  },
+  "swsmos": {
+    "expanded_bytes": 26260234,
+    "rows": 310119,
+    "station_ids": 1857,
+    "issue_time_utc": "202612121800",
+    "first_valid": "202612121900",
+    "last_valid": "202612191700",
+    "field_names": [
+      "ID",
+      "Lat",
+      "Lon",
+      "YYYYMMDDHHmm",
+      "TL",
+      "TLSTA",
+      "RRL1c",
+      "RRS1c",
+      "RR6",
+      "WWL6",
+      "WWS3",
+      "RRS3c",
+      "R650",
+      "RC",
+      "TS",
+      "TD"
+    ],
+    "sample_without_coordinates": {
+      "ID": "A006",
+      "YYYYMMDDHHmm": "202612121900",
+      "TL": "-1.3",
+      "TLSTA": "0.6",
+      "RRL1c": "0.0",
+      "RRS1c": "0.0",
+      "RR6": "0.0",
+      "WWL6": "2.0",
+      "WWS3": "0.0",
+      "RRS3c": "0.0",
+      "R650": "0.0",
+      "RC": "1",
+      "TS": "-1.5",
+      "TD": "-2.3"
+    },
+    "catalog_rows_including_inactive": 1884
+  },
+  "road_bufr": {
+    "bytes": 5530,
+    "edition": 4,
+    "subset_count": 54,
+    "unexpanded_descriptors": [
+      "3-07-102"
+    ],
+    "measurement_values_decoded": false
+  },
+  "warnings_json_api": {
+    "transport": "JSONP despite application/json",
+    "callback": "warnWetter.loadWarnings",
+    "regions": 401,
+    "time_ms": 1797104095000,
+    "copyright": "Copyright Deutscher Wetterdienst"
+  },
+  "analysis_checks": [
+    {
+      "name": "length_and_sha256:copyright-short.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:opendata-readme.txt",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:cdc-terms.txt",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:cap-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:alerts-root.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:soil-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:daily-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:precip-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:mosmix-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:road-root.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:road-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:swsmos-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:license-templates.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:air-recent-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:temp10-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:air-desc.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:soil-desc.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:kl-desc.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:cap-root.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:cap-notes.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:mosmix-lib.xml",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:mosmix-s-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:road-report-latest.bin",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:swsmos-catalog.bz2",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:swsmos-latest.bz2",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:swsmos-description.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:mosmix-latest.kmz",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:cap-latest.zip",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:temp10-now.zip",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:precip10-now.zip",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:soil-recent.zip",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:daily-recent.zip",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:temp10-stations.txt",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:soil-stations.txt",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:daily-stations.txt",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:temp10-description.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:soil-description.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:daily-description.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:mosmix-description.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:weather-lib-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:mosmix-root.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:warn-json.js",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:warnings-dwd-license.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:sws-product.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:warn-cells.csv",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:opendata-help.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:road-bufr-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:road-specific-index.html",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:cap-profile-current.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:mosmix-catalog-live.txt",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:road-bufr-template.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:road-sh10.pdf",
+      "passed": true
+    },
+    {
+      "name": "length_and_sha256:cap-cells-latest.zip",
+      "passed": true
+    },
+    {
+      "name": "zip_crc:temp10-now.zip",
+      "passed": true
+    },
+    {
+      "name": "zip_crc:precip10-now.zip",
+      "passed": true
+    },
+    {
+      "name": "zip_crc:soil-recent.zip",
+      "passed": true
+    },
+    {
+      "name": "zip_crc:daily-recent.zip",
+      "passed": true
+    },
+    {
+      "name": "zip_crc:cap-latest.zip",
+      "passed": true
+    },
+    {
+      "name": "cap_1_2:cap-latest.zip",
+      "passed": true
+    },
+    {
+      "name": "zip_crc:cap-cells-latest.zip",
+      "passed": true
+    },
+    {
+      "name": "cap_1_2:cap-cells-latest.zip",
+      "passed": true
+    },
+    {
+      "name": "bufr_magic_and_length",
+      "passed": true
+    },
+    {
+      "name": "zip_crc:mosmix",
+      "passed": true
+    },
+    {
+      "name": "mosmix_series_lengths",
+      "passed": true
+    },
+    {
+      "name": "kelvin_conversion",
+      "passed": true
+    },
+    {
+      "name": "cdc_missing_not_zero",
+      "passed": true
+    },
+    {
+      "name": "mosmix_missing_present",
+      "passed": true
+    },
+    {
+      "name": "swsmos_header_by_name",
+      "passed": true
+    },
+    {
+      "name": "swsmos_row_shapes",
+      "passed": true
+    },
+    {
+      "name": "json_plain_not_eval",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Single sampling session, not cadence/SLA monitoring",
+    "BUFR sensor values not decoded",
+    "No actual HA/Companion tests",
+    "No live thunderstorm or black-ice warning in this sample",
+    "MOSMIX_S transfer stopped at the explicit 30 MB research limit; index only for full size",
+    "CAP message generation timestamp is not proof of feed retrieval failure when no warnings change"
+  ]
+}
