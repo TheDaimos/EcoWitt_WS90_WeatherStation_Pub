@@ -40,6 +40,8 @@ with sync_playwright() as pw:
     # 1) Return from every maximized instrument: no oscillation, same layout as before, at desktop and tablet sizes
     for w,h in [(1920,1080),(1366,900),(1194,834),(1180,820),(1024,768),(1366,768)]:
         for wrap in [None,'overflow:auto','position:fixed;inset:56px 0 0 0;overflow:auto']:
+            # docs/QA-ERKENNTNISSE.md §1: return-* red only in WebKit? First compare the engine version with the last green run
+            # (WebKit 2405 lost the One-Pager grid fill height; fixed in glass-window.js, V3.7.13).
             p=page(b,w,h,wrap,fixed_clock=True);tag=f'{w}x{h}-{"plain" if not wrap else wrap.split(";")[0].replace(":","-")}'
             start=p.evaluate(RECORD,1500)
             for k in (['pressure','temperature','wind_speed','humidity','illuminance'] if not wrap else ['pressure','temperature']):
@@ -118,6 +120,8 @@ with sync_playwright() as pw:
         before=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
         p.evaluate(CLOSE);p.locator('weather-station-premium .aie-next').click(timeout=8000);p.wait_for_timeout(250)
         # V3.6.1: the chevron turns the carousel through a spring (with a slight overshoot); compare the settled grid.
+        # docs/QA-ERKENNTNISSE.md §2: this is the carousel spring (not the compass). Slow test browsers (~1.5 fps under WSL or
+        # overload) lose time against the 250 ms per-frame cap – environment noise, not a code finding. Never loosen this limit.
         settle=p.evaluate(SETTLE);check(f'carousel-spring-settles-{w}',settle['left']==0 and settle['ms']<3000,settle);g2=p.evaluate(CAR)
         after=p.evaluate("()=>[...demoCard.shadowRoot.querySelectorAll('[data-aie-center]>button[data-aie-open]')].map(b=>b.style.getPropertyValue('--slot')).join()")
         check(f'carousel-rotates-{w}',before!=after and not g2['cut'] and g2['lines']==0 and not p.evaluate("!!demoCard.shadowRoot.querySelector('.menu[open]')"),g2)
@@ -195,6 +199,7 @@ with sync_playwright() as pw:
     p=page(b,1440,900);p.evaluate(CLOSE)
     check('renderer-default-auto',p.evaluate("demoCard._weatherChoice")=='auto')
     p.evaluate("demoCard._setPreset('one_pager')");p.wait_for_timeout(400);p.locator('weather-station-premium .sky-panel [data-lunar-toggle]').click(timeout=8000);p.wait_for_timeout(900)
+    # docs/QA-ERKENNTNISSE.md §3: a single click timeout here (scrolling) under load is latency, not a syncSolarPhase loop.
     p.locator('weather-station-premium .wsp-glass-toggle').click(timeout=8000);p.wait_for_timeout(500)
     g=p.evaluate("()=>{"+ZONEJS+"const r=demoCard.shadowRoot;return {clear:r.querySelector('.moon-cycle').hasAttribute('data-glass-clear'),mask:zoneOf(r),stored:localStorage.getItem('wsp.lunar.glass'),open:r.querySelector('[data-lunar-toggle]').getAttribute('aria-expanded')}}")
     check('lunar-glass-off-clears-window',g['clear'] and g['mask'] and g['stored']=='off' and g['open']=='true',g)

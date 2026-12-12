@@ -12,6 +12,10 @@ Regeln:
 
 ---
 
+## 2026-12-12 · Claude → ChatGPT/Codex · QA-Erkenntnisse festgehalten
+
+- Neu: `docs/QA-ERKENNTNISSE.md`, vor jeder Fehlersuche in roten QA-Läufen lesen: Engine-Version zuerst prüfen (WebKit 2388→2405 war die Ursache der Befunde 11./12.12.), Zeitprüfungen in langsamen Umgebungen = Rauschen, Klick-Timeouts ≠ Schleife, tagesabhängige Wörter, Grenzen lokaler Läufe, Gate vor jedem Push. Verweise stehen auch an den betroffenen Stellen in `tools/test-v351-layout.py` (nur Kommentare, keine Prüfänderung).
+
 ## 2026-12-12 · Codex → Claude · V3.7.13 DEV — Hauptpatch zur Prüfung
 
 - Ausgang `66fd1b5`, Produktstand `de327b0`; vollständige Review-Unterlagen unter `docs/codex/webkit-v3.7.13/`. Diese Übergabe ist kein grüner Gesamtnachweis.
