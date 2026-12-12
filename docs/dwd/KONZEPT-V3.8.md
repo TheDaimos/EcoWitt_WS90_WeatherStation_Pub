@@ -385,7 +385,7 @@ Die nachfolgende Matrix ist **geplant, nicht ausgeführt**. Ausgeführt wurde nu
 
 ## 9. Offene Entscheidungen für Christian
 
-> **Stand 12.12.2026:** Christians Entscheidungen stehen in [ENTSCHEIDUNGEN-V3.8.md](ENTSCHEIDUNGEN-V3.8.md) und gehen diesem Abschnitt vor. Kurz gesagt: eigenständiges Modul in WSP, Erweiterung des DWD-Providers in WeatherRouter, gemeinsamer Python-Kern in eigenem Repo, Gebiete von Punkt bis Deutschland, Opt-in per Pop-up mit drei Schaltern.
+> **Stand 12.12.2026:** Christians Entscheidungen stehen in [ENTSCHEIDUNGEN-V3.8.md](ENTSCHEIDUNGEN-V3.8.md) und gehen diesem Abschnitt vor. Kurz gesagt: eigenständiges Modul in WSP, Erweiterung des DWD-Providers in WeatherRouter, gemeinsamer Python-Kern im öffentlichen Repo `weather-router-dev-pub`, Gebiete von Punkt bis Deutschland, Opt-in per Pop-up mit drei Schaltern.
 
 1. **Ausbaustufen:** Empfehlung CAP + CDC + MOSMIX zuerst, SWSMOS separat opt-in; echte BUFR-Sensorwerte nach eigenem Gate. Soll SWSMOS bereits in die erste Phase-2-Lieferung?
 2. **Einbindung:** Empfehlung WSP kann DWD eigenständig nutzen, providerneutrale Adaptergrenze; WeatherRouter-Consumerkopplung später bewusst ergänzen. Soll die erste Umsetzung stattdessen schon optional über WR laufen? Dann erweitert sich der Vertrags-/Abnahmeumfang.

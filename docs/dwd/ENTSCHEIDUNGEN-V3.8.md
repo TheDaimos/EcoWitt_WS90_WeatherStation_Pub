@@ -8,7 +8,10 @@ Phase 2 beginnt erst nach der 3.7-Finalisierung auf `develop/v3.8`.
 - **Weather Station Premium:** eigenständiges DWD-Modul. WSP verarbeitet alles allein und hängt nicht von WeatherRouter ab.
 - **WeatherRouter:** **Erweiterung** des vorhandenen DWD-Providers, kein zweites Modul daneben. Die Routerregeln bleiben gültig: WeatherRouter entscheidet allein über Quelle, Abdeckung, Aktualität und Fallback. Consumer wie GewitterRadar fragen nur Fähigkeiten ab.
 - **Gemeinsamer Kern:** reines Python-Paket ohne Home-Assistant-Logik. Es holt, entschlüsselt und filtert Daten. Ort bzw. Gebiet rein, normalisierte Daten mit Quellenvermerk raus.
-- **Eigenes Repo** für den Kern (Arbeitsname `TheDaimos/dwd-module`), angelegt erst mit Phase 2 und nur nach Christians Bestätigung. Beide Projekte übernehmen einen **getaggten** Stand als Kopie und vermerken Tag und Commit. Keine Python-Imports zwischen WSP und WeatherRouter.
+- **Ort des Kerns (Korrektur 12.12.2026, ersetzt den Vorschlag eines eigenen Repos):** Der Kern wird **direkt im öffentlichen WeatherRouter-Repo `TheDaimos/weather-router-dev-pub`** entwickelt, als Teil des WeatherRouter-Kerns neben bzw. unter `providers/dwd.py`. Er bekommt einen eigenen Unterordner ohne Home-Assistant-Imports, damit er herauskopiert werden kann. Basis ist `main` (1.0.0); dessen `providers/dwd.py` ist identisch mit dem privaten `weather-router-dev` `deploy/dev`. Gearbeitet wird auf einem Feature-Branch, nicht direkt auf `main`.
+- **Nicht** in `weather-router-extensions-dev`: Das Repo ist nur für Provider gedacht, die bewusst außerhalb des Kerns liegen. DWD ist eine offene Quelle und gehört in den Kern.
+- **WSP übernimmt den Kern** als Kopie eines **getaggten** öffentlichen WeatherRouter-Stands und vermerkt Herkunft (Repo, Tag, Commit) in README und CHANGELOG. Keine Python-Imports zwischen WSP und WeatherRouter.
+- **Daten:** Öffentliche Repos enthalten nur künstliche oder öffentliche DWD-Beispieldaten ohne privaten Standort. Echte Abrufe und Diagnosen mit Standortbezug gehen ausschließlich nach `TheDaimos/Project-Log-And-Export` (`exports/weather-router/…`).
 - **Reihenfolge:** zuerst WSP. Die WeatherRouter-Erweiterung folgt, wenn das Modul funktioniert, als eigene WeatherRouter-Änderung mit dessen Regressionsregeln.
 
 ## 2. Weichen für die WeatherRouter-Erweiterung (Befund 12.12.2026)
