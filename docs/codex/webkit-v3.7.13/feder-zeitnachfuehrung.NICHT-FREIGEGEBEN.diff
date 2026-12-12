@@ -1,0 +1,76 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,6 +4,7 @@
+ 
+ - **One-Pager:** Instrumente und Himmelsfeld behalten im angepassten Grid ihre volle Zeilenhöhe, auch wenn WebKit beim SVG-Austausch die automatische Füllhöhe verliert.
+ - **Karussell:** Abgeschlossene FLIP-Bewegungen werden ausdrücklich entfernt; Feder, Bewegungsdauer, reduzierte Bewegung und Wetterwörter bleiben erhalten. Die geschützte Änderung ist als exaktes Gate-Paar dokumentiert.
++- **Langsame Darstellung:** Die Karussellfeder holt bis zu einer Sekunde vergangener Frame-Zeit mit denselben 240-Hz-Rechenschritten nach. Bei normalen Frames bleiben Winkel und Geschwindigkeit bitgleich; Federkonstanten und Abbruchschwellen bleiben erhalten. Zusätzliches exaktes Gate-Paar, keine geänderte Testgrenze.
+ - **Prüfung:** Mondfenster und Solar-Nachführung werden mit dem rAF-Vergleichsstand und beiden aktuellen Engines geprüft. Ausgeführte Ergebnisse und Freigabestand stehen in `docs/V3.7.13-WEBKIT-TESTREPORT.md`.
+ - Versions-/Cache-Marker 3.7.13; Frontend und installierte Runtime bytegleich. Keine neuen YAML-Optionen oder PKG-Änderung.
+ 
+diff --git a/custom_components/weather_station_premium/www/runtime-manifest.json b/custom_components/weather_station_premium/www/runtime-manifest.json
+--- a/custom_components/weather_station_premium/www/runtime-manifest.json
++++ b/custom_components/weather_station_premium/www/runtime-manifest.json
+@@ -18,8 +18,8 @@
+       "bytes": 38653
+     },
+     "aie.js": {
+-      "sha256": "dc55d696f9b6759ad372fdf79ed441de4364480eb19aa6ab8f7b977592a4411a",
+-      "bytes": 83055
++      "sha256": "74413aff735c81d5455286a2404ad2724642cd20955c92b33fb0b437da6667fd",
++      "bytes": 83193
+     },
+     "assets/aie-01-barometer-analog-hpa.webp": {
+       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
+diff --git a/custom_components/weather_station_premium/www/runtime/aie.js b/custom_components/weather_station_premium/www/runtime/aie.js
+--- a/custom_components/weather_station_premium/www/runtime/aie.js
++++ b/custom_components/weather_station_premium/www/runtime/aie.js
+@@ -257,7 +257,8 @@
+   if(!el._free||el._dragging){el._spring=null;return;}
+   // V3.6.14: real time up to 0.25 s per frame (was 0.1 s): on slow frames (WebKit under load, ~200 ms) the spring ran at
+   // half speed and took >3 s to settle. Normal 16–33 ms frames are unchanged; 240 Hz sub-steps keep it stable.
+-  const elapsed=last===null?1/60:Math.min(.25,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;
++  // V3.7.13: catch up measured 500-850 ms WebKit frames in the same 240 Hz sub-steps; ordinary frames and spring constants stay identical.
++  const elapsed=last===null?1/60:Math.min(1,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;
+   for(let i=0;i<n;i++){el._vel+=(k*(el._target-el._phi)-d*el._vel)*dt;el._phi+=el._vel*dt;}
+   if(Math.abs(el._target-el._phi)<.002&&Math.abs(el._vel)<.03){el._spring=null;el._phi=el._target;c._aieRotation=el._geo.R0+el._target;carouselExit(c,el);return;}
+   carouselPaint(c,el);el._spring=requestAnimationFrame(step);};
+diff --git a/frontend/CHANGELOG.md b/frontend/CHANGELOG.md
+--- a/frontend/CHANGELOG.md
++++ b/frontend/CHANGELOG.md
+@@ -4,6 +4,7 @@
+ 
+ - **One-Pager:** Instrumente und Himmelsfeld behalten im angepassten Grid ihre volle Zeilenhöhe, auch wenn WebKit beim SVG-Austausch die automatische Füllhöhe verliert.
+ - **Karussell:** Abgeschlossene FLIP-Bewegungen werden ausdrücklich entfernt; Feder, Bewegungsdauer, reduzierte Bewegung und Wetterwörter bleiben erhalten. Die geschützte Änderung ist als exaktes Gate-Paar dokumentiert.
++- **Langsame Darstellung:** Die Karussellfeder holt bis zu einer Sekunde vergangener Frame-Zeit mit denselben 240-Hz-Rechenschritten nach. Bei normalen Frames bleiben Winkel und Geschwindigkeit bitgleich; Federkonstanten und Abbruchschwellen bleiben erhalten. Zusätzliches exaktes Gate-Paar, keine geänderte Testgrenze.
+ - **Prüfung:** Mondfenster und Solar-Nachführung werden mit dem rAF-Vergleichsstand und beiden aktuellen Engines geprüft. Ausgeführte Ergebnisse und Freigabestand stehen in `docs/V3.7.13-WEBKIT-TESTREPORT.md`.
+ - Versions-/Cache-Marker 3.7.13; Frontend und installierte Runtime bytegleich. Keine neuen YAML-Optionen oder PKG-Änderung.
+ 
+diff --git a/frontend/aie.js b/frontend/aie.js
+--- a/frontend/aie.js
++++ b/frontend/aie.js
+@@ -257,7 +257,8 @@
+   if(!el._free||el._dragging){el._spring=null;return;}
+   // V3.6.14: real time up to 0.25 s per frame (was 0.1 s): on slow frames (WebKit under load, ~200 ms) the spring ran at
+   // half speed and took >3 s to settle. Normal 16–33 ms frames are unchanged; 240 Hz sub-steps keep it stable.
+-  const elapsed=last===null?1/60:Math.min(.25,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;
++  // V3.7.13: catch up measured 500-850 ms WebKit frames in the same 240 Hz sub-steps; ordinary frames and spring constants stay identical.
++  const elapsed=last===null?1/60:Math.min(1,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;
+   for(let i=0;i<n;i++){el._vel+=(k*(el._target-el._phi)-d*el._vel)*dt;el._phi+=el._vel*dt;}
+   if(Math.abs(el._target-el._phi)<.002&&Math.abs(el._vel)<.03){el._spring=null;el._phi=el._target;c._aieRotation=el._geo.R0+el._target;carouselExit(c,el);return;}
+   carouselPaint(c,el);el._spring=requestAnimationFrame(step);};
+diff --git a/tools/v351-exact-pairs.json b/tools/v351-exact-pairs.json
+--- a/tools/v351-exact-pairs.json
++++ b/tools/v351-exact-pairs.json
+@@ -103,6 +103,10 @@
+   [
+    "if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1))b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});",
+    "if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1)){const animation=b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});/* WebKit 2405 can retain a finished FLIP transform; remove only this completed reorder effect. */animation?.finished.then(()=>animation.cancel(),()=>{});}"
++  ],
++  [
++   "  const elapsed=last===null?1/60:Math.min(.25,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;",
++   "  // V3.7.13: catch up measured 500-850 ms WebKit frames in the same 240 Hz sub-steps; ordinary frames and spring constants stay identical.\n  const elapsed=last===null?1/60:Math.min(1,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;"
+   ]
+  ],
+  "frontend/about.js": [

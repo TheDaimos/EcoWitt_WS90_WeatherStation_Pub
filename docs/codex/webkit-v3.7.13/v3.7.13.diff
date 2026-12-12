@@ -1,0 +1,1072 @@
+diff --git a/.github/workflows/wsp-dev-delivery.yml b/.github/workflows/wsp-dev-delivery.yml
+--- a/.github/workflows/wsp-dev-delivery.yml
++++ b/.github/workflows/wsp-dev-delivery.yml
+@@ -1,4 +1,4 @@
+-name: WSP V3.7.12 DEV delivery
++name: WSP V3.7.13 DEV delivery
+ # Operator decision 08.12.2026: no automatic CI on push. A push to develop/v3.7 IS the delivery (DRA installs the
+ # branch contents directly); this workflow runs only when started by hand (quick package or full QA).
+ on:
+@@ -37,7 +37,8 @@
+           node-version: '24'
+       - name: Install proven HA and browser harness
+         run: |
+-          python -m pip install aiohttp -r tests/integration/requirements.txt -r frontend/tests/requirements.txt
++          # Playwright 1.65.3 supplies WebKit 2388 and Chromium 1255; keep the QA engine baseline fixed.
++          python -m pip install aiohttp playwright==1.65.3 -r tests/integration/requirements.txt -r frontend/tests/requirements.txt
+           python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
+           # quick delivery needs no browsers (browser suites run in full QA only)
+           if [ "$WSP_QA" = full ]; then python -m playwright install --with-deps chromium webkit; fi
+@@ -60,20 +61,20 @@
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+-          name: WSP-V3.7.12-QA
+-          path: deliveries/V3.7.12/qa/
++          name: WSP-V3.7.13-QA
++          path: deliveries/V3.7.13/qa/
+           if-no-files-found: warn
+           retention-days: 30
+       - uses: actions/upload-artifact@v4
+         with:
+-          name: Weather-Station-Premium-V3.7.12-DEV
++          name: Weather-Station-Premium-V3.7.13-DEV
+           path: |
+-            deliveries/V3.7.12/Weather-Station-Premium-V3.7.12-DEV.zip
+-            deliveries/V3.7.12/Weather-Station-Premium-V3.7.12-DEV-Demo.html
+-            deliveries/V3.7.12/Weather-Station-Premium-V3.7.12-Previews.zip
+-            deliveries/V3.7.12/INSTALLATION.md
+-            deliveries/V3.7.12/BEISPIEL.yaml
+-            deliveries/V3.7.12/TESTS.md
+-            deliveries/V3.7.12/SHA256SUMS.json
++            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-DEV.zip
++            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-DEV-Demo.html
++            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-Previews.zip
++            deliveries/V3.7.13/INSTALLATION.md
++            deliveries/V3.7.13/BEISPIEL.yaml
++            deliveries/V3.7.13/TESTS.md
++            deliveries/V3.7.13/SHA256SUMS.json
+           if-no-files-found: error
+           retention-days: 90
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,12 @@
++# V3.7.13 DEV · WebKit-Layout und abgeschlossene Karussellbewegungen
++
++Weather Station Premium by Christian Köhler.
++
++- **One-Pager:** Instrumente und Himmelsfeld behalten im angepassten Grid ihre volle Zeilenhöhe, auch wenn WebKit beim SVG-Austausch die automatische Füllhöhe verliert.
++- **Karussell:** Abgeschlossene FLIP-Bewegungen werden ausdrücklich entfernt; Feder, Bewegungsdauer, reduzierte Bewegung und Wetterwörter bleiben erhalten. Die geschützte Änderung ist als exaktes Gate-Paar dokumentiert.
++- **Prüfung:** Mondfenster und Solar-Nachführung werden mit dem rAF-Vergleichsstand und beiden aktuellen Engines geprüft. Ausgeführte Ergebnisse und Freigabestand stehen in `docs/V3.7.13-WEBKIT-TESTREPORT.md`.
++- Versions-/Cache-Marker 3.7.13; Frontend und installierte Runtime bytegleich. Keine neuen YAML-Optionen oder PKG-Änderung.
++
+ # V3.7.12 DEV · „möglich“ mit Regel statt überall
+ 
+ - **„möglich“ nur noch gezielt:** erlaubt ausschließlich in „Nebel möglich“, „Reif möglich“, „Bodenfrost möglich“, „Schnee möglich“, „Schneeregen möglich“ und „Glätte möglich“ – und nur in der untersten Stufe, solange die Messung unklar ist.
+diff --git a/VERSION b/VERSION
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-3.7.12 DEV
++3.7.13 DEV
+diff --git a/custom_components/weather_station_premium/build_info.py b/custom_components/weather_station_premium/build_info.py
+--- a/custom_components/weather_station_premium/build_info.py
++++ b/custom_components/weather_station_premium/build_info.py
+@@ -1,5 +1,5 @@
+ """DRA's existing version-marker discovery reads this integration version."""
+-BUILD_VERSION = "3.7.12"
++BUILD_VERSION = "3.7.13"
+ RELEASE_CHANNEL = "dev"
+-FRONTEND_VERSION = "3.7.12"
++FRONTEND_VERSION = "3.7.13"
+ AIE_PKG_VERSION = "2.4.0"
+diff --git a/custom_components/weather_station_premium/const.py b/custom_components/weather_station_premium/const.py
+--- a/custom_components/weather_station_premium/const.py
++++ b/custom_components/weather_station_premium/const.py
+@@ -1,8 +1,8 @@
+ """Native integration constants; meteorological reference remains V2.4.0."""
+ DOMAIN = "weather_station_premium"
+ NAME = "Weather Station Premium"
+-VERSION = "3.7.12"
+-FRONTEND_VERSION = "3.7.12"
++VERSION = "3.7.13"
++FRONTEND_VERSION = "3.7.13"
+ PKG_VERSION = "2.4.0"
+ PANEL_PATH = "weather-station-premium"
+ PANEL_ELEMENT = "weather-station-premium-panel"
+diff --git a/custom_components/weather_station_premium/manifest.json b/custom_components/weather_station_premium/manifest.json
+--- a/custom_components/weather_station_premium/manifest.json
++++ b/custom_components/weather_station_premium/manifest.json
+@@ -16,5 +16,5 @@
+   "issue_tracker": "https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/issues",
+   "requirements": [],
+   "single_config_entry": true,
+-  "version": "3.7.12"
++  "version": "3.7.13"
+ }
+diff --git a/custom_components/weather_station_premium/www/card-loader.js b/custom_components/weather_station_premium/www/card-loader.js
+--- a/custom_components/weather_station_premium/www/card-loader.js
++++ b/custom_components/weather_station_premium/www/card-loader.js
+@@ -3,7 +3,7 @@
+  * Wait for the HA root class in the CURRENT registry before importing WSP.
+  * No storage edits, dashboard resources or sidebar visit required. */
+ const TAG='weather-station-premium';
+-const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.7.12',import.meta.url).href;
++const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.7.13',import.meta.url).href;
+ const start=performance.now();
+ while(!customElements.get('home-assistant') && performance.now()-start<30000){
+   await new Promise(resolve=>setTimeout(resolve,20));
+diff --git a/custom_components/weather_station_premium/www/panel.js b/custom_components/weather_station_premium/www/panel.js
+--- a/custom_components/weather_station_premium/www/panel.js
++++ b/custom_components/weather_station_premium/www/panel.js
+@@ -1,7 +1,7 @@
+-/* V3.7.12 DEV: native host of the shared frontend; report the actually loaded class. */
+-const EXPECTED_FRONTEND='3.7.12';
++/* V3.7.13 DEV: native host of the shared frontend; report the actually loaded class. */
++const EXPECTED_FRONTEND='3.7.13';
+ const TAG='weather-station-premium',PANEL='weather-station-premium-panel';
+-const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.7.12',import.meta.url).href;
++const RESOURCE=new URL('./runtime/weather-station-premium.js?v=3.7.13',import.meta.url).href;
+ let loaded;
+ function ensureCard(){return loaded??=(customElements.get(TAG)?Promise.resolve():import(RESOURCE)).then(()=>customElements.whenDefined(TAG));}
+ class WeatherStationPremiumPanel extends HTMLElement{
+diff --git a/custom_components/weather_station_premium/www/runtime-manifest.json b/custom_components/weather_station_premium/www/runtime-manifest.json
+--- a/custom_components/weather_station_premium/www/runtime-manifest.json
++++ b/custom_components/weather_station_premium/www/runtime-manifest.json
+@@ -1,5 +1,5 @@
+ {
+-  "frontend_version": "3.7.12",
++  "frontend_version": "3.7.13",
+   "meteorological_reference_version": "2.4.0",
+   "sunrise_context_version": "3.0.8",
+   "source_of_truth": "frontend/",
+@@ -18,8 +18,8 @@
+       "bytes": 38653
+     },
+     "aie.js": {
+-      "sha256": "34c0eba6337d06f051b81edc782cde9a340364e96c1d37d0742a9a567515ae9b",
+-      "bytes": 82883
++      "sha256": "dc55d696f9b6759ad372fdf79ed441de4364480eb19aa6ab8f7b977592a4411a",
++      "bytes": 83055
+     },
+     "assets/aie-01-barometer-analog-hpa.webp": {
+       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
+@@ -882,16 +882,16 @@
+       "bytes": 28806
+     },
+     "configuration-center.js": {
+-      "bytes": 63192,
+-      "sha256": "a81825192b4a4c043d88fd15f8bc6971ee1e84be3fded1031449bd988e001588"
++      "sha256": "a81825192b4a4c043d88fd15f8bc6971ee1e84be3fded1031449bd988e001588",
++      "bytes": 63192
+     },
+     "configuration-model.js": {
+-      "bytes": 24145,
+-      "sha256": "864d63e7c516c15668b23b707061bcb03ae0d04a928faa350247bf9d27e7c619"
++      "sha256": "864d63e7c516c15668b23b707061bcb03ae0d04a928faa350247bf9d27e7c619",
++      "bytes": 24145
+     },
+     "diagnostics.js": {
+-      "bytes": 27944,
+-      "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
++      "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176",
++      "bytes": 27944
+     },
+     "fireworks/calendar.js": {
+       "sha256": "9281cd45a0a378889aa8f2d1098ee3c35e89d5b76e6141efd7faafd8100653b4",
+@@ -914,7 +914,7 @@
+       "bytes": 7772
+     },
+     "fireworks/live.js": {
+-      "sha256": "c762e736b67e6af3a6e2eb18ad52772e11103232089c494d9ad31a7e38f2fd84",
++      "sha256": "a012615d10a76ca35c6c7e0fda733e49273a28ac233a86f10272c31eed3538b0",
+       "bytes": 6940
+     },
+     "fireworks/physics.js": {
+@@ -942,8 +942,8 @@
+       "bytes": 2639
+     },
+     "glass-window.js": {
+-      "sha256": "b160e123d421476e06841d0884d6157bbf1c838cd1aafeddb2cf59478c5e25b6",
+-      "bytes": 145498
++      "sha256": "79972e7529265ad962f21db67e2a4c14353aafff2cea9c84ec31790ca471df6a",
++      "bytes": 145737
+     },
+     "history.js": {
+       "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a",
+@@ -982,8 +982,8 @@
+       "bytes": 7106
+     },
+     "sensor-visibility.js": {
+-      "bytes": 14088,
+-      "sha256": "57e9471340148181893f25de3e78ad15c29724d4c7583a245b6c03eecbdb7dc5"
++      "sha256": "57e9471340148181893f25de3e78ad15c29724d4c7583a245b6c03eecbdb7dc5",
++      "bytes": 14088
+     },
+     "sky-evidence.js": {
+       "sha256": "5ee08e3a12bc43be603aec62065c2444abfcf335d224129e3b7ebd25f31f1254",
+@@ -1006,7 +1006,7 @@
+       "bytes": 53864
+     },
+     "weather-astro.js": {
+-      "sha256": "1297a14ce60170316f246f1ce6a337f9a5d4226c220bec4f04e49ddbcdba7c31",
++      "sha256": "31b628bea7a420b3229375cafcd637e910b7357fbfaf806ab12e8525a9f8964b",
+       "bytes": 54241
+     },
+     "weather-catalog.js": {
+@@ -1018,20 +1018,20 @@
+       "bytes": 9412
+     },
+     "weather-effects-extras.js": {
+-      "sha256": "bc07301fa20d3852b792fe679e41406b993a6f11e2c1f049955776dec21b5a8f",
++      "sha256": "b95bccd2cc329a0d281383da67ca08914b5743c10d33e0e7c7cd45332d920725",
+       "bytes": 42685
+     },
+     "weather-effects-plus.js": {
+-      "sha256": "e8bf745e3a80dcda3b7ac9318986e8088f6afd1131e758a56f5d7a4089102709",
++      "sha256": "2ff57697714dae17d7776cb3a0aeae00d0e9c05dc65d4cfd9a32ecd30b78788d",
+       "bytes": 16947
+     },
+     "weather-effects.js": {
+-      "sha256": "810913193f265330dbc48956da6fed5a105dc0df34714beebb4b123ed456f15a",
++      "sha256": "01f7099732d94ff088c8feeb3b0efb55ad8c75727e9857d22408161e602f6f7b",
+       "bytes": 75968
+     },
+     "weather-station-premium.js": {
+-      "bytes": 178459,
+-      "sha256": "c9c31c3ebd7018aec83ad52954a33db1aabe93ee792493c22c4326f7c1cb2d04"
++      "sha256": "990406b98efd2cae010ac29f981e8718ccf8ad3eff4f612ee0d41f7157a76ad0",
++      "bytes": 178459
+     },
+     "weather-words.js": {
+       "sha256": "a55599c8eefa0cecde3eac622295acafc5d43dea278ca119db5fb5cc38e28c71",
+diff --git a/custom_components/weather_station_premium/www/runtime/aie.js b/custom_components/weather_station_premium/www/runtime/aie.js
+--- a/custom_components/weather_station_premium/www/runtime/aie.js
++++ b/custom_components/weather_station_premium/www/runtime/aie.js
+@@ -1,13 +1,13 @@
+-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.12';
++import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.13';
+ import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
+ import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
+ import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
+ import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
+ import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.12';
+ import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
+-import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.12';
+-import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.12';
+-import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.12';
++import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.13';
++import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.13';
++import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';
+ /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
+ const LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};
+ const ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};
+@@ -130,7 +130,7 @@
+   keep.add(b);if(el.children[i]!==b)el.insertBefore(b,el.children[i]||null);
+  }
+  for(const b of old)if(!keep.has(b))b.remove();
+- if(positions)for(const b of keep){const prev=positions.get(b.dataset.aieOpen);if(!prev)continue;const now=b.getBoundingClientRect(),dx=prev.left-now.left,dy=prev.top-now.top;if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1))b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});}
++ if(positions)for(const b of keep){const prev=positions.get(b.dataset.aieOpen);if(!prev)continue;const now=b.getBoundingClientRect(),dx=prev.left-now.left,dy=prev.top-now.top;if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1)){const animation=b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});/* WebKit 2405 can retain a finished FLIP transform; remove only this completed reorder effect. */animation?.finished.then(()=>animation.cancel(),()=>{});}}
+ }
+ // V3.5.1: metallic gold chevron (shape of the About dialog chevron; existing gold tones, inline: no new asset file).
+ const GOLD_CHEVRON=dir=>{const d=dir==='prev'?'M17 4 L5 20 L17 36':'M7 4 L19 20 L7 36',id='wspCarouselGold'+dir;return `<svg viewBox="0 0 24 40" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ce"/><stop offset=".3" stop-color="#e9cf96"/><stop offset=".55" stop-color="#8f6a3c"/><stop offset=".78" stop-color="#f3dcb0"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff5cd" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.6 -.6)"/></svg>`;};
+diff --git a/custom_components/weather_station_premium/www/runtime/fireworks/live.js b/custom_components/weather_station_premium/www/runtime/fireworks/live.js
+--- a/custom_components/weather_station_premium/www/runtime/fireworks/live.js
++++ b/custom_components/weather_station_premium/www/runtime/fireworks/live.js
+@@ -3,8 +3,8 @@
+ // glass and mirrors that surface's coverage mask and clip (Wetterglas-Überdeckung, Räumliche Wetterdarstellung, lunar
+ // window). Only the visible slice of the card is simulated on screen; the world is pinned to the card, so a burst scrolls
+ // with the page. Density follows the New Year's Eve calendar (calendar.js). Switch "Feuerwerk live" (default on).
+-import {Engine,planCalendarChunk,windInput} from './engine.js?v=3.7.12';
+-import {intensity} from './calendar.js?v=3.7.12';
++import {Engine,planCalendarChunk,windInput} from './engine.js?v=3.7.13';
++import {intensity} from './calendar.js?v=3.7.13';
+ const KEY='wsp.fireworks.live',SIM='wsp.fireworks.at';
+ export const liveEnabled=()=>{try{return localStorage.getItem(KEY)!=='0'}catch{return true}};
+ export const setLiveEnabled=on=>{try{localStorage.setItem(KEY,on?'1':'0')}catch{}};
+diff --git a/custom_components/weather_station_premium/www/runtime/glass-window.js b/custom_components/weather_station_premium/www/runtime/glass-window.js
+--- a/custom_components/weather_station_premium/www/runtime/glass-window.js
++++ b/custom_components/weather_station_premium/www/runtime/glass-window.js
+@@ -3,13 +3,13 @@
+    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
+    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
+    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
+-import {lightPhase} from './weather-words.js?v=3.7.12';
+-import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.12';
++import {lightPhase} from './weather-words.js?v=3.7.13';
++import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.13';
+ // V3.7.4 DEV (Claude): Silvester-Feuerwerk live – the engine module is only loaded when the New Year's Eve calendar asks
+ // for fireworks (31.12. to the morning of 01.01.) or a live layer exists; otherwise this costs one date check per update.
+ let fwLive=null;
+ function syncFireworks(card){const on=card._wspFireworks||(()=>{try{if(localStorage.getItem('wsp.fireworks.live')==='0')return false;const o=JSON.parse(localStorage.getItem('wsp.fireworks.at')||'null'),run=o?Date.now()-(o.set||Date.now()):0;const d=o&&Number.isFinite(o.at)&&run<20*60000?new Date(o.at+run):new Date();return fireworksIntensity(d).value>0}catch{return false}})();
+- if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.12')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
++ if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.13')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
+  if(!card._wspFwTimer){card._wspFwTimer=setInterval(()=>{if(!card.isConnected){clearInterval(card._wspFwTimer);card._wspFwTimer=null;card._wspFireworks?.destroy();card._wspFireworks=null;return}syncFireworks(card)},30000)}}
+ const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
+ const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
+@@ -534,7 +534,10 @@
+ /* V3.7.6 (operator): eye off = solid pane. The window becomes opaque deep blue; rim, glints and sheen stay, blur and see-through go. */
+ .overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle[data-glass-clear]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 0 1px rgba(255,255,255,.7),0 0 6px rgba(226,236,255,.38),0 0 20px rgba(172,198,255,.3),0 22px 48px rgba(0,0,0,.58),
+-  inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 36px rgba(160,186,255,.09),inset 0 0 0 3000px rgba(12,19,34,.93)!important}`;
++  inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 36px rgba(160,186,255,.09),inset 0 0 0 3000px rgba(12,19,34,.93)!important}
++/* WebKit 2405: keep each fitted grid item at its allocated row height after SVG replacement. */
++.overview[data-preset=one_pager][data-one-fit=true]>.sky-panel,
++.overview[data-preset=one_pager][data-one-fit=true]>.grid>.panel{height:100%}`;
+ function lunarGlassOn(){try{return localStorage.getItem(LUNAR_GLASS_KEY)!=='off'}catch{return true}}
+ export function bindLunarGlass(card){
+  const root=card.shadowRoot,cycle=root?.querySelector('.sky-panel .moon-cycle');if(!cycle)return;
+diff --git a/custom_components/weather_station_premium/www/runtime/weather-astro.js b/custom_components/weather_station_premium/www/runtime/weather-astro.js
+--- a/custom_components/weather_station_premium/www/runtime/weather-astro.js
++++ b/custom_components/weather_station_premium/www/runtime/weather-astro.js
+@@ -7,7 +7,7 @@
+    PREVIEW – every effect independently, looping, clearly marked as preview.
+    Fun-Gimmicks (UFOs) are pure fun, off by default, switchable in the preview menu. Everything is drawn on
+    the sky canvas behind the tiles: readings, graphs and premium artwork are never covered or distorted. */
+-import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.7.12';
++import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const fin=Number.isFinite;
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+diff --git a/custom_components/weather_station_premium/www/runtime/weather-effects-extras.js b/custom_components/weather_station_premium/www/runtime/weather-effects-extras.js
+--- a/custom_components/weather_station_premium/www/runtime/weather-effects-extras.js
++++ b/custom_components/weather_station_premium/www/runtime/weather-effects-extras.js
+@@ -5,7 +5,7 @@
+    diamond dust, crepuscular rays, heat shimmer with mirage strip, distant lights, seasonal sleigh).
+    Illustration only: the AIE decides what is happening, the measured values only shape the expression.
+    Nothing here measures or confirms weather. Graphs, numbers and card content are never distorted. */
+-import {SkyShow} from './weather-astro.js?v=3.7.12';
++import {SkyShow} from './weather-astro.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const fin=Number.isFinite;
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+diff --git a/custom_components/weather_station_premium/www/runtime/weather-effects-plus.js b/custom_components/weather_station_premium/www/runtime/weather-effects-plus.js
+--- a/custom_components/weather_station_premium/www/runtime/weather-effects-plus.js
++++ b/custom_components/weather_station_premium/www/runtime/weather-effects-plus.js
+@@ -3,7 +3,7 @@
+    free-standing ice flowers in three growth stages, layered condensation with persistent run channels,
+    halos around coalesced beads, wipe smears and a thaw cycle (crystals -> beads -> runners).
+    Purely illustrative glass simulation: nothing here measures or confirms weather. */
+-import {WeatherGlass} from './weather-effects.js?v=3.7.12';
++import {WeatherGlass} from './weather-effects.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+ const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+diff --git a/custom_components/weather_station_premium/www/runtime/weather-effects.js b/custom_components/weather_station_premium/www/runtime/weather-effects.js
+--- a/custom_components/weather_station_premium/www/runtime/weather-effects.js
++++ b/custom_components/weather_station_premium/www/runtime/weather-effects.js
+@@ -2,9 +2,9 @@
+    V3.5.0 world, glass and sky extensions live in weather-effects-extras.js and are driven from the hooks below.
+    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
+    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
+-import {WeatherExtras} from './weather-effects-extras.js?v=3.7.12';
+-import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.12';
+-import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.12';
++import {WeatherExtras} from './weather-effects-extras.js?v=3.7.13';
++import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.13';
++import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+ const fin=v=>typeof v==='number'&&Number.isFinite(v);
+@@ -456,21 +456,21 @@
+  const test=el('div','wgp-chips');for(const [k,l] of [['21:00','Live-Test 21:00'],['23:55','Live-Test 23:55'],['00:00','Live-Test 00:00'],['end','Test beenden']]){const b=el('button','',l);b.type='button';b.dataset.wgpFwTest=k;test.append(b)}
+  const ctl=el('div','wgp-chips');for(const [k,l] of [['finale','Finale ▸'],['midnight','Ab 23:59'],['stop','Stopp']]){const b=el('button','',l);b.type='button';b.dataset.wgpFwCmd=k;ctl.append(b)}
+  const one=el('div','wgp-chips wgp-fw-one'),sel=el('select','wgp-fw-select');sel.setAttribute('aria-label','Einzeleffekt');const go=el('button','','Zünden');go.type='button';go.dataset.wgpFwCmd='single';one.append(sel,go);
+- import('./fireworks/effects.js?v=3.7.12').then(m=>{for(const k of m.FAMILY_ORDER){const o=document.createElement('option');o.value=k;o.textContent=m.PROFILES[k].label;sel.append(o)}sel.value='kugelblitz'}).catch(()=>{one.hidden=true});
++ import('./fireworks/effects.js?v=3.7.13').then(m=>{for(const k of m.FAMILY_ORDER){const o=document.createElement('option');o.value=k;o.textContent=m.PROFILES[k].label;sel.append(o)}sel.value='kugelblitz'}).catch(()=>{one.hidden=true});
+  const status=el('p','wgp-infotext wgp-fw-status');status.dataset.wgpFwStatus='';
+  const intro=el('p','','Feuerwerk als simulierte Vorschau: Programme, Finale, Einzeleffekte und die Silvester-Dramaturgie ab 23:59. Es wird nichts beobachtet und kein Kalender aktiviert.');
+  const testInfo=el('p','','Live-Test: stellt eine simulierte Silvester-Uhrzeit ein und schließt die Vorschau – das Feuerwerk läuft dann wie an Silvester auf der ganzen Karte. „Test beenden“ oder nach 20 Minuten automatisch zurück zur echten Uhrzeit.');
+  const liveInfo=el('p','','„Feuerwerk live“ (Standard: an): an Silvester über die ganze Karte, wo auch Regen und Schnee erscheinen – tagsüber selten, ab 21 Uhr mehr, Höhepunkt um Mitternacht, Ausklang bis zum Morgen des 01.01.');
+  const sec=accordion('silvester','Silvester',[live,test,progs,ctl,one,status],{info:[intro,liveInfo,testInfo]});
+  let fw=null,loading=null,cal=null,calChunk=0;
+- const engine=()=>fw?Promise.resolve(fw):loading||(loading=import('./fireworks/engine.js?v=3.7.12').then(async m=>{
++ const engine=()=>fw?Promise.resolve(fw):loading||(loading=import('./fireworks/engine.js?v=3.7.13').then(async m=>{
+   const red=matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+   fw=await m.Engine.create(stage,{seed:'wsp-preview',opts:{strobe:!red,flash:red?.35:.7},onStats:st=>{status.textContent=st.renderer==='webgl2'?'':'Darstellung: '+st.renderer;if(cal)calTick(m)}});
+   const ui=stage.querySelector('.wgp-ui');if(ui&&fw.canvas)stage.insertBefore(fw.canvas,ui);fw.canvas?.classList.add('wgp-fw-canvas');fw._m=m;return fw}));
+  const calTick=m=>{while(fw.sim.t+5>calChunk*60){const start=new Date(cal.getTime()+calChunk*60000),ev=m.planCalendarChunk('wsp-preview',start,60);for(const e of ev){e.t+=calChunk*60;e.eid+=(calChunk+1)*100000}fw.sim.events.push(...ev);calChunk++}};
+  const mark=k=>{for(const b of sec.querySelectorAll('[data-wgp-fw]'))b.classList.toggle('on',b.dataset.wgpFw===k)};
+  sec.addEventListener('click',async e=>{const b=e.target.closest?.('button');if(!b)return;if(b.dataset.wgpFwTest!==undefined){e.stopPropagation();const k=b.dataset.wgpFwTest,card=stage.getRootNode()?.host;
+-   import('./fireworks/live.js?v=3.7.12').then(m=>{if(k==='end'){m.endTest()}else{const y=new Date().getFullYear(),[h,mi]=k.split(':').map(Number);m.startTest(k==='00:00'?new Date(y+1,0,1,0,0,0).getTime()-2000:new Date(y,11,31,h,mi,0).getTime());try{localStorage.setItem('wsp.fireworks.live','1')}catch{}}
++   import('./fireworks/live.js?v=3.7.13').then(m=>{if(k==='end'){m.endTest()}else{const y=new Date().getFullYear(),[h,mi]=k.split(':').map(Number);m.startTest(k==='00:00'?new Date(y+1,0,1,0,0,0).getTime()-2000:new Date(y,11,31,h,mi,0).getTime());try{localStorage.setItem('wsp.fireworks.live','1')}catch{}}
+     const close=stage.closest('.menu')?.querySelector('[data-close-menu]');close?.click();setTimeout(()=>card&&m.syncLive(card),400)});return}
+   if(b.dataset.wgpFwLive!==undefined){e.stopPropagation();const on=!liveOn();try{localStorage.setItem('wsp.fireworks.live',on?'1':'0')}catch{}b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on);return}const prog=b.dataset.wgpFw,cmd=b.dataset.wgpFwCmd;if(!prog&&!cmd)return;e.stopPropagation();
+   const f=await engine();cal=null;
+diff --git a/custom_components/weather_station_premium/www/runtime/weather-station-premium.js b/custom_components/weather_station_premium/www/runtime/weather-station-premium.js
+--- a/custom_components/weather_station_premium/www/runtime/weather-station-premium.js
++++ b/custom_components/weather_station_premium/www/runtime/weather-station-premium.js
+@@ -1,29 +1,29 @@
+-import {displayStationTitle} from './about.js?v=3.7.12';
++import {displayStationTitle} from './about.js?v=3.7.13';
+ import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.11';
+ import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
+ import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.11';
+ import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
+-import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.7.12';
+-import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.7.12';
++import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.7.13';
++import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.7.13';
+ import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
+-/* Weather Station Premium 3.7.12 DEV — Home Assistant Lovelace */
++/* Weather Station Premium 3.7.13 DEV — Home Assistant Lovelace */
+ import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
+-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.7.12';
+-import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.7.12';
+-import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.7.12';
++import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.7.13';
++import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.7.13';
++import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.7.13';
+ import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarContextText,azimuthDirection} from './astronomy.js?v=3.0.11';
+ import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
+ import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.4.0';
+ import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
+ import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
+-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.7.12';
++import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.7.13';
+ import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.0.11';
+ import {moonMaterialCSS} from './moon-material.js?v=2.4.0';
+ import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
+ import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
+ import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
+ import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity} from './configuration-model.js?v=3.0.11';
+-const TAG='weather-station-premium',VERSION='3.7.12',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
++const TAG='weather-station-premium',VERSION='3.7.13',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+ const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
+diff --git a/docs/HANDOFF-CLAUDE-CHATGPT.md b/docs/HANDOFF-CLAUDE-CHATGPT.md
+--- a/docs/HANDOFF-CLAUDE-CHATGPT.md
++++ b/docs/HANDOFF-CLAUDE-CHATGPT.md
+@@ -11,6 +11,16 @@
+ - Jeder Absender prüft nach dem Push den Remote-Stand und nennt ihn im Eintrag.
+ 
+ ---
++
++## 2026-12-12 · Codex → Claude · V3.7.13 DEV — Hauptpatch zur Prüfung
++
++- Ausgang `66fd1b5`, Produktstand `de327b0`; vollständige Review-Unterlagen unter `docs/codex/webkit-v3.7.13/`. Diese Übergabe ist kein grüner Gesamtnachweis.
++- Hauptpatch: One-Pager-Füllhöhe (`glass-window.js`), abgeschlossene FLIP-Animationen ausdrücklich entfernen (`aie.js`, ein zusätzliches exaktes Gate-Paar), Runtime-Parität/Manifest und Versionsmarker/Changelog 3.7.13.
++- CI-Vorschlag: explizites `playwright==1.65.3` im vorhandenen Workflow-Installationsaufruf. Das liefert WebKit 2388 und Chromium 1255. Requirements und Testkriterien bleiben unverändert. Diese Kombination wurde nicht neu vollständig ausgeführt; bisherige Chromium-QA verwendete 1259.
++- Zusätzliche lokale Feder-Zeitnachführung (`0,25 → 1 s`) gehört **nicht** zum Hauptpatch; separat als `feder-zeitnachfuehrung.NICHT-FREIGEGEBEN.diff`. Keine Freigabe zur Übernahme.
++- Bisherige A-Layout-QA: WSL WebKit 2405 und Chromium 1259 je 271/271 mit gleicher zusätzlicher Date-Fixierung; nativ Chromium 1259 271/271, WebKit 2405 270/271 (1920 px, 3486 ms). WebKit 2388 nicht vollständig grün. Letzter B-Lauf: WSL WebKit 2388 262/271, neun Zeitfehler. Native B-Layoutläufe abgebrochen. Vollständige Tabellen einschließlich aller Abbrüche im Review-Bericht.
++- Mondfenster-/Microtask-Verdacht nicht bestätigt; kein Solar-Fix. Alle abgeschlossenen Browser-Suiten 184/184 inklusive `solar-dawn`; Worttest 36/36. Quick-Gate 11/12, Remote-Bytevergleich unveröffentlichter 3.7.13 gegen 3.7.12 rot. Keine neue CI-/HA-/Geräteabnahme.
++- Christian hat ausschließlich das Ablegen, Committen und Pushen der Review-Unterlagen auf `review/v3.7.13-webkit` freigegeben. Anwendung, Änderungen an `develop/v3.7` und CI-Abschluss übernimmt Claude nach Betreiberentscheidung.
+ 
+ ## 2026-12-12 · Claude → ChatGPT · V3.7.12 DEV — Sprachregel präzisiert
+ 
+diff --git a/frontend/CHANGELOG.md b/frontend/CHANGELOG.md
+--- a/frontend/CHANGELOG.md
++++ b/frontend/CHANGELOG.md
+@@ -1,3 +1,12 @@
++# V3.7.13 DEV · WebKit-Layout und abgeschlossene Karussellbewegungen
++
++Weather Station Premium by Christian Köhler.
++
++- **One-Pager:** Instrumente und Himmelsfeld behalten im angepassten Grid ihre volle Zeilenhöhe, auch wenn WebKit beim SVG-Austausch die automatische Füllhöhe verliert.
++- **Karussell:** Abgeschlossene FLIP-Bewegungen werden ausdrücklich entfernt; Feder, Bewegungsdauer, reduzierte Bewegung und Wetterwörter bleiben erhalten. Die geschützte Änderung ist als exaktes Gate-Paar dokumentiert.
++- **Prüfung:** Mondfenster und Solar-Nachführung werden mit dem rAF-Vergleichsstand und beiden aktuellen Engines geprüft. Ausgeführte Ergebnisse und Freigabestand stehen in `docs/V3.7.13-WEBKIT-TESTREPORT.md`.
++- Versions-/Cache-Marker 3.7.13; Frontend und installierte Runtime bytegleich. Keine neuen YAML-Optionen oder PKG-Änderung.
++
+ # V3.7.12 DEV · „möglich“ mit Regel statt überall
+ 
+ - **„möglich“ nur noch gezielt:** erlaubt ausschließlich in „Nebel möglich“, „Reif möglich“, „Bodenfrost möglich“, „Schnee möglich“, „Schneeregen möglich“ und „Glätte möglich“ – und nur in der untersten Stufe, solange die Messung unklar ist.
+diff --git a/frontend/aie.js b/frontend/aie.js
+--- a/frontend/aie.js
++++ b/frontend/aie.js
+@@ -1,13 +1,13 @@
+-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.12';
++import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.13';
+ import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
+ import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
+ import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
+ import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
+ import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.12';
+ import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
+-import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.12';
+-import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.12';
+-import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.12';
++import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.13';
++import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.13';
++import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';
+ /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
+ const LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};
+ const ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};
+@@ -130,7 +130,7 @@
+   keep.add(b);if(el.children[i]!==b)el.insertBefore(b,el.children[i]||null);
+  }
+  for(const b of old)if(!keep.has(b))b.remove();
+- if(positions)for(const b of keep){const prev=positions.get(b.dataset.aieOpen);if(!prev)continue;const now=b.getBoundingClientRect(),dx=prev.left-now.left,dy=prev.top-now.top;if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1))b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});}
++ if(positions)for(const b of keep){const prev=positions.get(b.dataset.aieOpen);if(!prev)continue;const now=b.getBoundingClientRect(),dx=prev.left-now.left,dy=prev.top-now.top;if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1)){const animation=b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});/* WebKit 2405 can retain a finished FLIP transform; remove only this completed reorder effect. */animation?.finished.then(()=>animation.cancel(),()=>{});}}
+ }
+ // V3.5.1: metallic gold chevron (shape of the About dialog chevron; existing gold tones, inline: no new asset file).
+ const GOLD_CHEVRON=dir=>{const d=dir==='prev'?'M17 4 L5 20 L17 36':'M7 4 L19 20 L7 36',id='wspCarouselGold'+dir;return `<svg viewBox="0 0 24 40" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ce"/><stop offset=".3" stop-color="#e9cf96"/><stop offset=".55" stop-color="#8f6a3c"/><stop offset=".78" stop-color="#f3dcb0"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff5cd" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.6 -.6)"/></svg>`;};
+diff --git a/frontend/beispiel.yaml b/frontend/beispiel.yaml
+--- a/frontend/beispiel.yaml
++++ b/frontend/beispiel.yaml
+@@ -1,3 +1,4 @@
++# V3.7.13 DEV · WebKit-Layout und Karussell-Nachführung – keine neuen YAML-Optionen, keine PKG-Änderung.
+ # V3.7.12 DEV · „möglich“ mit Regel statt überall – keine YAML-Änderung.
+ # V3.7.11 DEV · Klare Wetterwörter ohne „möglich“, Lichtphase ohne Flackern – keine YAML-Änderung.
+ # V3.7.10 DEV · Wetter-Karussell: Namen immer mit Platz für zwei Zeilen – keine YAML-Änderung.
+diff --git a/frontend/demo.html b/frontend/demo.html
+--- a/frontend/demo.html
++++ b/frontend/demo.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weather Station Premium 3.7.12 DEV – Demo</title><style>body{margin:0;background:#0a1018;color:#f1f3f5;font-family:system-ui;display:flex;justify-content:center}main{width:min(1280px,100%);padding:16px;box-sizing:border-box}.note{font-size:12px;color:#aab8c7;margin:8px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.note button{font:inherit;background:#25323d;color:#fff;border:1px solid #87909b;padding:5px 10px;border-radius:6px;cursor:pointer}ha-icon{display:inline-flex;align-items:center;justify-content:center;width:var(--mdc-icon-size,20px);height:var(--mdc-icon-size,20px);font-size:var(--mdc-icon-size,20px);line-height:1}@media(max-width:500px){main{padding:8px}}</style><main><div class="note"><span>V3.7.12 DEV · Native Einrichtung simuliert · Demo mit simulierten historischen Daten</span><div><button id="weathertest">Wetter: Nebel möglich</button> <button id="windtest">Wind ändern</button> <button id="solartest">Licht: 6.530 lx</button></div></div><weather-station-premium></weather-station-premium></main><script type="module">
++<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weather Station Premium 3.7.13 DEV – Demo</title><style>body{margin:0;background:#0a1018;color:#f1f3f5;font-family:system-ui;display:flex;justify-content:center}main{width:min(1280px,100%);padding:16px;box-sizing:border-box}.note{font-size:12px;color:#aab8c7;margin:8px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.note button{font:inherit;background:#25323d;color:#fff;border:1px solid #87909b;padding:5px 10px;border-radius:6px;cursor:pointer}ha-icon{display:inline-flex;align-items:center;justify-content:center;width:var(--mdc-icon-size,20px);height:var(--mdc-icon-size,20px);font-size:var(--mdc-icon-size,20px);line-height:1}@media(max-width:500px){main{padding:8px}}</style><main><div class="note"><span>V3.7.13 DEV · Native Einrichtung simuliert · Demo mit simulierten historischen Daten</span><div><button id="weathertest">Wetter: Nebel möglich</button> <button id="windtest">Wind ändern</button> <button id="solartest">Licht: 6.530 lx</button></div></div><weather-station-premium></weather-station-premium></main><script type="module">
+ import './weather-station-premium.js';
+ import {installNativeDemo} from './tests/native-demo.js';
+ class FakeIcon extends HTMLElement{connectedCallback(){const icons={'thermometer':'🌡','water-percent':'♒','water-thermometer':'♧','white-balance-sunny':'☀','gauge':'◴','information-outline':'ⓘ','chevron-down':'⌄','chevron-left':'‹','sun-wireless-outline':'☀','weather-windy':'≋','water-pump':'◉'};this.textContent=icons[this.getAttribute('icon')?.slice(4)]||'◈';}}customElements.define('ha-icon',FakeIcon);
+diff --git a/frontend/fireworks/live.js b/frontend/fireworks/live.js
+--- a/frontend/fireworks/live.js
++++ b/frontend/fireworks/live.js
+@@ -3,8 +3,8 @@
+ // glass and mirrors that surface's coverage mask and clip (Wetterglas-Überdeckung, Räumliche Wetterdarstellung, lunar
+ // window). Only the visible slice of the card is simulated on screen; the world is pinned to the card, so a burst scrolls
+ // with the page. Density follows the New Year's Eve calendar (calendar.js). Switch "Feuerwerk live" (default on).
+-import {Engine,planCalendarChunk,windInput} from './engine.js?v=3.7.12';
+-import {intensity} from './calendar.js?v=3.7.12';
++import {Engine,planCalendarChunk,windInput} from './engine.js?v=3.7.13';
++import {intensity} from './calendar.js?v=3.7.13';
+ const KEY='wsp.fireworks.live',SIM='wsp.fireworks.at';
+ export const liveEnabled=()=>{try{return localStorage.getItem(KEY)!=='0'}catch{return true}};
+ export const setLiveEnabled=on=>{try{localStorage.setItem(KEY,on?'1':'0')}catch{}};
+diff --git a/frontend/glass-window.js b/frontend/glass-window.js
+--- a/frontend/glass-window.js
++++ b/frontend/glass-window.js
+@@ -3,13 +3,13 @@
+    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
+    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
+    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
+-import {lightPhase} from './weather-words.js?v=3.7.12';
+-import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.12';
++import {lightPhase} from './weather-words.js?v=3.7.13';
++import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.13';
+ // V3.7.4 DEV (Claude): Silvester-Feuerwerk live – the engine module is only loaded when the New Year's Eve calendar asks
+ // for fireworks (31.12. to the morning of 01.01.) or a live layer exists; otherwise this costs one date check per update.
+ let fwLive=null;
+ function syncFireworks(card){const on=card._wspFireworks||(()=>{try{if(localStorage.getItem('wsp.fireworks.live')==='0')return false;const o=JSON.parse(localStorage.getItem('wsp.fireworks.at')||'null'),run=o?Date.now()-(o.set||Date.now()):0;const d=o&&Number.isFinite(o.at)&&run<20*60000?new Date(o.at+run):new Date();return fireworksIntensity(d).value>0}catch{return false}})();
+- if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.12')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
++ if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.13')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
+  if(!card._wspFwTimer){card._wspFwTimer=setInterval(()=>{if(!card.isConnected){clearInterval(card._wspFwTimer);card._wspFwTimer=null;card._wspFireworks?.destroy();card._wspFireworks=null;return}syncFireworks(card)},30000)}}
+ const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
+ const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
+@@ -534,7 +534,10 @@
+ /* V3.7.6 (operator): eye off = solid pane. The window becomes opaque deep blue; rim, glints and sheen stay, blur and see-through go. */
+ .overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle[data-glass-clear]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 0 1px rgba(255,255,255,.7),0 0 6px rgba(226,236,255,.38),0 0 20px rgba(172,198,255,.3),0 22px 48px rgba(0,0,0,.58),
+-  inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 36px rgba(160,186,255,.09),inset 0 0 0 3000px rgba(12,19,34,.93)!important}`;
++  inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 36px rgba(160,186,255,.09),inset 0 0 0 3000px rgba(12,19,34,.93)!important}
++/* WebKit 2405: keep each fitted grid item at its allocated row height after SVG replacement. */
++.overview[data-preset=one_pager][data-one-fit=true]>.sky-panel,
++.overview[data-preset=one_pager][data-one-fit=true]>.grid>.panel{height:100%}`;
+ function lunarGlassOn(){try{return localStorage.getItem(LUNAR_GLASS_KEY)!=='off'}catch{return true}}
+ export function bindLunarGlass(card){
+  const root=card.shadowRoot,cycle=root?.querySelector('.sky-panel .moon-cycle');if(!cycle)return;
+diff --git a/frontend/tests/native-demo.js b/frontend/tests/native-demo.js
+--- a/frontend/tests/native-demo.js
++++ b/frontend/tests/native-demo.js
+@@ -3,8 +3,8 @@
+ export function installNativeDemo(card,hass,entities,states,sync=()=>{}){
+  const id='sensor.wetterstation_konfiguration',old=hass.callWS;
+  const configuration=initialConfiguration(card);
+- states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.7.12',setup:{ready:true,complete:false}}};
+- const status=()=>({backend:'native',backend_version:'3.7.12',ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
++ states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.7.13',setup:{ready:true,complete:false}}};
++ const status=()=>({backend:'native',backend_version:'3.7.13',ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
+  hass.callWS=async q=>{
+   if(q.type==='weather_station_premium/setup'){
+    if(!hass.user.is_admin)throw Error('unauthorized');
+diff --git a/frontend/tests/test-v350-about.mjs b/frontend/tests/test-v350-about.mjs
+--- a/frontend/tests/test-v350-about.mjs
++++ b/frontend/tests/test-v350-about.mjs
+@@ -14,12 +14,12 @@
+ assert.match(LICENSE_TEXT,/ausnahmslos an erster Stelle/);
+ assert.match(LICENSE_TEXT,/keine OSI-anerkannte/);
+ const logo=read('frontend/assets/ck-logo.webp');assert.equal(logo.length,44912);assert.equal(createHash('sha256').update(logo).digest('hex'),'06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51');assert.deepEqual(logo,read('custom_components/weather_station_premium/www/runtime/assets/ck-logo.webp'));
+-const c={frontendVersion:'3.7.12 DEV',_hass:{states:{sensor:{}}}},asset=x=>'local/'+x+'.webp';
++const c={frontendVersion:'3.7.13 DEV',_hass:{states:{sensor:{}}}},asset=x=>'local/'+x+'.webp';
+ const output=aboutContent(c,asset),nav=aboutNavigation(asset),legal=licenseContent(c);
+ assert.equal(output,projectHubContent(asset,c.frontendVersion));assert.equal((output.match(/data-project=&quot;/g)||[]).length,6);
+ assert(output.includes('project-hub-wsp.png'));assert(output.includes('weather-router-pub'));assert(output.includes('aurora-borealis-pub'));assert(output.includes('deploy-relay-agent-pub'));assert(output.includes('GitHub · privat'));assert(!output.includes('gps-cat-and-dog-tracker-dev'));assert(!output.includes('&lt;script'));assert(output.includes('sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox"'));assert(output.includes('Content-Security-Policy'));assert(output.includes("script-src &#39;none&#39;")||output.includes("script-src 'none'")||output.includes("script-src &#x27;none&#x27;"));assert(output.includes('object-src'));
+ assert(output.includes('Mit &lt;strong&gt;Weather Station Premium&lt;/strong&gt; werden lokale Wetterdaten verständlich erlebbar.'));assert(output.includes('Konzept und Entwicklung: Christian Köhler'));assert(!output.includes('Vollständige Lizenzbedingungen'));assert(nav.includes('data-aie-tab="license"'));assert(nav.includes('info.webp'));assert(nav.includes('close-premium.webp'));
+-assert.match(legal,/data-wsp-author/);assert.match(legal,/Der ursprüngliche Urheber muss in allen projektbezogenen Urheber- und Mitwirkendenlisten an erster Stelle genannt werden\./);assert.match(legal,/3.7.12 DEV/);assert.equal((legal.match(/<h4>/g)||[]).length,7);assert(!legal.includes('data-aie-save'));assert(!legal.includes('data-aie-toggle'));
++assert.match(legal,/data-wsp-author/);assert.match(legal,/Der ursprüngliche Urheber muss in allen projektbezogenen Urheber- und Mitwirkendenlisten an erster Stelle genannt werden\./);assert.match(legal,/3.7.13 DEV/);assert.equal((legal.match(/<h4>/g)||[]).length,7);assert(!legal.includes('data-aie-save'));assert(!legal.includes('data-aie-toggle'));
+ for(const [name,digest] of [['project-hub-icons.webp','28c1f3e5d6d8ee1d335fff677361dc4b9cbad9abb19dc06e7d469d5066d63271'],['project-hub-wsp.png','a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c']]){const raw=read('frontend/assets/'+name);assert.equal(createHash('sha256').update(raw).digest('hex'),digest);assert.deepEqual(raw,read('custom_components/weather_station_premium/www/runtime/assets/'+name));}
+ console.log('PASS license/author/brand parity, 7 license sections, exact original logo and custom title preservation');
+ 
+diff --git a/frontend/tests/test-v350-effects.py b/frontend/tests/test-v350-effects.py
+--- a/frontend/tests/test-v350-effects.py
++++ b/frontend/tests/test-v350-effects.py
+@@ -39,11 +39,11 @@
+     if welcome.count() and welcome.is_visible():welcome.locator('[data-close-menu]').first.click();welcome.wait_for(state='hidden')
+     page.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')")
+     # Season rules (local calendar).
+-    s=page.evaluate("""(async()=>{const m=await import('/weather-effects-extras.js?v=3.7.12');const a=m.adventStart(2026),b=m.adventStart(2027);
++    s=page.evaluate("""(async()=>{const m=await import('/weather-effects-extras.js?v=3.7.13');const a=m.adventStart(2026),b=m.adventStart(2027);
+       return {a:[a.getMonth(),a.getDate()],b:[b.getMonth(),b.getDate()],eve:m.seasonOf(new Date(2026,11,24,22).getTime()),jan:m.seasonOf(new Date(2027,0,6,22).getTime()),late:m.seasonOf(new Date(2027,0,7,22).getTime()),jul:m.seasonOf(new Date(2026,6,1).getTime())}})()""")
+     check('season_advent_start',s['a']==[10,29] and s['b']==[10,28],s)
+     check('season_sleigh_window',s['eve']['sleigh'] and s['eve']['eve'] and s['eve']['advent'] and s['jan']['sleigh'] and not s['late']['sleigh'] and not s['jul']['sleigh'] and not s['jul']['advent'],s)
+-    off=page.evaluate("""(async()=>{const m=await import('/weather-effects.js?v=3.7.12');const c=document.createElement('canvas');document.body.append(c);const g=new m.WeatherGlass(c,{extended_effects:false,seasonal:false});const r={enabled:g.extras.enabled,seasonal:g.extras.seasonal,lights:g.extras.lights};g.destroy();c.remove();return r})()""")
++    off=page.evaluate("""(async()=>{const m=await import('/weather-effects.js?v=3.7.13');const c=document.createElement('canvas');document.body.append(c);const g=new m.WeatherGlass(c,{extended_effects:false,seasonal:false});const r={enabled:g.extras.enabled,seasonal:g.extras.seasonal,lights:g.extras.lights};g.destroy();c.remove();return r})()""")
+     check('config_switches',off=={'enabled':False,'seasonal':False,'lights':False},off)
+     # Classic stays untouched by the extensions.
+     page.evaluate("demoCard._setWeatherEngine('classic',false)")
+@@ -147,7 +147,7 @@
+     # Headless WebKit on Linux paints canvases in software (no GPU); its bound only catches runaway costs.
+     results['livingplus_winter_ms_per_frame']=round(cost,2);check('frame_cost_bound',cost<(60 if args.browser=='chromium' else 250),cost)
+     # Astronomy engine: catalog, calendar maths and the live gate (preview kept separate).
+-    am=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.12'),A=await import('./weather-astro.js?v=3.7.12'),D=(y,m,d,h=0)=>Date.UTC(y,m-1,d,h);
++    am=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.13'),A=await import('./weather-astro.js?v=3.7.13'),D=(y,m,d,h=0)=>Date.UTC(y,m-1,d,h);
+       const per=C.METEOR_SHOWERS.find(s=>s.iau==='PER'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA'),st=A.skyStatus(D(2026,12,14,1),52.5,13.4),km=[A.moonDistanceKm(D(2026,12,24)),A.moonDistanceKm(D(2027,1,7))];
+       const ids=C.SKY_PREVIEW_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
+       return {met:C.METEOR_SHOWERS.length,lun:C.LUNAR_ECLIPSES.length,sol:C.SOLAR_ECLIPSES.length,noContacts:C.LUNAR_ECLIPSES.every(e=>!e.contacts),
+@@ -157,7 +157,7 @@
+     check('astro_shower_profile',am['perPeak']>.9 and am['perOff']==0 and am['quaPeak']>.9 and am['quaWrap']>0,am)
+     check('astro_sky_status',am['gem']=='active_possible' and am['below'] and am['nextLunar'],am)
+     check('astro_moon_distance',all(356000<k<407500 for k in am['km']) and am['km'][0]!=am['km'][1],am['km'])
+-    acc=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.12'),A=await import('./weather-astro.js?v=3.7.12'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA');
++    acc=page.evaluate("""(async()=>{const C=await import('./astro-catalog.js?v=3.7.13'),A=await import('./weather-astro.js?v=3.7.13'),qua=C.METEOR_SHOWERS.find(s=>s.iau==='QUA');
+       const leap=A.skyStatus(new Date(2028,1,29,23).getTime(),52.5,13.4),dst=[A.skyStatus(new Date(2027,2,28,1,30).getTime(),52.5,13.4),A.skyStatus(new Date(2027,2,28,3,30).getTime(),52.5,13.4)],
+         q=[A.showerProfile(qua,new Date(2027,11,31,23).getTime()),A.showerProfile(qua,new Date(2028,0,1,1).getTime())],tt=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>/TT|TD/.test(JSON.stringify(e))),
+         win=C.LUNAR_ECLIPSES.concat(C.SOLAR_ECLIPSES).every(e=>{const d=JSON.stringify(e).match(/20(2[7-9]|3[0-6])-\\d\\d-\\d\\d/);return !!d});
+@@ -264,7 +264,7 @@
+     check('preview_closed_resumes',page.evaluate("demoCard._effectsPreview===null&&demoCard._glass.paused===false"))
+     # V3.7.4 DEV: Silvester-Feuerwerk live (simulated wall clock) – only on New Year's Eve, directly below the live weather glass
+     # with the same coverage mask/clip, never takes clicks, switch "Feuerwerk live" turns it off
+-    live=lambda at:page.evaluate("async at=>{localStorage.setItem('wsp.fireworks.at',JSON.stringify({at,set:Date.now()}));const m=await import('./fireworks/live.js?v=3.7.12');m.syncLive(demoCard);await new Promise(r=>setTimeout(r,1500));return !!demoCard._wspFireworks}",at)
++    live=lambda at:page.evaluate("async at=>{localStorage.setItem('wsp.fireworks.at',JSON.stringify({at,set:Date.now()}));const m=await import('./fireworks/live.js?v=3.7.13');m.syncLive(demoCard);await new Promise(r=>setTimeout(r,1500));return !!demoCard._wspFireworks}",at)
+     check('fireworks_live_off_other_days',live(page.evaluate("new Date(2026,11,10,12,0).getTime()"))==False)
+     check('fireworks_live_on_new_years_eve',live(page.evaluate("new Date(2026,11,31,23,58).getTime()")))
+     page.wait_for_function("demoCard._wspFireworks&&demoCard._wspFireworks.engine",timeout=30000)
+diff --git a/frontend/tests/v350_support.py b/frontend/tests/v350_support.py
+--- a/frontend/tests/v350_support.py
++++ b/frontend/tests/v350_support.py
+@@ -4,7 +4,7 @@
+ R=Path(__file__).resolve().parents[2]
+ @contextlib.contextmanager
+ def runtime_server(component=None):
+- html=(R/'frontend/demo.html').read_text(encoding='utf-8').replace("import './weather-station-premium.js';","import '/custom_components/weather_station_premium/www/runtime/weather-station-premium.js?v=3.7.12';").replace("from './tests/native-demo.js'","from '/frontend/tests/native-demo.js'").replace('show_diagnostics:true,','').replace('installNativeDemo(card,hass,entities,states,','card._nativeSetupSeen=true;installNativeDemo(card,hass,entities,states,')
++ html=(R/'frontend/demo.html').read_text(encoding='utf-8').replace("import './weather-station-premium.js';","import '/custom_components/weather_station_premium/www/runtime/weather-station-premium.js?v=3.7.13';").replace("from './tests/native-demo.js'","from '/frontend/tests/native-demo.js'").replace('show_diagnostics:true,','').replace('installNativeDemo(card,hass,entities,states,','card._nativeSetupSeen=true;installNativeDemo(card,hass,entities,states,')
+  class Handler(http.server.SimpleHTTPRequestHandler):
+   def log_message(self,*args):pass
+   def do_GET(self):
+@@ -19,7 +19,7 @@
+  try:yield f'http://127.0.0.1:{server.server_port}/fixture'
+  finally:server.shutdown()
+ def open_fixture(browser,url,width=390):
+- page=browser.new_page(viewport={'width':width,'height':844},has_touch=True,reduced_motion='reduce');page.set_default_timeout(30000);page.goto(url,wait_until='domcontentloaded',timeout=60000);page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.12 DEV'",timeout=60000);page.wait_for_load_state('load',timeout=60000);return page,page.locator('weather-station-premium').first
++ page=browser.new_page(viewport={'width':width,'height':844},has_touch=True,reduced_motion='reduce');page.set_default_timeout(30000);page.goto(url,wait_until='domcontentloaded',timeout=60000);page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.13 DEV'",timeout=60000);page.wait_for_load_state('load',timeout=60000);return page,page.locator('weather-station-premium').first
+ 
+ def check_dashboard_tips(page,frame,width,shot=None):
+  """Real rendered guide and user taps. Spy on clipboard, not an actual OS clipboard write."""
+@@ -61,7 +61,7 @@
+     print('COPY FAILURE',width,k,flush=True)
+     print('IFRAME TRACE',button.evaluate("""b=>{const d=b.ownerDocument,w=d.defaultView,r=b.getBoundingClientRect();return {events:w.__wspEvents,rect:r.toJSON(),hit:d.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML?.slice(0,500),viewport:[w.innerWidth,w.innerHeight],scroll:[w.scrollX,w.scrollY],active:d.activeElement?.outerHTML?.slice(0,200),ready:d.readyState,status:d.querySelector('#wsp-copy-status-'+b.dataset.wspCopy)?.textContent}}"""),flush=True)
+     print('HOST TRACE',page.evaluate("""()=>{const f=demoCard.shadowRoot.querySelector('[data-wsp-project-hub]');return {frame:f.getBoundingClientRect().toJSON(),dialog:demoCard.shadowRoot.querySelector('.menu').getBoundingClientRect().toJSON(),clipboard:window.__wspClip,viewport:[innerWidth,innerHeight],frameDoc:f.contentDocument?.readyState}}"""),flush=True)
+-    page.screenshot(path=str(R/'deliveries/V3.7.12/qa/clipboard-failure.png'))
++    page.screenshot(path=str(R/'deliveries/V3.7.13/qa/clipboard-failure.png'))
+     raise
+    assert page.evaluate('window.__wspClip')==[vals[j] for j in ids[:i+1]]
+   # Force the unavailable/denied API path. Verify the actual fallback text
+diff --git a/frontend/weather-astro.js b/frontend/weather-astro.js
+--- a/frontend/weather-astro.js
++++ b/frontend/weather-astro.js
+@@ -7,7 +7,7 @@
+    PREVIEW – every effect independently, looping, clearly marked as preview.
+    Fun-Gimmicks (UFOs) are pure fun, off by default, switchable in the preview menu. Everything is drawn on
+    the sky canvas behind the tiles: readings, graphs and premium artwork are never covered or distorted. */
+-import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.7.12';
++import {METEOR_SHOWERS,METEOR_STYLES,LUNAR_ECLIPSES,SOLAR_ECLIPSES,RARE_EVENTS,COMETS,SEASONS,ASTRO_WINDOW} from './astro-catalog.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const fin=Number.isFinite;
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+diff --git a/frontend/weather-effects-extras.js b/frontend/weather-effects-extras.js
+--- a/frontend/weather-effects-extras.js
++++ b/frontend/weather-effects-extras.js
+@@ -5,7 +5,7 @@
+    diamond dust, crepuscular rays, heat shimmer with mirage strip, distant lights, seasonal sleigh).
+    Illustration only: the AIE decides what is happening, the measured values only shape the expression.
+    Nothing here measures or confirms weather. Graphs, numbers and card content are never distorted. */
+-import {SkyShow} from './weather-astro.js?v=3.7.12';
++import {SkyShow} from './weather-astro.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const fin=Number.isFinite;
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+diff --git a/frontend/weather-effects-plus.js b/frontend/weather-effects-plus.js
+--- a/frontend/weather-effects-plus.js
++++ b/frontend/weather-effects-plus.js
+@@ -3,7 +3,7 @@
+    free-standing ice flowers in three growth stages, layered condensation with persistent run channels,
+    halos around coalesced beads, wipe smears and a thaw cycle (crystals -> beads -> runners).
+    Purely illustrative glass simulation: nothing here measures or confirms weather. */
+-import {WeatherGlass} from './weather-effects.js?v=3.7.12';
++import {WeatherGlass} from './weather-effects.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+ const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+diff --git a/frontend/weather-effects.js b/frontend/weather-effects.js
+--- a/frontend/weather-effects.js
++++ b/frontend/weather-effects.js
+@@ -2,9 +2,9 @@
+    V3.5.0 world, glass and sky extensions live in weather-effects-extras.js and are driven from the hooks below.
+    No images, no external dependencies. The AIE (or weatherMode fallback) decides WHICH phenomenon is shown
+    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
+-import {WeatherExtras} from './weather-effects-extras.js?v=3.7.12';
+-import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.12';
+-import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.12';
++import {WeatherExtras} from './weather-effects-extras.js?v=3.7.13';
++import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.13';
++import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.7.13';
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
+ const fin=v=>typeof v==='number'&&Number.isFinite(v);
+@@ -456,21 +456,21 @@
+  const test=el('div','wgp-chips');for(const [k,l] of [['21:00','Live-Test 21:00'],['23:55','Live-Test 23:55'],['00:00','Live-Test 00:00'],['end','Test beenden']]){const b=el('button','',l);b.type='button';b.dataset.wgpFwTest=k;test.append(b)}
+  const ctl=el('div','wgp-chips');for(const [k,l] of [['finale','Finale ▸'],['midnight','Ab 23:59'],['stop','Stopp']]){const b=el('button','',l);b.type='button';b.dataset.wgpFwCmd=k;ctl.append(b)}
+  const one=el('div','wgp-chips wgp-fw-one'),sel=el('select','wgp-fw-select');sel.setAttribute('aria-label','Einzeleffekt');const go=el('button','','Zünden');go.type='button';go.dataset.wgpFwCmd='single';one.append(sel,go);
+- import('./fireworks/effects.js?v=3.7.12').then(m=>{for(const k of m.FAMILY_ORDER){const o=document.createElement('option');o.value=k;o.textContent=m.PROFILES[k].label;sel.append(o)}sel.value='kugelblitz'}).catch(()=>{one.hidden=true});
++ import('./fireworks/effects.js?v=3.7.13').then(m=>{for(const k of m.FAMILY_ORDER){const o=document.createElement('option');o.value=k;o.textContent=m.PROFILES[k].label;sel.append(o)}sel.value='kugelblitz'}).catch(()=>{one.hidden=true});
+  const status=el('p','wgp-infotext wgp-fw-status');status.dataset.wgpFwStatus='';
+  const intro=el('p','','Feuerwerk als simulierte Vorschau: Programme, Finale, Einzeleffekte und die Silvester-Dramaturgie ab 23:59. Es wird nichts beobachtet und kein Kalender aktiviert.');
+  const testInfo=el('p','','Live-Test: stellt eine simulierte Silvester-Uhrzeit ein und schließt die Vorschau – das Feuerwerk läuft dann wie an Silvester auf der ganzen Karte. „Test beenden“ oder nach 20 Minuten automatisch zurück zur echten Uhrzeit.');
+  const liveInfo=el('p','','„Feuerwerk live“ (Standard: an): an Silvester über die ganze Karte, wo auch Regen und Schnee erscheinen – tagsüber selten, ab 21 Uhr mehr, Höhepunkt um Mitternacht, Ausklang bis zum Morgen des 01.01.');
+  const sec=accordion('silvester','Silvester',[live,test,progs,ctl,one,status],{info:[intro,liveInfo,testInfo]});
+  let fw=null,loading=null,cal=null,calChunk=0;
+- const engine=()=>fw?Promise.resolve(fw):loading||(loading=import('./fireworks/engine.js?v=3.7.12').then(async m=>{
++ const engine=()=>fw?Promise.resolve(fw):loading||(loading=import('./fireworks/engine.js?v=3.7.13').then(async m=>{
+   const red=matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+   fw=await m.Engine.create(stage,{seed:'wsp-preview',opts:{strobe:!red,flash:red?.35:.7},onStats:st=>{status.textContent=st.renderer==='webgl2'?'':'Darstellung: '+st.renderer;if(cal)calTick(m)}});
+   const ui=stage.querySelector('.wgp-ui');if(ui&&fw.canvas)stage.insertBefore(fw.canvas,ui);fw.canvas?.classList.add('wgp-fw-canvas');fw._m=m;return fw}));
+  const calTick=m=>{while(fw.sim.t+5>calChunk*60){const start=new Date(cal.getTime()+calChunk*60000),ev=m.planCalendarChunk('wsp-preview',start,60);for(const e of ev){e.t+=calChunk*60;e.eid+=(calChunk+1)*100000}fw.sim.events.push(...ev);calChunk++}};
+  const mark=k=>{for(const b of sec.querySelectorAll('[data-wgp-fw]'))b.classList.toggle('on',b.dataset.wgpFw===k)};
+  sec.addEventListener('click',async e=>{const b=e.target.closest?.('button');if(!b)return;if(b.dataset.wgpFwTest!==undefined){e.stopPropagation();const k=b.dataset.wgpFwTest,card=stage.getRootNode()?.host;
+-   import('./fireworks/live.js?v=3.7.12').then(m=>{if(k==='end'){m.endTest()}else{const y=new Date().getFullYear(),[h,mi]=k.split(':').map(Number);m.startTest(k==='00:00'?new Date(y+1,0,1,0,0,0).getTime()-2000:new Date(y,11,31,h,mi,0).getTime());try{localStorage.setItem('wsp.fireworks.live','1')}catch{}}
++   import('./fireworks/live.js?v=3.7.13').then(m=>{if(k==='end'){m.endTest()}else{const y=new Date().getFullYear(),[h,mi]=k.split(':').map(Number);m.startTest(k==='00:00'?new Date(y+1,0,1,0,0,0).getTime()-2000:new Date(y,11,31,h,mi,0).getTime());try{localStorage.setItem('wsp.fireworks.live','1')}catch{}}
+     const close=stage.closest('.menu')?.querySelector('[data-close-menu]');close?.click();setTimeout(()=>card&&m.syncLive(card),400)});return}
+   if(b.dataset.wgpFwLive!==undefined){e.stopPropagation();const on=!liveOn();try{localStorage.setItem('wsp.fireworks.live',on?'1':'0')}catch{}b.setAttribute('aria-pressed',String(on));b.classList.toggle('on',on);return}const prog=b.dataset.wgpFw,cmd=b.dataset.wgpFwCmd;if(!prog&&!cmd)return;e.stopPropagation();
+   const f=await engine();cal=null;
+diff --git a/frontend/weather-station-premium.js b/frontend/weather-station-premium.js
+--- a/frontend/weather-station-premium.js
++++ b/frontend/weather-station-premium.js
+@@ -1,29 +1,29 @@
+-import {displayStationTitle} from './about.js?v=3.7.12';
++import {displayStationTitle} from './about.js?v=3.7.13';
+ import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.11';
+ import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
+ import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.11';
+ import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
+-import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.7.12';
+-import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.7.12';
++import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.7.13';
++import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.7.13';
+ import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
+-/* Weather Station Premium 3.7.12 DEV — Home Assistant Lovelace */
++/* Weather Station Premium 3.7.13 DEV — Home Assistant Lovelace */
+ import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
+-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.7.12';
+-import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.7.12';
+-import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.7.12';
++import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.7.13';
++import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.7.13';
++import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.7.13';
+ import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarContextText,azimuthDirection} from './astronomy.js?v=3.0.11';
+ import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
+ import {VIEWS,viewCSS,selectPreset,initialPreset} from './views.js?v=2.4.0';
+ import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
+ import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
+-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.7.12';
++import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.7.13';
+ import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.0.11';
+ import {moonMaterialCSS} from './moon-material.js?v=2.4.0';
+ import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
+ import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
+ import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
+ import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity} from './configuration-model.js?v=3.0.11';
+-const TAG='weather-station-premium',VERSION='3.7.12',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
++const TAG='weather-station-premium',VERSION='3.7.13',asset=n=>new URL(`./assets/${n}.webp`,import.meta.url).href;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+ const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
+diff --git a/tools/build-v350-delivery.py b/tools/build-v350-delivery.py
+--- a/tools/build-v350-delivery.py
++++ b/tools/build-v350-delivery.py
+@@ -2,7 +2,7 @@
+ import hashlib,json,subprocess,zipfile,shutil
+ from pathlib import Path
+ from delivery_support import canonical_bytes
+-R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.12';Q=O/'qa';P='custom_components/weather_station_premium/'
++R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.13';Q=O/'qa';P='custom_components/weather_station_premium/'
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ def rec(b):return {'sha256':sha(b),'bytes':len(b)}
+ def archive(path,entries):
+@@ -20,17 +20,17 @@
+ entries={p:canonical_bytes(R/p) for p in paths}
+ managed={p:rec(b) for p,b in entries.items()}
+ remote=json.loads((Q/'dra-remote.json').read_text());assert remote['source_commit']==commit and remote['payload']==managed
+-source={'source_commit':commit,'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'develop/v3.7','version':'3.7.12 DEV','requires_pkg':False,'personal_configuration_included':False,'real_device_acceptance':'open','dra_mode':'repository_contents'}
+-report='V3.7.12 DEV – ausgeführte QA ('+('vollständig' if mode=='full' else 'Schnellbereitstellung: Gate, Node, DRA und nur betroffene Chromium-Suiten')+')\n\nCommit: '+commit+'\n\n'+'\n'.join('- PASS '+r['test'] for r in result['tests'])+'\n\nReal HA device/VM109, iPad and phone acceptance remain open. No live installation or FINAL release.\n'
++source={'source_commit':commit,'repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','branch':'develop/v3.7','version':'3.7.13 DEV','requires_pkg':False,'personal_configuration_included':False,'real_device_acceptance':'open','dra_mode':'repository_contents'}
++report='V3.7.13 DEV – ausgeführte QA ('+('vollständig' if mode=='full' else 'Schnellbereitstellung: Gate, Node, DRA und nur betroffene Chromium-Suiten')+')\n\nCommit: '+commit+'\n\n'+'\n'.join('- PASS '+r['test'] for r in result['tests'])+'\n\nReal HA device/VM109, iPad and phone acceptance remain open. No live installation or FINAL release.\n'
+ (O/'TESTS.md').write_text(report)
+ entries.update({'beispiel.yaml':canonical_bytes(R/'frontend/beispiel.yaml'),'deploy-relay.json':canonical_bytes(R/'deploy-relay.json'),'deploy-relay-channel.json':canonical_bytes(R/'deploy-relay-channel.json'),'INSTALLATION.md':canonical_bytes(R/'docs/V3.5.0-INSTALLATION.md'),'SOURCE.json':(json.dumps(source,indent=2)+'\n').encode(),'VALIDATION.json':(json.dumps(result,indent=2)+'\n').encode(),'TESTS.md':report.encode()})
+ for name in ['LICENSE','LICENSE.md','AUTHORS.md','COPYRIGHT.md','BRANDING.md','THIRD_PARTY_NOTICES.md']:
+     entries[name]=canonical_bytes(R/name);assert entries[name]==entries[P+name]
+ entries['SHA256SUMS.json']=(json.dumps({p:rec(b) for p,b in entries.items()},indent=2)+'\n').encode()
+-archive(O/'Weather-Station-Premium-V3.7.12-DEV.zip',entries)
+-shutil.copyfile(R/'frontend/demo-standalone.html',O/'Weather-Station-Premium-V3.7.12-DEV-Demo.html')
++archive(O/'Weather-Station-Premium-V3.7.13-DEV.zip',entries)
++shutil.copyfile(R/'frontend/demo-standalone.html',O/'Weather-Station-Premium-V3.7.13-DEV-Demo.html')
+ pictures={p.relative_to(Q).as_posix():p.read_bytes() for p in Q.rglob('*.png')};assert pictures or mode!='full'
+-if pictures:archive(O/'Weather-Station-Premium-V3.7.12-Previews.zip',pictures)
++if pictures:archive(O/'Weather-Station-Premium-V3.7.13-Previews.zip',pictures)
+ shutil.copyfile(R/'docs/V3.5.0-INSTALLATION.md',O/'INSTALLATION.md')
+ shutil.copyfile(R/'frontend/beispiel.yaml',O/'BEISPIEL.yaml')
+ artifacts={p.name:rec(p.read_bytes()) for p in O.iterdir() if p.is_file()}
+diff --git a/tools/test-v350-browser.py b/tools/test-v350-browser.py
+--- a/tools/test-v350-browser.py
++++ b/tools/test-v350-browser.py
+@@ -8,7 +8,7 @@
+ from browser_support import launch
+ from v350_support import runtime_server,open_fixture,check_dashboard_tips
+ a=argparse.ArgumentParser();a.add_argument('--browser',required=True);a=a.parse_args()
+-out=R/'deliveries/V3.7.12/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
++out=R/'deliveries/V3.7.13/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+ cases=[]
+ def ok(name,test=True):
+     assert test,name
+@@ -27,12 +27,12 @@
+     b=launch(getattr(pw,a.browser))
+     # Cold, isolated frontend start: no native sidebar or Lovelace resource import.
+     cold=b.new_page();cold.goto(url.rsplit('/',1)[0]+'/empty')
+-    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.7.12')}""")
++    cold.evaluate("""()=>{window.__wspLoader=import('/custom_components/weather_station_premium/www/card-loader.js?v=3.7.13')}""")
+     cold.wait_for_timeout(100)
+     ok('automatic-loader-waits-for-ha-root',cold.evaluate("!customElements.get('weather-station-premium')"))
+     cold.evaluate("customElements.define('home-assistant',class extends HTMLElement{})")
+     cold.wait_for_function("!!customElements.get('weather-station-premium')",timeout=30000)
+-    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.7.12 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
++    ok('automatic-card-without-sidebar-or-manual-resource',cold.evaluate("document.createElement('weather-station-premium').frontendVersion==='3.7.13 DEV'&&window.customCards.some(c=>c.type==='weather-station-premium')"))
+     cold.close()
+     p,c=open_fixture(b,url,width=1024);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+     p.evaluate("demoCard._setPreset('master')")
+@@ -134,7 +134,7 @@
+         ok('project-hub-navigation-'+str(width))
+         dialog.locator('[data-aie-tab=license]').tap()
+         ok('about-legal-'+str(width),dialog.get_attribute('data-aie-dialog')=='license' and 'Der ursprüngliche Urheber muss' in dialog.locator('.wsp-legal').inner_text())
+-        ok('about-version-'+str(width),'3.7.12 DEV' in dialog.locator('.wsp-about-version').inner_text())
++        ok('about-version-'+str(width),'3.7.13 DEV' in dialog.locator('.wsp-about-version').inner_text())
+         dialog.locator('.wsp-license-details summary').tap()
+         ok('about-license-'+str(width),dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible() and 'ausnahmslos an erster Stelle' in dialog.locator('[data-wsp-license-text]').inner_text())
+         ok('about-no-write-'+str(width),p.evaluate("JSON.stringify(demoCard._rawHass.states['sensor.wetterstation_konfiguration'])")==before)
+diff --git a/tools/test-v350-demo.py b/tools/test-v350-demo.py
+--- a/tools/test-v350-demo.py
++++ b/tools/test-v350-demo.py
+@@ -2,19 +2,19 @@
+ import json,sys,shutil
+ from pathlib import Path
+ from playwright.sync_api import sync_playwright
+-R=Path(__file__).resolve().parents[1];f=R/'frontend/demo-standalone.html';out=R/'deliveries/V3.7.12/qa';sys.path.insert(0,str(R/'frontend/tests'))
++R=Path(__file__).resolve().parents[1];f=R/'frontend/demo-standalone.html';out=R/'deliveries/V3.7.13/qa';sys.path.insert(0,str(R/'frontend/tests'))
+ from browser_support import launch
+ from v350_support import check_dashboard_tips
+ results=[]
+ out.mkdir(parents=True,exist_ok=True)
+ # Preserve the exact generated demo separately from test results, including on failure.
+-shutil.copy2(f,out/'Weather-Station-Premium-V3.7.12-DEV-Demo.html')
++shutil.copy2(f,out/'Weather-Station-Premium-V3.7.13-DEV-Demo.html')
+ with sync_playwright() as pw:
+     for name in ('chromium','webkit'):
+         b=launch(getattr(pw,name));p=b.new_page(viewport={'width':1024,'height':900},has_touch=True,reduced_motion='reduce');errors=[];external=[]
+         p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:external.append(r.url) if r.url.startswith(('http://','https://')) else None)
+         p.route('http://**/*',lambda route:route.abort());p.route('https://**/*',lambda route:route.abort())
+-        p.goto(f.as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.12 DEV'",timeout=60000);p.wait_for_load_state('load',timeout=60000)
++        p.goto(f.as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.13 DEV'",timeout=60000);p.wait_for_load_state('load',timeout=60000)
+         c=p.locator('weather-station-premium');c.screenshot(path=str(out/('standalone-'+name+'.png')))
+         # Dismiss the actual first-run welcome dialog through its visible close control.
+         welcome=c.locator('.menu[data-aie-dialog=configuration]')
+@@ -41,7 +41,7 @@
+         p.wait_for_function("(()=>{const f=demoCard.shadowRoot.querySelector('[data-wsp-project-hub]');const r=f.contentDocument.getElementById('contact').getBoundingClientRect();return r.top>=-1&&r.bottom<=f.clientHeight+1})()",timeout=10000)
+         dialog.locator('[data-aie-tab=license]').tap()
+         assert 'Der ursprüngliche Urheber muss' in dialog.locator('.wsp-legal').inner_text()
+-        assert '3.7.12 DEV' in dialog.locator('.wsp-about-version').inner_text()
++        assert '3.7.13 DEV' in dialog.locator('.wsp-about-version').inner_text()
+         dialog.locator('.wsp-license-details summary').tap();assert dialog.locator('[data-wsp-license-text] h4').count()==7 and dialog.locator('[data-wsp-license-text]').is_visible()
+         dialog.locator('.me-back').tap();assert dialog.get_attribute('data-aie-dialog')=='about'
+         dialog.locator('[data-close-menu]').tap()
+diff --git a/tools/test-v350-dra.py b/tools/test-v350-dra.py
+--- a/tools/test-v350-dra.py
++++ b/tools/test-v350-dra.py
+@@ -28,9 +28,9 @@
+     tree=[{'path':p,'type':'blob','mode':'100644','size':len(b),'sha':preflight.git_blob_sha(b)} for p,b in blobs.items()]
+     selected=preflight.inspect_tree(light,tree);assert len(selected)==len(blobs)
+     marker=versions.extract_version_markers('integration','build_info.py',blobs[prefix+'build_info.py'])
+-    assert max(marker,key=lambda m:m.rank).value=='3.7.12'
++    assert max(marker,key=lambda m:m.rank).value=='3.7.13'
+     # Current product, one temporary unpublished predecessor, no fake release/job.
+-    out=ROOT/'deliveries/V3.7.12/qa';out.mkdir(parents=True,exist_ok=True)
++    out=ROOT/'deliveries/V3.7.13/qa';out.mkdir(parents=True,exist_ok=True)
+     # Keep Windows test paths short; production target is Linux /config.
+     with tempfile.TemporaryDirectory(prefix='wsp3-') as folder:
+         target=Path(folder).resolve();assert target.is_relative_to(Path(tempfile.gettempdir()).resolve())
+@@ -63,7 +63,7 @@
+         assert (component/'brand/icon.png').exists()
+         assert (target/'packages/personal.yaml').read_bytes()==b'private fixture untouched'
+         assert (other/'keep.txt').read_bytes()==b'other-product'
+-    report={'dra_commit':'acd3bab4d87411cbdec6f1e76ea4f132ea98465e','project_id':manifest.project_id,'domain':'weather_station_premium','mode':'repository_contents','managed_files':len(blobs),'catalog_proposal':'passed','manifest_and_tree':'passed','version_discovery':'3.7.12','staging_install_backup_restore':'real frozen V3.0.17 payload to V3.5.0 and back; isolated directory with local byte transport','previous_source_commit':'cf52186bf2ba8b680f61ad6e73d737830a734e45','other_products_and_personal_pkg':'unchanged','real_HA_installation':'not performed'}
++    report={'dra_commit':'acd3bab4d87411cbdec6f1e76ea4f132ea98465e','project_id':manifest.project_id,'domain':'weather_station_premium','mode':'repository_contents','managed_files':len(blobs),'catalog_proposal':'passed','manifest_and_tree':'passed','version_discovery':'3.7.13','staging_install_backup_restore':'real frozen V3.0.17 payload to V3.5.0 and back; isolated directory with local byte transport','previous_source_commit':'cf52186bf2ba8b680f61ad6e73d737830a734e45','other_products_and_personal_pkg':'unchanged','real_HA_installation':'not performed'}
+     (out/'dra-consumer.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
+ 
+ if __name__=='__main__':asyncio.run(main())
+diff --git a/tools/test-v350.py b/tools/test-v350.py
+--- a/tools/test-v350.py
++++ b/tools/test-v350.py
+@@ -1,7 +1,7 @@
+ """Run current-source checks; report actual results, never import old pass records."""
+ import ast,hashlib,json,os,shutil,subprocess,sys,tempfile
+ from pathlib import Path
+-R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.12/qa';O.mkdir(parents=True,exist_ok=True)
++R=Path(__file__).resolve().parents[1];O=R/'deliveries/V3.7.13/qa';O.mkdir(parents=True,exist_ok=True)
+ BASE='c41941aa2cdd439926cfab02afd02abf14bff27b';P='custom_components/weather_station_premium/'
+ results=[]
+ def run(name,args,cwd=R,env=None):
+@@ -13,7 +13,7 @@
+ # V3.5.1 operator improvements (Claude): protected frontend files change ONLY by these exact, unique pairs.
+ V351=json.loads((R/'tools/v351-exact-pairs.json').read_text(encoding='utf-8'))
+ def exact(prev,name):
+-    content=git('show',prev+':'+name).decode().replace('3.0.17','3.7.12')
++    content=git('show',prev+':'+name).decode().replace('3.0.17','3.7.13')
+     for a,b in V351.get(name,[]):
+         assert content.count(a)==1,(name,a[:80]);content=content.replace(a,b)
+     return content.encode()
+@@ -65,10 +65,10 @@
+     # V3.7.6/3.7.7 (operator): availability markup – short form '16/16 ✓' on narrow cards (CSS in glass-window.js); text content unchanged.
+     for a,b in [('this._set(\'.status-row > [data-status]\',`<i class="dot" style="background:${valid.length===vals.length?\'#79cb96\':\'#d5a861\'}"></i>${valid.length}/${vals.length} verfügbar`);','this._set(\'.status-row > [data-status]\',valid.length===vals.length?`<i class="dot status-dot-ok" style="background:#79cb96"></i>${valid.length}/${vals.length}<span class="status-word"> verfügbar</span><i class="status-ok" aria-hidden="true"></i>`:`<i class="dot" style="background:#d5a861"></i>${valid.length}/${vals.length}<span class="status-word"> verfügbar</span>`);')]:
+         assert card.count(a.encode())==1,a;card=card.replace(a.encode(),b.encode())
+-    card=card.replace(b'3.5.0',b'3.7.12') # version step 3.5.0 -> 3.7.12 (markers only; no other 3.5.0 text in the card)
++    card=card.replace(b'3.5.0',b'3.7.13') # version step 3.5.0 -> 3.7.13 (markers only; no other 3.5.0 text in the card)
+     assert (R/'frontend/weather-station-premium.js').read_bytes()==card,'Card changed beyond version markers and documented effect wiring'
+     for name in ['frontend/weather-effects-classic.js',P+'www/runtime/weather-effects-classic.js','frontend/aie.js','frontend/demo.html','frontend/tests/native-demo.js',P+'build_info.py',P+'const.py',P+'www/panel.js',P+'www/card-loader.js']:
+-        expected=exact(prev,name) if name in V351 else git('show',prev+':'+name).replace(b'3.0.17',b'3.7.12')
++        expected=exact(prev,name) if name in V351 else git('show',prev+':'+name).replace(b'3.0.17',b'3.7.13')
+         if name==P+'const.py':expected=expected.replace(b'CARD_LOADER_URL = f"{STATIC_PATH}/card-loader.js?v={FRONTEND_VERSION}"\n',b'CARD_LOADER_URL = f"{STATIC_PATH}/card-loader.js?v={FRONTEND_VERSION}"\n# V3.5.1: the frontend is served below a content-derived build path, so every changed\n# runtime gets new module URLs (no stale browser/WebView cache, even within one version).\nBUILD_PATH = "/weather_station_premium_build"\n')
+         assert (R/name).read_bytes()==expected,'Changed beyond version/cache markers: '+name
+     assert (R/'frontend/about.js').read_bytes()==exact(prev,'frontend/about.js'),'About changed beyond V3.5.1 exact pairs'
+@@ -85,8 +85,8 @@
+         assert changed<=allowed|hires|emblem_art,(path,changed)
+     assert set(git('diff','--name-only',BASE,'HEAD','--','frontend/assets',P+'www/runtime/assets').decode().splitlines())==allowed
+     assert not git('diff','--name-only',BASE,'HEAD','--','frontend/astronomy.js','frontend/icon-library.js',P+'api.py').strip() # sensor-ui.js: V3.5.1 exact pairs asserted above
+-    assert (R/'VERSION').read_text().strip()=='3.7.12 DEV' and m['frontend_version']=='3.7.12'
+-    assert json.loads((R/P/'manifest.json').read_text())['version']=='3.7.12'
++    assert (R/'VERSION').read_text().strip()=='3.7.13 DEV' and m['frontend_version']=='3.7.13'
++    assert json.loads((R/P/'manifest.json').read_text())['version']=='3.7.13'
+     # Native catalog metadata changes may only affect label/help strings.
+     a=json.loads(git('show',BASE+':'+P+'catalog.json'));b=json.loads((R/P/'catalog.json').read_text())
+     for name in ('parameter_specs',):
+@@ -129,7 +129,7 @@
+     t=Path(tmp);shutil.copytree(R/P,t/P);shutil.copytree(R/'tests',t/'tests');shutil.copyfile(R/'pytest.ini',t/'pytest.ini')
+     p=t/'tests/integration/test_shell.py';s=p.read_text()
+     # V3.5 role model: 32 configured sources / 64 option fields (CI-verified 3b3de7e; solar_radiation retired, optional roles added).
+-    for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.7.12'",1),("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1)]:
++    for before,after,count in [("attributes['backend_version']=='3.0.3'","attributes['backend_version']=='3.7.13'",1),("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1)]:
+         assert s.count(before)==count,before;s=s.replace(before,after)
+     p.write_text(s)
+     ha_code=CHANGED is None or any((f.startswith(P) and f.endswith('.py') and not f.endswith(('build_info.py','const.py'))) or f.startswith('tests/integration/') for f in CHANGED)
+diff --git a/tools/test-v351-layout.py b/tools/test-v351-layout.py
+--- a/tools/test-v351-layout.py
++++ b/tools/test-v351-layout.py
+@@ -7,7 +7,7 @@
+ from playwright.sync_api import sync_playwright
+ from browser_support import launch
+ ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
+-out=R/'deliveries/V3.7.12/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
++out=R/'deliveries/V3.7.13/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+ class H(http.server.SimpleHTTPRequestHandler):
+     def log_message(self,*x):pass
+ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+@@ -252,7 +252,7 @@
+     p.close()
+     # native rain: the assigned physical counter feeds the short-period history (no gaps of WSP's own counter)
+     p=page(b,1440,900)
+-    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.7.12');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
++    g=p.evaluate("""async()=>{const m=await import('/configuration-model.js?v=3.7.13');const h=demoCard._rawHass;const cfg=m.effectiveCardConfig({entities:{}},h);return {native:h.states['sensor.wetterstation_konfiguration']?.attributes?.backend,mode:cfg.rain_mode,key:demoCard._rainOptions('day').key}}""")
+     check('native-rain-counter-cumulative',g['native']!='native' or (g['mode']=='cumulative' and g['key']=='rain'),g)
+     p.close()
+     b.close()
+diff --git a/tools/test-v370-layout.py b/tools/test-v370-layout.py
+--- a/tools/test-v370-layout.py
++++ b/tools/test-v370-layout.py
+@@ -10,7 +10,7 @@
+ from playwright.sync_api import sync_playwright
+ from browser_support import launch
+ ap=argparse.ArgumentParser();ap.add_argument('--browser',default='chromium');a=ap.parse_args()
+-out=R/'deliveries/V3.7.12/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
++out=R/'deliveries/V3.7.13/qa'/a.browser;out.mkdir(parents=True,exist_ok=True)
+ class H(http.server.SimpleHTTPRequestHandler):
+     def log_message(self,*x):pass
+ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(F)));threading.Thread(target=srv.serve_forever,daemon=True).start()
+@@ -25,7 +25,7 @@
+     p.evaluate("document.querySelector('.note')&&(document.querySelector('.note').style.display='none')");p.wait_for_timeout(600);p.evaluate(CLOSE);return p
+ def preset(p,name):p.evaluate(f"demoCard._setPreset('{name}')");p.wait_for_timeout(900);p.evaluate(CLOSE)
+ VERSION="""async()=>{const v=[...document.querySelectorAll('script[type=module]')].map(s=>s.src).join(' ');return v}"""
+-DIALOG="""async(tab)=>{const m=await import('./aie.js?v=3.7.12');m.aieDialog(demoCard,n=>'assets/'+n+'.webp',tab);await new Promise(r=>setTimeout(r,400));}"""
++DIALOG="""async(tab)=>{const m=await import('./aie.js?v=3.7.13');m.aieDialog(demoCard,n=>'assets/'+n+'.webp',tab);await new Promise(r=>setTimeout(r,400));}"""
+ with sync_playwright() as pw:
+     b=launch(getattr(pw,a.browser))
+     # --- wind direction text: serif aged gold like the Beaufort label, capitals kept, glyphs not clipped -----------
+@@ -49,7 +49,7 @@
+         check(f'aie-settings-pair-{vw}',s['astro'] and (two if cols==2 else stacked),s)
+         check(f'aie-icon-size-explanation-below-{vw}',s['smallBelow'] and s['smallCenter']=='center',s)
+         if vw==1280:
+-            t=p.evaluate("""async()=>{const m=demoCard.shadowRoot.querySelector('.menu'),btn=v=>m.querySelector(`[data-aie-astro-hints="${v?'on':'off'}"]`);const a=await import('./weather-astro.js?v=3.7.12');const before=a.astroHintsOn();
++            t=p.evaluate("""async()=>{const m=demoCard.shadowRoot.querySelector('.menu'),btn=v=>m.querySelector(`[data-aie-astro-hints="${v?'on':'off'}"]`);const a=await import('./weather-astro.js?v=3.7.13');const before=a.astroHintsOn();
+              btn(!before).click();await new Promise(r=>setTimeout(r,400));const mid=a.astroHintsOn(),pressed=btn(mid).getAttribute('aria-pressed');btn(before).click();await new Promise(r=>setTimeout(r,400));return [before,mid,a.astroHintsOn(),pressed]}""")
+             check('aie-astro-hints-toggle-roundtrip',t[0]!=t[1] and t[2]==t[0] and t[3]=='true',t)
+         p.close()
+diff --git a/tools/v351-exact-pairs.json b/tools/v351-exact-pairs.json
+--- a/tools/v351-exact-pairs.json
++++ b/tools/v351-exact-pairs.json
+@@ -2,7 +2,7 @@
+  "frontend/aie.js": [
+   [
+    "m './configuration-center.js?v=3.0.11';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS=WEATHER_LABELS;\nconst ICONS=WEATHER_DEFAULTS;\nconst PARAMS=Object.freeze({\"rh\": {\"la",
+-   "m './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.12';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.12';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.12';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};\nconst ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};\nconst PARAMS=Object.freeze({\"rh\": {\"la"
++   "m './configuration-center.js?v=3.0.11';\nimport {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.13';\nimport {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.13';\nimport {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';\n/* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */\nconst LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};\nconst ICONS={...WEATHER_DEFAULTS,...EXTRA_STATES.icons};\nconst PARAMS=Object.freeze({\"rh\": {\"la"
+   ],
+   [
+    "chneehoehe']);\nconst MEASURED=new Set(['light_rain','moderate_rain','heavy_rain'",
+@@ -99,6 +99,10 @@
+   [
+    "dback(c,'Heartbeat-Schwellen gespeichert.');return true;}\n if(d.aieWeatherSize){",
+    "dback(c,'Heartbeat-Schwellen gespeichert.');return true;}\n if(d.aieFun){setFun(c,d.aieFun==='on');for(const n of m.querySelectorAll('[data-aie-fun]'))n.setAttribute('aria-pressed',String((n.dataset.aieFun==='on')===funOn()));c._aieHTML='';const ce=c.shadowRoot.querySelector('[data-aie-center]');if(ce)ce._aieHTML='';aieUpdate(c,asset);feedback(c,'Lockere Sprüche '+(funOn()?'an':'aus')+'.');return true;}\n if(d.aieAstroHints){setAstroHints(c,d.aieAstroHints==='on');for(const n of m.querySelectorAll('[data-aie-astro-hints]'))n.setAttribute('aria-pressed',String((n.dataset.aieAstroHints==='on')===astroHintsOn()));feedback(c,'Astronomische Hinweise '+(astroHintsOn()?'an':'aus')+'.');return true;}\n if(d.aieGlassInstruments){setGlassInstruments(c,d.aieGlassInstruments==='on');for(const n of m.querySelectorAll('[data-aie-glass-instruments]'))n.setAttribute('aria-pressed',String((n.dataset.aieGlassInstruments==='on')===glassInstrumentsOn(c)));feedback(c,'Gläserne Instrumente '+(glassInstrumentsOn(c)?'an':'aus')+'.');return true;}\n if(d.aieWeatherSize){"
++  ],
++  [
++   "if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1))b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});",
++   "if(now.width&&prev.width&&(Math.abs(dx)>1||Math.abs(dy)>1)){const animation=b.animate?.([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});/* WebKit 2405 can retain a finished FLIP transform; remove only this completed reorder effect. */animation?.finished.then(()=>animation.cancel(),()=>{});}"
+   ]
+  ],
+  "frontend/about.js": [
+@@ -263,4 +267,4 @@
+    "k==='sun'||k==='moon'?'calculated':k==='dew_point'||k==='indoor_dew_point'?'auto':'disabled'}:sources[k]"
+   ]
+  ]
+-}
+\ No newline at end of file
++}
+diff --git a/tools/verify-v350-remote.py b/tools/verify-v350-remote.py
+--- a/tools/verify-v350-remote.py
++++ b/tools/verify-v350-remote.py
+@@ -25,8 +25,8 @@
+             assert raw==canonical_bytes(R/path),path
+             verified[path]={'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}
+         build=await client.async_get_file_bytes(repo,'custom_components/weather_station_premium/build_info.py',ref=local,max_bytes=4096)
+-        found=markers.extract_version_markers('integration','build_info.py',build);assert max(found,key=lambda m:m.rank).value=='3.7.12'
+-    proof={'source_commit':local,'repository':repo,'branch':branch,'project':project,'source_choices':choices,'managed_files_downloaded_and_verified':len(verified),'payload':verified,'version':'3.7.12','preview':preview,'authentication':'GitHub read access; token never exported','live_HA_catalog_registration':'not performed; requires operator approval','live_installation':'not performed'}
+-    out=R/'deliveries/V3.7.12/qa/dra-remote.json';out.write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps({k:v for k,v in proof.items() if k not in {'payload','preview','source_choices'}},indent=2))
++        found=markers.extract_version_markers('integration','build_info.py',build);assert max(found,key=lambda m:m.rank).value=='3.7.13'
++    proof={'source_commit':local,'repository':repo,'branch':branch,'project':project,'source_choices':choices,'managed_files_downloaded_and_verified':len(verified),'payload':verified,'version':'3.7.13','preview':preview,'authentication':'GitHub read access; token never exported','live_HA_catalog_registration':'not performed; requires operator approval','live_installation':'not performed'}
++    out=R/'deliveries/V3.7.13/qa/dra-remote.json';out.write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps({k:v for k,v in proof.items() if k not in {'payload','preview','source_choices'}},indent=2))
+ 
+ if __name__=='__main__':asyncio.run(main())

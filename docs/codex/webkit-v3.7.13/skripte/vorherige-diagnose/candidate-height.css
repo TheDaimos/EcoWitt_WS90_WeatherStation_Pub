@@ -1,0 +1,3 @@
+/* Proposed operator CSS for frontend/glass-window.js; diagnostic injection only. */
+.overview[data-preset=one_pager][data-one-fit=true]>.sky-panel,
+.overview[data-preset=one_pager][data-one-fit=true]>.grid>.panel{height:100%}

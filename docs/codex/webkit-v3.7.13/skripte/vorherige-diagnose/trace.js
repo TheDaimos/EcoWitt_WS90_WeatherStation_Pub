@@ -1,0 +1,3 @@
+()=>{window.__trace=[];const c=demoCard,r=c.shadowRoot,snap=()=>{const o=r.querySelector('.overview'),s=r.querySelector('.sky-panel'),p=r.querySelector('.grid>.panel');return {hidden:o.hidden,sky:s.getBoundingClientRect().height,panel:p.getBoundingClientRect().height,rows:getComputedStyle(o).gridTemplateRows,top:o.style.getPropertyValue('--one-top'),fit:o.dataset.oneFit}};
+for(const name of ['_syncAdaptive','_updateSky','_fitWind','_update','_returnOverview','_setSkyMarkup','_syncLunar','_paint']){const f=c[name];c[name]=function(...args){const before=snap(),v=f.apply(this,args),after=snap();if(JSON.stringify(before)!==JSON.stringify(after))__trace.push({name,before,after});return v}}
+}

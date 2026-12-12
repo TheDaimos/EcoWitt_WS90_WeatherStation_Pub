@@ -1,0 +1,1 @@
+()=>{demoCard._updateSky=()=>{}}
