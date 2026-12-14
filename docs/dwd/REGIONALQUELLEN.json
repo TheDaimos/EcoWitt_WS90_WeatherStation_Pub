@@ -1,0 +1,462 @@
+{
+  "schema": "wsp.dwd.regional-source-catalog.v1",
+  "date": "2026-12-14",
+  "scope": "directory and filename discovery, not binary decoding or full coverage",
+  "road_root": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/",
+  "quality_assured_url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/quality-assured/",
+  "states": [
+    {
+      "ags": "01",
+      "iso": "DE-SH",
+      "name": "Schleswig-Holstein",
+      "bufr_candidates": "KK, SH"
+    },
+    {
+      "ags": "02",
+      "iso": "DE-HH",
+      "name": "Hamburg",
+      "bufr_candidates": "HJ"
+    },
+    {
+      "ags": "03",
+      "iso": "DE-NI",
+      "name": "Niedersachsen",
+      "bufr_candidates": "HV, NI"
+    },
+    {
+      "ags": "04",
+      "iso": "DE-HB",
+      "name": "Bremen",
+      "bufr_candidates": "kein eindeutig identifizierter eigener Feed"
+    },
+    {
+      "ags": "05",
+      "iso": "DE-NW",
+      "name": "Nordrhein-Westfalen",
+      "bufr_candidates": "KA, KM, LV"
+    },
+    {
+      "ags": "06",
+      "iso": "DE-HE",
+      "name": "Hessen",
+      "bufr_candidates": "RH"
+    },
+    {
+      "ags": "07",
+      "iso": "DE-RP",
+      "name": "Rheinland-Pfalz",
+      "bufr_candidates": "KO, RP"
+    },
+    {
+      "ags": "08",
+      "iso": "DE-BW",
+      "name": "Baden-Württemberg",
+      "bufr_candidates": "SD"
+    },
+    {
+      "ags": "09",
+      "iso": "DE-BY",
+      "name": "Bayern",
+      "bufr_candidates": "FN (BY; NB als zusätzlicher Kandidat)"
+    },
+    {
+      "ags": "10",
+      "iso": "DE-SL",
+      "name": "Saarland",
+      "bufr_candidates": "RB"
+    },
+    {
+      "ags": "11",
+      "iso": "DE-BE",
+      "name": "Berlin",
+      "bufr_candidates": "kein eindeutig identifizierter eigener Feed"
+    },
+    {
+      "ags": "12",
+      "iso": "DE-BB",
+      "name": "Brandenburg",
+      "bufr_candidates": "SP"
+    },
+    {
+      "ags": "13",
+      "iso": "DE-MV",
+      "name": "Mecklenburg-Vorpommern",
+      "bufr_candidates": "MC, MK"
+    },
+    {
+      "ags": "14",
+      "iso": "DE-SN",
+      "name": "Sachsen",
+      "bufr_candidates": "DD als regionaler Kandidat"
+    },
+    {
+      "ags": "15",
+      "iso": "DE-ST",
+      "name": "Sachsen-Anhalt",
+      "bufr_candidates": "HL"
+    },
+    {
+      "ags": "16",
+      "iso": "DE-TH",
+      "name": "Thüringen",
+      "bufr_candidates": "ER"
+    }
+  ],
+  "directories": [
+    {
+      "id": "DD",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/DD/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWDD_LATEST-DD---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/DD/swis2-ISXD70_DWDD_LATEST-DD---bin",
+          "region_hint": "SN (regional, nur Kandidat)",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "ER",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/ER/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWER_LATEST-TH---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/ER/swis2-ISXD70_DWER_LATEST-TH---bin",
+          "region_hint": "TH",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "FN",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/FN/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWFN_LATEST-BY---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/FN/swis2-ISXD70_DWFN_LATEST-BY---bin",
+          "region_hint": "BY",
+          "coverage": "unknown"
+        },
+        {
+          "filename": "swis2-ISXD70_DWNB_LATEST-NB---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/FN/swis2-ISXD70_DWNB_LATEST-NB---bin",
+          "region_hint": "BY (regional, nur Kandidat)",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "HJ",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/HJ/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWKK_LATEST-HH---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/HJ/swis2-ISXD70_DWKK_LATEST-HH---bin",
+          "region_hint": "HH",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "HL",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/HL/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWHL_LATEST-ST---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/HL/swis2-ISXD70_DWHL_LATEST-ST---bin",
+          "region_hint": "ST",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "HS",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/HS/",
+      "files": [],
+      "latest_status": "not_found_in_checked_index"
+    },
+    {
+      "id": "HV",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/HV/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWHV_LATEST-NI---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/HV/swis2-ISXD70_DWHV_LATEST-NI---bin",
+          "region_hint": "NI",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "JA",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/JA/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWJA_LATEST-SO---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/JA/swis2-ISXD70_DWJA_LATEST-SO---bin",
+          "region_hint": "offen (SO ist keine amtliche Länder-ID)",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "JH",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/JH/",
+      "files": [],
+      "latest_status": "not_found_in_checked_index"
+    },
+    {
+      "id": "JO",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/JO/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWJO_LATEST-SO---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/JO/swis2-ISXD70_DWJO_LATEST-SO---bin",
+          "region_hint": "offen",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "JS",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/JS/",
+      "files": [],
+      "latest_status": "not_found_in_checked_index"
+    },
+    {
+      "id": "KA",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KA/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWKA_LATEST-NW---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KA/swis2-ISXD70_DWKA_LATEST-NW---bin",
+          "region_hint": "NW",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "KK",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KK/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWKK_LATEST-SH---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KK/swis2-ISXD70_DWKK_LATEST-SH---bin",
+          "region_hint": "SH",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "KM",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KM/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWKM_LATEST-NW---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KM/swis2-ISXD70_DWKM_LATEST-NW---bin",
+          "region_hint": "NW",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "KO",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KO/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWKO_LATEST-RP---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/KO/swis2-ISXD70_DWKO_LATEST-RP---bin",
+          "region_hint": "RP",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "LH",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/LH/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWLH_LATEST-LH---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/LH/swis2-ISXD70_DWLH_LATEST-LH---bin",
+          "region_hint": "offen (LH ist keine amtliche Länder-ID)",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "LV",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/LV/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWLV_LATEST-NW---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/LV/swis2-ISXD70_DWLV_LATEST-NW---bin",
+          "region_hint": "NW",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "LW",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/LW/",
+      "files": [],
+      "latest_status": "not_found_in_checked_index"
+    },
+    {
+      "id": "MC",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/MC/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWMC_LATEST-MV---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/MC/swis2-ISXD70_DWMC_LATEST-MV---bin",
+          "region_hint": "MV",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "MK",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/MK/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWMK_LATEST-MV---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/MK/swis2-ISXD70_DWMK_LATEST-MV---bin",
+          "region_hint": "MV",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "NC",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/NC/",
+      "files": [],
+      "latest_status": "not_found_in_checked_index"
+    },
+    {
+      "id": "ND",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/ND/",
+      "files": [],
+      "latest_status": "not_found_in_checked_index"
+    },
+    {
+      "id": "NI",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/NI/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWNI_LATEST-NI---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/NI/swis2-ISXD70_DWNI_LATEST-NI---bin",
+          "region_hint": "NI",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "RB",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/RB/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWRB_LATEST-SL---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/RB/swis2-ISXD70_DWRB_LATEST-SL---bin",
+          "region_hint": "SL",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "RH",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/RH/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWRH_LATEST-HE---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/RH/swis2-ISXD70_DWRH_LATEST-HE---bin",
+          "region_hint": "HE",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "RP",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/RP/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWRP_LATEST-RP---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/RP/swis2-ISXD70_DWRP_LATEST-RP---bin",
+          "region_hint": "RP",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "SD",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SD/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWSD_LATEST-BW---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SD/swis2-ISXD70_DWSD_LATEST-BW---bin",
+          "region_hint": "BW",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "SH",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SH/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWSH_LATEST-SH---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SH/swis2-ISXD70_DWSH_LATEST-SH---bin",
+          "region_hint": "SH",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "SP",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SP/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWSP_LATEST-BB---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/SP/swis2-ISXD70_DWSP_LATEST-BB---bin",
+          "region_hint": "BB",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    },
+    {
+      "id": "WW",
+      "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/WW/",
+      "files": [
+        {
+          "filename": "swis2-ISXD70_DWWW_LATEST-SO---bin",
+          "url": "https://opendata.dwd.de/weather/weather_reports/road_weather_stations/WW/swis2-ISXD70_DWWW_LATEST-SO---bin",
+          "region_hint": "offen",
+          "coverage": "unknown"
+        }
+      ],
+      "latest_status": "listed"
+    }
+  ],
+  "note": "All 16 administrative areas use national sources in QUELLENATLAS-DWD.md. Resolve station coordinates and identifiers from current official catalogs; no private data."
+}
