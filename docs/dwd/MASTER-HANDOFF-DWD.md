@@ -1,6 +1,8 @@
 # DWD – zentrale projektübergreifende Wissensbasis und Wiederaufnahme
 
-Stand: 14.12.2026. **Einstieg für jeden neuen Chat (ChatGPT, Claude, Codex)**. Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Dokumentationsauftrag, keine neue Umsetzungs-, Vertrags-, Release- oder Mergefreigabe.
+Stand: 15.12.2026. **Einstieg für jeden neuen Chat (ChatGPT, Claude, Codex)**. Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Dokumentationsauftrag, keine neue Umsetzungs-, Vertrags-, Release- oder Mergefreigabe.
+
+> **Aktuelle Architekturpräferenz vom 15.12.2026:** DWD-Entwicklung, Beschaffung und Aufbereitung möglichst vollständig in WeatherRouter zentralisieren. Die bisherige eigenständige WSP-Kernkopie ist eine weiterhin offene Alternative, keine aktuelle Umsetzungsvorgabe. Zunächst auf die Entwicklung konzentrieren, erst anhand des tatsächlichen Umfangs endgültig entscheiden; siehe §9. Keine neue Implementierungs- oder Vertragsfreigabe.
 
 ## 1. Unverzichtbare Lektüre und Rangfolge
 1. [Aktueller WR-Status und verbindliche Freigaben vom 13.12.](https://github.com/TheDaimos/weather-router-dev-pub/blob/feature/dwd-core/docs/dwd/STATUS.md) gehen älteren Konzeptvorschlägen vor. Referenz bei Dokumentation: ef729761203ce77b9914e6212462bf268de16673. Den aktuellen Status bei Wiederaufnahme erneut lesen, auch den Branch feature/dwd-baseline-repair.
@@ -101,3 +103,18 @@ Für sämtliche Fachmodule: getrennte Datenklassen \`observation\` / \`model\` /
 **Dokumentiert und als Planungsrichtung gewünscht:** breiter DWD-Ausbau außer neuer Radarimplementierung; WR als zentrale Radar-/OPERA-/Consumer-Quelle; gemeinsamer Kern, eigenständige WSP, optionale WR-Schnittstelle, getrennte Fachmodule; **zuerst 1.0.4.x finalisieren**, dann isoliert entwickeln.
 
 **Weiterhin nicht freigegeben/ungeprüft:** automatische FINAL-Promotion, neue Git- oder Consumer-Verträge, zusätzliche Abhängigkeiten, BUFR-/GRIB2-Decoder, genaue Datenprodukt-/Stationsabdeckung, RADVOR-/Nowcast-Produktzugriff, konkrete Eis-/Nebel-/Regen-Risikoalgorithmen, Schwellen/Countdowns/Pushmeldungen, neues UI/Icons, alle Integrations-/PROD-Änderungen. §1–§7, \`ENTSCHEIDUNGEN-V3.8.md\` sowie die jüngeren ausdrücklich freigegebenen WR-Statusentscheidungen behalten ihre Gültigkeit. Bei Widerspruch kein stilles Überschreiben, sondern gesondertes Entscheidungsgate.
+
+
+## 9. Architekturpräferenz vom 15.12.2026 – WeatherRouter zuerst
+
+Christian bestätigt: DWD möglichst in WR belassen, später bei Bedarf umentscheiden; zunächst auf die Entwicklung konzentrieren. Motiv: Bei DWD-Änderungen nur ein Produkt pflegen müssen. Diese jüngere Präferenz qualifiziert frühere Festlegungen zur WSP-Kernkopie in §2, §8.3 und ENTSCHEIDUNGEN-V3.8.md; sie hebt keine Schutz- oder Freigabegates auf.
+
+**Bevorzugte, noch reversible Zielarchitektur:**
+- WeatherRouter besitzt den einzigen DWD-Abrufpfad, Parser, Produktkatalog, Stations-/Gebietszuordnung, Normalisierung, Cache, Qualitäts-/Aktualitätsprüfung, Fehlerbehandlung und Quellenprovenienz. Bestehende DWD-/OPERA-Radarpfade bleiben geschützt.
+- GewitterRadar und optional Weather Station Premium beziehen zusätzliche DWD-Fähigkeiten über den freigegebenen Consumer-Vertrag. Keine doppelte Datenbeschaffung, kein eigener DWD-Parser in WSP als aktuelle Entwicklungsaufgabe. Quelle, Routing und Fallback bleiben bei WR.
+- WSP bleibt ohne WR für lokale Sensorik, bisherige AIE, Historie, Instrumente und Wettereffekte voll nutzbar. Neue WR-gestützte Funktionen sind optional; WR-Ausfall bzw. fehlende Fähigkeit transparent anzeigen, keine stillen direkten DWD-Abrufe. WSP-Opt-ins bleiben als fachliche Auswahlabsicht erhalten, ihre Zuordnung zur WR-Providerfreigabe ist später zu klären. Keine implizite Aktivierung.
+- Den DWD-Kern weiterhin sauber modular, hostarm und testbar entwickeln. Eine spätere versionierte Kopie für WSP bleibt möglich, falls der tatsächliche Umfang, Nutzeranforderungen oder Betrieb dies sinnvoll machen. Keine voreilige Entscheidung für oder gegen diese Alternative; keine Doppelimplementierung jetzt.
+- AIE-Produktforschung und lokale sensorbezogene Auswertung bleiben in WSP; allgemein wiederverwendbare meteorologische Datenverarbeitung in WR. Die genaue Grenze zwischen fachlicher Ableitung und Consumer-Darstellung wird später anhand der realen Fähigkeiten entschieden. Wissenschaftliche Evidenz-, Lizenz-, Datenschutz- und Qualitätsgates unverändert.
+- Aktueller Fokus: vorhandene WR-1.0.4.x-Finalisierungspriorität und getrennte DWD-Entwicklung gemäß §8 und aktuellem WR-STATUS; Quellenatlas, CAP, CDC, SWSMOS, MOSMIX, weitere Datenprodukte und BUFR-Gate. Keine WSP-Anbindung jetzt erzwingen. Bestehende Stopp-/Regression-/Vertragsgates gelten; diese Architekturpräferenz ist keine Freigabe eines neuen Schritts, einer Baseline-Reparatur oder eines Release.
+
+Die endgültige Integrationsentscheidung wird nach dem entwickelten und fachlich geprüften DWD-Umfang getroffen. Maßgeblicher WR-Einstieg: [STATUS.md](https://github.com/TheDaimos/weather-router-dev-pub/blob/feature/dwd-core/docs/dwd/STATUS.md).
