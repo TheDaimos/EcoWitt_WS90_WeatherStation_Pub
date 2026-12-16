@@ -47,8 +47,8 @@ function meta(row,{distance=true}={}){
 }
 function dwdValue(row,s,id,{digits=1,suffix=''}={}){
  if(row)return '<strong class="dov-val" data-dwd-reference-state="'+esc(row.status)+'">'+esc(fmt(row.value,digits))+'<small>'+esc(row.unit)+'</small>'+suffix+'</strong>';
- const off=s.offered(id)===false;
- return '<strong class="dov-val dov-missing" title="'+(off?'Vom WeatherRouter nicht angeboten':'Kein Wert geliefert')+'">—</strong>'+(off?'<small class="dov-meta">nicht angeboten</small>':'');
+ const off=s.offered(id)===false,none=!off&&['ready','stale','empty'].includes(s.status);
+ return '<strong class="dov-val dov-missing" title="'+(off?'Vom WeatherRouter nicht angeboten':'Kein Wert geliefert')+'">—</strong>'+(off?'<small class="dov-meta">nicht angeboten</small>':none?'<small class="dov-meta">nicht geliefert</small>':'');
 }
 function localValue(v,digits=1){return v?esc(fmt(v.value,digits))+'<small>'+esc(v.unit)+'</small>':'—';}
 function cell(label,inner){return '<div class="dov-cell"><span class="dov-label">'+esc(label)+'</span>'+inner+'</div>';}
@@ -58,7 +58,8 @@ function card(key,emblem,title,body,asset,{info='dwd-reference',wide=false}={}){
 
 export function dwdOverviewMarkup(c,asset,now=Date.now()){
  const s=dwdOverviewState(c,now),R=s.rows,t=R.temperature;
- const notice=headline[s.status]?'<p class="dov-notice" data-dov-status="'+s.status+'">'+esc(headline[s.status])+(s.status==='references_off'?' <button type="button" class="dov-link" data-dwd-instruments-toggle>Einschalten</button>':'')+(s.status!=='optional'&&availabilityText[s.availability]&&s.availability!=='ready'?'<span>'+esc(availabilityText[s.availability])+'</span>':'')+'</p>':'';
+ const text=headline[s.status]??availabilityText[s.status]??'',extra=['stale','references_off'].includes(s.status)&&s.availability!=='ready'&&availabilityText[s.availability]?availabilityText[s.availability]:'';
+ const notice=text?'<p class="dov-notice" data-dov-status="'+esc(s.status)+'">'+esc(text)+(s.status==='references_off'?' <button type="button" class="dov-link" data-dwd-instruments-toggle>Einschalten</button>':'')+(extra?'<span>'+esc(extra)+'</span>':'')+'</p>':'';
  const lt=local(c,'temperature');
  const hero='<section class="dov-hero" data-dov-card="temperature"><div class="dov-hero-main"><img class="dov-emblem dov-emblem-lg" src="'+esc(asset('temperature'))+'" alt=""><div class="dov-hero-ref"><span class="dov-kicker">DWD · CDC Referenztemperatur</span>'+
   (t?'<span class="dov-hero-value" data-dwd-reference-state="'+esc(t.status)+'">'+esc(fmt(t.value))+'<small>'+esc(t.unit)+'</small></span>'+meta(t):'<span class="dov-hero-value dov-missing">—</span>'+(s.offered('temperature')===false?'<small class="dov-meta">nicht angeboten</small>':''))+
@@ -105,7 +106,7 @@ export const dwdOverviewCSS=`
 .dov-link{font:inherit;color:#e5ca95;background:none;border:1px solid #bca16c80;border-radius:7px;padding:2px 9px;cursor:pointer}
 .dov-hero,.dov-card{position:relative;min-width:0;border:1px solid #a6b9cb55;border-radius:18px;background:radial-gradient(ellipse at 18% 0%,#38526b66,transparent 62%),linear-gradient(150deg,#1d2b37,#0a121d 78%);box-shadow:inset 0 1px 1px #eef5fc55,inset 0 -2px 4px #000a,0 6px 16px #0006;isolation:isolate}
 .dov-hero::before,.dov-card::before{content:'';position:absolute;inset:2px;border-radius:15px;pointer-events:none;background:linear-gradient(140deg,#f1f8ff10,transparent 32%,transparent 80%,#78b4ef0c);z-index:-1}
-.dov-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 22px;align-items:center;padding:clamp(16px,3.2cqw,34px) clamp(16px,3.4cqw,38px)}
+.dov-hero{display:grid;grid-template-columns:minmax(0,auto) minmax(0,auto);justify-content:center;gap:14px clamp(22px,7cqw,120px);align-items:center;padding:clamp(16px,3.2cqw,34px) clamp(16px,3.4cqw,38px)}
 .dov-hero-main{display:flex;align-items:center;gap:clamp(12px,2.4cqw,26px);min-width:0}
 .dov-emblem{width:34px;height:34px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 4px #0009)}
 .dov-emblem-lg{width:clamp(58px,9cqw,104px);height:clamp(58px,9cqw,104px)}
@@ -119,13 +120,14 @@ export const dwdOverviewCSS=`
 .dov-meta[data-dwd-reference-state=stale],.dov-meta[data-dwd-reference-state=partial],.dov-meta[data-dwd-reference-state=unconfirmed]{color:#e2bb79}
 [data-dwd-reference-state=stale].dov-hero-value,[data-dwd-reference-state=stale].dov-val{color:#c9b99a}
 .dov-info{position:absolute;top:10px;right:10px;background:none;border:0;padding:4px;cursor:pointer;line-height:0}
+.dov-info img{width:27px;height:27px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
 .dov-warning{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;padding:10px 14px;border:1px solid #bca16c;border-radius:13px;background:linear-gradient(180deg,#26394a,#0d1e30);color:#e1c68e;cursor:pointer;font:inherit}
 .dov-warning .dov-emblem{width:30px;height:30px}
 .dov-warning-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dov-warning-text small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#c9b58b}
 .dov-warning-text strong{font-size:14px;font-weight:550;color:#eedcb3;overflow-wrap:anywhere}
 .dov-warning[data-warning-state=warnings]{border-color:#e0a25a;background:linear-gradient(180deg,#463422,#1f160d)}
-.dov-chevron{width:18px;height:18px;object-fit:contain;opacity:.9}
+.dov-chevron{width:18px;height:18px;object-fit:contain;opacity:.9;transform:scaleX(-1)}
 .dov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
 .dov-card{display:flex;flex-direction:column;gap:10px;padding:14px 16px 14px}
 .dov-head{display:flex;align-items:center;gap:10px;padding-right:34px}
