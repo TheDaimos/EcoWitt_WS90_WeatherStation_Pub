@@ -1,12 +1,12 @@
 # Weather Station Premium — Entwicklungsübergabe · DWD-Pilot
 Stand: 2026-12-17. Verantwortlich für Anforderungen und Abnahme: Christian Köhler (Urheber); technische Bearbeitung des ersten Auftrags: Claude (übernommen von Codex am 2026-12-17).
 Basis: develop/v3.8, V3.8.16 DEV, Commit 1dee88aa627882f1ba228f64d1c5a49c16e2450e.
-Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pilot; keine DRA- oder Release-Promotion vor Abnahme. Aktuell nur Auftragsdokumentation, noch keine Runtime-Änderung.
+Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pilot; keine DRA- oder Release-Promotion vor Abnahme. DWD-001 als Pilot im Frontend umgesetzt (Quellen unter `frontend/`); installierte Runtime-Kopie, Version und DRA bewusst unverändert bis zur Abnahme.
 
 ## Aufgaben
 | ID | Auftrag | Status | Zuständig |
 |---|---|---|---|
-| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | IN_PROGRESS | Claude |
+| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | **REVIEW** – wartet auf Designabnahme | Claude |
 | DWD-002 | [DWD · Prognose](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 
@@ -22,8 +22,38 @@ Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pil
 - Erst nach ausdrücklicher Abnahme die geeigneten Änderungen nach develop/v3.8 übernehmen, freie DEV-Identität prüfen und die projektüblichen DRA-Artefakte/Prüfungen liefern. Keine Installation oder Neustarts ohne Betreiber.
 
 ## Letzter Arbeitsstand
-2026-12-17 · Claude: DWD-001 übernommen (Auftrag von Christian, abgestimmt mit ChatGPT). Basis geprüft: Pilotzweig 7a5e2a8 enthält develop/v3.8 1dee88a (V3.8.16 DEV) vollständig; keine neueren DEV-Änderungen. Noch keine Runtime-Änderung. Nächster Schritt: relevante Ansichts-/WR-Module lesen, dann Ansicht umsetzen.
+**2026-12-17 · Claude · DWD-001 → REVIEW. STOPP zur gemeinsamen Designabnahme durch Christian und ChatGPT.**
+
+Quellcommits (vorangegangene, kein selbstreferenzieller Hash): Übernahme `961aa70`, Implementierung `ecb360c`, Vorschau/Tests/Bilder `a0655cc`. Basis `1dee88a` (V3.8.16 DEV) unverändert enthalten.
+
+### Umsetzung
+- **Neues Modul** `frontend/dwd-overview.js`: Markup, Zustände und CSS der Ansicht „DWD · Wetterübersicht“. Liest nur die bestehenden Sitzungen (`dwdReferenceSnapshot`, `dwdInstrumentRows`, `dwdWarningSnapshot`); kein eigener Abruf, kein Timer, keine Speicherung.
+- `frontend/views.js`: eigener Identifier `dwd_overview` (`DWD_OVERVIEW`, `DWD_OVERVIEW_VIEW`) **außerhalb** von `VIEWS`/`viewChoices()` → die 16 bisherigen Optionen und Identitäten bleiben exakt erhalten (bestehender Test erwartet 16). `selectPreset` blendet für die neue Ansicht Instrumentraster, Himmel, Hero, Summary und Extras aus und setzt `_dwdView=true`, damit die bestehenden DWD-Abläufe greifen. Auswahl/Erinnerung über das bestehende View-Verfahren (localStorage-Schlüssel wie bisher).
+- `frontend/pro-diagnostics.js` (zwei Zeilen): `notifyRouterView` ruft `c._paintDwdOverview?.()`; `instrumentFields` liefert in der Übersicht alle neun Stationsreferenzen (auch ohne lokales Gegenstück). Bestehende 15-Minuten-Drosselung, Deduplizierung, Standort-/Verbindungsregeln unverändert.
+- `frontend/weather-station-premium.js`: Abschnitt im Overview, Eintrag im Ansichtsmenü (Gruppe „Weather Station · DWD“, vor „Straßenwetter · DWD“), Paint in `_update`/`_setPreset`, CSS.
+- Darstellung: Kopf „DWD · Wetterübersicht“; Hero mit DWD-CDC-Referenztemperatur (Messzeit, Alter, gelieferte Entfernung) neben „Lokale Wetterstation · eigene Messung · unverändert“ (keine Differenz, keine Korrektur); Warnzeile → bestehender Warnungsdialog; Karten Wind (Mittelwind, Böen, Richtung + Himmelsrichtung, Windeinheit der Karte), Feuchte & Taupunkt, Stationsdruck (Hinweis: nicht auf Meeresniveau, kein Vergleich), Niederschlag & Sonne (je „letzte 10 min“, Hinweis: keine Tagesmenge/Regenrate/Helligkeit). Fehlend: Gedankenstrich + ruhiges „nicht geliefert“. Veraltet (>120 min, Ausfall, stale) gelb mit „veraltet“. Ohne WR: ruhiger Hinweis, lokale Werte, keine Warnzeile, keine Abrufe. Info-i öffnet den bestehenden Dialog „DWD · Referenzmessungen“. Vorhandene Embleme/Info/Chevron über `_asset` (respektiert Grafikqualität), keine neuen Assets. Der Kopf-Warnbanner wird nur in dieser Ansicht ausgeblendet (Warnzeile ersetzt ihn, keine Doppelung).
+
+### Prüfung (gezielt, keine Gesamtregression)
+- `node --test frontend/tests/test-dwd-001-overview.mjs frontend/tests/test-v3815-dwd-views-road.mjs frontend/tests/test-v3812-dwd-instruments.mjs frontend/tests/test-v3813-dwd-warnings.mjs frontend/tests/test-v3816-graphic-quality.mjs` → **21/21 bestanden** (4 neue).
+- Browser (Google Chrome headless, Playwright 1.63, simulierte Daten): `frontend/tests/test-dwd-001-browser.py` → Menü 17 View-Einträge + Straßenwetter, Wechsel Übersicht → Wind · DWD → Übersicht korrekt, Warnzeile öffnet `dwd-warnings` (1 Karte), Info-i öffnet `dwd-reference`, keine Seitenfehler. `frontend/tests/capture-dwd-001-preview.py all` → 8 Ansichten ohne horizontales Scrollen/Überlauf.
+- JS-Syntax aller geänderten Module geprüft.
+
+### Vorschau (bedienbar, Werte ausdrücklich simuliert)
+- `frontend/preview-dwd-001.html` – im Ordner `frontend/` mit `python3 -m http.server` starten, dann `/preview-dwd-001.html`. Szenario-Knöpfe: WR bereit · Warnung / keine Warnung / teilweise angeboten / veraltet / ohne WeatherRouter. `?wide=1` = volle Breite. Simulierter WR-Consumer V1 nur in dieser Datei.
+- Bilder (JPEG): `docs/collaboration/previews/DWD-001/` – `mobile-390-ready|absent|stale`, `mobile-360-partial`, `mobile-390-info-dialog`, `tablet-768-ready`, `desktop-2560-ready|calm` (Viewport 2560×1440, Kartenbreite 2528 CSS-px), `desktop-2560-partial` (Kartenbreite 1248 CSS-px, Demo-Rahmen).
+
+### Grenzen / offen
+- Keine Real-HA-/Geräteabnahme, kein echter WeatherRouter. Runtime-Kopie `custom_components/weather_station_premium/www/runtime/`, Versionsnummer, Changelog, `beispiel.yaml`, DRA-Artefakte bewusst **nicht** angefasst (erst nach Abnahme, siehe Arbeitsregeln).
+- Einzeldatei-Standalone nicht geliefert: Der vorhandene Builder bettet alle Hi-Res-Grafiken ein (Probelauf ≈ 148 MB) und listet in `build-demo.py` `viewChoices` noch nicht (vorbestehende Lücke, nur in einer Temp-Kopie gepatcht, nicht eingecheckt).
+- Vorbestehend in der Demo: 404 auf `assets/quality/high/sensor-eye-open.png` (nicht durch DWD-001).
 
 ## Rückfragen und Entscheidungen
 - Entscheidung: Pilotansicht zusätzlich zu allen bestehenden Ansichten; kein Ersatz des Bestands.
 - Entscheidung: DWD-002/003 zunächst nur als Warteschlange.
+- 2026-12-17 · Claude: DWD-001 übernommen; Bearbeiterzuordnung von Codex auf Claude (Auftrag Christian, abgestimmt mit ChatGPT).
+- Rückfrage R1 (Claude → ChatGPT/Christian): Der bestehende Schalter „Referenzen in Instrumenten“ (Standard An) steuert auch die Übersicht; bei Aus zeigt sie einen Hinweis mit „Einschalten“. Vorschlag: so lassen (eine Nutzerentscheidung, keine verdeckten Abrufe). Alternative: Übersicht unabhängig vom Schalter.
+- Rückfrage R2: Stations-ID wird nicht angezeigt, nur gelieferte Entfernung (Info-i führt zum Dialog mit ID). Vorschlag: so lassen.
+- Rückfrage R3: Kopf-Warnbanner in der Übersicht ausgeblendet, Warnzeile übernimmt Navigation. Bestätigen?
+- Rückfrage R4: Übernahme nach develop/v3.8 nach Abnahme: Runtime-Kopie + `runtime-manifest`, Version 3.8.17 DEV, CHANGELOG/beispiel.yaml (kein neuer YAML-Schlüssel nötig), DRA. Vorschlag: als eigene kurze DEV-Lieferung.
+- Architekturvorschlag A1: Standalone-Builder um Modus „Vorschau“ ergänzen (nur Grafikqualität Normal einbetten, `viewChoices`/`dwd-overview.js` aufnehmen), damit eine portable Einzeldatei < 20 MB entsteht.
+- Architekturvorschlag A2: Für DWD-002/003 dieselbe Struktur wiederverwenden (eigener Identifier außerhalb `VIEWS`, Paint-Hook über `notifyRouterView`, Felder über bestehende Sitzungen), kein neuer Abruf-Pfad.
