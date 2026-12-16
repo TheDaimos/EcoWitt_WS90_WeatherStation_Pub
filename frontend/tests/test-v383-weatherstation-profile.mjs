@@ -12,6 +12,7 @@ function fixture({handle,connected=true}={}){
    await Promise.resolve();
    const override=await handle?.(q);if(override!==undefined)return override;
    if(q.type.endsWith('/discovery'))return discovery;
+   if(q.type==='weather_router/dwd_category_status')return {schema:'weather_router.dwd_category_health.v1',source:'weather_router',groups:[{products:[{id:'official_warnings',status:'no_active_warning',reason:'no_active_warning',selected:true,supported:true}]}]};
    if(q.type.endsWith('/capabilities'))return {schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:rows};
    if(q.type.endsWith('/moon'))return {schema:'weather_router.moon.v1',status:'ready',timestamp_utc:q.timestamp_utc,latitude:q.latitude,longitude:q.longitude,phase:'waning_crescent',phase_angle_deg:313,illumination_percent:15.7,moon_age_days:26,moonrise:null,moonset:{utc:'2026-12-16T15:00:00Z'},next_major_phase:{phase:'new_moon',utc:'2026-12-20T15:00:00Z'},distance_km:390000,model:'astronomy-engine/2.1.19'};
    if(q.capability==='weather.road_observation.temperature')return {schema:'weather_router.consumer.resolution.v1',contract_version:1,status:'unavailable',capability:q.capability,unavailable:{code:'temporarily_unavailable'}};
@@ -24,7 +25,7 @@ test('only curated capabilities in profile; no auto calls, disabled/unadvertised
  const {c,calls,peak}=fixture();assert.equal(calls.length,0);await probe(c,'discover');select(c,'natural_hazards.volcano.warnings');
  await probe(c,'profile');const r=report(c).weather_router,p=r.weather_station_profile;
  assert.equal(r.selected_capability,'natural_hazards.volcano.warnings');
- assert.equal(p.checks.length,26);assert.equal(p.running,false);assert.equal(peak(),1);
+ assert.equal(p.checks.length,26);assert.equal(p.running,false);assert.equal(peak(),1);assert.equal(calls.at(-1).type,'weather_router/dwd_category_status');assert.equal(r.service_overview.dwd.products[0].status,'no_active_warning');
  assert.ok(!calls.some(x=>x.capability==='natural_hazards.volcano.warnings'));
  const find=k=>p.checks.find(x=>x.capability===k);
  assert.equal(find('weather.warning.official').status,'ready');assert.equal(find('weather.warning.official').event.event_count,0);

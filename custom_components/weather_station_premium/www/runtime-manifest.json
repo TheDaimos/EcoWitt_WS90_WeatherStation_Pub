@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.8.4",
+  "frontend_version": "3.8.5",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -974,8 +974,8 @@
       "bytes": 11062
     },
     "pro-diagnostics.js": {
-      "sha256": "0bb93a459402f87906bc41e87b1537dd6060f6b330cc9dac68e23bc33df8fb9f",
-      "bytes": 43915
+      "sha256": "86e954607972ac66b040af1c8f5119161bac397b88c8ad6828fed1dbe9c88fe8",
+      "bytes": 58781
     },
     "rain-setup.js": {
       "sha256": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af",
@@ -1034,7 +1034,7 @@
       "bytes": 75968
     },
     "weather-station-premium.js": {
-      "sha256": "02a1e1791967e517dbdf7ff0d9eabe86771c8d3dccc2a99677ee2290afa6642b",
+      "sha256": "d6a5d68f9b8b6c92331981b13f91c4db757187acf4ea11d0ec53256070ec75ef",
       "bytes": 179191
     },
     "weather-words.js": {

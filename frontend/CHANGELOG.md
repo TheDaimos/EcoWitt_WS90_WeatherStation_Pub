@@ -1,3 +1,11 @@
+# V3.8.5 DEV · Datenquellen & Dienststatus
+
+- Hierarchische Dienstübersicht mit zunächst geschlossenen Providern und Unterdiensten, separaten Info-i und Status direkt in der Zeile. DWD-Produktstatus für CAP, SWSMOS (Zustand und Temperatur), CDC, MOSMIX, GMA/BUFR aus dem bestehenden lesenden WR-Endpunkt `weather_router/dwd_category_status` (WR 1.0.5.5).
+- Eigener Statusabruf ohne Provider-Download; zusätzlich nach den relevanten fachlichen Profilprüfungen. Cachezustand, Quellstatus, Fehlergrund, Datenalter und Beobachtungszeit bleiben getrennt. Keine aktive Warnung ist gültig; nicht geprüft/deaktiviert/nicht gemeldet niemals als bereit darstellen.
+- Moon Engine zeigt Ergebnis des letzten Mondvergleichs. Übrige Dienste werden nur aus den tatsächlich zurückgegebenen, relevanten Quellen abgeleitet; Fallbacks bestätigen keine anderen Provider. Diese Übersicht ist kein allgemeiner Provider-Health-Monitor. Keine neuen Provider- oder Storage-Rechte.
+- JSON ergänzt `service_overview`; bisherige 26 Fachprüfungen und vollständige Testview unverändert. Keine automatische Hintergrundabfrage. Keine Änderung an WR oder Wetteranzeige.
+- 19 gezielte Node-Tests bestanden. Live-HA/WR- und Browserabnahme ausstehend.
+
 # V3.8.4 DEV · Versionsidentität in der Diagnose
 
 - Tatsächlich geladene WeatherStation-Frontendversion und Kanal immer im Diagnosekopf sichtbar, zusätzlich in System & Verfügbarkeit.
