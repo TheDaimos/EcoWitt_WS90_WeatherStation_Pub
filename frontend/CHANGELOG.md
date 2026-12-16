@@ -1,3 +1,11 @@
+# V3.8.3 DEV · WeatherStation-Prüfprofil und Moon Engine
+
+- Manuelles Prüfprofil mit 26 gezielten Schnittstellenprüfungen in sechs Bereichen: amtliche Warnungen, Messstationen, Wetterpunktdaten, Niederschlag/Gewitter, ergänzendes Straßenwetter und Mond. Alle oder einzelne Bereiche, Ergebnisse standardmäßig eingeklappt. Vollständige bestehende Experten-Testview bleibt verfügbar.
+- Abfragen nacheinander, keine Hintergrundabfragen und keine Wiederholungen; Stop nach aktueller Anfrage, bei Timeout/HA-Trennung Abbruch. Fehlende, nicht verfügbare, deaktivierte und nicht unterstützte Fähigkeiten von echten Kommunikationsfehlern getrennt. Leerer Warnungsfeed ist gültig.
+- Dedizierter Moon-Engine-Aufruf mit identischem HA-Bezugsstandort und UTC-Zeitpunkt; Vergleich mit der lokalen, approximativen Stationsephemeride. Keine Änderung der produktiven Mondanzeige oder anderer Datenquellen.
+- Bereinigter sitzungslokaler JSON-Report enthält Profilresultat, gemessene RTT, Antwortgröße, Quelle, Datenalter, Fehlercodes und Mondvergleich. Keine Koordinaten, Rohantworten oder zusätzliche Persistenz.
+- Gezielt 26 Node-Tests bestanden. Browser und Live-HA/WR-Abnahme ausstehend; siehe `docs/V3.8.3-WR-PRUEFPROFIL.md`.
+
 # V3.8.2 DEV · Rücknavigation der Diagnose
 
 - Systemdiagnostik, Sensorübersicht, AIE-Analyse, Erkennungsparameter und Wetterjournal behalten WeatherStation Pro · Diagnose als logische Elternansicht. X, Escape oder „Zurück zur Diagnose“ kehren dorthin zurück, statt die Hauptanwendung anzuzeigen.
