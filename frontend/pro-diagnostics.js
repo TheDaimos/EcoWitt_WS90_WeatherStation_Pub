@@ -198,7 +198,7 @@ function acceptCatalog(c,result){
  for(const row of refSession(c).rows)if(row.value!==undefined&&!allowed.some(x=>x.id===row.id))row.status='stale';
 }
 function notifyRouterView(c){
- paintDwdInstruments(c);paintDwdWarnings(c);c._updateSky?.();c._updateAtmosphere?.();paintRouterSensorPreference(c);
+ paintDwdInstruments(c);paintDwdWarnings(c);c._paintDwdOverview?.();c._updateSky?.();c._updateAtmosphere?.();paintRouterSensorPreference(c);
  const m=c.shadowRoot?.querySelector('.menu');if(!m?.open)return;
  if(m.dataset.aieDialog==='pro-diagnostics')dynamic(c,m);else if(m.dataset.aieDialog==='dwd-reference')referenceUpdate(c,m);else if(m.dataset.aieDialog==='dwd-warnings')warningViewUpdate(c,m);else if(m.dataset.aieDialog==='moon-engine')moonViewUpdate(c,m);else if(m.dataset.aieDialog==='road-weather')roadWeatherUpdate(c,m);
 }
@@ -808,6 +808,8 @@ export function toggleDwdInstruments(c){
  return enabled;
 }
 function instrumentFields(c){
+ // DWD-001: the reference overview shows every offered station reference, also without a local counterpart.
+ if(c._preset==='dwd_overview')return [...dwdReferenceFields];
  const e=c._config?.entities||{},keys=new Set();
  for(const role of Object.keys(instrumentKeys)){
   if(e[role]||role==='rain'&&e.rain_total)for(const key of instrumentKeys[role])keys.add('weather.observation.'+key);
