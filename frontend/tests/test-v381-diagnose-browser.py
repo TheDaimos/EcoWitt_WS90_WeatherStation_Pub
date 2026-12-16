@@ -26,7 +26,7 @@ try:
             page.goto(f"http://127.0.0.1:{server.server_port}/frontend/demo.html")
             page.wait_for_function("document.querySelector('weather-station-premium')?.shadowRoot?.querySelector('.menu')")
             page.evaluate("""async () => {
-                const {openProDiagnostics} = await import('/frontend/pro-diagnostics.js?v=3.8.1');
+                const {openProDiagnostics} = await import('/frontend/pro-diagnostics.js?v=3.8.2');
                 openProDiagnostics(document.querySelector('weather-station-premium'),
                     n => '/frontend/assets/' + n + '.webp');
             }""")

@@ -1,3 +1,9 @@
+# V3.8.2 DEV · Rücknavigation der Diagnose
+
+- Systemdiagnostik, Sensorübersicht, AIE-Analyse, Erkennungsparameter und Wetterjournal behalten WeatherStation Pro · Diagnose als logische Elternansicht. X, Escape oder „Zurück zur Diagnose“ kehren dorthin zurück, statt die Hauptanwendung anzuzeigen.
+- Offene Bereiche, Info-Hinweis, verschachtelte Testview, Fokus und Scrollposition werden restauriert; Diagnose-Sitzung und Consumer-Messwerte bleiben erhalten. Nur ein HA-Modal, keine gestapelten Dialoge. Reguläre AIE-Navigation außerhalb der Diagnose bleibt unverändert.
+- Neues Navigations-Gate; Geräte- und Browserverifikation steht noch aus.
+
 # V3.8.1 DEV · Premium-Diagnosemenü
 
 - Diagnose-Übersicht an die vorhandene goldgerahmte, dunkelblaue Wettereffekt-Optik angepasst. Eine gemeinsame Zeile je Bereich; Titel und Original-Info-i besitzen getrennte, mindestens 44 px hohe Touchbereiche. Keine absolut positionierten Info-Kacheln.

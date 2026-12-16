@@ -46,5 +46,5 @@ test('scoped premium layout reserves a separate info column and explicitly suppr
   assert.match(proDiagnosticCSS,/wspdiag-head button:is\(\.wspdiag-toggle,\.wspdiag-info\)::after\{display:none!important\}/);
   assert.match(proDiagnosticCSS,/wspdiag-main \[hidden\]\{display:none!important\}/);
   assert.doesNotMatch(proDiagnosticCSS,/\.wspdiag-info[^{}]*\{[^}]*position:absolute/);
-  assert.equal(report(card()).weather_station.version,'3.8.1');
+  assert.equal(report(card()).weather_station.version,'3.8.2');
 });
