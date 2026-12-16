@@ -1,3 +1,11 @@
+# V3.8.6 DEV · Zentrale Gesamtdiagnose
+
+- Zentraler Start im Diagnose-Hauptmenü, zwei explizite Umfangsoptionen: Kurzprüfung (6 gezielte Live-Fachabfragen, eine pro Gruppe) und Vollprüfung (alle 26). Beide umfassen neun Prüfabschnitte: HA/Frontend, Sensorrollen, AIE-Zustand, WR-Verbindung und Katalog, Fachabfragen, DWD-Dienststatus, Moon, Recorder-Stichprobe, Performance/Ereignisse. Gilt nur für die aktuelle HA-/Karteninstanz, keine anderen HA-Systeme.
+- Sichtbarer Fortschritt, aktueller Fachprüfpunkt, Laufzeit bei Aktualisierung und Abbruch nach aktueller Anfrage. Keine parallelen Provider-Abrufe, Wiederholungen oder Hintergrundprüfungen. Nach Timeout/Abbruch keine weitere Diagnose-Warteschlange.
+- Recorder: höchstens zwei ausgewählte Entitäten und 15 Minuten per lesendem HA-GET; keine Rohdaten oder Entitäts-IDs im Export. AIE- und Sensorprüfung bewerten vorhandenen Zustand, keine wissenschaftliche Validierung aller Erkennungsregeln. Performance misst WR-Roundtrip und vorhandene Renderer-Telemetrie; keine erfundene CPU-/RAM- oder Bandbreitenmessung.
+- JSON ergänzt `overall_diagnosis` mit neun Abschnittsergebnissen und WR-Ereignissen dieses Laufs, Direktdownload im Hauptmenü. Die bisherige Dienststatus- und Einzel-/Expertenprüfung bleibt bestehen.
+- 24 gezielte Node-Tests bestanden. Browser und Live-HA/WR-Abnahme ausstehend.
+
 # V3.8.5 DEV · Datenquellen & Dienststatus
 
 - Hierarchische Dienstübersicht mit zunächst geschlossenen Providern und Unterdiensten, separaten Info-i und Status direkt in der Zeile. DWD-Produktstatus für CAP, SWSMOS (Zustand und Temperatur), CDC, MOSMIX, GMA/BUFR aus dem bestehenden lesenden WR-Endpunkt `weather_router/dwd_category_status` (WR 1.0.5.5).

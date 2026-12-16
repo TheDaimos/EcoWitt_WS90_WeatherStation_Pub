@@ -19,6 +19,7 @@ const moonNames=['Neumond','Zunehmende Sichel','Erstes Viertel','Zunehmender Mon
 const moonName=x=>moonNames[moonPhases.indexOf(x)]||'—';
 const profileDefinitions=()=>profileGroups.flatMap(([group,_,checks])=>checks.map(([capability,label])=>({group,capability,label})));
 const profileTotal=profileDefinitions().length;
+const quickCapabilities=new Set(profileGroups.map(([,,checks])=>checks[0][0]));
 /* Stable product IDs of WR's authenticated read-only DWD category status,
    not guesses based on provider-neutral capabilities or pool sizes. */
 const dwdServices=[
@@ -40,7 +41,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.5',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.6',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -64,7 +65,7 @@ const requestType=k=>'weather_router/consumer/'+k;
 const schema=k=>k==='dwd_status'?dwdSchema:k==='moon'?'weather_router.moon.v1':'weather_router.consumer.'+(k==='resolve'?'resolution':k)+'.v1';
 const statusLabel={ready:'Bereit',unavailable:'Nicht verfügbar',error:'Fehler',ok:'Erfolgreich',pending:'Läuft',skipped:'Nicht geprüft',not_run:'Nicht gestartet',stale:'Veraltet'};
 const supported=['value','hazard_feed','event_feed'];
-const session=c=>{if(!sessions.has(c))sessions.set(c,{events:[],catalog:[],router:null,busy:false,selection:'',preview:[],lastGood:null,lastManual:null,profile:null,dwdStatus:null,dwdAttempt:null,cancelProfile:false,notice:'Noch keine Abfrage. Weather Station arbeitet auch ohne WeatherRouter.'});return sessions.get(c);};
+const session=c=>{if(!sessions.has(c))sessions.set(c,{events:[],catalog:[],router:null,busy:false,selection:'',preview:[],lastGood:null,lastManual:null,profile:null,dwdStatus:null,dwdAttempt:null,overall:null,cancelOverall:false,cancelProfile:false,notice:'Noch keine Abfrage. Weather Station arbeitet auch ohne WeatherRouter.'});return sessions.get(c);};
 const id=()=>globalThis.crypto?.randomUUID?.()||'wsp-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 const sourceCodes=p=>[...new Set([p?.provider_id,...(Array.isArray(p?.sources)?p.sources.map(x=>x?.provider_id):[])].map(safeCode).filter(Boolean))].slice(0,40);
 function catalogRows(data){return (Array.isArray(data?.capabilities)?data.capabilities:[]).slice(0,500).filter(x=>safeCode(x?.id)).map(x=>({id:x.id,name:typeof x.name==='string'?x.name.slice(0,120):x.id,enabled:x.enabled===true,available:x.available===true,types:(Array.isArray(x.resource_types)?x.resource_types:[]).filter(t=>supported.includes(t)),contexts:(Array.isArray(x.spatial_contexts)?x.spatial_contexts:[]).filter(t=>t==='point'||t==='global'),latest:Array.isArray(x.time_modes)&&x.time_modes.includes('latest')}));}
@@ -108,9 +109,9 @@ const eligible=x=>x.enabled&&x.available&&x.types.length&&x.contexts.length&&x.l
 function ctxFor(h,row){if(row.contexts.includes('point')){const latitude=num(h?.config?.latitude),longitude=num(h?.config?.longitude);if(latitude===null||longitude===null||Math.abs(latitude)>90||Math.abs(longitude)>180)throw {code:'location_missing'};return {type:'point',latitude,longitude};}if(row.contexts.includes('global'))return {type:'global'};throw {code:'context_not_supported'};}
 function preview(data){let p=data?.resource?.payload, rows=[];if(p?.values&&typeof p.values==='object'){for(let [k,v] of Object.entries(p.values).slice(0,20)){let value=typeof v==='object'&&v!==null?v.value:v;let unit=typeof v?.unit==='string'?v.unit:'';if(typeof value==='number'&&Number.isFinite(value)||typeof value==='boolean'||typeof value==='string')rows.push([k.slice(0,120),String(value).slice(0,160)+(unit?' '+unit.slice(0,30):'')]);}}if(Array.isArray(p?.events)){rows.push(['Ereignisse',String(p.events.length)]);for(let e of p.events.slice(0,10)){rows.push([typeof e?.event==='string'?e.event.slice(0,100):'Warnung',typeof e?.headline==='string'?e.headline.slice(0,220):typeof e?.severity==='string'?e.severity.slice(0,60):'—']);}}return rows;}
 const newEvent=(kind,capability,context,correlation)=>({at:new Date().toISOString(),kind,capability:capability||null,context:context||null,correlation_id:correlation||null,status:'error',error_code:null,rtt_ms:null,response_json_bytes:null,provider_ids:[],source_class:null,resource_type:null,data_time:null,fetched_at:null,age_seconds:null,stale:null,event_count:null,routing_reason:null,candidate_count:null,degraded:null,fallback_available:null});
-function remember(s,e){s.events.push(e);if(s.events.length>limit)s.events.shift();if(e.status==='ok'||e.status==='ready')s.lastGood=e.at;}
+function remember(s,e){if(s.overall?.running)s.overall.wr_events.push({...e});s.events.push(e);if(s.events.length>limit)s.events.shift();if(e.status==='ok'||e.status==='ready')s.lastGood=e.at;}
 function statistics(events){const result={count:events.length,successful:events.filter(x=>['ok','ready'].includes(x.status)).length,unavailable:events.filter(x=>x.status==='unavailable').length,errors:events.filter(x=>x.status==='error').length};const ms=events.filter(x=>['ok','ready','unavailable'].includes(x.status)&&Number.isFinite(x.rtt_ms)).map(x=>x.rtt_ms).sort((a,b)=>a-b);for(let [k,p] of [['p50_ms',.5],['p95_ms',.95]])result[k]=ms.length?ms[Math.ceil(ms.length*p)-1]:null;return result;}
-async function call(h,req){if(typeof h?.callWS!=='function'||h.connected===false)throw {code:'ha_disconnected'};let t;try{return await Promise.race([Promise.resolve().then(()=>h.callWS(req)),new Promise((_,reject)=>{t=setTimeout(()=>reject({code:'timeout'}),timeoutMs);})]);}finally{clearTimeout(t);}}
+async function call(h,req){if(typeof h?.callWS!=='function'||(h.connected===false||h.connection?.connected===false))throw {code:'ha_disconnected'};let t;try{return await Promise.race([Promise.resolve().then(()=>h.callWS(req)),new Promise((_,reject)=>{t=setTimeout(()=>reject({code:'timeout'}),timeoutMs);})]);}finally{clearTimeout(t);}}
 async function execute(c,kind,req,updatePreview=true){const s=session(c),e=newEvent(kind,req.capability,req.context?.type,req.correlation_id);const start=performance.now();try{const result=await call(hass(c),req);e.rtt_ms=Math.round((performance.now()-start)*10)/10;e.response_json_bytes=new TextEncoder().encode(JSON.stringify(result)).length;if(result?.schema!==schema(kind)||!['discovery','moon','dwd_status'].includes(kind)&&result.contract_version!==1)throw {code:'contract_mismatch'};if(kind==='discovery'){if(!result.contract?.supported_versions?.includes(1))throw {code:'contract_v1_unsupported'};s.router={version:version(result.router?.integration_version),ready:flag(result.router?.ready),enabled:flag(result.router?.enabled),status:safeCode(result.router?.status)};e.status='ok';}else if(kind==='capabilities'){s.catalog=catalogRows(result);const allowed=s.catalog.filter(eligible);if(!allowed.some(x=>x.id===s.selection))s.selection=(allowed.find(x=>x.id==='weather.warning.official')||allowed[0])?.id||'';e.status='ok';}else if(kind==='dwd_status'){s.dwdStatus=normalizeDwdStatus(result,e.at);e.status='ok';}else if(kind==='moon'){
  const phase=result.phase,illumination=num(result.illumination_percent),angle=num(result.phase_angle_deg),stamp=date(result.timestamp_utc);
  if(result.status!=='ready'||!moonPhases.includes(phase)||illumination===null||illumination<0||illumination>100||angle===null||angle<0||angle>=360||!stamp||Math.abs(Date.parse(stamp)-Date.parse(req.timestamp_utc))>1000)throw {code:'contract_mismatch'};
@@ -139,14 +140,14 @@ function moonRequest(h){
  const timezone=h?.config?.time_zone;
  return {type:requestType('moon'),contract_version:1,latitude,longitude,timestamp_utc:new Date().toISOString(),...(typeof timezone==='string'&&timezone?{timezone}:{})};
 }
-export function stopProDiagnosticProfile(c){const s=session(c);if(s.busy&&s.profile?.running)s.cancelProfile=true;}
+export function stopProDiagnosticProfile(c){const s=session(c);if(s.busy&&s.profile?.running)s.cancelProfile=true;if(s.overall?.running)s.cancelOverall=true;}
 async function runProfile(c,group,onUpdate,shouldContinue){
- const s=session(c),checks=profileDefinitions().filter(x=>!group||x.group===group);
+ const s=session(c),checks=profileDefinitions().filter(x=>!group||group==='quick'&&quickCapabilities.has(x.capability)||x.group===group);
  if(!checks.length)return false;
  const profile=s.profile={scope:group||'all',started_at:new Date().toISOString(),finished_at:null,running:true,stop_reason:null,checks:checks.map(x=>({...x,status:'not_run',error_code:null,event:null}))};
  s.cancelProfile=false;
- const stopped=()=>s.cancelProfile||!shouldContinue();
- const reason=()=>s.cancelProfile?'cancelled':'view_closed';
+ const stopped=()=>s.cancelProfile||s.cancelOverall||!shouldContinue();
+ const reason=()=>s.cancelProfile||s.cancelOverall?'cancelled':'view_closed';
  try{
   onUpdate();
   const fail=await refreshCatalog(c);
@@ -173,8 +174,8 @@ async function runProfile(c,group,onUpdate,shouldContinue){
    onUpdate();
   }
   if(!profile.stop_reason&&stopped())profile.stop_reason=reason();
-  if(!profile.stop_reason&&(!group||['warnings','observations','forecast','road'].includes(group))){
-   await refreshDwdStatus(c);onUpdate();
+  if(!profile.stop_reason&&(!group||group==='quick'||['warnings','observations','forecast','road'].includes(group))){
+   const status=await refreshDwdStatus(c);if(['timeout','ha_disconnected'].includes(status.error_code))profile.stop_reason=status.error_code;onUpdate();
   }
   return !profile.stop_reason&&profile.checks.every(x=>x.status==='ready'&&x.event?.stale!==true);
  }finally{
@@ -182,9 +183,93 @@ async function runProfile(c,group,onUpdate,shouldContinue){
   s.notice=profile.stop_reason?'Prüfung beendet: '+profile.stop_reason:'Prüfung abgeschlossen.';
  }
 }
+const overallStages=[
+ ['system','System & Verfügbarkeit'],['sensors','Sensorik'],['aie','AIE · Zustand'],['connection','WeatherRouter · Verbindung & Katalog'],['profile','Relevante Datenabfragen'],['dwd','DWD · Produktstatus'],['moon','Moon Engine · Vergleich'],['history','Datenhistorie · Recorder-Stichprobe'],['performance','Performance & Ereignisse']
+];
+const overallLabels={ready:'Bereit',partial:'Teilweise / auffällig',unavailable:'Nicht verfügbar',error:'Fehler',not_run:'Nicht gestartet',pending:'Läuft',disabled:'Deaktiviert',observed:'Gemessen',skipped:'Nicht geprüft',paused:'Pausiert'};
+const roleNames={temperature:'Temperatur',humidity:'Luftfeuchte',dew_point:'Taupunkt',rain:'Niederschlag',rain_rate:'Regenrate',illuminance:'Helligkeit',pressure:'Luftdruck',wind_speed:'Wind',wind_gust:'Windböen',wind_direction:'Windrichtung',uv_index:'UV-Index',voltage:'Kondensator',battery:'Batterie',signal_strength:'Empfang',availability:'Verfügbarkeit',solar_radiation:'Solarstrahlung',solar_charging:'Solarladung',lightning_distance:'Blitzentfernung',lightning_azimuth:'Blitzrichtung',lightning_counter:'Blitzzähler'};
+function sensorCheck(c){
+ const items=Object.entries(c._config?.entities||{}).filter(([_,id])=>typeof id==='string'&&id.trim()).slice(0,100);
+ const states=c._hass?.states||hass(c)?.states||{};
+ const roles=items.map(([key,id],i)=>{
+  let state;try{state=typeof c._state==='function'?c._state(key):states[id];}catch{}
+  const status=!state?'missing':typeof state.state!=='string'||['unknown','unavailable',''].includes(state.state)?'unavailable':'ready';
+  return {role:Object.hasOwn(roleNames,key)?key:'other_role_'+(i+1),status};
+ });
+ return {configured:roles.length,ready:roles.filter(x=>x.status==='ready').length,missing:roles.filter(x=>x.status==='missing').length,unavailable:roles.filter(x=>x.status==='unavailable').length,roles};
+}
+function aieCheck(c){
+ const cfg=c._config?.aie,states=c._hass?.states||hass(c)?.states||{},e=states[cfg?.entity||'sensor.wetterstation_wetterzustand'],a=e?.attributes||{};
+ const enabled=cfg?.enabled!==false,paused=states['input_boolean.wsp_aie_pause']?.state==='on';
+ const present=!!e,available=present&&typeof e.state==='string'&&!['unknown','unavailable',''].includes(e.state);
+ const rawAge=a.kommunikationsalter,age=typeof rawAge==='number'||typeof rawAge==='string'&&rawAge.trim()!==''?Number(rawAge):NaN;
+ const communication=['online','ok','delayed','offline','unknown','degraded'].includes(a.kommunikation)?a.kommunikation:null;
+ const details={enabled,paused,present,available,communication,heartbeat_age_seconds:Number.isFinite(age)&&age>=0?age:null,
+  input_valid:num(a.messwerte?.input_valid),input_expected:num(a.messwerte?.input_expected),backend_version:version(a.backend_version),reference_version:version(a.version)};
+ return {status:!enabled?'disabled':paused?'paused':!available?'unavailable':communication==='offline'||communication==='delayed'||communication==='degraded'||details.input_valid!==null&&details.input_expected!==null&&details.input_valid<details.input_expected?'partial':'ready',details};
+}
+async function historyCheck(c){
+ const h=hass(c),states=c._hass?.states||h?.states||{};
+ if(!connected(h))return {status:'skipped',details:{reason:'ha_disconnected'}};
+ if(typeof h?.callApi!=='function')return {status:'skipped',details:{reason:'history_api_unavailable'}};
+ const roles=Object.entries(c._config?.entities||{}),valid=x=>typeof x==='string'&&/^([a-z0-9_]+)\.([a-z0-9_]+)$/.test(x)&&!!states[x];
+ const preferred=c._config?.entities?.temperature,other=roles.find(([_,x])=>valid(x))?.[1],aie=c._config?.aie?.enabled===false?null:(c._config?.aie?.entity||'sensor.wetterstation_wetterzustand');
+ const ids=[...new Set([valid(preferred)?preferred:other,aie].filter(valid))].slice(0,2);
+ if(!ids.length)return {status:'skipped',details:{reason:'no_history_sources'}};
+ const end=Date.now(),start=end-15*60000;let timer;const t=performance.now();
+ try{
+  const path='history/period/'+new Date(start).toISOString()+'?filter_entity_id='+encodeURIComponent(ids.join(','))+'&end_time='+encodeURIComponent(new Date(end).toISOString())+'&minimal_response&no_attributes&significant_changes_only';
+  const result=await Promise.race([Promise.resolve().then(()=>h.callApi('GET',path)),new Promise((_,reject)=>{timer=setTimeout(()=>reject({code:'timeout'}),timeoutMs);})]);
+  if(!Array.isArray(result)||!result.every(Array.isArray))throw {code:'contract_mismatch'};
+  const series=result.filter(x=>x.length>0).length;
+  return {status:series===ids.length?'ready':series?'partial':'unavailable',details:{window_minutes:15,requested_series:ids.length,available_series:series,observations:result.reduce((a,x)=>a+x.length,0),rtt_ms:Math.round((performance.now()-t)*10)/10}};
+ }catch(e){return {status:'error',details:{reason:safeCode(e?.code)||'history_error',rtt_ms:Math.round((performance.now()-t)*10)/10}};}
+ finally{clearTimeout(timer);}
+}
+async function runOverall(c,mode,onUpdate,shouldContinue){
+ const s=session(c),o=s.overall={mode,scope:'current_ha_card',started_at:new Date().toISOString(),finished_at:null,running:true,stop_reason:null,steps:overallStages.map(([id,label])=>({id,label,status:'not_run',details:null})),wr_events:[]};
+ s.cancelOverall=false;
+ const stopped=()=>s.cancelOverall||!shouldContinue(),reason=()=>s.cancelOverall?'cancelled':'view_closed';
+ const step=(id,status,details=null)=>{const entry=o.steps.find(x=>x.id===id);entry.status=status;entry.details=details;onUpdate();};
+ try{
+  const sys=localSummary(c),identity=diagnosticIdentity(c);
+  step('system',!sys.ha_connected?'unavailable':identity.version_match!==true?'partial':'ready',{...sys,version_match:identity.version_match});
+  if(stopped()){o.stop_reason=reason();return false;}
+  const sensor=sensorCheck(c);
+  step('sensors',!sensor.configured?'skipped':sensor.ready===sensor.configured?'ready':sensor.ready?'partial':'unavailable',sensor);
+  const aie=aieCheck(c);step('aie',aie.status,aie.details);
+  if(stopped()){o.stop_reason=reason();return false;}
+  if(sys.ha_connected){
+   step('connection','pending');step('profile','pending');
+   await runProfile(c,mode==='quick'?'quick':null,onUpdate,()=>!stopped());
+   const p=s.profile,discovery=o.wr_events.find(x=>x.kind==='discovery'),catalog=o.wr_events.find(x=>x.kind==='capabilities');
+   step('connection',discovery?.status==='ok'&&catalog?.status==='ok'?'ready':discovery?.status==='error'||catalog?.status==='error'?'error':'unavailable',{router:s.router,capabilities:s.catalog.length,discovery_status:discovery?.status||null,catalog_status:catalog?.status||null});
+   const checks=(p?.checks||[]).filter(x=>x.capability!=='moon');
+   const count=checks.filter(x=>x.status==='ready'&&x.event?.stale!==true).length;
+   const complete=checks.filter(x=>!['pending','not_run'].includes(x.status)).length;
+   step('profile',count===checks.length&&checks.length?'ready':complete?'partial':'not_run',{planned:checks.length,completed:complete,ready:count,unavailable:checks.filter(x=>x.status==='unavailable'||x.status==='skipped').length,errors:checks.filter(x=>x.status==='error').length,stale:checks.filter(x=>x.event?.stale===true).length});
+   const moon=p?.checks.find(x=>x.capability==='moon');
+   step('moon',moon?.status==='ready'?'ready':moon?.status==='error'?'error':moon?.status==='unavailable'?'unavailable':moon?.status==='skipped'?'skipped':'not_run',moon?.event?{error_code:moon.event.error_code,rtt_ms:moon.event.rtt_ms,phase_difference_deg:moon.event.moon?.phase_difference_deg??null,illumination_difference_pp:moon.event.moon?.illumination_difference_pp??null}:null);
+   const dwd=o.wr_events.find(x=>x.kind==='dwd_status'),products=dwd?.status==='ok'?s.dwdStatus?.products||[]:[];
+   const available=products.filter(x=>serviceReady(x.status)).length;
+   step('dwd',dwd?.status==='error'?'error':products.length?available===products.length?'ready':'partial':'not_run',{ready:available,total:products.length||dwdServices.length,source_status:products.map(x=>({id:x.id,status:x.status})),error_code:dwd?.error_code||null});
+   if(p?.stop_reason&&['timeout','ha_disconnected','cancelled','view_closed'].includes(p.stop_reason))o.stop_reason=p.stop_reason;
+  }else{
+   for(const id of ['connection','profile','moon','dwd'])step(id,'skipped',{reason:'ha_disconnected'});
+  }
+  if(stopped())o.stop_reason=reason();
+  if(!o.stop_reason){step('history','pending');const h=await historyCheck(c);step('history',h.status,h.details);if(stopped())o.stop_reason=reason();}
+  const perf=statistics(o.wr_events),engine=['classic','living','livingplus'].includes(c._weatherEngine)?c._weatherEngine:null,report=c._autoReport||{};
+  step('performance',perf.count||engine?'observed':'skipped',{...perf,renderer:engine,auto_fps:num(report.fps),auto_target_fps:num(report.target),auto_cost_ms:num(report.cost)});
+  return !o.stop_reason&&o.steps.every(x=>['ready','observed','disabled','paused'].includes(x.status));
+ }finally{
+  o.running=false;o.finished_at=new Date().toISOString();s.cancelOverall=false;s.notice=o.stop_reason?'Gesamtdiagnose beendet: '+o.stop_reason:'Gesamtdiagnose abgeschlossen.';
+ }
+}
 export async function proDiagnosticProbe(c,action,{onUpdate=()=>{},shouldContinue=()=>true}={}){
  const s=session(c);if(s.busy)return false;s.busy=true;s.notice='Abfrage läuft …';
  try{
+  if(action==='overall'||action==='overall:full')return await runOverall(c,action==='overall'?'quick':'full',onUpdate,shouldContinue);
   if(action==='discover')return !(await refreshCatalog(c,true));
   if(action==='services'){const e=await refreshDwdStatus(c);s.notice=e.status==='ok'?'Dienststatus abgerufen.':'Dienststatus nicht abrufbar: '+e.error_code;return e.status==='ok';}
   if(action==='profile'||action.startsWith('profile:'))return await runProfile(c,action==='profile'?null:action.slice(8),onUpdate,shouldContinue);
@@ -197,8 +282,9 @@ export async function proDiagnosticProbe(c,action,{onUpdate=()=>{},shouldContinu
  }finally{s.busy=false;onUpdate();}
 }
 export function proDiagnosticSelect(c,value){const s=session(c);if(!s.busy&&s.catalog.some(x=>x.id===value&&eligible(x)))s.selection=value;}
-function localSummary(c){const h=hass(c),roles=Object.values(c._config?.entities||{}).filter(x=>typeof x==='string'&&x);const found=roles.filter(x=>h?.states?.[x]);return {ha_connected:typeof h?.callWS==='function'&&h.connected!==false,ha_version:version(h?.config?.version),configured_roles:roles.length,present_roles:found.length,unavailable_roles:found.filter(x=>['unknown','unavailable'].includes(h.states[x].state)).length};}
-export function proDiagnosticReport(c){const s=session(c);return {schema:'weather_station.pro.diagnostics.v1',generated_at:new Date().toISOString(),weather_station:diagnosticIdentity(c),system:localSummary(c),weather_router:{contract_version:1,router:s.router,capabilities:s.catalog.map(({id,enabled,available,types,contexts,latest})=>({id,enabled,available,types,contexts,latest})),selected_capability:s.selection||null,service_overview:sourceOverview(s),weather_station_profile:s.profile?JSON.parse(JSON.stringify(s.profile)):null,last_success_at:s.lastGood,statistics:statistics(s.events),events:s.events.map(x=>({...x}))},privacy:{scope:'session_only',includes_raw_payload:false,includes_coordinates:false}};}
+const connected=h=>typeof h?.callWS==='function'&&h.connected!==false&&h.connection?.connected!==false;
+function localSummary(c){const h=hass(c),roles=Object.values(c._config?.entities||{}).filter(x=>typeof x==='string'&&x);const found=roles.filter(x=>h?.states?.[x]);return {ha_connected:connected(h),ha_version:version(h?.config?.version),configured_roles:roles.length,present_roles:found.length,unavailable_roles:found.filter(x=>['unknown','unavailable'].includes(h.states[x].state)).length};}
+export function proDiagnosticReport(c){const s=session(c);return {schema:'weather_station.pro.diagnostics.v1',generated_at:new Date().toISOString(),weather_station:diagnosticIdentity(c),system:localSummary(c),overall_diagnosis:s.overall?JSON.parse(JSON.stringify(s.overall)):null,weather_router:{contract_version:1,router:s.router,capabilities:s.catalog.map(({id,enabled,available,types,contexts,latest})=>({id,enabled,available,types,contexts,latest})),selected_capability:s.selection||null,service_overview:sourceOverview(s),weather_station_profile:s.profile?JSON.parse(JSON.stringify(s.profile)):null,last_success_at:s.lastGood,statistics:statistics(s.events),events:s.events.map(x=>({...x}))},privacy:{scope:'session_only',includes_raw_payload:false,includes_coordinates:false}};}
 const row=(k,v)=>'<div class="pd-row"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>';
 /* Two independent, non-overlapping native buttons in a shared premium header.
    The small info panel expands in flow, so it cannot clip at the dialog edges. */
@@ -209,6 +295,45 @@ const fmt=(n,unit='')=>n===null||n===undefined?'—':String(n)+unit;
 const yes=x=>x===true?'Ja':x===false?'Nein':'Unbekannt';
 const btn=(a,t)=>'<button type="button" class="wspdiag-action me-edit" data-pro-diag="'+a+'">'+esc(t)+'</button>';
 const profileDisplayStatus=e=>e?.status==='ready'&&e.event?.stale===true?'stale':e?.status||'not_run';
+function overallMarkup(asset){
+ return '<div class="wspdiag-body pd-overall"><h3>Gesamtdiagnose</h3>'+btn('overall','Gesamtdiagnose starten · Kurzprüfung')+btn('overall:full','Vollprüfung · alle '+profileTotal+' Schnittstellen')+btn('stop-overall','Gesamtdiagnose beenden')+
+  '<small>Aktuelle HA-Instanz dieser Karte: System, Sensoren, AIE, Dienste, Moon und Recorder-Stichprobe. Kurzprüfung: '+quickCapabilities.size+' repräsentative Fachabfragen. Vollprüfung: alle '+profileTotal+'.</small>'+
+  '<div data-pd-overall-summary role="status" aria-live="polite"></div>'+
+  '<details class="pd-profile-group"><summary><span>Prüfergebnisse im Detail</span><img class="wspdiag-chevron" src="'+asset('system-chevron-silver')+'" alt=""></summary><div data-pd-overall-steps></div></details>'+
+  btn('overall-download','Diagnosereport · JSON herunterladen')+'<div data-pd-overall-export role="status" aria-live="polite"></div></div>';
+}
+function overallUpdate(c,m){
+ if(m.dataset.aieDialog!=='pro-diagnostics')return;
+ const s=session(c),o=s.overall,p=s.profile;
+ const set=(selector,html)=>{const n=m.querySelector(selector);if(n)n.innerHTML=html;};
+ const done=o?.steps.filter(x=>!['pending','not_run'].includes(x.status)).length||0,total=o?.steps.length||overallStages.length;
+ const progress=o?.running&&p?.running?p.checks.filter(x=>!['pending','not_run'].includes(x.status)).length+'/'+p.checks.length+' Schnittstellen · '+(p.checks.find(x=>x.status==='pending')?.label||'Verbindung / Auswertung'):'';
+ const duration=o?.started_at?Math.max(0,Math.round((Date.parse(o.finished_at||new Date().toISOString())-Date.parse(o.started_at))/1000)):null;
+ const counts=o?.steps.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{})||{};
+ set('[data-pd-overall-summary]',o?row(o.running?'Prüfung läuft':'Letzter Lauf',(o.mode==='quick'?'Kurzprüfung':'Vollprüfung')+' · '+done+'/'+total)+
+  '<progress max="'+total+'" value="'+done+'" aria-label="Gesamtdiagnose Fortschritt"></progress>'+
+  (progress?'<div class="pd-overall-current">'+esc(progress)+'</div>':'')+row('Laufzeit',fmt(duration,' s'))+row('Bereit / gemessen',(counts.ready||0)+' / '+(counts.observed||0))+
+  row('Auffällig / Fehler',(counts.partial||0)+(counts.unavailable||0)+' / '+(counts.error||0))+(o.stop_reason?row('Grund',o.stop_reason):''):'Noch keine Gesamtdiagnose gestartet.');
+ set('[data-pd-overall-steps]',overallStages.map(([id,label])=>{
+  const x=o?.steps.find(e=>e.id===id),d=x?.details;
+  let extra='';
+  if(d&&id==='system')extra=row('HA-Verbindung',yes(d.ha_connected))+row('HA-Version',d.ha_version)+row('Versionsabgleich',yes(d.version_match));
+  if(d&&id==='sensors')extra=row('Bereit / zugeordnet',d.ready+'/'+d.configured)+row('Fehlend / nicht verfügbar',d.missing+' / '+d.unavailable)+d.roles.filter(r=>r.status!=='ready').map(r=>row(roleNames[r.role]||r.role,r.status==='missing'?'Fehlt':'Nicht verfügbar')).join('');
+  if(d&&id==='aie')extra=row('Kommunikation',d.communication)+row('Kommunikationsalter',fmt(d.heartbeat_age_seconds,' s'))+row('Gültige / erwartete Eingänge',fmt(d.input_valid)+' / '+fmt(d.input_expected));
+  if(d&&id==='connection')extra=row('WR-Version',d.router?.version)+row('Fähigkeiten',d.capabilities);
+  if(d&&id==='profile')extra=row('Bereit / geplant',d.ready+'/'+d.planned)+row('Nicht verfügbar / Fehler',d.unavailable+' / '+d.errors)+row('Veraltet',d.stale);
+  if(d&&id==='dwd')extra=row('Bereit / Produkte',d.ready+'/'+d.total)+row('Fehlercode',d.error_code);
+  if(d&&id==='moon')extra=row('Dauer',fmt(d.rtt_ms,' ms'))+row('Phasenabweichung',fmt(d.phase_difference_deg,'°'))+row('Fehlercode',d.error_code);
+  if(d&&id==='history')extra=row('Zeitfenster',fmt(d.window_minutes,' min'))+row('Vorhandene / abgefragte Reihen',fmt(d.available_series)+' / '+fmt(d.requested_series))+row('Grund',d.reason);
+  if(d&&id==='performance')extra=row('WR-Aufrufe',d.count)+row('RTT p50 / p95',fmt(d.p50_ms,' ms')+' / '+fmt(d.p95_ms,' ms'))+row('Renderer / FPS',fmt(d.renderer)+' / '+fmt(d.auto_fps));
+  return '<div class="pd-profile-result" data-profile-state="'+esc(x?.status||'not_run')+'">'+row(label,overallLabels[x?.status||'not_run']||'—')+extra+'</div>';
+ }).join(''));
+ for(const b of m.querySelectorAll('[data-pro-diag]')){
+  if(b.dataset.proDiag==='stop-overall'){b.hidden=!o?.running;b.disabled=!o?.running||s.cancelOverall;}
+  else if(b.dataset.proDiag==='overall'||b.dataset.proDiag==='overall:full')b.disabled=s.busy;
+  else if(b.dataset.proDiag==='overall-download'){b.hidden=!o||o.running;b.disabled=s.busy;}
+ }
+}
 function serviceNode(asset,key,label,desc,body){
  return '<section class="pd-service-node" data-pd-service-node="'+key+'"><div class="pd-service-head">'+
   '<button type="button" class="pd-service-toggle" data-pd-service-disclosure="body" aria-expanded="false" aria-controls="pd-service-'+key+'-body"><span>'+esc(label)+'</span><span class="pd-service-state" data-pd-service-state="'+key+'">Noch nicht geprüft</span><img class="wspdiag-chevron" src="'+asset('system-chevron-silver')+'" alt=""></button>'+
@@ -282,6 +407,7 @@ function profileUpdate(c,m){
   else if(b.dataset.proDiag.startsWith('profile'))b.disabled=s.busy;
   else if(s.busy)b.disabled=true;
  }
+ overallUpdate(c,m);
 }
 function dynamic(c,m){if(m.dataset.aieDialog!=='pro-diagnostics')return;const s=session(c),local=localSummary(c),a=statistics(s.events),router=s.router,last=s.lastManual,selected=s.catalog.find(x=>x.id===s.selection);const set=(key,html)=>{const n=m.querySelector('[data-pd="'+key+'"]');if(n)n.innerHTML=html;};set('system',row('HA-Verbindung',yes(local.ha_connected))+row('HA-Version',local.ha_version)+row('Weather Station · geladen',diagnosticVersionLabel(c))+row('Diagnosemodul','V'+diagnosticModuleVersion+' · '+diagnosticModuleChannel)+row('Versionsabgleich',yes(diagnosticIdentity(c).version_match)));set('sensors',row('Zugeordnet',local.configured_roles)+row('In HA vorhanden',local.present_roles)+row('Nicht verfügbar',local.unavailable_roles));set('router',row('Router erreichbar',router?yes(router.ready):'Noch nicht geprüft')+row('Aktiv',yes(router?.enabled))+row('Version',router?.version)+row('Status',router?.status)+row('Consumer-Vertrag','V1')+row('Letzte erfolgreiche Antwort',s.lastGood));set('catalog','<label>Fähigkeit<select data-pd-select '+(s.busy?'disabled':'')+'><option value="">Bitte auswählen</option>'+s.catalog.filter(eligible).map(x=>'<option value="'+esc(x.id)+'" '+(x.id===s.selection?'selected':'')+'>'+esc(x.name)+' · '+esc(x.id)+'</option>').join('')+'</select></label>'+row('Kontext',selected?(selected.contexts.includes('point')?'HA-Bezugsstandort':'Global'):'—')+row('Verfügbare / gemeldete Fähigkeiten',s.catalog.filter(eligible).length+' / '+s.catalog.length));set('result',last?row('Letzter Aufruf',last.kind)+row('Ergebnis',statusLabel[last.status]||last.status)+row('Fehlercode',last.error_code)+row('Dauer (WS RTT)',fmt(last.rtt_ms,' ms'))+row('Antwortgröße (JSON)',fmt(last.response_json_bytes,' B'))+row('Provider',last.provider_ids.join(', ')||'—')+row('Datenalter',fmt(last.age_seconds,' s'))+row('Datenzeit',last.data_time)+row('Abrufzeit',last.fetched_at)+row('Veraltet',yes(last.stale))+row('Routing',last.routing_reason)+row('Fallback verfügbar',yes(last.fallback_available))+row('Degradiert',yes(last.degraded))+row('Korrelations-ID',last.correlation_id)+s.preview.map(([k,v])=>row(k,v)).join(''):'Noch keine Antwort.');set('performance',row('Aufrufe im Sitzungsfenster',a.count)+row('Erfolgreich',a.successful)+row('Nicht verfügbar',a.unavailable)+row('Fehler',a.errors)+row('RTT p50',fmt(a.p50_ms,' ms'))+row('RTT p95',fmt(a.p95_ms,' ms'))+'<small>HA-WebSocket Hin- und Rücklauf inkl. Verarbeitung. JSON-Größe ist keine gemessene Netzlast oder Bandbreite.</small>');set('events',s.events.slice().reverse().map(x=>row(x.at+' · '+x.kind,(statusLabel[x.status]||x.status)+(x.error_code?' · '+x.error_code:'')+' · '+fmt(x.rtt_ms,' ms'))).join('')||'Keine Ereignisse.');const n=m.querySelector('[data-pd-notice]');if(n)n.textContent=s.notice;for(let b of m.querySelectorAll('[data-pro-diag]'))b.disabled=s.busy||b.dataset.proDiag==='resolve'&&(!selected||!eligible(selected));profileUpdate(c,m);m.querySelector('[data-pd-select]')?.addEventListener('change',e=>{proDiagnosticSelect(c,e.target.value);dynamic(c,m);});}
 /* Keep the diagnosis as a logical parent in the existing modal, not a second
@@ -318,8 +444,8 @@ export function restoreProDiagnosticView(m,state){
   if(diagnosticChildTabs.has(state.tab))m.querySelector('.wspdiag-body [data-aie-tab="'+state.tab+'"]')?.focus({preventScroll:true});
   const box=m.querySelector('.menubox');if(box)box.scrollTop=Number.isFinite(state.scrollTop)?Math.max(0,state.scrollTop):0;
 }
-export function openProDiagnostics(c,asset,state=null){forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;c._effectsPreview?.destroy?.();c._effectsPreview=null;delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;c._diagnosticToken=(c._diagnosticToken||0)+1;c._aieToken=(c._aieToken||0)+1;m.dataset.aieDialog='pro-diagnostics';m.hidden=false;m.setAttribute('aria-label','WeatherStation Pro · Diagnose');m.querySelector('.menubox').innerHTML='<div class="menutitle"><span>WeatherStation Pro · Diagnose'+diagnosticVersionMarkup(c)+'</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="'+asset('close-premium')+'" alt=""></button></div><button class="me-back" data-aie-tab="settings"><img src="'+asset('system-chevron-silver')+'" alt=""><span>Zurück</span></button><div class="wspdiag-main">'+section(asset,'system','System & Verfügbarkeit','Status der HA-Verbindung und geladener Weather-Station-Version.','<div data-pd="system"></div><button type="button" class="wspdiag-action me-edit" data-aie-tab="system">Systemdiagnostik öffnen</button>')+section(asset,'router','WeatherRouter · Schnittstelle','Manuelle, lesende Consumer-V1-Abfragen über die bestehende HA-WebSocket-Verbindung. Standortdaten werden nur beim ausdrücklich gestarteten Punktabruf an WeatherRouter übergeben.','<div data-pd="router"></div>'+btn('discover','Verbindung & Katalog prüfen')+serviceMarkup(asset)+profileMarkup(asset)+'<details class="wspdiag-test"><summary><span>Testview · alle Fähigkeiten</span><img class="wspdiag-chevron" src="'+asset('system-chevron-silver')+'" alt=""></summary><div data-pd="catalog"></div>'+btn('resolve','Ausgewählte Daten abrufen')+'<div data-pd="result"></div></details><div role="status" aria-live="polite" data-pd-notice></div>')+section(asset,'sensors','Sensorik','Zusammenfassung der wirksamen Sensorzuordnung; keine Geräte-IDs im Export.','<div data-pd="sensors"></div><button type="button" class="wspdiag-action me-edit" data-aie-tab="sources">Sensorübersicht öffnen</button>')+section(asset,'aie','AIE · Wettererkennung','Atmospheric Intelligence Engine: bestehende Erkennungsparameter und AIE-Analyse.','<button type="button" class="wspdiag-action me-edit" data-aie-tab="analysis">AIE-Analyse öffnen</button><button type="button" class="wspdiag-action me-edit" data-aie-tab="parameters">Erkennungsparameter öffnen</button>')+section(asset,'performance','Performance & Ressourcen','Gemessene Ende-zu-Ende-Laufzeiten der Consumer-Abfragen im aktuellen Sitzungsfenster.','<div data-pd="performance"></div>')+section(asset,'storage','Datenhistorie & Speicher','WeatherRouter verwaltet seinen eigenen Speicher. Diese Diagnose speichert keine Wetterdaten dauerhaft.','<p>Abfragehistorie: maximal 100 Ereignisse pro Karteninstanz, im Arbeitsspeicher. Datenalter und Abrufzeit siehe Testview.</p><button type="button" class="wspdiag-action me-edit" data-aie-tab="journal">Wetterjournal öffnen</button>')+section(asset,'events','Fehler & Ereignisse','Letzte 100 Kommunikationsereignisse, neueste zuerst.','<div data-pd="events"></div>')+section(asset,'export','Diagnosereport · JSON','Bereinigter Report ohne Rohantworten, Token, Standortkoordinaten, HA-Entity-IDs oder personenbezogene Konfiguration.',btn('download','JSON herunterladen')+btn('copy','JSON kopieren')+btn('clear','Sitzungsdaten leeren')+'<div data-pd-export role="status" aria-live="polite"></div>')+'</div>';bindProDiagnosticDisclosures(m);bindServiceDisclosures(m);m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();m.focus({preventScroll:true});dynamic(c,m);if(state)restoreProDiagnosticView(m,state);}
-export async function proDiagnosticClick(c,b){const m=c.shadowRoot.querySelector('.menu'),action=b.dataset.proDiag,s=session(c);if(m?.dataset.aieDialog!=='pro-diagnostics'||!action)return false;if(action==='stop'){stopProDiagnosticProfile(c);profileUpdate(c,m);return true;}if(s.busy)return true;if(['discover','resolve','profile','services'].includes(action)||action.startsWith('profile:')){const p=proDiagnosticProbe(c,action,{onUpdate:()=>profileUpdate(c,m),shouldContinue:()=>m.open&&m.dataset.aieDialog==='pro-diagnostics'&&c.shadowRoot.querySelector('.menu')===m});dynamic(c,m);await p;dynamic(c,m);return true;}const out=m.querySelector('[data-pd-export]');try{if(action==='clear'){sessions.delete(c);dynamic(c,m);if(out)out.textContent='Sitzungsdaten geleert.';return true;}const json=JSON.stringify(proDiagnosticReport(c),null,2);if(action==='copy'){await navigator.clipboard.writeText(json);if(out)out.textContent='JSON kopiert.';}else if(action==='download'){const u=URL.createObjectURL(new Blob([json],{type:'application/json'}));try{const a=document.createElement('a');a.href=u;a.download='weather-station-diagnose-'+(diagnosticIdentity(c).version||'unbekannt')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();if(out)out.textContent='JSON-Download angefordert.';}finally{setTimeout(()=>URL.revokeObjectURL(u),1000);}}}catch{if(out)out.textContent='Export nicht möglich. Alternativ JSON herunterladen.';}return true;}
+export function openProDiagnostics(c,asset,state=null){forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;c._effectsPreview?.destroy?.();c._effectsPreview=null;delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;c._diagnosticToken=(c._diagnosticToken||0)+1;c._aieToken=(c._aieToken||0)+1;m.dataset.aieDialog='pro-diagnostics';m.hidden=false;m.setAttribute('aria-label','WeatherStation Pro · Diagnose');m.querySelector('.menubox').innerHTML='<div class="menutitle"><span>WeatherStation Pro · Diagnose'+diagnosticVersionMarkup(c)+'</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="'+asset('close-premium')+'" alt=""></button></div><button class="me-back" data-aie-tab="settings"><img src="'+asset('system-chevron-silver')+'" alt=""><span>Zurück</span></button><div class="wspdiag-main">'+overallMarkup(asset)+section(asset,'system','System & Verfügbarkeit','Status der HA-Verbindung und geladener Weather-Station-Version.','<div data-pd="system"></div><button type="button" class="wspdiag-action me-edit" data-aie-tab="system">Systemdiagnostik öffnen</button>')+section(asset,'router','WeatherRouter · Schnittstelle','Manuelle, lesende Consumer-V1-Abfragen über die bestehende HA-WebSocket-Verbindung. Standortdaten werden nur beim ausdrücklich gestarteten Punktabruf an WeatherRouter übergeben.','<div data-pd="router"></div>'+btn('discover','Verbindung & Katalog prüfen')+serviceMarkup(asset)+profileMarkup(asset)+'<details class="wspdiag-test"><summary><span>Testview · alle Fähigkeiten</span><img class="wspdiag-chevron" src="'+asset('system-chevron-silver')+'" alt=""></summary><div data-pd="catalog"></div>'+btn('resolve','Ausgewählte Daten abrufen')+'<div data-pd="result"></div></details><div role="status" aria-live="polite" data-pd-notice></div>')+section(asset,'sensors','Sensorik','Zusammenfassung der wirksamen Sensorzuordnung; keine Geräte-IDs im Export.','<div data-pd="sensors"></div><button type="button" class="wspdiag-action me-edit" data-aie-tab="sources">Sensorübersicht öffnen</button>')+section(asset,'aie','AIE · Wettererkennung','Atmospheric Intelligence Engine: bestehende Erkennungsparameter und AIE-Analyse.','<button type="button" class="wspdiag-action me-edit" data-aie-tab="analysis">AIE-Analyse öffnen</button><button type="button" class="wspdiag-action me-edit" data-aie-tab="parameters">Erkennungsparameter öffnen</button>')+section(asset,'performance','Performance & Ressourcen','Gemessene Ende-zu-Ende-Laufzeiten der Consumer-Abfragen im aktuellen Sitzungsfenster.','<div data-pd="performance"></div>')+section(asset,'storage','Datenhistorie & Speicher','WeatherRouter verwaltet seinen eigenen Speicher. Diese Diagnose speichert keine Wetterdaten dauerhaft.','<p>Abfragehistorie: maximal 100 Ereignisse pro Karteninstanz, im Arbeitsspeicher. Datenalter und Abrufzeit siehe Testview.</p><button type="button" class="wspdiag-action me-edit" data-aie-tab="journal">Wetterjournal öffnen</button>')+section(asset,'events','Fehler & Ereignisse','Letzte 100 Kommunikationsereignisse, neueste zuerst.','<div data-pd="events"></div>')+section(asset,'export','Diagnosereport · JSON','Bereinigter Report ohne Rohantworten, Token, Standortkoordinaten, HA-Entity-IDs oder personenbezogene Konfiguration.',btn('download','JSON herunterladen')+btn('copy','JSON kopieren')+btn('clear','Sitzungsdaten leeren')+'<div data-pd-export role="status" aria-live="polite"></div>')+'</div>';bindProDiagnosticDisclosures(m);bindServiceDisclosures(m);m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();m.focus({preventScroll:true});dynamic(c,m);if(state)restoreProDiagnosticView(m,state);}
+export async function proDiagnosticClick(c,b){const m=c.shadowRoot.querySelector('.menu'),action=b.dataset.proDiag,s=session(c);if(m?.dataset.aieDialog!=='pro-diagnostics'||!action)return false;if(action==='stop'||action==='stop-overall'){stopProDiagnosticProfile(c);profileUpdate(c,m);return true;}if(s.busy)return true;if(['discover','resolve','profile','services','overall','overall:full'].includes(action)||action.startsWith('profile:')){const p=proDiagnosticProbe(c,action,{onUpdate:()=>profileUpdate(c,m),shouldContinue:()=>m.open&&m.dataset.aieDialog==='pro-diagnostics'&&c.shadowRoot.querySelector('.menu')===m});dynamic(c,m);await p;dynamic(c,m);return true;}const out=action==='overall-download'?m.querySelector('[data-pd-overall-export]'):m.querySelector('[data-pd-export]');try{if(action==='clear'){sessions.delete(c);dynamic(c,m);if(out)out.textContent='Sitzungsdaten geleert.';return true;}const json=JSON.stringify(proDiagnosticReport(c),null,2);if(action==='copy'){await navigator.clipboard.writeText(json);if(out)out.textContent='JSON kopiert.';}else if(action==='download'||action==='overall-download'){const u=URL.createObjectURL(new Blob([json],{type:'application/json'}));try{const a=document.createElement('a');a.href=u;a.download='weather-station-diagnose-'+(diagnosticIdentity(c).version||'unbekannt')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();if(out)out.textContent='JSON-Download angefordert.';}finally{setTimeout(()=>URL.revokeObjectURL(u),1000);}}}catch{if(out)out.textContent='Export nicht möglich. Alternativ JSON herunterladen.';}return true;}
 export const proDiagnosticCSS=`
  .menu.menu[data-aie-dialog="pro-diagnostics"] .menutitle .pd-header-version{display:block;margin-top:3px;font:550 12px/1.35 system-ui,sans-serif;letter-spacing:.025em;text-transform:none;color:#dfc58e;text-shadow:none;overflow-wrap:anywhere}
 .menu.menu[data-aie-dialog="pro-diagnostics"] .menutitle .pd-header-version[data-pd-version-match="false"]{color:#efb28c}
@@ -379,6 +505,10 @@ export const proDiagnosticCSS=`
 .menu.menu[data-aie-dialog="pro-diagnostics"] .pd-service-info img{width:24px!important;height:24px!important;object-fit:contain}
 .menu.menu[data-aie-dialog="pro-diagnostics"] .pd-service-body{display:grid;gap:6px;min-width:0;margin:6px 0 0 10px;padding:6px 0 6px 8px;border-left:1px solid #8e744e77}
 @media(max-width:420px){.menu.menu[data-aie-dialog="pro-diagnostics"] .menubox .pd-service-toggle{grid-template-columns:minmax(0,1fr) 14px;gap:2px 6px}.menu.menu[data-aie-dialog="pro-diagnostics"] .pd-service-state{grid-row:2;grid-column:1;max-width:none;text-align:left}.menu.menu[data-aie-dialog="pro-diagnostics"] .pd-service-toggle .wspdiag-chevron{grid-column:2;grid-row:1/3}}
+ .menu.menu[data-aie-dialog="pro-diagnostics"] .pd-overall{margin-top:0;border-color:#b99b63}
+.menu.menu[data-aie-dialog="pro-diagnostics"] .pd-overall h3{margin:0;color:#e3c991;font:600 14px/1.3 system-ui,sans-serif}
+.menu.menu[data-aie-dialog="pro-diagnostics"] .pd-overall progress{display:block;width:100%;height:8px;accent-color:#d6b77c;margin:5px 0}
+.menu.menu[data-aie-dialog="pro-diagnostics"] .pd-overall-current{color:#dfc58e;font-size:12px;overflow-wrap:anywhere}
 @media(max-width:360px){.menu.menu[data-aie-dialog="pro-diagnostics"] .menubox .wspdiag-head .wspdiag-toggle{font-size:13px!important;padding-left:9px!important;gap:5px}.menu.menu[data-aie-dialog="pro-diagnostics"] .wspdiag-body{padding:9px}.menu.menu[data-aie-dialog="pro-diagnostics"] .wspdiag-body .pd-row{gap:7px}}
 @media(prefers-reduced-motion:reduce){.menu.menu[data-aie-dialog="pro-diagnostics"] .wspdiag-chevron{transition:none!important}}
 `;
