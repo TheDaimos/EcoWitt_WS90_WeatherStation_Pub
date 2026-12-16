@@ -1,12 +1,12 @@
 # Weather Station Premium — Entwicklungsübergabe · DWD-Pilot
-Stand: 2026-12-17. Verantwortlich für Anforderungen und Abnahme: Christian Köhler (Urheber); technische Bearbeitung des ersten Auftrags: Codex.
+Stand: 2026-12-17. Verantwortlich für Anforderungen und Abnahme: Christian Köhler (Urheber); technische Bearbeitung des ersten Auftrags: Claude (übernommen von Codex am 2026-12-17).
 Basis: develop/v3.8, V3.8.16 DEV, Commit 1dee88aa627882f1ba228f64d1c5a49c16e2450e.
 Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pilot; keine DRA- oder Release-Promotion vor Abnahme. Aktuell nur Auftragsdokumentation, noch keine Runtime-Änderung.
 
 ## Aufgaben
 | ID | Auftrag | Status | Zuständig |
 |---|---|---|---|
-| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | OPEN – zuerst bearbeiten | Codex |
+| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | IN_PROGRESS | Claude |
 | DWD-002 | [DWD · Prognose](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 
@@ -22,7 +22,7 @@ Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pil
 - Erst nach ausdrücklicher Abnahme die geeigneten Änderungen nach develop/v3.8 übernehmen, freie DEV-Identität prüfen und die projektüblichen DRA-Artefakte/Prüfungen liefern. Keine Installation oder Neustarts ohne Betreiber.
 
 ## Letzter Arbeitsstand
-Aufträge angelegt, keine Implementierung. Nächster Schritt: Codex übernimmt DWD-001, prüft aktuelle Basis und markiert die Aufgabe IN_PROGRESS. Keine Folgeaufgabe vor gemeinsamer Designabnahme.
+2026-12-17 · Claude: DWD-001 übernommen (Auftrag von Christian, abgestimmt mit ChatGPT). Basis geprüft: Pilotzweig 7a5e2a8 enthält develop/v3.8 1dee88a (V3.8.16 DEV) vollständig; keine neueren DEV-Änderungen. Noch keine Runtime-Änderung. Nächster Schritt: relevante Ansichts-/WR-Module lesen, dann Ansicht umsetzen.
 
 ## Rückfragen und Entscheidungen
 - Entscheidung: Pilotansicht zusätzlich zu allen bestehenden Ansichten; kein Ersatz des Bestands.
