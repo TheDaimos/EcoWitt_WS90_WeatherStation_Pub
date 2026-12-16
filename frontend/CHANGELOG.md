@@ -1,3 +1,10 @@
+# V3.8.7 DEV · Tatsächlicher Prozessfortschritt
+
+- Zentraler Prüfstart bleibt direkt am Anfang des Diagnose-Hauptmenüs. Dienststatus lesen ist ausdrücklich kein Live-Datenabruf.
+- Im Diagnosekopf bleiben laufender Auftrag, abgeschlossene/übersprungene Prüfpunkte, Fortschrittsbalken, aktueller Abruf und Laufzeit sichtbar. Fortschritt steigt ausschließlich nach Abschluss eines Prüfpunkts; Wartezeit wird separat angezeigt.
+- 15 Sekunden clientseitiger Timeout je Anfrage; Abbruch stoppt nach der laufenden Anfrage. Keine zusätzlichen Provider-Aufrufe oder Hintergrundabfragen. Prozessverlauf ergänzt den JSON-Report.
+- Gezielte automatisierte Tests; Live-Abnahme auf VM109 bleibt offen.
+
 # V3.8.6 DEV · Zentrale Gesamtdiagnose
 
 - Zentraler Start im Diagnose-Hauptmenü, zwei explizite Umfangsoptionen: Kurzprüfung (6 gezielte Live-Fachabfragen, eine pro Gruppe) und Vollprüfung (alle 26). Beide umfassen neun Prüfabschnitte: HA/Frontend, Sensorrollen, AIE-Zustand, WR-Verbindung und Katalog, Fachabfragen, DWD-Dienststatus, Moon, Recorder-Stichprobe, Performance/Ereignisse. Gilt nur für die aktuelle HA-/Karteninstanz, keine anderen HA-Systeme.

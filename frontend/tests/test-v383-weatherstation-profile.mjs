@@ -53,7 +53,7 @@ test('stop after current request and do not send following request',async()=>{
  assert.equal(p.stop_reason,'cancelled');assert.equal(f.calls.length,3);assert.equal(p.checks[0].status,'ready');assert.equal(p.checks[1].status,'not_run');
 });
 test('leaving diagnosis before requests stops run; no invalid coordinates sent',async()=>{
- let f=fixture();await probe(f.c,'profile',{shouldContinue:()=>false});assert.equal(f.calls.length,2);assert.equal(report(f.c).weather_router.weather_station_profile.stop_reason,'view_closed');
+ let f=fixture();await probe(f.c,'profile',{shouldContinue:()=>false});assert.equal(f.calls.length,0);assert.equal(report(f.c).weather_router.weather_station_profile.stop_reason,'view_closed');
  f=fixture();f.c._rawHass.config.latitude=null;await probe(f.c,'profile:moon');assert.equal(f.calls.length,2);assert.equal(report(f.c).weather_router.weather_station_profile.checks[0].error_code,'location_missing');
 });
 test('transport timeout stops rather than queues requests, remaining checks not started',async()=>{

@@ -20,14 +20,14 @@ function fixture({intercept,history,connected=true}={}){
 }
 test('overall quick: one entry point checks current HA, sensors, AIE, six representative capabilities and status, bounded history, no secrets',async()=>{
  const {c,calls,api,peak}=fixture();assert.equal(report(c).overall_diagnosis,null);assert.equal(calls.length,0);
- await probe(c,'overall');const o=report(c).overall_diagnosis,find=id=>o.steps.find(x=>x.id===id);
+ await probe(c,'overall');const progress=report(c).diagnostic_process;assert.equal(progress.total,14);assert.equal(progress.completed,14);const o=report(c).overall_diagnosis,find=id=>o.steps.find(x=>x.id===id);
  assert.equal(o.mode,'quick');assert.equal(o.running,false);assert.equal(o.steps.length,9);assert.equal(o.scope,'current_ha_card');assert.equal(calls.length,9);assert.equal(calls.filter(q=>q.type.endsWith('/resolve')).length,5);assert.equal(calls.filter(q=>q.type.endsWith('/moon')).length,1);assert.equal(peak(),1);
  assert.equal(find('sensors').status,'partial');assert.equal(find('sensors').details.unavailable,1);assert.equal(find('aie').status,'ready');assert.equal(find('connection').status,'ready');assert.equal(find('profile').details.planned,5);assert.equal(find('dwd').details.ready,6);assert.equal(find('moon').status,'ready');assert.equal(find('performance').status,'observed');assert.equal(api.length,1);assert.equal(api[0][0],'GET');assert.ok(api[0][1].includes('minimal_response'));assert.equal(find('history').details.window_minutes,15);assert.equal(find('history').details.observations,2);
  for(const secret of ['sensor.private_','RAW_SECRET','53.123456','10.123456','Europe/Berlin'])assert.ok(!JSON.stringify(report(c)).includes(secret));
 });
 test('explicit full run keeps all 26 checks while quick only uses six',async()=>{
  const {c,calls}=fixture();await probe(c,'overall:full');
- const r=report(c);assert.equal(r.overall_diagnosis.mode,'full');assert.equal(r.weather_router.weather_station_profile.checks.length,26);assert.equal(calls.filter(q=>q.type.endsWith('/resolve')).length,25);assert.equal(calls.length,29);
+ const r=report(c);assert.equal(r.overall_diagnosis.mode,'full');assert.equal(r.diagnostic_process.total,34);assert.equal(r.diagnostic_process.completed,34);assert.equal(r.weather_router.weather_station_profile.checks.length,26);assert.equal(calls.filter(q=>q.type.endsWith('/resolve')).length,25);assert.equal(calls.length,29);
 });
 test('overall cancellation stops after current request; no additional DWD/recorder requests',async()=>{
  let c;const f=fixture({intercept:q=>{if(q.type.endsWith('/resolve'))stop(c);}});c=f.c;
