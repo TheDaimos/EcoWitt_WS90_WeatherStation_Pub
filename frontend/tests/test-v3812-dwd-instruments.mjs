@@ -4,7 +4,7 @@ import {updateOptionalRouter as discover,updateDwdInstrumentReferences as update
 const at=Date.now()-50*60000,stamp=new Date(at).toISOString();
 function fixture({installed=true,roles={temperature:'sensor.temp',wind_speed:'sensor.wind',humidity:'sensor.rh',pressure:'sensor.pressure',rain:'sensor.rain',illuminance:'sensor.lux'},advertised=fields.map(x=>x.id),provider='dwd',stale=false}={}){
  const calls=[],state={provider,stale};
- const c={isConnected:true,frontendVersion:'3.8.14 DEV',_config:{entities:roles,wind_unit:'km/h'},_rawHass:{connection:{connected:true},config:{components:installed?['weather_router']:[],latitude:53,longitude:10},callWS:async q=>{
+ const c={_dwdView:true,isConnected:true,frontendVersion:'3.8.15 DEV',_config:{entities:roles,wind_unit:'km/h'},_rawHass:{connection:{connected:true},config:{components:installed?['weather_router']:[],latitude:53,longitude:10},callWS:async q=>{
   calls.push(q);
   if(q.type.endsWith('/discovery'))return {schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:true,enabled:true}};
   if(q.type.endsWith('/capabilities'))return {schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:advertised.map(id=>({id,enabled:true,available:true,resource_types:['value'],spatial_contexts:['point'],time_modes:['latest']}))};
@@ -33,4 +33,10 @@ test('instrument strips are distinct and hidden until data; pressure/rain/sunshi
  const {c}=fixture();const node={dataset:{dwdInstrument:'pressure'},innerHTML:'',hidden:true};c.shadowRoot={querySelectorAll:()=>[node],querySelector:()=>null};paint(c);assert.equal(node.hidden,true);assert.match(slot('pressure'),/hidden/);assert.equal(slot('uv_index'),'');
  await discover(c);await update(c);paint(c);assert.equal(node.hidden,false);assert.match(node.innerHTML,/DWD · Referenzmessungen/);assert.match(node.innerHTML,/Stationsdruck/);assert.match(node.innerHTML,/hPa/);assert.equal(rows(c,'rain')[0].label,'Niederschlag · 10 min');assert.equal(rows(c,'illuminance')[0].label,'Sonnenschein · 10 min');
  const json=JSON.stringify(report(c));assert.ok(!json.includes('01234'));assert.ok(!json.includes('sensor.temp'));assert.ok(!json.includes('"latitude"'));assert.equal(report(c).weather_router.instrument_references.measurements.length,9);
+});
+
+test('original WSP views do not request or show DWD; switching clone restores optional references',async()=>{
+ const {c,calls}=fixture({roles:{temperature:'sensor.temp'}});c._dwdView=false;await discover(c);await update(c);assert.equal(calls.length,2);assert.deepEqual(rows(c,'temperature'),[]);
+ c._dwdView=true;await update(c);assert.equal(calls.length,3);assert.equal(rows(c,'temperature')[0].value,2);
+ c._dwdView=false;assert.deepEqual(rows(c,'temperature'),[]);assert.equal(report(c).weather_router.instrument_references.view_active,false);
 });

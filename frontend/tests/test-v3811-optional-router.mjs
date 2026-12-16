@@ -5,7 +5,7 @@ const discovery=(enabled=true)=>({schema:'weather_router.consumer.discovery.v1',
 const catalog=(ids=fields.map(f=>f.id))=>({schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:ids.map(id=>({id,enabled:true,available:true,resource_types:['value'],spatial_contexts:['point'],time_modes:['latest']}))});
 function fixture(components=[]){
  const calls=[],api=[],state={components,fail:null,ids:[fields[0].id],enabled:true};
- const c={frontendVersion:'3.8.14 DEV',_weatherEngine:'classic',_config:{entities:{temperature:'sensor.local'},aie:{entity:'sensor.local_aie'}},
+ const c={frontendVersion:'3.8.15 DEV',_weatherEngine:'classic',_config:{entities:{temperature:'sensor.local'},aie:{entity:'sensor.local_aie'}},
  _rawHass:{connection:{connected:true},config:{components,latitude:53,longitude:10,version:'2026.12.2'},states:{'sensor.local':{state:'4'},'sensor.local_aie':{state:'calm',attributes:{kommunikation:'online',kommunikationsalter:0,messwerte:{input_valid:1,input_expected:1}}}},callWS:async q=>{
   calls.push(q);if(state.fail)throw {code:state.fail};
   if(q.type.endsWith('/discovery'))return discovery(state.enabled);

@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.8.14",
+  "frontend_version": "3.8.15",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,8 +18,8 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "bc21747f57bd8e8405f2a10584f0a0855974c6fa5b75a667821c27b7ef9bc32d",
-      "bytes": 83344
+      "sha256": "1fdb62edc905b518821ebc782b88e17409a4d6b27fac3e03815b010ffe73708a",
+      "bytes": 83486
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -693,33 +693,65 @@
       "sha256": "4fb8eaf8e1763d823e365ada0e47ba1d20246aca299b78cf6c58a3e6d69db52c",
       "bytes": 414278
     },
+    "assets/astronomy/blood-moon/blood-moon-01-partial-half.png": {
+      "sha256": "f4115d634c77496bbde910fc0ca1096931c32627bb836ce9532732244271a1ba",
+      "bytes": 2047877
+    },
     "assets/astronomy/blood-moon/blood-moon-01-partial-half.webp": {
       "sha256": "50aaef48a2f3ddd3ea83dcf21f735a6fc42cea71983a643ae513ca206e1ecc53",
       "bytes": 210514
+    },
+    "assets/astronomy/blood-moon/blood-moon-02-partial-crescent.png": {
+      "sha256": "9d9f34999163c79eb8040a7e91b4f75418d086f7a476a948f8cf42014074842b",
+      "bytes": 1713208
     },
     "assets/astronomy/blood-moon/blood-moon-02-partial-crescent.webp": {
       "sha256": "c6d9f3626f193fd4bf29e2b55fb1dd92f46cbf5c458fc33266c501a0f76d0596",
       "bytes": 151706
     },
+    "assets/astronomy/blood-moon/blood-moon-03-total-early.png": {
+      "sha256": "3c70c9febbebeb22b959a533e5be60609c8a895ca8e99a9a904ec602eac8229f",
+      "bytes": 2284447
+    },
     "assets/astronomy/blood-moon/blood-moon-03-total-early.webp": {
       "sha256": "4d786f899ccc4b60c157cb67cfb1b4a8c3cb79cc9a58eb23c89e4b7f48493aca",
       "bytes": 258162
+    },
+    "assets/astronomy/blood-moon/blood-moon-04-total-bright.png": {
+      "sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0",
+      "bytes": 2309683
     },
     "assets/astronomy/blood-moon/blood-moon-04-total-bright.webp": {
       "sha256": "70771a874ac6b1cc93a88b56317103be3286350bca64aeabb406c2e194a01cc4",
       "bytes": 312572
     },
+    "assets/astronomy/blood-moon/blood-moon-05-total-deep.png": {
+      "sha256": "3f6f94c3ab800b8159ae32c66aaeed13994f5d9e8d89d25557ddff633c8c9699",
+      "bytes": 1497110
+    },
     "assets/astronomy/blood-moon/blood-moon-05-total-deep.webp": {
       "sha256": "0c2a2671b0c432e7aaad094eef83d1fbac123af49fc1802250c651cf0777e235",
       "bytes": 88444
+    },
+    "assets/astronomy/blood-moon/blood-moon-06-total-late.png": {
+      "sha256": "89b3c5881a6b3cc1a9809a7236b31a26e3d72fa731765b22e4d4db9d2e4e370a",
+      "bytes": 2377831
     },
     "assets/astronomy/blood-moon/blood-moon-06-total-late.webp": {
       "sha256": "201bc173278d4d104ca810de946536eb46297a9e909480caf3046c39dc1c7347",
       "bytes": 269506
     },
+    "assets/astronomy/blood-moon/blood-moon-07-egress-crescent.png": {
+      "sha256": "faa9f6d70ab7142681b334e6cbea4ef61744c77178c09c330111eda1cb7991a6",
+      "bytes": 1662851
+    },
     "assets/astronomy/blood-moon/blood-moon-07-egress-crescent.webp": {
       "sha256": "3fa2e8dcbc5dcaa13a8422a4faae9dec7bab6404057ae711f2687533e01790f9",
       "bytes": 127258
+    },
+    "assets/astronomy/blood-moon/blood-moon-08-egress-half.png": {
+      "sha256": "cc5d3fda7d14ecbe6f4005562e8a09cf3407730b08b8d73e991358aafbfd1cc0",
+      "bytes": 2028124
     },
     "assets/astronomy/blood-moon/blood-moon-08-egress-half.webp": {
       "sha256": "42e3cfede59be63db8dc52030abddd38c15385825b9415c9bb78cc0d6026f977",
@@ -769,33 +801,65 @@
       "sha256": "d269784528e9da0aa2fdfee8252300e709c7415a76a57291071085342cf192c4",
       "bytes": 63802
     },
+    "assets/moon-0.png": {
+      "sha256": "1d7632f206ef3c84fb22aa2c818f9aed0e27a358df69968b3ec5e6be08911b51",
+      "bytes": 906278
+    },
     "assets/moon-0.webp": {
       "sha256": "8799435a2aaccec41ecb4db5a5ef16c4b6edcd2c05be1aa8058649ca55224362",
       "bytes": 14540
+    },
+    "assets/moon-1.png": {
+      "sha256": "08db803675b173c879475ba1bd304bb93477d2f8826b44d8312a2456521b1200",
+      "bytes": 1253349
     },
     "assets/moon-1.webp": {
       "sha256": "426fe6183d14d131ba6bc358d834fdc80dd8a6bbb5d7061a21833cfef149bc17",
       "bytes": 20486
     },
+    "assets/moon-2.png": {
+      "sha256": "de0b4af24f099832136a8c7c4a910f78238c29fd00213a40f1918043d218191d",
+      "bytes": 1664925
+    },
     "assets/moon-2.webp": {
       "sha256": "7288f45d6d5230ef321607829b86b6a6d35db63b96c01e7a292bc30aa3d5f4c2",
       "bytes": 27128
+    },
+    "assets/moon-3.png": {
+      "sha256": "46fa83aa0aef2e64391c3914f4135230c817eccf4fb161c6a1dbbde4ca925cad",
+      "bytes": 1980826
     },
     "assets/moon-3.webp": {
       "sha256": "b4cb0c6915bd9b696efe1db35b821c4037b9dbab983ab4ab41c4fd644b14d5bd",
       "bytes": 34258
     },
+    "assets/moon-4.png": {
+      "sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20",
+      "bytes": 2138593
+    },
     "assets/moon-4.webp": {
       "sha256": "8970fe0b7ea26aa4d8c522044067ac320216b45fbc72509c4c2d3abf666942d2",
       "bytes": 45232
+    },
+    "assets/moon-5.png": {
+      "sha256": "c938699fdf51c2ab1637bae9cca262f6d442909ef5a222ead56e50c7cf41db5a",
+      "bytes": 1989893
     },
     "assets/moon-5.webp": {
       "sha256": "02e7d4ce90c5d1129339201722781e8682cbc1c1ffc2c8216bffced468585406",
       "bytes": 34688
     },
+    "assets/moon-6.png": {
+      "sha256": "826a2004fbdcc889cbfc84cbf7f02f1b0fbbc9a898302f3c901f7db50d63bddd",
+      "bytes": 1674513
+    },
     "assets/moon-6.webp": {
       "sha256": "46f7740353d010686f0c2a4f84c5f27413ff9120b92d73f6f00d5334c1360697",
       "bytes": 27254
+    },
+    "assets/moon-7.png": {
+      "sha256": "0c18f009a9ae6b8cf6968b8557c72726690366ea1bdccd09aeacb8e556abffe4",
+      "bytes": 1261191
     },
     "assets/moon-7.webp": {
       "sha256": "dde7083d726da512471342ae1026ab1e6263cd6e496eec07a0facda4205444de",
@@ -861,6 +925,10 @@
       "sha256": "1ab221299a32c1658922297cef622e5e9ba314b55d8ade597aa580b99c54df6b",
       "bytes": 234576
     },
+    "assets/wsp-brand-lockup.png": {
+      "sha256": "43cc7f0a6a4f0a60c8d196a87335861dd96e7e036900151257d5bef2effdcf47",
+      "bytes": 1886929
+    },
     "assets/wsp-brand-lockup.webp": {
       "sha256": "78ea6abb3f38f21717497f5585e2e00995fe8b283743758f2902fdccdaefdf8c",
       "bytes": 184050
@@ -874,8 +942,8 @@
       "bytes": 11881
     },
     "astronomy.js": {
-      "sha256": "ace5a822398797091fccc21137e76afb980a77e86a445087c9eaeee3fbda85ee",
-      "bytes": 14580
+      "sha256": "288fbf720144dd52bac9e1047f9b87e000fbe59c89ed9fc3e67df61616722b86",
+      "bytes": 15062
     },
     "compass.js": {
       "sha256": "03060915b8b7550ac7f4d2e4af52678261f765fc10ed5359212ff985a66c1c4a",
@@ -958,8 +1026,8 @@
       "bytes": 2648
     },
     "menu-elegance.js": {
-      "sha256": "1b1aa0079ec13311154a2d66827b12304fad51da9dc0a76a977cdccb52c90d80",
-      "bytes": 29700
+      "sha256": "d930ce228009cb8814d4509c1c991ddd1c30b4f1057cb6a37ba527b86e9415fd",
+      "bytes": 29741
     },
     "moon-material.js": {
       "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8",
@@ -974,8 +1042,8 @@
       "bytes": 11062
     },
     "pro-diagnostics.js": {
-      "sha256": "1f4b35cee2e7a053cbfb406eb1520ce5f6a6f2822f087839902d0b62c77e3262",
-      "bytes": 142845
+      "sha256": "b6d0f71ba7b0af0419b85a860aa80a394941c477aa36fc0e91c013535dfdb6a3",
+      "bytes": 159765
     },
     "rain-setup.js": {
       "sha256": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af",
@@ -998,8 +1066,8 @@
       "bytes": 35693
     },
     "views.js": {
-      "sha256": "ff45e9545ee58d281e0943c7227134436f9ae6fc5d60c7ab38267f4ef90e79e8",
-      "bytes": 43790
+      "sha256": "f5a83455dd842179f0e18492531a47d97cec93ff34774e1ddaa9741b5a76addd",
+      "bytes": 44276
     },
     "weather-artwork.js": {
       "sha256": "d534ec068a18005f017004cc6467a70d422b339e981a7c7570fcd1fe6a44ddcb",
@@ -1010,8 +1078,8 @@
       "bytes": 53864
     },
     "weather-astro.js": {
-      "sha256": "31b628bea7a420b3229375cafcd637e910b7357fbfaf806ab12e8525a9f8964b",
-      "bytes": 54241
+      "sha256": "23ec1dcb4e2791ff140f0f3ad449c22db005f58bf43329eb50b27e220eec5a50",
+      "bytes": 54274
     },
     "weather-catalog.js": {
       "sha256": "bbec7720ab8c52b18ca2ac5fdae6c04bdcb9e7e8895d6e5ba44a77cc8711b30e",
@@ -1034,8 +1102,8 @@
       "bytes": 75968
     },
     "weather-station-premium.js": {
-      "sha256": "67cdea345d99dc70da0abcc491ebad49fa8229401f15e8b9ea66d0ac49188e58",
-      "bytes": 180647
+      "sha256": "7733cbb427e0e2fb39de32997d14fdcbc045b451c17ca7f7b7ab36ef8a1134bf",
+      "bytes": 182778
     },
     "weather-words.js": {
       "sha256": "a55599c8eefa0cecde3eac622295acafc5d43dea278ca119db5fb5cc38e28c71",

@@ -1,3 +1,11 @@
+# V3.8.15 DEV · DWD-Ansichten · Mondquellen · Hi-Res
+
+- Acht unveränderte lokale Ansichtsvarianten hinsichtlich deren Aufbau, zusätzlich acht getrennte DWD-Kopien und Straßenwetter-Dialog.
+- WeatherRouter als freiwillige Mondquelle mit selbst berechnetem Fallback und eindeutiger Herkunft im Diagnosebericht.
+- Amtliche Warnungen unterscheiden nachgewiesenen Bezugspunkt, DWD-Teilergebnis und fehlenden Gebietsnachweis.
+- 16 verlustfreie Mond-/Blutmond-Master (1254 × 1254) und das originale Markenlogo (2134 × 737) im Runtime-Paket.
+- Gezielte Tests, keine Gesamtregression. Geräteabnahme offen.
+
 # V3.8.14 DEV · Moon Engine · Vergleich
 
 - Eigene Mondansicht mit vorhandenen Premium-Mondgrafiken und lokalem/optionalem WR-Modell am selben Zeitpunkt.

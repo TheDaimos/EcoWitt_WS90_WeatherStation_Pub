@@ -14,6 +14,11 @@ mods={'weather-words.js':'funOn,setFun,phaseKey,lightPhase,WORD_STATES,EXTRA_STA
 mods={'weather-catalog.js':'WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_EN,WEATHER_DETAILS,WEATHER_ALIASES,weatherSearchText','weather-artwork.js':'WEATHER_ARTWORK',**mods}
 mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k!='aie.js'],('icon-library.js','iconPreferenceKey,iconPreferences,writeIconPreferences,iconMode,iconValid,iconPool,resolveWeatherIcon,iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback'),('aie.js',mods['aie.js'])]}
 mods={'about.js':'LICENSE_TEXT,PRODUCT_NAME,displayStationTitle,aboutContent,projectHubContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips',**mods}
+# All named exports used by the current runtime must exist in the standalone scope.
+mods['views.js']+=',viewChoices'
+mods['pro-diagnostics.js']='openProDiagnostics,proDiagnosticClick,proDiagnosticCSS,proDiagnosticProbe,proDiagnosticSelect,proDiagnosticReport,rememberProDiagnosticParent,restoreProDiagnosticParent,forgetProDiagnosticParent,openDwdReference,dwdReferenceClick,dwdReferenceCSS,updateOptionalRouter,stopOptionalRouter,updateDwdInstrumentReferences,paintDwdInstruments,dwdInstrumentSlot,dwdInstrumentCSS,toggleDwdInstruments,updateDwdWarnings,paintDwdWarnings,dwdWarningBanner,openDwdWarnings,dwdWarningClick,dwdWarningCSS,openMoonEngine,moonEngineClick,moonEngineCSS,moonRouterEnabled,moonRouterData,moonDisplaySelection,updateOperationalMoon,setMoonRouterPreference,paintRouterSensorPreference,routerSensorPreferenceMarkup,openRoadWeather,roadWeatherClick'
+# AIE now consumes the diagnostics module. The diagnostics module depends on astronomy.
+mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k not in {'aie.js','pro-diagnostics.js'}],('pro-diagnostics.js',mods['pro-diagnostics.js']),('aie.js',mods['aie.js'])]}
 for fn,names in mods.items():
  s=(p/fn).read_text(encoding='utf-8')
  if fn=='station-controls.js':
@@ -23,8 +28,8 @@ for fn,names in mods.items():
   for n in ['system-chevron-silver','info']:
    t=f"new URL('./assets/{n}.webp',import.meta.url).href";assert s.count(t)==1;s=s.replace(t,repr('data:image/webp;base64,'+base64.b64encode((p/'assets'/f'{n}.webp').read_bytes()).decode()))
  if fn=='weather-astro.js':
-  amap={n:'data:image/webp;base64,'+base64.b64encode((p/'assets'/n).read_bytes()).decode() for n in [f'moon-{i}.webp' for i in range(8)]+['astronomy/blood-moon/'+x.name for x in sorted((p/'assets/astronomy/blood-moon').glob('*.webp'))]}
-  t="n=>new URL('./assets/'+n,import.meta.url).href";assert s.count(t)==1;s=s.replace(t,'n=>('+json.dumps(amap)+')[n]')
+  amap={n:'data:image/png;base64,'+base64.b64encode((p/'assets'/n).read_bytes()).decode() for n in [f'moon-{i}.png' for i in range(8)]+['astronomy/blood-moon/'+x.name for x in sorted((p/'assets/astronomy/blood-moon').glob('*.png'))]}
+  t="n=>new URL('./assets/'+n,import.meta.url).href";assert s.count(t)==1;s=s.replace(t,'n=>('+json.dumps(amap)+')[n.split("?")[0]]')
  if fn=='glass-window.js':
   # V3.5.6: the standalone demo has no asset folder; the gold eye icons are embedded like all other artwork.
   t="btn.dataset.base+(on?'sensor-eye-open.png':'sensor-eye-closed.png')";assert s.count(t)==1
@@ -34,5 +39,5 @@ for fn,names in mods.items():
  s=re.sub(r'\bexport (?=(?:async )?(?:class|function|const)\b)','',s)
  chunks.append('const {'+names+'}=(()=>{'+s+';return {'+names+'};})();')
 legacy=(p/'weather-effects-classic.js').read_text(encoding='utf-8');legacy=re.sub(r'\bexport (?=(?:async )?(?:class|function|const)\b)','',legacy);chunks.append('const LegacyWeatherGlass=(()=>{'+legacy+';return WeatherGlass;})();')
-card=re.sub(r'^import .*?;\n','',(p/'weather-station-premium.js').read_text(encoding='utf-8'),flags=re.M);assets={x.stem:('data:image/png;base64,' if x.suffix=='.png' else 'data:image/webp;base64,')+base64.b64encode(x.read_bytes()).decode() for x in sorted((p/'assets').iterdir()) if x.suffix in {'.webp','.png'}};assets.update({'astronomy/emblems/'+x.stem:'data:image/webp;base64,'+base64.b64encode(x.read_bytes()).decode() for x in sorted((p/'assets/astronomy/emblems').glob('*.webp'))});card=card.replace('n=>new URL(`./assets/${n}.webp`,import.meta.url).href','n=>('+json.dumps(assets)+')[n]');html=(p/'demo.html').read_text(encoding='utf-8').replace("import {installNativeDemo} from './tests/native-demo.js';",'').replace("import './weather-station-premium.js';",'\n'.join(chunks)+'\n'+card);(p/'demo-standalone.html').write_text(html,encoding='utf-8')
+card=re.sub(r'^import .*?;\n','',(p/'weather-station-premium.js').read_text(encoding='utf-8'),flags=re.M);assets={x.stem:('data:image/png;base64,' if x.suffix=='.png' else 'data:image/webp;base64,')+base64.b64encode(x.read_bytes()).decode() for x in sorted((p/'assets').iterdir()) if x.suffix in {'.webp','.png'}};assets.update({'astronomy/emblems/'+x.stem:'data:image/webp;base64,'+base64.b64encode(x.read_bytes()).decode() for x in sorted((p/'assets/astronomy/emblems').glob('*.webp'))});assets.update({n:'data:image/png;base64,'+base64.b64encode((p/'assets'/f'{n}.png').read_bytes()).decode() for n in [f'moon-{i}' for i in range(8)]+['wsp-brand-lockup']});assets['system-chevron-silver']='data:image/svg+xml;base64,'+base64.b64encode((p/'assets/gewitterradar-chevron-left-silver-hires.svg').read_bytes()).decode();card,n=re.subn(r"asset=n=>[^;]+;",lambda _:'asset=n=>('+json.dumps(assets)+')[n];',card,count=1);assert n==1;html=(p/'demo.html').read_text(encoding='utf-8').replace("import {installNativeDemo} from './tests/native-demo.js';",'').replace("import './weather-station-premium.js';",'\n'.join(chunks)+'\n'+card);(p/'demo-standalone.html').write_text(html,encoding='utf-8')
 print(p)

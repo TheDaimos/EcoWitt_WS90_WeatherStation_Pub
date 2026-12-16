@@ -1,11 +1,12 @@
+import {routerSensorPreferenceMarkup,paintRouterSensorPreference} from './pro-diagnostics.js?v=3.8.15';
 import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.13';
-import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
+import {solarContext,solarContextText} from './astronomy.js?v=3.8.15';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
-import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.8.14';
+import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.8.15';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.7.13';
+import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.8.15';
 import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.7.13';
 import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
@@ -329,7 +330,7 @@ function effectContent(c){let over=parse(st(c,'input_text.wsp_aie_effects'));ret
 
 function iconContent(c,asset,target='temperature'){const opts={...INSTRUMENTS,...Object.fromEntries(STATES.map(k=>[k,L(k)]))};if(!Object.hasOwn(opts,target))target='temperature';return iconLibrary(c,asset,target,opts);}
 function lightningDetails(c){const v=aieLightning(c),s=v.snapshot;if(!v.managed)return '';const status={disabled:'Deaktiviert',invalid_config:'Konfiguration ungültig',unavailable:'Quelle vorübergehend nicht verfügbar',missing:'Entität fehlt in HA',ready:'Empfangsbereit',invalid_distance:'Entfernung ungültig',invalid_counter:'Zähler ungültig',no_event:'Bereit – wartet auf Blitzdaten'}[s.source_status]||'Nicht eingerichtet';return '<div class="info-section"><b>Externe Blitzerkennung</b><div class="aie-readings">'+[['Quelle',status],['Blitzaktivität',s.active===true?'Blitz im Radius':'Keine bestätigte Aktivität'],['Lokaler Kontext',s.context?.reason||'Keine Kontextangabe'],['Radius',s.radius_km==null?'—':fmt(s.radius_km)+' km'],['Nachlauf',s.timeout_minutes==null?'—':fmt(s.timeout_minutes)+' min'],['Letzte relevante Meldung',v.stamp?fmtTime(c,v.stamp*1000):'—'],['Entfernung der relevanten Meldung',s.last_near_km==null?'—':fmt(s.last_near_km)+' km'],['Azimut (optional)',s.last_near_azimuth==null?'—':fmt(s.last_near_azimuth)+'°']].map(([k,x])=>'<div><span>'+ESC(k)+'</span><b>'+ESC(x)+'</b></div>').join('')+'</div><p class="aie-quality">Nur Darstellungskriterien, keine Gewitterwarnung. Keine Meldung bedeutet nicht Gewitterfreiheit.</p></div>';}
-function sourcesContent(c,asset){return sensorOverview(c,asset)+lightningDetails(c);}
+function sourcesContent(c,asset){return sensorOverview(c,asset)+routerSensorPreferenceMarkup(c,asset)+lightningDetails(c);}
 function currentContent(c,asset,detail){let list=candidates(c),k=list[0];if(detail&&list.includes(detail))list=[detail,...list.filter(v=>v!==detail)];return `<div class="aie-current-cards">${list.slice(0,6).map(v=>`<div><img src="${src(c,asset,v)}" alt=""><b data-live-weather-label="${v}">${ESC(liveLabel(c,v))}</b><small>${ESC(DETAILS[v]||type(v))}</small></div>`).join('')}</div><div class="info-section"><b>Aktueller Hauptzustand: <span data-aie-current-label>${ESC(liveLabel(c,k))}</span></b><p>${ESC(explanation(detail||k))}</p>${list.some(v=>solarKinds.has(v))?solarDetail(c):''}${readings(c)}</div>`}
 function analysisContent(c){return `<div class="info-section"><b>Warum dieser Zustand?</b>${candidates(c).map(k=>`<p><b data-live-weather-label="${k}">${ESC(liveLabel(c,k))}</b> · ${ESC(DETAILS[k]||type(k))}<br>${ESC(explanation(k))}</p>`).join('')}${candidates(c).some(k=>solarKinds.has(k))?solarDetail(c):''}${readings(c)}<p>Die Zustände sind lokal abgeleitete Indizien. Die WS90 misst keine Sichtweite, Bodentemperatur oder Niederschlagsphase.</p></div>`}
 function feedback(c,msg,error=false){let el=c.shadowRoot.querySelector('[data-aie-feedback]');if(el){el.textContent=msg;el.dataset.error=String(error);}}
