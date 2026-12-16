@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.9',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.10',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -608,6 +608,113 @@ export function restoreProDiagnosticView(m,state){
 }
 export function openProDiagnostics(c,asset,state=null){forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;c._effectsPreview?.destroy?.();c._effectsPreview=null;delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;c._diagnosticToken=(c._diagnosticToken||0)+1;c._aieToken=(c._aieToken||0)+1;m.dataset.aieDialog='pro-diagnostics';m.hidden=false;m.setAttribute('aria-label','WeatherStation Pro · Diagnose');m.querySelector('.menubox').innerHTML='<div class="menutitle"><span>WeatherStation Pro · Diagnose'+diagnosticVersionMarkup(c)+processMarkup()+'</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="'+asset('close-premium')+'" alt=""></button></div><button class="me-back" data-aie-tab="settings"><img src="'+asset('system-chevron-silver')+'" alt=""><span>Zurück</span></button><div class="wspdiag-main">'+overallMarkup(asset)+section(asset,'system','System & Verfügbarkeit','Status der HA-Verbindung und geladener Weather-Station-Version.','<div data-pd="system"></div><button type="button" class="wspdiag-action me-edit" data-aie-tab="system">Systemdiagnostik öffnen</button>')+section(asset,'router','WeatherRouter · Schnittstelle','Manuelle, lesende Consumer-V1-Abfragen über die bestehende HA-WebSocket-Verbindung. Standortdaten werden nur beim ausdrücklich gestarteten Punktabruf an WeatherRouter übergeben.','<div data-pd="router"></div>'+btn('discover','Verbindung & Katalog prüfen')+serviceMarkup(asset)+profileMarkup(asset)+'<details class="wspdiag-test"><summary><span>Testview · alle Fähigkeiten</span><img class="wspdiag-chevron" src="'+asset('system-chevron-silver')+'" alt=""></summary><div data-pd="catalog"></div>'+btn('resolve','Ausgewählte Daten abrufen')+'<div data-pd="result"></div></details><div role="status" aria-live="polite" data-pd-notice></div>')+section(asset,'sensors','Sensorik','Zusammenfassung der wirksamen Sensorzuordnung; keine Geräte-IDs im Export.','<div data-pd="sensors"></div><button type="button" class="wspdiag-action me-edit" data-aie-tab="sources">Sensorübersicht öffnen</button>')+section(asset,'aie','AIE · Wettererkennung','Atmospheric Intelligence Engine: bestehende Erkennungsparameter und AIE-Analyse.','<button type="button" class="wspdiag-action me-edit" data-aie-tab="analysis">AIE-Analyse öffnen</button><button type="button" class="wspdiag-action me-edit" data-aie-tab="parameters">Erkennungsparameter öffnen</button>')+section(asset,'performance','Performance & Ressourcen','Gemessene Ende-zu-Ende-Laufzeiten der Consumer-Abfragen im aktuellen Sitzungsfenster.','<div data-pd="performance"></div>')+section(asset,'storage','Datenhistorie & Speicher','WeatherRouter verwaltet seinen eigenen Speicher. Diese Diagnose speichert keine Wetterdaten dauerhaft.','<p>Abfragehistorie: maximal 100 Ereignisse pro Karteninstanz, im Arbeitsspeicher. Datenalter und Abrufzeit siehe Testview.</p><button type="button" class="wspdiag-action me-edit" data-aie-tab="journal">Wetterjournal öffnen</button>')+section(asset,'events','Fehler & Ereignisse','Letzte 100 Kommunikationsereignisse, neueste zuerst.','<div data-pd="events"></div>')+section(asset,'export','Diagnosereport · JSON','Bereinigter Report ohne Rohantworten, Token, Standortkoordinaten, HA-Entity-IDs oder personenbezogene Konfiguration.',btn('download','JSON herunterladen')+btn('copy','JSON kopieren')+btn('clear','Sitzungsdaten leeren')+'<div data-pd-export role="status" aria-live="polite"></div>')+'</div>';bindProDiagnosticDisclosures(m);bindServiceDisclosures(m);m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();m.focus({preventScroll:true});dynamic(c,m);if(state)restoreProDiagnosticView(m,state);}
 export async function proDiagnosticClick(c,b){const m=c.shadowRoot.querySelector('.menu'),action=b.dataset.proDiag,s=session(c);if(m?.dataset.aieDialog!=='pro-diagnostics'||!action)return false;if(action==='stop'||action==='stop-overall'||action==='stop-process'){stopProDiagnosticProfile(c);profileUpdate(c,m);return true;}if(s.busy)return true;if(['discover','resolve','profile','services','overall','overall:full'].includes(action)||action.startsWith('profile:')){const p=proDiagnosticProbe(c,action,{onUpdate:()=>profileUpdate(c,m),shouldContinue:()=>m.open&&m.dataset.aieDialog==='pro-diagnostics'&&c.shadowRoot.querySelector('.menu')===m});dynamic(c,m);await p;dynamic(c,m);return true;}const out=action==='overall-download'?m.querySelector('[data-pd-overall-export]'):m.querySelector('[data-pd-export]');try{if(action==='clear'){sessions.delete(c);dynamic(c,m);if(out)out.textContent='Sitzungsdaten geleert.';return true;}const json=JSON.stringify(proDiagnosticReport(c),null,2);if(action==='copy'){await navigator.clipboard.writeText(json);if(out)out.textContent='JSON kopiert.';}else if(action==='download'||action==='overall-download'){const u=URL.createObjectURL(new Blob([json],{type:'application/json'}));try{const a=document.createElement('a');a.href=u;a.download='weather-station-diagnose-'+(diagnosticIdentity(c).version||'unbekannt')+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();if(out)out.textContent='JSON-Download angefordert.';}finally{setTimeout(()=>URL.revokeObjectURL(u),1000);}}}catch{if(out)out.textContent='Export nicht möglich. Alternativ JSON herunterladen.';}return true;}
+/* Operational reference view, not a sensor substitution or AIE input.
+   WR V1 value resource is keyed by the exact public capability ID. */
+export const dwdReferenceFields=Object.freeze([
+ ['temperature','Temperatur','temperature',['°C']],
+ ['relative_humidity','Luftfeuchte','humidity',['%']],
+ ['dew_point','Taupunkt','dew_point',['°C']],
+ ['station_pressure','Stationsdruck (DWD)',null,['hPa']],
+ ['wind_speed','Windgeschwindigkeit','wind_speed',['m/s','km/h']],
+ ['wind_direction','Windrichtung','wind_direction',['°']],
+ ['wind_gusts','Windböen','wind_gust',['m/s','km/h']],
+ ['precipitation_10min','Niederschlag (10 min)',null,['mm']],
+ ['sunshine_10min','Sonnenscheindauer (10 min)',null,['h','min']]
+].map(([key,label,role,units])=>Object.freeze({id:'weather.observation.'+key,label,role,units:Object.freeze(units)})));
+const refSessions=new WeakMap();
+const refLocation=c=>{try{return ctxFor(hass(c),{contexts:['point']});}catch{return null;}};
+const sameLocation=(a,b)=>a&&b&&a.latitude===b.latitude&&a.longitude===b.longitude;
+const refSession=c=>{
+ if(!refSessions.has(c))refSessions.set(c,{location:null,running:false,rows:[],finished:null,stop:null});
+ return refSessions.get(c);
+};
+export function normalizeDwdReference(result,field){
+ if(result?.schema!==schema('resolve')||result.contract_version!==1||result.capability!==field.id)throw {code:'contract_mismatch'};
+ if(result.status!=='ready')throw {code:safeCode(result.unavailable?.code)||'not_available'};
+ const p=result.provenance,v=result.resource?.payload?.values?.[field.id];
+ if(result.resource?.type!=='value'||p?.provider_id!=='dwd'||p.source_class!=='station')throw {code:'not_dwd_station'};
+ if(!v||num(v.value)===null||!field.units.includes(v.unit))throw {code:'invalid_value_or_unit'};
+ const stamp=date(v.data_time)||date(result.freshness?.data_time);
+ if(!stamp)throw {code:'measurement_time_missing'};
+ const station=v.station;
+ return {status:result.freshness?.stale===true?'stale':result.routing?.degraded===true?'partial':'ready',value:v.value,unit:v.unit,data_time:stamp,
+  station:safeCode(station?.station_id)||null,distance_km:num(v.distance_km)??num(station?.distance_km),quality:safeCode(v.quality),
+  fetched_at:date(result.freshness?.fetched_at),freshness:flag(result.freshness?.stale)};
+}
+export async function refreshDwdReference(c,{onUpdate=()=>{},shouldContinue=()=>true}={}){
+ const s=refSession(c),loc=refLocation(c);if(s.running||session(c).busy)return false;
+ s.rows=dwdReferenceFields.map(f=>({id:f.id,status:'not_run'}));s.location=loc;s.finished=null;s.stop=null;
+ if(!loc){s.stop='location_missing';onUpdate();return false;}
+ s.running=true;onUpdate();
+ try{
+  for(const entry of s.rows){
+   if(!shouldContinue()||!sameLocation(loc,refLocation(c))){s.stop='view_closed_or_location_changed';break;}
+   entry.status='pending';onUpdate();
+   try{
+    const field=dwdReferenceFields.find(f=>f.id===entry.id);
+    const raw=await call(hass(c),resolveRequest(field,loc));
+    if(!sameLocation(loc,refLocation(c))){entry.status='not_run';s.stop='location_changed';break;}
+    Object.assign(entry,normalizeDwdReference(raw,field));
+   }catch(e){entry.status='unavailable';entry.error_code=safeCode(e?.code)||'reference_error';if(['timeout','ha_disconnected'].includes(entry.error_code)){s.stop=entry.error_code;break;}}
+   onUpdate();
+  }
+  return !s.stop&&s.rows.every(x=>x.status==='ready');
+ }finally{s.running=false;s.finished=new Date().toISOString();onUpdate();}
+}
+export function dwdReferenceSnapshot(c){
+ const s=refSession(c);
+ return {running:s.running,finished:s.finished,stop:s.stop,rows:sameLocation(s.location,refLocation(c))?s.rows.map(x=>({...x})):[],location_changed:!!s.location&&!sameLocation(s.location,refLocation(c))};
+}
+const referenceNumber=v=>typeof v==='number'&&Number.isFinite(v)?new Intl.NumberFormat('de-DE',{maximumFractionDigits:2}).format(v):'—';
+function referenceLocal(c,f){
+ if(!f.role)return 'Nicht direkt vergleichbar';
+ const e=c._state?.(f.role),raw=e?.state,unit=e?.attributes?.unit_of_measurement;
+ if(raw===null||raw===undefined||String(raw).trim()===''||!Number.isFinite(Number(raw))||!f.units.includes(unit))return 'Nicht verfügbar';
+ return referenceNumber(Number(raw))+' '+unit;
+}
+function referenceUpdate(c,m){
+ if(!m.open||m.dataset.aieDialog!=='dwd-reference')return;
+ const s=dwdReferenceSnapshot(c),out=m.querySelector('[data-dwd-reference-values]'),notice=m.querySelector('[data-dwd-reference-notice]'),button=m.querySelector('[data-dwd-reference-refresh]');
+ if(!out||!notice||!button)return;
+ button.disabled=s.running;
+ const done=s.rows.filter(x=>!['pending','not_run'].includes(x.status)).length;
+ notice.textContent=s.running?'DWD-Messungen werden abgerufen · '+done+'/9':s.stop?'Abruf beendet · '+s.stop:s.location_changed?'Bezugsstandort geändert · erneut abrufen':s.finished?'Letzter Abruf: '+new Date(s.finished).toLocaleString('de-DE'):'Noch keine Referenzdaten geladen.';
+ out.innerHTML=dwdReferenceFields.map(f=>{
+  const v=s.rows.find(x=>x.id===f.id),valid=v?.value!==undefined,age=valid?Math.floor(Math.max(0,Date.now()-Date.parse(v.data_time))/60000):null;
+  const status=v?.status||'not_run',value=valid?referenceNumber(v.value)+' '+v.unit:statusLabel[status]||'—';
+  return '<section class="dwd-ref-card"><h3>'+esc(f.label)+'</h3><div class="dwd-ref-pair"><div><small>DWD · Station</small><strong'+toneAttr(status)+'>'+esc(value)+'</strong></div><div><small>Lokale Wetterstation</small><strong>'+esc(referenceLocal(c,f))+'</strong></div></div>'+
+   (valid?'<p>'+esc(v.station?'Station '+v.station:'Station nicht gemeldet')+(v.distance_km!==null?' · '+esc(referenceNumber(v.distance_km))+' km':'')+' · '+esc(age)+' min alt'+(v.quality?' · '+esc(v.quality):'')+'</p><p>Messzeit: '+esc(new Date(v.data_time).toLocaleString('de-DE'))+(v.freshness===null?' · Gültigkeitsflag nicht gemeldet':'')+'</p>':v?.error_code?'<p'+toneAttr('partial')+'>'+esc(v.error_code)+'</p>':'')+'</section>';
+ }).join('');
+}
+export function openDwdReference(c,asset){
+ forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;
+ c._effectsPreview?.destroy?.();c._effectsPreview=null;
+ delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;c._diagnosticToken=(c._diagnosticToken||0)+1;c._aieToken=(c._aieToken||0)+1;
+ m.dataset.aieDialog='dwd-reference';m.hidden=false;m.setAttribute('aria-label','DWD · Referenzmessungen');
+ m.querySelector('.menubox').innerHTML='<div class="menutitle"><span>DWD · Referenzmessungen</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="'+asset('close-premium')+'" alt=""></button></div><button class="me-back" data-aie-tab="settings"><img src="'+asset('system-chevron-silver')+'" alt=""><span>Zurück</span></button><div class="dwd-ref-main"><p>Amtliche Stationsmessungen am HA-Bezugsstandort über WeatherRouter. Die lokale Station bleibt unverändert. Messzeiten, Entfernungen und Messintervalle können abweichen.</p><button class="me-edit" data-dwd-reference-refresh>Referenzdaten abrufen</button><div role="status" aria-live="polite" data-dwd-reference-notice></div><div data-dwd-reference-values></div><p>Stationsdruck ist nicht mit reduziertem Meeresspiegeldruck vergleichbar. 10-Minuten-Niederschlag und Sonnenscheindauer sind keine lokalen Tages- oder Ratenwerte.</p></div>';
+ m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();m.focus({preventScroll:true});referenceUpdate(c,m);
+}
+export function dwdReferenceClick(c){
+ const m=c.shadowRoot.querySelector('.menu');if(!m?.open||m.dataset.aieDialog!=='dwd-reference')return;
+ const token=c._aieToken;
+ return refreshDwdReference(c,{onUpdate:()=>{if(c.shadowRoot.querySelector('.menu')===m)referenceUpdate(c,m);},shouldContinue:()=>m.open&&m.dataset.aieDialog==='dwd-reference'&&token===c._aieToken&&c.shadowRoot.querySelector('.menu')===m});
+}
+export const dwdReferenceCSS=`
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-main{display:grid;gap:10px;padding:5px 0;min-width:0;color:#dbe5ed;font:400 13px/1.45 system-ui,sans-serif}
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-main p{margin:0;color:#bacbda;font:inherit;overflow-wrap:anywhere}
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-main button{min-height:44px;width:100%;white-space:normal!important}
+.menu[data-aie-dialog="dwd-reference"] [data-dwd-reference-values]{display:grid;gap:8px;min-width:0}
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-card{border:1px solid #a68e60;border-radius:8px;background:linear-gradient(180deg,#26394a,#122234);padding:10px;display:grid;gap:7px;min-width:0}
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-card h3{margin:0;color:#e3c991;font:600 14px/1.35 system-ui}
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-pair small{display:block;color:#b9c9d7;font:400 11px/1.4 system-ui}
+.menu[data-aie-dialog="dwd-reference"] .dwd-ref-pair strong{display:block;color:#edf3f8;font:600 16px/1.4 system-ui;overflow-wrap:anywhere}
+.menu[data-aie-dialog="dwd-reference"] [data-pd-tone="good"]{color:#91dfa9!important;-webkit-text-fill-color:#91dfa9!important}
+.menu[data-aie-dialog="dwd-reference"] [data-pd-tone="warning"]{color:#efc16b!important;-webkit-text-fill-color:#efc16b!important}
+.menu[data-aie-dialog="dwd-reference"] [data-pd-tone="neutral"]{color:#aeb9c4!important}
+.menu[data-aie-dialog="dwd-reference"] [data-pd-tone="info"]{color:#88c7f5!important}
+.menu[data-aie-dialog="dwd-reference"] [data-pd-tone="error"]{color:#f49b9b!important}
+`;
 export const proDiagnosticCSS=`
  .menu.menu[data-aie-dialog="pro-diagnostics"] .menutitle .pd-header-version{display:block;margin-top:3px;font:550 12px/1.35 system-ui,sans-serif;letter-spacing:.025em;text-transform:none;color:#dfc58e;text-shadow:none;overflow-wrap:anywhere}
 .menu.menu[data-aie-dialog="pro-diagnostics"] .menutitle .pd-header-version[data-pd-version-match="false"]{color:#efb28c}

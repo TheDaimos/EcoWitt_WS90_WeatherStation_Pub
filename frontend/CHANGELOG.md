@@ -1,3 +1,9 @@
+# V3.8.10 DEV · DWD-Referenzmessungen (Stufe 1)
+
+- Einstellungen → Wetterstation & Intelligenz → DWD · Referenzmessungen: neun CDC-Fachwerte über WeatherRouter Consumer V1 am HA-Bezugsstandort. Lokale Messwerte werden separat angezeigt; keine Sensorersetzung, keine AIE-Änderung.
+- Manueller sequenzieller Abruf, 15 s Timeout je Anfrage, Stopp vor Folgeanfrage beim Verlassen/Standortwechsel oder Transporttimeout. Nur echte DWD-Stationswerte mit gültiger Einheit und Messzeit. Messzeit, Alter, gemeldete Station, Qualität und Entfernung; fehlende Angaben bleiben unbekannt. Sitzungsdaten ausschließlich im RAM.
+- Stationsdruck, 10-Minuten-Niederschlag und Sonnenscheindauer sind ausdrücklich nicht ohne weitere Semantik mit lokalen Werten vergleichbar. Keine automatische Fallback- oder Prognoseeinspeisung. Live-Abnahme auf VM109 offen.
+
 # V3.8.9 DEV · Einheitliche Diagnose-Statusfarben
 
 - Grün bereit/erfolgreich, Amber eingeschränkt, Rot Fehler, Blau gemessen/laufend, Grau ungeprüft/deaktiviert. Einheitliche Statuspunkte, Text- und Fortschrittsfarben, separat farbige Ergebniszahlen. Goldrahmen bleiben.
