@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.13',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.14',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -152,23 +152,27 @@ function remember(s,e){if(s.overall?.running)s.overall.wr_events.push({...e});s.
 function statistics(events){const result={count:events.length,successful:events.filter(x=>['ok','ready'].includes(x.status)).length,unavailable:events.filter(x=>x.status==='unavailable').length,errors:events.filter(x=>x.status==='error').length};const ms=events.filter(x=>['ok','ready','unavailable'].includes(x.status)&&Number.isFinite(x.rtt_ms)).map(x=>x.rtt_ms).sort((a,b)=>a-b);for(let [k,p] of [['p50_ms',.5],['p95_ms',.95]])result[k]=ms.length?ms[Math.ceil(ms.length*p)-1]:null;return result;}
 async function call(h,req){if(typeof h?.callWS!=='function'||(h.connected===false||h.connection?.connected===false))throw {code:'ha_disconnected'};let t;try{return await Promise.race([Promise.resolve().then(()=>h.callWS(req)),new Promise((_,reject)=>{t=setTimeout(()=>reject({code:'timeout'}),timeoutMs);})]);}finally{clearTimeout(t);}}
 async function execute(c,kind,req,updatePreview=true){const s=session(c),e=newEvent(kind,req.capability,req.context?.type,req.correlation_id);const start=performance.now();beginProcessStep(s,requestLabel(s,kind,req),timeoutMs,kind);try{const result=await call(hass(c),req);if(!connected(hass(c)))throw {code:'ha_disconnected'};if(routerComponent(hass(c))===false)throw {code:'unknown_command'};e.rtt_ms=Math.round((performance.now()-start)*10)/10;e.response_json_bytes=new TextEncoder().encode(JSON.stringify(result)).length;if(result?.schema!==schema(kind)||!['discovery','moon','dwd_status'].includes(kind)&&result.contract_version!==1)throw {code:'contract_mismatch'};if(kind==='discovery'){const state=acceptDiscovery(c,result);if(state!=='ready')routerAvailability(c,state,'router_not_ready');e.status='ok';}else if(kind==='capabilities'){acceptCatalog(c,result);routerAvailability(c,'ready');e.status='ok';}else if(kind==='dwd_status'){s.dwdStatus=normalizeDwdStatus(result,e.at);e.status='ok';}else if(kind==='moon'){
+ e.moon=normalizeMoonComparison(result,req);e.status='ready';e.source_class='local_ephemeris';e.data_time=date(result.timestamp_utc);
+ }else {if(result.capability!==req.capability||!['ready','unavailable'].includes(result.status))throw {code:'contract_mismatch'};e.status=result.status;e.error_code=safeCode(result.unavailable?.code);e.provider_ids=sourceCodes(result.provenance);e.source_class=safeCode(result.provenance?.source_class);e.resource_type=safeCode(result.resource?.type);e.data_time=date(result.freshness?.data_time);e.fetched_at=date(result.freshness?.fetched_at);e.age_seconds=num(result.freshness?.age_seconds);e.stale=flag(result.freshness?.stale);e.event_count=num(result.resource?.payload?.event_count)??(Array.isArray(result.resource?.payload?.events)?result.resource.payload.events.length:null);e.routing_reason=safeCode(result.routing?.reason_code);e.candidate_count=num(result.routing?.candidate_count);e.degraded=flag(result.routing?.degraded);e.fallback_available=flag(result.routing?.fallback_available);if(updatePreview){s.preview=e.status==='ready'?preview(result):[];s.lastManual=e;}}return e;}catch(err){e.rtt_ms=Math.round((performance.now()-start)*10)/10;e.status='error';e.error_code=safeCode(err?.code)||'websocket_error';if(kind==='discovery'){discoveryFailure(c,e.error_code);if(optionalAbsent(s))e.status='skipped';}else if(kind==='capabilities'||(e.error_code==='ha_disconnected'||kind==='resolve'&&e.error_code==='unknown_command')&&s.seenRouter)discoveryFailure(c,e.error_code);return e;}finally{finishProcessStep(s,e.status==='ready'&&e.stale===true?'stale':e.status);if(kind==='resolve'&&updatePreview)s.lastManual=e;if(kind==='dwd_status'){if(e.status!=='ok')s.dwdStatus=null;s.dwdAttempt={at:e.at,status:e.status,error_code:e.error_code,rtt_ms:e.rtt_ms};}remember(s,e);}}
+function normalizeMoonComparison(result,req){
+ if(result?.schema!==schema('moon'))throw {code:'contract_mismatch'};
  const phase=result.phase,illumination=num(result.illumination_percent),angle=num(result.phase_angle_deg),stamp=date(result.timestamp_utc);
  if(result.status!=='ready'||!moonPhases.includes(phase)||illumination===null||illumination<0||illumination>100||angle===null||angle<0||angle>=360||!stamp||Math.abs(Date.parse(stamp)-Date.parse(req.timestamp_utc))>1000)throw {code:'contract_mismatch'};
  const local=celestial(Date.parse(req.timestamp_utc),req.latitude,req.longitude);
  const localAngle=local.phase*360,round=x=>Math.round(x*100)/100;
- e.status='ready';e.source_class='local_ephemeris';e.data_time=stamp;e.moon={
+ return {
   phase,illumination_percent:round(illumination),phase_angle_deg:round(angle),moon_age_days:num(result.moon_age_days),distance_km:num(result.distance_km),
   moonrise_utc:date(result.moonrise?.utc),moonset_utc:date(result.moonset?.utc),next_major_phase:moonPhases.includes(result.next_major_phase?.phase)?result.next_major_phase.phase:null,next_major_phase_utc:date(result.next_major_phase?.utc),model:typeof result.model==='string'?safeCode(result.model.replace('/','-')):null,
   local_phase:moonPhases[Math.round(local.phase*8)%8],local_illumination_percent:round(local.fraction*100),local_phase_angle_deg:round(localAngle),
   illumination_difference_pp:round(illumination-local.fraction*100),phase_difference_deg:round(((angle-localAngle+540)%360)-180)
  };
- }else {if(result.capability!==req.capability||!['ready','unavailable'].includes(result.status))throw {code:'contract_mismatch'};e.status=result.status;e.error_code=safeCode(result.unavailable?.code);e.provider_ids=sourceCodes(result.provenance);e.source_class=safeCode(result.provenance?.source_class);e.resource_type=safeCode(result.resource?.type);e.data_time=date(result.freshness?.data_time);e.fetched_at=date(result.freshness?.fetched_at);e.age_seconds=num(result.freshness?.age_seconds);e.stale=flag(result.freshness?.stale);e.event_count=num(result.resource?.payload?.event_count)??(Array.isArray(result.resource?.payload?.events)?result.resource.payload.events.length:null);e.routing_reason=safeCode(result.routing?.reason_code);e.candidate_count=num(result.routing?.candidate_count);e.degraded=flag(result.routing?.degraded);e.fallback_available=flag(result.routing?.fallback_available);if(updatePreview){s.preview=e.status==='ready'?preview(result):[];s.lastManual=e;}}return e;}catch(err){e.rtt_ms=Math.round((performance.now()-start)*10)/10;e.status='error';e.error_code=safeCode(err?.code)||'websocket_error';if(kind==='discovery'){discoveryFailure(c,e.error_code);if(optionalAbsent(s))e.status='skipped';}else if(kind==='capabilities'||(e.error_code==='ha_disconnected'||kind==='resolve'&&e.error_code==='unknown_command')&&s.seenRouter)discoveryFailure(c,e.error_code);return e;}finally{finishProcessStep(s,e.status==='ready'&&e.stale===true?'stale':e.status);if(kind==='resolve'&&updatePreview)s.lastManual=e;if(kind==='dwd_status'){if(e.status!=='ok')s.dwdStatus=null;s.dwdAttempt={at:e.at,status:e.status,error_code:e.error_code,rtt_ms:e.rtt_ms};}remember(s,e);}}
+}
 // Optional dependency: the existing HA configuration is a hint, not a sensor.
 const routerComponent=h=>Array.isArray(h?.config?.components)?h.config.components.includes('weather_router'):null;
 const optionalStatusLabels={not_checked:'Noch nicht erkannt',not_installed:'Nicht installiert · optional',not_detected:'Nicht erkannt · optional',ready:'Bereit',disabled:'Deaktiviert · optional',unavailable:'Vorübergehend nicht verfügbar',incompatible:'Consumer-Vertrag nicht kompatibel',ha_disconnected:'HA nicht verbunden'};
 function routerAvailability(c,status,reason=null){
  const s=session(c);s.availability={status,reason,checked_at:new Date().toISOString()};
- if(status!=='ready'){s.catalog=[];s.selection='';s.router=status==='disabled'?s.router:null;s.dwdStatus=null;s.dwdAttempt=null;s.preview=[];s.lastManual=null;for(const row of refSession(c).rows)if(row.value!==undefined)row.status='stale';const w=warningSession(c);if(w.result)w.invalidated=true;}
+ if(status!=='ready'){s.catalog=[];s.selection='';s.router=status==='disabled'?s.router:null;s.dwdStatus=null;s.dwdAttempt=null;s.preview=[];s.lastManual=null;for(const row of refSession(c).rows)if(row.value!==undefined)row.status='stale';const w=warningSession(c);if(w.result)w.invalidated=true;const m=moonViewSession(c);m.result=null;m.epoch++;}
  return s.availability;
 }
 function discoveryFailure(c,code){
@@ -196,7 +200,7 @@ function acceptCatalog(c,result){
 function notifyRouterView(c){
  paintDwdInstruments(c);paintDwdWarnings(c);
  const m=c.shadowRoot?.querySelector('.menu');if(!m?.open)return;
- if(m.dataset.aieDialog==='pro-diagnostics')dynamic(c,m);else if(m.dataset.aieDialog==='dwd-reference')referenceUpdate(c,m);else if(m.dataset.aieDialog==='dwd-warnings')warningViewUpdate(c,m);
+ if(m.dataset.aieDialog==='pro-diagnostics')dynamic(c,m);else if(m.dataset.aieDialog==='dwd-reference')referenceUpdate(c,m);else if(m.dataset.aieDialog==='dwd-warnings')warningViewUpdate(c,m);else if(m.dataset.aieDialog==='moon-engine')moonViewUpdate(c,m);
 }
 // No interval, external request or startup await. HA updates drive a throttled
 // discovery, and explicit component/connection changes bypass the cooldown.
@@ -209,7 +213,7 @@ export function updateOptionalRouter(c,{now=Date.now()}={}){
   return Promise.resolve(s.availability);
  }
  if(s.autoTask)return s.autoTask;
- if(s.busy||refSession(c).running||warningSession(c).running||s.autoAt&&now-s.autoAt<(s.availability.status==='ready'||optionalAbsent(s)?300000:120000))return Promise.resolve(s.availability);
+ if(s.busy||refSession(c).running||warningSession(c).running||moonViewSession(c).running||s.autoAt&&now-s.autoAt<(s.availability.status==='ready'||optionalAbsent(s)?300000:120000))return Promise.resolve(s.availability);
  s.autoAt=now;const epoch=s.autoEpoch;
  const current=()=>epoch===s.autoEpoch&&connected(hass(c))&&routerComponent(hass(c))!==false;
  const task=Promise.resolve().then(async()=>{
@@ -226,7 +230,7 @@ export function updateOptionalRouter(c,{now=Date.now()}={}){
  }).finally(()=>{if(s.autoTask===task)s.autoTask=null;notifyRouterView(c);});
  s.autoTask=task;return task;
 }
-export function stopOptionalRouter(c){const s=session(c);s.autoEpoch++;s.autoAt=0;s.autoKey=null;}
+export function stopOptionalRouter(c){const s=session(c);s.autoEpoch++;s.autoAt=0;s.autoKey=null;const m=moonViewSession(c);m.epoch++;m.result=null;}
 const optionalAbsent=s=>['not_installed','not_detected','disabled'].includes(s.availability.status);
 const refreshDwdStatus=c=>execute(c,'dwd_status',{type:'weather_router/dwd_category_status'},false);
 async function refreshCatalog(c,reset=false,shouldContinue=()=>true){
@@ -376,7 +380,7 @@ async function runOverall(c,mode,onUpdate,shouldContinue){
  }
 }
 export async function proDiagnosticProbe(c,action,{onUpdate=()=>{},shouldContinue=()=>true}={}){
- const s=session(c);if(s.busy||refSession(c).running||warningSession(c).running||!processPlan(action))return false;s.busy=true;s.notice='Abfrage läuft …';beginProcess(s,action);let result=false,reason=null;
+ const s=session(c);if(s.busy||refSession(c).running||warningSession(c).running||moonViewSession(c).running||!processPlan(action))return false;s.busy=true;s.notice='Abfrage läuft …';beginProcess(s,action);let result=false,reason=null;
  const proceed=()=>!s.cancelProcess&&shouldContinue();
  try{
   onUpdate();
@@ -409,7 +413,7 @@ export async function proDiagnosticProbe(c,action,{onUpdate=()=>{},shouldContinu
 export function proDiagnosticSelect(c,value){const s=session(c);if(!s.busy&&s.catalog.some(x=>x.id===value&&eligible(x)))s.selection=value;}
 const connected=h=>typeof h?.callWS==='function'&&h.connected!==false&&h.connection?.connected!==false;
 function localSummary(c){const h=hass(c),roles=Object.values(c._config?.entities||{}).filter(x=>typeof x==='string'&&x);const found=roles.filter(x=>h?.states?.[x]);return {ha_connected:connected(h),ha_version:version(h?.config?.version),configured_roles:roles.length,present_roles:found.length,unavailable_roles:found.filter(x=>['unknown','unavailable'].includes(h.states[x].state)).length};}
-export function proDiagnosticReport(c){const s=session(c);return {schema:'weather_station.pro.diagnostics.v1',generated_at:new Date().toISOString(),weather_station:diagnosticIdentity(c),system:localSummary(c),diagnostic_process:s.process?JSON.parse(JSON.stringify(s.process)):null,overall_diagnosis:s.overall?JSON.parse(JSON.stringify(s.overall)):null,weather_router:{optional:true,availability:{...s.availability},official_warnings:warningDiagnostic(c),instrument_references:{enabled:dwdInstrumentsEnabled(c),measurements:dwdReferenceSnapshot(c).rows.map(r=>({id:r.id,status:r.status,data_time:r.data_time??null,unit:r.unit??null,freshness:r.freshness??null}))},contract_version:1,router:s.router,capabilities:s.catalog.map(({id,enabled,available,types,contexts,latest})=>({id,enabled,available,types,contexts,latest})),selected_capability:s.selection||null,service_overview:sourceOverview(s),weather_station_profile:s.profile?JSON.parse(JSON.stringify(s.profile)):null,last_success_at:s.lastGood,statistics:statistics(s.events),events:s.events.map(x=>({...x}))},privacy:{scope:'session_only',includes_raw_payload:false,includes_coordinates:false}};}
+export function proDiagnosticReport(c){const s=session(c);return {schema:'weather_station.pro.diagnostics.v1',generated_at:new Date().toISOString(),weather_station:diagnosticIdentity(c),system:localSummary(c),diagnostic_process:s.process?JSON.parse(JSON.stringify(s.process)):null,overall_diagnosis:s.overall?JSON.parse(JSON.stringify(s.overall)):null,weather_router:{optional:true,availability:{...s.availability},official_warnings:warningDiagnostic(c),moon_engine:moonViewSnapshot(c),instrument_references:{enabled:dwdInstrumentsEnabled(c),measurements:dwdReferenceSnapshot(c).rows.map(r=>({id:r.id,status:r.status,data_time:r.data_time??null,unit:r.unit??null,freshness:r.freshness??null}))},contract_version:1,router:s.router,capabilities:s.catalog.map(({id,enabled,available,types,contexts,latest})=>({id,enabled,available,types,contexts,latest})),selected_capability:s.selection||null,service_overview:sourceOverview(s),weather_station_profile:s.profile?JSON.parse(JSON.stringify(s.profile)):null,last_success_at:s.lastGood,statistics:statistics(s.events),events:s.events.map(x=>({...x}))},privacy:{scope:'session_only',includes_raw_payload:false,includes_coordinates:false}};}
 // One presentation-only vocabulary for every diagnostic level.
 export function diagnosticStatusTone(status){
  if(['ready','ok','no_active_warning','completed'].includes(status))return 'good';
@@ -718,7 +722,7 @@ export function normalizeDwdReference(result,field){
   fetched_at:date(result.freshness?.fetched_at),freshness:flag(result.freshness?.stale)};
 }
 export async function refreshDwdReference(c,{onUpdate=()=>{},shouldContinue=()=>true,fields=dwdReferenceFields,background=false}={}){
- const s=refSession(c),loc=refLocation(c);if(s.running||session(c).busy||warningSession(c).running)return false;
+ const s=refSession(c),loc=refLocation(c);if(s.running||session(c).busy||warningSession(c).running||moonViewSession(c).running)return false;
  const same=sameLocation(s.location,loc),old=same?new Map(s.rows.map(r=>[r.id,r])):new Map();
  if(!background||!same)s.rows=[];
  const entries=fields.map(f=>({...old.get(f.id),id:f.id,status:old.get(f.id)?.value!==undefined?'stale':'not_run'}));
@@ -846,7 +850,7 @@ export function paintDwdInstruments(c){
 // unsupported capabilities. A manually retrieved fresh session avoids duplicates.
 export async function updateDwdInstrumentReferences(c,{now=Date.now()}={}){
  const s=refSession(c),diag=session(c),loc=refLocation(c);
- if(c.isConnected===false||globalThis.document?.visibilityState==='hidden'||!dwdInstrumentsEnabled(c)||!loc||diag.availability.status!=='ready'||diag.busy||diag.autoTask||s.running||warningSession(c).running)return false;
+ if(c.isConnected===false||globalThis.document?.visibilityState==='hidden'||!dwdInstrumentsEnabled(c)||!loc||diag.availability.status!=='ready'||diag.busy||diag.autoTask||s.running||warningSession(c).running||moonViewSession(c).running)return false;
  const fields=instrumentFields(c).filter(f=>diag.catalog.some(x=>x.id===f.id&&eligible(x)&&x.types.includes('value')&&x.contexts.includes('point')));
  if(!fields.length)return false;
  const key=JSON.stringify([loc.latitude,loc.longitude,fields.map(f=>f.id)]);
@@ -934,7 +938,7 @@ function warningDiagnostic(c){
 }
 export async function updateDwdWarnings(c,{force=false,now=Date.now()}={}){
  const s=warningSession(c),diag=session(c),loc=refLocation(c),cap=warningCatalog(c);
- if(c.isConnected===false||!loc||!cap||diag.availability.status!=='ready'||diag.busy||diag.autoTask||refSession(c).running||s.running||(!force&&globalThis.document?.visibilityState==='hidden'))return false;
+ if(c.isConnected===false||!loc||!cap||diag.availability.status!=='ready'||diag.busy||diag.autoTask||refSession(c).running||s.running||moonViewSession(c).running||(!force&&globalThis.document?.visibilityState==='hidden'))return false;
  if(!sameLocation(s.location,loc)){s.location=loc;s.result=null;s.error=null;s.attemptAt=null;s.receivedAt=null;s.invalidated=false;}
  if(s.attemptAt!==null&&now-s.attemptAt<(force?30000:warningTTL))return false;
  s.running=true;s.attemptAt=now;s.error=null;notifyRouterView(c);
@@ -1119,4 +1123,78 @@ export const proDiagnosticCSS=`
 .menu.menu[data-aie-dialog="pro-diagnostics"] progress[data-pd-tone]::-webkit-progress-value{background:var(--pd-status-color)!important;border-radius:8px}
 .menu.menu[data-aie-dialog="pro-diagnostics"] progress[data-pd-tone]::-moz-progress-bar{background:var(--pd-status-color)!important;border-radius:8px}
 
+`;
+
+// Dedicated optional, session-local Moon view. The operational astronomic model
+// remains independent; both models are evaluated at the same instant/location.
+const moonViewSessions=new WeakMap();
+function moonViewSession(c){
+ if(!moonViewSessions.has(c))moonViewSessions.set(c,{key:null,result:null,at:null,rtt_ms:null,error:null,running:false,epoch:0});
+ return moonViewSessions.get(c);
+}
+const moonKey=req=>JSON.stringify([req.latitude,req.longitude,req.timezone??null]);
+function localMoon(req){
+ const l=celestial(Date.parse(req.timestamp_utc),req.latitude,req.longitude),round=x=>Math.round(x*100)/100;
+ return {phase:moonPhases[Math.round(l.phase*8)%8],illumination_percent:round(l.fraction*100),phase_angle_deg:round(l.phase*360)};
+}
+export function moonViewSnapshot(c,now=Date.now()){
+ const s=moonViewSession(c),diag=session(c);
+ let req;try{req={...moonRequest(hass(c)),timestamp_utc:new Date(now).toISOString()};}catch{return {status:'location_missing',local:null,remote:null,compared_at:null,error:null,running:s.running};}
+ if(s.key!==null&&s.key!==moonKey(req)){s.result=null;s.error=null;s.at=null;s.rtt_ms=null;s.epoch++;s.key=null;}
+ const same=s.key===moonKey(req),available=diag.availability.status==='ready'&&connected(hass(c))&&routerComponent(hass(c))!==false;
+ const remote=same&&available?s.result:null;
+ const stale=remote&&Date.parse(s.at)+900000<now;
+ const local=remote?{phase:remote.local_phase,illumination_percent:remote.local_illumination_percent,phase_angle_deg:remote.local_phase_angle_deg}:localMoon(req);
+ return {status:s.running?'loading':routerComponent(hass(c))===false||optionalAbsent(diag)?'optional':!available?'unavailable':same&&s.error?'error':stale?'stale':remote?'ready':'not_checked',local,remote,compared_at:remote?s.at:req.timestamp_utc,rtt_ms:same&&available?s.rtt_ms:null,error:same&&available?s.error:null,running:s.running};
+}
+export async function refreshMoonView(c){
+ const s=moonViewSession(c),diag=session(c);
+ if(s.running||diag.busy||refSession(c).running||warningSession(c).running)return false;
+ await updateOptionalRouter(c);
+ if(s.running||diag.busy||refSession(c).running||warningSession(c).running||diag.availability.status!=='ready'||c.isConnected===false)return false;
+ let req;try{req=moonRequest(hass(c));}catch{return false;}
+ const key=moonKey(req),epoch=s.epoch,start=performance.now();s.key=key;s.result=null;s.at=null;s.error=null;s.rtt_ms=null;s.running=true;notifyRouterView(c);
+ try{
+  const result=await call(hass(c),req);
+  if(s.epoch!==epoch||c.isConnected===false||!connected(hass(c))||diag.availability.status!=='ready'||moonKey(moonRequest(hass(c)))!==key)return false;
+  s.result=normalizeMoonComparison(result,req);s.at=req.timestamp_utc;s.rtt_ms=Math.round((performance.now()-start)*10)/10;return true;
+ }catch(e){if(s.epoch===epoch){s.error=safeCode(e?.code)||'moon_error';s.rtt_ms=Math.round((performance.now()-start)*10)/10;}return false;}
+ finally{s.running=false;notifyRouterView(c);}
+}
+const moonViewLabels={ready:'Vergleich verfügbar',loading:'Mondberechnung wird abgerufen …',optional:'WeatherRouter nicht aktiv · optional',unavailable:'WeatherRouter nicht verfügbar',location_missing:'HA-Bezugsstandort fehlt',not_checked:'Noch nicht abgefragt',error:'Mondberechnung nicht verfügbar',stale:'Letzter Vergleich · veraltet'};
+const moonNumber=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{maximumFractionDigits:d}):'—';
+function moonViewDate(t,zone){if(!t)return '—';try{return new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short',timeZone:zone||'UTC'}).format(new Date(t));}catch{return t;}}
+export function moonViewMarkup(w,asset,zone){
+ const line=(label,value)=>'<div class="mv-line"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
+ const val=(n,unit,d)=>Number.isFinite(n)?moonNumber(n,d)+' '+unit:'—';
+ const card=(title,x,sub)=>'<section class="mv-card"><h3>'+esc(title)+'</h3>'+(x?'<img class="mv-moon" src="'+esc(asset('moon-'+moonPhases.indexOf(x.phase)))+'" alt=""><strong class="mv-phase">'+esc(moonName(x.phase))+'</strong>'+line('Beleuchtung',val(x.illumination_percent,'%',2))+line('Phasenwinkel',val(x.phase_angle_deg,'°',2)):'<div class="mv-empty">—</div>')+'<small>'+esc(sub)+'</small></section>';
+ const r=w.remote;
+ return '<div class="mv-status" data-mv-state="'+esc(w.status)+'"><strong>'+esc(moonViewLabels[w.status])+'</strong>'+(w.error?'<small>'+esc(w.error)+'</small>':'')+'<small>HA-Bezugsstandort · '+esc(moonViewDate(w.compared_at,zone))+'</small></div><div class="mv-grid">'+card('Weather Station',w.local,'Lokale Berechnung · unabhängig')+card('WeatherRouter',r,'Moon Engine · optional')+'</div>'+(r?'<section class="mv-card"><h3>WeatherRouter · Monddaten</h3>'+line('Mondalter',val(r.moon_age_days,'Tage',2))+line('Entfernung',val(r.distance_km,'km',0))+line('Mondaufgang',moonViewDate(r.moonrise_utc,zone))+line('Monduntergang',moonViewDate(r.moonset_utc,zone))+line('Nächste Hauptphase',moonName(r.next_major_phase))+line('Zeitpunkt',moonViewDate(r.next_major_phase_utc,zone))+'</section><section class="mv-card"><h3>Modellvergleich</h3>'+line('Beleuchtung · Differenz',val(r.illumination_difference_pp,'Prozentpunkte',2))+line('Phasenwinkel · Differenz',val(r.phase_difference_deg,'°',2))+line('Antwortzeit',val(w.rtt_ms,'ms',1))+line('WR-Modell',r.model||'—')+'</section>':'')+'<small>Berechnete astronomische Werte, keine Messung. Verglichen wird am selben Zeitpunkt und HA-Standort; fehlende Ereignisse bleiben offen. Die bestehende Astronomie bleibt unverändert.</small>';
+}
+function moonViewUpdate(c,m){
+ if(!m?.open||m.dataset.aieDialog!=='moon-engine')return;
+ const w=moonViewSnapshot(c),out=m.querySelector('[data-moon-view]'),button=m.querySelector('[data-moon-refresh]');
+ if(!out||!button)return;
+ const html=moonViewMarkup(w,m._moonAsset,hass(c)?.config?.time_zone);
+ if(out._moonHtml!==html){out._moonHtml=html;out.innerHTML=html;}
+ button.disabled=w.running||w.status==='optional'||w.status==='location_missing'||session(c).busy||refSession(c).running||warningSession(c).running;
+ button.textContent=w.running?'Wird berechnet …':'Mondvergleich aktualisieren';
+}
+export function openMoonEngine(c,asset){
+ forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;
+ c._effectsPreview?.destroy?.();c._effectsPreview=null;
+ delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;c._diagnosticToken=(c._diagnosticToken||0)+1;c._aieToken=(c._aieToken||0)+1;
+ m.dataset.aieDialog='moon-engine';m._moonAsset=asset;m.hidden=false;m.setAttribute('aria-label','Moon Engine · Vergleich');
+ m.querySelector('.menubox').innerHTML='<div class="menutitle"><span>Moon Engine · Vergleich</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="'+asset('close-premium')+'" alt=""></button></div><button class="me-back" data-aie-tab="settings"><img src="'+asset('system-chevron-silver')+'" alt=""><span>Zurück</span></button><div class="mv-main"><button class="me-edit" data-moon-refresh>Mondvergleich aktualisieren</button><div data-moon-view aria-live="polite"></div></div>';
+ m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();m.focus({preventScroll:true});moonViewUpdate(c,m);
+ void refreshMoonView(c).finally(()=>moonViewUpdate(c,m));
+}
+export function moonEngineClick(c){return refreshMoonView(c).finally(()=>moonViewUpdate(c,c.shadowRoot?.querySelector('.menu')));}
+export const moonEngineCSS=`
+.menu[data-aie-dialog="moon-engine"] .mv-main,.mv-main [data-moon-view]{display:grid;gap:12px;min-width:0;color:#dbe5ed;font:400 13px/1.5 system-ui}
+.mv-status,.mv-card{display:grid;gap:7px;min-width:0;padding:12px;border:1px solid #aa9368;border-radius:10px;background:linear-gradient(180deg,#26394a,#101e2c);overflow-wrap:anywhere}
+.mv-status strong{color:#dfc58e}.mv-status[data-mv-state=ready] strong{color:#a7d8b8}.mv-status[data-mv-state=error] strong,.mv-status[data-mv-state=stale] strong{color:#efc16b}
+.mv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mv-grid .mv-card{text-align:center;align-content:start}
+.mv-card h3{margin:0;color:#e3c88e;font:600 13px/1.4 system-ui}.mv-moon{width:min(100%,108px);height:auto;aspect-ratio:1;object-fit:contain;justify-self:center}.mv-phase{font-size:14px}.mv-empty{display:grid;place-items:center;min-height:84px;font-size:30px;color:#8296ab}
+.mv-line{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid #7d96ad30;padding:3px 0;flex-wrap:wrap;text-align:left}.mv-line b{color:#e4edf5;font-weight:600}.mv-line span,.mv-main small{color:#bacbda;font-size:12px;line-height:1.4}
 `;

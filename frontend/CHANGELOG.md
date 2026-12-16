@@ -1,3 +1,10 @@
+# V3.8.14 DEV · Moon Engine · Vergleich
+
+- Eigene Mondansicht mit vorhandenen Premium-Mondgrafiken und lokalem/optionalem WR-Modell am selben Zeitpunkt.
+- Mondalter, Entfernung, Auf-/Untergang, nächste Phase, Modelldifferenz und Antwortzeit.
+- Lokale Astronomie bleibt unabhängig; kein automatischer Polling-Timer und kein persistenter Datenspeicher.
+- 69 gezielte Node-Tests.
+
 # V3.8.13 DEV · Amtliche Wetterwarnungen
 
 - Optionale DWD-CAP-Warnansicht und kompakte Statuszeile im Premium-Stil.
