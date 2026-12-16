@@ -1,3 +1,9 @@
+# V3.8.9 DEV · Einheitliche Diagnose-Statusfarben
+
+- Grün bereit/erfolgreich, Amber eingeschränkt, Rot Fehler, Blau gemessen/laufend, Grau ungeprüft/deaktiviert. Einheitliche Statuspunkte, Text- und Fortschrittsfarben, separat farbige Ergebniszahlen. Goldrahmen bleiben.
+- Explizite, diagnosebezogene Textfarbe inkl. WebKit-Textfüllung gegen mobile Premium-Menü-Stile. Keine zusätzlichen Abfragen oder Änderungen der Diagnoseverträge.
+- Gezielter Test der Statuszuordnung und Darstellung; reale Geräteabnahme bleibt offen.
+
 # V3.8.8 DEV · Gruppierte Gesamtdiagnose
 
 - Neun Prüfabschnitte einzeln aufklappbar, Status und Ergebniszahlen in der Kopfzeile, separates Info-i. Alle Abschnitte und Untergruppen starten geschlossen.

@@ -18,7 +18,7 @@ test('all nine sections, five capability groups, 25 capabilities and six DWD pro
 function fixture(){
  const status={schema:'weather_router.dwd_category_health.v1',source:'weather_router',groups:[{products:[{id:'official_warnings',status:'ready',reason:'none',selected:true,supported:true},{id:'station_observations',status:'temporarily_unavailable',reason:'http_error',selected:true,supported:true}]}]};
  let calls=[];
- const c={frontendVersion:'3.8.8 DEV',_rawHass:{connection:{connected:true},config:{latitude:53,longitude:10},states:{},callWS:async q=>{
+ const c={frontendVersion:'3.8.9 DEV',_rawHass:{connection:{connected:true},config:{latitude:53,longitude:10},states:{},callWS:async q=>{
   calls.push(q);
   if(q.type.endsWith('/discovery'))return {schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:true,enabled:true,integration_version:'1.0.5.5',status:'ready'}};
   if(q.type.endsWith('/capabilities'))return {schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:['weather.warning.official','weather.observation.temperature'].map(id=>({id,enabled:true,available:true,resource_types:['value'],spatial_contexts:['point'],time_modes:['latest']}))};
@@ -33,9 +33,9 @@ test('overall status is rendered into stable nodes, quick nonselected checks exp
  const m={dataset:{aieDialog:'pro-diagnostics'},querySelectorAll:()=>[],querySelector(sel){if(!nodes.has(sel))nodes.set(sel,{dataset:{},innerHTML:'',textContent:''});return nodes.get(sel);}};
  await probe(c,'overall');const n=calls.length;overallUpdate(c,m);
  const state=key=>nodes.get('[data-pd-service-state="'+key+'"]');
- assert.equal(state('overall-group-observations').textContent,'1/1 bereit');
- assert.equal(state('overall-cap-observations-1').textContent,'Nicht Teil der Kurzprüfung');
- assert.equal(state('overall-dwd-station_observations').dataset.state,'temporarily_unavailable');
+ assert.equal(state('overall-group-observations').textContent,'1/1 bereit');assert.equal(state('overall-group-observations').dataset.pdTone,'good');
+ assert.equal(state('overall-cap-observations-1').textContent,'Nicht Teil der Kurzprüfung');assert.equal(state('overall-cap-observations-1').dataset.pdTone,'neutral');
+ assert.equal(state('overall-dwd-station_observations').dataset.state,'temporarily_unavailable');assert.equal(state('overall-dwd-station_observations').dataset.pdTone,'warning');
  assert.match(nodes.get('[data-pd-overall-detail="overall-dwd-station_observations"]').innerHTML,/http_error/);
  assert.equal(nodes.has('[data-pd-overall-steps]'),false);
  assert.equal(calls.length,n);
