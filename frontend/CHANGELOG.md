@@ -1,3 +1,10 @@
+# V3.8.1 DEV · Premium-Diagnosemenü
+
+- Diagnose-Übersicht an die vorhandene goldgerahmte, dunkelblaue Wettereffekt-Optik angepasst. Eine gemeinsame Zeile je Bereich; Titel und Original-Info-i besitzen getrennte, mindestens 44 px hohe Touchbereiche. Keine absolut positionierten Info-Kacheln.
+- Titel normal geschrieben, AIE-Kurzbezeichnung; Chevron, Originalgrafiken, vorhandener Dialograhmen und Navigation. Info-Erklärung öffnet platzsparend im Lesefluss; alle Diagnose-/Info-Bereiche bleiben anfangs geschlossen.
+- WeatherRouter-Consumer, Sitzungsdaten und JSON-Umfang unverändert. Versions-/Cache-Marker 3.8.1.
+- QA: 15 Node-Tests bestanden (12 bestehende + 3 neue Struktur-/Interaktionstests); tatsächliche Browserabnahme noch offen. Browser-Gate für 320/360/390/768/1440 px und Querformat hinzugefügt.
+
 # V3.8.0 DEV · WeatherStation Pro · Diagnose
 
 - Neuer separater Diagnose-Menüpunkt mit standardmäßig geschlossenen Bereichen und Info-Schaltflächen.
