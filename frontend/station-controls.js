@@ -1,11 +1,10 @@
 /* V2.2.3 shared header, persistent side controls and narrow reading protection.
    Original renderer modules remain independent and unchanged. */
-const chevronURL=new URL('./assets/system-chevron-silver.webp',import.meta.url).href;
 const escapeHTML=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function controlMarkup(card,asset,diagnosticMarkup){
  return `<div class="system-controls" data-system-controls>
- <div class="system-compact"><div class="system-mini" data-system-mini></div><button class="system-chevron" data-system-toggle aria-controls="wsp-system-drawer" aria-expanded="false" aria-label="Steuerung und System ausfahren"><img src="${chevronURL}" alt="" draggable="false"></button><div class="system-gear-slot" data-system-gear></div></div>
+ <div class="system-compact"><div class="system-mini" data-system-mini></div><button class="system-chevron" data-system-toggle aria-controls="wsp-system-drawer" aria-expanded="false" aria-label="Steuerung und System ausfahren"><img src="${asset('system-chevron-silver')}" alt="" draggable="false"></button><div class="system-gear-slot" data-system-gear></div></div>
  <section id="wsp-system-drawer" class="system-drawer" aria-label="Steuerung und System" inert><div class="effect-controls wsp-glass">
  <button class="view-toggle" data-view-menu aria-label="Ansicht auswählen" aria-haspopup="dialog"><ha-icon icon="mdi:view-dashboard-outline"></ha-icon><span class="platinum-label" data-view-label>Master</span></button>
  <button data-effects aria-pressed="false" aria-label="Wettereffekte umschalten"><span class="platinum-label">Effekte</span></button><button data-wipe aria-pressed="false" aria-label="Scheibe wischen"><span class="platinum-label">Wischen</span></button><button data-clear-glass aria-label="Scheibe vollständig freiwischen"><span class="platinum-label">Klar</span></button>

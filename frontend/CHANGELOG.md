@@ -1,3 +1,10 @@
+# V3.8.16 DEV · Grafikqualität
+
+- Grafikqualität Normal / High / Extra High direkt nach Wetter-Icon-Größe, bestehender Premium-Stil.
+- High als Standard; pro Browser/Karte gespeichert, unabhängig von Icon-Größe, AIE und Wettereffekten.
+- Verlustfreie Qualitätsstufen für 16 Mond-/Blutmondbilder, Markenlogo und beide gravierten Chevron-Richtungen. Originalmaster unverändert; Chevron-Laufzeitdatei nur mit Alpha-Freistellung.
+- Assets ohne nachgewiesenen Master bleiben unverändert.
+
 # V3.8.15 DEV · DWD-Ansichten · Mondquellen · Hi-Res
 
 - Acht unveränderte lokale Ansichtsvarianten hinsichtlich deren Aufbau, zusätzlich acht getrennte DWD-Kopien und Straßenwetter-Dialog.
