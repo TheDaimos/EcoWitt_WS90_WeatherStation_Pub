@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.8.11",
+  "frontend_version": "3.8.12",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,7 +18,7 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "c8f5655bee64dc703c815cef6e0e8ff6af21231c8eb75e8843f57f0c3ed4bb03",
+      "sha256": "6ee4ff74f02ed6dbdd72e4e329597cf675fada41ae2b86c6fe0dd5a586ada649",
       "bytes": 83344
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
@@ -974,8 +974,8 @@
       "bytes": 11062
     },
     "pro-diagnostics.js": {
-      "sha256": "a88607d8aa2944a578d7b38329cb2785aa515d57df050cad14478ee1b64bcaf5",
-      "bytes": 110688
+      "sha256": "d35e944fe0f8d87f085353ddbd3c817c9186575fa2ea49bf75b0c4bb8cb27e6a",
+      "bytes": 118404
     },
     "rain-setup.js": {
       "sha256": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af",
@@ -1034,8 +1034,8 @@
       "bytes": 75968
     },
     "weather-station-premium.js": {
-      "sha256": "8bac8a85e715c8786650da4a430a4d7d475ce868fdb2fa67372d09fce86a0591",
-      "bytes": 179569
+      "sha256": "0a0636cc5a3e9224e6df5ec19a007baea3f718a83f91f8ed84998b67cb65ddf9",
+      "bytes": 179983
     },
     "weather-words.js": {
       "sha256": "a55599c8eefa0cecde3eac622295acafc5d43dea278ca119db5fb5cc38e28c71",

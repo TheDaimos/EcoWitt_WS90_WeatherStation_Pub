@@ -1,3 +1,10 @@
+# V3.8.12 DEV · DWD in den Instrumenten
+
+- Dezente Referenzwerte aus DWD-CDC in vorhandenen Wetterinstrumenten und deren Details; lokale Messwerte bleiben unverändert.
+- Automatischer Abruf der tatsächlich angebotenen und zur Karte passenden Fähigkeiten in höchstens einem Lauf pro 15 Minuten, ohne Timer. Gemeinsame Sitzung mit dem manuellen Referenzdialog.
+- Anzeige abschaltbar im DWD-Referenzdialog, kein eigener Wetterdatenspeicher. Kompakte One-Pager-Ansicht bleibt frei.
+- 60 gezielte Node-Tests. Browserprüfung blockiert (Chromium-Binärdatei fehlt).
+
 # V3.8.11 DEV · WeatherRouter optional
 
 - Nicht blockierende automatische Erkennung und dynamische Fähigkeiten.
