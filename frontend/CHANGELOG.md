@@ -1,3 +1,10 @@
+# V3.8.8 DEV · Gruppierte Gesamtdiagnose
+
+- Neun Prüfabschnitte einzeln aufklappbar, Status und Ergebniszahlen in der Kopfzeile, separates Info-i. Alle Abschnitte und Untergruppen starten geschlossen.
+- Fachabfragen: fünf fachliche Untergruppen mit 25 einzelnen Schnittstellen; Mondvergleich als eigener Abschnitt. DWD: sechs aufklappbare Produkte. Kurzprüfung kennzeichnet nicht gewählte Schnittstellen.
+- Ergebnisdaten gehören zum jeweiligen Gesamtlauf. Spätere Einzelprüfungen überschreiben die abgeschlossene Gesamtprüfung nicht. JSON ergänzt deren bereinigte Fachprüfungen und Produktstatus.
+- Keine zusätzlichen Requests, Fortschritt unverändert. Gezielte Tests; echte Geräteabnahme bleibt offen.
+
 # V3.8.7 DEV · Tatsächlicher Prozessfortschritt
 
 - Zentraler Prüfstart bleibt direkt am Anfang des Diagnose-Hauptmenüs. Dienststatus lesen ist ausdrücklich kein Live-Datenabruf.
