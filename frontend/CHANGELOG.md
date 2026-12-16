@@ -1,3 +1,9 @@
+# V3.8.4 DEV · Versionsidentität in der Diagnose
+
+- Tatsächlich geladene WeatherStation-Frontendversion und Kanal immer im Diagnosekopf sichtbar, zusätzlich in System & Verfügbarkeit.
+- JSON-Export unterscheidet geladene Kartenklasse und Diagnosemodul, meldet Versionsabweichungen und kennzeichnet fehlende Version als unbekannt statt zu raten. Report-Dateiname nutzt die geladene Version. WeatherRouter- und HA-Version bleiben wie bisher verfügbar.
+- Keine zusätzlichen Requests, keine Änderung der Datenabfragen.
+
 # V3.8.3 DEV · WeatherStation-Prüfprofil und Moon Engine
 
 - Manuelles Prüfprofil mit 26 gezielten Schnittstellenprüfungen in sechs Bereichen: amtliche Warnungen, Messstationen, Wetterpunktdaten, Niederschlag/Gewitter, ergänzendes Straßenwetter und Mond. Alle oder einzelne Bereiche, Ergebnisse standardmäßig eingeklappt. Vollständige bestehende Experten-Testview bleibt verfügbar.
