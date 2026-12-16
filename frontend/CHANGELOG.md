@@ -1,3 +1,11 @@
+# V3.8.0 DEV · WeatherStation Pro · Diagnose
+
+- Neuer separater Diagnose-Menüpunkt mit standardmäßig geschlossenen Bereichen und Info-Schaltflächen.
+- Manuelle, lesende WeatherRouter Consumer V1 Discovery, Capability-Katalog und Testview mit realem Resolve-Aufruf.
+- Laufzeit, JSON-Antwortgröße, Datenalter, Quellenauswahl, Routing, Fehler und Sitzungsstatistik getrennt.
+- Bereinigter lokaler JSON-Download/Kopie; keine automatische Abfrage oder Wetterdatenpersistenz.
+- DEV-Kandidat: gezielte Node-Tests bestanden. Vollständiges QA-Gate, Browser-/HA-Abnahme und ZIP noch ausstehend; siehe `docs/V3.8.0-DIAGNOSE.md`.
+
 # V3.7.13 DEV · WebKit-Layout und abgeschlossene Karussellbewegungen
 
 Weather Station Premium by Christian Köhler.

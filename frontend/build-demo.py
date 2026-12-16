@@ -6,6 +6,7 @@ mods={**{k:v for k,v in mods.items() if k!='sensor-visibility.js'},'sensor-visib
 mods['menu-elegance.js']='menuEleganceCSS,menuHome,menuBack,sensorOverview'
 # Adapter must be defined before aie.js consumes it.
 mods={k:v for k,v in [*[(k,v) for k,v in mods.items() if k not in {'aie.js','menu-elegance.js'}],('menu-elegance.js',mods['menu-elegance.js']),('aie.js',mods['aie.js'])]}
+mods['pro-diagnostics.js']='openProDiagnostics,proDiagnosticClick,proDiagnosticCSS,proDiagnosticProbe,proDiagnosticSelect,proDiagnosticReport'
 mods['premium-dropdown.js']='mountPremiumDropdowns'
 mods['tests/native-demo.js']='installNativeDemo'
 # V3.7.2/V3.7.4: language system (aie.js reads EXTRA_STATES at evaluation) and the fireworks calendar check of the card
