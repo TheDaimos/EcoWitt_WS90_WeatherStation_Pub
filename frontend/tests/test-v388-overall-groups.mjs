@@ -18,7 +18,7 @@ test('all nine sections, five capability groups, 25 capabilities and six DWD pro
 function fixture(){
  const status={schema:'weather_router.dwd_category_health.v1',source:'weather_router',groups:[{products:[{id:'official_warnings',status:'ready',reason:'none',selected:true,supported:true},{id:'station_observations',status:'temporarily_unavailable',reason:'http_error',selected:true,supported:true}]}]};
  let calls=[];
- const c={frontendVersion:'3.8.12 DEV',_rawHass:{connection:{connected:true},config:{latitude:53,longitude:10},states:{},callWS:async q=>{
+ const c={frontendVersion:'3.8.13 DEV',_rawHass:{connection:{connected:true},config:{latitude:53,longitude:10},states:{},callWS:async q=>{
   calls.push(q);
   if(q.type.endsWith('/discovery'))return {schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:true,enabled:true,integration_version:'1.0.5.5',status:'ready'}};
   if(q.type.endsWith('/capabilities'))return {schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:['weather.warning.official','weather.observation.temperature'].map(id=>({id,enabled:true,available:true,resource_types:['value'],spatial_contexts:['point'],time_modes:['latest']}))};

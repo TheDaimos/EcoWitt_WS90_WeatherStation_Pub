@@ -1,3 +1,11 @@
+# V3.8.13 DEV · Amtliche Wetterwarnungen
+
+- Optionale DWD-CAP-Warnansicht und kompakte Statuszeile im Premium-Stil.
+- Consumer V1: DWD-Herkunft und räumliche Punkt-Evidenz erforderlich; fehlende oder eingeschränkte Antworten niemals als Entwarnung.
+- Gültigkeit, Warnschwere, Warngebiet und Originalhinweise in standardmäßig eingeklappten Meldungen; veraltete Abrufe klar markiert.
+- Maximal ein automatischer Abgleich alle fünf Minuten bei HA-Updates, kein Timer, kein persistenter Wetterdatenspeicher.
+- 65 gezielte Node-Tests, keine Gesamtregression.
+
 # V3.8.12 DEV · DWD in den Instrumenten
 
 - Dezente Referenzwerte aus DWD-CDC in vorhandenen Wetterinstrumenten und deren Details; lokale Messwerte bleiben unverändert.

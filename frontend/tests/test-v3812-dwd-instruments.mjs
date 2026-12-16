@@ -4,7 +4,7 @@ import {updateOptionalRouter as discover,updateDwdInstrumentReferences as update
 const at=Date.now()-50*60000,stamp=new Date(at).toISOString();
 function fixture({installed=true,roles={temperature:'sensor.temp',wind_speed:'sensor.wind',humidity:'sensor.rh',pressure:'sensor.pressure',rain:'sensor.rain',illuminance:'sensor.lux'},advertised=fields.map(x=>x.id),provider='dwd',stale=false}={}){
  const calls=[],state={provider,stale};
- const c={isConnected:true,frontendVersion:'3.8.12 DEV',_config:{entities:roles,wind_unit:'km/h'},_rawHass:{connection:{connected:true},config:{components:installed?['weather_router']:[],latitude:53,longitude:10},callWS:async q=>{
+ const c={isConnected:true,frontendVersion:'3.8.13 DEV',_config:{entities:roles,wind_unit:'km/h'},_rawHass:{connection:{connected:true},config:{components:installed?['weather_router']:[],latitude:53,longitude:10},callWS:async q=>{
   calls.push(q);
   if(q.type.endsWith('/discovery'))return {schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:true,enabled:true}};
   if(q.type.endsWith('/capabilities'))return {schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:advertised.map(id=>({id,enabled:true,available:true,resource_types:['value'],spatial_contexts:['point'],time_modes:['latest']}))};

@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.12',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.13',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -168,7 +168,7 @@ const routerComponent=h=>Array.isArray(h?.config?.components)?h.config.component
 const optionalStatusLabels={not_checked:'Noch nicht erkannt',not_installed:'Nicht installiert · optional',not_detected:'Nicht erkannt · optional',ready:'Bereit',disabled:'Deaktiviert · optional',unavailable:'Vorübergehend nicht verfügbar',incompatible:'Consumer-Vertrag nicht kompatibel',ha_disconnected:'HA nicht verbunden'};
 function routerAvailability(c,status,reason=null){
  const s=session(c);s.availability={status,reason,checked_at:new Date().toISOString()};
- if(status!=='ready'){s.catalog=[];s.selection='';s.router=status==='disabled'?s.router:null;s.dwdStatus=null;s.dwdAttempt=null;s.preview=[];s.lastManual=null;for(const row of refSession(c).rows)if(row.value!==undefined)row.status='stale';}
+ if(status!=='ready'){s.catalog=[];s.selection='';s.router=status==='disabled'?s.router:null;s.dwdStatus=null;s.dwdAttempt=null;s.preview=[];s.lastManual=null;for(const row of refSession(c).rows)if(row.value!==undefined)row.status='stale';const w=warningSession(c);if(w.result)w.invalidated=true;}
  return s.availability;
 }
 function discoveryFailure(c,code){
@@ -194,9 +194,9 @@ function acceptCatalog(c,result){
  for(const row of refSession(c).rows)if(row.value!==undefined&&!allowed.some(x=>x.id===row.id))row.status='stale';
 }
 function notifyRouterView(c){
- paintDwdInstruments(c);
+ paintDwdInstruments(c);paintDwdWarnings(c);
  const m=c.shadowRoot?.querySelector('.menu');if(!m?.open)return;
- if(m.dataset.aieDialog==='pro-diagnostics')dynamic(c,m);else if(m.dataset.aieDialog==='dwd-reference')referenceUpdate(c,m);
+ if(m.dataset.aieDialog==='pro-diagnostics')dynamic(c,m);else if(m.dataset.aieDialog==='dwd-reference')referenceUpdate(c,m);else if(m.dataset.aieDialog==='dwd-warnings')warningViewUpdate(c,m);
 }
 // No interval, external request or startup await. HA updates drive a throttled
 // discovery, and explicit component/connection changes bypass the cooldown.
@@ -209,7 +209,7 @@ export function updateOptionalRouter(c,{now=Date.now()}={}){
   return Promise.resolve(s.availability);
  }
  if(s.autoTask)return s.autoTask;
- if(s.busy||refSession(c).running||s.autoAt&&now-s.autoAt<(s.availability.status==='ready'||optionalAbsent(s)?300000:120000))return Promise.resolve(s.availability);
+ if(s.busy||refSession(c).running||warningSession(c).running||s.autoAt&&now-s.autoAt<(s.availability.status==='ready'||optionalAbsent(s)?300000:120000))return Promise.resolve(s.availability);
  s.autoAt=now;const epoch=s.autoEpoch;
  const current=()=>epoch===s.autoEpoch&&connected(hass(c))&&routerComponent(hass(c))!==false;
  const task=Promise.resolve().then(async()=>{
@@ -376,7 +376,7 @@ async function runOverall(c,mode,onUpdate,shouldContinue){
  }
 }
 export async function proDiagnosticProbe(c,action,{onUpdate=()=>{},shouldContinue=()=>true}={}){
- const s=session(c);if(s.busy||refSession(c).running||!processPlan(action))return false;s.busy=true;s.notice='Abfrage läuft …';beginProcess(s,action);let result=false,reason=null;
+ const s=session(c);if(s.busy||refSession(c).running||warningSession(c).running||!processPlan(action))return false;s.busy=true;s.notice='Abfrage läuft …';beginProcess(s,action);let result=false,reason=null;
  const proceed=()=>!s.cancelProcess&&shouldContinue();
  try{
   onUpdate();
@@ -409,7 +409,7 @@ export async function proDiagnosticProbe(c,action,{onUpdate=()=>{},shouldContinu
 export function proDiagnosticSelect(c,value){const s=session(c);if(!s.busy&&s.catalog.some(x=>x.id===value&&eligible(x)))s.selection=value;}
 const connected=h=>typeof h?.callWS==='function'&&h.connected!==false&&h.connection?.connected!==false;
 function localSummary(c){const h=hass(c),roles=Object.values(c._config?.entities||{}).filter(x=>typeof x==='string'&&x);const found=roles.filter(x=>h?.states?.[x]);return {ha_connected:connected(h),ha_version:version(h?.config?.version),configured_roles:roles.length,present_roles:found.length,unavailable_roles:found.filter(x=>['unknown','unavailable'].includes(h.states[x].state)).length};}
-export function proDiagnosticReport(c){const s=session(c);return {schema:'weather_station.pro.diagnostics.v1',generated_at:new Date().toISOString(),weather_station:diagnosticIdentity(c),system:localSummary(c),diagnostic_process:s.process?JSON.parse(JSON.stringify(s.process)):null,overall_diagnosis:s.overall?JSON.parse(JSON.stringify(s.overall)):null,weather_router:{optional:true,availability:{...s.availability},instrument_references:{enabled:dwdInstrumentsEnabled(c),measurements:dwdReferenceSnapshot(c).rows.map(r=>({id:r.id,status:r.status,data_time:r.data_time??null,unit:r.unit??null,freshness:r.freshness??null}))},contract_version:1,router:s.router,capabilities:s.catalog.map(({id,enabled,available,types,contexts,latest})=>({id,enabled,available,types,contexts,latest})),selected_capability:s.selection||null,service_overview:sourceOverview(s),weather_station_profile:s.profile?JSON.parse(JSON.stringify(s.profile)):null,last_success_at:s.lastGood,statistics:statistics(s.events),events:s.events.map(x=>({...x}))},privacy:{scope:'session_only',includes_raw_payload:false,includes_coordinates:false}};}
+export function proDiagnosticReport(c){const s=session(c);return {schema:'weather_station.pro.diagnostics.v1',generated_at:new Date().toISOString(),weather_station:diagnosticIdentity(c),system:localSummary(c),diagnostic_process:s.process?JSON.parse(JSON.stringify(s.process)):null,overall_diagnosis:s.overall?JSON.parse(JSON.stringify(s.overall)):null,weather_router:{optional:true,availability:{...s.availability},official_warnings:warningDiagnostic(c),instrument_references:{enabled:dwdInstrumentsEnabled(c),measurements:dwdReferenceSnapshot(c).rows.map(r=>({id:r.id,status:r.status,data_time:r.data_time??null,unit:r.unit??null,freshness:r.freshness??null}))},contract_version:1,router:s.router,capabilities:s.catalog.map(({id,enabled,available,types,contexts,latest})=>({id,enabled,available,types,contexts,latest})),selected_capability:s.selection||null,service_overview:sourceOverview(s),weather_station_profile:s.profile?JSON.parse(JSON.stringify(s.profile)):null,last_success_at:s.lastGood,statistics:statistics(s.events),events:s.events.map(x=>({...x}))},privacy:{scope:'session_only',includes_raw_payload:false,includes_coordinates:false}};}
 // One presentation-only vocabulary for every diagnostic level.
 export function diagnosticStatusTone(status){
  if(['ready','ok','no_active_warning','completed'].includes(status))return 'good';
@@ -718,7 +718,7 @@ export function normalizeDwdReference(result,field){
   fetched_at:date(result.freshness?.fetched_at),freshness:flag(result.freshness?.stale)};
 }
 export async function refreshDwdReference(c,{onUpdate=()=>{},shouldContinue=()=>true,fields=dwdReferenceFields,background=false}={}){
- const s=refSession(c),loc=refLocation(c);if(s.running||session(c).busy)return false;
+ const s=refSession(c),loc=refLocation(c);if(s.running||session(c).busy||warningSession(c).running)return false;
  const same=sameLocation(s.location,loc),old=same?new Map(s.rows.map(r=>[r.id,r])):new Map();
  if(!background||!same)s.rows=[];
  const entries=fields.map(f=>({...old.get(f.id),id:f.id,status:old.get(f.id)?.value!==undefined?'stale':'not_run'}));
@@ -846,7 +846,7 @@ export function paintDwdInstruments(c){
 // unsupported capabilities. A manually retrieved fresh session avoids duplicates.
 export async function updateDwdInstrumentReferences(c,{now=Date.now()}={}){
  const s=refSession(c),diag=session(c),loc=refLocation(c);
- if(c.isConnected===false||globalThis.document?.visibilityState==='hidden'||!dwdInstrumentsEnabled(c)||!loc||diag.availability.status!=='ready'||diag.busy||diag.autoTask||s.running)return false;
+ if(c.isConnected===false||globalThis.document?.visibilityState==='hidden'||!dwdInstrumentsEnabled(c)||!loc||diag.availability.status!=='ready'||diag.busy||diag.autoTask||s.running||warningSession(c).running)return false;
  const fields=instrumentFields(c).filter(f=>diag.catalog.some(x=>x.id===f.id&&eligible(x)&&x.types.includes('value')&&x.contexts.includes('point')));
  if(!fields.length)return false;
  const key=JSON.stringify([loc.latitude,loc.longitude,fields.map(f=>f.id)]);
@@ -868,6 +868,145 @@ export const dwdInstrumentCSS=`
 .dwd-instrument-line[data-dwd-reference-state=stale] strong,.dwd-instrument-line[data-dwd-reference-state=stale] small,.dwd-instrument-line[data-dwd-reference-state=partial] small,.dwd-instrument-line[data-dwd-reference-state=unconfirmed] small{color:#e2bb79}
 .overview[data-preset=one_pager] .dwd-instrument-reference{display:none!important}
 `;
+
+/* DWD CAP warning view. Distinguish provider evidence, time and spatial
+   matching from a blanket all-clear. No persistent data or parallel poll. */
+const warningCapability='weather.warning.official',warningSessions=new WeakMap(),warningTTL=300000;
+const warningSeverity={unknown:'Nicht angegeben',minor:'Gering',moderate:'Mittel',severe:'Schwer',extreme:'Extrem'};
+const warningRank={unknown:0,minor:1,moderate:2,severe:3,extreme:4};
+function warningSession(c){
+ if(!warningSessions.has(c))warningSessions.set(c,{location:null,running:false,result:null,attemptAt:null,receivedAt:null,error:null,invalidated:false});
+ return warningSessions.get(c);
+}
+const warningCatalog=c=>session(c).catalog.find(x=>x.id===warningCapability&&eligible(x)&&x.types.includes('hazard_feed')&&x.contexts.includes('point'));
+const warningText=(x,max=12000)=>typeof x==='string'?x.trim().slice(0,max):'';
+const warningTime=x=>date(x);
+export function normalizeDwdWarnings(raw){
+ if(raw?.schema!==schema('resolve')||raw.contract_version!==1||raw.capability!==warningCapability)throw {code:'contract_mismatch'};
+ if(raw.status!=='ready')throw {code:safeCode(raw.unavailable?.code)||'not_available'};
+ const payload=raw.resource?.payload,prov=raw.provenance;
+ if(raw.resource?.type!=='hazard_feed'||!Array.isArray(payload?.events))throw {code:'contract_mismatch'};
+ const single=prov?.provider_id==='dwd'&&prov?.source_class==='warning';
+ const aggregate=Array.isArray(prov?.sources)&&prov.sources.some(x=>x.provider_id==='dwd'&&x.source_class==='warning');
+ const dwdSource=Array.isArray(payload.source_diagnostics)?payload.source_diagnostics.find(x=>x.provider_id==='dwd'&&x.capability_id==='official_weather_warnings'):null;
+ if(!single&&!aggregate)throw {code:'dwd_source_not_confirmed'};
+ const spatial=single?payload.spatial_filter:dwdSource?.spatial_filter;
+ // Official point matching is performed by WR; never infer from a global feed.
+ if(spatial?.mode!=='point'||spatial.event_relevance_evidence!=='runtime_event_geometry'||
+    !Number.isInteger(spatial.matched_event_count)||spatial.matched_event_count<0)throw {code:'point_evidence_missing'};
+ let incomplete=Number.isInteger(spatial.excluded_missing_geometry)?spatial.excluded_missing_geometry!==0:true;
+ const items=[],seen=new Set();let dwdCount=0;
+ for(const ev of payload.events){
+  const source=ev?.provenance;
+  if(aggregate&&source?.provider_id!=='dwd')continue;
+  if(single&&source?.provider_id&&source.provider_id!=='dwd'){incomplete=true;continue;}
+  dwdCount++;
+  const id=warningText(ev?.id,512),headline=warningText(ev?.headline,500);
+  if(!id||!headline||!warningText(ev?.hazard_type,120)||ev.source_semantics!=='warning_authority'){incomplete=true;continue;}
+  // Actual CAP cancellation/test entries cannot become active weather warnings.
+  const status=warningText(ev.status,30).toLowerCase(),messageType=warningText(ev.message_type,30).toLowerCase();
+  if(status!=='actual'||!['alert','update'].includes(messageType)){incomplete=true;continue;}
+  if(seen.has(id)){incomplete=true;continue;}seen.add(id);
+  const from=warningTime(ev.onset)||warningTime(ev.effective),until=warningTime(ev.expires)||warningTime(ev.ends);
+  if((ev.onset||ev.effective)&&!from||(ev.expires||ev.ends)&&!until||from&&until&&Date.parse(from)>Date.parse(until))incomplete=true;
+  const severity=warningText(ev.severity,30).toLowerCase();
+  items.push({id,headline,event:warningText(ev.event,250),severity:Object.hasOwn(warningSeverity,severity)?severity:'unknown',
+   area:warningText(ev.area_desc,2000),description:warningText(ev.description),instruction:warningText(ev.instruction),
+   from,until,sent:warningTime(ev.sent)});
+ }
+ if(dwdCount!==spatial.matched_event_count||items.length!==dwdCount||payload.time_normalization_error||raw.routing?.degraded===true)incomplete=true;
+ const noMatches=spatial.matched_event_count===0&&spatial.zero_matches_mean==='no_active_matching_warning_not_outside_coverage';
+ if(!items.length&&!noMatches)incomplete=true;
+ return {items,incomplete,no_matches:noMatches,source_stale:raw.freshness?.stale===true,fetched_at:warningTime(raw.freshness?.fetched_at)};
+}
+export function dwdWarningSnapshot(c,now=Date.now()){
+ const s=warningSession(c),diag=session(c),loc=refLocation(c),same=sameLocation(s.location,loc),r=same&&!optionalAbsent(diag)?s.result:null;
+ const age=r&&s.receivedAt!==null?Math.max(0,now-s.receivedAt):null;
+ const stale=!!r&&(s.invalidated||diag.availability.status!=='ready'||age>warningTTL||r.source_stale||!!s.error);
+ const items=(r?.items||[]).map(x=>({...x,period:x.until&&Date.parse(x.until)<=now?'expired':x.from&&Date.parse(x.from)>now?'upcoming':x.from&&x.until?'active':'unknown'}))
+   .sort((a,b)=>(a.period==='expired')-(b.period==='expired')||warningRank[b.severity]-warningRank[a.severity]||a.headline.localeCompare(b.headline,'de'));
+ const relevant=items.filter(x=>x.period!=='expired'),count=relevant.length;
+ const status=optionalAbsent(diag)?'optional':!loc?'location_missing':stale?'stale':diag.availability.status!=='ready'?'unavailable':!warningCatalog(c)?'unsupported':s.running&&!r?'loading':s.error?'unavailable':!r?'not_checked':r.incomplete?'partial':count?'warnings':r.no_matches?'no_matching_warnings':'partial';
+ return {status,running:s.running,count,items,checked_at:r&&s.receivedAt!==null?new Date(s.receivedAt).toISOString():null,error:same?s.error:null,partial:!!r?.incomplete,retry_after_seconds:s.attemptAt===null?0:Math.ceil(Math.max(0,30000-(now-s.attemptAt))/1000)};
+}
+function warningDiagnostic(c){
+ const w=dwdWarningSnapshot(c);return {status:w.status,count:w.count,checked_at:w.checked_at,error:w.error,partial:w.partial};
+}
+export async function updateDwdWarnings(c,{force=false,now=Date.now()}={}){
+ const s=warningSession(c),diag=session(c),loc=refLocation(c),cap=warningCatalog(c);
+ if(c.isConnected===false||!loc||!cap||diag.availability.status!=='ready'||diag.busy||diag.autoTask||refSession(c).running||s.running||(!force&&globalThis.document?.visibilityState==='hidden'))return false;
+ if(!sameLocation(s.location,loc)){s.location=loc;s.result=null;s.error=null;s.attemptAt=null;s.receivedAt=null;s.invalidated=false;}
+ if(s.attemptAt!==null&&now-s.attemptAt<(force?30000:warningTTL))return false;
+ s.running=true;s.attemptAt=now;s.error=null;notifyRouterView(c);
+ try{
+  const result=await call(hass(c),{...resolveRequest(cap,loc),requirements:{resource_types:['hazard_feed'],source_classes:['warning']}});
+  if(c.isConnected===false||!connected(hass(c))||!sameLocation(loc,refLocation(c))||diag.availability.status!=='ready'){s.invalidated=true;return false;}
+  s.result=normalizeDwdWarnings(result);s.receivedAt=Date.now();s.invalidated=false;return true;
+ }catch(e){s.error=safeCode(e?.code)||'warning_error';s.invalidated=true;if(['ha_disconnected','unknown_command'].includes(s.error))discoveryFailure(c,s.error);return false;}
+ finally{s.running=false;notifyRouterView(c);}
+}
+const warningStateLabel={optional:'WeatherRouter · optional',location_missing:'Bezugsstandort fehlt',stale:'Letzter Abruf nicht aktuell',unavailable:'Warnstatus nicht verfügbar',unsupported:'DWD-Warnungen nicht angeboten',loading:'Wird geladen …',not_checked:'Noch nicht abgefragt',partial:'Warnstatus eingeschränkt',warnings:'Amtliche Warnmeldungen',no_matching_warnings:'Keine passenden DWD-Warnungen gemeldet'};
+export function dwdWarningBanner(){return '<button type="button" class="dwd-warning-banner" data-open-dwd-warnings hidden><span>Amtliche Wetterwarnungen</span><strong data-dwd-warning-summary></strong><span aria-hidden="true">›</span></button>';}
+export function paintDwdWarnings(c){
+ const root=c.shadowRoot,b=root?.querySelector('[data-open-dwd-warnings]');if(!b)return;
+ const w=dwdWarningSnapshot(c),known=!!warningCatalog(c)||!!warningSession(c).result;
+ const label=w.count?w.count+' Warnmeldung'+(w.count===1?'':'en')+(w.status==='stale'?' · veraltet':w.status==='partial'?' · eingeschränkt':''):warningStateLabel[w.status];
+ b.hidden=!known||w.status==='optional';b.dataset.warningState=w.status;
+ const n=b.querySelector('[data-dwd-warning-summary]');if(n&&n.textContent!==label)n.textContent=label;const m=root.querySelector('.menu');if(m?.open&&m.dataset.aieDialog==='dwd-warnings')warningViewUpdate(c,m);
+}
+const warningDate=x=>x?new Date(x).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'Nicht angegeben';
+const periodLabels={active:'Im Gültigkeitszeitraum',upcoming:'Angekündigt',expired:'Abgelaufen',unknown:'Gültigkeit nicht vollständig angegeben'};
+export function warningCards(w){
+ const relevant=w.items.filter(x=>x.period!=='expired'),expired=w.items.filter(x=>x.period==='expired');
+ const card=x=>'<details class="dwd-warning-card" data-warning-severity="'+x.severity+'"><summary><span class="dwd-warning-level">'+esc(warningSeverity[x.severity])+' · '+esc(periodLabels[x.period])+'</span><strong>'+esc(x.headline)+'</strong><small>'+esc(x.from?'Ab '+warningDate(x.from):'Beginn nicht angegeben')+' · '+esc(x.until?'Bis '+warningDate(x.until):'Ende nicht angegeben')+'</small></summary><div class="dwd-warning-detail">'+(x.area?'<p><b>Warngebiet</b> '+esc(x.area)+'</p>':'')+(x.description?'<p><b>Amtliche Beschreibung</b> '+esc(x.description)+'</p>':'')+(x.instruction?'<p><b>Hinweise des DWD</b> '+esc(x.instruction)+'</p>':'')+'<p>Quelle: Deutscher Wetterdienst · Meldung '+esc(warningDate(x.sent))+'</p></div></details>';
+ return relevant.map(card).join('')+(expired.length?'<details class="dwd-warning-expired"><summary>Abgelaufene Meldungen des letzten Abrufs · '+expired.length+'</summary>'+expired.map(card).join('')+'</details>':'');
+}
+function warningViewUpdate(c,m){
+ if(!m.open||m.dataset.aieDialog!=='dwd-warnings')return;
+ const w=dwdWarningSnapshot(c),out=m.querySelector('[data-warning-list]'),notice=m.querySelector('[data-warning-notice]'),button=m.querySelector('[data-warning-refresh]');
+ if(!out||!notice||!button)return;
+ notice.dataset.warningState=w.status;const statusHtml='<strong>'+esc(warningStateLabel[w.status])+'</strong>'+(w.count?' · '+esc(w.count)+' Meldungen':'')+'<small>Letzter bestätigter Abruf: '+esc(warningDate(w.checked_at))+'</small>'+(w.error?'<small>Fehler: '+esc(w.error)+'</small>':'')+(w.partial?'<small>Quellen- oder Gebietsnachweis eingeschränkt.</small>':'');if(notice.innerHTML!==statusHtml)notice.innerHTML=statusHtml;
+ const html=warningCards(w);if(out._warningHtml!==html){out._warningHtml=html;out.innerHTML=html;}
+ button.disabled=w.running||session(c).busy||refSession(c).running||!warningCatalog(c)||w.retry_after_seconds>0;
+ button.textContent=w.running?'Warnungen werden abgerufen …':w.retry_after_seconds>0?'Erneut in '+w.retry_after_seconds+' s':'Warnungen aktualisieren';
+}
+export function openDwdWarnings(c,asset,{fromOverview=false}={}){
+ forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;
+ c._effectsPreview?.destroy?.();c._effectsPreview=null;
+ delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;c._diagnosticToken=(c._diagnosticToken||0)+1;c._aieToken=(c._aieToken||0)+1;
+ m.dataset.aieDialog='dwd-warnings';m.hidden=false;m.setAttribute('aria-label','Amtliche Wetterwarnungen');
+ m.querySelector('.menubox').innerHTML='<div class="menutitle"><span>Amtliche Wetterwarnungen</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="'+asset('close-premium')+'" alt=""></button></div><button class="me-back" '+(fromOverview?'data-close-menu':'data-aie-tab="settings"')+'><img src="'+asset('system-chevron-silver')+'" alt=""><span>Zurück</span></button><div class="dwd-warning-main"><div class="dwd-warning-source">Deutscher Wetterdienst · HA-Bezugsstandort</div><div class="dwd-warning-notice" data-warning-notice role="status" aria-live="polite"></div><button class="me-edit" data-warning-refresh>Warnungen aktualisieren</button><div data-warning-list></div><p>Die Ansicht zeigt über WeatherRouter räumlich zugeordnete DWD-Meldungen. Ein leerer oder eingeschränkter Feed ist keine allgemeine Entwarnung.</p></div>';
+ m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();m.focus({preventScroll:true});warningViewUpdate(c,m);
+ void updateOptionalRouter(c).then(()=>updateDwdWarnings(c));
+}
+export function dwdWarningClick(c){return updateDwdWarnings(c,{force:true});}
+export const dwdWarningCSS=`
+.dwd-warning-banner[hidden]{display:none!important}
+.shell .dwd-warning-banner{box-sizing:border-box;display:grid;grid-template-columns:1fr minmax(0,1.3fr) auto;align-items:center;text-align:left;gap:6px;width:100%;margin:0 0 7px;padding:7px 10px;border:1px solid #bca16c;border-radius:8px;background:linear-gradient(180deg,#26394a,#0d1e30);color:#e1c68e;font:500 11px/1.35 system-ui}
+.dwd-warning-banner strong{font:500 11px/1.35 system-ui;color:#b9c9d7;text-align:right;overflow-wrap:anywhere}
+.dwd-warning-banner[data-warning-state=warnings] strong,.dwd-warning-banner[data-warning-state=partial] strong,.dwd-warning-banner[data-warning-state=stale] strong{color:#f0c47e}
+.dwd-warning-banner[data-warning-state=no_matching_warnings] strong{color:#a7d8b8}
+.menu[data-aie-dialog="dwd-warnings"] .dwd-warning-main{display:grid;gap:12px;min-width:0;color:#dbe5ed;font:400 13px/1.5 system-ui}
+.dwd-warning-main .dwd-warning-source{color:#dfc58e;font-weight:600}
+.dwd-warning-main .dwd-warning-notice{display:grid;gap:4px;padding:12px;border:1px solid #a68e60;border-radius:9px;background:linear-gradient(180deg,#233849,#132435)}
+.dwd-warning-notice[data-warning-state=warnings] strong,.dwd-warning-notice[data-warning-state=partial] strong,.dwd-warning-notice[data-warning-state=stale] strong{color:#efc16b}
+.dwd-warning-notice[data-warning-state=no_matching_warnings] strong{color:#a9d8b8}
+.dwd-warning-main [data-warning-list]{display:grid;gap:8px;min-width:0}
+.dwd-warning-main .dwd-warning-card{border:1px solid #a68e60;border-left:3px solid #a6aeb9;border-radius:8px;background:linear-gradient(180deg,#26394a,#122234);min-width:0}
+.dwd-warning-card[data-warning-severity=minor]{border-left-color:#e4cc77}
+.dwd-warning-card[data-warning-severity=moderate]{border-left-color:#e8a34f}
+.dwd-warning-card[data-warning-severity=severe]{border-left-color:#ed7979}
+.dwd-warning-card[data-warning-severity=extreme]{border-left-color:#be8df0}
+.dwd-warning-card summary{cursor:pointer;padding:11px;overflow-wrap:anywhere}
+.dwd-warning-card summary strong,.dwd-warning-card summary small,.dwd-warning-level{display:block;margin:4px 0}
+.dwd-warning-level{color:#e4c380;font-size:12px}
+.dwd-warning-main small,.dwd-warning-main>p{color:#bacbda;font:400 12px/1.45 system-ui;overflow-wrap:anywhere}
+.dwd-warning-detail{padding:0 12px 12px;display:grid;gap:10px;overflow-wrap:anywhere}
+.dwd-warning-detail p{margin:0;white-space:pre-line}
+.dwd-warning-detail b{display:block;color:#e3c991}
+.dwd-warning-expired{color:#aeb9c4}
+`;
+
 export const dwdReferenceCSS=`
 .menu[data-aie-dialog="dwd-reference"] .dwd-ref-main{display:grid;gap:10px;padding:5px 0;min-width:0;color:#dbe5ed;font:400 13px/1.45 system-ui,sans-serif}
 .menu[data-aie-dialog="dwd-reference"] .dwd-ref-main p{margin:0;color:#bacbda;font:inherit;overflow-wrap:anywhere}
