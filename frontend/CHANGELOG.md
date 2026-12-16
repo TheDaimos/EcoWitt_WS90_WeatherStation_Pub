@@ -1,3 +1,10 @@
+# V3.8.11 DEV · WeatherRouter optional
+
+- Nicht blockierende automatische Erkennung und dynamische Fähigkeiten.
+- Eigenständiger Betrieb; fehlender oder deaktivierter Router neutral, kein erzwungener Datenabruf.
+- DWD-Referenzmessungen nur aus tatsächlich angebotenen Fähigkeiten; alte Daten nach Verbindungsverlust veraltet.
+- 56 gezielte Node-Tests, keine Gesamtregression.
+
 # V3.8.10 DEV · DWD-Referenzmessungen (Stufe 1)
 
 - Einstellungen → Wetterstation & Intelligenz → DWD · Referenzmessungen: neun CDC-Fachwerte über WeatherRouter Consumer V1 am HA-Bezugsstandort. Lokale Messwerte werden separat angezeigt; keine Sensorersetzung, keine AIE-Änderung.
