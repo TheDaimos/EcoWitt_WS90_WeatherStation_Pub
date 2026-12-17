@@ -1,3 +1,10 @@
+# V3.8.17 DEV · DWD · Wetterübersicht · Warnstatus WR 1.0.5.7
+
+- Neue, separat wählbare Ansicht „DWD · Wetterübersicht“ (ID `dwd_overview`): DWD-CDC-Referenzmessungen neben der unveränderten lokalen Messung, Warnzeile zum bestehenden Warnungsdialog. Die 16 bisherigen Ansichten bleiben unverändert.
+- Amtliche Warnungen: DWD-spezifischer Status von WeatherRouter 1.0.5.7 (Gebietsabdeckung, Quellenstatus) wird ausgewertet; ein fachfremder Aggregatfehler gilt nur bei vollständiger DWD-Evidenz nicht als DWD-Fehler. Keine Entwarnung ohne bestätigte örtliche Abdeckung; ältere WR-Versionen unverändert konservativ.
+- Ein gemeinsames Warnlabel für Kopfbanner, Dialog und Übersicht. Vollprüfung bewertet die vorhandene Warnantwort ohne zusätzliche Anfrage.
+- Keine neuen Grafiken, keine neuen YAML-Schlüssel, keine zusätzlichen Abrufe.
+
 # V3.8.16 DEV · Grafikqualität
 
 - Grafikqualität Normal / High / Extra High direkt nach Wetter-Icon-Größe, bestehender Premium-Stil.

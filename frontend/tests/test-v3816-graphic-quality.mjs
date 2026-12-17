@@ -5,7 +5,7 @@ test('exact master tiers, alpha-cutout chevron, no fabricated versions',()=>{
  assert.equal(GRAPHIC_MASTERS.size,19);
  for(const n of GRAPHIC_MASTERS){assert.match(graphicPath(n,'normal'),/^quality\/normal\//);assert.match(graphicPath(n,'high'),/^quality\/high\//);assert.match(graphicPath(n,'extra'),/\.png\?/);}
  assert.match(graphicPath('system-chevron-silver','high'),/system-chevron-left.webp/);assert.equal(graphicPath('temperature','extra'),null);
- assert.equal(graphicPath('https://example.test/assets/quality/normal/moon-1.webp?v=3.8.16','extra'),'moon-1.png?v=3.8.16');
+ assert.equal(graphicPath('https://example.test/assets/quality/normal/moon-1.webp?v=3.8.17','extra'),'moon-1.png?v=3.8.17');
 });
 test('per-card persisted setting, default High, independent of weather size',()=>{
  const map=new Map();globalThis.localStorage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
