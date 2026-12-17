@@ -104,3 +104,8 @@ Weitere Standorte (Heimatort, Handy, beliebige andere Orte, ähnlich GewitterRad
 - **Darstellung später:** Ortsname an Meldungen („Handy · Gewitter 18 km Nord“), mehrere Marker auf der DWD-Karte, Ortsauswahl in den DWD-Ansichten.
 - **Vorbild GewitterRadar:** Muster aus GR (V4.14 „monitored areas“) und denselben WR-Standortkontext prüfen und wiederverwenden, nichts Eigenes erfinden.
 - **Standortdaten im Diagnoseexport:** Auswahlfeld „Standortdaten an/aus“ beim manuellen Export, Standard **aus**. Aus: Standort-ID, Art, Revision und Datenalter ohne Koordinaten. An: zusätzlich Koordinaten. Es gibt keinen automatischen Export (kein Export2Git) aus WSP. **Standortdaten dürfen nie im Repository hinterlegt werden.** In den HA-Logs keine Koordinaten.
+
+### 6.8 Beobachtungsraum (Nachtrag 17.12.2026)
+- Ein Eingabefeld „Beobachtungsraum“ in den PRO-Einstellungen: Umkreis in km, Bereich 10–100 km, Standard 30 km. Gilt einheitlich für Gewitter, Stationsring, Radar-Ring und Meldungsstufen; kein separates Gewitterfeld.
+- Meldungsstufen automatisch in Dritteln (30 → 20 → 10 km); je Standort-ID (§6.7); gespeichert in den nativen Integrationsoptionen, dokumentiert in `frontend/beispiel.yaml`.
+- Erklärung: eine Zeile am Feld plus Info-i; Wortlaut in `docs/collaboration/tasks/DWD-005-Wetter-Meldungen-Umgebung.md` (`develop/v3.8`).
