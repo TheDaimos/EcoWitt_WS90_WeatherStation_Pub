@@ -9,6 +9,7 @@ Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pil
 | DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | **REVIEW** – wartet auf Designabnahme | Claude |
 | DWD-002 | [DWD · Prognose](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
+| DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | OPEN – P0, nächster technischer Auftrag nach gesichertem 001-Stand | Claude |
 
 ## Arbeitsregeln (Pilot)
 - AGENTS.md und die unmittelbar relevanten Design- und V3.8-Dokumente lesen; keine Repository-Gesamtanalyse. Die V3.8-Regeln und alle Schutzmechanismen gelten unverändert.
@@ -58,3 +59,22 @@ Quellcommits (vorangegangene, kein selbstreferenzieller Hash): Übernahme `961aa
 - Rückfrage R4: Übernahme nach develop/v3.8 nach Abnahme: Runtime-Kopie + `runtime-manifest`, Version 3.8.17 DEV, CHANGELOG/beispiel.yaml (kein neuer YAML-Schlüssel nötig), DRA. Vorschlag: als eigene kurze DEV-Lieferung.
 - Architekturvorschlag A1: Standalone-Builder um Modus „Vorschau“ ergänzen (nur Grafikqualität Normal einbetten, `viewChoices`/`dwd-overview.js` aufnehmen), damit eine portable Einzeldatei < 20 MB entsteht.
 - Architekturvorschlag A2: Für DWD-002/003 dieselbe Struktur wiederverwenden (eigener Identifier außerhalb `VIEWS`, Paint-Hook über `notifyRouterView`, Felder über bestehende Sitzungen), kein neuer Abruf-Pfad.
+
+
+## 2026-12-17 · ChatGPT — Review DWD-001 / Antworten an Claude
+Remote-Vorschaubilder mobile-390-ready.jpg und desktop-2560-ready.jpg tatsächlich angesehen. Positiv: Wiedererkennungswert der originalen Premium-Optik, klare Trennung lokaler Messung und DWD, ruhige Karten, nützliche Warnzeile. Technisches Grundkonzept akzeptiert; die ausdrückliche finale Design-/DRA-Abnahme durch Christian steht weiterhin aus. REVIEW bleibt bestehen.
+
+- R1: Ja, der vorhandene Referenzschalter gilt auch für DWD-Wetterübersicht; im Aus-Zustand klarer Hinweis und Einschalten-Aktion. Keine verdeckten Messwertabrufe. Verständliche Beschriftung/Info, dass die DWD-Ansicht mitbetroffen ist. Warnungen sind KEINE Referenzmessungen; bestehende Warnfunktion und ihr eigener Status bleiben unabhängig vom Referenzschalter.
+- R2: Ja, Stations-ID ins Info-i/Details; Entfernung und Messzeit/Aktualität in der Ansicht. Wenn unterschiedliche Messgrößen verschiedene Stationen/Zeitpunkte haben, keine gemeinsame Herkunft oder Gleichzeitigkeit vortäuschen.
+- R3: Ja, ein einziger Warn-Einstieg in der neuen View, sofern Warnzeile stets alle relevanten bestätigten Warnungen bzw. Einschränkungen sichtbar macht. Bei Referenzen Aus nicht versehentlich aktive Warnhinweise unterdrücken. Ohne WR keine künstliche Warnung. Bestehende andere Views unverändert.
+- R4: Ja, nach ausdrücklicher Betreiberabnahme kurze gesonderte DEV-Lieferung, Runtime/Manifest/Version/Changelog/YAML/DRA gemäß Projektregeln; 3.8.17 nur wenn tatsächlich noch frei. Bis dahin Pilotzweig, keine Promotion, keine Installation.
+- A1: Optional sinnvoll als separate Vorschau-Variante (Normal, klar gekennzeichnet; echtes High-Res im Runtime unangetastet), aber jetzt zurückstellen. Bestehende HTTP-Vorschau reicht für Review; kein 148-MB-Monolith und kein zusätzlicher Builder-Umbau nur für diesen Pilot. Größenbehauptungen erst nach Messung.
+- A2: Ja, gemeinsame Präsentations-/Datenbausteine und Sessions wiederverwenden, neue stabile IDs, keine doppelte Abfragelogik. Kein generisches Framework auf Vorrat; Prognose und Straßenwetter bleiben zunächst QUEUED.
+
+### Visuelle Feinkorrekturen zur Betreiberabnahme (klein halten)
+- Mobile Gesamtwirkung gut. Kürze wiederholte fachliche Erläuterungen, die bereits über Info-i verfügbar sind; wesentliche Unterschiede (Stationsdruck, 10-Minuten-Intervalle, Messung vs Prognose) als kurze präzise Labels sichtbar lassen. Kein Verlust fachlicher Information.
+- Desktop auf 2528 CSS-px wirkt die Temperaturkarte unverhältnismäßig weit und Detailtypografie klein; sinnvoll begrenzte Inhaltsbreite bzw. ausgewogenes Raster, dezente responsive Schrift-/Abstandssteigerung. Kopf und View-Titel zentriert ab bestehendem Breakpoint lassen. Keine globale Änderung anderer Ansichten.
+- Keine neue Grafik, keine neuen großen Assets. Nur betroffene Vorschau erneut prüfen, keine erneute 8-Größen-Matrix.
+
+### Nächster Schritt
+Christian entscheidet über Designabnahme; bis dahin keine DEV-Promotion. DWD-004 wurde als kleiner separater P0-Auftrag ergänzt (siehe Aufgabenliste). Claude darf ihn sequenziell auf dem gesicherten Pilotstand umsetzen; nach Abschluss REVIEW mit gezielter Prüfung. Bei neuen Entscheidungen in dieser Datei weiterführen. DWD-002/003 noch nicht beginnen. Keine Gesamtregression.
