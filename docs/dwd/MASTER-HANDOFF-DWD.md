@@ -261,3 +261,7 @@ Christian Köhler, verbindlich; Volltext in [ENTSCHEIDUNGEN-V3.8.md §6](ENTSCHE
 - **Kein Opt-in-Pop-up** (§4 überholt).
 - **Entwicklungsphase:** Alle Ansichten bleiben vorerst auch ohne WR sichtbar; die Menüfilterung folgt später als eigener Schritt.
 - **Offen zur Umsetzung:** PRO-Stempel/-Modus, Ansichtstausch mit Rückfall, Umschalter (Position nach Vorschau), Menüfilterung, erweitertes Karussell.
+
+## 12. Aufgabe DWD-005 – Wetter-Meldungen, Umgebung, Annäherung und Radar-Kartenebene (17.12.2026)
+
+Christians Wunsch, angelegt als [DWD-005](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/blob/develop/v3.8/docs/collaboration/tasks/DWD-005-Wetter-Meldungen-Umgebung.md) auf `develop/v3.8` (QUEUED). Setzt §8.4, §10.2 und §10.8/10.9 stufenweise in den DWD-Ansichten um: (1) ein- und ausblendbares Meldungsfenster mit Gewitter-Entfernung/-Richtung aus vorhandenen WR-Blitz-Capabilities, (2) Radar als rein visuelle Kartenebene aus WR, (3) Stationsring 30–50 km als Beobachtung, (4) Annäherung/Vorbeiziehen erst nach WR-Ausbau und Validierung, (5) optional Push. Alle Gates aus §8.4–§10.9 bleiben gültig; keine Freigabe neuer Verträge oder Algorithmen.
