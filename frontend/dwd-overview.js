@@ -3,7 +3,7 @@
    WeatherRouter reference and warning sessions; it starts no request,
    no timer and stores no weather data. Local values are shown as local
    measurements beside the reference, never corrected or substituted. */
-import {dwdReferenceSnapshot,dwdInstrumentRows,dwdInstrumentsEnabled,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.16';
+import {dwdReferenceSnapshot,dwdInstrumentRows,dwdInstrumentsEnabled,dwdWarningSnapshot,dwdWarningLabel} from './pro-diagnostics.js?v=3.8.16';
 import {DWD_OVERVIEW} from './views.js?v=3.8.16';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14,7 +14,6 @@ const clock=t=>{const d=new Date(t);return Number.isFinite(d.getTime())?d.toLoca
 const stateNote={stale:'veraltet',partial:'eingeschränkt',unconfirmed:'Aktualität offen'};
 const availabilityText={not_checked:'WeatherRouter wird erkannt …',not_installed:'WeatherRouter nicht eingerichtet · optional',not_detected:'WeatherRouter nicht verfügbar · optional',disabled:'WeatherRouter deaktiviert · optional',unavailable:'WeatherRouter vorübergehend nicht erreichbar',incompatible:'WeatherRouter-Schnittstelle nicht kompatibel',ha_disconnected:'Home Assistant nicht verbunden'};
 const absent=s=>['not_installed','not_detected','disabled'].includes(s);
-const warningLabels={optional:'WeatherRouter · optional',location_missing:'Bezugsstandort fehlt',stale:'Letzter Abruf nicht aktuell',unavailable:'Warnstatus nicht verfügbar',unsupported:'DWD-Warnungen nicht angeboten',loading:'Wird geladen …',not_checked:'Noch nicht abgefragt · zum Prüfen öffnen',partial:'Warnstatus eingeschränkt',warnings:'Amtliche Warnmeldungen',no_matching_warnings:'Keine passenden DWD-Warnungen gemeldet'};
 
 /* Local measurement of the own station. Units are taken from HA, wind follows the
    chosen card unit. Missing or non-numeric states stay a dash. */
@@ -81,7 +80,7 @@ export function dwdOverviewMarkup(c,asset,now=Date.now()){
   '<div class="dov-pair">'+cell('DWD · Niederschlag · letzte 10 min',dwdValue(R.precipitation_10min,s,'precipitation_10min')+meta(R.precipitation_10min,{distance:false}))+cell('DWD · Sonnenscheindauer · letzte 10 min',dwdValue(R.sunshine_10min,s,'sunshine_10min')+meta(R.sunshine_10min,{distance:false}))+'</div>'+
   '<p class="dov-note">10-Minuten-Werte der DWD-Station. Keine Tagesmenge, keine Regenrate, keine Helligkeit.</p>',asset);
  const w=s.warning,count=w.count;
- const wlabel=count?count+' amtliche Warnmeldung'+(count===1?'':'en')+(w.status==='stale'?' · veraltet':w.status==='partial'?' · eingeschränkt':''):warningLabels[w.status]||'Warnstatus';
+ const wlabel=(count?'Amtlich: ':'')+(dwdWarningLabel(w)||'Warnstatus');
  const warn=s.status==='optional'?'':'<button type="button" class="dov-warning" data-open-dwd-warnings data-warning-state="'+esc(w.status)+'"><img class="dov-emblem" src="'+esc(asset('weather'))+'" alt=""><span class="dov-warning-text"><small>Amtliche Wetterwarnungen · DWD</small><strong>'+esc(wlabel)+'</strong></span><img class="dov-chevron" src="'+esc(asset('system-chevron-silver'))+'" alt=""></button>';
  const source='<footer class="dov-source">Quelle: Deutscher Wetterdienst (DWD) · Stationsmessungen (CDC) über WeatherRouter'+(t?.station?'':'')+(s.finished?' · Abruf '+esc(clock(s.finished)):'')+'</footer>';
  return '<header class="dov-top"><div><span class="dov-brand">DWD · Wetterübersicht</span><span class="dov-sub">Amtliche Referenzmessungen neben der eigenen Wetterstation</span></div></header>'+notice+hero+warn+'<div class="dov-grid">'+wind+humid+press+precip+'</div>'+source;

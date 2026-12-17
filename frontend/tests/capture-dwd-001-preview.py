@@ -19,6 +19,8 @@ async def main(cases):
             await pg.close()
         await b.close()
 cases=[('mobile-390-ready','ready',390,844,2)]
+if len(sys.argv)>1 and sys.argv[1]=='dwd004':
+    cases=[('mobile-390-coverage','coverage',390,844,2),('mobile-390-calm-wr1057','calm',390,844,2)]
 if len(sys.argv)>1 and sys.argv[1]=='center':
     cases=[('desktop-2560-ready','ready&wide=1',2560,1440,1),('tablet-768-ready','ready',768,1024,2),('mobile-390-ready','ready',390,844,2)]
 if len(sys.argv)>1 and sys.argv[1]=='all':
