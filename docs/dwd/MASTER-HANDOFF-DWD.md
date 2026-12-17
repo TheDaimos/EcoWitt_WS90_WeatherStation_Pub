@@ -2,7 +2,9 @@
 
 Stand: 15.12.2026. **Einstieg für jeden neuen Chat (ChatGPT, Claude, Codex)**. Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Dokumentationsauftrag, keine neue Umsetzungs-, Vertrags-, Release- oder Mergefreigabe.
 
-> **Aktuelle Architekturpräferenz vom 15.12.2026:** DWD-Entwicklung, Beschaffung und Aufbereitung möglichst vollständig in WeatherRouter zentralisieren. Die bisherige eigenständige WSP-Kernkopie ist eine weiterhin offene Alternative, keine aktuelle Umsetzungsvorgabe. Zunächst auf die Entwicklung konzentrieren, erst anhand des tatsächlichen Umfangs endgültig entscheiden; siehe §9. Keine neue Implementierungs- oder Vertragsfreigabe.
+> **Entscheidung vom 17.12.2026 (geht §2, §4, §8.3 und §10.1 vor):** DWD ausschließlich über WeatherRouter, keine Kernkopie in WSP. Ohne WR arbeitet WSP normal mit allem Bestehenden; mit erkanntem WR wechselt WSP in den **PRO-Modus** (Stempel wie GewitterRadar PRO), die Standardansichten werden durch ihre DWD-Gegenstücke ersetzt, je Ansicht mit Umschalter „DWD / Standard“. Das Opt-in-Pop-up entfällt. Details: [ENTSCHEIDUNGEN-V3.8.md §6](ENTSCHEIDUNGEN-V3.8.md) und §11 unten.
+>
+> **Architekturpräferenz vom 15.12.2026 (am 17.12. endgültig bestätigt):** DWD-Entwicklung, Beschaffung und Aufbereitung möglichst vollständig in WeatherRouter zentralisieren. Die bisherige eigenständige WSP-Kernkopie ist eine weiterhin offene Alternative, keine aktuelle Umsetzungsvorgabe. Zunächst auf die Entwicklung konzentrieren, erst anhand des tatsächlichen Umfangs endgültig entscheiden; siehe §9. Keine neue Implementierungs- oder Vertragsfreigabe.
 
 ## 1. Unverzichtbare Lektüre und Rangfolge
 1. [Aktueller WR-Status und verbindliche Freigaben vom 13.12.](https://github.com/TheDaimos/weather-router-dev-pub/blob/feature/dwd-core/docs/dwd/STATUS.md) gehen älteren Konzeptvorschlägen vor. Referenz bei Dokumentation: ef729761203ce77b9914e6212462bf268de16673. Den aktuellen Status bei Wiederaufnahme erneut lesen, auch den Branch feature/dwd-baseline-repair.
@@ -21,6 +23,8 @@ Normalisierte Datenarten observation/model/warning, eigene WSP-Ableitung derived
 Lizenz: „Quelle: Deutscher Wetterdienst“, für Bearbeitung „Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung“, CC BY 4.0, produktspezifische Drittrechte, GMA-Quellenvermerk zusätzlich. Warntexte unverändert, auch bei Sprachregeln. Quellenatlas enthält Fundstellen, regionale Dateien und alle früheren Abrufe.
 
 ## 4. WSP-UX: aktuell vier Opt-ins (älterer Drei-Schalter-Entwurf überholt)
+
+> **Überholt am 17.12.2026:** Pop-up und Opt-ins entfallen; Freischaltung über den PRO-Modus, siehe §11.
 Admin, installationsweit, einmaliges Popup Neu in 3.8; vier einzeln abwählbare, vorausgewählte Schalter mit „★ empfohlen“: amtliche Warnungen, Straßenverhältnisse SWSMOS, offiziell gemessene Daten CDC, DWD-Vorhersage MOSMIX. Ohne ausdrückliche Bestätigung kein DWD-Abruf. „Aktivieren“ / „Nicht jetzt“, später in Einstellungen veränderbar. BUFR nicht anbieten bis Gate.
 Frühere Betreiberanforderung vom 09.12.2026: DWD-Quelle im Sensorzuordnungs-/Einrichtungsassistenten nennen, automatische HA-Standortübernahme und Stationssuche, manuelle Zuweisung zusätzlich anbieten. Mit neuem Popup-/Optionsvertrag abstimmen: keine automatische Aktivierung, keine manuelle Zuordnung, die lokale und regionale Messwerte verschmilzt; keine bestehende Sensoridentität ändern. Anzeige/Kachel separat ausblendbar, Quellenzeilen und DWD-Bubble bleiben an sichtbaren DWD-gestützten Hinweisen, About ergänzt Quellen/Lizenz. Eigene Ansicht/Kachel/Icons noch nicht abgenommen; keine neuen Grafiken ohne Freigabe. WSP native HA-Integration, lokale Messhistorie und bestehende Instrumente erhalten.
 
@@ -125,6 +129,8 @@ Die endgültige Integrationsentscheidung wird nach dem entwickelten und fachlich
 Betreiberidee: Codex entwickelt derzeit WR; sobald dessen Basis steht, WSP-Anbindung separat planen. Mehrere Ansichten, bestehende Wettericons mit DWD-Bubble, eigene helle DWD-Karte, farbige weichgezeichnete Flächen analog GewitterRadar, Umschalter Präzise/Weich, zunächst Trend statt historischer Animation. Dies ist ein UI-Konzept, keine Implementierungsfreigabe. §9 (WR zuerst) und alle Evidenz-/Vertragsgates bleiben gültig.
 
 ### 10.1 Bestehende Wetterstation – dezente DWD-Hinweise
+
+> **Präzisiert am 17.12.2026:** DWD-Hinweise und -Bubbles nur innerhalb der DWD-Ansichten, nicht in den Standardansichten (§11).
 - Originale Premium-Assets und Rahmen, keine Neugenerierung oder Veränderung. Kleine DWD-Textbubble oberhalb/unten am passenden vorhandenen Icon, ohne zusätzliche Layoutzeile oder verdecktes Motiv; Position per Vorschau auf Mobil/Tablet/Desktop prüfen.
 - Erst nach WR-Capability-/Codeinventar konkrete Zuordnung zu bestehenden Icons (Blitzeis, Glatteis, Reif, Bodenfrost, Nebel, Schnee, Gewitter usw.). Keine pauschale Gleichsetzung gefrierender Regen/Glatteis/Blitzeis. Amtliche Warnung ist keine bestätigte lokale Beobachtung. Badge/Detail unterscheidet Warnung, Messung, Vorhersage und eigene Ableitung; vorgeschriebener ausgeschriebener Quellenvermerk bleibt sichtbar. Keine DWD-Bubble für rein lokale AIE-Evidenz.
 - Tap auf Bubble öffnet bestehenden Premium-One-Pager: Originalwarnung/Originaldaten, Datenklasse, Ort, Gültigkeit, Alter, Quelle, Qualitätsstatus, örtliche Relevanz; kein Layoutsprung. Mehrere Evidenzen zu einem Zustand zusammenfassen, nicht doppelte Icons für gleiche Aussage. Lokale AIE, Historie, Wettereffekte und Zustandslogik unverändert; neue automatische Effekte erst nach separatem Fachgate.
@@ -242,3 +248,16 @@ Betreiberfeedback zu den vier Konzeptgrafiken „Niederschlagsentwicklung“, �
 - Reihenfolge als Vorschlag: Niederschlagsentwicklung zuerst, danach regionale Wetterlage, Straßenwetter und Glätte; weitere Fachfamilien auf gleicher visueller Grundlage. Vor Runtime-Eingriff interaktive responsive Demos und Designabnahme; WR-Basis und fachliche Datenverträge bleiben Voraussetzung.
 
 Nur Designentscheidung und Konzeptbeschreibung; keine Runtime-Änderung. Die vier Bildentwürfe liegen im Chat als visuelle Referenz vor; durch diesen Eintrag werden keine Bilddateien ins Repository übertragen.
+
+
+## 11. PRO-Modus und Ansichtstausch – Entscheidung vom 17.12.2026
+
+Christian Köhler, verbindlich; Volltext in [ENTSCHEIDUNGEN-V3.8.md §6](ENTSCHEIDUNGEN-V3.8.md). Keine FINAL-, PROD-, Release- oder Vertragsfreigabe.
+
+- **WR-only:** §9 ist endgültig. Keine WSP-Kernkopie, kein direkter DWD-Abruf in WSP.
+- **Ohne WR:** WSP arbeitet normal mit allem, was heute implementiert ist, ohne PRO-Funktionen und -Ansichten.
+- **Mit WR:** PRO-Modus wie bei GewitterRadar PRO, PRO-Stempel nach §10.7. Standardansichten werden vorrangig durch ihre DWD-Gegenstücke ersetzt; das Menü zeigt dann nur die DWD-Ansichten. Je DWD-Ansicht ein Umschalter „DWD / Standard“, Wahl pro Ansicht gemerkt. Bei WR-Ausfall automatischer Rückfall auf die Standardansicht.
+- **DWD-Inhalte nur in DWD-Ansichten**, auch die DWD-Bubbles aus §10.1. Neue Funktionen wie das erweiterte Karussell (Umgebung, Straßenverhältnisse) gehören in die DWD-Ansichten und bleiben an die bestehenden fachlichen Gates gebunden.
+- **Kein Opt-in-Pop-up** (§4 überholt).
+- **Entwicklungsphase:** Alle Ansichten bleiben vorerst auch ohne WR sichtbar; die Menüfilterung folgt später als eigener Schritt.
+- **Offen zur Umsetzung:** PRO-Stempel/-Modus, Ansichtstausch mit Rückfall, Umschalter (Position nach Vorschau), Menüfilterung, erweitertes Karussell.
