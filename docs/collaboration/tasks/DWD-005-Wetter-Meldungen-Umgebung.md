@@ -23,5 +23,8 @@ Die Wetterentwicklung im Umkreis von etwa 30–50 km um den HA-Standort sichtbar
 - Erste Ausbaustufe: Verlauf in der Kartensitzung. Geräteübergreifende/persistente Meldungen später im Integrations-Backend, keine Wetterdaten in LocalStorage.
 - Keine Koordinaten, Rohpayloads oder privaten Daten in Exporten oder diesem Repository.
 
+## Mehrfachstandorte berücksichtigen
+Weitere Standorte (Heimatort, Handy, andere Orte) folgen später, siehe `docs/dwd/ENTSCHEIDUNGEN-V3.8.md` §6.7. Schon jetzt: Meldungen, Sitzungen, Kartenmarker und Abfragen je Standort-ID führen (heute nur `home`); Meldungen tragen intern die Standort-ID, damit später der Ortsname angezeigt werden kann. Umkreis und Entfernungsstufen beziehen sich auf den jeweiligen Standort. Diagnoseexport mit Auswahlfeld „Standortdaten an/aus“ (Standard aus); Standortdaten nie im Repository.
+
 ## Abnahme je Stufe
 Designvorschau mit simulierten, gekennzeichneten Daten (Mobil 390 px und Desktop), gezielte Tests für geändertes Verhalten, ohne WR keine Abrufe und keine Anzeige. Realabnahme auf HA DEV (VM109) durch Christian.
