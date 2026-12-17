@@ -20,6 +20,7 @@ Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pil
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | IN_PROGRESS – umgesetzt, gezielt geprüft; DEV-Lieferung folgt | Claude |
 | DWD-005 | [Wetter-Meldungen, Umgebung, Annäherung, Radar-Kartenebene](tasks/DWD-005-Wetter-Meldungen-Umgebung.md) | QUEUED – nach Abnahme 001/004, stufenweise | offen |
+| DWD-006 | [PRO-Modus und Ansichtstausch](tasks/DWD-006-PRO-Modus-Ansichtstausch.md) | QUEUED – nach Realabnahme 001/004; Rahmen für 005 | offen |
 
 ## Arbeitsregeln (Pilot)
 - AGENTS.md und die unmittelbar relevanten Design- und V3.8-Dokumente lesen; keine Repository-Gesamtanalyse. Die V3.8-Regeln und alle Schutzmechanismen gelten unverändert.
