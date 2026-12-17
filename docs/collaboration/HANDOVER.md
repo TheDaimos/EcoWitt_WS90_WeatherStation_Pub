@@ -10,6 +10,7 @@ Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pil
 | DWD-002 | [DWD · Prognose](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | **REVIEW** – als V3.8.17 DEV über develop/v3.8 geliefert; STOPP zur DEV-Abnahme VM109 | Claude |
+| GFX-001 | [Darstellung & Grafikqualität](tasks/GFX-001-Grafikdiagnose.md) | OPEN – kleine Diagnoseerweiterung | Claude |
 
 ## Arbeitsregeln (Pilot)
 - AGENTS.md und die unmittelbar relevanten Design- und V3.8-Dokumente lesen; keine Repository-Gesamtanalyse. Die V3.8-Regeln und alle Schutzmechanismen gelten unverändert.
@@ -99,3 +100,8 @@ Christian ist mit dem zuletzt vorgeschlagenen Vorgehen einverstanden: DWD-001 in
 - Rückfall: V3.8.16 DEV / `1dee88a`. FINAL/main, V3.7 und PROD unverändert.
 - **Offen für die DEV-Abnahme auf VM109:** echte WR-1.0.5.7-Antwort (Aggregat mit 2 Kandidaten): Warnzeile/Banner/Dialog zeigen denselben Status; Vollprüfung-JSON `weather_router.official_warnings.full_check` prüfen; neue Ansicht über das Ansichtsmenü wählen.
 - **STOPP** zur gemeinsamen DEV-Abnahme durch Christian und ChatGPT. DWD-002/003 nicht begonnen.
+
+## 2026-12-17 · Reale Abnahmebefunde / neuer Auftrag
+- Betreiber hat V3.8.17 installiert und DWD-Wetterübersicht, Warnungsdialog sowie Straßenwetter mit realen Daten gezeigt. DWD-001 sichtbar und Daten geliefert. DWD-004 zeigt korrekt unbestätigte Gebietsabdeckung; noch kein Nachweis der Warnfreiheit. Vollständiges neues Diagnose-JSON steht zur fachlichen Auswertung aus. DWD-002/003 weiterhin zurückstellen.
+- Screenshots zeigen 09:07 CDC-Messzeit 07:20 (107 min alt), Abruf 09:01, Status veraltet; GMA/BUFR 09:00 bei Anzeige 09:08, SWSMOS Modelllauf 07:00 / gültig 10:00. WR-Code storage_dwd_points.py tatsächlich geprüft: CDC /now/, CADENCE 3600 s, MAX_AGE 3 h. Amtliche DWD-Beschreibung (https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/air_temperature/DESCRIPTION_obsgermany_climate_10min_air_temperature_en.pdf) unterscheidet 10-minütiges Messraster von Aktualisierung der now-Dateien innerhalb einer Stunde. Herkunft der konkreten Verzögerung anhand Messzeit, letztem Quellenabruf, Cache/Provider-Freshness und Stations-ZIP gesondert untersuchen; keine WSP-Kosmetik, keine vorschnelle Änderung der WR-Abrufintervalle. Warngebietsabdeckung ist getrennt davon. DWD-Sonnenscheindauer SD_10 wird in Stunden geliefert; bei 10-Minuten-Label ggf. Darstellung in Minuten korrekt umrechnen, nicht nur Einheit umbenennen. Keine privaten Stationsdaten im öffentlichen Repo.
+- Betreiber hat Grafikdiagnose genehmigt: GFX-001 als separater kleiner Auftrag. Vergleich Normal/High/Extra High ohne Schneeeffekt zeigt auf den eingesandten Screenshots geringe Qualitätsdifferenz insbesondere High vs Extra High. Keine Grafikbearbeitung, Originale und Wetterglas beibehalten. Claude setzt nur die Diagnoseanforderung nach Synchronisierung auf aktuellem DEV-Stand um, sichert separat, REVIEW. Keine erneute DWD-Gesamtprüfung.
