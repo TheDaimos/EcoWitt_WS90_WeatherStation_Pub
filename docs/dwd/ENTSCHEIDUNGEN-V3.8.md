@@ -94,3 +94,13 @@ Entscheidung von Christian Köhler. Geht den Abschnitten 1, 4 und 5 sowie `MASTE
 ### 6.6 Stand der Umsetzung (17.12.2026, `develop/v3.8` 3.8.18 DEV)
 - Vorhanden: optionale WR-Erkennung, acht `_dwd`-Ansichten plus „DWD · Wetterübersicht“, Referenzwerte, amtliche Warnungen, Straßenwetter-Ansicht, Diagnose.
 - Offen: PRO-Stempel und PRO-Modus, automatischer Ansichtstausch mit Rückfall, Umschalter „DWD / Standard“, Menüfilterung, erweitertes Karussell in den DWD-Ansichten.
+
+### 6.7 Mehrfachstandorte vorbereiten (Nachtrag 17.12.2026)
+Weitere Standorte (Heimatort, Handy, beliebige andere Orte, ähnlich GewitterRadar) folgen in einer späteren Version. Jetzt nicht umsetzen, aber so bauen, dass sie nahtlos ergänzt werden können:
+- **Standort-ID statt „dem“ Standort:** DWD-/WR-Abfragen, Sitzungen, Caches, Meldungen (DWD-005) und Kartenmarker werden je Standort-ID geführt. Heute genau ein Eintrag `home` (HA-Serverstandort). Grundlage ist der `LocationContext` aus `KONZEPT-V3.8.md` §5.1 (ID, Revision, Koordinaten, Zeitzone, Herkunft). Bei der nächsten Arbeit an Stellen mit festem „HA-Bezugsstandort“ den Standort als Parameter durchreichen, ohne sichtbare Funktionsänderung.
+- **Standortarten später:** HA-Heimatort, Zone, Handy/Person (`device_tracker`/`person`), manuell gewählte Orte. Jeder zusätzliche Ort nur durch ausdrückliche Auswahl, nie automatisch.
+- **Bewegliche Standorte (Handy):** neue Revision nur bei echter Ortsänderung (Mindestdistanz) und gedrosselt; veraltete Position kennzeichnen; späte Antworten für einen alten Ort verwerfen.
+- **Lokale WS90 bleibt am Heimatort.** Für andere Orte nur WR-/DWD-Daten, kein Vergleich mit der eigenen Station.
+- **Darstellung später:** Ortsname an Meldungen („Handy · Gewitter 18 km Nord“), mehrere Marker auf der DWD-Karte, Ortsauswahl in den DWD-Ansichten.
+- **Vorbild GewitterRadar:** Muster aus GR (V4.14 „monitored areas“) und denselben WR-Standortkontext prüfen und wiederverwenden, nichts Eigenes erfinden.
+- **Standortdaten im Diagnoseexport:** Auswahlfeld „Standortdaten an/aus“ beim manuellen Export, Standard **aus**. Aus: Standort-ID, Art, Revision und Datenalter ohne Koordinaten. An: zusätzlich Koordinaten. Es gibt keinen automatischen Export (kein Export2Git) aus WSP. **Standortdaten dürfen nie im Repository hinterlegt werden.** In den HA-Logs keine Koordinaten.

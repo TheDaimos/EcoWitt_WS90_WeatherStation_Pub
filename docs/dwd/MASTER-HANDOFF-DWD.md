@@ -265,3 +265,7 @@ Christian Köhler, verbindlich; Volltext in [ENTSCHEIDUNGEN-V3.8.md §6](ENTSCHE
 ## 12. Aufgabe DWD-005 – Wetter-Meldungen, Umgebung, Annäherung und Radar-Kartenebene (17.12.2026)
 
 Christians Wunsch, angelegt als [DWD-005](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/blob/develop/v3.8/docs/collaboration/tasks/DWD-005-Wetter-Meldungen-Umgebung.md) auf `develop/v3.8` (QUEUED). Setzt §8.4, §10.2 und §10.8/10.9 stufenweise in den DWD-Ansichten um: (1) ein- und ausblendbares Meldungsfenster mit Gewitter-Entfernung/-Richtung aus vorhandenen WR-Blitz-Capabilities, (2) Radar als rein visuelle Kartenebene aus WR, (3) Stationsring 30–50 km als Beobachtung, (4) Annäherung/Vorbeiziehen erst nach WR-Ausbau und Validierung, (5) optional Push. Alle Gates aus §8.4–§10.9 bleiben gültig; keine Freigabe neuer Verträge oder Algorithmen.
+
+## 13. Mehrfachstandorte vorbereiten (17.12.2026)
+
+Weitere Standorte (Heimatort, Handy, beliebige Orte, ähnlich GewitterRadar) kommen später; jetzt nur so bauen, dass sie nahtlos ergänzt werden können: alles je Standort-ID (heute nur `home`), `LocationContext` aus Konzept §5.1, zusätzliche Orte nur per ausdrücklicher Auswahl, Handy mit Mindestdistanz und Drosselung, WS90 bleibt am Heimatort, GR-Muster wiederverwenden. Diagnoseexport mit Auswahlfeld „Standortdaten an/aus“ (Standard aus); Standortdaten nie im Repository. Volltext: [ENTSCHEIDUNGEN-V3.8.md §6.7](ENTSCHEIDUNGEN-V3.8.md).
