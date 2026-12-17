@@ -1,3 +1,9 @@
+# V3.8.18 DEV · Premium-Diagnose-Cockpit
+
+- Statusring, vier Statuskacheln und getrennte Fortschrittsanzeigen für Schnittstellen, Diagnoseschritte und Prüfgruppen.
+- Die Fachprüfung übernimmt den belegten DWD-Warnstatus. Einschränkungen anderer Router-Quellen bleiben im Detail und im JSON sichtbar.
+- Lokaler JSON-Download und Kopieren verwenden denselben Bericht. Bei fehlendem Clipboard-Zugriff kann der vollständige Text manuell ausgewählt werden.
+
 # V3.7.13 DEV · WebKit-Layout und abgeschlossene Karussellbewegungen
 
 Weather Station Premium by Christian Köhler.

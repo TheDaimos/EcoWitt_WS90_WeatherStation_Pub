@@ -2,8 +2,10 @@
 
 - Basis und Rückfall: 3.8.17 DEV, `5be8a9778c728db09b96d10554289e6ba62cca51` auf `develop/v3.8`.
 - Arbeitszweig `codex/wsp-3818-diagnostics`. Der Remote-Tip ist der letzte gesicherte Arbeitsstand.
-- WIP: neues Cockpit, drei Zähler, DWD-007 und lokaler JSON-Export in `frontend/pro-diagnostics.js`. Diagnosevertrag und ursprüngliche Premium-Dialogsteuerung bleiben in Verwendung.
-- 23 gezielte Node-Tests bestanden. Browser-Vorschau, Prüfung der Export-Aktionen im Browser und DRA-Versiegelung folgen.
+- Umsetzung: Cockpit, drei Zähler, DWD-007 und lokaler JSON-Export in `frontend/pro-diagnostics.js`. Maßgeblich für die Warnprüfung ist die bereits normalisierte DWD-Evidenz. Aggregatstatus bleibt im Report. Download und Kopie teilen einen serialisierten Sitzungsreport.
+- Dateien: Diagnosemodul und Runtime-Spiegel, gezielte Tests, Build-/Importmarker und Runtime-Manifest. `frontend/build-demo.py` bindet die bisher fehlende DWD-Übersicht in die portable Demo ein.
+- QA: 27 gezielte Node-Tests, Syntaxprüfung und Edge mit installierter Runtime bei 360 und 1.280 Pixeln. Browser-Simulation prüfte 26/26, 34/34, 9/9, Sprung in betroffene Detailgruppe, Farben, bytegleichen Export und beide Fehler-Fallbacks. Portable Demo V3.8.18 gestartet.
+- Artefakte unter `C:\Git\Work\WSP-3.8.18`. Rückfallkommit oben. VM109 und tatsächliches Clipboard in der Companion-App sind die offenen Abnahmepunkte.
 
 # Weather Station Premium — Entwicklungsübergabe · DWD-Pilot
 Stand: 2026-12-17. Verantwortlich für Anforderungen und Abnahme: Christian Köhler (Urheber); technische Bearbeitung des ersten Auftrags: Claude (übernommen von Codex am 2026-12-17).

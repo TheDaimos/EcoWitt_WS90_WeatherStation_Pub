@@ -1,5 +1,5 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.17';
+import {celestial} from './astronomy.js?v=3.8.18';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.17',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.18',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -539,7 +539,12 @@ const cockpitIcons={
  copy:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/>'
 };
 const cockpitIcon=name=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+cockpitIcons[name]+'</svg>';
-const cockpitButton=(action,label,icon)=>'<button type="button" class="pd-cockpit-action" data-pro-diag="'+action+'">'+cockpitIcon(icon)+'<span>'+label+'</span></button>';
+const exportButtonStyles={
+ download:'background:#244964!important;border-color:#83B5D8!important;color:#ecf6ff!important',
+ copy:'background:#504229!important;border-color:#D1B478!important;color:#fff4db!important'
+};
+const cockpitButton=(action,label,icon)=>'<button type="button" class="pd-cockpit-action" data-pro-diag="'+action+'"'+
+ (exportButtonStyles[icon]?' style="'+exportButtonStyles[icon]+'"':'')+'>'+cockpitIcon(icon)+'<span>'+label+'</span></button>';
 function exportMarkup(overall){
  const prefix=overall?'overall-':'';
  return '<section class="pd-json" '+(overall?'data-pd-overall-actions hidden':'')+'><span>Diagnosereport · JSON</span><div class="pd-pair">'+
@@ -1217,13 +1222,11 @@ export const proDiagnosticCSS=`
 .menu.menu[data-aie-dialog="pro-diagnostics"] .menubox button.pd-cockpit-action:disabled{opacity:.55}
 .menu.menu[data-aie-dialog="pro-diagnostics"] .menubox button[data-pro-diag="overall:full"].pd-cockpit-action{background:#224056!important}
 .pd-json{display:grid;gap:8px;padding:10px;border:1px solid #ad8b49;border-radius:8px;background:#1f2c3b;color:#e5cc98}
-.menu.menu[data-aie-dialog="pro-diagnostics"] .menubox .pd-json button[data-pro-diag$=download]{background:#244964!important;border-color:#83B5D8!important;color:#ecf6ff!important}
-.menu.menu[data-aie-dialog="pro-diagnostics"] .menubox .pd-json button[data-pro-diag$=copy]{background:#504229!important;border-color:#D1B478!important;color:#fff4db!important}
 .pd-export-feedback:empty{display:none}.pd-export-feedback{padding:8px;border-radius:5px;overflow-wrap:anywhere}
 .pd-export-feedback[data-result=success]{background:#19392E;border:1px solid #70BC94;color:#93DBB2}
 .pd-export-feedback[data-result=error]{background:#48381E;border:1px solid #D1B478;color:#f6dfa9}
 .pd-export-feedback textarea{display:block;width:100%;min-height:10em;box-sizing:border-box;background:#142332;color:#eef3f8;border:1px solid #83B5D8;margin-bottom:8px}
-@media(max-width:420px){.pd-ring{width:88px;padding:6px}.pd-hero{gap:10px;padding:9px}}
+@media(max-width:420px){.pd-ring{width:88px;padding:6px}.pd-ring small{font-size:8px}.pd-hero{gap:10px;padding:9px}}
  .menu.menu[data-aie-dialog="pro-diagnostics"] .menutitle .pd-header-version{display:block;margin-top:3px;font:550 12px/1.35 system-ui,sans-serif;letter-spacing:.025em;text-transform:none;color:#dfc58e;text-shadow:none;overflow-wrap:anywhere}
 .menu.menu[data-aie-dialog="pro-diagnostics"] .menutitle .pd-header-version[data-pd-version-match="false"]{color:#efb28c}
 /* Diagnose only: directly reuse the existing premium menu width/header/close
