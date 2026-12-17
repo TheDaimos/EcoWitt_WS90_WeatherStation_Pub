@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {proDiagnosticProbe as probe,proDiagnosticReport as report,stopProDiagnosticProfile as stop} from '../pro-diagnostics.js';
+import {proDiagnosticProbe as probe,proDiagnosticReport as report,stopProDiagnosticProfile as stop,diagnosticCockpitView as cockpit} from '../pro-diagnostics.js';
 const ids=['weather.warning.official','weather.observation.temperature','weather.observation.relative_humidity','weather.observation.dew_point','weather.observation.station_pressure','weather.observation.wind_speed','weather.observation.wind_direction','weather.observation.wind_gusts','weather.observation.precipitation_10min','weather.observation.sunshine_10min','weather.point.temperature','weather.point.relative_humidity','weather.point.air_pressure','weather.point.wind_speed','weather.point.wind_gusts','weather.point.precipitation_probability','weather.point.weather_code','weather.point.cloud_cover','weather.point.uv_index','weather.nowcast.precipitation_rate','weather.lightning.observed.nearest_distance','weather.lightning.observed.nearest_azimuth','weather.observation.road_surface_condition','weather.observation.road_surface_temperature','weather.road_observation.temperature'];
 const categories=['official_warnings','road_condition_forecast','road_temperature_forecast','station_observations','point_forecast','road_surface_observation'];
 function fixture({intercept,history,connected=true}={}){
@@ -28,6 +28,39 @@ test('overall quick: one entry point checks current HA, sensors, AIE, six repres
 test('explicit full run keeps all 26 checks while quick only uses six',async()=>{
  const {c,calls}=fixture();await probe(c,'overall:full');
  const r=report(c);assert.equal(r.overall_diagnosis.mode,'full');assert.equal(r.diagnostic_process.total,34);assert.equal(r.diagnostic_process.completed,34);assert.equal(r.weather_router.weather_station_profile.checks.length,26);assert.equal(calls.filter(q=>q.type.endsWith('/resolve')).length,25);assert.equal(calls.length,29);
+});
+test('cockpit tracks live and finished counters for both plans without counting skipped interfaces',async()=>{
+ for(const [action,interfaces,total] of [['overall',6,14],['overall:full',26,34]]){
+  const {c}=fixture();
+  const updates=[];
+  await probe(c,action,{onUpdate:()=>{
+   const r=report(c);
+   if(r.overall_diagnosis?.running)updates.push(cockpit(r.overall_diagnosis,r.diagnostic_process));
+  }});
+  const r=report(c),v=cockpit(r.overall_diagnosis,r.diagnostic_process);
+  assert.ok(updates.some(x=>x.checked>0&&x.checked<interfaces&&x.steps<total));
+  assert.deepEqual([v.checked,v.interfaceTotal,v.steps,v.stepTotal,v.completed,v.total,v.percent],[interfaces,interfaces,total,total,9,9,100]);
+  const skipped=structuredClone(r.overall_diagnosis);skipped.profile_checks[0].status='skipped';
+  assert.equal(cockpit(skipped,r.diagnostic_process).checked,interfaces-1);
+ }
+});
+test('overall warning status follows the verified DWD assessment while export preserves aggregation',async()=>{
+ for(const [sourceStatus,expected] of [['ready','ready'],['source_error','partial']]){
+  const {c}=fixture({intercept:q=>{
+   if(q.capability!=='weather.warning.official')return;
+   const spatial_filter={mode:'point',event_relevance_evidence:'runtime_event_geometry',matched_event_count:0,
+    excluded_missing_geometry:0,authority_coverage_status:'municipality_coverage_proven',
+    official_warning_status:'no_active_warnings',source_status:sourceStatus};
+   return {schema:'weather_router.consumer.resolution.v1',contract_version:1,capability:q.capability,status:'ready',
+    provenance:{sources:[{provider_id:'dwd',source_class:'warning'}]},freshness:{stale:false},routing:{degraded:true},
+    resource:{type:'hazard_feed',payload:{events:[],source_diagnostics:[{provider_id:'dwd',capability_id:'official_weather_warnings',spatial_filter}]}}};
+  }});
+  await probe(c,'overall');
+  const r=report(c);
+  assert.equal(r.overall_diagnosis.steps.find(x=>x.id==='profile').status,expected);
+  assert.equal(r.weather_router.official_warnings.full_check.evidence.aggregate_degraded,true);
+  assert.equal(r.weather_router.official_warnings.full_check.evidence.source_status,sourceStatus);
+ }
 });
 test('overall cancellation stops after current request; no additional DWD/recorder requests',async()=>{
  let c;const f=fixture({intercept:q=>{if(q.type.endsWith('/resolve'))stop(c);}});c=f.c;

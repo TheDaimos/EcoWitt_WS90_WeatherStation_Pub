@@ -1,3 +1,10 @@
+# V3.8.18 DEV · Diagnose-Cockpit
+
+- Basis und Rückfall: 3.8.17 DEV, `5be8a9778c728db09b96d10554289e6ba62cca51` auf `develop/v3.8`.
+- Arbeitszweig `codex/wsp-3818-diagnostics`. Der Remote-Tip ist der letzte gesicherte Arbeitsstand.
+- WIP: neues Cockpit, drei Zähler, DWD-007 und lokaler JSON-Export in `frontend/pro-diagnostics.js`. Diagnosevertrag und ursprüngliche Premium-Dialogsteuerung bleiben in Verwendung.
+- 23 gezielte Node-Tests bestanden. Browser-Vorschau, Prüfung der Export-Aktionen im Browser und DRA-Versiegelung folgen.
+
 # Weather Station Premium — Entwicklungsübergabe · DWD-Pilot
 Stand: 2026-12-17. Verantwortlich für Anforderungen und Abnahme: Christian Köhler (Urheber); technische Bearbeitung des ersten Auftrags: Claude (übernommen von Codex am 2026-12-17).
 Basis: develop/v3.8, V3.8.16 DEV, Commit 1dee88aa627882f1ba228f64d1c5a49c16e2450e.
