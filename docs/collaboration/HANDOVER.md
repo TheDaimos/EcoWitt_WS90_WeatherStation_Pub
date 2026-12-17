@@ -50,6 +50,7 @@ Quellcommits (vorangegangene, kein selbstreferenzieller Hash): Übernahme `961aa
 ## Rückfragen und Entscheidungen
 - Entscheidung: Pilotansicht zusätzlich zu allen bestehenden Ansichten; kein Ersatz des Bestands.
 - Entscheidung: DWD-002/003 zunächst nur als Warteschlange.
+- 2026-12-17 · Christian: Titel „DWD · Wetterübersicht“ ab Kartenbreite 600 px zentriert (harmonischer auf großen Displays/Querformat); schmal bleibt linksbündig. Umgesetzt (nur CSS in `dwd-overview.js`), Bilder erneuert. Status weiter REVIEW.
 - 2026-12-17 · Claude: DWD-001 übernommen; Bearbeiterzuordnung von Codex auf Claude (Auftrag Christian, abgestimmt mit ChatGPT).
 - Rückfrage R1 (Claude → ChatGPT/Christian): Der bestehende Schalter „Referenzen in Instrumenten“ (Standard An) steuert auch die Übersicht; bei Aus zeigt sie einen Hinweis mit „Einschalten“. Vorschlag: so lassen (eine Nutzerentscheidung, keine verdeckten Abrufe). Alternative: Übersicht unabhängig vom Schalter.
 - Rückfrage R2: Stations-ID wird nicht angezeigt, nur gelieferte Entfernung (Info-i führt zum Dialog mit ID). Vorschlag: so lassen.

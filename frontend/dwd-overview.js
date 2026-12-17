@@ -145,6 +145,7 @@ export const dwdOverviewCSS=`
 .dov-local small{font-size:.8em;margin-left:2px;color:#a9bccb}
 .dov-note{margin:0;font-size:11.5px;line-height:1.4;color:#9fb3c3;border-top:1px solid #8098ad33;padding-top:8px}
 .dov-source{font-size:11px;color:#8ea3b4;text-align:center;padding:2px 6px 4px}
+@container(min-width:600px){.dov-top{justify-content:center;text-align:center}}
 @container(max-width:599px){.dov-hero{grid-template-columns:1fr}.dov-hero-local{border-left:0;border-top:1px solid #a1b5c53b;padding:12px 0 0}.dov-hero-main{padding-right:30px}}
 @container(max-width:379px){.dov-card{padding:12px}.dov-pair{grid-template-columns:1fr 1fr}.dov-val{font-size:21px}}
 `;
