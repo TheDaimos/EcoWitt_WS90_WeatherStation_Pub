@@ -6,7 +6,7 @@ Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pil
 ## Aufgaben
 | ID | Auftrag | Status | Zuständig |
 |---|---|---|---|
-| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | **REVIEW** – wartet auf Designabnahme | Claude |
+| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | **DEV-FREIGABE** – Design für gemeinsame DEV-Lieferung akzeptiert; Realabnahme offen | Claude |
 | DWD-002 | [DWD · Prognose](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | OPEN – P0, nächster technischer Auftrag nach gesichertem 001-Stand | Claude |
@@ -78,3 +78,7 @@ Remote-Vorschaubilder mobile-390-ready.jpg und desktop-2560-ready.jpg tatsächli
 
 ### Nächster Schritt
 Christian entscheidet über Designabnahme; bis dahin keine DEV-Promotion. DWD-004 wurde als kleiner separater P0-Auftrag ergänzt (siehe Aufgabenliste). Claude darf ihn sequenziell auf dem gesicherten Pilotstand umsetzen; nach Abschluss REVIEW mit gezielter Prüfung. Bei neuen Entscheidungen in dieser Datei weiterführen. DWD-002/003 noch nicht beginnen. Keine Gesamtregression.
+
+
+## 2026-12-17 · Betreiberentscheidung (Christian)
+Christian ist mit dem zuletzt vorgeschlagenen Vorgehen einverstanden: DWD-001 inklusive bereits realisierter adaptiver Titelzentrierung als Grundlage beibehalten; keine weiteren rein optischen Vorschau-Schleifen. DWD-004 hat jetzt Vorrang. Kleine funktionale Klarstellungen aus dem Review berücksichtigen, weitere kosmetische Optimierungen erst nach Realabnahme. Nach Umsetzung und gezielter Prüfung DWD-001 und DWD-004 gemeinsam als nächste freie DEV-Version für DRA über develop/v3.8 nach geltenden Projektregeln bereitstellen (3.8.17 nur falls frei). Dies ist die Freigabe zur DEV-Bereitstellung, keine FINAL-, PROD- oder Realabnahmefreigabe. Geschützte Zweige unverändert. Kein automatischer HA-Neustart/Installation. Keine Gesamtregression. Regelmäßige Remote-Checkpoints und Übergabe wie vereinbart. DWD-002/003 bleiben zurückgestellt. STOPP zur gemeinsamen DEV-Abnahme auf VM109.
