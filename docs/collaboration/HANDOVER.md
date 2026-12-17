@@ -6,10 +6,10 @@ Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pil
 ## Aufgaben
 | ID | Auftrag | Status | Zuständig |
 |---|---|---|---|
-| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | **DEV-FREIGABE** – Design für gemeinsame DEV-Lieferung akzeptiert; Realabnahme offen | Claude |
+| DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | **REVIEW** – als V3.8.17 DEV über develop/v3.8 geliefert; STOPP zur DEV-Abnahme VM109 | Claude |
 | DWD-002 | [DWD · Prognose](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
-| DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | IN_PROGRESS – umgesetzt, gezielt geprüft; DEV-Lieferung folgt | Claude |
+| DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | **REVIEW** – als V3.8.17 DEV über develop/v3.8 geliefert; STOPP zur DEV-Abnahme VM109 | Claude |
 
 ## Arbeitsregeln (Pilot)
 - AGENTS.md und die unmittelbar relevanten Design- und V3.8-Dokumente lesen; keine Repository-Gesamtanalyse. Die V3.8-Regeln und alle Schutzmechanismen gelten unverändert.
@@ -89,3 +89,13 @@ Christian ist mit dem zuletzt vorgeschlagenen Vorgehen einverstanden: DWD-001 in
 - Ein gemeinsames Label `dwdWarningLabel` für Kopfbanner, Warnungsdialog und DWD-001-Warnzeile (gleicher Snapshot, unabhängig vom Referenzschalter). Kurze Texte: „Gebietsabdeckung nicht bestätigt“, „DWD-Warnquelle gestört“, „Gebiet nicht vollständig zuordenbar“; Details im Dialog.
 - Vollprüfung/JSON: die bereits empfangene Warnungs-Punktantwort wird durch den Normalisierer bewertet (`warning_assessment` am Ereignis, `official_warnings.full_check`), ohne weitere Anfrage, ohne Payloadtext/Koordinaten. `dialog_checked` trennt den nicht geöffneten Dialog sauber.
 - Tests: `node --test frontend/tests/test-dwd-004-warning-status.mjs frontend/tests/test-v3813-dwd-warnings.mjs frontend/tests/test-dwd-001-overview.mjs frontend/tests/test-v3812-dwd-instruments.mjs frontend/tests/test-v3815-dwd-views-road.mjs` → 23/23 (5 neu). Vorschau: neuer Fall „Abdeckung unbestätigt“, Fall „keine Warnung“ jetzt im WR-1.0.5.7-Format mit degradiertem Aggregat; Bilder `mobile-390-coverage.jpg`, `mobile-390-calm-wr1057.jpg`.
+
+## 2026-12-17 · Claude — V3.8.17 DEV geliefert (DWD-001 + DWD-004) · STOPP
+- **Lieferung:** `develop/v3.8` per Fast-Forward auf `5be8a9778c728db09b96d10554289e6ba62cca51` („V3.8.17 DEV: DWD · Wetterübersicht … DWD-004“). Remote neu gelesen: develop/v3.8 = Pilotzweig = 5be8a97. Kein Force-Push, kein Merge-Commit. DRA installiert den Zweig manuell; kein automatischer HA-Neustart.
+- 3.8.17 war frei (kein Tag/Branch/Vorkommen). Versionsmarker: `VERSION`, `manifest.json`, `const.py`, `build_info.py`, `card-loader.js`, `panel.js`, alle `?v=`-Importe, Demo/Vorschau, versionsbezogene Testfixtures (wie bei 3.8.16).
+- Runtime `custom_components/weather_station_premium/www/runtime/` byteidentisch mit `frontend/` (10 Module synchronisiert, neu `dwd-overview.js`); `runtime-manifest.json` frontend_version 3.8.17, 318 Einträge gegen Dateien geprüft, sortierte Schlüssel beibehalten.
+- Doku: `frontend/CHANGELOG.md`, `docs/V3.8.17-DWD-UEBERSICHT-WARNSTATUS.md`. `beispiel.yaml` unverändert (keine neuen Optionen).
+- Prüfung (gezielt): 26/26 Node-Tests (`test-dwd-001-overview`, `test-dwd-004-warning-status`, `test-v3813`, `test-v3812`, `test-v3815`, `test-v3816`), `node --check` aller Runtime-/Loader-Module, Python/JSON-Parse, Browser-Smoke der Vorschau nach Versionswechsel (Menü, Wechsel, Warnungsdialog, Info-i, keine Seitenfehler). Keine Gesamtregression, keine privaten Actions.
+- Rückfall: V3.8.16 DEV / `1dee88a`. FINAL/main, V3.7 und PROD unverändert.
+- **Offen für die DEV-Abnahme auf VM109:** echte WR-1.0.5.7-Antwort (Aggregat mit 2 Kandidaten): Warnzeile/Banner/Dialog zeigen denselben Status; Vollprüfung-JSON `weather_router.official_warnings.full_check` prüfen; neue Ansicht über das Ansichtsmenü wählen.
+- **STOPP** zur gemeinsamen DEV-Abnahme durch Christian und ChatGPT. DWD-002/003 nicht begonnen.

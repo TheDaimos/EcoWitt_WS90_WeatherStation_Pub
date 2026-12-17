@@ -1,5 +1,5 @@
 # DWD-001 — Neue Fachansicht „DWD · Wetterübersicht“
-Status: REVIEW (2026-12-17). Bearbeiter: Claude (übernommen von Codex). Ergebnisse, Vorschau und Rückfragen: [HANDOVER.md](../HANDOVER.md). Ziel: kleine, eigenständige und visuell hochwertige Pilotansicht; kein Umbau bestehender Ansichten.
+Status: REVIEW · geliefert als V3.8.17 DEV (5be8a97), STOPP zur DEV-Abnahme (2026-12-17). Bearbeiter: Claude (übernommen von Codex). Ergebnisse, Vorschau und Rückfragen: [HANDOVER.md](../HANDOVER.md). Ziel: kleine, eigenständige und visuell hochwertige Pilotansicht; kein Umbau bestehender Ansichten.
 
 ## Ausgangslage
 V3.8.16 DEV besitzt bereits acht Originalansichten und acht DWD-Kopien. Sie bleiben vollständig erhalten. Relevante Quellen: frontend/views.js, frontend/weather-station-premium.js, frontend/pro-diagnostics.js, docs/V3.8.12-DWD-INSTRUMENTE.md, docs/V3.8.13-DWD-WARNANSICHT.md, docs/V3.8.15-HIRES-WR-ANSICHTEN.md, docs/V3.8.16-GRAFIKQUALITAET.md. Nur relevante Stellen lesen.

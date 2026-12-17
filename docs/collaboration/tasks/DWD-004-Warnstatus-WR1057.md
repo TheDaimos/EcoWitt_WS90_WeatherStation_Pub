@@ -1,5 +1,5 @@
 # DWD-004 — Amtliche Warnungen: WR 1.0.5.7 / WSP-Kompatibilität
-Status: IN_PROGRESS → umgesetzt (siehe HANDOVER), Claude. Priorität P0. Nach gesichertem DWD-001-REVIEW separat bearbeiten; keine parallele Bearbeitung derselben Quellmodule. Keine Promotion vor Betreiberabnahme.
+Status: REVIEW · geliefert als V3.8.17 DEV (5be8a97), STOPP zur DEV-Abnahme. Claude. Priorität P0. Nach gesichertem DWD-001-REVIEW separat bearbeiten; keine parallele Bearbeitung derselben Quellmodule. Keine Promotion vor Betreiberabnahme.
 
 ## Befund (17.12.2026)
 Realer WSP-Export 3.8.16 mit WR 1.0.5.7: alle sechs DWD-Produkte ready/fresh, 87/87 erfolgreiche Kommunikationsereignisse, Vollprüfung 34/34. Der Punktabruf weather.warning.official liefert DWD, 0 Ereignisse, candidate_count=2, routing.degraded=true. Der separate Warnungsdialog wurde in dieser Sitzung nicht nachgewiesen (official_warnings.status=not_checked). Geografische Abdeckung ist aus diesem Export nicht abschließend beurteilbar. Keine privaten Rohdaten in diesem öffentlichen Repo.
