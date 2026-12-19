@@ -89,3 +89,9 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 **Idee (nicht freigegeben):** DRA-Panel soll empfohlene Quelle aus `deploy-relay-channel.json` oben mit Versionsnummer anzeigen, Rest einklappen; optional Tags `wr-<Version>` je Lieferung. Christian fand die Quellenliste unverständlich.
 
 **Rückfälle:** WSP 3.8.31 `0d26d1c` → 3.8.30 `c47cbd7` → 3.8.29 `1a8a703`. WR 1.0.6.2 `082c6301` → 1.0.5.9 `2e306faa`.
+
+### Befund 2026-12-19 21:26 · Radar-Nowcast liefert falsche Werte (P0)
+- Starkregen am Standort (GewitterRadar-Radar zeigt flächigen Niederschlag über HH/SH), WSP 3.8.32 zeigt „Kein Regen bis 21:55“, 0,0 mm; Kurve endet nach ca. 30 min.
+- Vermutung: `parse_feature_value` in WR `dwd_radar_nowcast.py` liest das falsche Feld (erste numerische Property, evtl. Farbband/Index) oder falsche Einheit (RV evtl. mm/5 min bzw. 1/100 mm); späte Vorhersage-Frames liefern `None`.
+- Nächster Schritt: echte GetFeatureInfo-Antwort bei Regen ansehen (Christian öffnet die URL im Browser), Feld + Einheit festlegen, Test mit echter Antwort, WR 1.0.6.4. Bis dahin Nowcast nicht vertrauen.
+- Hinweis: GewitterRadar zeigt Radar-Kacheln korrekt ⇒ für die fehlende Radar-Ebene in der WSP-DWD-Karte prüfen, welche Capability/Quelle GR nutzt.
