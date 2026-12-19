@@ -46,8 +46,9 @@ if(new URLSearchParams(location.search).get('wide')==='1')document.querySelector
 /* DWD-006 S3: Stempel und Umschalter sind jetzt in der Karte selbst (pro-mode.js); keine Einblendung mehr. */
 
 /* DWD-005 S8: Meldungen kommen aus der Karte selbst. Vorschau speist SIMULIERTE Meldungen über die echte Logik ein (Quelle lokal). ?msgs=0 = keine. */
+if(new URLSearchParams(location.search).get('offline')==='1')window.__WSP_MAP_STYLE_OVERRIDE__={version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#e9edf0'}}]};
 import('./dwd-messages.js?v=3.8.23').then(M=>{const base=Date.now()-95*60000;let t=base;
- const seq=new URLSearchParams(location.search).get('msgs')==='0'?[]:[[42,230],[27,228],[24,226],[17,232],[16,262],[9,265],[14,270],[23,275],[null,null]];
+ const seq=new URLSearchParams(location.search).get('msgs')==='0'?[]:[[42,230],[27,228],[24,226],[17,232],[16,262],[9,265],[14,270],[23,275],[null,null]].concat(new URLSearchParams(location.search).get('strike')==='1'?[[12,225]]:[]);
  for(const [km,az] of seq){t+=10*60000;M.updateLightning(card,km===null?{present:false,provider:'blitzortung_local'}:{present:true,km,azimuth:az,provider:'blitzortung_local'},{now:t});}
  setTimeout(()=>{M.paintDwdMessages(card);if(new URLSearchParams(location.search).get('open')==='1')card.shadowRoot.querySelector('[data-dwd-messages]')?.click();},2600);
 });

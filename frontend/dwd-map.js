@@ -1,0 +1,133 @@
+/* DWD-005 Stufe 2 · DWD-Karte (Weather Station Premium by Christian Köhler).
+   MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
+   GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
+   Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.23';
+
+export const MAPLIBRE_VERSION='6.6.0';
+export const MAP_STYLES=Object.freeze({
+ positron:{label:'Hell',sub:'Positron · ruhig, Standard',url:'https://tiles.openfreemap.org/styles/positron',dark:false},
+ liberty:{label:'Farbig',sub:'Liberty',url:'https://tiles.openfreemap.org/styles/liberty',dark:false},
+ bright:{label:'Kräftig',sub:'Bright',url:'https://tiles.openfreemap.org/styles/bright',dark:false},
+ dark:{label:'Dunkel',sub:'Dark',url:'https://tiles.openfreemap.org/styles/dark',dark:true},
+ fiord:{label:'Nachtblau',sub:'Fiord',url:'https://tiles.openfreemap.org/styles/fiord',dark:true}});
+export const MAP_STYLE_DEFAULT='positron';
+const STYLE_KEY='wsp.dwd.map.style.v1';
+const ATTRIBUTION='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Daten von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+const GOLD='#d9b46a',BRONZE='#a8743f';
+
+export const normalizeMapStyle=s=>Object.hasOwn(MAP_STYLES,s)?s:MAP_STYLE_DEFAULT;
+export function readMapStyle(){try{return normalizeMapStyle(globalThis.localStorage?.getItem(STYLE_KEY));}catch{return MAP_STYLE_DEFAULT;}}
+export function saveMapStyle(s){s=normalizeMapStyle(s);try{globalThis.localStorage?.setItem(STYLE_KEY,s);}catch{}return s;}
+
+/* ---------- Geometrie (rein, testbar) ---------- */
+const R=6371.0088,rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+export function destination(lat,lon,km,az){
+ const d=km/R,b=rad(az),p1=rad(lat),l1=rad(lon);
+ const p2=Math.asin(Math.sin(p1)*Math.cos(d)+Math.cos(p1)*Math.sin(d)*Math.cos(b));
+ const l2=l1+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(p1),Math.cos(d)-Math.sin(p1)*Math.sin(p2));
+ return [((deg(l2)+540)%360)-180,deg(p2)];
+}
+export function circle(lat,lon,km,steps=96){const ring=[];for(let i=0;i<=steps;i++)ring.push(destination(lat,lon,km,i*360/steps));return ring;}
+export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null}){
+ const r=clampRadius(radius),stages=stageThresholds(r);
+ const rings={type:'FeatureCollection',features:stages.map((km,i)=>({type:'Feature',properties:{stage:i+1,outer:i===0},geometry:{type:'LineString',coordinates:circle(lat,lon,km)}}))};
+ const area={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circle(lat,lon,r)]}}]};
+ const home={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[lon,lat]}}]};
+ const strike={type:'FeatureCollection',features:lightning?.present&&Number.isFinite(lightning.km)&&Number.isFinite(lightning.azimuth)?[{type:'Feature',properties:{km:Math.round(lightning.km)},geometry:{type:'Point',coordinates:destination(lat,lon,lightning.km,lightning.azimuth)}}]:[]};
+ const b=circle(lat,lon,r*1.08,8),xs=b.map(p=>p[0]),ys=b.map(p=>p[1]);
+ return {rings,area,home,strike,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
+}
+
+/* ---------- Laden ---------- */
+let loading=null;
+export function loadMapLibre(){
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.23',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ return loading;
+}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.23',import.meta.url).href;root.appendChild(l);}
+const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
+
+function addLayers(map,f){
+ const add=(id,data)=>{if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data});};
+ add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);
+ const layer=l=>{if(!map.getLayer(l.id))map.addLayer(l);};
+ layer({id:'wsp-area-fill',type:'fill',source:'wsp-area',paint:{'fill-color':GOLD,'fill-opacity':0.06}});
+ layer({id:'wsp-rings',type:'line',source:'wsp-rings',paint:{'line-color':['case',['get','outer'],GOLD,BRONZE],'line-width':['case',['get','outer'],2.4,1.2],'line-dasharray':['case',['get','outer'],['literal',[1]],['literal',[2,2]]],'line-opacity':0.95}});
+ layer({id:'wsp-home',type:'circle',source:'wsp-home',paint:{'circle-radius':6,'circle-color':'#1c4fa8','circle-stroke-color':GOLD,'circle-stroke-width':2.5}});
+ layer({id:'wsp-strike-halo',type:'circle',source:'wsp-strike',paint:{'circle-radius':13,'circle-color':'#f0c66c','circle-opacity':0.28}});
+ layer({id:'wsp-strike',type:'circle',source:'wsp-strike',paint:{'circle-radius':6,'circle-color':'#f0c66c','circle-stroke-color':'#5b2f06','circle-stroke-width':1.5}});
+}
+
+const maps=new WeakMap();
+/* slot: sichtbares .dwd-map-slot-Element. state: {lat,lon,radius,lightning}. */
+export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject=null}={}){
+ if(!slot)return null;const cur=maps.get(c);
+ if(cur&&cur.slot===slot&&cur.map){updateDwdMap(c,state);return cur.map;}
+ destroyDwdMap(c);
+ if(!Number.isFinite(state?.lat)||!Number.isFinite(state?.lon)){slot.dataset.mapState='no_location';return null;}
+ if(!webgl()){slot.dataset.mapState='no_webgl';return null;}
+ slot.dataset.mapState='loading';const entry={slot,map:null,style};maps.set(c,entry);
+ try{
+  const ml=await loadMapLibre();if(maps.get(c)!==entry)return null;
+  ensureCSS(c.shadowRoot);
+  slot.innerHTML='<div class="dwd-map-canvas"></div><span class="dwd-map-label">DWD-Karte · Beobachtungsraum '+clampRadius(state.radius)+' km</span>';
+  const f=mapFeatures(state);
+  const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:styleObject||globalThis.__WSP_MAP_STYLE_OVERRIDE__||MAP_STYLES[normalizeMapStyle(style)].url,bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
+  map.addControl(new ml.AttributionControl({compact:true,customAttribution:ATTRIBUTION}));
+  map.touchZoomRotate.disableRotation();
+  entry.map=map;entry.state=state;
+  map.on('load',()=>{addLayers(map,mapFeatures(entry.state));slot.dataset.mapState='ready';});
+  map.on('error',()=>{if(slot.dataset.mapState!=='ready')slot.dataset.mapState='style_error';});
+  return map;
+ }catch{slot.dataset.mapState='load_error';maps.delete(c);return null;}
+}
+export function updateDwdMap(c,state){const e=maps.get(c);if(!e?.map)return;e.state={...e.state,...state};if(e.map.isStyleLoaded?.())addLayers(e.map,mapFeatures(e.state));}
+export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;}}
+export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map){e.style=s;e.map.setStyle(MAP_STYLES[s].url);e.map.once('styledata',()=>addLayers(e.map,mapFeatures(e.state)));}return s;}
+
+/* ---------- Einstellung mit Vorschaubildern ----------
+   Ein unsichtbares Kartenfenster rendert jeden Stil einmal am HA-Standort; die Bilder bleiben nur im Speicher. */
+const thumbs=new Map();let thumbRun=null;
+export function mapStyleSetting(){
+ const cur=readMapStyle();
+ return '<div class="aie-setting dwd-map-style"><span>Kartenstil · DWD-Karte</span><div class="dwd-map-style-grid" role="radiogroup" aria-label="Kartenstil">'+Object.entries(MAP_STYLES).map(([id,s])=>'<button type="button" data-aie-map-style="'+id+'" role="radio" aria-checked="'+(id===cur)+'" aria-pressed="'+(id===cur)+'"><span class="dwd-map-thumb'+(s.dark?' is-dark':'')+'" data-dwd-map-thumb="'+id+'">'+(thumbs.get(id)?'<img src="'+thumbs.get(id)+'" alt="">':'')+'</span><b>'+s.label+'</b><small>'+s.sub+'</small></button>').join('')+'</div><small>Gilt im PRO-Modus für die DWD-Karte in den Wetter-Meldungen. Vorschau am HA-Standort; Kartendaten von OpenFreeMap/OpenStreetMap.</small></div>';
+}
+export async function renderMapStyleThumbs(root,{lat,lon}){
+ if(thumbRun||!Number.isFinite(lat)||!Number.isFinite(lon)||!webgl())return;
+ const paint=()=>{for(const [id,src] of thumbs){const t=root.querySelector('[data-dwd-map-thumb="'+id+'"]');if(t&&!t.querySelector('img'))t.innerHTML='<img src="'+src+'" alt="">';}};
+ paint();if(thumbs.size===Object.keys(MAP_STYLES).length)return;
+ thumbRun=(async()=>{let host,map;try{
+  const ml=await loadMapLibre();host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:240px;height:150px';document.body.appendChild(host);
+  const f=mapFeatures({lat,lon,radius:30});
+  for(const [id,s] of Object.entries(MAP_STYLES)){if(thumbs.has(id))continue;
+   if(!map)map=new ml.Map({container:host,style:s.url,bounds:f.bounds,interactive:false,attributionControl:false,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});else map.setStyle(s.url);
+   await new Promise((ok,fail)=>{const t=setTimeout(()=>fail(new Error('timeout')),15000);map.once('idle',()=>{clearTimeout(t);ok();});});
+   try{thumbs.set(id,map.getCanvas().toDataURL('image/jpeg',0.72));}catch{}
+   paint();}
+ }catch{}finally{try{map?.remove();}catch{}host?.remove();thumbRun=null;}})();
+ return thumbRun;
+}
+export function mapStyleClick(c,b){const id=b.dataset.aieMapStyle;if(!id)return false;const s=setDwdMapStyle(c,id);for(const n of b.closest('.dwd-map-style-grid')?.querySelectorAll('[data-aie-map-style]')||[]){const on=n.dataset.aieMapStyle===s;n.setAttribute('aria-checked',String(on));n.setAttribute('aria-pressed',String(on));}return true;}
+
+export const dwdMapCSS=`
+.dwd-map-slot{position:relative}
+.dwd-map-slot[data-map-state=ready],.dwd-map-slot[data-map-state=loading]{padding:0;border-style:solid;background:#0b1322;overflow:hidden}
+.dwd-map-slot[data-map-state=ready]>strong,.dwd-map-slot[data-map-state=ready]>small{display:none}
+.dwd-map-canvas,.dwd-map-canvas.maplibregl-map{position:absolute!important;inset:0}
+.dwd-map-label{position:absolute;left:8px;top:8px;z-index:2;padding:3px 8px;border:1px solid ${GOLD};border-radius:999px;background:#0b1322d9;color:#f1d395;font:600 10px/1.3 system-ui;letter-spacing:.04em;pointer-events:none}
+.dwd-map-slot[data-map-state=no_webgl]::after,.dwd-map-slot[data-map-state=load_error]::after,.dwd-map-slot[data-map-state=style_error]::after,.dwd-map-slot[data-map-state=no_location]::after{content:'Karte zurzeit nicht verfügbar';font:400 11px/1.4 system-ui;color:#c9cfd9}
+.menu .aie-setting.dwd-map-style{display:block!important;grid-template-columns:none!important}
+.menu .aie-setting.dwd-map-style>*{grid-column:auto!important}
+.aie-setting.dwd-map-style>span{display:block;margin-bottom:4px}
+.aie-setting.dwd-map-style>small{display:block;font:400 11px/1.4 system-ui;color:#9fb0c0}
+.menu .dwd-map-style-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(98px,1fr))!important;gap:7px;width:100%!important;margin:6px 0 8px}
+.menu .menubox .aie-setting .dwd-map-style-grid>button[data-aie-map-style]{justify-self:stretch!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:3px;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px!important;text-align:left!important;text-transform:none!important;letter-spacing:normal!important;border:1px solid #c8ccd455!important;border-radius:8px!important;background:#0d0f14aa!important;box-shadow:none!important;cursor:pointer}
+.menu .menubox .dwd-map-style-grid>button::before,.menu .dwd-map-style-grid>button::after{display:none!important}
+.menu .menubox .aie-setting .dwd-map-style-grid>button[data-aie-map-style][aria-pressed="true"]{border-color:${GOLD}!important;box-shadow:0 0 0 1px ${GOLD} inset!important}
+.menu .menubox .dwd-map-thumb{display:block!important;aspect-ratio:8/5;width:100%!important;min-width:100%!important;align-self:stretch!important;max-width:none!important;height:auto!important;flex:none!important;border-radius:5px;overflow:hidden;background:linear-gradient(135deg,#e9edf1,#cfd7de)}
+.menu .menubox .dwd-map-thumb.is-dark,.dwd-map-thumb.is-dark{background:linear-gradient(135deg,#1b2430,#0d131b)}
+.dwd-map-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.dwd-map-style-grid b{font:600 11px/1.2 system-ui;color:#eef1f5}
+.dwd-map-style-grid small{font:400 9.5px/1.25 system-ui;color:#9fb0c0}
+`;
