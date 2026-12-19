@@ -20,6 +20,7 @@ async def main(cases):
             print(' viewmenu',vm)
             if vm and vm[1]>0:
                 await pg.screenshot(path=f'/tmp/dwd006/{name}-menu.png',clip={'x':max(0,vm[0]-120),'y':max(0,vm[1]-40),'width':min(w-max(0,vm[0]-120),900),'height':420})
+            info['pro']=await pg.evaluate("""()=>{const r=document.querySelector('weather-station-premium').shadowRoot;return {stamp:!r.querySelector('[data-pro-stamp]')?.hidden,sw:r.querySelector('[data-dwd-switch]')?!r.querySelector('[data-dwd-switch]').hidden:null,pair:!!r.querySelector('.dwd-status-pair'),status:r.querySelector('.status-row [data-status]')?.textContent}}""")
             print(name,json.dumps(info,ensure_ascii=False)[:1400]);print(' logs',logs[:6])
             await pg.close()
         await b.close()

@@ -72,7 +72,7 @@ export function updateDiagnostics(card){
    const title=`${LABEL[k]}: ${s.value} · ${s.status}${sun?' · '+sun.note+(sun.lux!==null?' ('+format(sun.lux,0)+' lx)':''):''} · Verlauf öffnen`;
    if(b.title!==title)b.title=title;if(b.getAttribute('aria-label')!==title)b.setAttribute('aria-label',title);
  }
- const avail=root.querySelector('.status-row > [data-status]');if(avail){avail.setAttribute('title','Verfügbarkeit aller konfigurierten Entitäten anzeigen');avail.setAttribute('aria-label',avail.textContent+' · Entitätsstatus öffnen');}
+ const avail=root.querySelector('.status-row [data-status]');if(avail){avail.setAttribute('title','Verfügbarkeit aller konfigurierten Entitäten anzeigen');avail.setAttribute('aria-label',avail.textContent+' · Entitätsstatus öffnen');}
  const dlg=root.querySelector('.menu[data-diagnostic-dialog]');
  if(dlg?.open){const k=dlg.dataset.diagnosticDialog;if(k==='availability')refreshAvailability(card);else card._set('[data-diag-current]',currentContent(card,k));}
 }
