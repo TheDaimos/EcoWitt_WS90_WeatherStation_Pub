@@ -3,12 +3,12 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.31';
-import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.31';
-import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.31';
+import {stationSeries,precipitationNowcast,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.32';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.32';
+import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.32';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.31';
-import {roadInputs} from './dwd-messages.js?v=3.8.31';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.32';
+import {roadInputs} from './dwd-messages.js?v=3.8.32';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -83,7 +83,7 @@ export function chartSVG(points,{min=null,max=null,yTicks=[],zero=null,from,to,x
  const id='fkg'+Math.random().toString(36).slice(2,7);
  return `<svg class="fk-chart" viewBox="0 0 ${W} ${H}" role="img"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${colors[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${colors[1]}" stop-opacity=".05"/></linearGradient></defs>`+
   yTicks.map(([v,l])=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="fk-grid"/><text x="${L-8}" y="${y(v)+7}" class="fk-ylab">${esc(l)}</text>`).join('')+
-  xTicks.map(([t,l])=>`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" class="fk-grid fk-vgrid"/><text x="${x(t)}" y="${H-10}" class="fk-xlab${l==='Jetzt'?' is-now':''}">${esc(l)}</text>`).join('')+
+  xTicks.map(([t,l],i,a)=>`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" class="fk-grid fk-vgrid"/><text x="${x(t)}" y="${H-10}" class="fk-xlab${l==='Jetzt'?' is-now':''}"${i===a.length-1&&a.length>1?' style="text-anchor:end"':''}>${esc(l)}</text>`).join('')+
   (zero!==null&&zero>=lo&&zero<=hi?`<line x1="${L}" x2="${W-R}" y1="${y(zero)}" y2="${y(zero)}" class="fk-zero"/><text x="${W-R-4}" y="${y(zero)-5}" class="fk-zero-lab">0 °C · Gefrierpunkt</text>`:'')+
   `<path d="${area}" fill="url(#${id}f)"/><path d="${line}" fill="none" stroke="url(#${id})" stroke-width="3.4" stroke-linejoin="round"/>`+
   (pts[0]?`<circle cx="${x(pts[0].t)}" cy="${y(pts[0].v)}" r="8" class="fk-now"/>`:'')+'</svg>';
@@ -174,7 +174,7 @@ export async function precipCard(c,now=Date.now()){
  const mosmixRow={icon:'☂',label:'Modell 12 h (MOSMIX)',value:s?(s.begin?precipClass(s.peak?.v)+' ab '+hm(s.begin)+' · '+de(s.sum)+' mm':'Trocken'):'—'};
  if(n){
   const begin=n.raining?'Es regnet':n.begin?win(n.begin):'Kein Regen bis '+hm(n.lastT);
-  const dur=n.begin?(n.openEnd?'über '+Math.round((n.lastT-n.begin)/60000)+' min':(n.durationMin-5)+'–'+(n.durationMin+5)+' min'):'—';
+  const dur=n.begin?(n.openEnd?'über '+Math.round((n.lastT-n.begin)/60000)+' min':(n.durationMin<=5?'kurz, etwa 5 min':(n.durationMin-5)+'–'+(n.durationMin+5)+' min')):'—';
   const yMax=Math.max(3,...pts.map(x=>x.v||0));
   return fachkarteMarkup({title:FACHKARTEN.precip,subtitle:'Standortbezogene Kurzfristprognose via WeatherRouter',
    kpis:[{icon:'☂',label:n.raining?'Aktuell':'Erwarteter Regenbeginn',value:begin,sub:'DWD-Radar und Radarvorhersage',tone:n.raining||n.begin?'warn':''},

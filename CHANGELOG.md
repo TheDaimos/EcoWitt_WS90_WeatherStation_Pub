@@ -1,3 +1,9 @@
+## 3.8.32 – 2026-12-19 · DEV
+- Diagramme der Fachkarten: Die letzte Zeitbeschriftung (z. B. „+120“, „+6h“, „+12“) wird nicht mehr am rechten Rand abgeschnitten.
+- Niederschlagsentwicklung: Sehr kurzer Regen zeigt „kurz, etwa 5 min“ statt „0–10 min“.
+- Passt zu WeatherRouter 1.0.6.3 (gepufferter Radar-Nowcast, Sofortantwort).
+- Rückfall: 3.8.31 (`0d26d1c`).
+
 ## 3.8.31 – 2026-12-19 · DEV
 - Fachkarten öffnen ohne Wartezeit: Im PRO-Modus lädt Weather Station Premium die WeatherRouter-Daten (Niederschlag, Wahrscheinlichkeit, Fahrbahnzustand und -temperatur, Radar-Nowcast) alle 5 Minuten im Hintergrund vor (nur bei sichtbarem Tab). Beim Öffnen wird sofort aus dem Vorrat angezeigt, ältere Daten (über 5 min) werden dabei im Hintergrund erneuert. Straßenwetter und Warnungen blockieren das Öffnen nicht mehr.
 - Glätteentwicklung: Einstufung nutzt dieselben Stufen wie die Diagrammachse (Gering, Leicht, Mittel, Hoch, Akut); der Widerspruch „Erhöht“ neben „Keine erhöhte Glättegefahr“ ist behoben.
