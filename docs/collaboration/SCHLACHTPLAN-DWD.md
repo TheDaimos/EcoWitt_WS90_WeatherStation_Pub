@@ -21,8 +21,8 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 |---|---|---|---|
 | S0 | Plan anlegen, Aufgabenstatus bereinigen (DWD-004 geliefert als 3.8.17) | DONE | dieser Commit |
 | **DWD-006 · PRO-Modus** | | | |
-| S1 | `frontend/pro-mode.js`: reine Zustandslogik `proState` (WR bereit + ≥1 nutzbare DWD-Capability → PRO; Entprellung beim Abschalten; sofort aus bei fehlendem/deaktiviertem WR). Nicht eingebunden, keine sichtbare Änderung. Gezielte Node-Tests. | TODO | |
-| S2 ★ | Designvorschau PRO-Stempel (CSS, metallisch tiefblau, leicht schräg, kein neues Bild-Asset) + Umschalter „DWD / Standard“ neben dem Ansichtstitel; Vorschau-HTML mit Szenarien, Bilder 390 px/Desktop. **STOPP Designabnahme.** | TODO | |
+| S1 | `frontend/pro-mode.js`: reine Zustandslogik `proState` (WR bereit + ≥1 nutzbare DWD-Capability → PRO; Entprellung beim Abschalten; sofort aus bei fehlendem/deaktiviertem WR). Nicht eingebunden, keine sichtbare Änderung. Gezielte Node-Tests. | DONE | `frontend/pro-mode.js`, Lese-Export `routerCapabilityState` in `pro-diagnostics.js` (nur Frontend; Runtime-Spiegel erst in S6). `node --test frontend/tests/test-dwd-006-pro-mode.mjs` 4/4 + DWD-001/004/3813 grün. Halten 90 s. |
+| S2 ★ | (nächster Schritt) Designvorschau PRO-Stempel (CSS, metallisch tiefblau, leicht schräg, kein neues Bild-Asset) + Umschalter „DWD / Standard“ neben dem Ansichtstitel; Vorschau-HTML mit Szenarien, Bilder 390 px/Desktop. **STOPP Designabnahme.** | TODO | |
 | S3 | Nach Abnahme: Stempel im Kopf einbinden (Zustand aus S1, keine eigene Abfrage), antippbar → bestehende WR-/DWD-Diagnose. | BLOCKED (S2) | |
 | S4 | Ansichtstausch: PRO → Standardansicht wird DWD-Gegenstück, Rückfall ohne WR; Wahl je Ansicht merken (bestehender View-Speicher). Umschalter aktiv. Tests: erkannt/nicht erkannt/Ausfall, Tausch/Rückfall, Merken, kein Umschalter ohne WR, 16 IDs unverändert. | BLOCKED (S2) | |
 | S5 | Standort-ID `home` an berührten Stellen durchreichen (§6.7), ohne sichtbare Änderung. | BLOCKED (S4) | |

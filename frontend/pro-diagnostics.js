@@ -230,6 +230,8 @@ export function updateOptionalRouter(c,{now=Date.now()}={}){
  }).finally(()=>{if(s.autoTask===task)s.autoTask=null;notifyRouterView(c);});
  s.autoTask=task;return task;
 }
+/* DWD-006: read-only view of the existing router state for the PRO mode; no request. */
+export function routerCapabilityState(c){const s=session(c);return {status:s.availability.status,ids:s.availability.status==='ready'?s.catalog.filter(eligible).map(x=>x.id):[]};}
 export function stopOptionalRouter(c){const s=session(c);s.autoEpoch++;s.autoAt=0;s.autoKey=null;const m=moonViewSession(c);m.epoch++;m.result=null;m.attemptAt=null;}
 const optionalAbsent=s=>['not_installed','not_detected','disabled'].includes(s.availability.status);
 const refreshDwdStatus=c=>execute(c,'dwd_status',{type:'weather_router/dwd_category_status'},false);
