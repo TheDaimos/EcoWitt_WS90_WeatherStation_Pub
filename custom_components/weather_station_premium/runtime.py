@@ -11,6 +11,7 @@ from homeassistant.helpers.storage import Store
 from .const import DOMAIN,VERSION
 from .engine import Engine
 from .model import ENTITIES,SOURCES,validate,reconcile_origins
+from .road import RoadMonitor,ROAD_ENTITIES,INTERVAL_S
 
 class StateLookup:
     def __init__(self,hass):self.hass=hass
@@ -33,6 +34,7 @@ class RuntimeData:
     loaded: bool=False
     closed: bool=False
     _clock: tuple | None=None
+    road: object=None
 
     @property
     def ready(self):return self.loaded and set(ENTITIES)<=self.registered
@@ -44,6 +46,21 @@ class RuntimeData:
         self.engine=Engine(self.entry.options['configuration'],saved.get('engine'))
         self.subscribe();self.unsubs.append(async_track_time_change(self.hass,self.clock,second=list(range(0,60,10))))
         self.refresh()
+        # DWD-003 R4: Glätte-/Straßensensoren über WeatherRouter (optional), alle 15 min, erster Lauf nach 60 s.
+        from datetime import timedelta
+        from homeassistant.helpers.event import async_track_time_interval
+        self.road=RoadMonitor(self.hass,lambda:self.entry.options['configuration'],self._road_changed)
+        self.unsubs.append(async_track_time_interval(self.hass,self._road_tick,timedelta(seconds=INTERVAL_S)))
+        self.unsubs.append(async_call_later(self.hass,60,self._road_tick))
+
+    @callback
+    def _road_tick(self,*_):
+        if not self.closed and self.road:self.hass.async_create_task(self.road.async_update())
+
+    @callback
+    def _road_changed(self):
+        if self.closed:return
+        for listener in tuple(self.listeners):listener()
 
     @callback
     def subscribe(self):
@@ -90,6 +107,7 @@ class RuntimeData:
     def state(self,eid):
         if eid=='sensor.wetterstation_konfiguration':
             return self.entry.options.get('revision',0),{'config':deepcopy(self.entry.options['configuration']),'backup':deepcopy(self.entry.options.get('backup',{})),'revision':self.entry.options.get('revision',0),'request':self.request,'error':self.error,'backend':'native','backend_version':VERSION,'setup':{'ready':self.ready,'complete':bool(self.entry.data.get('setup_complete'))},'legacy':{}}
+        if eid in ROAD_ENTITIES:return self.road.state(eid) if self.road else (None,{})
         value,attrs=self.engine.output.get(eid,(None,{}))
         if eid=='sensor.wetterstation_wetterzustand':attrs={**attrs,'backend_version':VERSION}
         if eid=='sensor.wetterstation_konfiguration_quellen':value=self.entry.options.get('revision',0)

@@ -465,3 +465,22 @@ icons:
 #     router = nur WeatherRouter, lokale Rollen werden für Meldungen ignoriert.
 #   Ein lokaler Wert gilt als aktuell, wenn die Entfernung in den letzten 20 Minuten aktualisiert wurde.
 # Ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / auto.
+
+# V3.8.28 · Glätte- und Straßensensoren (keine YAML-Option, automatisch von der Integration angelegt)
+# Voraussetzung: WeatherRouter ab 1.0.6.0 (Python-Brücke). Ohne WeatherRouter sind die vier Sensoren
+# „nicht verfügbar“; alles andere in Weather Station Premium bleibt unverändert.
+# Abruf über WeatherRouter alle 15 Minuten (erster Lauf 60 s nach dem Start), am HA-Standort:
+#   DWD-Straßenmessstelle (GMA): Fahrbahnzustand, Fahrbahntemperatur
+#   DWD-Fahrbahnprognose (SWSMOS): Zustand, Temperatur (bis 6 h voraus)
+#   eigene Station über die zugeordneten Rollen: temperature, dew_point, rain_rate, rain_detected, surface_moisture
+#
+#   binary_sensor.wetterstation_glaette_moeglich  an = gemessen, vorhergesagt oder möglich (Attribut „stufe“:
+#       measured > forecast > possible); aus = keine Glätte; nicht verfügbar ohne Straßenmessung und Prognose.
+#   sensor.wetterstation_fahrbahnzustand          Trocken, Feucht, Nass, Reif, Schnee, Eis, Glatteis, Nicht trocken
+#                                                 (nur Messstelle, höchstens 60 min alt)
+#   sensor.wetterstation_fahrbahntemperatur       °C an der Messstelle (Recorder-Statistik)
+#   sensor.wetterstation_glaette_prognose         z. B. „Überfrierende Nässe vorhergesagt“ oder „Keine Glätte vorhergesagt“
+# Attribute: bewertung, art (ice/snow/frost/freezing_wet/black_ice), hinweise, messstelle, entfernung_km,
+# messalter_min, geprueft, grund (bereit, weatherrouter_nicht_installiert, weatherrouter_ohne_bruecke, standort_fehlt).
+# Gemessenes stammt nur von der DWD-Messstelle; „möglich“ ist eine Einschätzung, keine Bestätigung.
+# Gleiche Regeln wie die Straßenmeldungen in der Karte (tests/fixtures/dwd-road-cases.json).

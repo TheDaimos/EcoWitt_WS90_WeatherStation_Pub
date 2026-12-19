@@ -1,0 +1,251 @@
+"""DWD-003 R4 · Glätte- und Straßensensoren (Weather Station Premium by Christian Köhler).
+
+Python-Port der Frontend-Bewertung `frontend/dwd-road.js` (gleiche Regeln, gleiche Testfälle
+`tests/fixtures/dwd-road-cases.json`). Daten ausschließlich über WeatherRouter (Consumer V1,
+In-Process-Brücke ab WR 1.0.6.0); ohne WeatherRouter bleiben die vier Sensoren nicht verfügbar,
+alles andere in Weather Station Premium läuft unverändert.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import importlib
+import math
+from typing import Any
+
+from .model import SOURCES, converted
+
+OBS_CODES = {0: "dry", 1: "moist", 2: "wet", 3: "rime", 4: "snow", 5: "ice", 6: "glaze", 7: "not_dry"}
+FORECAST_CODES = {1: "dry", 2: "moist", 3: "snow", 4: "rime", 5: "freezing_wet", 6: "glaze"}
+CONDITION_LABELS = {"dry": "Trocken", "moist": "Feucht", "wet": "Nass", "rime": "Reif", "snow": "Schnee", "ice": "Eis", "glaze": "Glatteis", "not_dry": "Nicht trocken", "freezing_wet": "Gefrierende Nässe"}
+KIND_LABELS = {"ice": "Eisglätte", "snow": "Schneeglätte", "frost": "Reifglätte", "freezing_wet": "Überfrierende Nässe", "black_ice": "Blitzeis"}
+OBS_MAX_AGE_MIN = 60
+FORECAST_HOURS = 6
+FREEZE_C = 0.5
+INTERVAL_S = 15 * 60
+
+ENTITY_POSSIBLE = "binary_sensor.wetterstation_glaette_moeglich"
+ENTITY_CONDITION = "sensor.wetterstation_fahrbahnzustand"
+ENTITY_TEMPERATURE = "sensor.wetterstation_fahrbahntemperatur"
+ENTITY_FORECAST = "sensor.wetterstation_glaette_prognose"
+ROAD_ENTITIES = (ENTITY_POSSIBLE, ENTITY_CONDITION, ENTITY_TEMPERATURE, ENTITY_FORECAST)
+
+CAPS = {
+    "obs_condition": ("weather.observation.road_surface_condition", "station", "condition"),
+    "obs_temperature": ("weather.observation.road_surface_temperature", "station", "temperature"),
+    "fc_condition": ("weather.point.road_surface_condition", "model", "condition"),
+    "fc_temperature": ("weather.point.road_surface_temperature", "model", "temperature"),
+}
+
+
+def _n(v: Any) -> float | None:
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
+
+
+def _fmt(v: float) -> str:
+    return str(round(v * 10) / 10).rstrip("0").rstrip(".").replace(".", ",") if v != int(v) else str(int(v))
+
+
+def _fmt_h(h: float) -> str:
+    return "unter 1 h" if h < 1 else f"{int(h)}–{int(h) + 1} h"
+
+
+def assess_road(obs: dict | None = None, forecast: dict | None = None, local: dict | None = None) -> dict:
+    """Gleiche Regeln wie assessRoad() im Frontend."""
+    evidence: list[str] = []
+    o = obs if obs and _n(obs.get("age_min")) is not None and obs["age_min"] <= OBS_MAX_AGE_MIN else None
+    oc = OBS_CODES.get(o.get("condition")) if o else None
+    ot = _n(o.get("temperature")) if o else None
+    local = local or {}
+    lt, ld, lr = _n(local.get("temperature")), _n(local.get("dew_point")), _n(local.get("rain_rate"))
+    lw = local.get("wet") is True or (lr is not None and lr > 0)
+    if obs and not o:
+        evidence.append("Straßenmessung zu alt")
+    if oc in ("ice", "glaze"):
+        return _result("measured", "ice", o, oc, ot, None, evidence + [f"Messstelle meldet {CONDITION_LABELS[oc]}"])
+    if oc == "snow":
+        return _result("measured", "snow", o, oc, ot, None, evidence + ["Messstelle meldet Schnee"])
+    if oc == "rime":
+        return _result("measured", "frost", o, oc, ot, None, evidence + ["Messstelle meldet Reif"])
+    fh = _n(forecast.get("hours_ahead")) if forecast else None
+    fc = FORECAST_CODES.get(forecast.get("condition")) if forecast and fh is not None and 0 <= fh <= FORECAST_HOURS else None
+    fkind = {"glaze": "ice", "freezing_wet": "freezing_wet", "snow": "snow", "rime": "frost"}.get(fc)
+    possible = None
+    if oc in ("moist", "wet", "not_dry") and ot is not None and ot <= FREEZE_C:
+        possible = ("freezing_wet", f"Nasse Fahrbahn bei {_fmt(ot)} °C")
+    elif lw and ((lt is not None and lt <= FREEZE_C) or (ot is not None and ot <= 0)):
+        possible = ("black_ice", "Niederschlag/Nässe bei Frost" + (f" (lokal {_fmt(lt)} °C)" if lt is not None else ""))
+    elif ot is not None and ot <= 0 and lt is not None and ld is not None and lt - ld <= 1:
+        possible = ("frost", "Fahrbahn unter 0 °C bei feuchter Luft")
+    if fkind and not (possible and possible[0] == "black_ice"):
+        return _result("forecast", fkind, o, oc, ot, forecast, evidence + [f"Prognose: {CONDITION_LABELS[fc]} in {_fmt_h(fh)}"])
+    if possible:
+        return _result("possible", possible[0], o, oc, ot, forecast, evidence + [possible[1]])
+    return _result("none", None, o, oc, ot, None, evidence)
+
+
+def _result(level, kind, o, oc, ot, forecast, evidence):
+    if level == "none":
+        label = "Keine Glätte gemeldet" if oc else "Keine Glättehinweise"
+    else:
+        label = KIND_LABELS[kind] + {"measured": " gemessen", "forecast": " vorhergesagt", "possible": " möglich"}[level]
+    return {
+        "level": level, "kind": kind, "label": label, "slippery_possible": level != "none",
+        "road_condition": CONDITION_LABELS[oc] if oc else None, "road_temperature": ot,
+        "station": (o or {}).get("station"), "distance_km": _n((o or {}).get("distance_km")),
+        "observation_age_min": _n((o or {}).get("age_min")),
+        "forecast_hours": _n(forecast.get("hours_ahead")) if level == "forecast" and forecast else None,
+        "evidence": evidence,
+    }
+
+
+def _time(v: Any) -> datetime | None:
+    if not isinstance(v, str):
+        return None
+    try:
+        t = datetime.fromisoformat(v.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def parse_resolution(raw: Any, capability: str, source_class: str, kind: str) -> dict | None:
+    """Wie normalizeRoadValue() im Frontend: nur bestätigte DWD-Werte, sonst None."""
+    if not isinstance(raw, dict) or raw.get("status") != "ready" or raw.get("capability") != capability:
+        return None
+    if raw.get("contract_version") not in (None, 1):
+        return None
+    res, prov = raw.get("resource") or {}, raw.get("provenance") or {}
+    if res.get("type") != "value" or prov.get("provider_id") != "dwd" or prov.get("source_class") != source_class:
+        return None
+    if (raw.get("freshness") or {}).get("stale") is True:
+        return None
+    v = ((res.get("payload") or {}).get("values") or {}).get(capability)
+    if not isinstance(v, dict) or _n(v.get("value")) is None:
+        return None
+    if kind == "condition":
+        ok = v.get("unit") == "dwd_swsmos_RC" if source_class == "model" else v.get("unit") in ("dwd_020241", "wmo_020138")
+        if not ok or not float(v["value"]).is_integer():
+            return None
+        value: Any = int(v["value"])
+    else:
+        if v.get("unit") != "°C" or not -120 <= v["value"] <= 100:
+            return None
+        value = float(v["value"])
+    stamp = _time(v.get("data_time")) or _time((raw.get("freshness") or {}).get("data_time"))
+    valid = _time(v.get("valid_at")) if source_class == "model" else None
+    if stamp is None or (source_class == "model" and valid is None):
+        return None
+    station = v.get("station") if isinstance(v.get("station"), dict) else {}
+    dist = _n(v.get("distance_km"))
+    if dist is None:
+        dist = _n(station.get("distance_km"))
+    return {"value": value, "data_time": stamp, "valid_at": valid, "station": str(station.get("station_id"))[:32] if station.get("station_id") else None, "distance_km": dist}
+
+
+def build_inputs(rows: dict[str, dict | None], local: dict, now: datetime) -> tuple[dict | None, dict | None, dict]:
+    oc, ot, fc, ft = (rows.get(k) for k in ("obs_condition", "obs_temperature", "fc_condition", "fc_temperature"))
+    obs = None
+    if oc or ot:
+        first = oc or ot
+        obs = {"condition": oc["value"] if oc else None, "temperature": ot["value"] if ot else None,
+               "age_min": (now - first["data_time"]).total_seconds() / 60,
+               "station": (oc or {}).get("station") or (ot or {}).get("station"),
+               "distance_km": (oc or {}).get("distance_km") if (oc or {}).get("distance_km") is not None else (ot or {}).get("distance_km")}
+    forecast = None
+    if fc:
+        forecast = {"condition": fc["value"], "temperature": ft["value"] if ft else None, "hours_ahead": (fc["valid_at"] - now).total_seconds() / 3600}
+    return obs, forecast, local
+
+
+def local_inputs(hass: Any, configuration: dict) -> dict:
+    """Eigene Station über die konfigurierten Rollen (keine Entity-ID im Code)."""
+    sources = configuration.get("sources", {})
+
+    def read(role: str):
+        src = sources.get(role) or {}
+        if src.get("mode") not in ("entity", "auto") or not src.get("entity") or role not in SOURCES:
+            return None
+        return converted(hass.states.get(src["entity"]), SOURCES[role])
+
+    wet = read("rain_detected") == 1 or read("surface_moisture") == 1
+    return {"temperature": read("temperature"), "dew_point": read("dew_point"), "rain_rate": read("rain_rate"), "wet": wet}
+
+
+def entity_states(result: dict | None, obs: dict | None, forecast: dict | None, meta: dict) -> dict[str, tuple[Any, dict]]:
+    """Werte für die vier Sensoren. None = nicht verfügbar (kein WeatherRouter / keine Daten)."""
+    base = {"quelle": "Deutscher Wetterdienst über WeatherRouter", **meta}
+    if result is None:
+        return {e: (None, dict(base)) for e in ROAD_ENTITIES}
+    attrs = {**base, "stufe": result["level"], "art": result["kind"], "bewertung": result["label"], "hinweise": result["evidence"],
+             "messstelle": result["station"], "entfernung_km": result["distance_km"], "messalter_min": None if result["observation_age_min"] is None else round(result["observation_age_min"])}
+    assessable = obs is not None or forecast is not None or result["level"] != "none"
+    fc_attrs = {**base}
+    if forecast is not None:
+        fc_attrs.update(zustand=CONDITION_LABELS.get(FORECAST_CODES.get(forecast.get("condition")), None), in_stunden=round(forecast["hours_ahead"], 1), temperatur=forecast.get("temperature"))
+    fc_value = None
+    if forecast is not None:
+        fc_value = result["label"] if result["level"] == "forecast" else "Keine Glätte vorhergesagt"
+    return {
+        ENTITY_POSSIBLE: (result["slippery_possible"] if assessable else None, attrs),
+        ENTITY_CONDITION: (result["road_condition"], attrs),
+        ENTITY_TEMPERATURE: (None if result["road_temperature"] is None else round(result["road_temperature"], 1), attrs),
+        ENTITY_FORECAST: (fc_value, fc_attrs),
+    }
+
+
+def bridge():
+    """WeatherRouter-Brücke optional laden; ohne WR (oder älter als 1.0.6.0) None."""
+    try:
+        return importlib.import_module("custom_components.weather_router.consumer_bridge")
+    except Exception:  # ImportError und alles Weitere: WSP bleibt unberührt
+        return None
+
+
+class RoadMonitor:
+    """Abruf alle 15 min, nie parallel; Ergebnis über runtime.state()."""
+
+    def __init__(self, hass: Any, configuration_getter, on_update) -> None:
+        self.hass = hass
+        self._config = configuration_getter
+        self._on_update = on_update
+        self._busy = False
+        self.states: dict[str, tuple[Any, dict]] = entity_states(None, None, None, {"grund": "noch_nicht_geprueft"})
+
+    def state(self, eid: str) -> tuple[Any, dict]:
+        return self.states.get(eid, (None, {}))
+
+    async def async_update(self, *_: Any) -> None:
+        if self._busy:
+            return
+        self._busy = True
+        try:
+            self.states = await self._collect()
+        finally:
+            self._busy = False
+        self._on_update()
+
+    async def _collect(self) -> dict[str, tuple[Any, dict]]:
+        now = datetime.now(timezone.utc)
+        meta = {"geprueft": now.isoformat(timespec="seconds")}
+        if "weather_router" not in self.hass.config.components:
+            return entity_states(None, None, None, {**meta, "grund": "weatherrouter_nicht_installiert"})
+        mod = bridge()
+        if mod is None:
+            return entity_states(None, None, None, {**meta, "grund": "weatherrouter_ohne_bruecke"})
+        lat, lon = _n(self.hass.config.latitude), _n(self.hass.config.longitude)
+        if lat is None or lon is None:
+            return entity_states(None, None, None, {**meta, "grund": "standort_fehlt"})
+        rows: dict[str, dict | None] = {}
+        for key, (cap, cls, kind) in CAPS.items():
+            req = {"contract_version": 1, "capability": cap, "context": {"type": "point", "latitude": lat, "longitude": lon},
+                   "time": {"mode": "latest"}, "requirements": {"resource_types": ["value"], "source_classes": [cls]},
+                   "consumer_id": "weather_station_premium"}
+            try:
+                rows[key] = parse_resolution(await mod.async_consumer_resolve(self.hass, req), cap, cls, kind)
+            except Exception:
+                rows[key] = None
+        obs, forecast, local = build_inputs(rows, local_inputs(self.hass, self._config()), now)
+        if obs and obs["age_min"] > OBS_MAX_AGE_MIN:
+            pass  # assess_road ignoriert veraltete Messungen selbst
+        result = assess_road(obs, forecast, local)
+        return entity_states(result, obs, forecast, {**meta, "grund": "bereit"})

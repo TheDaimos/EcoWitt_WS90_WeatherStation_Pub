@@ -640,6 +640,36 @@
       "unique_id": "wsp_aie_confirmed",
       "domain": "sensor",
       "has_availability": false
+    },
+    "binary_sensor.wetterstation_glaette_moeglich": {
+      "name": "Wetterstation Glätte möglich",
+      "unique_id": "wsp_dwd_road_slippery",
+      "domain": "binary_sensor",
+      "device_class": "safety",
+      "has_availability": true
+    },
+    "sensor.wetterstation_fahrbahnzustand": {
+      "name": "Wetterstation Fahrbahnzustand",
+      "unique_id": "wsp_dwd_road_condition",
+      "domain": "sensor",
+      "icon": "mdi:road-variant",
+      "has_availability": true
+    },
+    "sensor.wetterstation_fahrbahntemperatur": {
+      "name": "Wetterstation Fahrbahntemperatur",
+      "unique_id": "wsp_dwd_road_temperature",
+      "domain": "sensor",
+      "unit_of_measurement": "°C",
+      "state_class": "measurement",
+      "device_class": "temperature",
+      "has_availability": true
+    },
+    "sensor.wetterstation_glaette_prognose": {
+      "name": "Wetterstation Glätte-Prognose",
+      "unique_id": "wsp_dwd_road_forecast",
+      "domain": "sensor",
+      "icon": "mdi:snowflake-alert",
+      "has_availability": true
     }
   }
 }
