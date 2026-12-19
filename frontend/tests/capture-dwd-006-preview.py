@@ -19,7 +19,7 @@ async def main(cases):
             vm=await pg.evaluate("""()=>{const r=document.querySelector('weather-station-premium').shadowRoot.querySelector('[data-view-menu]');const b=r?.getBoundingClientRect();return b?[b.x,b.y,b.width,b.height]:null}""")
             print(' viewmenu',vm)
             if vm and vm[1]>0:
-                await pg.screenshot(path=f'/tmp/dwd006/{name}-menu.png',clip={'x':max(0,vm[0]-120),'y':max(0,vm[1]-40),'width':min(w-max(0,vm[0]-120),vm[2]+420),'height':vm[3]+80})
+                await pg.screenshot(path=f'/tmp/dwd006/{name}-menu.png',clip={'x':max(0,vm[0]-120),'y':max(0,vm[1]-40),'width':min(w-max(0,vm[0]-120),900),'height':420})
             print(name,json.dumps(info,ensure_ascii=False)[:1400]);print(' logs',logs[:6])
             await pg.close()
         await b.close()

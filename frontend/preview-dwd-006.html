@@ -55,14 +55,16 @@ const proCSS=`
 .wsp-pro-by i{}
 @container station (min-width:760px){.wsp-pro-by{display:block}.wsp-pro-stamp{right:-104px;top:44%}.wsp-pro-stamp b{font-size:12px}}
 .wsp-pro-by i{font-style:normal;color:#e5ca95}
-.dwd-mode-switch{display:inline-flex;align-items:center;margin-left:6px;padding:2px;border-radius:999px;background:#0d0f14cc;box-shadow:inset 0 0 0 1px #c8ccd455;vertical-align:middle}
-.dwd-mode-switch button{all:unset;cursor:pointer;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#c9cfd9;line-height:1.2}
+.dwd-status-pair{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.dwd-mode-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:#0d0f14cc;box-shadow:inset 0 0 0 1px #c8ccd455}
+.dwd-mode-switch button{all:unset;cursor:pointer;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#c9cfd9;line-height:1.2}
+@container station (min-width:760px){.system-drawer .status-row:has(.dwd-status-pair){flex-wrap:nowrap;justify-content:space-between}.dwd-status-pair{gap:5px}.dwd-mode-switch button{padding:3px 7px;font-size:9.5px;letter-spacing:.05em}}
 .dwd-mode-switch button[aria-pressed="true"]{color:#1b140a;background:linear-gradient(180deg,#fff1ce,#e5ca95 45%,#b08a4f);box-shadow:0 1px 2px #0008}
 `;
 setTimeout(()=>{const r=card.shadowRoot,view=new URLSearchParams(location.search).get('view')||'dwd_overview';if(scenario==='absent')return;
  const st=document.createElement('style');st.textContent=proCSS;r.appendChild(st);
  const lock=r.querySelector('.wsp-brand-stack');lock.insertAdjacentHTML('beforeend','<button type="button" class="wsp-pro-stamp" title="WeatherRouter PRO · Status anzeigen" aria-label="PRO-Modus aktiv · Status anzeigen"><b>PRO</b><span class="wsp-pro-by">powered by · <i>WeatherRouter</i></span></button>');
- if(view!=='dwd_overview'){const b=r.querySelector('[data-view-menu]');b.insertAdjacentHTML('afterend','<span class="dwd-mode-switch" role="group" aria-label="Ansicht DWD oder Standard"><button type="button" aria-pressed="true">DWD</button><button type="button" aria-pressed="false">Standard</button></span>');
+ if(view!=='dwd_overview'){const st0=r.querySelector('.system-drawer .status-row>[data-status]');const pair=document.createElement('span');pair.className='dwd-status-pair';st0.before(pair);pair.insertAdjacentHTML('beforeend','<span class="dwd-mode-switch" role="group" aria-label="Ansicht DWD oder Standard"><button type="button" aria-pressed="true">DWD</button><button type="button" aria-pressed="false">Standard</button></span>');pair.appendChild(st0);
   r.querySelectorAll('.dwd-mode-switch button').forEach(x=>x.onclick=()=>{r.querySelectorAll('.dwd-mode-switch button').forEach(y=>y.setAttribute('aria-pressed',String(y===x)));});}
 },2500);
 </script></html>
