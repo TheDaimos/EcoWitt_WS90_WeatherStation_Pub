@@ -1,3 +1,12 @@
+# V3.8.27 DEV · Straßenmeldungen (Glätte)
+
+Weather Station Premium by Christian Köhler.
+
+- **Glättebewertung** aus DWD-Straßenmessstelle (Fahrbahnzustand, Fahrbahntemperatur), DWD-Fahrbahnprognose (SWSMOS, bis 6 h) und eigener Station (Temperatur, Taupunkt, Regenrate, Regen-/Oberflächennässe). Stufen: gemessen (Eis/Glatteis, Schnee, Reif) > vorhergesagt > möglich (überfrierende Nässe, Blitzeis, Reif bei Fahrbahn unter 0 °C) > keine. Gemessenes wird nie aus Prognose oder lokalen Werten abgeleitet; Straßenmessungen älter als 60 min zählen nicht.
+- **Straßenmeldungen** im Wetter-Meldungen-Drop-down (❄, Kennzeichnung Beobachtung/Prognose/Einschätzung, mit Messstelle und Entfernung), nur bei Wechsel. Ohne Straßenmessung und Prognose keine „keine Glätte“-Aussage.
+- Straßenwerte werden in DWD-Ansichten mit PRO höchstens alle 15 Minuten über den vorhandenen Straßenwetter-Abruf geholt.
+- DWD-Karte: Quellenangabe startet eingeklappt.
+
 # V3.8.26 DEV · DWD-Karte mobil ein- und ausklappbar
 
 Weather Station Premium by Christian Köhler.
