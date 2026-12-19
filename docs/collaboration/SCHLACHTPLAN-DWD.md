@@ -19,10 +19,11 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 
 | ID | Schritt | Status | Commit / Ergebnis |
 |---|---|---|---|
+| S0a | Testmarker `test-dwd-001-overview.mjs` 3.8.17→3.8.18 (Freigabe Christian 19.12.) | DONE | 4/4 grün |
 | S0 | Plan anlegen, Aufgabenstatus bereinigen (DWD-004 geliefert als 3.8.17) | DONE | dieser Commit |
 | **DWD-006 · PRO-Modus** | | | |
 | S1 | `frontend/pro-mode.js`: reine Zustandslogik `proState` (WR bereit + ≥1 nutzbare DWD-Capability → PRO; Entprellung beim Abschalten; sofort aus bei fehlendem/deaktiviertem WR). Nicht eingebunden, keine sichtbare Änderung. Gezielte Node-Tests. | DONE | `frontend/pro-mode.js`, Lese-Export `routerCapabilityState` in `pro-diagnostics.js` (nur Frontend; Runtime-Spiegel erst in S6). `node --test frontend/tests/test-dwd-006-pro-mode.mjs` 4/4 + DWD-001/004/3813 grün. Halten 90 s. |
-| S2 ★ | (nächster Schritt) Designvorschau PRO-Stempel (CSS, metallisch tiefblau, leicht schräg, kein neues Bild-Asset) + Umschalter „DWD / Standard“ neben dem Ansichtstitel; Vorschau-HTML mit Szenarien, Bilder 390 px/Desktop. **STOPP Designabnahme.** | TODO | |
+| S2 ★ | Designvorschau PRO-Stempel (CSS, metallisch tiefblau, leicht schräg, kein neues Bild-Asset) + Umschalter „DWD / Standard“ neben dem Ansichtstitel; Vorschau-HTML mit Szenarien, Bilder 390 px/Desktop. **STOPP Designabnahme.** | REVIEW – wartet auf Designabnahme | `frontend/preview-dwd-006.html` (`?scenario=ready&view=master_dwd`, `&wide=1`, `scenario=absent`), Bilder `docs/collaboration/previews/DWD-006/`, Aufnahme `frontend/tests/capture-dwd-006-preview.py`. Stempel reines CSS in der Wortmarke (mobil klein rechts am Emblem, ab 760 px neben der Wortmarke mit „powered by · WeatherRouter“). Umschalter in der Steuerleiste neben „Ansicht“, weil die Standardansichten keinen sichtbaren Titel haben. Offen: Ort des Umschalters, Farbe/Neigung des Stempels. |
 | S3 | Nach Abnahme: Stempel im Kopf einbinden (Zustand aus S1, keine eigene Abfrage), antippbar → bestehende WR-/DWD-Diagnose. | BLOCKED (S2) | |
 | S4 | Ansichtstausch: PRO → Standardansicht wird DWD-Gegenstück, Rückfall ohne WR; Wahl je Ansicht merken (bestehender View-Speicher). Umschalter aktiv. Tests: erkannt/nicht erkannt/Ausfall, Tausch/Rückfall, Merken, kein Umschalter ohne WR, 16 IDs unverändert. | BLOCKED (S2) | |
 | S5 | Standort-ID `home` an berührten Stellen durchreichen (§6.7), ohne sichtbare Änderung. | BLOCKED (S4) | |
@@ -35,7 +36,7 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 | **Später (eigene Freigaben)** | DWD-002 Prognose, DWD-003 Straßenwetter, DWD-005 Stufen 2–4 (Radar-Karte, Stationsring – braucht WR-Erweiterung, Annäherung), Menüfilterung §6.3 | QUEUED | |
 
 ## Befunde
-- 2026-12-19: `frontend/tests/test-dwd-001-overview.mjs` hat schon auf `b574135` (3.8.18) 3 Fehler (Erkennung bleibt `not_checked` statt `optional`/`ready`; vermutlich geänderter Erkennungsablauf im Diagnose-Cockpit). Nicht durch S1 verursacht. Test nicht abschwächen; Ursache klären vor S6 (Freigabe Christian, falls die Prüfung angepasst werden muss).
+- 2026-12-19: `frontend/tests/test-dwd-001-overview.mjs` hat schon auf `b574135` (3.8.18) 3 Fehler (Erkennung bleibt `not_checked` statt `optional`/`ready`; vermutlich geänderter Erkennungsablauf im Diagnose-Cockpit). Ursache: Test importierte `pro-diagnostics.js?v=3.8.17`, Laufzeit `?v=3.8.18` (zwei Modulinstanzen). Behoben in S0a, Prüfungen unverändert.
 
 ## Offene Abnahmen (nicht Teil dieses Plans)
 - WR 1.0.5.9 DEV (WR-DWD-005/006): Diagnose vom 17.12. zeigt `municipality_coverage_proven`/`no_active_warnings`; CDC-Takt noch länger beobachten.
