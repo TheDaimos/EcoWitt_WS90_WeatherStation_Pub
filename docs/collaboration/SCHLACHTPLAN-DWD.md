@@ -35,7 +35,7 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 | S10 | DEV-Lieferung. **STOPP.** | BLOCKED | |
 | **Später (eigene Freigaben)** | DWD-002 Prognose, DWD-003 Straßenwetter, DWD-005 Stufen 2–4 (Radar-Karte, Stationsring – braucht WR-Erweiterung, Annäherung), Menüfilterung §6.3 | QUEUED | |
 
-| S6b ★ | PRO-Stempel im GewitterRadar-Look (Wunsch Christian 19.12.): Stempel aus `gewitterradar-pro-wordmark-v1.png` (GR `183c8fd1`) mit den Lücken des Originals freigestellt → `frontend/assets/wsp-pro-stamp.webp` (330×233). Mobil/Querformat über dem Bandende, ab 1100 px neben der Wortmarke mit „powered by“. Vorschau `previews/DWD-006/pro-stamp-gr-look.jpg`. | REVIEW – nach Abnahme als 3.8.20 DEV liefern | |
+| S6b ★ | PRO-Stempel im GewitterRadar-Look (Wunsch Christian 19.12.): Stempel aus `gewitterradar-pro-wordmark-v1.png` (GR `183c8fd1`) mit den Lücken des Originals freigestellt → `frontend/assets/wsp-pro-stamp.webp` (330×233). Mobil/Querformat über dem Bandende, ab 1100 px neben der Wortmarke mit „powered by“. Vorschau `previews/DWD-006/pro-stamp-gr-look.jpg`. | DONE – Variante „wie gezeigt“ freigegeben 19.12. 14:08, geliefert als 3.8.20 DEV; ohne WR kein Stempel (Browserprüfung `absent`) | **STOPP DEV-Abnahme VM109** |
 
 ## Befunde
 - 2026-12-19: `frontend/tests/test-dwd-001-overview.mjs` hat schon auf `b574135` (3.8.18) 3 Fehler (Erkennung bleibt `not_checked` statt `optional`/`ready`; vermutlich geänderter Erkennungsablauf im Diagnose-Cockpit). Ursache: Test importierte `pro-diagnostics.js?v=3.8.17`, Laufzeit `?v=3.8.18` (zwei Modulinstanzen). Behoben in S0a, Prüfungen unverändert.

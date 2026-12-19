@@ -1,3 +1,10 @@
+# V3.8.20 DEV · PRO-Stempel im GewitterRadar-Look
+
+Weather Station Premium by Christian Köhler.
+
+- Der PRO-Stempel ist jetzt Christians Stempel aus GewitterRadar, bewusst mit dem unvollständigen, gestempelten Look des Originals (`assets/wsp-pro-stamp.webp`). Schmal und im Querformat am Bandende der Wortmarke, ab 1100 px Kartenbreite daneben mit „powered by · WeatherRouter“.
+- Sonst keine Änderung gegenüber 3.8.19.
+
 # V3.8.19 DEV · PRO-Modus mit WeatherRouter
 
 Weather Station Premium by Christian Köhler.

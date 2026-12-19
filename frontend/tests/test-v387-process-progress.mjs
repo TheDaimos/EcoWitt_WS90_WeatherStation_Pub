@@ -6,7 +6,7 @@ const rows=[{id:'weather.warning.official',enabled:true,available:true,resource_
 const catalog={schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:rows};
 const dwd={schema:'weather_router.dwd_category_health.v1',source:'weather_router',groups:[{products:[{id:'official_warnings',status:'no_active_warning',reason:'no_active_warning',selected:true,supported:true}]}]};
 function fixture(intercept){
- const calls=[];const c={frontendVersion:'3.8.19 DEV',_rawHass:{config:{latitude:53,longitude:10},callWS:async q=>{
+ const calls=[];const c={frontendVersion:'3.8.20 DEV',_rawHass:{config:{latitude:53,longitude:10},callWS:async q=>{
   calls.push(q);const o=await intercept?.(q);if(o!==undefined)return o;
   if(q.type.endsWith('/discovery'))return discovery;if(q.type.endsWith('/capabilities'))return catalog;
   if(q.type==='weather_router/dwd_category_status')return dwd;
