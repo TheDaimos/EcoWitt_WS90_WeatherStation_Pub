@@ -1,5 +1,5 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.29';
+import {celestial} from './astronomy.js?v=3.8.30';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.29',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.30',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -251,6 +251,8 @@ async function refreshCatalog(c,reset=false,shouldContinue=()=>true){
 }
 /* F1–F5: Prognose-/Messreihe am Standort `home` über weather_router/consumer/station_series (z. B. SWSMOS, MOSMIX). */
 export async function stationSeries(c,capability,{hours=12,now=Date.now(),limit=48,locationId=HOME_LOCATION}={}){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const row=s.catalog.find(x=>x.id===capability);if(!row||!row.enabled||!row.available)throw {code:'not_available_in_catalog'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),{type:requestType('station_series'),contract_version:1,capability,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},start:new Date(now-5*60000).toISOString(),end:new Date(now+hours*3600000).toISOString(),limit,consumer_id:'weather_station_premium'});}
+/* F5: Radar-Nowcast am Standort (WR ≥ 1.0.6.2, weather_router/consumer/precipitation_nowcast). */
+export async function precipitationNowcast(c,{locationId=HOME_LOCATION}={}){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),{type:requestType('precipitation_nowcast'),contract_version:1,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},consumer_id:'weather_station_premium'});}
 /* DWD-005: einzelner Abruf einer im Katalog freigegebenen Fähigkeit am Standort `home` (kein eigenes Polling hier). */
 export async function resolveLatest(c,capability,locationId=HOME_LOCATION){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const row=s.catalog.find(x=>x.id===capability);if(!row||!eligible(row))throw {code:'not_available_in_catalog'};return call(hass(c),resolveRequest(row,ctxFor(hass(c),row,locationId)));}
 const resolveRequest=(row,context)=>({type:requestType('resolve'),contract_version:1,capability:row.id,context,time:{mode:'latest'},consumer_id:'weather_station_premium',correlation_id:id()});

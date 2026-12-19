@@ -1,3 +1,8 @@
+## 3.8.30 – 2026-12-19 · DEV
+- Fachkarte **Regionale Wetterlage**: eingebettete DWD-Karte mit Radar, Warnungen und Zusammenfassung (F4).
+- Fachkarte **Niederschlagsentwicklung**: Radar-Nowcast am Standort für 120 Minuten in 5-Minuten-Schritten (DWD-Niederschlagsradar und Radarvorhersage über WeatherRouter ≥ 1.0.6.2) mit Regenbeginn als Zeitfenster, Dauer, Spitzenintensität, Menge und Entwicklung; MOSMIX bleibt als 12-h-Kontext und Rückfall ohne Nowcast (F5). Zugrichtung wird bewusst noch nicht bewertet.
+- Rückfall: 3.8.29 (`1a8a703`).
+
 # V3.8.29 DEV · Premium-Fachkarten und Radar in der DWD-Karte
 
 Weather Station Premium by Christian Köhler. Benötigt WeatherRouter 1.0.6.1 (SWSMOS-Prognosefenster).

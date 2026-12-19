@@ -60,3 +60,9 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 ## Offene Abnahmen (nicht Teil dieses Plans)
 - WR 1.0.5.9 DEV (WR-DWD-005/006): Diagnose vom 17.12. zeigt `municipality_coverage_proven`/`no_active_warnings`; CDC-Takt noch länger beobachten.
 - WSP 3.8.17 (DWD-001/004) und 3.8.18 (Diagnose-Cockpit): Realabnahme VM109.
+
+### Nachtrag 2026-12-19 · 3.8.30 / WR 1.0.6.2
+- **F4 Regionale Wetterlage:** fertig (Karte mit Radar und Grenzen, Warnungen, Zusammenfassung).
+- **F5 Radar-Nowcast:** fertig als Punktreihe am Standort: WR-Befehl `weather_router/consumer/precipitation_nowcast` (DWD-WMS „Niederschlagsradar“, RV/RADVOR, GetFeatureInfo, 5 min bis +120 min). WSP zeigt Beginn als Zeitfenster, Dauer, Spitze, Menge, Entwicklung; ohne Nowcast MOSMIX-Rückfall.
+- **Offen:** Zugrichtung/Verlagerung („nicht bewertet“), eigene Premium-Kartenstile, PMTiles, Stationsring. GetFeatureInfo-Antwortformat am DWD-GeoServer nur auf VM109 prüfbar.
+- **Einspielreihenfolge:** erst WR 1.0.6.2 (Loader 349), dann WSP 3.8.30.
