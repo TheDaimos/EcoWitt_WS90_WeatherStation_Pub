@@ -87,6 +87,36 @@ export function updateLightning(c,obs,{now=Date.now(),radius=RADIUS_DEFAULT,loca
  s.messages.unshift(m);s.messages=s.messages.filter(x=>now-x.at<MESSAGE_TTL_MS).slice(0,MESSAGE_MAX);s.unread++;return m;
 }
 
+/* ---------- Ablauf in der Karte ---------- */
+export const ROUTER_INTERVAL_MS=120000;
+const runs=new WeakMap();
+/* Aufruf bei jedem Kartenupdate: lokal ist billig (HA-Zustand); WeatherRouter nur als Rückfall,
+   nur in DWD-Ansichten mit PRO, höchstens alle 2 min, nie parallel. */
+export function updateDwdMessages(c,{now=Date.now(),pro=false,resolve=null,radius=RADIUS_DEFAULT,pref='auto'}={}){
+ const host=c.shadowRoot?.querySelector('[data-dwd-messages-host]');const show=!!(pro&&c._dwdView);
+ if(host)host.hidden=!show;if(!show)return null;
+ const r=runs.get(c)||{at:0,busy:false,obs:null};runs.set(c,r);
+ const local=pref==='router'?null:localLightningObservation(c,now);
+ if(!local&&pref!=='local'&&resolve&&!r.busy&&now-r.at>=ROUTER_INTERVAL_MS){r.busy=true;r.at=now;
+  Promise.all([resolve(LIGHTNING_DISTANCE),resolve(LIGHTNING_AZIMUTH).catch(()=>null)]).then(([d,a])=>{r.obs=lightningObservation(d,a);}).catch(()=>{r.obs=null;}).finally(()=>{r.busy=false;updateLightning(c,chooseLightning(c,r.obs,{pref}).obs,{radius});paintDwdMessages(c,{radius});});}
+ const pick=chooseLightning(c,local?null:r.obs,{pref,now});
+ updateLightning(c,pick.obs,{now,radius});paintDwdMessages(c,{radius,now});return pick.source;
+}
+export function paintDwdMessages(c,{radius=RADIUS_DEFAULT,now=Date.now()}={}){
+ const host=c.shadowRoot?.querySelector('[data-dwd-messages-host]');if(!host||host.hidden)return;
+ const snap=messageSnapshot(c,now),btn=host.querySelector('[data-dwd-messages]');
+ if(!btn){host.innerHTML=messagesDropdown(snap.unread,snap.messages,{open:false,chevron:c._asset?.('system-chevron-silver')||'',radius,mapSlot:true});return;}
+ const open=btn.getAttribute('aria-expanded')==='true';
+ btn.querySelector('strong').innerHTML=snap.unread>0&&!open?'<b class="dwd-msg-count">'+snap.unread+'</b> neu':'keine neuen';
+ const panel=host.querySelector('[data-dwd-messages-panel]');if(panel)panel.outerHTML=messagesPanel(snap.messages,{radius});
+}
+export function dwdMessagesClick(c,e){
+ const b=e.target.closest?.('[data-dwd-messages]');if(!b)return false;
+ const pop=b.parentElement.querySelector('.dwd-messages-pop'),open=pop.hidden;pop.hidden=!open;b.setAttribute('aria-expanded',String(open));
+ if(open){markRead(c);b.querySelector('strong').textContent='keine neuen';}
+ return true;
+}
+
 /* ---------- Darstellung ---------- */
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const KIND={observation:'Beobachtung',warning:'Amtliche Warnung',forecast:'Prognose'};

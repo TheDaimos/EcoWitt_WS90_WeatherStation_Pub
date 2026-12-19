@@ -50,3 +50,19 @@ test('local lightning roles win in auto mode; stale local value means no lightni
  assert.equal(chooseLightning(none,wr,{now}).source,'router');assert.equal(chooseLightning(none,wr,{now,pref:'local'}).source,'none');
  st.lightning_distance.attributes.unit_of_measurement='mi';assert.ok(Math.abs(localLightningObservation(c,now).km-19.956)<0.01);
 });
+
+// Einbindung: nur DWD-Ansicht + PRO; WR nur als Rückfall, höchstens alle 2 min, lokal ohne WR-Abruf.
+import {updateDwdMessages,ROUTER_INTERVAL_MS} from '../dwd-messages.js';
+test('router fallback is throttled and skipped when a local source exists; hidden without PRO',async()=>{
+ const host={hidden:true,querySelector:()=>null,set innerHTML(v){this.html=v;}};
+ const mk=st=>({_dwdView:true,_state:k=>st[k],shadowRoot:{querySelector:s=>s==='[data-dwd-messages-host]'?host:null}});
+ let calls=0;const resolve=async()=>{calls++;return {status:'unavailable'};};
+ const c=mk({});
+ assert.equal(updateDwdMessages(c,{now:0,pro:false,resolve}),null);assert.equal(host.hidden,true);assert.equal(calls,0);
+ updateDwdMessages(c,{now:ROUTER_INTERVAL_MS,pro:true,resolve});assert.equal(host.hidden,false);assert.equal(calls,2);
+ await new Promise(r=>setTimeout(r,0));
+ updateDwdMessages(c,{now:ROUTER_INTERVAL_MS+1000,pro:true,resolve});assert.equal(calls,2);
+ updateDwdMessages(c,{now:2*ROUTER_INTERVAL_MS+1,pro:true,resolve});assert.equal(calls,4);
+ const l=mk({lightning_distance:{state:'12',attributes:{unit_of_measurement:'km'},last_updated:new Date(5e6).toISOString()}});
+ assert.equal(updateDwdMessages(l,{now:5e6+1000,pro:true,resolve}),'local');assert.equal(calls,4);
+});

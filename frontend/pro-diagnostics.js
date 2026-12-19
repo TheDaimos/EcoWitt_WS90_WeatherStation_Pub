@@ -249,6 +249,8 @@ async function refreshCatalog(c,reset=false,shouldContinue=()=>true){
  s.notice=b.status==='ok'?'Katalog geladen: '+s.catalog.length+' Fähigkeiten.':'Katalog: '+b.error_code;
  return b.status==='ok'?null:b.error_code||'catalog_failed';
 }
+/* DWD-005: einzelner Abruf einer im Katalog freigegebenen Fähigkeit am Standort `home` (kein eigenes Polling hier). */
+export async function resolveLatest(c,capability,locationId=HOME_LOCATION){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const row=s.catalog.find(x=>x.id===capability);if(!row||!eligible(row))throw {code:'not_available_in_catalog'};return call(hass(c),resolveRequest(row,ctxFor(hass(c),row,locationId)));}
 const resolveRequest=(row,context)=>({type:requestType('resolve'),contract_version:1,capability:row.id,context,time:{mode:'latest'},consumer_id:'weather_station_premium',correlation_id:id()});
 function moonRequest(h){
  const {latitude,longitude}=ctxFor(h,{contexts:['point']});
