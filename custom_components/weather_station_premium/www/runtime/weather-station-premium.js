@@ -1,34 +1,34 @@
-import {graphicAsset,readGraphicQuality,saveGraphicQuality,paintGraphicQuality,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.22';
+import {graphicAsset,readGraphicQuality,saveGraphicQuality,paintGraphicQuality,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.23';
 import {displayStationTitle} from './about.js?v=3.7.13';
 import {WEATHER_DEFAULTS} from './weather-catalog.js?v=3.0.11';
 import {WEATHER_ARTWORK} from './weather-artwork.js?v=3.0.9';
 import {toggleVisibility,syncVisibility,displayHistory,displayPeriodKey,visibilityCSS} from './sensor-visibility.js?v=3.0.11';
 import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
 import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.7.13';
-import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.8.22';
+import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.8.23';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
-/* Weather Station Premium 3.8.22 DEV — Home Assistant Lovelace */
+/* Weather Station Premium 3.8.23 DEV — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
-import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.8.22';
+import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.8.23';
 import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.7.13';
-import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.8.22';
-import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarContextText,azimuthDirection} from './astronomy.js?v=3.8.22';
+import {WeatherGlassPlus} from './weather-effects-plus.js?v=3.8.23';
+import {celestial,phaseName,skySVG,moonSelection,moonHalo,solarContext,solarContextText,azimuthDirection} from './astronomy.js?v=3.8.23';
 import {PERIODS,fetchHistory,num,rangeFor} from './history.js?v=2.4.0';
-import {VIEWS,viewChoices,viewCSS,selectPreset,initialPreset,DWD_OVERVIEW,DWD_OVERVIEW_VIEW} from './views.js?v=3.8.22';
-import {dwdOverviewSection,paintDwdOverview,dwdOverviewCSS} from './dwd-overview.js?v=3.8.22';
-import {proStampMarkup,paintPro,proClick,proCSS} from './pro-mode.js?v=3.8.22';
-import {updateDwdMessages,dwdMessagesClick,dwdMessagesCSS} from './dwd-messages.js?v=3.8.22';
+import {VIEWS,viewChoices,viewCSS,selectPreset,initialPreset,DWD_OVERVIEW,DWD_OVERVIEW_VIEW} from './views.js?v=3.8.23';
+import {dwdOverviewSection,paintDwdOverview,dwdOverviewCSS} from './dwd-overview.js?v=3.8.23';
+import {proStampMarkup,paintPro,proClick,proCSS,proState,menuViewChoices} from './pro-mode.js?v=3.8.23';
+import {updateDwdMessages,dwdMessagesClick,dwdMessagesCSS} from './dwd-messages.js?v=3.8.23';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
-import {resolveLatest,openProDiagnostics,proDiagnosticClick,proDiagnosticCSS,rememberProDiagnosticParent,restoreProDiagnosticParent,forgetProDiagnosticParent,openDwdReference,dwdReferenceClick,dwdReferenceCSS,updateOptionalRouter,stopOptionalRouter,updateDwdInstrumentReferences,paintDwdInstruments,dwdInstrumentSlot,dwdInstrumentCSS,toggleDwdInstruments,updateDwdWarnings,paintDwdWarnings,dwdWarningBanner,openDwdWarnings,dwdWarningClick,dwdWarningCSS,openMoonEngine,moonEngineClick,moonEngineCSS,moonRouterEnabled,moonRouterData,moonDisplaySelection,updateOperationalMoon,setMoonRouterPreference,paintRouterSensorPreference,openRoadWeather,roadWeatherClick} from './pro-diagnostics.js?v=3.8.22';
-import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.8.22';
-import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.8.22';
+import {resolveLatest,openProDiagnostics,proDiagnosticClick,proDiagnosticCSS,rememberProDiagnosticParent,restoreProDiagnosticParent,forgetProDiagnosticParent,openDwdReference,dwdReferenceClick,dwdReferenceCSS,updateOptionalRouter,stopOptionalRouter,updateDwdInstrumentReferences,paintDwdInstruments,dwdInstrumentSlot,dwdInstrumentCSS,toggleDwdInstruments,updateDwdWarnings,paintDwdWarnings,dwdWarningBanner,openDwdWarnings,dwdWarningClick,dwdWarningCSS,openMoonEngine,moonEngineClick,moonEngineCSS,moonRouterEnabled,moonRouterData,moonDisplaySelection,updateOperationalMoon,setMoonRouterPreference,paintRouterSensorPreference,openRoadWeather,roadWeatherClick} from './pro-diagnostics.js?v=3.8.23';
+import {aieCSS,aieMarkup,aieUpdate,aieIcon,aieClick,aieRain,aieCondition,aieState,aieEffect,aieLightning,cycleWeatherIconSize,aieDialog} from './aie.js?v=3.8.23';
+import {stationCSS,controlMarkup,mountControls,toggleControls,updateControls,WeatherCoverage,systemSnapshot,compactAstronomy,detailRefinementCSS,skyEvidenceCSS} from './station-controls.js?v=3.8.23';
 import {moonMaterialCSS} from './moon-material.js?v=2.4.0';
 import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
 import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity,proSettings} from './configuration-model.js?v=3.0.11';
-const TAG='weather-station-premium',VERSION='3.8.22',asset=(n,q='high')=>graphicAsset(n,q);
+const TAG='weather-station-premium',VERSION='3.8.23',asset=(n,q='high')=>graphicAsset(n,q);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
@@ -501,7 +501,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   this._syncLunar();compactAstronomy(this);syncVisibility(this,this._asset);
  }
  _miniMetrics(includeTemperature=false){const keys=[...(includeTemperature?['temperature']:[]),'humidity','dew_point','wind_speed','wind_gust','rain','pressure','illuminance','uv_index'];return keys.filter(k=>this._id(k)||(k==='rain'&&this._id('rain_total'))).map(k=>`<button class="mini-metric" data-metric="${k}" data-open="${k}" aria-label="${defs[k][0]} Historie"><ha-icon icon="mdi:${defs[k][1]}"></ha-icon><span class="label">${k==='rain'?'Regen · Sensorwert':defs[k][0]}</span><span class="reading" ${k==='rain'?'data-rain-raw':`data-live="${k}"`}>—</span></button>`).join('');}
- _openViewMenu(){const m=this.shadowRoot.querySelector('.menu');m.hidden=false;m.setAttribute('aria-label','Ansicht auswählen');m.querySelector('.menubox').innerHTML=`<div class="menutitle">Ansicht auswählen <button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="${this._asset('close-premium')}" alt=""></button></div>${viewChoices().map(([id,v],i)=>(i===0?'<h3 class="view-family">Weather Station</h3>':i===Object.keys(VIEWS).length?'<h3 class="view-family">Weather Station · DWD</h3>':'')+`<button class="choice view-choice ${id===(this._viewChoice||this._preset)?'active':''}" data-view-choice="${id}" aria-pressed="${id===(this._viewChoice||this._preset)}"><ha-icon icon="mdi:${v.icon}"></ha-icon><span>${v.name}<small>${v.edition}</small></span><span>${id===(this._viewChoice||this._preset)?'●':'○'}</span></button>`).join('')}${(()=>{const a=DWD_OVERVIEW===(this._viewChoice||this._preset);return `<button class="choice view-choice ${a?'active':''}" data-view-choice="${DWD_OVERVIEW}" aria-pressed="${a}"><ha-icon icon="mdi:${DWD_OVERVIEW_VIEW.icon}"></ha-icon><span>${DWD_OVERVIEW_VIEW.name}<small>Referenzmessungen & Warnstatus</small></span><span>${a?'●':'○'}</span></button>`;})()}<button class="choice view-choice" data-road-view><ha-icon icon="mdi:road-variant"></ha-icon><span>Straßenwetter · DWD<small>Messungen & Fahrbahnprognose</small></span><span>›</span></button>`;if(!m.open)m.showModal();m.querySelector('.active')?.focus();}
+ _openViewMenu(){const m=this.shadowRoot.querySelector('.menu');m.hidden=false;m.setAttribute('aria-label','Ansicht auswählen');m.querySelector('.menubox').innerHTML=`<div class="menutitle">Ansicht auswählen <button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="${this._asset('close-premium')}" alt=""></button></div>${(()=>{this._menuView=menuViewChoices(viewChoices(),!!proState(this).active,this._viewChoice||this._preset);return '';})()}${this._menuView.choices.map(([id,v],i)=>(i===0?'<h3 class="view-family">'+this._menuView.family+'</h3>':'')+`<button class="choice view-choice ${id===(this._viewChoice||this._preset)?'active':''}" data-view-choice="${id}" aria-pressed="${id===(this._viewChoice||this._preset)}"><ha-icon icon="mdi:${v.icon}"></ha-icon><span>${v.name}<small>${v.edition}</small></span><span>${id===(this._viewChoice||this._preset)?'●':'○'}</span></button>`).join('')}${(()=>{const a=DWD_OVERVIEW===(this._viewChoice||this._preset);if(!this._menuView.dwdExtras&&!a)return '';return `<button class="choice view-choice ${a?'active':''}" data-view-choice="${DWD_OVERVIEW}" aria-pressed="${a}"><ha-icon icon="mdi:${DWD_OVERVIEW_VIEW.icon}"></ha-icon><span>${DWD_OVERVIEW_VIEW.name}<small>Referenzmessungen & Warnstatus</small></span><span>${a?'●':'○'}</span></button>`;})()}${this._menuView.dwdExtras?'<button class="choice view-choice" data-road-view><ha-icon icon="mdi:road-variant"></ha-icon><span>Straßenwetter · DWD<small>Messungen & Fahrbahnprognose</small></span><span>›</span></button>':''}`;if(!m.open)m.showModal();m.querySelector('.active')?.focus();}
  _returnOverview(){this._level=null;const root=this.shadowRoot,ov=root.querySelector('.overview'),detail=root.querySelector('.detail');detail.hidden=true;detail.innerHTML='';ov.hidden=false;ov._fitGeometry=null;ov._fitLock=false;ov._fitSwitches=0;/* V3.5.1: keep the last fitted state while re-measuring, no natural-layout flash on return */this._skyMinute=null;this._update();this._adaptiveResize?.();}
  _paintDwdOverview(){paintDwdOverview(this,this._asset);const p=paintPro(this);const ps=proSettings(this._rawHass||this._hass);updateDwdMessages(this,{pro:!!p?.active,resolve:id=>resolveLatest(this,id),radius:ps.radius,pref:ps.lightningSource});}
  _setPreset(id){selectPreset(this,id);this._returnOverview();paintDwdInstruments(this);this._paintDwdOverview();paintDwdWarnings(this);if(this._dwdView)void updateOptionalRouter(this).then(()=>updateOperationalMoon(this)).then(()=>updateDwdWarnings(this)).then(()=>updateDwdInstrumentReferences(this));/* V3.5.1: a preset change is a real layout change; decide fit and label density synchronously, not on the next resize frame */this._syncAdaptive();compactAstronomy(this);}

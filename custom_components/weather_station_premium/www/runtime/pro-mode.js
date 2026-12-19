@@ -3,8 +3,8 @@
    offers at least one capability WSP actually uses for DWD. Derived from the existing
    router session only (no request, no timer). Switching off is debounced against short
    transport losses; an absent, disabled or incompatible router ends PRO at once. */
-import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.22';
-import {VIEWS} from './views.js?v=3.8.22';
+import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.23';
+import {VIEWS} from './views.js?v=3.8.23';
 
 export const PRO_HOLD_MS=90000;
 export const PRO_CAPABILITIES=Object.freeze([...dwdReferenceFields.map(f=>f.id),'weather.warning.official',
@@ -26,7 +26,7 @@ export function proState(c,now=Date.now()){
 
 /* DWD-006 S3 · stamp and DWD/Standard switch (design accepted by Christian Köhler 2026-12-19).
    Both start hidden; paintPro only toggles visibility and moves the existing status button into a
-   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.22. */
+   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.23. */
 /* Stempelgrafik: Christian Köhlers PRO-Stempel aus GewitterRadar (gewitterradar-pro-wordmark-v1.png, GR 183c8fd1),
    bewusst mit den Lücken des Originals freigestellt (Wunsch Christian 19.12.2026). */
 export const proStampMarkup=asset=>'<button type="button" class="wsp-pro-stamp" data-pro-stamp hidden title="WeatherRouter PRO · Status anzeigen" aria-label="PRO-Modus aktiv · Status anzeigen"><img src="'+asset('wsp-pro-stamp')+'" alt="PRO" width="330" height="233" draggable="false"><span class="wsp-pro-by">powered by · <i>WeatherRouter</i></span></button>';
@@ -79,4 +79,11 @@ export function autoSwap(c,p){
  if(p.active&&!cp.isDwd&&modePref(cp.base)==='dwd'){c._setPreset(cp.dwd);return cp.dwd;}
  if(!p.active&&cp.isDwd){c._setPreset(cp.base);return cp.base;}
  return null;
+}
+
+/* DWD-006 · Menüfilterung (ENTSCHEIDUNGEN §6.3): im PRO-Modus nur die DWD-Ansichten samt Übersicht und
+   Straßenwetter, sonst nur die Standardansichten. Die gewählte Ansicht bleibt immer sichtbar. */
+export function menuViewChoices(choices,proActive,current){
+ const keep=([id])=>id===current||(proActive?id.endsWith('_dwd'):!id.endsWith('_dwd'));
+ return {family:proActive?'Weather Station · DWD':'Weather Station',choices:choices.filter(keep),dwdExtras:!!proActive};
 }

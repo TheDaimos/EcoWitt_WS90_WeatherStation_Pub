@@ -1,3 +1,9 @@
+# V3.8.23 DEV · Ansichtsmenü im PRO-Modus
+
+Weather Station Premium by Christian Köhler.
+
+- Ansichtsmenü nach ENTSCHEIDUNGEN §6.3: im PRO-Modus nur die DWD-Ansichten mit „DWD · Wetterübersicht“ und „Straßenwetter · DWD“; ohne WeatherRouter nur die Standardansichten. Die gerade gewählte Ansicht bleibt immer im Menü. Standardansichten sind im PRO-Modus über den Umschalter „DWD / Standard“ erreichbar.
+
 # V3.8.22 DEV · PRO-Einstellungen: Beobachtungsraum und Blitzquelle
 
 Weather Station Premium by Christian Köhler.
