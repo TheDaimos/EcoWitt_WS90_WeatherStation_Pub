@@ -57,3 +57,13 @@ test('router gone: DWD view falls back to standard; holding keeps it; overview h
  const d=viewCard('master_dwd');assert.equal(autoSwap(d,{active:false,reason:'not_installed'}),'master');
  const o=viewCard('dwd_overview');assert.equal(autoSwap(o,{active:false,reason:'not_installed'}),null);
 });
+
+// Menüfilterung §6.3
+import {menuViewChoices} from '../pro-mode.js';
+import {viewChoices} from '../views.js';
+test('menu: PRO shows only DWD views plus extras, otherwise only standard views; current view always kept',()=>{
+ const all=viewChoices();assert.equal(all.length,16);
+ const pro=menuViewChoices(all,true,'master_dwd');assert.equal(pro.choices.length,8);assert.ok(pro.choices.every(([id])=>id.endsWith('_dwd')));assert.equal(pro.dwdExtras,true);assert.equal(pro.family,'Weather Station · DWD');
+ const std=menuViewChoices(all,false,'master');assert.equal(std.choices.length,8);assert.ok(std.choices.every(([id])=>!id.endsWith('_dwd')));assert.equal(std.dwdExtras,false);
+ assert.equal(menuViewChoices(all,false,'wind_dwd').choices.length,9);
+});

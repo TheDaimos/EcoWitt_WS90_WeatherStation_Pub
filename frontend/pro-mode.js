@@ -80,3 +80,10 @@ export function autoSwap(c,p){
  if(!p.active&&cp.isDwd){c._setPreset(cp.base);return cp.base;}
  return null;
 }
+
+/* DWD-006 · Menüfilterung (ENTSCHEIDUNGEN §6.3): im PRO-Modus nur die DWD-Ansichten samt Übersicht und
+   Straßenwetter, sonst nur die Standardansichten. Die gewählte Ansicht bleibt immer sichtbar. */
+export function menuViewChoices(choices,proActive,current){
+ const keep=([id])=>id===current||(proActive?id.endsWith('_dwd'):!id.endsWith('_dwd'));
+ return {family:proActive?'Weather Station · DWD':'Weather Station',choices:choices.filter(keep),dwdExtras:!!proActive};
+}
