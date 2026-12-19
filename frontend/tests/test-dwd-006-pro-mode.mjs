@@ -31,3 +31,29 @@ test('short loss is held, then PRO ends; absent router ends PRO at once',async()
  const d=card();await discover(d);proState(d,0);d._rawHass.config.components=[];await discover(d,{now:Date.now()+600000});
  const p=proState(d,5);assert.equal(p.active,false);assert.equal(p.reason,'not_installed');
 });
+
+// S4 · view swap on transitions only
+import {autoSwap,modePref,setModePref} from '../pro-mode.js';
+const store={};globalThis.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v);}};
+const viewCard=choice=>{const c={_viewChoice:choice,sets:[],_setPreset(id){this.sets.push(id);this._viewChoice=id;}};return c;};
+
+test('PRO start swaps a standard view to its DWD counterpart once; unresolved states do nothing',()=>{
+ const c=viewCard('master');assert.equal(autoSwap(c,{active:false,reason:'not_checked'}),null);
+ assert.equal(autoSwap(c,{active:true,reason:'ready'}),'master_dwd');assert.equal(autoSwap(c,{active:true,reason:'ready'}),null);
+ assert.deepEqual(c.sets,['master_dwd']);
+});
+
+test('"Standard" chosen for a view is kept per view; other views still swap',()=>{
+ setModePref('wind','standard');assert.equal(modePref('wind'),'standard');assert.equal(modePref('master'),'dwd');
+ const w=viewCard('wind');assert.equal(autoSwap(w,{active:true,reason:'ready'}),null);
+ const m=viewCard('master');assert.equal(autoSwap(m,{active:true,reason:'ready'}),'master_dwd');
+ setModePref('wind','dwd');assert.equal(modePref('wind'),'dwd');
+});
+
+test('router gone: DWD view falls back to standard; holding keeps it; overview has no counterpart',()=>{
+ const c=viewCard('wind_dwd');c._proWas=true;
+ assert.equal(autoSwap(c,{active:true,reason:'holding'}),null);
+ assert.equal(autoSwap(c,{active:false,reason:'lost'}),'wind');
+ const d=viewCard('master_dwd');assert.equal(autoSwap(d,{active:false,reason:'not_installed'}),'master');
+ const o=viewCard('dwd_overview');assert.equal(autoSwap(o,{active:false,reason:'not_installed'}),null);
+});

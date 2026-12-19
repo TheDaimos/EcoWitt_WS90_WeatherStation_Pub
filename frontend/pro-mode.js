@@ -32,6 +32,7 @@ export const proSwitchMarkup=()=>'<span class="dwd-mode-switch" data-dwd-switch 
 export function counterpart(choice){if(typeof choice!=='string')return null;const base=choice.endsWith('_dwd')?choice.slice(0,-4):choice;return Object.hasOwn(VIEWS,base)?{base,dwd:base+'_dwd',isDwd:choice.endsWith('_dwd')}:null;}
 export function paintPro(c,now=Date.now()){
  const r=c.shadowRoot;if(!r)return null;const p=proState(c,now),stamp=r.querySelector('[data-pro-stamp]'),row0=r.querySelector('.system-drawer .status-row');let sw=r.querySelector('[data-dwd-switch]');if(!sw&&row0){row0.insertAdjacentHTML('beforeend',proSwitchMarkup());sw=row0.lastElementChild;}const row=r.querySelector('.system-drawer .status-row'),status=row?.querySelector('[data-status]');
+ autoSwap(c,p);
  if(stamp)stamp.hidden=!p.active;
  const pair=row?.querySelector('.dwd-status-pair'),cp=p.active?counterpart(c._viewChoice):null;
  if(sw&&status&&row){
@@ -43,7 +44,7 @@ export function paintPro(c,now=Date.now()){
 export function proClick(c,e){
  const t=e.target;if(t.closest?.('[data-pro-stamp]'))return 'stamp';
  const b=t.closest?.('[data-dwd-mode]');if(!b)return null;const cp=counterpart(c._viewChoice);if(!cp)return 'switch';
- const want=b.dataset.dwdMode==='dwd'?cp.dwd:cp.base;if(want!==c._viewChoice)c._setPreset(want);paintPro(c);return 'switch';
+ const want=b.dataset.dwdMode==='dwd'?cp.dwd:cp.base;setModePref(cp.base,b.dataset.dwdMode==='dwd'?'dwd':'standard');if(want!==c._viewChoice)c._setPreset(want);paintPro(c);return 'switch';
 }
 export const proCSS=`
 .wsp-brand-stack{position:relative}
@@ -60,3 +61,20 @@ export const proCSS=`
 @container station (min-width:760px){.system-drawer .status-row:has(.dwd-status-pair){flex-wrap:nowrap;justify-content:space-between}.dwd-status-pair{gap:5px}.dwd-mode-switch button{padding:3px 7px;font-size:9.5px;letter-spacing:.05em}}
 .dwd-mode-switch button[aria-pressed="true"]{color:#1b140a;background:linear-gradient(180deg,#fff1ce,#e5ca95 45%,#b08a4f);box-shadow:0 1px 2px #0008}
 `;
+
+/* DWD-006 S4 · view swap (ENTSCHEIDUNGEN §6.3). Only on transitions, never on every paint:
+   PRO starts → a standard view becomes its DWD counterpart unless "Standard" was chosen for it;
+   WeatherRouter gone (absent, disabled, incompatible or lost after the hold) → a DWD view falls
+   back to its standard counterpart. The per-view choice lives in browser storage (light, per viewer). */
+const PREF_KEY='wsp.dwd.mode.v1',UNRESOLVED=new Set(['not_checked','checking','holding']);
+function prefs(){try{const v=JSON.parse(globalThis.localStorage?.getItem(PREF_KEY)||'{}');return v&&typeof v==='object'?v:{};}catch{return {};}}
+export function modePref(base){return prefs()[base]==='standard'?'standard':'dwd';}
+export function setModePref(base,mode){try{const v=prefs();if(mode==='standard')v[base]='standard';else delete v[base];globalThis.localStorage?.setItem(PREF_KEY,JSON.stringify(v));}catch{}}
+export function autoSwap(c,p){
+ if(UNRESOLVED.has(p.reason))return null;
+ const cp=counterpart(c._viewChoice);if(!cp||typeof c._setPreset!=='function')return null;
+ const was=c._proWas;c._proWas=p.active;if(was===p.active)return null;
+ if(p.active&&!cp.isDwd&&modePref(cp.base)==='dwd'){c._setPreset(cp.dwd);return cp.dwd;}
+ if(!p.active&&cp.isDwd){c._setPreset(cp.base);return cp.base;}
+ return null;
+}
