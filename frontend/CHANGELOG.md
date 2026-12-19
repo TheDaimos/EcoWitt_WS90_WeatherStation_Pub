@@ -1,3 +1,9 @@
+# V3.8.25 DEV · DWD-Karte auch mobil
+
+Weather Station Premium by Christian Köhler.
+
+- Die DWD-Karte erscheint jetzt auch in schmalen Karten (Handy): im geöffneten Wetter-Meldungen-Drop-down unter der Meldungsliste (230 px hoch, Liste darüber scrollbar). Ab 900 px Kartenbreite unverändert rechts neben der Liste.
+
 # V3.8.24 DEV · DWD-Karte in den Wetter-Meldungen
 
 Weather Station Premium by Christian Köhler.

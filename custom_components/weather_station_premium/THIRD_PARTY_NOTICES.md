@@ -12,7 +12,7 @@ Exact original WebP from [GewitterRadar Project Hub offline asset](https://githu
 
 Exact original [GR offline project presentation](https://github.com/TheDaimos/gewitterradar/blob/a5721d6978122a9984001937467260bc12e57ee4/frontend/project-hub/offline/index.html) used as styling source by owner request. Original sprite Git blob feefcef4070290f45ddb2f8b6da280523c78ec77, SHA256 28c1f3e5d6d8ee1d335fff677361dc4b9cbad9abb19dc06e7d469d5066d63271; official WSP emblem 512 PNG Git blob 8164d9d1d303c48f6f238e2bde93c2a42b7bffcf, SHA256 a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c. Project inventory and public link labels derived from [central Project Hub](https://github.com/TheDaimos/project-hub/blob/3c719b667b457d06b75a2891b3a5ca832ddc334c/index.html). Existing third-party and historical rights remain unaffected.
 
-## MapLibre GL JS 6.6.0 (DWD-Karte, ab 3.8.24)
+## MapLibre GL JS 6.6.0 (DWD-Karte, ab 3.8.25)
 
 Unverändert mitgeliefert unter `frontend/vendor/maplibre/` bzw. `www/runtime/vendor/maplibre/` (`maplibre-gl.mjs`, `maplibre-gl-shared.mjs`, `maplibre-gl-worker.mjs`, `maplibre-gl.css`) aus dem npm-Paket `maplibre-gl@6.6.0`. Lizenz: 3-Clause BSD, Copyright (c) 2023 MapLibre contributors; vollständiger Text in `vendor/maplibre/LICENSE.txt`. Gleiche Version wie im GewitterRadar-MapLibre-Labor V0.90.
 
