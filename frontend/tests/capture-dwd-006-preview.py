@@ -23,7 +23,7 @@ async def main(cases):
             print(name,json.dumps(info,ensure_ascii=False)[:1400]);print(' logs',logs[:6])
             await pg.close()
         await b.close()
-cases=[('mobile-390-master-dwd','ready&view=master_dwd',390,844,2),('mobile-390-overview','ready',390,844,2),('mobile-390-absent','absent&view=master',390,844,2),('desktop-1440-master-dwd','ready&view=master_dwd&wide=1',1440,900,1)]
+cases=[('mobile-390-master-dwd','ready&view=master_dwd',390,844,2),('mobile-390-overview','ready',390,844,2),('mobile-390-absent','absent&view=master',390,844,2),('desktop-1440-master-dwd','ready&view=master_dwd&wide=1',1440,900,1),('landscape-844-master-dwd','ready&view=master_dwd&wide=1',844,390,2),('tablet-1024-master-dwd','ready&view=master_dwd&wide=1',1024,768,1)]
 if len(sys.argv)>1 and sys.argv[1]=='dwd004':
     cases=[('mobile-390-coverage','coverage',390,844,2),('mobile-390-calm-wr1057','calm',390,844,2)]
 if len(sys.argv)>1 and sys.argv[1]=='center':
