@@ -66,3 +66,26 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 - **F5 Radar-Nowcast:** fertig als Punktreihe am Standort: WR-Befehl `weather_router/consumer/precipitation_nowcast` (DWD-WMS „Niederschlagsradar“, RV/RADVOR, GetFeatureInfo, 5 min bis +120 min). WSP zeigt Beginn als Zeitfenster, Dauer, Spitze, Menge, Entwicklung; ohne Nowcast MOSMIX-Rückfall.
 - **Offen:** Zugrichtung/Verlagerung („nicht bewertet“), eigene Premium-Kartenstile, PMTiles, Stationsring. GetFeatureInfo-Antwortformat am DWD-GeoServer nur auf VM109 prüfbar.
 - **Einspielreihenfolge:** erst WR 1.0.6.2 (Loader 349), dann WSP 3.8.30.
+
+### Stand 2026-12-19 21:10 · WSP 3.8.32 / WR 1.0.6.3 (Übergabe, Claude)
+**Installiert und von Christian bestätigt:** WR 1.0.6.3 (Loader 350, `deploy/dev` `ed4aa123`) + WSP 3.8.32 (`develop/v3.8` `e696e5f8`). Radar-Nowcast funktioniert, Antwortzeit nach Puffer „deutlich besser“. DWD-Karte läuft in allen 5 OpenFreeMap-Stilen inkl. Vorschaubildern.
+
+**Heute geliefert (nach 3.8.29):**
+- 3.8.30: Fachkarte Regionale Wetterlage (F4); Niederschlagsentwicklung mit Radar-Nowcast 120 min/5 min (F5), MOSMIX als Rückfall.
+- 3.8.31: Fachkarten-Datenvorrat (`prefetchFachkarten`, `cached` in `frontend/fachkarten.js`, 5 min frisch / 30 min Sofortanzeige); Glättestufen = Achsenstufen (Gering, Leicht, Mittel, Hoch, Akut); Überschriften einzeilig.
+- 3.8.32: letzte X-Achsenbeschriftung nicht mehr abgeschnitten; „kurz, etwa 5 min“.
+- WR 1.0.6.2: `weather_router/consumer/precipitation_nowcast` (DWD-WMS „Niederschlagsradar“, GetFeatureInfo). WR 1.0.6.3: Puffer + Hintergrundaktualisierung alle 5 min für angefragte Punkte.
+
+**Befund/Fehler (behoben):** Seit WR 1.0.6.0 waren `__pycache__/*.pyc` eingecheckt → DRA `tree_path_invalid`, kein Update angeboten. Entfernt, `.gitignore` ergänzt. Vor jedem WR-Commit `git ls-files | grep -c pyc` = 0 prüfen.
+
+**Offen, Reihenfolge:**
+1. WSP-Layout: aufgeklapptes „Wetter-Meldungen“-Fenster überdeckt die Kachel darunter (Text „Ø im Zeitraum“ schaut hervor); Kartenschild „DWD-Karte · Beobachtungsraum“ liegt über Ortsnamen; Vorschaubilder Dunkel/Nachtblau Ausschnitt leicht nach unten.
+2. Radar-Kartenebene fehlt (keine „Präzise/Weich“-Schalter ⇒ `resolveLatest` für `weather.precipitation.layer`/`weather.radar.precipitation` liefert kein `raster_tile`). Christian liefert Export2Git aus WR; Nowcast (gleiche DWD-Quelle) funktioniert.
+3. Eigene Premium-Kartenstile (Platin, Bronze, Graphit, Mitternachtsblau), später PMTiles.
+4. Zugrichtung/Verlagerung des Niederschlags (derzeit „nicht bewertet“).
+5. Warnungen „Gebiet nicht vollständig zuordenbar“ = WR-DWD-005 (WR-seitig).
+6. Stationsring (WR-Erweiterung nötig); Abnahme aller Fachkarten auf VM109 bei echtem Wetter.
+
+**Idee (nicht freigegeben):** DRA-Panel soll empfohlene Quelle aus `deploy-relay-channel.json` oben mit Versionsnummer anzeigen, Rest einklappen; optional Tags `wr-<Version>` je Lieferung. Christian fand die Quellenliste unverständlich.
+
+**Rückfälle:** WSP 3.8.31 `0d26d1c` → 3.8.30 `c47cbd7` → 3.8.29 `1a8a703`. WR 1.0.6.2 `082c6301` → 1.0.5.9 `2e306faa`.
