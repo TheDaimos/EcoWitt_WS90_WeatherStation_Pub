@@ -3,11 +3,14 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent} from './pro-diagnostics.js?v=3.8.29';
+import {stationSeries,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.29';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.29';
+import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.29';
+import {proSettings} from './configuration-model.js?v=3.0.11';
 import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.29';
 import {roadInputs} from './dwd-messages.js?v=3.8.29';
 
-export const FACHKARTEN=Object.freeze({road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
+export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const de=(v,d=1)=>Number.isFinite(v)?(Math.round(v*10**d)/10**d).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const hm=t=>{const x=new Date(t);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0');};
@@ -49,6 +52,10 @@ export function precipSummary(rr,prob){
  return {begin,hours:dur,sum,maxProb:maxP,peak:peak?{t:peak.t,v:peak.v}:null,trend,probAtBegin:begin!==null?pAt(begin):null};
 }
 
+export function precipClass(mm){return !Number.isFinite(mm)?null:mm<0.1?'Trocken':mm<1?'Leicht':mm<4?'Mäßig':'Stark';}
+/* Nebel nur als lokale Einschätzung der eigenen Station (Taupunktdifferenz + Feuchte), keine Sichtweitenmessung. */
+export function fogHint(t,td,rh){if(!Number.isFinite(t)||!Number.isFinite(td))return null;const sp=t-td;return sp<=1&&(!Number.isFinite(rh)||rh>=95)?'Lokal möglich':sp<=2.5?'Dunst möglich':'Kein Hinweis';}
+
 /* ---------- Darstellung ---------- */
 const HEAD=`<svg class="fk-head-art" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="fkb1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3fd0c9" stop-opacity=".55"/><stop offset=".6" stop-color="#1f8fa8" stop-opacity=".25"/><stop offset="1" stop-color="#0b2236" stop-opacity="0"/></radialGradient><radialGradient id="fkb2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d7e86a" stop-opacity=".45"/><stop offset=".5" stop-color="#2aa6a0" stop-opacity=".25"/><stop offset="1" stop-color="#0b2236" stop-opacity="0"/></radialGradient></defs><rect width="400" height="120" fill="#0a1626"/><g opacity=".9"><ellipse cx="300" cy="30" rx="90" ry="34" fill="url(#fkb1)"/><ellipse cx="360" cy="78" rx="70" ry="28" fill="url(#fkb2)"/><ellipse cx="120" cy="18" rx="80" ry="22" fill="url(#fkb1)"/></g><g fill="none" stroke="#c9a765" stroke-opacity=".35" stroke-width=".8"><path d="M0 70 Q60 52 110 64 T220 58 T330 70 T400 60"/><path d="M40 0 Q70 40 60 80 T90 120"/><path d="M250 0 Q240 50 270 90 T260 120"/></g><g stroke="#e8f0f8" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round">${[[150,70],[190,52],[230,84],[275,46],[320,96],[355,40]].map(([x,y])=>`<path d="M${x} ${y} l18 -8 m0 0 l-6 -1 m6 1 l-3 5"/>`).join('')}</g><g fill="none" stroke="#e5ca95"><circle cx="200" cy="58" r="28" stroke-opacity=".55" stroke-dasharray="3 3"/><circle cx="200" cy="58" r="14" stroke-opacity=".8"/><circle cx="200" cy="58" r="4" fill="#f0c66c" stroke="none"/></g></svg>`;
 export function chartSVG(points,{min=null,max=null,yTicks=[],zero=null,from,to,xTicks=[],colors=['#4aa8ff','#7a5cff']}={}){
@@ -68,10 +75,11 @@ export function chartSVG(points,{min=null,max=null,yTicks=[],zero=null,from,to,x
   (pts[0]?`<circle cx="${x(pts[0].t)}" cy="${y(pts[0].v)}" r="8" class="fk-now"/>`:'')+'</svg>';
 }
 function hourTicks(from,hours,step){const out=[[from,'Jetzt']];for(let h=step;h<=hours;h+=step)out.push([from+h*3600000,'+'+h+'h']);return out;}
-export function fachkarteMarkup({title,subtitle,kpis=[],chart=null,rows=[],result=null,footer='',notice=''}){
+export function fachkarteMarkup({title,subtitle,kpis=[],chart=null,rows=[],result=null,footer='',notice='',map=false}){
  return `<article class="fk-card"><header class="fk-head">${HEAD}<div class="fk-title"><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></div></header>`+
   (notice?`<p class="fk-notice">${esc(notice)}</p>`:'')+
   `<div class="fk-kpis">${kpis.map(k=>`<section class="fk-kpi"><span class="fk-ico" aria-hidden="true">${esc(k.icon)}</span><div><small>${esc(k.label)}</small><strong class="${k.tone?'tone-'+k.tone:''}">${esc(k.value)}</strong>${k.sub?`<em>${esc(k.sub)}</em>`:''}</div></section>`).join('')}</div>`+
+  (map?`<section class="fk-panel fk-map"><div class="fk-map-slot dwd-map-slot" data-fk-map-slot><strong>DWD-Karte</strong><small>wird geladen …</small></div></section>`:'')+
   (chart?`<section class="fk-panel"><h3>${esc(chart.title)} <small>${esc(chart.hint||'')}</small></h3>${chart.svg}</section>`:'')+
   (rows.length?`<section class="fk-panel fk-rows">${rows.map(r=>`<div class="fk-row"><span class="fk-ico" aria-hidden="true">${esc(r.icon)}</span><span>${esc(r.label)}</span><b class="${r.tone?'tone-'+r.tone:''}">${esc(r.value)}</b></div>`).join('')}</section>`:'')+
   (result?`<p class="fk-result">${esc(result)}</p>`:'')+`<footer class="fk-foot">${esc(footer)}</footer></article>`;
@@ -138,7 +146,28 @@ export async function precipCard(c,now=Date.now()){
    {icon:'↘',label:'Prognostizierte Entwicklung',value:s?.trend||'—'}],
   footer:'Prognose: DWD MOSMIX (stündlich) · lokal: eigene Station · über WeatherRouter · Wind ist nicht die Zugrichtung'});
 }
-const BUILD={road:roadCard,ice:iceCard,precip:precipCard};
+export async function regionCard(c,now=Date.now()){
+ try{await updateDwdWarnings(c,{force:true});}catch{}
+ const [rr,pr,cs,ts]=await Promise.all([series(c,'weather.point.precipitation_1h',6),series(c,'weather.point.precipitation_probability',6),series(c,'weather.point.road_surface_condition',12),series(c,'weather.point.road_surface_temperature',12)]);
+ const r=rr.ok?seriesPoints(rr.res,now):[],p=pr.ok?seriesPoints(pr.res,now):[],ps=precipSummary(r,p);
+ const next3=r.filter(x=>x.t<=now+3*3600000).reduce((a,x)=>Math.max(a,x.v||0),0);
+ const ice=iceSummary(iceRiskSeries(cs.ok?seriesPoints(cs.res,now):[],ts.ok?seriesPoints(ts.res,now):[]),now);
+ const a=assessRoad(roadInputs(c,roadWeatherSnapshot(c),now));
+ const w=dwdWarningSnapshot(c,now),act=(w.items||[]).filter(x=>x.period!=='expired');
+ const t=localNum(c,'temperature'),td=localNum(c,'dew_point'),rh=localNum(c,'humidity'),lg=currentLightning(c),rad=proSettings(c._rawHass||c._hass).radius||RADIUS_DEFAULT;
+ const glatt=a.level!=='none'?a.label:ice?(ice.max==='Gering'||ice.max==='Erhöht'?'Keine erhöhte Glättegefahr':ice.max+' (Prognose)'):'—';
+ return fachkarteMarkup({title:FACHKARTEN.region,subtitle:'DWD- und WeatherRouter-Daten für den Standort',
+  kpis:[{icon:'📣',label:'Amtliche Warnungen',value:act.length?act.length+' aktiv':w.status==='ready'||w.status==='calm'?'Keine':'—',sub:act[0]?(act[0].event||act[0].headline):'',tone:act.length?'alert':''},
+   {icon:'☂',label:'Niederschlag nächste 3 h',value:r.length?precipClass(next3):'—',sub:r.length?'DWD-Modell (MOSMIX)':''}],
+  map:true,
+  rows:[{icon:'❄',label:'Glätte',value:glatt,tone:a.level!=='none'||(ice&&!['Gering','Erhöht'].includes(ice.max))?'warn':''},
+   {icon:'≡',label:'Nebel (eigene Station)',value:fogHint(t,td,rh)||'—'},
+   {icon:'☔',label:'Niederschlag (6 h)',value:ps?(ps.begin?precipClass(ps.peak?.v)+' ab '+hm(ps.begin):'Trocken'):'—'},
+   {icon:'ϟ',label:'Gewitter (Beobachtungsraum '+rad+' km)',value:lg?.present&&lg.km<=rad?'Blitze '+Math.round(lg.km)+' km':'Keine Blitze',tone:lg?.present&&lg.km<=rad?'alert':''},
+   {icon:'→',label:'Tendenz Niederschlag',value:ps?.trend||'—'}],
+  footer:'Amtliche Warnungen · DWD-Radar · MOSMIX · SWSMOS · eigene Station – über WeatherRouter'});
+}
+const BUILD={region:regionCard,road:roadCard,ice:iceCard,precip:precipCard};
 
 export function openFachkarte(c,asset,kind='road'){
  const m=c.shadowRoot?.querySelector('.menu');if(!m||!BUILD[kind])return;
@@ -149,8 +178,17 @@ export function openFachkarte(c,asset,kind='road'){
  m.querySelector('.menubox').innerHTML=`<div class="menutitle"><span>${esc(FACHKARTEN[kind])}</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="${asset('close-premium')}" alt=""></button></div><nav class="fk-tabs">${tabs}</nav><div class="fk-host" data-fk-host><p class="fk-loading">Daten werden über WeatherRouter geladen …</p></div>`;
  m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();
  const token=(c._fkToken=(c._fkToken||0)+1);
- BUILD[kind](c).then(html=>{if(c._fkToken!==token||!m.open||m.dataset.fachkarte!==kind)return;const h=m.querySelector('[data-fk-host]');if(h)h.innerHTML=html;})
+ destroyDwdMap(c);
+ BUILD[kind](c).then(html=>{if(c._fkToken!==token||!m.open||m.dataset.fachkarte!==kind)return;const h=m.querySelector('[data-fk-host]');if(h)h.innerHTML=html;const slot=h?.querySelector('[data-fk-map-slot]');if(slot)mountRegionMap(c,slot,token);})
   .catch(()=>{const h=m.querySelector('[data-fk-host]');if(h&&c._fkToken===token)h.innerHTML='<p class="fk-loading">Fachkarte zurzeit nicht verfügbar.</p>';});
+}
+function mountRegionMap(c,slot,token){
+ const l=locationContext(c._rawHass||c._hass),ps=proSettings(c._rawHass||c._hass);
+ mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c)}).then(()=>{
+  const tryCap=caps=>caps.length?resolveLatest(c,caps[0]).then(r=>radarFromResolution(r)||tryCap(caps.slice(1))).catch(()=>tryCap(caps.slice(1))):Promise.resolve(null);
+  return tryCap(['weather.precipitation.layer','weather.radar.precipitation']).then(radar=>{if(radar&&c._fkToken===token)updateDwdMap(c,{radar});});
+ }).catch(()=>{});
+ const m=c.shadowRoot?.querySelector('.menu');if(m&&!m._fkCloseHook){m._fkCloseHook=true;m.addEventListener('close',()=>{if(m.dataset.aieDialog!=='fachkarte')return;destroyDwdMap(c);const pop=c.shadowRoot?.querySelector('.dwd-messages-pop');if(pop&&!pop.hidden)c._onDwdMessagesToggle?.(true,pop);});}
 }
 export function fachkarteClick(c,asset,b){const k=b?.dataset?.fachkarte;if(!k)return false;openFachkarte(c,asset,k);return true;}
 
@@ -185,6 +223,7 @@ export const fachkartenCSS=`
 .fk-row .fk-ico{width:28px;height:28px;font-size:14px;border-width:1px}
 .fk-row span{font:400 12px/1.35 system-ui;color:#dbe3ec}.fk-row b{font:600 13px/1.3 system-ui;color:#f0c66c;text-align:right}
 .fk-result{margin:0 12px;font:500 12px/1.4 system-ui;color:#e5ca95}
+.fk-map .fk-map-slot{height:300px;margin:0;border-radius:10px}
 .fk-foot{margin:0 12px;font:italic 400 10.5px/1.4 system-ui;color:#9fb0c0;text-align:center}
 @media (max-width:420px){.fk-kpis{grid-template-columns:1fr}}
 `;

@@ -20,3 +20,8 @@ test('markup escapes and renders empty chart notice',()=>{
  const html=fachkarteMarkup({title:'<x>',subtitle:'s',kpis:[{icon:'a',label:'L',value:'V'}],chart:{title:'C',svg:chartSVG([],{from:now,to:now+H})},rows:[],footer:'f'});
  assert.match(html,/&lt;x&gt;/);assert.match(html,/Keine Verlaufsdaten/);
 });
+import {precipClass,fogHint} from '../fachkarten.js';
+test('region helpers: precipitation class and local fog hint',()=>{
+ assert.equal(precipClass(0),'Trocken');assert.equal(precipClass(0.5),'Leicht');assert.equal(precipClass(2),'Mäßig');assert.equal(precipClass(6),'Stark');assert.equal(precipClass(NaN),null);
+ assert.equal(fogHint(3,2.4,97),'Lokal möglich');assert.equal(fogHint(3,1,80),'Dunst möglich');assert.equal(fogHint(8,2,60),'Kein Hinweis');assert.equal(fogHint(null,1),null);
+});
