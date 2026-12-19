@@ -67,6 +67,7 @@ export function chooseLightning(c,routerObs,{pref='auto',now=Date.now()}={}){
 
 function session(c){if(!sessions.has(c))sessions.set(c,{messages:[],unread:0,last:null,seq:0});return sessions.get(c);}
 export function messageSnapshot(c,now=Date.now()){const s=session(c);s.messages=s.messages.filter(m=>now-m.at<MESSAGE_TTL_MS);return {messages:s.messages.slice(),unread:s.unread};}
+export function currentLightning(c){return session(c).obs||null;}
 export function markRead(c){session(c).unread=0;}
 
 /* Neue Meldung nur bei: neuem Gewitter im Raum, Stufenwechsel, Richtungswechsel (anderer Achtel-Sektor
@@ -81,7 +82,7 @@ export function updateLightning(c,obs,{now=Date.now(),radius=RADIUS_DEFAULT,loca
  else if(stage>0&&stage<prev.stage)msg={event:'farther',title:'Gewitter entfernt sich · '+where,detail:'Die nächsten Blitze sind jetzt '+where+' entfernt.'};
  else if(stage>0&&dir&&prev?.dir&&dir!==prev.dir)msg={event:'direction',title:'Gewitter jetzt '+where,detail:'Nächster Einschlag jetzt im '+dir+'en, '+fmtKm(obs.km)+'.'};
  else if(stage===0&&prev?.stage>0)msg={event:'end',title:'Keine Blitze mehr im Umkreis von '+r+' km',detail:'In den letzten 20 Minuten wurde im Beobachtungsraum kein Blitz mehr registriert.'};
- s.last={stage,dir};
+ s.last={stage,dir};s.obs=obs;
  if(!msg)return null;
  const m={id:'m'+(++s.seq),kind:'observation',type:'lightning',locationId,at:now,observed_at:obs.at||null,provider:obs.provider||null,...msg};
  s.messages.unshift(m);s.messages=s.messages.filter(x=>now-x.at<MESSAGE_TTL_MS).slice(0,MESSAGE_MAX);s.unread++;return m;
@@ -114,6 +115,7 @@ export function dwdMessagesClick(c,e){
  const b=e.target.closest?.('[data-dwd-messages]');if(!b)return false;
  const pop=b.parentElement.querySelector('.dwd-messages-pop'),open=pop.hidden;pop.hidden=!open;b.setAttribute('aria-expanded',String(open));
  if(open){markRead(c);b.querySelector('strong').textContent='keine neuen';}
+ c._onDwdMessagesToggle?.(open,pop);
  return true;
 }
 
@@ -125,7 +127,7 @@ const PROVIDERS={blitzortung_local:'Lokale Blitzerkennung (Home Assistant)',fmi:
 export function messagesButton(unread,{open=false,chevron=''}={}){return '<button type="button" class="dwd-messages-button" data-dwd-messages aria-haspopup="true" aria-expanded="'+open+'" aria-controls="wsp-dwd-messages"><span>Wetter-Meldungen</span><strong>'+(unread>0?'<b class="dwd-msg-count">'+unread+'</b> neu':'keine neuen')+'</strong>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>';}
 /* Drop-down: das Fenster liegt als Ebene unter dem Knopf und verschiebt keine Kacheln. */
 /* mapSlot: Platzhalter für die spätere DWD-Karte (Stufe 2) rechts neben der Liste, nur in breiten Karten sichtbar. */
-export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+(mapSlot?'<aside class="dwd-map-slot" aria-label="DWD-Karte folgt"><strong>DWD-Karte</strong><small>Platzhalter · Radar, Blitze und Beobachtungsraum '+clampRadius(radius)+' km folgen (DWD-005 Stufe 2)</small></aside>':'')+'</div></div>';}
+export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+(mapSlot?'<aside class="dwd-map-slot" data-dwd-map-slot aria-label="DWD-Karte"><strong>DWD-Karte</strong><small>Beobachtungsraum '+clampRadius(radius)+' km · Radar folgt</small></aside>':'')+'</div></div>';}
 export function messagesPanel(list,{radius=RADIUS_DEFAULT}={}){
  const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+(m.provider==='blitzortung_local'?'':' über WeatherRouter')+'</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
  return '<section class="dwd-messages" data-dwd-messages-panel><header><span>Wetter-Meldungen</span><small>Beobachtungsraum '+clampRadius(radius)+' km · neueste oben</small></header><ol>'+items+'</ol></section>';

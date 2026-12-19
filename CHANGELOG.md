@@ -1,3 +1,11 @@
+# V3.8.24 DEV · DWD-Karte in den Wetter-Meldungen
+
+Weather Station Premium by Christian Köhler.
+
+- **DWD-Karte** (DWD-005 Stufe 2, erster Teil) im bisherigen Platzhalter rechts im Wetter-Meldungen-Drop-down (ab 900 px Kartenbreite): MapLibre GL 6.6.0, mitgeliefert und erst beim Öffnen geladen, mit OpenFreeMap-Vektorstilen wie im GewitterRadar-MapLibre-Labor V0.90. Darauf Beobachtungsraum (Gold) mit Stufenringen (Bronze), HA-Standort und nächster Blitz. Radar und Verwaltungsgrenzen folgen über WeatherRouter. Ohne WebGL oder Netz: „Karte zurzeit nicht verfügbar“, sonst keine Auswirkung.
+- **Kartenstil** in den Einstellungen mit Vorschaubildern am HA-Standort: Hell (Positron, Standard), Farbig (Liberty), Kräftig (Bright), Dunkel (Dark), Nachtblau (Fiord). Speicherung pro Browser.
+- Lizenzhinweise MapLibre/OpenFreeMap/OpenStreetMap in THIRD_PARTY_NOTICES; Quellenangabe in der Karte.
+
 # V3.8.23 DEV · Ansichtsmenü im PRO-Modus
 
 Weather Station Premium by Christian Köhler.

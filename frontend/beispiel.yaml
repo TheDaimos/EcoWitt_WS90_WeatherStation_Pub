@@ -447,7 +447,7 @@ icons:
 # sunrise_ice_possible: möglicher Risikokontext, keine bestätigte Straßenvereisung.
 # Bestehende persönliche PKG unverändert; die neue Erkennung ist ausschließlich nativ.
 
-# V3.8.23 · PRO-Einstellungen (keine YAML-Option, nur native Integrationsoptionen)
+# V3.8.24 · PRO-Einstellungen (keine YAML-Option, nur native Integrationsoptionen)
 # Einstellungen → Geräte & Dienste → Weather Station Premium → Konfigurieren →
 # „PRO: Beobachtungsraum und Blitzquelle“. Wirkt nur im PRO-Modus mit WeatherRouter;
 # ohne WeatherRouter bleibt Weather Station Premium unverändert.
