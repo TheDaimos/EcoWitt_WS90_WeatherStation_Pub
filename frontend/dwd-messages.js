@@ -41,6 +41,30 @@ export function lightningObservation(distanceResult,azimuthResult){
  return {present:true,km:d.value,azimuth:a.ok&&a.present?a.value:null,at:d.at,provider:d.provider};
 }
 
+/* Lokale Quelle (bevorzugt, Wunsch Christian 19.12.): die in WSP schon konfigurierbaren Rollen
+   lightning_distance / lightning_azimuth (z. B. Blitzortung-Integration). Keine Entity-ID im Code.
+   Frisch = Entfernung in den letzten 20 Minuten aktualisiert, sonst „kein Blitz im Fenster“. */
+export const LIGHTNING_WINDOW_MS=20*60000;
+const KM={km:1,kilometer:1,kilometers:1,mi:1.609344,m:.001};
+export function localLightningObservation(c,now=Date.now()){
+ const d=typeof c?._state==='function'?c._state('lightning_distance'):null;if(!d||['unknown','unavailable'].includes(d.state))return null;
+ const f=KM[String(d.attributes?.unit_of_measurement||'km').toLowerCase()],v=Number(d.state);
+ const at=Date.parse(d.last_updated||d.last_changed||'');
+ if(!f||!Number.isFinite(at))return null;
+ if(!Number.isFinite(v)||v<0||now-at>LIGHTNING_WINDOW_MS)return {present:false,at:new Date(Number.isFinite(at)?at:now).toISOString(),provider:'blitzortung_local'};
+ const a=c._state('lightning_azimuth'),az=Number(a?.state);
+ return {present:true,km:v*f,azimuth:Number.isFinite(az)&&az>=0&&az<=360?az%360:null,at:new Date(at).toISOString(),provider:'blitzortung_local'};
+}
+/* Quellenwahl: 'auto' (Standard) = lokal, wenn konfiguriert und lesbar, sonst WeatherRouter; 'local'; 'router'. */
+export const LIGHTNING_SOURCES=Object.freeze(['auto','local','router']);
+export function chooseLightning(c,routerObs,{pref='auto',now=Date.now()}={}){
+ const p=LIGHTNING_SOURCES.includes(pref)?pref:'auto';
+ const local=p==='router'?null:localLightningObservation(c,now);
+ if(local)return {source:'local',obs:local};
+ if(p==='local')return {source:'none',obs:null};
+ return routerObs?{source:'router',obs:routerObs}:{source:'none',obs:null};
+}
+
 function session(c){if(!sessions.has(c))sessions.set(c,{messages:[],unread:0,last:null,seq:0});return sessions.get(c);}
 export function messageSnapshot(c,now=Date.now()){const s=session(c);s.messages=s.messages.filter(m=>now-m.at<MESSAGE_TTL_MS);return {messages:s.messages.slice(),unread:s.unread};}
 export function markRead(c){session(c).unread=0;}
@@ -67,12 +91,13 @@ export function updateLightning(c,obs,{now=Date.now(),radius=RADIUS_DEFAULT,loca
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const KIND={observation:'Beobachtung',warning:'Amtliche Warnung',forecast:'Prognose'};
 const time=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
-const PROVIDERS={fmi:'Finnischer Wetterdienst (FMI)',dwd:'Deutscher Wetterdienst (DWD)',eccc:'Environment Canada'};
+const PROVIDERS={blitzortung_local:'Blitzortung (lokale Integration)',fmi:'Finnischer Wetterdienst (FMI)',dwd:'Deutscher Wetterdienst (DWD)',eccc:'Environment Canada'};
 export function messagesButton(unread,{open=false,chevron=''}={}){return '<button type="button" class="dwd-messages-button" data-dwd-messages aria-haspopup="true" aria-expanded="'+open+'" aria-controls="wsp-dwd-messages"><span>Wetter-Meldungen</span><strong>'+(unread>0?'<b class="dwd-msg-count">'+unread+'</b> neu':'keine neuen')+'</strong>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>';}
 /* Drop-down: das Fenster liegt als Ebene unter dem Knopf und verschiebt keine Kacheln. */
-export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+'</div></div>';}
+/* mapSlot: Platzhalter für die spätere DWD-Karte (Stufe 2) rechts neben der Liste, nur in breiten Karten sichtbar. */
+export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+(mapSlot?'<aside class="dwd-map-slot" aria-label="DWD-Karte folgt"><strong>DWD-Karte</strong><small>Platzhalter · Radar, Blitze und Beobachtungsraum '+clampRadius(radius)+' km folgen (DWD-005 Stufe 2)</small></aside>':'')+'</div></div>';}
 export function messagesPanel(list,{radius=RADIUS_DEFAULT}={}){
- const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+' über WeatherRouter</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
+ const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+(m.provider==='blitzortung_local'?'':' über WeatherRouter')+'</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
  return '<section class="dwd-messages" data-dwd-messages-panel><header><span>Wetter-Meldungen</span><small>Beobachtungsraum '+clampRadius(radius)+' km · neueste oben</small></header><ol>'+items+'</ol></section>';
 }
 export const dwdMessagesCSS=`
@@ -102,5 +127,7 @@ export const dwdMessagesCSS=`
 .dwd-messages-pop .dwd-messages{border:1px solid #c9a765;border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(145deg,#26394b,#101c2a);box-shadow:0 10px 24px #0009}
 .dwd-messages-pop .dwd-messages>header span{display:none}
 .dwd-messages-pop .dwd-messages>header{padding:6px 11px}
+.dwd-map-slot{display:none}
+@container station (min-width:900px){.dwd-messages-pop.has-map-slot{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.2fr);border:1px solid #c9a765;border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(145deg,#26394b,#101c2a);box-shadow:0 10px 24px #0009;overflow:hidden}.dwd-messages-pop.has-map-slot[hidden]{display:none}.dwd-messages-pop.has-map-slot .dwd-messages{border:0;border-right:1px solid #c8ccd433;border-radius:0;box-shadow:none;background:none}.dwd-map-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:220px;margin:10px;border:1px dashed #c9a76599;border-radius:8px;background:repeating-linear-gradient(135deg,#ffffff06 0 10px,#0000 10px 20px);text-align:center;padding:12px}.dwd-map-slot strong{font-family:Georgia,'Times New Roman',serif;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#f1d395}.dwd-map-slot small{font:400 11px/1.4 system-ui;color:#9fb0c0;max-width:300px}}
 @media (prefers-reduced-motion:reduce){.dwd-msg-chevron{transition:none}}
 `;

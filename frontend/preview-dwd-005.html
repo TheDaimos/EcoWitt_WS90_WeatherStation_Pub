@@ -48,14 +48,14 @@ if(new URLSearchParams(location.search).get('wide')==='1')document.querySelector
 /* DWD-005 S7 · DESIGNVORSCHAU, nicht integriert: Knopf „Wetter-Meldungen“ unter der Warnzeile, ausklappbares Fenster.
    Meldungen werden mit der echten Logik (dwd-messages.js) aus SIMULIERTEN Blitzwerten erzeugt. ?msgs=0 = keine Meldungen. */
 import('./dwd-messages.js').then(M=>{
- const fake={},R=(id,v,u)=>({status:'ready',capability:id,provenance:{provider_id:'fmi'},resource:{type:'value',payload:{values:{[id]:{value:v,unit:u}}}}});
+ const fake={},R=(id,v,u)=>({status:'ready',capability:id,provenance:{provider_id:'fmi'},resource:{type:'value',payload:{values:{[id]:{value:v,unit:u}}}}});const SRC=new URLSearchParams(location.search).get('src')||'local';
  const base=Date.now()-95*60000;let t=base;
  const seq=new URLSearchParams(location.search).get('msgs')==='0'?[]:[[42,230],[27,228],[24,226],[17,232],[16,262],[9,265],[14,270],[23,275],[null,null]];
- for(const [km,az] of seq){t+=10*60000;M.updateLightning(fake,M.lightningObservation(R(M.LIGHTNING_DISTANCE,km,'km'),km===null?null:R(M.LIGHTNING_AZIMUTH,az,'°')),{now:t});}
+ for(const [km,az] of seq){t+=10*60000;{const o=M.lightningObservation(R(M.LIGHTNING_DISTANCE,km,'km'),km===null?null:R(M.LIGHTNING_AZIMUTH,az,'°'));if(SRC==='local')o.provider='blitzortung_local';M.updateLightning(fake,o,{now:t});}}
  setTimeout(()=>{const r=card.shadowRoot;if(scenario==='absent')return;const st=document.createElement('style');st.textContent=M.dwdMessagesCSS;r.appendChild(st);
   const snap=M.messageSnapshot(fake),anchor=r.querySelector('[data-open-dwd-warnings]');
   const open=new URLSearchParams(location.search).get('open')==='1',chev=card._asset('system-chevron-silver');
-  anchor.insertAdjacentHTML('afterend',M.messagesDropdown(snap.unread,snap.messages,{open,chevron:chev}));
+  anchor.insertAdjacentHTML('afterend',M.messagesDropdown(snap.unread,snap.messages,{open,chevron:chev,mapSlot:true}));
   const btn=r.querySelector('[data-dwd-messages]'),pop=r.querySelector('.dwd-messages-pop');
   btn.onclick=()=>{pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',String(!pop.hidden));};
  },2600);

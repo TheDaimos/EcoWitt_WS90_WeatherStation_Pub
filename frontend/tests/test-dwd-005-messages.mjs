@@ -35,3 +35,18 @@ test('messages only on start, closer, farther, direction change and end',()=>{
  markRead(c);assert.equal(messageSnapshot(c,t).unread,0);
  assert.equal(messageSnapshot(c,t+MESSAGE_TTL_MS+1).messages.length,0);
 });
+
+// Lokale Blitzquelle (z. B. Blitzortung) wird bevorzugt, WeatherRouter ist Rückfall.
+import {localLightningObservation,chooseLightning} from '../dwd-messages.js';
+test('local lightning roles win in auto mode; stale local value means no lightning; router fallback',()=>{
+ const now=Date.parse('2026-12-19T12:10:00Z'),st={lightning_distance:{state:'12.4',attributes:{unit_of_measurement:'km'},last_updated:'2026-12-19T12:05:00Z'},lightning_azimuth:{state:'250'}};
+ const c={_state:k=>st[k]};
+ assert.deepEqual(localLightningObservation(c,now),{present:true,km:12.4,azimuth:250,at:'2026-12-19T12:05:00.000Z',provider:'blitzortung_local'});
+ const wr={present:true,km:40,azimuth:10,provider:'fmi'};
+ assert.equal(chooseLightning(c,wr,{now}).source,'local');
+ assert.equal(chooseLightning(c,wr,{now,pref:'router'}).source,'router');
+ assert.equal(localLightningObservation(c,now+30*60000).present,false);
+ const none={_state:()=>undefined};
+ assert.equal(chooseLightning(none,wr,{now}).source,'router');assert.equal(chooseLightning(none,wr,{now,pref:'local'}).source,'none');
+ st.lightning_distance.attributes.unit_of_measurement='mi';assert.ok(Math.abs(localLightningObservation(c,now).km-19.956)<0.01);
+});
