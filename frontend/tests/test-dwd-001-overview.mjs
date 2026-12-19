@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {VIEWS,viewChoices,selectPreset,DWD_OVERVIEW} from '../views.js';
-import {updateOptionalRouter as discover,updateDwdInstrumentReferences as update,dwdReferenceFields as fields} from '../pro-diagnostics.js?v=3.8.27'; // same module instance as the view module
+import {updateOptionalRouter as discover,updateDwdInstrumentReferences as update,dwdReferenceFields as fields} from '../pro-diagnostics.js?v=3.8.28'; // same module instance as the view module
 import {dwdOverviewMarkup,dwdOverviewState} from '../dwd-overview.js';
 
 const asset=n=>'asset:'+n;

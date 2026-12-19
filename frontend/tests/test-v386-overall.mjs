@@ -5,7 +5,7 @@ const ids=['weather.warning.official','weather.observation.temperature','weather
 const categories=['official_warnings','road_condition_forecast','road_temperature_forecast','station_observations','point_forecast','road_surface_observation'];
 function fixture({intercept,history,connected=true}={}){
  let active=0,peak=0;const calls=[],api=[];
- const c={frontendVersion:'3.8.27 DEV',_weatherEngine:'living',_autoReport:{fps:30,target:30,cost:4},_config:{entities:{temperature:'sensor.private_temp',humidity:'sensor.private_rh'},aie:{entity:'sensor.private_aie'}},
+ const c={frontendVersion:'3.8.28 DEV',_weatherEngine:'living',_autoReport:{fps:30,target:30,cost:4},_config:{entities:{temperature:'sensor.private_temp',humidity:'sensor.private_rh'},aie:{entity:'sensor.private_aie'}},
  _rawHass:{connection:{connected},config:{latitude:53.123456,longitude:10.123456,time_zone:'Europe/Berlin',version:'2026.12.2'},states:{'sensor.private_temp':{state:'3'},'sensor.private_rh':{state:'unavailable'},'sensor.private_aie':{state:'calm',attributes:{kommunikation:'online',kommunikationsalter:5,messwerte:{input_valid:5,input_expected:5}}}},
  callWS:async q=>{calls.push(q);active++;peak=Math.max(active,peak);try{
  const override=await intercept?.(q);if(override!==undefined)return override;

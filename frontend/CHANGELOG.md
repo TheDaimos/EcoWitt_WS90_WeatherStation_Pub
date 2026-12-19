@@ -1,3 +1,11 @@
+# V3.8.28 DEV · Glätte- und Straßensensoren in Home Assistant
+
+Weather Station Premium by Christian Köhler.
+
+- Neue Entitäten: `binary_sensor.wetterstation_glaette_moeglich`, `sensor.wetterstation_fahrbahnzustand`, `sensor.wetterstation_fahrbahntemperatur`, `sensor.wetterstation_glaette_prognose`. Gleiche Bewertung wie die Straßenmeldungen der Karte (Python-Port, gemeinsame Testfälle).
+- Abruf im Hintergrund alle 15 Minuten über die WeatherRouter-Python-Brücke (ab WR 1.0.6.0), ohne offenen Browser. Ohne WeatherRouter oder ohne Straßendaten: nicht verfügbar, sonst keine Auswirkung.
+- Dokumentiert in `frontend/beispiel.yaml`.
+
 # V3.8.27 DEV · Straßenmeldungen (Glätte)
 
 Weather Station Premium by Christian Köhler.
