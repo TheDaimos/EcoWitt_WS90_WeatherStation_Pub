@@ -38,7 +38,8 @@
           "display": "Sidebar und Darstellungsoptionen",
           "system": "Native Systemdiagnose",
           "reinitialize": "Sensorzuordnung zurücksetzen …",
-          "restore": "Letzte Zuordnung wiederherstellen …"
+          "restore": "Letzte Zuordnung wiederherstellen …",
+          "pro": "PRO: Beobachtungsraum und Blitzquelle"
         }
       },
       "wizard": {
@@ -150,6 +151,14 @@
           "legacy_disabled": "Alten WSP-Produzenten kontrolliert deaktiviert; Original und HA-Backup vorhanden",
           "registry_verified": "Entitäts- und Statistik-Identitäten kontrolliert; keine konkurrierende Registry-Identität"
         }
+      },
+      "pro": {
+        "title": "PRO-Einstellungen",
+        "description": "Gilt nur im PRO-Modus mit WeatherRouter. Beobachtungsraum: Wie weit um deinen Standort Wetter beobachtet wird (10–100 km, Standard 30 km). Meldungen kommen in drei Stufen, wenn Wetter näher rückt – bei 30 km bei 30, 20 und 10 km. Größer: früher informiert, aber mehr Meldungen über Wetter, das dich nicht erreicht. Kleiner: weniger Meldungen, nur direkte Nähe.",
+        "data": {
+          "observation_radius_km": "Beobachtungsraum",
+          "lightning_source": "Blitzquelle"
+        }
       }
     },
     "error": {
@@ -164,6 +173,15 @@
     "abort": {
       "diagnostics_ready": "Native Plattformen: {registered}; bereit: {ready}; Revision: {revision}. Weitere Diagnose über Integrationsdiagnostik oder WSP-Zahnrad.",
       "no_backup": "Noch keine vorherige Konfiguration gesichert."
+    }
+  },
+  "selector": {
+    "lightning_source": {
+      "options": {
+        "auto": "Automatisch (lokale Blitzerkennung bevorzugt, sonst WeatherRouter)",
+        "local": "Nur lokale Blitzerkennung",
+        "router": "Nur WeatherRouter"
+      }
     }
   }
 }

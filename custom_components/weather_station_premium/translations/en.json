@@ -38,7 +38,8 @@
           "display": "Sidebar und Darstellungsoptionen",
           "system": "Native Systemdiagnose",
           "reinitialize": "Sensorzuordnung zurücksetzen …",
-          "restore": "Letzte Zuordnung wiederherstellen …"
+          "restore": "Letzte Zuordnung wiederherstellen …",
+          "pro": "PRO: observation area and lightning source"
         }
       },
       "wizard": {
@@ -150,6 +151,14 @@
           "legacy_disabled": "Alten WSP-Produzenten kontrolliert deaktiviert; Original und HA-Backup vorhanden",
           "registry_verified": "Entitäts- und Statistik-Identitäten kontrolliert; keine konkurrierende Registry-Identität"
         }
+      },
+      "pro": {
+        "title": "PRO settings",
+        "description": "Only effective in PRO mode with WeatherRouter. Observation area: how far around your location weather is observed (10–100 km, default 30 km). Messages come in three steps as weather approaches – at 30 km: 30, 20 and 10 km.",
+        "data": {
+          "observation_radius_km": "Observation area",
+          "lightning_source": "Lightning source"
+        }
       }
     },
     "error": {
@@ -164,6 +173,15 @@
     "abort": {
       "diagnostics_ready": "Native Plattformen: {registered}; bereit: {ready}; Revision: {revision}. Weitere Diagnose über Integrationsdiagnostik oder WSP-Zahnrad.",
       "no_backup": "Noch keine vorherige Konfiguration gesichert."
+    }
+  },
+  "selector": {
+    "lightning_source": {
+      "options": {
+        "auto": "Automatic (local lightning detection preferred, otherwise WeatherRouter)",
+        "local": "Local lightning detection only",
+        "router": "WeatherRouter only"
+      }
     }
   }
 }

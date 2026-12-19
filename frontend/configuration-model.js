@@ -332,7 +332,8 @@ export function validateConfiguration(v){
  const errors=[];const err=t=>errors.push(t);
  if(!plain(v)||v.schema!==1||!plain(v.sources)||!plain(v.parameters)||!plain(v.helpers)||!plain(v.lightning))return ['Unbekanntes Konfigurationsformat (schema: 1 erforderlich).'];
  if(JSON.stringify(v).length>24000)err('Konfiguration größer als 24.000 Zeichen.');
- if(Object.keys(v).some(k=>!['schema','sources','parameters','helpers','lightning','effects'].includes(k)))err('Unbekannter Konfigurationsabschnitt.');
+ if(Object.keys(v).some(k=>!['schema','sources','parameters','helpers','lightning','effects','pro'].includes(k)))err('Unbekannter Konfigurationsabschnitt.');
+ if(v.pro!==undefined&&(!plain(v.pro)||Object.keys(v.pro).some(k=>!['observation_radius_km','lightning_source'].includes(k))||v.pro.observation_radius_km!==undefined&&!(Number.isInteger(v.pro.observation_radius_km)&&v.pro.observation_radius_km>=10&&v.pro.observation_radius_km<=100)||v.pro.lightning_source!==undefined&&!['auto','local','router'].includes(v.pro.lightning_source)))err('Ungültige PRO-Einstellungen.');
  for(const [k,s] of Object.entries(v.sources)){const spec=SOURCE_SPECS[k];if(!spec||!plain(s)||Object.keys(s).some(k=>!['entity','mode','origin','method','profile_id','profile_version'].includes(k))||!['entity','disabled',...(spec.computed?['auto','calculated']:[])].includes(s.mode)||typeof s.entity!=='string'||s.entity!==''&&!entityId(s.entity))err('Ungültige Datenquelle: '+k);}
  for(const [k,s] of Object.entries(v.sources))if(s?.origin!==undefined&&!['auto','manual','calculated','disabled','unassigned','legacy_unknown'].includes(s.origin)||['method','profile_id','profile_version'].some(f=>s?.[f]!==undefined&&(typeof s[f]!=='string'||s[f].length>160)))err('Ungültige Zuordnungsherkunft: '+k);
  for(const [k,s] of Object.entries(v.sources))if(SOURCE_SPECS[k]?.physical&&['entity','auto'].includes(s?.mode)&&OWN_SOURCES.includes(s?.entity))err('Abgeleiteter WSP-Sensor ist keine physische Quelle: '+k);
@@ -348,6 +349,8 @@ export function validateConfiguration(v){
  return errors;
 }
 export function configurationState(hass){const s=hass?.states?.[CONFIG_ENTITY];return {available:!!s&&s.state!=='unavailable',revision:Number(s?.state)||0,config:normalizeConfiguration(s?.attributes?.config),backup:normalizeConfiguration(s?.attributes?.backup),legacy:s?.attributes?.legacy||{},error:s?.attributes?.error,request:s?.attributes?.request};}
+/* DWD-005: PRO-Einstellungen aus den nativen Optionen; Standard 30 km / automatisch. */
+export function proSettings(hass){const p=configurationState(hass).config?.pro;const r=Number.isInteger(p?.observation_radius_km)&&p.observation_radius_km>=10&&p.observation_radius_km<=100?p.observation_radius_km:30;return {radius:r,lightningSource:['auto','local','router'].includes(p?.lightning_source)?p.lightning_source:'auto'};}
 export function dewSourceEntity(hass,fallback){const s=configurationState(hass).config?.sources?.dew_point;if(!s||s.mode==='disabled')return fallback;if(s.mode==='calculated')return 'sensor.wsp_configuration_dew_point';if(s.mode==='auto'&&sourceStatus({...s,mode:'entity'},SOURCE_SPECS.dew_point,hass).status!=='ready')return 'sensor.wsp_configuration_dew_point';return s.entity;}
 export function initialConfiguration(card){
  const s=configurationState(card._rawHass||card._hass);if(s.config?.schema===1)return normalizeConfiguration(s.config);

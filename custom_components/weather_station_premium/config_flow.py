@@ -36,7 +36,7 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
     async def async_step_init(self,user_input=None):
         if self.config_entry.data.get('migration_status')=='handover_required' and not self.config_entry.data.get('legacy_handover_confirmed'):
             return await self.async_step_migration()
-        return self.async_show_menu(step_id='init',menu_options=['wizard','station','sources','parameters','display','system','reinitialize','restore'])
+        return self.async_show_menu(step_id='init',menu_options=['wizard','station','sources','parameters','pro','display','system','reinitialize','restore'])
     async def async_step_reinitialize(self,user_input=None):
         self.draft()
         from .model import defaults
@@ -108,6 +108,18 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
             except ValueError:errors['base']='invalid_configuration'
             else:self._draft=candidate;return await self.async_step_summary()
         return self.async_show_form(step_id='parameters',data_schema=vol.Schema({vol.Optional(k,default=cfg.get(k,{})):selector.ObjectSelector() for k in ['parameters','helpers','effects','lightning']}),errors=errors)
+    async def async_step_pro(self,user_input=None):
+        """PRO-Einstellungen (nur mit WeatherRouter wirksam): Beobachtungsraum und Blitzquelle."""
+        from .model import PRO_DEFAULT,LIGHTNING_SOURCES
+        cfg=self.draft();errors={};cur={**PRO_DEFAULT,**(cfg.get('pro') or {})}
+        if user_input is not None:
+            candidate={**cfg,'pro':{'observation_radius_km':int(round(float(user_input['observation_radius_km']))),'lightning_source':user_input['lightning_source']}}
+            try:validate(candidate)
+            except ValueError:errors['base']='invalid_configuration'
+            else:self._draft=candidate;return await self.async_step_summary()
+        return self.async_show_form(step_id='pro',data_schema=vol.Schema({
+            vol.Required('observation_radius_km',default=cur['observation_radius_km']):selector.NumberSelector(selector.NumberSelectorConfig(min=10,max=100,step=1,unit_of_measurement='km',mode=selector.NumberSelectorMode.SLIDER)),
+            vol.Required('lightning_source',default=cur['lightning_source']):selector.SelectSelector(selector.SelectSelectorConfig(options=list(LIGHTNING_SOURCES),translation_key='lightning_source',mode=selector.SelectSelectorMode.DROPDOWN))}),errors=errors)
     async def async_step_summary(self,user_input=None):
         errors={}
         if user_input is not None:

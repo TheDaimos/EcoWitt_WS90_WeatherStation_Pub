@@ -446,3 +446,22 @@ icons:
 # Keine Pflichtquelle, kein neues WS90-Lebenszeichen, keine zusätzliche interne Entität.
 # sunrise_ice_possible: möglicher Risikokontext, keine bestätigte Straßenvereisung.
 # Bestehende persönliche PKG unverändert; die neue Erkennung ist ausschließlich nativ.
+
+# V3.8.22 · PRO-Einstellungen (keine YAML-Option, nur native Integrationsoptionen)
+# Einstellungen → Geräte & Dienste → Weather Station Premium → Konfigurieren →
+# „PRO: Beobachtungsraum und Blitzquelle“. Wirkt nur im PRO-Modus mit WeatherRouter;
+# ohne WeatherRouter bleibt Weather Station Premium unverändert.
+# Gespeichert im Abschnitt `pro` der nativen Konfiguration (ConfigEntry.options), nicht im Browser.
+#   observation_radius_km: Beobachtungsraum in km, ganze Zahl 10–100, Default 30.
+#     Gilt einheitlich für Gewitter, später Stationsring und Radar-Ring.
+#     Meldungsstufen automatisch in Dritteln (30 → 20 → 10 km), Hysterese 5 % (mind. 1 km).
+#     Größer: früher informiert, mehr Meldungen über Wetter, das dich nicht erreicht.
+#     Kleiner: weniger Meldungen, nur direkte Nähe.
+#   lightning_source: Blitzquelle für die Wetter-Meldungen, Default auto.
+#     auto   = lokale Blitzerkennung (Rollen „Blitzentfernung“/„Blitzazimut“, z. B. Blitzortung
+#              oder GewitterRadar) bevorzugt; nur wenn keine eingerichtet ist, WeatherRouter
+#              (weather.lightning.observed.*), höchstens alle 2 Minuten.
+#     local  = nur lokale Blitzerkennung; ohne zugeordnete Rolle keine Gewittermeldungen.
+#     router = nur WeatherRouter, lokale Rollen werden für Meldungen ignoriert.
+#   Ein lokaler Wert gilt als aktuell, wenn die Entfernung in den letzten 20 Minuten aktualisiert wurde.
+# Ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / auto.

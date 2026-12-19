@@ -55,7 +55,11 @@ def defaults():
     sources['sun'] = {'entity':'sun.sun','mode':'calculated'}
     sources['moon'] = {'entity':'','mode':'calculated'}
     sources['dew_point'] = {'entity':'','mode':'auto'}
-    return {'schema':1,'sources':sources,'parameters':{},'helpers':{**{k:v['default'] for k,v in HELPERS.items()},**{'hide_'+k:False for k in HIDES}},'effects':{},'lightning':{'enabled':False,'radius_km':10,'timeout_minutes':30}}
+    return {'schema':1,'sources':sources,'parameters':{},'helpers':{**{k:v['default'] for k,v in HELPERS.items()},**{'hide_'+k:False for k in HIDES}},'effects':{},'lightning':{'enabled':False,'radius_km':10,'timeout_minutes':30},'pro':dict(PRO_DEFAULT)}
+
+# DWD-005/006 (PRO-Modus): Beobachtungsraum und Blitzquelle. Optionaler Abschnitt; ältere Stände ohne ihn bleiben gültig.
+PRO_DEFAULT={'observation_radius_km':30,'lightning_source':'auto'}
+LIGHTNING_SOURCES=('auto','local','router')
 
 def expand_configuration(value):
     value=deepcopy(value)
@@ -75,7 +79,7 @@ def validate(value, own_entities=()):
         size = len(json.dumps(value,ensure_ascii=False,allow_nan=False))
     except (ValueError,TypeError):
         raise ValueError('Ungültige Konfigurationsdaten.') from None
-    if size>24000 or set(value)-{'schema','sources','parameters','helpers','lightning','effects'}:
+    if size>24000 or set(value)-{'schema','sources','parameters','helpers','lightning','effects','pro'}:
         raise ValueError('Unbekannter Abschnitt oder Konfiguration zu groß.')
     if set(value['sources'])!=set(SOURCES):
         raise ValueError('Alle definierten Quellrollen müssen vorhanden sein.')
@@ -110,6 +114,9 @@ def validate(value, own_entities=()):
         raise ValueError('Ungültige Gewitterparameter.')
     if l['enabled'] and any(value['sources'][k]['mode']!='entity' or not value['sources'][k]['entity'] for k in ('lightning_distance','lightning_counter')):
         raise ValueError('Gewitter benötigt Entfernung und Zähler.')
+    pro=value.get('pro',PRO_DEFAULT)
+    if type(pro) is not dict or set(pro)-set(PRO_DEFAULT) or ('observation_radius_km' in pro and (type(pro['observation_radius_km']) is not int or not 10<=pro['observation_radius_km']<=100)) or ('lightning_source' in pro and pro['lightning_source'] not in LIGHTNING_SOURCES):
+        raise ValueError('Ungültige PRO-Einstellungen.')
     effects=value.get('effects',{})
     if type(effects) is not dict or len(json.dumps(effects))>255 or any(k not in ['fog','dew','rain','snow','frost'] or n not in ['auto','clear','rain','snow','fog','dew','frost'] for k,n in effects.items()):
         raise ValueError('Ungültige Effektzuordnung.')
