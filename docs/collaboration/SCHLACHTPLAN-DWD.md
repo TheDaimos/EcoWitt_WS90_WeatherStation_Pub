@@ -34,6 +34,9 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 | S10 | DEV-Lieferung. **STOPP.** | BLOCKED | |
 | **Später (eigene Freigaben)** | DWD-002 Prognose, DWD-003 Straßenwetter, DWD-005 Stufen 2–4 (Radar-Karte, Stationsring – braucht WR-Erweiterung, Annäherung), Menüfilterung §6.3 | QUEUED | |
 
+## Befunde
+- 2026-12-19: `frontend/tests/test-dwd-001-overview.mjs` hat schon auf `b574135` (3.8.18) 3 Fehler (Erkennung bleibt `not_checked` statt `optional`/`ready`; vermutlich geänderter Erkennungsablauf im Diagnose-Cockpit). Nicht durch S1 verursacht. Test nicht abschwächen; Ursache klären vor S6 (Freigabe Christian, falls die Prüfung angepasst werden muss).
+
 ## Offene Abnahmen (nicht Teil dieses Plans)
 - WR 1.0.5.9 DEV (WR-DWD-005/006): Diagnose vom 17.12. zeigt `municipality_coverage_proven`/`no_active_warnings`; CDC-Takt noch länger beobachten.
 - WSP 3.8.17 (DWD-001/004) und 3.8.18 (Diagnose-Cockpit): Realabnahme VM109.
