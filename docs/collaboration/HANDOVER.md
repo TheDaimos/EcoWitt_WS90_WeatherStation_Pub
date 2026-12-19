@@ -22,7 +22,7 @@ Aktueller Arbeitsplan mit Wiederaufnahme: **[SCHLACHTPLAN-DWD.md](SCHLACHTPLAN-D
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | REVIEW – geliefert als 3.8.17 DEV (`5be8a97`); Realabnahme offen | Claude |
 | DWD-005 | [Wetter-Meldungen, Umgebung, Annäherung, Radar-Kartenebene](tasks/DWD-005-Wetter-Meldungen-Umgebung.md) | QUEUED – nach Abnahme 001/004, stufenweise | offen |
-| DWD-006 | [PRO-Modus und Ansichtstausch](tasks/DWD-006-PRO-Modus-Ansichtstausch.md) | IN_PROGRESS – schrittweise nach [Schlachtplan](SCHLACHTPLAN-DWD.md), Zweig `feature/v3.8-dwd-006-pro` | Claude |
+| DWD-006 | [PRO-Modus und Ansichtstausch](tasks/DWD-006-PRO-Modus-Ansichtstausch.md) | REVIEW – geliefert als 3.8.19 DEV auf `develop/v3.8`; Menüfilterung §6.3 offen; Abnahme VM109 offen ([Schlachtplan](SCHLACHTPLAN-DWD.md)) | Claude |
 
 ## Arbeitsregeln (Pilot)
 - AGENTS.md und die unmittelbar relevanten Design- und V3.8-Dokumente lesen; keine Repository-Gesamtanalyse. Die V3.8-Regeln und alle Schutzmechanismen gelten unverändert.
