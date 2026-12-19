@@ -50,6 +50,7 @@ if(new URLSearchParams(location.search).get('offline')==='1')window.__WSP_MAP_ST
 import('./dwd-messages.js?v=3.8.26').then(M=>{const base=Date.now()-95*60000;let t=base;
  const seq=new URLSearchParams(location.search).get('msgs')==='0'?[]:[[42,230],[27,228],[24,226],[17,232],[16,262],[9,265],[14,270],[23,275],[null,null]].concat(new URLSearchParams(location.search).get('strike')==='1'?[[12,225]]:[]);
  for(const [km,az] of seq){t+=10*60000;M.updateLightning(card,km===null?{present:false,provider:'blitzortung_local'}:{present:true,km,azimuth:az,provider:'blitzortung_local'},{now:t});}
+ if(new URLSearchParams(location.search).get('road')==='1'){const R=(level,kind,label,ev)=>({level,kind,label,evidence:[ev],station:'10147',distance_km:7.6});t+=5*60000;M.updateRoad(card,R('none',null,'',''),{now:t});t+=5*60000;M.updateRoad(card,R('possible','freezing_wet','Überfrierende Nässe möglich','Nasse Fahrbahn bei 0,3 °C (SIMULIERT)'),{now:t});t+=5*60000;M.updateRoad(card,R('measured','ice','Eisglätte gemessen','Messstelle meldet Eis (SIMULIERT)'),{now:t});}
  setTimeout(()=>{M.paintDwdMessages(card);if(new URLSearchParams(location.search).get('open')==='1')card.shadowRoot.querySelector('[data-dwd-messages]')?.click();},2600);
 });
 </script></html>

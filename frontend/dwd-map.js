@@ -77,7 +77,7 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
   map.addControl(new ml.AttributionControl({compact:true,customAttribution:ATTRIBUTION}));
   map.touchZoomRotate.disableRotation();
   entry.map=map;entry.state=state;
-  map.on('load',()=>{addLayers(map,mapFeatures(entry.state));slot.dataset.mapState='ready';});
+  map.on('load',()=>{addLayers(map,mapFeatures(entry.state));slot.dataset.mapState='ready';slot.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');});
   map.on('error',()=>{if(slot.dataset.mapState!=='ready')slot.dataset.mapState='style_error';});
   return map;
  }catch{slot.dataset.mapState='load_error';maps.delete(c);return null;}

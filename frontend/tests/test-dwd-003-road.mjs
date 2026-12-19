@@ -5,3 +5,34 @@ import {readFileSync} from 'node:fs';
 import {assessRoad} from '../dwd-road.js';
 const cases=JSON.parse(readFileSync(new URL('../../tests/fixtures/dwd-road-cases.json',import.meta.url)));
 for(const c of cases)test(c.name,()=>{const r=assessRoad(c.in);assert.equal(r.level,c.level);assert.equal(r.kind,c.kind);if(c.road_condition)assert.equal(r.road_condition,c.road_condition);assert.equal(r.slippery_possible,c.level!=='none');assert.ok(r.label);});
+
+// R2 · Straßenmeldungen: Eingänge aus dem Straßenwetter-Abruf, Meldung nur bei Wechsel.
+import {roadInputs,updateRoad,messageSnapshot,currentRoad} from '../dwd-messages.js';
+test('road inputs from snapshot rows and local station',()=>{
+ const now=Date.parse('2026-12-19T06:00:00Z');
+ const snap={rows:[{id:'weather.observation.road_surface_condition',status:'ready',value:2,data_time:'2026-12-19T05:50:00Z',station:'10147',distance_km:7.6},
+  {id:'weather.observation.road_surface_temperature',status:'ready',value:0.3,data_time:'2026-12-19T05:50:00Z'},
+  {id:'weather.point.road_surface_condition',status:'ready',value:6,valid_at:'2026-12-19T08:00:00Z',data_time:'2026-12-19T03:00:00Z'},
+  {id:'weather.point.road_surface_temperature',status:'error'}]};
+ const st={temperature:{state:'1.2'},dew_point:{state:'0.8'},rain_rate:{state:'0'},rain_detected:{state:'off'}};
+ const i=roadInputs({_state:k=>st[k]},snap,now);
+ assert.deepEqual(i.obs,{condition:2,temperature:0.3,age_min:10,station:'10147',distance_km:7.6});
+ assert.equal(i.forecast.condition,6);assert.equal(i.forecast.hours_ahead,2);assert.equal(i.forecast.temperature,null);
+ assert.deepEqual(i.local,{temperature:1.2,dew_point:0.8,rain_rate:0,wet:false});
+});
+test('road messages only on level/kind change; first "none" is silent',()=>{
+ const c={};const a=(level,kind,label)=>({level,kind,label,evidence:['x'],station:'10147',distance_km:7.6});
+ assert.equal(updateRoad(c,a('none',null,'Keine'),{now:1}),null);
+ assert.equal(updateRoad(c,a('possible','freezing_wet','Überfrierende Nässe möglich'),{now:2}).kind,'assessment');
+ assert.equal(updateRoad(c,a('possible','freezing_wet','Überfrierende Nässe möglich'),{now:3}),null);
+ const m=updateRoad(c,a('measured','ice','Eisglätte gemessen'),{now:4});assert.equal(m.kind,'observation');assert.equal(m.type,'road');assert.match(m.detail,/Messstelle 10147 \(8 km\)/);
+ assert.equal(updateRoad(c,a('none',null,'Keine'),{now:5}).event,'road_clear');
+ assert.equal(messageSnapshot(c,6).messages.length,3);assert.equal(currentRoad(c).level,'none');
+});
+import {roadAssessment} from '../dwd-messages.js';
+test('without road observation and forecast "none" is no statement',()=>{
+ const road={snapshot:()=>({rows:[]}),assess:assessRoad};
+ assert.equal(roadAssessment({_state:()=>undefined},road),null);
+ const st={temperature:{state:'-0.5'},dew_point:{state:'-1'},rain_rate:{state:'0.6'}};
+ assert.equal(roadAssessment({_state:k=>st[k]},road).kind,'black_ice');
+});
