@@ -17,3 +17,11 @@ test('five styles incl. dark ones, positron default, unknown falls back',()=>{
  assert.equal(normalizeMapStyle('fiord'),'fiord');assert.equal(normalizeMapStyle('osm'),'positron');
  assert.ok(Object.values(MAP_STYLES).every(s=>s.url.startsWith('https://tiles.openfreemap.org/styles/')));
 });
+import {radarFromResolution} from '../dwd-map.js';
+test('radar layer only from a ready raster_tile with https tile URL',()=>{
+ const ok={status:'ready',resource:{type:'raster_tile',payload:{tile_url:'https://maps.example/{z}/{x}/{y}.png',tile_size:512,attribution:'DWD'}},freshness:{data_time:'2026-12-19T17:00:00Z'}};
+ assert.deepEqual(radarFromResolution(ok),{tile_url:'https://maps.example/{z}/{x}/{y}.png',tile_size:512,max_zoom:18,attribution:'DWD',data_time:'2026-12-19T17:00:00Z'});
+ assert.equal(radarFromResolution({...ok,status:'unavailable'}),null);
+ assert.equal(radarFromResolution({...ok,resource:{type:'raster_tile',payload:{tile_url:'http://x/{z}'}}}),null);
+ assert.equal(radarFromResolution({...ok,resource:{type:'value',payload:{}}}),null);
+});
