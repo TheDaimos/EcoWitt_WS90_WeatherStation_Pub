@@ -1,3 +1,14 @@
+# V3.8.29 DEV · Premium-Fachkarten und Radar in der DWD-Karte
+
+Weather Station Premium by Christian Köhler. Benötigt WeatherRouter 1.0.6.1 (SWSMOS-Prognosefenster).
+
+- **Fachkarten** (eigene Familie, die bestehende Wetterstation bleibt unverändert; im PRO-Ansichtsmenü unter „Fachkarten · DWD“): atmosphärischer Kopf, zwei Kennzahlen, Verlaufsgrafik, Detailzeilen, Quellenzeile.
+  - **Straßenverhältnisse:** Fahrbahntemperatur/-zustand (Messstelle, sonst DWD-Prognose), 6-h-Verlauf der Fahrbahntemperatur mit Gefrierpunkt, eigene Station, Bewertung, Übergang über/unter 0 °C.
+  - **Glätteentwicklung:** Einstufung und Tendenz, 12-h-Risikokurve aus der DWD-Fahrbahnprognose, möglicher Beginn, Höhepunkt, Faktoren, amtliche Glättewarnung, Quellenlage – Messung, Modell und Warnung getrennt.
+  - **Niederschlagsentwicklung:** stündliche DWD-Modellprognose (MOSMIX) für 12 h: Beginn, Dauer, Menge, Wahrscheinlichkeit, Entwicklung, eigene Station. Ausdrücklich kein Radar-Nowcast (folgt mit WR-Bewegungsdaten).
+- **DWD-Karte:** Radar-Ebene über WeatherRouter (`weather.precipitation.layer`, höchstens alle 5 min, nur bei geöffneter Karte), Umschalter „Präzise / Weich“, Bundesländergrenzen Gold und Landkreisgrenzen Bronze aus den Kartendaten, Radarzeit im Kartentitel.
+- Bisherige Straßenwetter-Rohwerte bleiben als „Straßenwetter · Rohwerte“ erreichbar.
+
 # V3.8.28 DEV · Glätte- und Straßensensoren in Home Assistant
 
 Weather Station Premium by Christian Köhler.

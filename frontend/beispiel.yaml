@@ -447,7 +447,7 @@ icons:
 # sunrise_ice_possible: möglicher Risikokontext, keine bestätigte Straßenvereisung.
 # Bestehende persönliche PKG unverändert; die neue Erkennung ist ausschließlich nativ.
 
-# V3.8.28 · PRO-Einstellungen (keine YAML-Option, nur native Integrationsoptionen)
+# V3.8.29 · PRO-Einstellungen (keine YAML-Option, nur native Integrationsoptionen)
 # Einstellungen → Geräte & Dienste → Weather Station Premium → Konfigurieren →
 # „PRO: Beobachtungsraum und Blitzquelle“. Wirkt nur im PRO-Modus mit WeatherRouter;
 # ohne WeatherRouter bleibt Weather Station Premium unverändert.
@@ -466,7 +466,7 @@ icons:
 #   Ein lokaler Wert gilt als aktuell, wenn die Entfernung in den letzten 20 Minuten aktualisiert wurde.
 # Ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / auto.
 
-# V3.8.28 · Glätte- und Straßensensoren (keine YAML-Option, automatisch von der Integration angelegt)
+# V3.8.29 · Glätte- und Straßensensoren (keine YAML-Option, automatisch von der Integration angelegt)
 # Voraussetzung: WeatherRouter ab 1.0.6.0 (Python-Brücke). Ohne WeatherRouter sind die vier Sensoren
 # „nicht verfügbar“; alles andere in Weather Station Premium bleibt unverändert.
 # Abruf über WeatherRouter alle 15 Minuten (erster Lauf 60 s nach dem Start), am HA-Standort:
