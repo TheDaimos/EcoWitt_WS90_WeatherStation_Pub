@@ -1,0 +1,37 @@
+// DWD-005 Stufe 1 · Wetter-Meldungen: Stufen, Hysterese, Meldungen nur bei echter Änderung.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {stageFor,stageThresholds,direction,clampRadius,lightningObservation,updateLightning,messageSnapshot,markRead,LIGHTNING_DISTANCE as D,LIGHTNING_AZIMUTH as A,MESSAGE_TTL_MS} from '../dwd-messages.js';
+const res=(id,value,unit)=>({status:'ready',capability:id,provenance:{provider_id:'fmi'},resource:{type:'value',payload:{values:{[id]:{value,unit,data_time:'2026-12-19T12:00:00Z'}}}}});
+const obs=(km,az)=>lightningObservation(res(D,km,'km'),res(A,az,'°'));
+
+test('radius 10–100 km, thirds 30/20/10, hysteresis keeps a stage at the border',()=>{
+ assert.equal(clampRadius(5),10);assert.equal(clampRadius(150),100);assert.equal(clampRadius('x'),30);
+ assert.deepEqual(stageThresholds(30),[30,20,10]);
+ assert.equal(stageFor(31,30),0);assert.equal(stageFor(25,30),1);assert.equal(stageFor(15,30),2);assert.equal(stageFor(8,30),3);
+ assert.equal(stageFor(21,30,2),2);assert.equal(stageFor(22,30,2),1);
+ assert.equal(direction(225),'Südwest');assert.equal(direction(359),'Nord');assert.equal(direction(null),null);
+});
+
+test('null distance is "no lightning in window"; invalid results yield no observation',()=>{
+ assert.deepEqual(lightningObservation(res(D,null,'km'),null),{present:false,at:'2026-12-19T12:00:00Z',provider:'fmi'});
+ assert.equal(lightningObservation({status:'unavailable',capability:D},null),null);
+ assert.equal(lightningObservation(res(A,10,'°'),null),null);
+});
+
+test('messages only on start, closer, farther, direction change and end',()=>{
+ const c={};let t=0;const step=(km,az)=>updateLightning(c,km===null?lightningObservation(res(D,null,'km'),null):obs(km,az),{now:t+=60000});
+ assert.equal(step(45,225),null);
+ assert.equal(step(24,225).title,'Gewitter 24 km Südwest');
+ assert.equal(step(23,225),null);
+ assert.equal(step(18,225).event,'closer');
+ assert.equal(step(21,225),null);
+ assert.equal(step(19,270).event,'direction');
+ assert.equal(step(26,270).event,'farther');
+ assert.equal(step(null).title,'Keine Blitze mehr im Umkreis von 30 km');
+ assert.equal(step(null),null);
+ const s=messageSnapshot(c,t);assert.equal(s.messages.length,5);assert.equal(s.unread,5);assert.equal(s.messages[0].event,'end');
+ assert.ok(s.messages.every(m=>m.kind==='observation'&&m.locationId==='home'));
+ markRead(c);assert.equal(messageSnapshot(c,t).unread,0);
+ assert.equal(messageSnapshot(c,t+MESSAGE_TTL_MS+1).messages.length,0);
+});
