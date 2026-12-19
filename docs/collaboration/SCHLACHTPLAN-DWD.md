@@ -1,0 +1,39 @@
+# Schlachtplan DWD · Weather Station Premium (ab 3.8.18)
+
+Christian Köhler · Weather Station Premium. Angelegt 2026-12-19 von Claude.
+Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, ChatGPT, Codex) nach einem Abbruch exakt am letzten Stand weitermacht.
+
+## Grundregeln
+- Arbeitszweig: `feature/v3.8-dwd-006-pro` (ab `develop/v3.8` `b574135`, 3.8.18 DEV). `develop/v3.8` erst nach Abnahme, kein Force-Push.
+- Je Schritt: Status in der Tabelle auf `IN_PROGRESS` → umsetzen → gezielter Test → Commit `[skip ci]` → Push → Status `DONE` mit Commit. Höchstens ~15 min ungesicherte Arbeit.
+- Keine Gesamtregression, keine privaten Actions. Bestandsschutz: 16 Ansichten + `dwd_overview`, Einstellungen, AIE, lokale Werte, Wortmarke/About unverändert, solange ein Schritt nichts anderes sagt.
+- DWD nur über WeatherRouter (ENTSCHEIDUNGEN §6.1). Kein Opt-in-Pop-up (§6.5).
+- Designentscheidungen nur mit Vorschau + STOPP (★ = Abnahme durch Christian/ChatGPT nötig).
+
+## Wiederaufnahme
+1. `git fetch`, Zweig auschecken, diese Datei lesen.
+2. Ersten Schritt mit `IN_PROGRESS` oder `TODO` nehmen; bei `IN_PROGRESS` den Diff seit dem letzten `DONE`-Commit prüfen.
+3. Nichts wiederholen, was `DONE` mit Commit ist.
+
+## Schritte
+
+| ID | Schritt | Status | Commit / Ergebnis |
+|---|---|---|---|
+| S0 | Plan anlegen, Aufgabenstatus bereinigen (DWD-004 geliefert als 3.8.17) | DONE | dieser Commit |
+| **DWD-006 · PRO-Modus** | | | |
+| S1 | `frontend/pro-mode.js`: reine Zustandslogik `proState` (WR bereit + ≥1 nutzbare DWD-Capability → PRO; Entprellung beim Abschalten; sofort aus bei fehlendem/deaktiviertem WR). Nicht eingebunden, keine sichtbare Änderung. Gezielte Node-Tests. | TODO | |
+| S2 ★ | Designvorschau PRO-Stempel (CSS, metallisch tiefblau, leicht schräg, kein neues Bild-Asset) + Umschalter „DWD / Standard“ neben dem Ansichtstitel; Vorschau-HTML mit Szenarien, Bilder 390 px/Desktop. **STOPP Designabnahme.** | TODO | |
+| S3 | Nach Abnahme: Stempel im Kopf einbinden (Zustand aus S1, keine eigene Abfrage), antippbar → bestehende WR-/DWD-Diagnose. | BLOCKED (S2) | |
+| S4 | Ansichtstausch: PRO → Standardansicht wird DWD-Gegenstück, Rückfall ohne WR; Wahl je Ansicht merken (bestehender View-Speicher). Umschalter aktiv. Tests: erkannt/nicht erkannt/Ausfall, Tausch/Rückfall, Merken, kein Umschalter ohne WR, 16 IDs unverändert. | BLOCKED (S2) | |
+| S5 | Standort-ID `home` an berührten Stellen durchreichen (§6.7), ohne sichtbare Änderung. | BLOCKED (S4) | |
+| S6 | DEV-Lieferung 3.8.19 (Version, Runtime, Manifest, Changelog, DRA). **STOPP DEV-Abnahme VM109.** | BLOCKED (S3–S5) | |
+| **DWD-005 Stufe 1 · Wetter-Meldungen + Gewitter** (nach S6) | | | |
+| S7 ★ | Designvorschau Meldungsfenster (Knopf mit Zähler, Verlauf, Quellenzeile, drei Meldungsarten). **STOPP.** | TODO (nach S6) | |
+| S8 | Meldungslogik aus vorhandenen WR-Blitz-Capabilities (Entfernung, Richtung, Stufen in Dritteln des Beobachtungsraums, Hysterese, Ablauf); nur Sitzung, kein LocalStorage. Tests. | BLOCKED (S7) | |
+| S9 | Beobachtungsraum 10–100 km (Standard 30) in nativen Integrationsoptionen + `beispiel.yaml`. | BLOCKED (S7) | |
+| S10 | DEV-Lieferung. **STOPP.** | BLOCKED | |
+| **Später (eigene Freigaben)** | DWD-002 Prognose, DWD-003 Straßenwetter, DWD-005 Stufen 2–4 (Radar-Karte, Stationsring – braucht WR-Erweiterung, Annäherung), Menüfilterung §6.3 | QUEUED | |
+
+## Offene Abnahmen (nicht Teil dieses Plans)
+- WR 1.0.5.9 DEV (WR-DWD-005/006): Diagnose vom 17.12. zeigt `municipality_coverage_proven`/`no_active_warnings`; CDC-Takt noch länger beobachten.
+- WSP 3.8.17 (DWD-001/004) und 3.8.18 (Diagnose-Cockpit): Realabnahme VM109.

@@ -13,14 +13,16 @@ Basis: develop/v3.8, V3.8.16 DEV, Commit 1dee88aa627882f1ba228f64d1c5a49c16e2450
 Arbeitszweig: feature/v3.8-dwd-view-pilot. Separater, jederzeit verwerfbarer Pilot; keine DRA- oder Release-Promotion vor Abnahme. DWD-001 als Pilot im Frontend umgesetzt (Quellen unter `frontend/`); installierte Runtime-Kopie, Version und DRA bewusst unverändert bis zur Abnahme.
 
 ## Aufgaben
+Aktueller Arbeitsplan mit Wiederaufnahme: **[SCHLACHTPLAN-DWD.md](SCHLACHTPLAN-DWD.md)**.
+
 | ID | Auftrag | Status | Zuständig |
 |---|---|---|---|
 | DWD-001 | [DWD · Wetterübersicht](tasks/DWD-001-Wetteruebersicht.md) | **DEV-FREIGABE** – Design für gemeinsame DEV-Lieferung akzeptiert; Realabnahme offen | Claude |
 | DWD-002 | [DWD · Prognose](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
 | DWD-003 | [DWD · Straßenwetter](tasks/DWD-002-003-Folgeaufgaben.md) | QUEUED – erst nach Abnahme 001 | offen |
-| DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | IN_PROGRESS – umgesetzt, gezielt geprüft; DEV-Lieferung folgt | Claude |
+| DWD-004 | [Amtliche Warnungen · WR 1.0.5.7](tasks/DWD-004-Warnstatus-WR1057.md) | REVIEW – geliefert als 3.8.17 DEV (`5be8a97`); Realabnahme offen | Claude |
 | DWD-005 | [Wetter-Meldungen, Umgebung, Annäherung, Radar-Kartenebene](tasks/DWD-005-Wetter-Meldungen-Umgebung.md) | QUEUED – nach Abnahme 001/004, stufenweise | offen |
-| DWD-006 | [PRO-Modus und Ansichtstausch](tasks/DWD-006-PRO-Modus-Ansichtstausch.md) | QUEUED – nach Realabnahme 001/004; Rahmen für 005 | offen |
+| DWD-006 | [PRO-Modus und Ansichtstausch](tasks/DWD-006-PRO-Modus-Ansichtstausch.md) | IN_PROGRESS – schrittweise nach [Schlachtplan](SCHLACHTPLAN-DWD.md), Zweig `feature/v3.8-dwd-006-pro` | Claude |
 
 ## Arbeitsregeln (Pilot)
 - AGENTS.md und die unmittelbar relevanten Design- und V3.8-Dokumente lesen; keine Repository-Gesamtanalyse. Die V3.8-Regeln und alle Schutzmechanismen gelten unverändert.
