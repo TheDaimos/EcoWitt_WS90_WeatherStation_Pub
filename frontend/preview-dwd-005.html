@@ -54,8 +54,10 @@ import('./dwd-messages.js').then(M=>{
  for(const [km,az] of seq){t+=10*60000;M.updateLightning(fake,M.lightningObservation(R(M.LIGHTNING_DISTANCE,km,'km'),km===null?null:R(M.LIGHTNING_AZIMUTH,az,'°')),{now:t});}
  setTimeout(()=>{const r=card.shadowRoot;if(scenario==='absent')return;const st=document.createElement('style');st.textContent=M.dwdMessagesCSS;r.appendChild(st);
   const snap=M.messageSnapshot(fake),anchor=r.querySelector('[data-open-dwd-warnings]');
-  anchor.insertAdjacentHTML('afterend',M.messagesButton(snap.unread)+'<div data-msg-wrap'+(new URLSearchParams(location.search).get('open')==='1'?'':' hidden')+'>'+M.messagesPanel(snap.messages)+'</div>');
-  r.querySelector('[data-dwd-messages]').onclick=()=>{const w=r.querySelector('[data-msg-wrap]');w.hidden=!w.hidden;};
+  const open=new URLSearchParams(location.search).get('open')==='1',chev=card._asset('system-chevron-silver');
+  anchor.insertAdjacentHTML('afterend',M.messagesDropdown(snap.unread,snap.messages,{open,chevron:chev}));
+  const btn=r.querySelector('[data-dwd-messages]'),pop=r.querySelector('.dwd-messages-pop');
+  btn.onclick=()=>{pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',String(!pop.hidden));};
  },2600);
 });
 </script></html>
