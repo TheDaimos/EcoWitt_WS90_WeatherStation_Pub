@@ -1,3 +1,12 @@
+# V3.8.22 DEV · PRO-Einstellungen: Beobachtungsraum und Blitzquelle
+
+Weather Station Premium by Christian Köhler.
+
+- Neuer Punkt in den Integrationsoptionen: **„PRO: Beobachtungsraum und Blitzquelle“**. Beobachtungsraum 10–100 km (Schieberegler, Standard 30 km), Blitzquelle „Automatisch“ (Standard, lokale Blitzerkennung bevorzugt), „Nur lokale Blitzerkennung“ oder „Nur WeatherRouter“. Gespeichert im Abschnitt `pro` der nativen Konfiguration, geprüft in Integration und Karte; ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / automatisch.
+- Wetter-Meldungen nutzen die gespeicherten Werte (Meldungsstufen in Dritteln des Beobachtungsraums).
+- Quellenzeile neutral: „Lokale Blitzerkennung (Home Assistant)“ statt fest „Blitzortung“.
+- Dokumentiert in `frontend/beispiel.yaml`.
+
 # V3.8.21 DEV · Wetter-Meldungen (Gewitter)
 
 Weather Station Premium by Christian Köhler.
