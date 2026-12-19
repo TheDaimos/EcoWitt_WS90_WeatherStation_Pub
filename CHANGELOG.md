@@ -1,3 +1,12 @@
+# V3.8.21 DEV · Wetter-Meldungen (Gewitter)
+
+Weather Station Premium by Christian Köhler.
+
+- **Wetter-Meldungen** in den DWD-Ansichten (nur im PRO-Modus): Drop-down unter „Amtliche Wetterwarnungen“ mit Zähler neuer Meldungen, neueste oben, als Ebene ohne Verschieben der Kacheln. Meldungen nur bei echter Änderung: Gewitter beginnt, rückt näher, entfernt sich, wechselt die Richtung, endet. Stufen in Dritteln des Beobachtungsraums (30/20/10 km) mit Hysterese, Ablauf nach 3 h, nur für die laufende Kartensitzung.
+- **Blitzquelle:** die lokalen Rollen „Blitzentfernung“/„Blitzazimut“ (z. B. Blitzortung) werden bevorzugt; WeatherRouter (`weather.lightning.observed.*`) nur als Rückfall, höchstens alle 2 Minuten.
+- **DWD-Karte (Platzhalter):** in breiten Karten (ab 900 px) rechts neben der Liste reserviert für DWD-005 Stufe 2.
+- Noch fest: Beobachtungsraum 30 km, Blitzquelle „automatisch“. Die Einstellungen folgen in den Integrationsoptionen (Schlachtplan S9).
+
 # V3.8.20 DEV · PRO-Stempel im GewitterRadar-Look
 
 Weather Station Premium by Christian Köhler.
