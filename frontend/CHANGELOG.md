@@ -1,3 +1,10 @@
+## 3.8.31 – 2026-12-19 · DEV
+- Fachkarten öffnen ohne Wartezeit: Im PRO-Modus lädt Weather Station Premium die WeatherRouter-Daten (Niederschlag, Wahrscheinlichkeit, Fahrbahnzustand und -temperatur, Radar-Nowcast) alle 5 Minuten im Hintergrund vor (nur bei sichtbarem Tab). Beim Öffnen wird sofort aus dem Vorrat angezeigt, ältere Daten (über 5 min) werden dabei im Hintergrund erneuert. Straßenwetter und Warnungen blockieren das Öffnen nicht mehr.
+- Glätteentwicklung: Einstufung nutzt dieselben Stufen wie die Diagrammachse (Gering, Leicht, Mittel, Hoch, Akut); der Widerspruch „Erhöht“ neben „Keine erhöhte Glättegefahr“ ist behoben.
+- Fachkarten-Überschriften passen auf schmalen Displays in eine Zeile.
+- Straßenverhältnisse: Warnsymbol beim Fahrbahnzustand nur noch bei Glätte.
+- Rückfall: 3.8.30 (`c47cbd7`).
+
 ## 3.8.30 – 2026-12-19 · DEV
 - Fachkarte **Regionale Wetterlage**: eingebettete DWD-Karte mit Radar, Warnungen und Zusammenfassung (F4).
 - Fachkarte **Niederschlagsentwicklung**: Radar-Nowcast am Standort für 120 Minuten in 5-Minuten-Schritten (DWD-Niederschlagsradar und Radarvorhersage über WeatherRouter ≥ 1.0.6.2) mit Regenbeginn als Zeitfenster, Dauer, Spitzenintensität, Menge und Entwicklung; MOSMIX bleibt als 12-h-Kontext und Rückfall ohne Nowcast (F5). Zugrichtung wird bewusst noch nicht bewertet.

@@ -3,12 +3,12 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.30';
-import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.30';
-import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.30';
+import {stationSeries,precipitationNowcast,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.31';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.31';
+import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.31';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.30';
-import {roadInputs} from './dwd-messages.js?v=3.8.30';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.31';
+import {roadInputs} from './dwd-messages.js?v=3.8.31';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
