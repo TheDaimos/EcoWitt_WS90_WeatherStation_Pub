@@ -37,3 +37,11 @@ test('radar nowcast summary: begin, duration window, peak, mm',()=>{
  assert.equal(wet.raining,true);assert.equal(wet.openEnd,true);
  assert.equal(nowcastSummary([]),null);
 });
+import {cached,FK_FRESH_MS,FK_MAX_AGE_MS} from '../fachkarten.js';
+test('fachkarten buffer: instant answer from cache, background refresh after 5 min',async()=>{
+ const c={};let n=0;const load=()=>Promise.resolve(++n);
+ assert.equal(await cached(c,'k',load,0),1);
+ assert.equal(await cached(c,'k',load,Date.now()+1000),1);assert.equal(n,1);
+ const v=await cached(c,'k',load,Date.now()+FK_FRESH_MS+1);assert.equal(v,1);await new Promise(r=>setTimeout(r,5));assert.equal(n,2);
+ assert.equal(await cached(c,'k',load,Date.now()+FK_MAX_AGE_MS+1),3);
+});
