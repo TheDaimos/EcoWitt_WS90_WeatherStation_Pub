@@ -1,3 +1,9 @@
+# V3.8.26 DEV · DWD-Karte mobil ein- und ausklappbar
+
+Weather Station Premium by Christian Köhler.
+
+- In schmalen Karten steht über der DWD-Karte eine Zeile „DWD-Karte“ mit Chevron zum Ein- und Ausklappen. Zugeklappt wird die Karte entladen (kein Kartenabruf); der Zustand wird pro Browser gemerkt (Standard: offen). Ab 900 px Kartenbreite ohne Schalter, Karte immer neben der Liste.
+
 # V3.8.25 DEV · DWD-Karte auch mobil
 
 Weather Station Premium by Christian Köhler.
