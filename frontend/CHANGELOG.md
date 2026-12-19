@@ -1,3 +1,12 @@
+# V3.8.19 DEV · PRO-Modus mit WeatherRouter
+
+Weather Station Premium by Christian Köhler.
+
+- **PRO-Stempel:** erscheint nur, solange ein betriebsbereiter WeatherRouter mindestens eine von WSP genutzte DWD-Fähigkeit liefert (auch ein Warnfeed ohne Warnungen). Kurze Aussetzer werden 90 s überbrückt; fehlt WeatherRouter, endet PRO sofort. Antippen öffnet die PRO-Diagnose. Keine eigene Abfrage, keine eigene Edition.
+- **Umschalter „DWD / Standard“** in der Statuszeile der Steuerleiste, nur im PRO-Modus und nur bei Ansichten mit Gegenstück. Kacheln und Aufteilung unverändert.
+- **Ansichtstausch:** Beim Start von PRO wechselt eine Standardansicht zu ihrem DWD-Gegenstück, außer für diese Ansicht wurde „Standard“ gewählt (je Ansicht im Browser gemerkt). Ohne WeatherRouter fällt eine DWD-Ansicht auf die Standardansicht zurück.
+- Standort-ID `home` intern vorbereitet (Mehrfachstandorte später), ohne sichtbare Änderung.
+
 # V3.8.17 DEV · DWD · Wetterübersicht · Warnstatus WR 1.0.5.7
 
 - Neue, separat wählbare Ansicht „DWD · Wetterübersicht“ (ID `dwd_overview`): DWD-CDC-Referenzmessungen neben der unveränderten lokalen Messung, Warnzeile zum bestehenden Warnungsdialog. Die 16 bisherigen Ansichten bleiben unverändert.

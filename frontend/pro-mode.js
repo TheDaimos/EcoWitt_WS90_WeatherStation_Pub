@@ -3,8 +3,8 @@
    offers at least one capability WSP actually uses for DWD. Derived from the existing
    router session only (no request, no timer). Switching off is debounced against short
    transport losses; an absent, disabled or incompatible router ends PRO at once. */
-import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.18';
-import {VIEWS} from './views.js?v=3.8.18';
+import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.19';
+import {VIEWS} from './views.js?v=3.8.19';
 
 export const PRO_HOLD_MS=90000;
 export const PRO_CAPABILITIES=Object.freeze([...dwdReferenceFields.map(f=>f.id),'weather.warning.official',
@@ -26,7 +26,7 @@ export function proState(c,now=Date.now()){
 
 /* DWD-006 S3 · stamp and DWD/Standard switch (design accepted by Christian Köhler 2026-12-19).
    Both start hidden; paintPro only toggles visibility and moves the existing status button into a
-   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.18. */
+   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.19. */
 export const proStampMarkup=()=>'<button type="button" class="wsp-pro-stamp" data-pro-stamp hidden title="WeatherRouter PRO · Status anzeigen" aria-label="PRO-Modus aktiv · Status anzeigen"><b>PRO</b><span class="wsp-pro-by">powered by · <i>WeatherRouter</i></span></button>';
 export const proSwitchMarkup=()=>'<span class="dwd-mode-switch" data-dwd-switch role="group" aria-label="Ansicht DWD oder Standard" hidden><button type="button" data-dwd-mode="dwd" aria-pressed="false">DWD</button><button type="button" data-dwd-mode="standard" aria-pressed="false">Standard</button></span>';
 export function counterpart(choice){if(typeof choice!=='string')return null;const base=choice.endsWith('_dwd')?choice.slice(0,-4):choice;return Object.hasOwn(VIEWS,base)?{base,dwd:base+'_dwd',isDwd:choice.endsWith('_dwd')}:null;}

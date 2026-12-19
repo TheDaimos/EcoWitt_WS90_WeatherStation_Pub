@@ -1,5 +1,5 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.18';
+import {celestial} from './astronomy.js?v=3.8.19';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.18',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.19',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -145,7 +145,11 @@ function sourceOverview(s){
   observed_providers:[...providers].sort(([a],[b])=>a.localeCompare(b)).map(([id,evidence])=>({id,evidence}))};
 }
 const eligible=x=>x.enabled&&x.available&&x.types.length&&x.contexts.length&&x.latest;
-function ctxFor(h,row){if(row.contexts.includes('point')){const latitude=num(h?.config?.latitude),longitude=num(h?.config?.longitude);if(latitude===null||longitude===null||Math.abs(latitude)>90||Math.abs(longitude)>180)throw {code:'location_missing'};return {type:'point',latitude,longitude};}if(row.contexts.includes('global'))return {type:'global'};throw {code:'context_not_supported'};}
+/* DWD-006 S5 / ENTSCHEIDUNGEN §6.7: locations are addressed by ID. Today exactly one entry, `home`
+   (HA server location). Further kinds (zone, phone, manual) follow later; the WR request shape is unchanged. */
+export const HOME_LOCATION='home';
+export function locationContext(h,id=HOME_LOCATION){if(id!==HOME_LOCATION)return null;const latitude=num(h?.config?.latitude),longitude=num(h?.config?.longitude);if(latitude===null||longitude===null||Math.abs(latitude)>90||Math.abs(longitude)>180)return null;return {id,kind:'ha_home',origin:'ha_config',latitude,longitude,timezone:typeof h?.config?.time_zone==='string'?h.config.time_zone:null};}
+function ctxFor(h,row,locationId=HOME_LOCATION){if(row.contexts.includes('point')){const loc=locationContext(h,locationId);if(!loc)throw {code:'location_missing'};return {type:'point',latitude:loc.latitude,longitude:loc.longitude};}if(row.contexts.includes('global'))return {type:'global'};throw {code:'context_not_supported'};}
 function preview(data){let p=data?.resource?.payload, rows=[];if(p?.values&&typeof p.values==='object'){for(let [k,v] of Object.entries(p.values).slice(0,20)){let value=typeof v==='object'&&v!==null?v.value:v;let unit=typeof v?.unit==='string'?v.unit:'';if(typeof value==='number'&&Number.isFinite(value)||typeof value==='boolean'||typeof value==='string')rows.push([k.slice(0,120),String(value).slice(0,160)+(unit?' '+unit.slice(0,30):'')]);}}if(Array.isArray(p?.events)){rows.push(['Ereignisse',String(p.events.length)]);for(let e of p.events.slice(0,10)){rows.push([typeof e?.event==='string'?e.event.slice(0,100):'Warnung',typeof e?.headline==='string'?e.headline.slice(0,220):typeof e?.severity==='string'?e.severity.slice(0,60):'—']);}}return rows;}
 const newEvent=(kind,capability,context,correlation)=>({at:new Date().toISOString(),kind,capability:capability||null,context:context||null,correlation_id:correlation||null,status:'error',error_code:null,rtt_ms:null,response_json_bytes:null,provider_ids:[],source_class:null,resource_type:null,data_time:null,fetched_at:null,age_seconds:null,stale:null,event_count:null,routing_reason:null,candidate_count:null,degraded:null,fallback_available:null});
 function remember(s,e){if(s.overall?.running)s.overall.wr_events.push({...e});s.events.push(e);if(s.events.length>limit)s.events.shift();if(e.status==='ok'||e.status==='ready')s.lastGood=e.at;}
@@ -230,6 +234,8 @@ export function updateOptionalRouter(c,{now=Date.now()}={}){
  }).finally(()=>{if(s.autoTask===task)s.autoTask=null;notifyRouterView(c);});
  s.autoTask=task;return task;
 }
+/* DWD-006: read-only view of the existing router state for the PRO mode; no request. */
+export function routerCapabilityState(c){const s=session(c);return {status:s.availability.status,ids:s.availability.status==='ready'?s.catalog.filter(eligible).map(x=>x.id):[]};}
 export function stopOptionalRouter(c){const s=session(c);s.autoEpoch++;s.autoAt=0;s.autoKey=null;const m=moonViewSession(c);m.epoch++;m.result=null;m.attemptAt=null;}
 const optionalAbsent=s=>['not_installed','not_detected','disabled'].includes(s.availability.status);
 const refreshDwdStatus=c=>execute(c,'dwd_status',{type:'weather_router/dwd_category_status'},false);
