@@ -61,7 +61,7 @@ for(const H0 of [hass,card._rawHass,card._hass].filter((x,i,a)=>x&&a.indexOf(x)=
  hass.callWS=async q=>{const r=await base(q);
   if(q.type?.endsWith('/capabilities')&&Array.isArray(r?.capabilities)){r.capabilities.push(...extra.map(id=>({id,enabled:true,available:true,resource_types:['value'],spatial_contexts:['point'],time_modes:['latest']})));}
   return r;};
- const wrap=hass.callWS;hass.callWS=async q=>{if(q.type==='weather_router/consumer/station_series'){const f=series[q.capability];if(!f)throw {code:'requirements_not_met'};
+ const wrap=hass.callWS;hass.callWS=async q=>{if(q.type==='weather_router/consumer/precipitation_nowcast'){const t0=Math.floor(now/300000)*300000;return {schema:'weather_router.consumer.precipitation_nowcast.v1',contract_version:1,status:'available',unit:'mm/h',series:Array.from({length:25},(_,i)=>({valid_at:new Date(t0+i*300000).toISOString(),rate_mm_h:[0,0,0,0,0,0.3,0.8,1.6,3.1,4.2,3.0,2.6,2.9,2.1,1.2,0.6,0.3,0.1,0,0,0,0,0,0,0][i],kind:i?'forecast':'observation'}))};}if(q.type==='weather_router/consumer/station_series'){const f=series[q.capability];if(!f)throw {code:'requirements_not_met'};
    return {schema:'weather_router.consumer.station_series.v1',contract_version:1,status:'available',capability:q.capability,source_kind:'forecast',records:Array.from({length:13},(_,h)=>({value:Math.round(f(h)*10)/10,unit:'x',valid_at:new Date(now+h*H).toISOString()}))};}
   return wrap(q);};}
 setTimeout(()=>{const k=new URLSearchParams(location.search).get('fk');if(k)card.shadowRoot.querySelector('[data-fachkarte="'+k+'"]')?.click()||import('./fachkarten.js?v=3.8.29').then(F=>F.openFachkarte(card,card._asset,k));},4200);

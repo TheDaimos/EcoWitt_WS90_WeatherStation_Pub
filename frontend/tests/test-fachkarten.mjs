@@ -25,3 +25,15 @@ test('region helpers: precipitation class and local fog hint',()=>{
  assert.equal(precipClass(0),'Trocken');assert.equal(precipClass(0.5),'Leicht');assert.equal(precipClass(2),'Mäßig');assert.equal(precipClass(6),'Stark');assert.equal(precipClass(NaN),null);
  assert.equal(fogHint(3,2.4,97),'Lokal möglich');assert.equal(fogHint(3,1,80),'Dunst möglich');assert.equal(fogHint(8,2,60),'Kein Hinweis');assert.equal(fogHint(null,1),null);
 });
+import {nowcastPoints,nowcastSummary,rateClass} from '../fachkarten.js';
+test('radar nowcast summary: begin, duration window, peak, mm',()=>{
+ const t0=Date.parse('2026-12-19T17:00:00Z'),M=60000;
+ const res={series:Array.from({length:25},(_,i)=>({valid_at:new Date(t0+i*5*M).toISOString(),rate_mm_h:i<5?0:i<13?(i===8?6:1.2):0,kind:i?'forecast':'observation'}))};
+ const s=nowcastSummary(nowcastPoints(res));
+ assert.equal(s.raining,false);assert.equal(s.begin,t0+25*M);assert.equal(s.durationMin,40);assert.equal(s.peak.cls,'Mäßig');assert.equal(s.peak.v,6);
+ assert.ok(Math.abs(s.mm-(7*1.2+6)*5/60)<1e-9);
+ assert.equal(rateClass(0),'Trocken');assert.equal(rateClass(12),'Stark');
+ const wet=nowcastSummary(nowcastPoints({series:[{valid_at:new Date(t0).toISOString(),rate_mm_h:2},{valid_at:new Date(t0+5*M).toISOString(),rate_mm_h:2}]}));
+ assert.equal(wet.raining,true);assert.equal(wet.openEnd,true);
+ assert.equal(nowcastSummary([]),null);
+});
