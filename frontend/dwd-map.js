@@ -2,7 +2,7 @@
    MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
-import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.32';
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.33';
 
 export const MAPLIBRE_VERSION='6.6.0';
 export const MAP_STYLES=Object.freeze({
@@ -42,10 +42,10 @@ export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null}){
 /* ---------- Laden ---------- */
 let loading=null;
 export function loadMapLibre(){
- if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.32',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.33',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.32',import.meta.url).href;root.appendChild(l);}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.33',import.meta.url).href;root.appendChild(l);}
 const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
 
 const RADAR_KEY='wsp.dwd.map.radar.v1';

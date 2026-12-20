@@ -79,7 +79,7 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 **Befund/Fehler (behoben):** Seit WR 1.0.6.0 waren `__pycache__/*.pyc` eingecheckt → DRA `tree_path_invalid`, kein Update angeboten. Entfernt, `.gitignore` ergänzt. Vor jedem WR-Commit `git ls-files | grep -c pyc` = 0 prüfen.
 
 **Offen, Reihenfolge:**
-1. WSP-Layout: aufgeklapptes „Wetter-Meldungen“-Fenster überdeckt die Kachel darunter (Text „Ø im Zeitraum“ schaut hervor); Kartenschild „DWD-Karte · Beobachtungsraum“ liegt über Ortsnamen; Vorschaubilder Dunkel/Nachtblau Ausschnitt leicht nach unten.
+1. ~~erledigt 3.8.33~~ WSP-Layout: aufgeklapptes „Wetter-Meldungen“-Fenster überdeckt die Kachel darunter (Text „Ø im Zeitraum“ schaut hervor); Kartenschild „DWD-Karte · Beobachtungsraum“ liegt über Ortsnamen; Vorschaubilder Dunkel/Nachtblau Ausschnitt leicht nach unten.
 2. Radar-Kartenebene fehlt (keine „Präzise/Weich“-Schalter ⇒ `resolveLatest` für `weather.precipitation.layer`/`weather.radar.precipitation` liefert kein `raster_tile`). Christian liefert Export2Git aus WR; Nowcast (gleiche DWD-Quelle) funktioniert.
 3. Eigene Premium-Kartenstile (Platin, Bronze, Graphit, Mitternachtsblau), später PMTiles.
 4. Zugrichtung/Verlagerung des Niederschlags (derzeit „nicht bewertet“).

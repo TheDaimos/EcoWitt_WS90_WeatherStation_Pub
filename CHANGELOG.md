@@ -1,3 +1,8 @@
+## 3.8.33 – 2026-12-20 · DEV
+- Wetter-Meldungen: Das aufgeklappte Fenster schiebt den Inhalt darunter nach unten, statt die nächste Kachel halb zu verdecken.
+- DWD-Karte: Kartenschild sitzt kleiner unten links und verdeckt keine Ortsnamen mehr oben.
+- Rückfall: 3.8.32 (`e696e5f`).
+
 ## 3.8.32 – 2026-12-19 · DEV
 - Diagramme der Fachkarten: Die letzte Zeitbeschriftung (z. B. „+120“, „+6h“, „+12“) wird nicht mehr am rechten Rand abgeschnitten.
 - Niederschlagsentwicklung: Sehr kurzer Regen zeigt „kurz, etwa 5 min“ statt „0–10 min“.

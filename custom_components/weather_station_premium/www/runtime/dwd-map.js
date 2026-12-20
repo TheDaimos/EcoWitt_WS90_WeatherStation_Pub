@@ -2,7 +2,7 @@
    MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
-import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.32';
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.33';
 
 export const MAPLIBRE_VERSION='6.6.0';
 export const MAP_STYLES=Object.freeze({
@@ -42,10 +42,10 @@ export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null}){
 /* ---------- Laden ---------- */
 let loading=null;
 export function loadMapLibre(){
- if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.32',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.33',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.32',import.meta.url).href;root.appendChild(l);}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.33',import.meta.url).href;root.appendChild(l);}
 const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
 
 const RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -146,7 +146,7 @@ export const dwdMapCSS=`
 .dwd-radar-ctl{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:#0b1322d9;box-shadow:inset 0 0 0 1px #c9a76588}
 .dwd-radar-ctl button{all:unset;cursor:pointer;padding:3px 9px;border-radius:999px;font:600 10px/1.3 system-ui;color:#c9cfd9}
 .dwd-radar-ctl button[aria-pressed="true"]{color:#1b140a;background:linear-gradient(180deg,#fff1ce,#e5ca95 45%,#b08a4f)}
-.dwd-map-label{position:absolute;left:8px;top:8px;z-index:2;padding:3px 8px;border:1px solid ${GOLD};border-radius:999px;background:#0b1322d9;color:#f1d395;font:600 10px/1.3 system-ui;letter-spacing:.04em;pointer-events:none}
+.dwd-map-label{position:absolute;left:8px;bottom:8px;top:auto!important;opacity:.82;font-size:10px!important;z-index:2;padding:3px 8px;border:1px solid ${GOLD};border-radius:999px;background:#0b1322d9;color:#f1d395;font:600 10px/1.3 system-ui;letter-spacing:.04em;pointer-events:none}
 .dwd-map-slot[data-map-state=no_webgl]::after,.dwd-map-slot[data-map-state=load_error]::after,.dwd-map-slot[data-map-state=style_error]::after,.dwd-map-slot[data-map-state=no_location]::after{content:'Karte zurzeit nicht verfügbar';font:400 11px/1.4 system-ui;color:#c9cfd9}
 .menu .aie-setting.dwd-map-style{display:block!important;grid-template-columns:none!important}
 .menu .aie-setting.dwd-map-style>*{grid-column:auto!important}
