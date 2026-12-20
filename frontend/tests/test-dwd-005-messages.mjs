@@ -66,3 +66,11 @@ test('router fallback is throttled and skipped when a local source exists; hidde
  const l=mk({lightning_distance:{state:'12',attributes:{unit_of_measurement:'km'},last_updated:new Date(5e6).toISOString()}});
  assert.equal(updateDwdMessages(l,{now:5e6+1000,pro:true,resolve}),'local');assert.equal(calls,4);
 });
+import {updateRainApproach} from '../dwd-messages.js';
+test('rain approach message on transition only',()=>{
+ const c={};const mv={direction:'aus Südwest · 34 km/h',arrival:'ca. 21:40',detail:'Regen 12 km südwestlich · Ankunft ca. 21:40',reliability:'hoch'};
+ const m=updateRainApproach(c,mv,{now:1});assert.equal(m.title,'Regen nähert sich aus Südwest');assert.equal(m.kind,'forecast');
+ assert.equal(updateRainApproach(c,mv,{now:2}),null);
+ assert.equal(updateRainApproach(c,{...mv,reliability:'gering'},{now:3}),null);
+ assert.ok(updateRainApproach(c,mv,{now:4}));
+});

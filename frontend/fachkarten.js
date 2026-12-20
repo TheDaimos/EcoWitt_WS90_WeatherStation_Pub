@@ -119,6 +119,8 @@ function clip(res,hours,now){if(!res||!Array.isArray(res.records))return res;con
 async function series(c,cap,hours,now=Date.now()){try{return {ok:true,res:clip(await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS})),hours,now)};}catch(e){return {ok:false,code:e?.code||'unavailable'};}}
 const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
 const motion=c=>cached(c,'motion',()=>precipitationMotion(c,{radius:150}));
+/* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
+export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion');return e&&'v' in e?motionSummary(e.v,now):null;}
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;
