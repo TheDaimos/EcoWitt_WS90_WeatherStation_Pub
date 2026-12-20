@@ -81,7 +81,7 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 **Offen, Reihenfolge:**
 1. ~~erledigt 3.8.33~~ WSP-Layout: aufgeklapptes „Wetter-Meldungen“-Fenster überdeckt die Kachel darunter (Text „Ø im Zeitraum“ schaut hervor); Kartenschild „DWD-Karte · Beobachtungsraum“ liegt über Ortsnamen; Vorschaubilder Dunkel/Nachtblau Ausschnitt leicht nach unten.
 2. (3.8.34: Radar jetzt über `resolve_mosaic` wie GR – auf VM109 bestätigen) Radar-Kartenebene fehlt (keine „Präzise/Weich“-Schalter ⇒ `resolveLatest` für `weather.precipitation.layer`/`weather.radar.precipitation` liefert kein `raster_tile`). Christian liefert Export2Git aus WR; Nowcast (gleiche DWD-Quelle) funktioniert.
-3. Eigene Premium-Kartenstile (Platin, Bronze, Graphit, Mitternachtsblau), später PMTiles.
+3. (3.8.35 umgesetzt, Optik auf Gerät abnehmen) Eigene Premium-Kartenstile (Platin, Bronze, Graphit, Mitternachtsblau), später PMTiles.
 4. Zugrichtung/Verlagerung des Niederschlags (derzeit „nicht bewertet“).
 5. Warnungen „Gebiet nicht vollständig zuordenbar“ = WR-DWD-005 (WR-seitig).
 6. Stationsring (WR-Erweiterung nötig); Abnahme aller Fachkarten auf VM109 bei echtem Wetter.

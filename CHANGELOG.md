@@ -1,3 +1,8 @@
+## 3.8.35 – 2026-12-20 · DEV
+- DWD-Karte: vier eigene Premium-Kartenstile – Platin, Bronze (hell), Graphit, Mitternachtsblau (dunkel). Basis sind die OpenFreeMap-Karten, die Farben werden im Browser angepasst (kein eigener Kartenserver, keine Marken). Auswahl mit Live-Vorschau unter „Kartenstil · DWD-Karte“. Lädt ein Stil nicht, wird die unveränderte Basis gezeigt.
+- Test der Stilliste auf 9 Stile erweitert (freigegeben).
+- Rückfall: 3.8.34 (`c18862a`).
+
 ## 3.8.34 – 2026-12-20 · DEV
 - DWD-Karte: Das Radarbild wird jetzt wie im GewitterRadar über WeatherRouter `resolve_mosaic` (V2, Kartenausschnitt um den Standort) angefordert; der bisherige Weg `resolve` bleibt als Rückfall. Nur https-Kachelquellen mit vollständigem Plan werden verwendet.
 - Rückfall: 3.8.33 (`4772fe6`).
