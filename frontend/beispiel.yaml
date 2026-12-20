@@ -452,7 +452,7 @@ icons:
 # „PRO: Beobachtungsraum und Blitzquelle“. Wirkt nur im PRO-Modus mit WeatherRouter;
 # ohne WeatherRouter bleibt Weather Station Premium unverändert.
 # Gespeichert im Abschnitt `pro` der nativen Konfiguration (ConfigEntry.options), nicht im Browser.
-#   observation_radius_km: Beobachtungsraum in km, ganze Zahl 10–100, Default 30.
+#   observation_radius_km: Beobachtungsraum in km, ganze Zahl 10–150, Default 30.
 #     Gilt einheitlich für Gewitter, später Stationsring und Radar-Ring.
 #     Meldungsstufen automatisch in Dritteln (30 → 20 → 10 km), Hysterese 5 % (mind. 1 km).
 #     Größer: früher informiert, mehr Meldungen über Wetter, das dich nicht erreicht.

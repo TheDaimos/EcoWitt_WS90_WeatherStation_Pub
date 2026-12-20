@@ -115,7 +115,7 @@ def validate(value, own_entities=()):
     if l['enabled'] and any(value['sources'][k]['mode']!='entity' or not value['sources'][k]['entity'] for k in ('lightning_distance','lightning_counter')):
         raise ValueError('Gewitter benötigt Entfernung und Zähler.')
     pro=value.get('pro',PRO_DEFAULT)
-    if type(pro) is not dict or set(pro)-set(PRO_DEFAULT) or ('observation_radius_km' in pro and (type(pro['observation_radius_km']) is not int or not 10<=pro['observation_radius_km']<=100)) or ('lightning_source' in pro and pro['lightning_source'] not in LIGHTNING_SOURCES):
+    if type(pro) is not dict or set(pro)-set(PRO_DEFAULT) or ('observation_radius_km' in pro and (type(pro['observation_radius_km']) is not int or not 10<=pro['observation_radius_km']<=150)) or ('lightning_source' in pro and pro['lightning_source'] not in LIGHTNING_SOURCES):
         raise ValueError('Ungültige PRO-Einstellungen.')
     effects=value.get('effects',{})
     if type(effects) is not dict or len(json.dumps(effects))>255 or any(k not in ['fog','dew','rain','snow','frost'] or n not in ['auto','clear','rain','snow','fog','dew','frost'] for k,n in effects.items()):

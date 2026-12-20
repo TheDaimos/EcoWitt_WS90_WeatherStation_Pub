@@ -118,7 +118,7 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
             except ValueError:errors['base']='invalid_configuration'
             else:self._draft=candidate;return await self.async_step_summary()
         return self.async_show_form(step_id='pro',data_schema=vol.Schema({
-            vol.Required('observation_radius_km',default=cur['observation_radius_km']):selector.NumberSelector(selector.NumberSelectorConfig(min=10,max=100,step=1,unit_of_measurement='km',mode=selector.NumberSelectorMode.SLIDER)),
+            vol.Required('observation_radius_km',default=cur['observation_radius_km']):selector.NumberSelector(selector.NumberSelectorConfig(min=10,max=150,step=5,unit_of_measurement='km',mode=selector.NumberSelectorMode.SLIDER)),
             vol.Required('lightning_source',default=cur['lightning_source']):selector.SelectSelector(selector.SelectSelectorConfig(options=list(LIGHTNING_SOURCES),translation_key='lightning_source',mode=selector.SelectSelectorMode.DROPDOWN))}),errors=errors)
     async def async_step_summary(self,user_input=None):
         errors={}

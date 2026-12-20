@@ -6,7 +6,7 @@
 
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';
-export const RADIUS_DEFAULT=30,RADIUS_MIN=10,RADIUS_MAX=100;
+export const RADIUS_DEFAULT=30,RADIUS_MIN=10,RADIUS_MAX=150;
 export const MESSAGE_TTL_MS=3*3600000,MESSAGE_MAX=40;
 const DIRS=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
 const sessions=new WeakMap();

@@ -13,7 +13,7 @@ def test_old_configuration_without_pro_stays_valid():
     cfg=fn() if fn.__code__.co_argcount==0 else fn({});cfg.pop('pro')
     assert 'pro' not in model.validate(cfg)
 
-@pytest.mark.parametrize('pro',[{'observation_radius_km':9},{'observation_radius_km':101},{'observation_radius_km':30.5},{'lightning_source':'blitz'},{'other':1}])
+@pytest.mark.parametrize('pro',[{'observation_radius_km':9},{'observation_radius_km':151},{'observation_radius_km':30.5},{'lightning_source':'blitz'},{'other':1}])
 def test_invalid_pro_rejected(pro):
     cfg=fn() if fn.__code__.co_argcount==0 else fn({});cfg['pro']=pro
     with pytest.raises(ValueError):model.validate(cfg)
