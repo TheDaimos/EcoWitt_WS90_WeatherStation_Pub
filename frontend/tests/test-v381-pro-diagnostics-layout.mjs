@@ -4,7 +4,7 @@ import {proDiagnosticReport as report,openProDiagnostics,bindProDiagnosticDisclo
 const discovery=(ready=true)=>({schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready,enabled:true,integration_version:'1.0.5.3',status:'ready'}});
 const cat={schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:[{id:'weather.warning.official',name:'DWD-Warnungen',enabled:true,available:true,resource_types:['hazard_feed'],spatial_contexts:['point','global'],time_modes:['latest']},{id:'weather.radar',enabled:true,available:true,resource_types:['raster_tile'],spatial_contexts:['point'],time_modes:['latest']},{id:'weather.missing',enabled:false,available:false,resource_types:['value'],spatial_contexts:['point'],time_modes:['latest']}]};
 const ready={schema:'weather_router.consumer.resolution.v1',contract_version:1,status:'ready',capability:'weather.warning.official',resource:{type:'hazard_feed',payload:{events:[{headline:'PRIVATE_RAW_DATA'}],event_count:1}},provenance:{provider_id:'dwd',source_class:'official_warning',secret:'PRIVATE_TOKEN'},freshness:{data_time:'2026-12-16T05:30:00Z',age_seconds:123,stale:false},routing:{reason_code:'preferred',candidate_count:2,degraded:false,fallback_available:true}};
-const card=(res=[discovery(),cat,ready],extra={})=>{let calls=[];return {frontendVersion:'3.8.38 DEV',_config:{entities:{temp:'sensor.private_id'}},_rawHass:{config:{latitude:51.234567,longitude:10.123456,version:'2026.12.2'},states:{'sensor.private_id':{state:'unavailable'}},callWS:async q=>{calls.push(q);let x=res.shift();if(x instanceof Error)throw x;return x;},...extra},calls};};
+const card=(res=[discovery(),cat,ready],extra={})=>{let calls=[];return {frontendVersion:'3.8.39 DEV',_config:{entities:{temp:'sensor.private_id'}},_rawHass:{config:{latitude:51.234567,longitude:10.123456,version:'2026.12.2'},states:{'sensor.private_id':{state:'unavailable'}},callWS:async q=>{calls.push(q);let x=res.shift();if(x instanceof Error)throw x;return x;},...extra},calls};};
 test('premium diagnosis has eight independent headers, all bodies and information notes initially hidden',()=>{
   let html='',menuBox={scrollTop:0,set innerHTML(value){html=value},get innerHTML(){return html}};
   const m={dataset:{},open:false,hidden:true,setAttribute(){},querySelector(s){return s==='.menubox'?menuBox:null},querySelectorAll(){return []},showModal(){this.open=true},focus(){}};
@@ -17,7 +17,7 @@ test('premium diagnosis has eight independent headers, all bodies and informatio
   assert.match(html,/data-pro-diag="overall:full">.*?<span>Vollprüfung<\/span>/);
   assert.ok(html.indexOf('data-pd-overall-results')<html.indexOf('data-pro-diag="overall"'));
   assert.ok(html.indexOf('data-pro-diag="overall:full"')<html.indexOf('data-pro-diag="overall-download"'));
-  assert.match(html,/pd-header-version[^>]*>V3\.8\.38 · DEV<\/small>/);
+  assert.match(html,/pd-header-version[^>]*>V3\.8\.39 · DEV<\/small>/);
   assert.equal((html.match(/class="wspdiag-head"/g)||[]).length,8);
   assert.equal((html.match(/data-wspdiag-disclosure="body" aria-expanded="false"/g)||[]).length,8);
   assert.equal((html.match(/data-wspdiag-disclosure="note" aria-expanded="false"/g)||[]).length,8);
@@ -56,16 +56,16 @@ test('scoped premium layout reserves a separate info column and explicitly suppr
   assert.match(proDiagnosticCSS,/wspdiag-head button:is\(\.wspdiag-toggle,\.wspdiag-info\)::after\{display:none!important\}/);
   assert.match(proDiagnosticCSS,/wspdiag-main \[hidden\]\{display:none!important\}/);
   assert.doesNotMatch(proDiagnosticCSS,/\.wspdiag-info[^{}]*\{[^}]*position:absolute/);
-  assert.equal(report(card()).weather_station.version,'3.8.38');
+  assert.equal(report(card()).weather_station.version,'3.8.39');
 });
 
 test('export reports the actually loaded frontend, module identity and channel separately',()=>{
   const c=card();let w=report(c).weather_station;
-  assert.deepEqual(w,{version:'3.8.38',channel:'DEV',frontend_version:'3.8.38 DEV',diagnostics_module_version:'3.8.38',diagnostics_module_channel:'DEV',version_match:true});
+  assert.deepEqual(w,{version:'3.8.39',channel:'DEV',frontend_version:'3.8.39 DEV',diagnostics_module_version:'3.8.39',diagnostics_module_channel:'DEV',version_match:true});
   c.frontendVersion='3.8.3 DEV';w=report(c).weather_station;
-  assert.equal(w.version,'3.8.3');assert.equal(w.diagnostics_module_version,'3.8.38');assert.equal(w.version_match,false);
-  c.frontendVersion='3.8.38 FINAL';assert.equal(report(c).weather_station.version_match,false);
-  c.frontendVersion='3.8.38';assert.equal(report(c).weather_station.version_match,null);
+  assert.equal(w.version,'3.8.3');assert.equal(w.diagnostics_module_version,'3.8.39');assert.equal(w.version_match,false);
+  c.frontendVersion='3.8.39 FINAL';assert.equal(report(c).weather_station.version_match,false);
+  c.frontendVersion='3.8.39';assert.equal(report(c).weather_station.version_match,null);
   c.frontendVersion='PRIVATE_TOKEN';w=report(c).weather_station;
   assert.equal(w.version,null);assert.equal(w.frontend_version,null);assert.equal(w.version_match,null);assert.ok(!JSON.stringify(w).includes('PRIVATE_TOKEN'));
   assert.equal(c.calls.length,0);

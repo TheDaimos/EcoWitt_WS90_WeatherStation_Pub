@@ -177,7 +177,7 @@ export function mapOpen(){try{return globalThis.localStorage?.getItem(MAP_OPEN_K
 function setMapOpen(v){try{globalThis.localStorage?.setItem(MAP_OPEN_KEY,v?'1':'0');}catch{}}
 export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+(mapSlot?'<button type="button" class="dwd-map-toggle" data-dwd-map-toggle aria-expanded="'+mapOpen()+'"><span>DWD-Karte</span>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>':'')+(mapSlot?'<aside class="dwd-map-slot" data-dwd-map-slot aria-label="DWD-Karte"><strong>DWD-Karte</strong><small>Beobachtungsraum '+clampRadius(radius)+' km · Radar folgt</small></aside>':'')+'</div></div>';}
 export function messagesPanel(list,{radius=RADIUS_DEFAULT}={}){
- const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.type==='rain'?'☂':type==='road'?(m.event==='road_clear'?'○':'❄'):m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+(m.provider==='blitzortung_local'?'':' über WeatherRouter')+'</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
+ const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.type==='rain'?'☂':m.type==='road'?(m.event==='road_clear'?'○':'❄'):m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+(m.provider==='blitzortung_local'?'':' über WeatherRouter')+'</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
  return '<section class="dwd-messages" data-dwd-messages-panel><header><span>Wetter-Meldungen</span><small>Beobachtungsraum '+clampRadius(radius)+' km · neueste oben</small></header><ol>'+items+'</ol></section>';
 }
 export const dwdMessagesCSS=`
@@ -203,7 +203,7 @@ export const dwdMessagesCSS=`
 .dwd-msg-chevron{width:15px;height:15px;object-fit:contain;transform:rotate(-90deg);transition:transform .24s}
 .dwd-messages-button[aria-expanded=true]{border-color:#c9a765;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .dwd-messages-button[aria-expanded=true] .dwd-msg-chevron{transform:rotate(90deg)}
-.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.38: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
+.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.39: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
 .dwd-messages-pop[hidden]{display:none}
 .dwd-messages-pop .dwd-messages{border:1px solid #c9a765;border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(145deg,#26394b,#101c2a);box-shadow:0 10px 24px #0009}
 .dwd-messages-pop .dwd-messages>header span{display:none}

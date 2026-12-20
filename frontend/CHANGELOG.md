@@ -1,3 +1,7 @@
+## 3.8.39 – 2026-12-21 · DEV
+- Korrektur zu 3.8.38: Fehler im Symbol-Ausdruck der Wetter-Meldungen behoben (ließ die Meldungsliste ausfallen). **3.8.38 nicht installieren.**
+- Rückfall: 3.8.37 (`5122fae`).
+
 ## 3.8.38 – 2026-12-21 · DEV
 - Wetter-Meldungen: neue Meldung „Regen nähert sich aus Südwest“ mit Entfernung, Ankunftszeit und Zuverlässigkeit, sobald die Zugrichtung (WeatherRouter ab 1.0.6.5) Regen mit mittlerer oder hoher Zuverlässigkeit ankündigt. Nur beim Übergang, kein zusätzlicher Abruf (nutzt den Fachkarten-Vorrat).
 - Rückfall: 3.8.37 (`5122fae`).
