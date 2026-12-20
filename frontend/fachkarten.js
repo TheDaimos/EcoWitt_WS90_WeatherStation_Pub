@@ -120,6 +120,7 @@ async function series(c,cap,hours,now=Date.now()){try{return {ok:true,res:clip(a
 const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
 const motion=c=>cached(c,'motion',()=>precipitationMotion(c,{radius:150}));
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
+export function cachedMotion(c){const e=store(c).get('motion');return e&&'v' in e?e.v:null;}
 export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion');return e&&'v' in e?motionSummary(e.v,now):null;}
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;

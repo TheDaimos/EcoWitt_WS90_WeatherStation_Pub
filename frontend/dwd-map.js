@@ -49,14 +49,22 @@ export function destination(lat,lon,km,az){
  return [((deg(l2)+540)%360)-180,deg(p2)];
 }
 export function circle(lat,lon,km,steps=96){const ring=[];for(let i=0;i<=steps;i++)ring.push(destination(lat,lon,km,i*360/steps));return ring;}
-export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null}){
+export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion=null}){
  const r=clampRadius(radius),stages=stageThresholds(r);
  const rings={type:'FeatureCollection',features:stages.map((km,i)=>({type:'Feature',properties:{stage:i+1,outer:i===0},geometry:{type:'LineString',coordinates:circle(lat,lon,km)}}))};
  const area={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circle(lat,lon,r)]}}]};
  const home={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[lon,lat]}}]};
  const strike={type:'FeatureCollection',features:lightning?.present&&Number.isFinite(lightning.km)&&Number.isFinite(lightning.azimuth)?[{type:'Feature',properties:{km:Math.round(lightning.km)},geometry:{type:'Point',coordinates:destination(lat,lon,lightning.km,lightning.azimuth)}}]:[]};
  const b=circle(lat,lon,r*1.08,8),xs=b.map(p=>p[0]),ys=b.map(p=>p[1]);
- return {rings,area,home,strike,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
+ /* Zugrichtung: Pfeil von stromaufwärts zum Standort, Punkt an der nächsten Regenzone. */
+ const m=motion?.motion,t=motion?.track,ok=m?.status==='ok'&&Number.isFinite(m.from_deg);
+ const len=ok?Math.min(r,Math.max(r*0.6,Number(t?.nearest_wet_km)||0)):0;
+ const tip=ok?destination(lat,lon,Math.min(len*0.12,r*0.12),m.from_deg):null;
+ const motionFc={type:'FeatureCollection',features:ok?[
+  {type:'Feature',properties:{part:'shaft'},geometry:{type:'LineString',coordinates:[destination(lat,lon,len,m.from_deg),tip]}},
+  {type:'Feature',properties:{part:'head'},geometry:{type:'LineString',coordinates:[destination(lat,lon,len*0.22,m.from_deg-14),tip,destination(lat,lon,len*0.22,m.from_deg+14)]}},
+  ...(Number.isFinite(t?.nearest_wet_km)?[{type:'Feature',properties:{part:'rain',km:Math.round(t.nearest_wet_km)},geometry:{type:'Point',coordinates:destination(lat,lon,t.nearest_wet_km,m.from_deg)}}]:[])]:[]};
+ return {rings,area,home,strike,motion:motionFc,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
 }
 
 /* ---------- Laden ---------- */
@@ -96,8 +104,10 @@ function addRadarAndBorders(map,state){
 function addLayers(map,f,state={}){
  try{addRadarAndBorders(map,state);}catch{}
  const add=(id,data)=>{if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data});};
- add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);
+ add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);add('wsp-motion',f.motion);
  const layer=l=>{if(!map.getLayer(l.id))map.addLayer(l);};
+ layer({id:'wsp-motion-line',type:'line',source:'wsp-motion',filter:['!=',['get','part'],'rain'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4aa8ff','line-width':3,'line-opacity':0.9}});
+ layer({id:'wsp-motion-rain',type:'circle',source:'wsp-motion',filter:['==',['get','part'],'rain'],paint:{'circle-radius':6,'circle-color':'#4aa8ff','circle-opacity':0.85,'circle-stroke-color':'#e8eef5','circle-stroke-width':1.5}});
  layer({id:'wsp-area-fill',type:'fill',source:'wsp-area',paint:{'fill-color':GOLD,'fill-opacity':0.06}});
  layer({id:'wsp-rings',type:'line',source:'wsp-rings',paint:{'line-color':['case',['get','outer'],GOLD,BRONZE],'line-width':['case',['get','outer'],2.4,1.2],'line-dasharray':['case',['get','outer'],['literal',[1]],['literal',[2,2]]],'line-opacity':0.95}});
  layer({id:'wsp-home',type:'circle',source:'wsp-home',paint:{'circle-radius':6,'circle-color':'#1c4fa8','circle-stroke-color':GOLD,'circle-stroke-width':2.5}});

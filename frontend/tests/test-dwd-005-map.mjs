@@ -44,3 +44,12 @@ test('premium styles recolor an OpenFreeMap style without touching sources',()=>
  assert.deepEqual(st.sources,base.sources);assert.equal(base.layers[0].paint['background-color'],'#fff');
  for(const k of ['platin','bronze','graphit','mitternacht'])assert.ok(MS[k].palette&&/^https:\/\/tiles\.openfreemap\.org\//.test(MS[k].url));
 });
+import {mapFeatures as mf} from '../dwd-map.js';
+test('motion arrow points from upstream to home, rain dot at nearest wet distance',()=>{
+ const f=mf({lat:53.8,lon:9.9,radius:100,motion:{motion:{status:'ok',from_deg:225},track:{nearest_wet_km:40}}});
+ const shaft=f.motion.features.find(x=>x.properties.part==='shaft').geometry.coordinates;
+ assert.ok(shaft[0][0]<9.9&&shaft[0][1]<53.8);           // starts south-west
+ const rain=f.motion.features.find(x=>x.properties.part==='rain');assert.equal(rain.properties.km,40);
+ assert.equal(mf({lat:53.8,lon:9.9}).motion.features.length,0);
+ assert.equal(mf({lat:53.8,lon:9.9,motion:{motion:{status:'not_assessable'}}}).motion.features.length,0);
+});
