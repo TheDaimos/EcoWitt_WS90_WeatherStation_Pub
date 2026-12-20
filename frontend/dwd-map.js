@@ -146,7 +146,7 @@ export const dwdMapCSS=`
 .dwd-radar-ctl{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:#0b1322d9;box-shadow:inset 0 0 0 1px #c9a76588}
 .dwd-radar-ctl button{all:unset;cursor:pointer;padding:3px 9px;border-radius:999px;font:600 10px/1.3 system-ui;color:#c9cfd9}
 .dwd-radar-ctl button[aria-pressed="true"]{color:#1b140a;background:linear-gradient(180deg,#fff1ce,#e5ca95 45%,#b08a4f)}
-.dwd-map-label{position:absolute;left:8px;top:8px;z-index:2;padding:3px 8px;border:1px solid ${GOLD};border-radius:999px;background:#0b1322d9;color:#f1d395;font:600 10px/1.3 system-ui;letter-spacing:.04em;pointer-events:none}
+.dwd-map-label{position:absolute;left:8px;bottom:8px;top:auto!important;opacity:.82;font-size:10px!important;z-index:2;padding:3px 8px;border:1px solid ${GOLD};border-radius:999px;background:#0b1322d9;color:#f1d395;font:600 10px/1.3 system-ui;letter-spacing:.04em;pointer-events:none}
 .dwd-map-slot[data-map-state=no_webgl]::after,.dwd-map-slot[data-map-state=load_error]::after,.dwd-map-slot[data-map-state=style_error]::after,.dwd-map-slot[data-map-state=no_location]::after{content:'Karte zurzeit nicht verfügbar';font:400 11px/1.4 system-ui;color:#c9cfd9}
 .menu .aie-setting.dwd-map-style{display:block!important;grid-template-columns:none!important}
 .menu .aie-setting.dwd-map-style>*{grid-column:auto!important}
