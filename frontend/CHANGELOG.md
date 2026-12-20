@@ -1,3 +1,7 @@
+## 3.8.40 – 2026-12-21 · DEV
+- DWD-Karte: blauer Pfeil zeigt die Zugrichtung des Niederschlags (von stromaufwärts zum Standort), ein Punkt markiert die nächste Regenzone in Zugrichtung. Quelle: WeatherRouter `precipitation_motion` aus dem Fachkarten-Vorrat; ohne bewertbare Zugrichtung kein Pfeil.
+- Rückfall: 3.8.39 (`005c144`).
+
 ## 3.8.39 – 2026-12-21 · DEV
 - Korrektur zu 3.8.38: Fehler im Symbol-Ausdruck der Wetter-Meldungen behoben (ließ die Meldungsliste ausfallen). **3.8.38 nicht installieren.**
 - Rückfall: 3.8.37 (`5122fae`).

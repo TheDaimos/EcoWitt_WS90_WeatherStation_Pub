@@ -12,7 +12,7 @@ test('features: three stage rings, home, strike only with distance and azimuth',
  assert.equal(mapFeatures({lat:53.8,lon:9.97,lightning:{present:true,km:12,azimuth:null}}).strike.features.length,0);
  assert.ok(f.bounds[0][1]<53.8&&f.bounds[1][1]>53.8);
 });
-test('five OpenFreeMap styles plus four premium styles (3.8.39, approved), positron default, unknown falls back',()=>{
+test('five OpenFreeMap styles plus four premium styles (3.8.40, approved), positron default, unknown falls back',()=>{
  assert.deepEqual(Object.keys(MAP_STYLES),['positron','liberty','bright','dark','fiord','platin','bronze','graphit','mitternacht']);assert.equal(MAP_STYLE_DEFAULT,'positron');
  assert.equal(normalizeMapStyle('fiord'),'fiord');assert.equal(normalizeMapStyle('osm'),'positron');
  assert.ok(Object.values(MAP_STYLES).every(s=>s.url.startsWith('https://tiles.openfreemap.org/styles/')));

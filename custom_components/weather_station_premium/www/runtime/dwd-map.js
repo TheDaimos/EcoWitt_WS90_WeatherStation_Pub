@@ -2,7 +2,7 @@
    MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
-import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.39';
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.40';
 
 export const MAPLIBRE_VERSION='6.6.0';
 export const MAP_STYLES=Object.freeze({
@@ -15,7 +15,7 @@ export const MAP_STYLES=Object.freeze({
  bronze:{label:'Bronze',sub:'Premium · warm',url:'https://tiles.openfreemap.org/styles/positron',dark:false,palette:{land:'#efe6d8',water:'#c8d4d8',road:'#f8f1e6',roadCase:'#c8a882',green:'#e4e2cf',built:'#e6dccd',text:'#5a4632',halo:'#f6efe4'}},
  graphit:{label:'Graphit',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#22262b',water:'#151a20',road:'#3a4048',roadCase:'#2b3036',green:'#232a27',built:'#2a2e34',text:'#b8bec6',halo:'#1a1d21'}},
  mitternacht:{label:'Mitternachtsblau',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#101c2a',water:'#0a1320',road:'#26394b',roadCase:'#1a2a3a',green:'#12222a',built:'#16243a',text:'#a9b8c8',halo:'#0b1420'}}});
-/* 3.8.39: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
+/* 3.8.40: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
 export function recolorStyle(json,pal){
  const st=JSON.parse(JSON.stringify(json));const role=l=>{const id=(l.id||'').toLowerCase(),sl=(l['source-layer']||'').toLowerCase();
   if(l.type==='background')return 'land';if(sl==='water'||/water|ocean|river|lake/.test(id))return 'water';
@@ -49,23 +49,31 @@ export function destination(lat,lon,km,az){
  return [((deg(l2)+540)%360)-180,deg(p2)];
 }
 export function circle(lat,lon,km,steps=96){const ring=[];for(let i=0;i<=steps;i++)ring.push(destination(lat,lon,km,i*360/steps));return ring;}
-export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null}){
+export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion=null}){
  const r=clampRadius(radius),stages=stageThresholds(r);
  const rings={type:'FeatureCollection',features:stages.map((km,i)=>({type:'Feature',properties:{stage:i+1,outer:i===0},geometry:{type:'LineString',coordinates:circle(lat,lon,km)}}))};
  const area={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circle(lat,lon,r)]}}]};
  const home={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[lon,lat]}}]};
  const strike={type:'FeatureCollection',features:lightning?.present&&Number.isFinite(lightning.km)&&Number.isFinite(lightning.azimuth)?[{type:'Feature',properties:{km:Math.round(lightning.km)},geometry:{type:'Point',coordinates:destination(lat,lon,lightning.km,lightning.azimuth)}}]:[]};
  const b=circle(lat,lon,r*1.08,8),xs=b.map(p=>p[0]),ys=b.map(p=>p[1]);
- return {rings,area,home,strike,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
+ /* Zugrichtung: Pfeil von stromaufwärts zum Standort, Punkt an der nächsten Regenzone. */
+ const m=motion?.motion,t=motion?.track,ok=m?.status==='ok'&&Number.isFinite(m.from_deg);
+ const len=ok?Math.min(r,Math.max(r*0.6,Number(t?.nearest_wet_km)||0)):0;
+ const tip=ok?destination(lat,lon,Math.min(len*0.12,r*0.12),m.from_deg):null;
+ const motionFc={type:'FeatureCollection',features:ok?[
+  {type:'Feature',properties:{part:'shaft'},geometry:{type:'LineString',coordinates:[destination(lat,lon,len,m.from_deg),tip]}},
+  {type:'Feature',properties:{part:'head'},geometry:{type:'LineString',coordinates:[destination(lat,lon,len*0.22,m.from_deg-14),tip,destination(lat,lon,len*0.22,m.from_deg+14)]}},
+  ...(Number.isFinite(t?.nearest_wet_km)?[{type:'Feature',properties:{part:'rain',km:Math.round(t.nearest_wet_km)},geometry:{type:'Point',coordinates:destination(lat,lon,t.nearest_wet_km,m.from_deg)}}]:[])]:[]};
+ return {rings,area,home,strike,motion:motionFc,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
 }
 
 /* ---------- Laden ---------- */
 let loading=null;
 export function loadMapLibre(){
- if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.39',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.40',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.39',import.meta.url).href;root.appendChild(l);}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.40',import.meta.url).href;root.appendChild(l);}
 const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
 
 const RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -96,8 +104,10 @@ function addRadarAndBorders(map,state){
 function addLayers(map,f,state={}){
  try{addRadarAndBorders(map,state);}catch{}
  const add=(id,data)=>{if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data});};
- add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);
+ add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);add('wsp-motion',f.motion);
  const layer=l=>{if(!map.getLayer(l.id))map.addLayer(l);};
+ layer({id:'wsp-motion-line',type:'line',source:'wsp-motion',filter:['!=',['get','part'],'rain'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4aa8ff','line-width':3,'line-opacity':0.9}});
+ layer({id:'wsp-motion-rain',type:'circle',source:'wsp-motion',filter:['==',['get','part'],'rain'],paint:{'circle-radius':6,'circle-color':'#4aa8ff','circle-opacity':0.85,'circle-stroke-color':'#e8eef5','circle-stroke-width':1.5}});
  layer({id:'wsp-area-fill',type:'fill',source:'wsp-area',paint:{'fill-color':GOLD,'fill-opacity':0.06}});
  layer({id:'wsp-rings',type:'line',source:'wsp-rings',paint:{'line-color':['case',['get','outer'],GOLD,BRONZE],'line-width':['case',['get','outer'],2.4,1.2],'line-dasharray':['case',['get','outer'],['literal',[1]],['literal',[2,2]]],'line-opacity':0.95}});
  layer({id:'wsp-home',type:'circle',source:'wsp-home',paint:{'circle-radius':6,'circle-color':'#1c4fa8','circle-stroke-color':GOLD,'circle-stroke-width':2.5}});

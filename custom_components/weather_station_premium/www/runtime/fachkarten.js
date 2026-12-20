@@ -3,13 +3,13 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.39';
-import {motionSummary} from './precip-motion.js?v=3.8.39';
-import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.39';
-import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.39';
+import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.40';
+import {motionSummary} from './precip-motion.js?v=3.8.40';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.40';
+import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.40';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.39';
-import {roadInputs} from './dwd-messages.js?v=3.8.39';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.40';
+import {roadInputs} from './dwd-messages.js?v=3.8.40';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -120,6 +120,7 @@ async function series(c,cap,hours,now=Date.now()){try{return {ok:true,res:clip(a
 const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
 const motion=c=>cached(c,'motion',()=>precipitationMotion(c,{radius:150}));
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
+export function cachedMotion(c){const e=store(c).get('motion');return e&&'v' in e?e.v:null;}
 export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion');return e&&'v' in e?motionSummary(e.v,now):null;}
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
