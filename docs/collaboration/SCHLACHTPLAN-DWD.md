@@ -95,3 +95,8 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 - Vermutung: `parse_feature_value` in WR `dwd_radar_nowcast.py` liest das falsche Feld (erste numerische Property, evtl. Farbband/Index) oder falsche Einheit (RV evtl. mm/5 min bzw. 1/100 mm); späte Vorhersage-Frames liefern `None`.
 - Nächster Schritt: echte GetFeatureInfo-Antwort bei Regen ansehen (Christian öffnet die URL im Browser), Feld + Einheit festlegen, Test mit echter Antwort, WR 1.0.6.4. Bis dahin Nowcast nicht vertrauen.
 - Hinweis: GewitterRadar zeigt Radar-Kacheln korrekt ⇒ für die fehlende Radar-Ebene in der WSP-DWD-Karte prüfen, welche Capability/Quelle GR nutzt.
+
+### Stand 2026-12-21 00:30 · WSP 3.8.36 / WR 1.0.6.4 (+ Vorbereitung)
+- Ausgeliefert, noch nicht auf Gerät geprüft: WR 1.0.6.4 (`5a489587`, Nowcast liest `RV_ANALYSIS` ×12), WSP 3.8.33 (Layout), 3.8.34 (Radar über `resolve_mosaic`), 3.8.35 (Premium-Kartenstile Platin/Bronze/Graphit/Mitternachtsblau), 3.8.36 (Beobachtungsraum 10–150 km). Aktuell `develop/v3.8` = 3.8.36.
+- Vorbereitet, NICHT ausgeliefert: WR-Branch `claude/wr-radar-motion` (`2977af33`) mit `dwd_radar_motion.py` (Zugrichtung per Kreuzkorrelation, Vorhersage entlang der Zugbahn bis 150 km) + 3 Tests. Nächste Schritte: Rasterbeschaffung klären (GetMap-Rohwerte?), WS-Befehl `precipitation_motion`, Puffer, WSP-Anzeige („Regen 12 km südwestlich · Ankunft ca. 21:40“), Zuverlässigkeit je Vorlaufzeit.
+- Abnahme durch Christian offen: Nowcast bei Regen, Radar auf DWD-Karte, Optik der Premium-Stile, Regler 150 km.
