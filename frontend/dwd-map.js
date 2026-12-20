@@ -57,6 +57,12 @@ export function radarFromResolution(r){
  const p=r?.resource?.payload;if(r?.status!=='ready'||r?.resource?.type!=='raster_tile'||typeof p?.tile_url!=='string'||!/^https:\/\//.test(p.tile_url))return null;
  return {tile_url:p.tile_url,tile_size:Number(p.tile_size)||256,max_zoom:Number(p.max_zoom)||18,attribution:typeof p.attribution==='string'?p.attribution:'DWD Radar über WeatherRouter',data_time:r.freshness?.data_time||r.data_time||null};
 }
+export function radarFromMosaic(r){
+ if(!r||r.status==='unavailable'||!Array.isArray(r.layers))return null;
+ const l=r.layers.find(x=>typeof x?.tile_url==='string'&&/^https:\/\//.test(x.tile_url)&&x.raster_plan?.plan_complete!==false);
+ if(!l)return null;
+ return {tile_url:l.tile_url,tile_size:Number(l.tile_size)||256,max_zoom:Number(l.max_zoom)||18,attribution:typeof l.attribution==='string'?l.attribution:'DWD Radar über WeatherRouter',data_time:l.times?.valid_at||l.data_time||null};
+}
 function vectorSource(map){const src=map.getStyle?.()?.sources||{};return Object.keys(src).find(k=>src[k].type==='vector')||null;}
 function addRadarAndBorders(map,state){
  const smooth=radarSmooth(),r=state.radar;

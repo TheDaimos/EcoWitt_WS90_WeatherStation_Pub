@@ -25,3 +25,13 @@ test('radar layer only from a ready raster_tile with https tile URL',()=>{
  assert.equal(radarFromResolution({...ok,resource:{type:'raster_tile',payload:{tile_url:'http://x/{z}'}}}),null);
  assert.equal(radarFromResolution({...ok,resource:{type:'value',payload:{}}}),null);
 });
+import {radarFromMosaic} from '../dwd-map.js';
+import {radarMosaicRequest} from '../pro-diagnostics.js';
+test('radar via resolve_mosaic (same path as GewitterRadar)',()=>{
+ const q=radarMosaicRequest(53.8,9.9);
+ assert.equal(q.type,'weather_router/consumer/resolve_mosaic');assert.equal(q.contract_version,2);assert.equal(q.context.type,'bbox');assert.ok(q.context.west<9.9&&q.context.east>9.9&&q.context.south<53.8&&q.context.north>53.8);
+ const r={status:'ready',layers:[{source_id:'x',tile_url:'/api/weather_router/opera_tile/RATE/x/{z}/{x}/{y}.png'},{source_id:'dwd',tile_url:'https://maps.dwd.de/geoserver/dwd/wms?bbox={bbox-epsg-3857}',times:{valid_at:'2026-12-20T22:30:00Z'}}]};
+ const m=radarFromMosaic(r);assert.equal(m.tile_url,r.layers[1].tile_url);assert.equal(m.data_time,'2026-12-20T22:30:00Z');
+ assert.equal(radarFromMosaic({status:'unavailable',layers:[]}),null);
+ assert.equal(radarFromMosaic({status:'ready',layers:[{tile_url:'https://a/{z}',raster_plan:{plan_complete:false}}]}),null);
+});
