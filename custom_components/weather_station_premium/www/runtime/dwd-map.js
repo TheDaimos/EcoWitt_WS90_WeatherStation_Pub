@@ -2,7 +2,7 @@
    MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
-import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.33';
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.34';
 
 export const MAPLIBRE_VERSION='6.6.0';
 export const MAP_STYLES=Object.freeze({
@@ -42,10 +42,10 @@ export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null}){
 /* ---------- Laden ---------- */
 let loading=null;
 export function loadMapLibre(){
- if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.33',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.34',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.33',import.meta.url).href;root.appendChild(l);}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.34',import.meta.url).href;root.appendChild(l);}
 const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
 
 const RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -56,6 +56,12 @@ function setRadarSmooth(v){try{globalThis.localStorage?.setItem(RADAR_KEY,v?'smo
 export function radarFromResolution(r){
  const p=r?.resource?.payload;if(r?.status!=='ready'||r?.resource?.type!=='raster_tile'||typeof p?.tile_url!=='string'||!/^https:\/\//.test(p.tile_url))return null;
  return {tile_url:p.tile_url,tile_size:Number(p.tile_size)||256,max_zoom:Number(p.max_zoom)||18,attribution:typeof p.attribution==='string'?p.attribution:'DWD Radar über WeatherRouter',data_time:r.freshness?.data_time||r.data_time||null};
+}
+export function radarFromMosaic(r){
+ if(!r||r.status==='unavailable'||!Array.isArray(r.layers))return null;
+ const l=r.layers.find(x=>typeof x?.tile_url==='string'&&/^https:\/\//.test(x.tile_url)&&x.raster_plan?.plan_complete!==false);
+ if(!l)return null;
+ return {tile_url:l.tile_url,tile_size:Number(l.tile_size)||256,max_zoom:Number(l.max_zoom)||18,attribution:typeof l.attribution==='string'?l.attribution:'DWD Radar über WeatherRouter',data_time:l.times?.valid_at||l.data_time||null};
 }
 function vectorSource(map){const src=map.getStyle?.()?.sources||{};return Object.keys(src).find(k=>src[k].type==='vector')||null;}
 function addRadarAndBorders(map,state){

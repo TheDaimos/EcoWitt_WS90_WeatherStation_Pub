@@ -1,3 +1,7 @@
+## 3.8.34 – 2026-12-20 · DEV
+- DWD-Karte: Das Radarbild wird jetzt wie im GewitterRadar über WeatherRouter `resolve_mosaic` (V2, Kartenausschnitt um den Standort) angefordert; der bisherige Weg `resolve` bleibt als Rückfall. Nur https-Kachelquellen mit vollständigem Plan werden verwendet.
+- Rückfall: 3.8.33 (`4772fe6`).
+
 ## 3.8.33 – 2026-12-20 · DEV
 - Wetter-Meldungen: Das aufgeklappte Fenster schiebt den Inhalt darunter nach unten, statt die nächste Kachel halb zu verdecken.
 - DWD-Karte: Kartenschild sitzt kleiner unten links und verdeckt keine Ortsnamen mehr oben.
