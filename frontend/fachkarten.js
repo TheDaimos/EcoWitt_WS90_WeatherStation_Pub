@@ -192,7 +192,7 @@ export async function precipCard(c,now=Date.now()){
     {icon:'↘',label:'Prognostizierte Entwicklung',value:n.trend},
     ...motionRows,
     {icon:'☔',label:'Eigene Station jetzt',value:rate!==null?(rate>0?de(rate)+' mm/h':'trocken'):'—'},mosmixRow],
-   footer:'DWD-Niederschlagsradar und Radarvorhersage (RV/RADVOR) · DWD MOSMIX · eigene Station · über WeatherRouter'});
+   footer:'DWD-Niederschlagsradar und Radarvorhersage (RV/RADVOR) · DWD MOSMIX · eigene Station · über WeatherRouter'+(nc?.missing_frames>0?' · '+nc.missing_frames+' Radarbild'+(nc.missing_frames>1?'er':'')+' fehlt'+(nc.missing_frames>1?'en':''):'')});
  }
  const max=Math.max(1,...rr.map(x=>x.v||0));
  return fachkarteMarkup({title:FACHKARTEN.precip,subtitle:'Standortbezogene Prognose via WeatherRouter',
