@@ -28,3 +28,12 @@ Ziel: „Zugrichtung: nicht bewertet“ ersetzen durch z. B. „aus Südwest · 
 ## Reihenfolge
 1. Nowcast (WR 1.0.6.4) bei Regen und Radar auf der Karte (WSP 3.8.34) bestätigen.
 2. Premium-Kartenstile (nur WSP, geringes Risiko). 3. Zugrichtung (WR + WSP).
+
+## A2. Kern: Vorhersage aus Radarpunkten in Zugrichtung (Christians Vorgabe 2026-12-20/21)
+Ziel ist **Vorhersage**, nicht Bestätigung: „Weiter vorn in Zugrichtung regnet es schon → kommt bei mir an.“
+- „Sensoren“ = Radarbildpunkte (1 km, alle 5 min). DWD-Bodenstationen sind dafür zu spät (Veröffentlichung verzögert, `now` laut DWD stündlich – vor Umsetzung prüfen) und dienen nur der Mengenkorrektur im Nachgang.
+- **Beobachtungsradius bis 150 km** (bisher Regler 10–100 km; Erweiterung in `model.py`, `config_flow.py`, Frontend-Validierung, Tests). Bei 40 km/h Zuggeschwindigkeit deckt 150 km gut 3½ h Vorlauf ab; Aussagekraft nimmt nach ca. 1–2 h ab, weil Zellen entstehen und zerfallen → Zuverlässigkeit je Vorlaufzeit anzeigen.
+- **Granularer:** statt Einzelpunkte ein Raster per WMS GetMap (ein Bild ~300×300 km, z. B. 2 km Auflösung) je Zeitschritt – ein Abruf statt hunderter GetFeatureInfo. Falls GetMap nur Farb-PNG liefert: Farbe über Legende in mm/h zurückrechnen.
+- Ablauf je 5 min (WR, gepuffert wie Nowcast): 1) Verschiebung aus 2–3 Bildern (Phasenkorrelation) → Richtung/Tempo; 2) Strahl stromaufwärts vom Standort, Proben alle 2 km bis 150 km, jeweils Mittel über Korridor ±3 km quer zur Zugrichtung; 3) Probe in Abstand d ↦ Ankunft d/v; 4) Ergebnis: Beginn, Ende, Spitze, Menge, Zu-/Abnahme entlang des Wegs, Zuverlässigkeit.
+- Anzeige WSP: „Regen 12 km südwestlich · Ankunft ca. 21:40“, Profil-Diagramm Entfernung↔Zeit, Pfeil auf DWD-Karte; Vergleich mit DWD-RADVOR-Kurve.
+- WR-Befehl additiv `weather_router/consumer/precipitation_motion` (Kontrakt 1).
