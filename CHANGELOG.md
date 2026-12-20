@@ -1,3 +1,7 @@
+## 3.8.38 – 2026-12-21 · DEV
+- Wetter-Meldungen: neue Meldung „Regen nähert sich aus Südwest“ mit Entfernung, Ankunftszeit und Zuverlässigkeit, sobald die Zugrichtung (WeatherRouter ab 1.0.6.5) Regen mit mittlerer oder hoher Zuverlässigkeit ankündigt. Nur beim Übergang, kein zusätzlicher Abruf (nutzt den Fachkarten-Vorrat).
+- Rückfall: 3.8.37 (`5122fae`).
+
 ## 3.8.37 – 2026-12-21 · DEV
 - Niederschlagsentwicklung: Zeilen „Zugrichtung“ (z. B. „aus Südwest · 34 km/h“) und „Regen in Zugrichtung“ (z. B. „Regen 12 km südwestlich · Ankunft ca. 21:40 · Zuverlässigkeit hoch“) aus WeatherRouter `precipitation_motion` (ab 1.0.6.5, Radar bis 150 km). Ohne Daten bleibt „nicht bewertet“. Wird mit dem Fachkarten-Vorrat vorgeladen.
 - Neu: `frontend/precip-motion.js` mit Test.

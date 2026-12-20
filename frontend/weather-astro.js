@@ -1,4 +1,4 @@
-import {graphicPath,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.37';
+import {graphicPath,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.38';
 /* Weather Station Premium · Astronomy Effect Engine + Fun-Gimmicks V3.5.0 (Claude)
    Based on docs/DUE-DATES-FOR-ASTRONOMY-EFFECT.md. Two strictly separated modes:
    LIVE    – only what can honestly be derived: annual meteor showers from their typical windows when it is dark,
@@ -136,8 +136,8 @@ export class SkyShow{
  renderFront(c){if(!this.ufos.length)return;for(const u of this.ufos)this.drawUfoFlight(c,u)}
  /* Preview moon: the full-moon artwork (from the card's lunar window) at the painted moon position, with eclipse shading. */
  img(n){const q=normalizeGraphicQuality(this.g.env?.graphicQuality);if(this.imgQuality!==q){this.imgQuality=q;this.imgs={};}this.imgs||(this.imgs={});const path=graphicPath(n,q)||n;let im=this.imgs[path];if(!im){im=this.imgs[path]=new Image();im.decoding='async';im.onload=()=>{this.g.refresh?.()};im.src=ASTRO_ASSET(path)}return im.complete&&im.naturalWidth?im:null}
- phaseImg(p){const i=((Math.round((fin(p)?p:.5)*8)%8)+8)%8;return this.img('moon-'+i+'.png?v=3.8.37')}
- bloodImg(k){return this.img('astronomy/blood-moon/'+BLOOD_MOON[k-1]+'.png?v=3.8.37')}
+ phaseImg(p){const i=((Math.round((fin(p)?p:.5)*8)%8)+8)%8;return this.img('moon-'+i+'.png?v=3.8.38')}
+ bloodImg(k){return this.img('astronomy/blood-moon/'+BLOOD_MOON[k-1]+'.png?v=3.8.38')}
  /* The astronomy preview draws its own moon for eclipses, super/micro moon and the conjunction. */
  ownsMoon(){const v=this.preview;return v.startsWith('lunar.')||v.startsWith('moon.')||v==='planets.conjunction'}
  previewScale(){return this.preview.startsWith('moon.')?this.moonScale():1}
@@ -150,7 +150,7 @@ export class SkyShow{
   return {a:a[1],b:b[1],t,light:(a[2]+(b[2]-a[2])*t)*(1-.32*pen),red:a[3]+(b[3]-a[3])*t,pen}}
  /* Glass and sky corona follow the eclipsed moon: dimmer and blood red in totality. */
  moonTint(){const st=this.ecl;if(!st||!this.preview.startsWith('lunar.'))return {l:this.preview==='moon.super'?1.12:this.preview==='moon.micro'?.92:1,r:0};return {l:clamp(st.light,0,1),r:st.red}}
- drawMoonFrame(c,f,x,y,R,alpha){if(alpha<=.003)return true;const im=f==='full'?this.img('moon-4.png?v=3.8.37'):this.bloodImg(f);if(!im)return false;const S=2*R/(f==='full'?PHASE_DISC:BLOOD_DISC);c.globalAlpha=alpha;c.drawImage(im,x-S/2,y-S/2,S,S);c.globalAlpha=1;return true}
+ drawMoonFrame(c,f,x,y,R,alpha){if(alpha<=.003)return true;const im=f==='full'?this.img('moon-4.png?v=3.8.38'):this.bloodImg(f);if(!im)return false;const S=2*R/(f==='full'?PHASE_DISC:BLOOD_DISC);c.globalAlpha=alpha;c.drawImage(im,x-S/2,y-S/2,S,S);c.globalAlpha=1;return true}
  eclipseStars(c,k){if(k<.03)return;const W=this.W,hh=Math.min(this.H,700);if(!this.eStars||this.eStars.w!==W){const r=Math.random;this.eStars={w:W,list:Array.from({length:90},()=>({x:r()*W,y:r()*hh*.75,s:.4+r()*.9,ph:r()*9}))}}
   c.save();for(const st of this.eStars.list){const a=k*.55*(.6+.4*Math.sin(this.pt*1.7+st.ph));c.fillStyle=`rgba(235,235,255,${a})`;c.fillRect(st.x,st.y,st.s,st.s)}c.restore()}
  previewMoon(c){const W=this.W,H=this.H,pv=this.preview,sup=pv.startsWith('moon.'),R=Math.min(W,H)*.045*(sup?this.moonScale():1),x=W*.8,y=Math.min(H*.13,90);
@@ -212,7 +212,7 @@ export class SkyShow{
   const off=(this.pt*3)%(nw-W);c.save();c.globalCompositeOperation='lighter';c.drawImage(this.nlc,-off,y0);c.restore()}
  planets(c,parade){const W=this.W,hh=Math.min(this.H,700),pts=parade?[['Merkur',.12,'235,225,210',1.2],['Venus',.28,'255,248,232',2.8],['Mars',.47,'232,140,100',1.6],['Jupiter',.66,'250,240,215',2.2],['Saturn',.84,'235,215,165',1.7]].map(([n,f,col,r])=>[n,W*f,hh*(.62-.35*Math.sin(f*Math.PI)),col,r]):[['Venus',W*.8-34,Math.min(this.H*.13,90)+30,'255,248,232',2.8],['Jupiter',W*.8+44,Math.min(this.H*.13,90)+52,'250,240,215',2]];
   if(!parade)this.previewMoonCrescent(c);for(const [,x,y,col,r] of pts){const q=c.createRadialGradient(x,y,0,x,y,r*5);q.addColorStop(0,`rgba(${col},.95)`);q.addColorStop(.25,`rgba(${col},.4)`);q.addColorStop(1,`rgba(${col},0)`);c.fillStyle=q;c.beginPath();c.arc(x,y,r*5,0,TAU);c.fill()}}
- previewMoonCrescent(c){const W=this.W,R=Math.min(W,this.H)*.045,x=W*.8,y=Math.min(this.H*.13,90),im=this.img('moon-1.png?v=3.8.37');if(im){const S=2*R/PHASE_DISC;c.drawImage(im,x-S/2,y-S/2,S,S);return}c.fillStyle='rgba(245,240,225,.95)';c.beginPath();c.arc(x,y,R,-1.4,1.4);c.arc(x-R*.35,y,R*.95,1.25,-1.25,true);c.fill()}
+ previewMoonCrescent(c){const W=this.W,R=Math.min(W,this.H)*.045,x=W*.8,y=Math.min(this.H*.13,90),im=this.img('moon-1.png?v=3.8.38');if(im){const S=2*R/PHASE_DISC;c.drawImage(im,x-S/2,y-S/2,S,S);return}c.fillStyle='rgba(245,240,225,.95)';c.beginPath();c.arc(x,y,R,-1.4,1.4);c.arc(x-R*.35,y,R*.95,1.25,-1.25,true);c.fill()}
  iss(c){const W=this.W,hh=Math.min(this.H,700),T=40,p=(this.pt%T)/T,x=-20+(W+40)*p,y=hh*(.55-.35*Math.sin(p*Math.PI)),a=p>.78?clamp(1-(p-.78)/.08,0,1):1;if(a<=0)return;const q=c.createRadialGradient(x,y,0,x,y,9);q.addColorStop(0,`rgba(255,252,240,${a})`);q.addColorStop(.3,`rgba(255,248,225,${.35*a})`);q.addColorStop(1,'rgba(255,248,225,0)');c.fillStyle=q;c.beginPath();c.arc(x,y,9,0,TAU);c.fill()}
  starlink(c){const W=this.W,hh=Math.min(this.H,700),T=34,p=(this.pt%T)/T;for(let i=0;i<24;i++){const f=p-i*.012;if(f<0||f>1)continue;const x=W*1.05-(W*1.1)*f,y=hh*(.18+.25*f);c.fillStyle='rgba(235,240,255,.85)';c.beginPath();c.arc(x,y,1.3,0,TAU);c.fill()}}
  apophis(c){const W=this.W,hh=Math.min(this.H,700),p=(this.pt%60)/60,x=W*(.35+.3*p),y=hh*(.3+.05*p);c.fillStyle='rgba(240,240,235,.8)';c.beginPath();c.arc(x,y,1.4,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.4)';c.font='10px system-ui,sans-serif';c.fillText('(99942) Apophis · Vorschau',x+8,y-6)}
