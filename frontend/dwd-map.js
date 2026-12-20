@@ -10,7 +10,27 @@ export const MAP_STYLES=Object.freeze({
  liberty:{label:'Farbig',sub:'Liberty',url:'https://tiles.openfreemap.org/styles/liberty',dark:false},
  bright:{label:'Kräftig',sub:'Bright',url:'https://tiles.openfreemap.org/styles/bright',dark:false},
  dark:{label:'Dunkel',sub:'Dark',url:'https://tiles.openfreemap.org/styles/dark',dark:true},
- fiord:{label:'Nachtblau',sub:'Fiord',url:'https://tiles.openfreemap.org/styles/fiord',dark:true}});
+ fiord:{label:'Nachtblau',sub:'Fiord',url:'https://tiles.openfreemap.org/styles/fiord',dark:true},
+ platin:{label:'Platin',sub:'Premium · hell',url:'https://tiles.openfreemap.org/styles/positron',dark:false,palette:{land:'#e9ebee',water:'#c9d3dc',road:'#ffffff',roadCase:'#b9c0c8',green:'#dfe4e2',built:'#dde0e4',text:'#4a5260',halo:'#f4f5f7'}},
+ bronze:{label:'Bronze',sub:'Premium · warm',url:'https://tiles.openfreemap.org/styles/positron',dark:false,palette:{land:'#efe6d8',water:'#c8d4d8',road:'#f8f1e6',roadCase:'#c8a882',green:'#e4e2cf',built:'#e6dccd',text:'#5a4632',halo:'#f6efe4'}},
+ graphit:{label:'Graphit',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#22262b',water:'#151a20',road:'#3a4048',roadCase:'#2b3036',green:'#232a27',built:'#2a2e34',text:'#b8bec6',halo:'#1a1d21'}},
+ mitternacht:{label:'Mitternachtsblau',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#101c2a',water:'#0a1320',road:'#26394b',roadCase:'#1a2a3a',green:'#12222a',built:'#16243a',text:'#a9b8c8',halo:'#0b1420'}}});
+/* 3.8.35: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
+export function recolorStyle(json,pal){
+ const st=JSON.parse(JSON.stringify(json));const role=l=>{const id=(l.id||'').toLowerCase(),sl=(l['source-layer']||'').toLowerCase();
+  if(l.type==='background')return 'land';if(sl==='water'||/water|ocean|river|lake/.test(id))return 'water';
+  if(sl==='transportation'||/road|highway|street|motorway|bridge|tunnel/.test(id))return /casing|case|outline/.test(id)?'roadCase':'road';
+  if(sl==='landcover'||/park|wood|forest|grass|green/.test(id))return 'green';if(sl==='building'||/building|landuse|residential/.test(id))return 'built';return null;};
+ for(const l of st.layers||[]){const p=l.paint=l.paint||{};
+  if(l.type==='symbol'){p['text-color']=pal.text;p['text-halo-color']=pal.halo;continue;}
+  const r=role(l);if(!r)continue;const c=pal[r];
+  if(l.type==='background')p['background-color']=c;else if(l.type==='fill'){p['fill-color']=c;delete p['fill-pattern'];}else if(l.type==='line')p['line-color']=c;}
+ return st;
+}
+const styleCache=new Map();
+export async function styleFor(id){const s=MAP_STYLES[normalizeMapStyle(id)];if(!s.palette)return s.url;
+ if(!styleCache.has(id))styleCache.set(id,fetch(s.url).then(r=>{if(!r.ok)throw new Error('style_http_'+r.status);return r.json();}).then(j=>recolorStyle(j,s.palette)).catch(e=>{styleCache.delete(id);throw e;}));
+ try{return await styleCache.get(id);}catch{return s.url;}}
 export const MAP_STYLE_DEFAULT='positron';
 const STYLE_KEY='wsp.dwd.map.style.v1';
 const ATTRIBUTION='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Daten von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
@@ -99,7 +119,7 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
   ensureCSS(c.shadowRoot);
   slot.innerHTML='<div class="dwd-map-canvas"></div><span class="dwd-map-label">DWD-Karte · Beobachtungsraum '+clampRadius(state.radius)+' km</span>';
   const f=mapFeatures(state);
-  const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:styleObject||globalThis.__WSP_MAP_STYLE_OVERRIDE__||MAP_STYLES[normalizeMapStyle(style)].url,bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
+  const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:styleObject||globalThis.__WSP_MAP_STYLE_OVERRIDE__||await styleFor(style),bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
   map.addControl(new ml.AttributionControl({compact:true,customAttribution:ATTRIBUTION}));
   map.touchZoomRotate.disableRotation();
   entry.map=map;entry.state=state;
@@ -118,7 +138,7 @@ function paintRadarControl(slot,e){
 }
 export function updateDwdMap(c,state){const e=maps.get(c);if(!e?.map)return;const hadRadar=!!e.state?.radar,newUrl=state.radar&&state.radar.tile_url!==e.state?.radar?.tile_url;e.state={...e.state,...state};if(!e.map.isStyleLoaded?.())return;if(newUrl&&hadRadar){try{e.map.removeLayer('wsp-radar');e.map.removeSource('wsp-radar');}catch{}}addLayers(e.map,mapFeatures(e.state),e.state);paintRadarControl(e.slot,e);}
 export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;}}
-export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map){e.style=s;e.map.setStyle(MAP_STYLES[s].url);e.map.once('styledata',()=>addLayers(e.map,mapFeatures(e.state),e.state));}return s;}
+export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map){e.style=s;void styleFor(s).then(st=>{if(e.style!==s)return;e.map.setStyle(st);e.map.once('styledata',()=>addLayers(e.map,mapFeatures(e.state),e.state));});}return s;}
 
 /* ---------- Einstellung mit Vorschaubildern ----------
    Ein unsichtbares Kartenfenster rendert jeden Stil einmal am HA-Standort; die Bilder bleiben nur im Speicher. */
@@ -135,7 +155,7 @@ export async function renderMapStyleThumbs(root,{lat,lon}){
   const ml=await loadMapLibre();host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:240px;height:150px';document.body.appendChild(host);
   const f=mapFeatures({lat,lon,radius:30});
   for(const [id,s] of Object.entries(MAP_STYLES)){if(thumbs.has(id))continue;
-   if(!map)map=new ml.Map({container:host,style:s.url,bounds:f.bounds,interactive:false,attributionControl:false,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});else map.setStyle(s.url);
+   if(!map)map=new ml.Map({container:host,style:await styleFor(id),bounds:f.bounds,interactive:false,attributionControl:false,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});else map.setStyle(await styleFor(id));
    await new Promise((ok,fail)=>{const t=setTimeout(()=>fail(new Error('timeout')),15000);map.once('idle',()=>{clearTimeout(t);ok();});});
    try{thumbs.set(id,map.getCanvas().toDataURL('image/jpeg',0.72));}catch{}
    paint();}

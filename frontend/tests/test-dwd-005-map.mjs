@@ -12,8 +12,8 @@ test('features: three stage rings, home, strike only with distance and azimuth',
  assert.equal(mapFeatures({lat:53.8,lon:9.97,lightning:{present:true,km:12,azimuth:null}}).strike.features.length,0);
  assert.ok(f.bounds[0][1]<53.8&&f.bounds[1][1]>53.8);
 });
-test('five styles incl. dark ones, positron default, unknown falls back',()=>{
- assert.deepEqual(Object.keys(MAP_STYLES),['positron','liberty','bright','dark','fiord']);assert.equal(MAP_STYLE_DEFAULT,'positron');
+test('five OpenFreeMap styles plus four premium styles (3.8.35, approved), positron default, unknown falls back',()=>{
+ assert.deepEqual(Object.keys(MAP_STYLES),['positron','liberty','bright','dark','fiord','platin','bronze','graphit','mitternacht']);assert.equal(MAP_STYLE_DEFAULT,'positron');
  assert.equal(normalizeMapStyle('fiord'),'fiord');assert.equal(normalizeMapStyle('osm'),'positron');
  assert.ok(Object.values(MAP_STYLES).every(s=>s.url.startsWith('https://tiles.openfreemap.org/styles/')));
 });
@@ -34,4 +34,13 @@ test('radar via resolve_mosaic (same path as GewitterRadar)',()=>{
  const m=radarFromMosaic(r);assert.equal(m.tile_url,r.layers[1].tile_url);assert.equal(m.data_time,'2026-12-20T22:30:00Z');
  assert.equal(radarFromMosaic({status:'unavailable',layers:[]}),null);
  assert.equal(radarFromMosaic({status:'ready',layers:[{tile_url:'https://a/{z}',raster_plan:{plan_complete:false}}]}),null);
+});
+import {recolorStyle,MAP_STYLES as MS} from '../dwd-map.js';
+test('premium styles recolor an OpenFreeMap style without touching sources',()=>{
+ const base={version:8,sources:{openmaptiles:{type:'vector',url:'https://x'}},layers:[{id:'background',type:'background',paint:{'background-color':'#fff'}},{id:'water',type:'fill','source-layer':'water',paint:{'fill-color':'#00f'}},{id:'highway_major_casing',type:'line','source-layer':'transportation',paint:{'line-color':'#000'}},{id:'place_city',type:'symbol',layout:{'text-field':'{name}'},paint:{}}]};
+ const pal=MS.mitternacht.palette,st=recolorStyle(base,pal);
+ assert.equal(st.layers[0].paint['background-color'],pal.land);assert.equal(st.layers[1].paint['fill-color'],pal.water);
+ assert.equal(st.layers[2].paint['line-color'],pal.roadCase);assert.equal(st.layers[3].paint['text-color'],pal.text);
+ assert.deepEqual(st.sources,base.sources);assert.equal(base.layers[0].paint['background-color'],'#fff');
+ for(const k of ['platin','bronze','graphit','mitternacht'])assert.ok(MS[k].palette&&/^https:\/\/tiles\.openfreemap\.org\//.test(MS[k].url));
 });
