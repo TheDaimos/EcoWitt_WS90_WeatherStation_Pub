@@ -1,3 +1,8 @@
+## 3.8.36 – 2026-12-21 · DEV
+- PRO: Beobachtungsraum jetzt 10–150 km (Regler in Schritten von 5 km, Standard bleibt 30 km). Vorbereitung für die Vorhersage aus Radarpunkten in Zugrichtung. Blitzstufen (Drittel) skalieren mit.
+- Grenztests auf 150 km angepasst (freigegeben).
+- Rückfall: 3.8.35 (`6144176`).
+
 ## 3.8.35 – 2026-12-20 · DEV
 - DWD-Karte: vier eigene Premium-Kartenstile – Platin, Bronze (hell), Graphit, Mitternachtsblau (dunkel). Basis sind die OpenFreeMap-Karten, die Farben werden im Browser angepasst (kein eigener Kartenserver, keine Marken). Auswahl mit Live-Vorschau unter „Kartenstil · DWD-Karte“. Lädt ein Stil nicht, wird die unveränderte Basis gezeigt.
 - Test der Stilliste auf 9 Stile erweitert (freigegeben).

@@ -6,7 +6,7 @@
 
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';
-export const RADIUS_DEFAULT=30,RADIUS_MIN=10,RADIUS_MAX=100;
+export const RADIUS_DEFAULT=30,RADIUS_MIN=10,RADIUS_MAX=150;
 export const MESSAGE_TTL_MS=3*3600000,MESSAGE_MAX=40;
 const DIRS=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
 const sessions=new WeakMap();
@@ -194,7 +194,7 @@ export const dwdMessagesCSS=`
 .dwd-msg-chevron{width:15px;height:15px;object-fit:contain;transform:rotate(-90deg);transition:transform .24s}
 .dwd-messages-button[aria-expanded=true]{border-color:#c9a765;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .dwd-messages-button[aria-expanded=true] .dwd-msg-chevron{transform:rotate(90deg)}
-.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.35: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
+.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.36: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
 .dwd-messages-pop[hidden]{display:none}
 .dwd-messages-pop .dwd-messages{border:1px solid #c9a765;border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(145deg,#26394b,#101c2a);box-shadow:0 10px 24px #0009}
 .dwd-messages-pop .dwd-messages>header span{display:none}
