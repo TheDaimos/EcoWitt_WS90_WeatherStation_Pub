@@ -1,3 +1,8 @@
+## 3.8.37 – 2026-12-21 · DEV
+- Niederschlagsentwicklung: Zeilen „Zugrichtung“ (z. B. „aus Südwest · 34 km/h“) und „Regen in Zugrichtung“ (z. B. „Regen 12 km südwestlich · Ankunft ca. 21:40 · Zuverlässigkeit hoch“) aus WeatherRouter `precipitation_motion` (ab 1.0.6.5, Radar bis 150 km). Ohne Daten bleibt „nicht bewertet“. Wird mit dem Fachkarten-Vorrat vorgeladen.
+- Neu: `frontend/precip-motion.js` mit Test.
+- Rückfall: 3.8.36 (`5fc63f5`).
+
 ## 3.8.36 – 2026-12-21 · DEV
 - PRO: Beobachtungsraum jetzt 10–150 km (Regler in Schritten von 5 km, Standard bleibt 30 km). Vorbereitung für die Vorhersage aus Radarpunkten in Zugrichtung. Blitzstufen (Drittel) skalieren mit.
 - Grenztests auf 150 km angepasst (freigegeben).

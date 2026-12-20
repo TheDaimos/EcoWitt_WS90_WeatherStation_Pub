@@ -3,12 +3,13 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.36';
-import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.36';
-import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.36';
+import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.37';
+import {motionSummary} from './precip-motion.js?v=3.8.37';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.37';
+import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.37';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.36';
-import {roadInputs} from './dwd-messages.js?v=3.8.36';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.37';
+import {roadInputs} from './dwd-messages.js?v=3.8.37';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -117,11 +118,12 @@ export function fkCacheAge(c,now=Date.now()){let min=null;for(const e of store(c
 function clip(res,hours,now){if(!res||!Array.isArray(res.records))return res;const end=now+hours*3600000;return {...res,records:res.records.filter(r=>{const t=Date.parse(r?.valid_at);return !Number.isFinite(t)||t<=end;})};}
 async function series(c,cap,hours,now=Date.now()){try{return {ok:true,res:clip(await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS})),hours,now)};}catch(e){return {ok:false,code:e?.code||'unavailable'};}}
 const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
+const motion=c=>cached(c,'motion',()=>precipitationMotion(c,{radius:150}));
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;
  c._fkPrefetchAt=now;
- (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}})();
+ (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}try{await motion(c);}catch{}})();
  return true;
 }
 
@@ -167,6 +169,8 @@ export async function iceCard(c,now=Date.now()){
 }
 export async function precipCard(c,now=Date.now()){
  let nc=null;try{nc=await nowcast(c);}catch{nc=null;}
+ let mv=null;try{mv=motionSummary(await motion(c),now);}catch{mv=null;}
+ const motionRows=mv?[{icon:'➤',label:'Zugrichtung',value:mv.direction},...(mv.detail?[{icon:'⌖',label:'Regen in Zugrichtung',value:mv.detail+(mv.reliability?' · Zuverlässigkeit '+mv.reliability:'')}]:[])]:[{icon:'➤',label:'Zugrichtung',value:'nicht bewertet'}];
  const [r,p]=await Promise.all([series(c,'weather.point.precipitation_1h',12),series(c,'weather.point.precipitation_probability',12)]);
  const rr=r.ok?seriesPoints(r.res,now):[],pr=p.ok?seriesPoints(p.res,now):[],s=precipSummary(rr,pr);
  const rate=localNum(c,'rain_rate'),pts=nc?.status==='available'?nowcastPoints(nc):[],n=nowcastSummary(pts);
@@ -183,7 +187,7 @@ export async function precipCard(c,now=Date.now()){
    rows:[{icon:'💧',label:'Erwartete Niederschlagsmenge (120 min)',value:de(n.mm)+' mm'},
     {icon:'≋',label:'Spitzenintensität',value:n.peak?n.peak.cls+' · '+de(n.peak.v)+' mm/h':'—'},
     {icon:'↘',label:'Prognostizierte Entwicklung',value:n.trend},
-    {icon:'➤',label:'Zugrichtung',value:'nicht bewertet'},
+    ...motionRows,
     {icon:'☔',label:'Eigene Station jetzt',value:rate!==null?(rate>0?de(rate)+' mm/h':'trocken'):'—'},mosmixRow],
    footer:'DWD-Niederschlagsradar und Radarvorhersage (RV/RADVOR) · DWD MOSMIX · eigene Station · über WeatherRouter'});
  }
@@ -196,7 +200,7 @@ export async function precipCard(c,now=Date.now()){
   rows:[{icon:'💧',label:'Erwartete Niederschlagsmenge (12 h)',value:s?de(s.sum)+' mm':'—'},
    {icon:'%',label:'Höchste Niederschlagswahrscheinlichkeit',value:pr.length?Math.round(s?.maxProb||0)+' %':'—'},
    {icon:'☔',label:'Eigene Station jetzt',value:rate!==null?(rate>0?de(rate)+' mm/h':'trocken'):'—'},
-   {icon:'↘',label:'Prognostizierte Entwicklung',value:s?.trend||'—'}],
+   {icon:'↘',label:'Prognostizierte Entwicklung',value:s?.trend||'—'},...motionRows],
   footer:'Prognose: DWD MOSMIX (stündlich) · lokal: eigene Station · über WeatherRouter'});
 }
 export async function regionCard(c,now=Date.now()){
