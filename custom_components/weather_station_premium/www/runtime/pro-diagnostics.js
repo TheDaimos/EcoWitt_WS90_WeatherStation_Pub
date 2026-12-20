@@ -1,5 +1,5 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.40';
+import {celestial} from './astronomy.js?v=3.8.41';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.40',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.41',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -256,7 +256,7 @@ export async function precipitationNowcast(c,{locationId=HOME_LOCATION}={}){cons
 /* DWD-005: einzelner Abruf einer im Katalog freigegebenen Fähigkeit am Standort `home` (kein eigenes Polling hier). */
 /* Zugrichtung + Vorhersage entlang der Zugbahn (WeatherRouter ab 1.0.6.5). */
 export async function precipitationMotion(c,{radius=150,locationId=HOME_LOCATION}={}){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),{type:requestType('precipitation_motion'),contract_version:1,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},radius_km:Math.max(20,Math.min(150,Math.round(radius))),consumer_id:'weather_station_premium'});}
-/* 3.8.40: Radarbild wie GewitterRadar über resolve_mosaic (V2, bbox um den Standort). */
+/* 3.8.41: Radarbild wie GewitterRadar über resolve_mosaic (V2, bbox um den Standort). */
 export function radarMosaicRequest(lat,lon,span=1.5){return {type:requestType('resolve_mosaic'),contract_version:2,capability:'weather.precipitation.layer',context:{type:'bbox',west:+(lon-span).toFixed(4),south:+(lat-span*0.6).toFixed(4),east:+(lon+span).toFixed(4),north:+(lat+span*0.6).toFixed(4),focus:{latitude:lat,longitude:lon}},time:{mode:'latest_coherent',allow_older_satellite_background:false},limits:{max_layers:4,max_tile_requests:48},consumer_id:'weather_station_premium'};}
 export async function resolveRadarMosaic(c,locationId=HOME_LOCATION){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),radarMosaicRequest(loc.latitude,loc.longitude));}
 export async function resolveLatest(c,capability,locationId=HOME_LOCATION){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const row=s.catalog.find(x=>x.id===capability);if(!row||!eligible(row))throw {code:'not_available_in_catalog'};return call(hass(c),resolveRequest(row,ctxFor(hass(c),row,locationId)));}

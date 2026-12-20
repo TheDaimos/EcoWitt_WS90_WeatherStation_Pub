@@ -3,13 +3,13 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.40';
-import {motionSummary} from './precip-motion.js?v=3.8.40';
-import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.40';
-import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.40';
+import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.41';
+import {motionSummary} from './precip-motion.js?v=3.8.41';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.41';
+import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.41';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.40';
-import {roadInputs} from './dwd-messages.js?v=3.8.40';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.41';
+import {roadInputs} from './dwd-messages.js?v=3.8.41';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -192,7 +192,7 @@ export async function precipCard(c,now=Date.now()){
     {icon:'↘',label:'Prognostizierte Entwicklung',value:n.trend},
     ...motionRows,
     {icon:'☔',label:'Eigene Station jetzt',value:rate!==null?(rate>0?de(rate)+' mm/h':'trocken'):'—'},mosmixRow],
-   footer:'DWD-Niederschlagsradar und Radarvorhersage (RV/RADVOR) · DWD MOSMIX · eigene Station · über WeatherRouter'});
+   footer:'DWD-Niederschlagsradar und Radarvorhersage (RV/RADVOR) · DWD MOSMIX · eigene Station · über WeatherRouter'+(nc?.missing_frames>0?' · '+nc.missing_frames+' Radarbild'+(nc.missing_frames>1?'er':'')+' fehlt'+(nc.missing_frames>1?'en':''):'')});
  }
  const max=Math.max(1,...rr.map(x=>x.v||0));
  return fachkarteMarkup({title:FACHKARTEN.precip,subtitle:'Standortbezogene Prognose via WeatherRouter',

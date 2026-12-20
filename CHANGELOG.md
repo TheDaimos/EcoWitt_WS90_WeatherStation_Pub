@@ -1,3 +1,7 @@
+## 3.8.41 – 2026-12-21 · DEV
+- Niederschlagsentwicklung: Fußzeile nennt fehlende Radarbilder (z. B. „· 2 Radarbilder fehlen“), damit eine kurze Kurve erklärbar ist (WeatherRouter ab 1.0.6.8 wiederholt fehlgeschlagene Bilder einmal).
+- Rückfall: 3.8.40 (`ca70cea`).
+
 ## 3.8.40 – 2026-12-21 · DEV
 - DWD-Karte: blauer Pfeil zeigt die Zugrichtung des Niederschlags (von stromaufwärts zum Standort), ein Punkt markiert die nächste Regenzone in Zugrichtung. Quelle: WeatherRouter `precipitation_motion` aus dem Fachkarten-Vorrat; ohne bewertbare Zugrichtung kein Pfeil.
 - Rückfall: 3.8.39 (`005c144`).
