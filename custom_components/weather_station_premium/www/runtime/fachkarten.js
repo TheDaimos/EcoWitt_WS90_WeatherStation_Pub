@@ -3,13 +3,13 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings,resolveRadarMosaic} from './pro-diagnostics.js?v=3.8.42';
-import {motionSummary} from './precip-motion.js?v=3.8.42';
-import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution,radarFromMosaic} from './dwd-map.js?v=3.8.42';
-import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.42';
+import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings,resolveRadarMosaic} from './pro-diagnostics.js?v=3.8.43';
+import {motionSummary} from './precip-motion.js?v=3.8.43';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution,radarFromMosaic} from './dwd-map.js?v=3.8.43';
+import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.43';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.42';
-import {roadInputs} from './dwd-messages.js?v=3.8.42';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.43';
+import {roadInputs} from './dwd-messages.js?v=3.8.43';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -101,6 +101,8 @@ export function fachkarteMarkup({title,subtitle,kpis=[],chart=null,rows=[],resul
 }
 
 /* ---------- Datenaufbereitung je Karte ---------- */
+/* Eigene Station: Regenrate-Entität, sonst AIE-Messwerte (rain_rate bzw. 5-min-Menge ×12 aus dem kumulativen Zähler). */
+export function ownRainRate(c){const v=localNum(c,'rain_rate');if(v!==null)return v;const id=c?._config?.aie?.entity||'sensor.wetterstation_wetterzustand';const f=(c?._rawHass||c?._hass)?.states?.[id]?.attributes?.messwerte;if(f&&typeof f==='object'){if(Number.isFinite(f.rain_rate))return f.rain_rate;if(Number.isFinite(f.rain5))return Math.round(f.rain5*12*10)/10;}return null;}
 function localNum(c,k){const s=typeof c?._state==='function'?c._state(k):null;const v=Number(s?.state);return s&&Number.isFinite(v)?v:null;}
 /* Vorrat: WR-Antworten je Karte 5 min frisch, bis 30 min als Sofortanzeige (danach im Hintergrund erneuert).
    PRO lädt den Vorrat alle 5 min vor (nur sichtbarer Tab), damit Fachkarten ohne Wartezeit öffnen. */
@@ -176,7 +178,7 @@ export async function precipCard(c,now=Date.now()){
  const motionRows=mv?[{icon:'➤',label:'Zugrichtung',value:mv.direction},...(mv.detail?[{icon:'⌖',label:'Regen in Zugrichtung',value:mv.detail+(mv.reliability?' · Zuverlässigkeit '+mv.reliability:'')}]:[])]:[{icon:'➤',label:'Zugrichtung',value:'nicht bewertet'}];
  const [r,p]=await Promise.all([series(c,'weather.point.precipitation_1h',12),series(c,'weather.point.precipitation_probability',12)]);
  const rr=r.ok?seriesPoints(r.res,now):[],pr=p.ok?seriesPoints(p.res,now):[],s=precipSummary(rr,pr);
- const rate=localNum(c,'rain_rate'),pts=nc?.status==='available'?nowcastPoints(nc):[],n=nowcastSummary(pts);
+ const rate=ownRainRate(c),pts=nc?.status==='available'?nowcastPoints(nc):[],n=nowcastSummary(pts);
  const win=t=>hm(t-300000)+'–'+hm(t+300000),f=pts[0]?.t??now;
  const mosmixRow={icon:'☂',label:'Modell 12 h (MOSMIX)',value:s?(s.begin?precipClass(s.peak?.v)+' ab '+hm(s.begin)+' · '+de(s.sum)+' mm':'Trocken'):'—'};
  if(n){

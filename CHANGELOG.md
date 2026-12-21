@@ -1,3 +1,7 @@
+## 3.8.43 – 2026-12-21 · DEV
+- Niederschlagsentwicklung: „Eigene Station jetzt“ zeigte „—“, weil keine optionale Regenrate-Entität zugeordnet ist (die WS90 liefert nur den kumulativen Zähler). Jetzt wird ersatzweise der von der AIE berechnete Wert genutzt (`rain_rate`, sonst 5-Minuten-Menge ×12).
+- Rückfall: 3.8.42 (`df45704`).
+
 ## 3.8.42 – 2026-12-21 · DEV
 - Fachkarte Regionale Wetterlage: Karte holt das Radar wie die DWD-Karte über `resolve_mosaic` (Rückfall `resolve`) und zeigt den Zugrichtungspfeil mit nächster Regenzone.
 - Rückfall: 3.8.41 (`6b6dfa5`).
