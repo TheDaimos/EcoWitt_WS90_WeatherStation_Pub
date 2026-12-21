@@ -1,3 +1,7 @@
+## 3.8.44 – 2026-12-21 · DEV
+- Kartenstil-Vorschaubilder: Ausschnitt etwas größer und leicht nach Süden verschoben, damit Ortsnamen (z. B. Hamburg) nicht am unteren Rand abgeschnitten werden.
+- Rückfall: 3.8.43 (`c571efe`).
+
 ## 3.8.43 – 2026-12-21 · DEV
 - Niederschlagsentwicklung: „Eigene Station jetzt“ zeigte „—“, weil keine optionale Regenrate-Entität zugeordnet ist (die WS90 liefert nur den kumulativen Zähler). Jetzt wird ersatzweise der von der AIE berechnete Wert genutzt (`rain_rate`, sonst 5-Minuten-Menge ×12).
 - Rückfall: 3.8.42 (`df45704`).
