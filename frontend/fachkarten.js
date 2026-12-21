@@ -101,6 +101,8 @@ export function fachkarteMarkup({title,subtitle,kpis=[],chart=null,rows=[],resul
 }
 
 /* ---------- Datenaufbereitung je Karte ---------- */
+/* Eigene Station: Regenrate-Entität, sonst AIE-Messwerte (rain_rate bzw. 5-min-Menge ×12 aus dem kumulativen Zähler). */
+export function ownRainRate(c){const v=localNum(c,'rain_rate');if(v!==null)return v;const id=c?._config?.aie?.entity||'sensor.wetterstation_wetterzustand';const f=(c?._rawHass||c?._hass)?.states?.[id]?.attributes?.messwerte;if(f&&typeof f==='object'){if(Number.isFinite(f.rain_rate))return f.rain_rate;if(Number.isFinite(f.rain5))return Math.round(f.rain5*12*10)/10;}return null;}
 function localNum(c,k){const s=typeof c?._state==='function'?c._state(k):null;const v=Number(s?.state);return s&&Number.isFinite(v)?v:null;}
 /* Vorrat: WR-Antworten je Karte 5 min frisch, bis 30 min als Sofortanzeige (danach im Hintergrund erneuert).
    PRO lädt den Vorrat alle 5 min vor (nur sichtbarer Tab), damit Fachkarten ohne Wartezeit öffnen. */
@@ -176,7 +178,7 @@ export async function precipCard(c,now=Date.now()){
  const motionRows=mv?[{icon:'➤',label:'Zugrichtung',value:mv.direction},...(mv.detail?[{icon:'⌖',label:'Regen in Zugrichtung',value:mv.detail+(mv.reliability?' · Zuverlässigkeit '+mv.reliability:'')}]:[])]:[{icon:'➤',label:'Zugrichtung',value:'nicht bewertet'}];
  const [r,p]=await Promise.all([series(c,'weather.point.precipitation_1h',12),series(c,'weather.point.precipitation_probability',12)]);
  const rr=r.ok?seriesPoints(r.res,now):[],pr=p.ok?seriesPoints(p.res,now):[],s=precipSummary(rr,pr);
- const rate=localNum(c,'rain_rate'),pts=nc?.status==='available'?nowcastPoints(nc):[],n=nowcastSummary(pts);
+ const rate=ownRainRate(c),pts=nc?.status==='available'?nowcastPoints(nc):[],n=nowcastSummary(pts);
  const win=t=>hm(t-300000)+'–'+hm(t+300000),f=pts[0]?.t??now;
  const mosmixRow={icon:'☂',label:'Modell 12 h (MOSMIX)',value:s?(s.begin?precipClass(s.peak?.v)+' ab '+hm(s.begin)+' · '+de(s.sum)+' mm':'Trocken'):'—'};
  if(n){

@@ -45,3 +45,11 @@ test('fachkarten buffer: instant answer from cache, background refresh after 5 m
  const v=await cached(c,'k',load,Date.now()+FK_FRESH_MS+1);assert.equal(v,1);await new Promise(r=>setTimeout(r,5));assert.equal(n,2);
  assert.equal(await cached(c,'k',load,Date.now()+FK_MAX_AGE_MS+1),3);
 });
+import {ownRainRate} from '../fachkarten.js';
+test('own station rain rate falls back to AIE measurements',()=>{
+ const mk=(entities,attrs)=>({_config:{entities},_state:k=>undefined,_hass:{states:{'sensor.wetterstation_wetterzustand':{state:'x',attributes:{messwerte:attrs}}}}});
+ assert.equal(ownRainRate(mk({},{rain_rate:null,rain5:0.3})),3.6);
+ assert.equal(ownRainRate(mk({},{rain_rate:1.2,rain5:0.3})),1.2);
+ assert.equal(ownRainRate(mk({},{})),null);
+ assert.equal(ownRainRate({_state:()=>({state:'2.5'})}),2.5);
+});
