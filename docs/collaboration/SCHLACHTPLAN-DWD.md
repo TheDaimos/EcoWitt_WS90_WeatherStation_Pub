@@ -107,3 +107,4 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 - 2026-12-21 01:45: WSP 3.8.40 – Pfeil der Zugrichtung + Regenzonen-Punkt auf der DWD-Karte (`mapFeatures({motion})`, Ebenen `wsp-motion-line`/`wsp-motion-rain`).
 - 2026-12-21 02:00: WR 1.0.6.7 (`c0ff9008`) – `precipitation_motion` Rückfall farbiges PNG + DWD-Legende (`method: png_legend`). Damit sollte die Zugrichtung auch ohne Rohwert-TIFF laufen; Genauigkeit = Farbklassen.
 - 2026-12-21 02:10: WR 1.0.6.8 (`5b9b0605`, Nowcast-Wiederholung, `missing_frames`) + WSP 3.8.41 (Hinweis fehlende Radarbilder).
+- 2026-12-21 02:20: WSP 3.8.42 – Regionale Wetterlage: Radar über `resolve_mosaic` + Zugrichtungspfeil.

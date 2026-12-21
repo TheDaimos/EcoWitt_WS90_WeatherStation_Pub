@@ -1,3 +1,7 @@
+## 3.8.42 – 2026-12-21 · DEV
+- Fachkarte Regionale Wetterlage: Karte holt das Radar wie die DWD-Karte über `resolve_mosaic` (Rückfall `resolve`) und zeigt den Zugrichtungspfeil mit nächster Regenzone.
+- Rückfall: 3.8.41 (`6b6dfa5`).
+
 ## 3.8.41 – 2026-12-21 · DEV
 - Niederschlagsentwicklung: Fußzeile nennt fehlende Radarbilder (z. B. „· 2 Radarbilder fehlen“), damit eine kurze Kurve erklärbar ist (WeatherRouter ab 1.0.6.8 wiederholt fehlgeschlagene Bilder einmal).
 - Rückfall: 3.8.40 (`ca70cea`).
