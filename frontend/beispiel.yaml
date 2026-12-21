@@ -480,6 +480,8 @@ icons:
 #                                                 (nur Messstelle, höchstens 60 min alt)
 #   sensor.wetterstation_fahrbahntemperatur       °C an der Messstelle (Recorder-Statistik)
 #   sensor.wetterstation_glaette_prognose         z. B. „Überfrierende Nässe vorhergesagt“ oder „Keine Glätte vorhergesagt“
+#   binary_sensor.wetterstation_regen_naehert_sich – an, wenn Regen laut Radar-Zugrichtung in ≤ 60 min eintrifft (Zuverlässigkeit mittel/hoch)
+#   sensor.wetterstation_regen_ankunft – Minuten bis Regenbeginn; Attribute: zugrichtung, geschwindigkeit_kmh, entfernung_km, spitze_mm_h, zuverlaessigkeit
 # Attribute: bewertung, art (ice/snow/frost/freezing_wet/black_ice), hinweise, messstelle, entfernung_km,
 # messalter_min, geprueft, grund (bereit, weatherrouter_nicht_installiert, weatherrouter_ohne_bruecke, standort_fehlt).
 # Gemessenes stammt nur von der DWD-Messstelle; „möglich“ ist eine Einschätzung, keine Bestätigung.

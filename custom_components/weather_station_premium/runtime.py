@@ -12,6 +12,7 @@ from .const import DOMAIN,VERSION
 from .engine import Engine
 from .model import ENTITIES,SOURCES,validate,reconcile_origins
 from .road import RoadMonitor,ROAD_ENTITIES,INTERVAL_S
+from .rain_approach import RainMonitor,RAIN_ENTITIES,INTERVAL_S as RAIN_INTERVAL_S
 
 class StateLookup:
     def __init__(self,hass):self.hass=hass
@@ -35,6 +36,7 @@ class RuntimeData:
     closed: bool=False
     _clock: tuple | None=None
     road: object=None
+    rain: object=None
 
     @property
     def ready(self):return self.loaded and set(ENTITIES)<=self.registered
@@ -52,6 +54,14 @@ class RuntimeData:
         self.road=RoadMonitor(self.hass,lambda:self.entry.options['configuration'],self._road_changed)
         self.unsubs.append(async_track_time_interval(self.hass,self._road_tick,timedelta(seconds=INTERVAL_S)))
         self.unsubs.append(async_call_later(self.hass,60,self._road_tick))
+        # Regenannäherung über WeatherRouter precipitation_motion (optional), alle 5 min, erster Lauf nach 90 s.
+        self.rain=RainMonitor(self.hass,self._road_changed)
+        self.unsubs.append(async_track_time_interval(self.hass,self._rain_tick,timedelta(seconds=RAIN_INTERVAL_S)))
+        self.unsubs.append(async_call_later(self.hass,90,self._rain_tick))
+
+    @callback
+    def _rain_tick(self,*_):
+        if not self.closed and self.rain:self.hass.async_create_task(self.rain.async_update())
 
     @callback
     def _road_tick(self,*_):
@@ -108,6 +118,7 @@ class RuntimeData:
         if eid=='sensor.wetterstation_konfiguration':
             return self.entry.options.get('revision',0),{'config':deepcopy(self.entry.options['configuration']),'backup':deepcopy(self.entry.options.get('backup',{})),'revision':self.entry.options.get('revision',0),'request':self.request,'error':self.error,'backend':'native','backend_version':VERSION,'setup':{'ready':self.ready,'complete':bool(self.entry.data.get('setup_complete'))},'legacy':{}}
         if eid in ROAD_ENTITIES:return self.road.state(eid) if self.road else (None,{})
+        if eid in RAIN_ENTITIES:return self.rain.state(eid) if self.rain else (None,{})
         value,attrs=self.engine.output.get(eid,(None,{}))
         if eid=='sensor.wetterstation_wetterzustand':attrs={**attrs,'backend_version':VERSION}
         if eid=='sensor.wetterstation_konfiguration_quellen':value=self.entry.options.get('revision',0)

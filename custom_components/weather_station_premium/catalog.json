@@ -670,6 +670,21 @@
       "domain": "sensor",
       "icon": "mdi:snowflake-alert",
       "has_availability": true
+    },
+    "binary_sensor.wetterstation_regen_naehert_sich": {
+      "name": "Wetterstation Regen nähert sich",
+      "unique_id": "wsp_dwd_rain_approach",
+      "domain": "binary_sensor",
+      "icon": "mdi:weather-pouring",
+      "has_availability": true
+    },
+    "sensor.wetterstation_regen_ankunft": {
+      "name": "Wetterstation Regen-Ankunft",
+      "unique_id": "wsp_dwd_rain_arrival",
+      "domain": "sensor",
+      "unit_of_measurement": "min",
+      "icon": "mdi:timer-sand",
+      "has_availability": true
     }
   }
 }
