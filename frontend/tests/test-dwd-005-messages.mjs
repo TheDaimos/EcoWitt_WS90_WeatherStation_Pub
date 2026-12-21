@@ -5,7 +5,7 @@ import {stageFor,stageThresholds,direction,clampRadius,lightningObservation,upda
 const res=(id,value,unit)=>({status:'ready',capability:id,provenance:{provider_id:'fmi'},resource:{type:'value',payload:{values:{[id]:{value,unit,data_time:'2026-12-19T12:00:00Z'}}}}});
 const obs=(km,az)=>lightningObservation(res(D,km,'km'),res(A,az,'°'));
 
-test('radius 10–150 km (3.8.44, approved), thirds 30/20/10, hysteresis keeps a stage at the border',()=>{
+test('radius 10–150 km (3.8.45, approved), thirds 30/20/10, hysteresis keeps a stage at the border',()=>{
  assert.equal(clampRadius(5),10);assert.equal(clampRadius(150),150);assert.equal(clampRadius(200),150);assert.equal(clampRadius('x'),30);
  assert.deepEqual(stageThresholds(30),[30,20,10]);
  assert.equal(stageFor(31,30),0);assert.equal(stageFor(25,30),1);assert.equal(stageFor(15,30),2);assert.equal(stageFor(8,30),3);

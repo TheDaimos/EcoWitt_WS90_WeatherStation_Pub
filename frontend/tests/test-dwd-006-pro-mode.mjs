@@ -1,7 +1,7 @@
 // DWD-006 S1 · PRO mode state (pure logic, not wired into the card yet).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {updateOptionalRouter as discover} from '../pro-diagnostics.js?v=3.8.44';
+import {updateOptionalRouter as discover} from '../pro-diagnostics.js?v=3.8.45';
 import {proState,PRO_HOLD_MS} from '../pro-mode.js';
 
 function card({installed=true,caps=['weather.warning.official']}={}){

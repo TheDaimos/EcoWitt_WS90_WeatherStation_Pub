@@ -108,3 +108,4 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 - 2026-12-21 02:00: WR 1.0.6.7 (`c0ff9008`) – `precipitation_motion` Rückfall farbiges PNG + DWD-Legende (`method: png_legend`). Damit sollte die Zugrichtung auch ohne Rohwert-TIFF laufen; Genauigkeit = Farbklassen.
 - 2026-12-21 02:10: WR 1.0.6.8 (`5b9b0605`, Nowcast-Wiederholung, `missing_frames`) + WSP 3.8.41 (Hinweis fehlende Radarbilder).
 - 2026-12-21 02:20: WSP 3.8.42 – Regionale Wetterlage: Radar über `resolve_mosaic` + Zugrichtungspfeil.
+- 2026-12-21 02:40: WR 1.0.6.9 (`81b6ae99`, Brücke v4 mit `async_consumer_precipitation_motion`) + WSP 3.8.45: HA-Sensoren `binary_sensor.wetterstation_regen_naehert_sich`, `sensor.wetterstation_regen_ankunft` (rain_approach.py, alle 5 min). Vorbestehender Testfehler test-v3811-optional-router Nr. 14 unverändert.

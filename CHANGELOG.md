@@ -1,3 +1,10 @@
+## 3.8.45 – 2026-12-21 · DEV
+- Zwei neue Sensoren für Automationen (z. B. Fenster-/Markisen-Hinweis aufs Handy):
+  - `binary_sensor.wetterstation_regen_naehert_sich` – an, wenn laut Radar-Zugrichtung Regen in höchstens 60 Minuten eintrifft (Zuverlässigkeit mittel oder hoch).
+  - `sensor.wetterstation_regen_ankunft` – Minuten bis Regenbeginn; Attribute Zugrichtung, Geschwindigkeit, Entfernung, Spitze, Zuverlässigkeit.
+- Quelle WeatherRouter ab 1.0.6.9 (`precipitation_motion`, Python-Brücke v4), Abruf alle 5 min. Ohne WeatherRouter bleiben beide nicht verfügbar; WSP läuft unverändert.
+- Rückfall: 3.8.44 (`9f16c93`).
+
 ## 3.8.44 – 2026-12-21 · DEV
 - Kartenstil-Vorschaubilder: Ausschnitt etwas größer und leicht nach Süden verschoben, damit Ortsnamen (z. B. Hamburg) nicht am unteren Rand abgeschnitten werden.
 - Rückfall: 3.8.43 (`c571efe`).
