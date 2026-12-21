@@ -3,9 +3,9 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.41';
+import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,resolveLatest,locationContext,updateDwdWarnings,resolveRadarMosaic} from './pro-diagnostics.js?v=3.8.41';
 import {motionSummary} from './precip-motion.js?v=3.8.41';
-import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution} from './dwd-map.js?v=3.8.41';
+import {mountDwdMap,updateDwdMap,destroyDwdMap,radarFromResolution,radarFromMosaic} from './dwd-map.js?v=3.8.41';
 import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.41';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.41';
@@ -244,9 +244,9 @@ export function openFachkarte(c,asset,kind='road'){
 }
 function mountRegionMap(c,slot,token){
  const l=locationContext(c._rawHass||c._hass),ps=proSettings(c._rawHass||c._hass);
- mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c)}).then(()=>{
+ mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c),motion:cachedMotion(c)}).then(()=>{
   const tryCap=caps=>caps.length?resolveLatest(c,caps[0]).then(r=>radarFromResolution(r)||tryCap(caps.slice(1))).catch(()=>tryCap(caps.slice(1))):Promise.resolve(null);
-  return tryCap(['weather.precipitation.layer','weather.radar.precipitation']).then(radar=>{if(radar&&c._fkToken===token)updateDwdMap(c,{radar});});
+  return resolveRadarMosaic(c).then(r=>radarFromMosaic(r)).catch(()=>null).then(m=>m||tryCap(['weather.precipitation.layer','weather.radar.precipitation'])).then(radar=>{if(radar&&c._fkToken===token)updateDwdMap(c,{radar});});
  }).catch(()=>{});
  const m=c.shadowRoot?.querySelector('.menu');if(m&&!m._fkCloseHook){m._fkCloseHook=true;m.addEventListener('close',()=>{if(m.dataset.aieDialog!=='fachkarte')return;destroyDwdMap(c);const pop=c.shadowRoot?.querySelector('.dwd-messages-pop');if(pop&&!pop.hidden)c._onDwdMessagesToggle?.(true,pop);});}
 }
