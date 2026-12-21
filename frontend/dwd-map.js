@@ -163,7 +163,7 @@ export async function renderMapStyleThumbs(root,{lat,lon}){
  paint();if(thumbs.size===Object.keys(MAP_STYLES).length)return;
  thumbRun=(async()=>{let host,map;try{
   const ml=await loadMapLibre();host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:240px;height:150px';document.body.appendChild(host);
-  const f=mapFeatures({lat,lon,radius:30});
+  const f=mapFeatures({lat:lat-0.06,lon,radius:34});/* Ausschnitt leicht nach Süden: Ortsnamen am Rand nicht abgeschnitten */
   for(const [id,s] of Object.entries(MAP_STYLES)){if(thumbs.has(id))continue;
    if(!map)map=new ml.Map({container:host,style:await styleFor(id),bounds:f.bounds,interactive:false,attributionControl:false,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});else map.setStyle(await styleFor(id));
    await new Promise((ok,fail)=>{const t=setTimeout(()=>fail(new Error('timeout')),15000);map.once('idle',()=>{clearTimeout(t);ok();});});
