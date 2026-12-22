@@ -255,7 +255,7 @@ export function openFachkarte(c,asset,kind='road'){
  forgetProDiagnosticParent(c);c._effectsPreview?.destroy?.();c._effectsPreview=null;
  delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;c._aieToken=(c._aieToken||0)+1;
  m.dataset.aieDialog='fachkarte';m.dataset.fachkarte=kind;m.hidden=false;m.setAttribute('aria-label',FACHKARTEN[kind]);
- const tabs=Object.entries(FACHKARTEN).map(([k,l])=>`<button type="button" data-fachkarte="${k}" aria-pressed="${k===kind}"><span>${esc(l)}</span></button>`).join('');
+ const tabs=Object.entries(FACHKARTEN).map(([k,l])=>`<button type="button" data-fachkarte="${k}" aria-pressed="${k===kind}" aria-label="${esc(l)}"><span>${k==='precip'?'Niederschlags&shy;entwicklung':esc(l)}</span></button>`).join('');
  m.querySelector('.menubox').innerHTML=`<div class="menutitle fk-head">${HEAD}<span>${esc(FACHKARTEN[kind])}</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="${asset('close-premium')}" alt=""></button></div><nav class="fk-tabs" aria-label="Fachkarten">${tabs}</nav><div class="fk-host" data-fk-host><p class="fk-loading">Daten werden über WeatherRouter geladen …</p></div>`;
  m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();
  const token=(c._fkToken=(c._fkToken||0)+1);
@@ -275,7 +275,7 @@ export const fachkartenCSS=`
 .menu.menu[data-aie-dialog="fachkarte"] .menubox{width:min(1120px,100%);container-type:inline-size}
 .fk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 10px;padding:3px;border:1px solid #b78e4f90;border-radius:9px;background:#0a1422}
 .menu.menu[data-aie-dialog="fachkarte"] .menubox .fk-tabs>button{display:grid;place-items:stretch;min-height:44px!important;width:100%!important;margin:0!important;padding:0!important;border:1px solid transparent!important;box-sizing:border-box;font:600 12px/1.2 system-ui!important;text-align:center;text-transform:none!important;letter-spacing:normal!important;color:#f0d7a4!important;cursor:pointer;overflow-wrap:normal;word-break:normal}
-.fk-tabs>button>span{display:grid;place-items:center;padding:5px;border-radius:4px}
+.fk-tabs>button>span{display:grid;place-items:center;min-width:0;padding:5px;border-radius:4px}
 .menu.menu[data-aie-dialog="fachkarte"] .menubox .fk-tabs>button::before,.menu.menu[data-aie-dialog="fachkarte"] .menubox .fk-tabs>button::after{display:none!important}
 .menu.menu[data-aie-dialog="fachkarte"] .menubox .fk-tabs>button[aria-pressed="true"]{border-color:#d6b276!important;color:#f7fbff!important}
 .fk-tabs>button[aria-pressed="true"]>span{background:linear-gradient(155deg,#286095,#10283f 65%,#145581)}
