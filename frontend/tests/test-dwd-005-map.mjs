@@ -27,6 +27,7 @@ test('radar layer only from a ready raster_tile with https tile URL',()=>{
 });
 import {radarFromMosaic} from '../dwd-map.js';
 import {radarMosaicRequest} from '../pro-diagnostics.js';
+import {radarHaloUrl,radarHaloWmsRequest} from '../radar-halo.js';
 test('radar via resolve_mosaic (same path as GewitterRadar)',()=>{
  const q=radarMosaicRequest(53.8,9.9);
  assert.equal(q.type,'weather_router/consumer/resolve_mosaic');assert.equal(q.contract_version,2);assert.equal(q.context.type,'bbox');assert.ok(q.context.west<9.9&&q.context.east>9.9&&q.context.south<53.8&&q.context.north>53.8);
@@ -34,6 +35,15 @@ test('radar via resolve_mosaic (same path as GewitterRadar)',()=>{
  const m=radarFromMosaic(r);assert.equal(m.tile_url,r.layers[1].tile_url);assert.equal(m.data_time,'2026-12-20T22:30:00Z');
  assert.equal(radarFromMosaic({status:'unavailable',layers:[]}),null);
  assert.equal(radarFromMosaic({status:'ready',layers:[{tile_url:'https://a/{z}',raster_plan:{plan_complete:false}}]}),null);
+});
+test('mosaic follows viewport, and halo preserves WMS pixel scale across tile borders',()=>{
+ const viewport={west:7,south:49,east:12,north:53};
+ assert.deepEqual(radarMosaicRequest(51,9,viewport).context,{type:'bbox',...viewport,focus:{latitude:51,longitude:9}});
+ const base='https://maps.dwd.de/geoserver/dwd/wms?request=GetMap&format=image%2Fpng&srs=EPSG%3A3857&transparent=true&width=256&height=256&bbox=';
+ assert.match(radarHaloUrl(base+'{bbox-epsg-3857}'),/^wsp-radar-halo:\/\//);
+ const grown=radarHaloWmsRequest(base+'0,0,256,256'),url=new URL(grown.url);
+ assert.equal(url.searchParams.get('bbox'),'-12,-12,268,268');assert.equal(url.searchParams.get('width'),'280');
+ assert.equal(radarHaloUrl('https://tiles.example/{z}/{x}/{y}.png'),null);
 });
 import {recolorStyle,MAP_STYLES as MS} from '../dwd-map.js';
 test('premium styles recolor an OpenFreeMap style without touching sources',()=>{

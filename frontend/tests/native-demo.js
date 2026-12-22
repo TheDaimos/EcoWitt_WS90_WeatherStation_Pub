@@ -2,9 +2,10 @@
 import {SOURCE_SPECS,initialConfiguration} from '../configuration-model.js?v=3.0.11';
 export function installNativeDemo(card,hass,entities,states,sync=()=>{}){
  const id='sensor.wetterstation_konfiguration',old=hass.callWS;
+ const version=card.frontendVersion.split(' ')[0];
  const configuration=initialConfiguration(card);
- states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:'3.7.13',setup:{ready:true,complete:false}}};
- const status=()=>({backend:'native',backend_version:'3.7.13',ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
+ states[id]={...states[id],attributes:{...states[id].attributes,config:configuration,backend:'native',backend_version:version,setup:{ready:true,complete:false}}};
+ const status=()=>({backend:'native',backend_version:version,ready:true,registered:32,expected:32,setup_complete:states[id].attributes.setup.complete,revision:Number(states[id].state),configuration:structuredClone(states[id].attributes.config),device_id:null});
  hass.callWS=async q=>{
   if(q.type==='weather_station_premium/setup'){
    if(!hass.user.is_admin)throw Error('unauthorized');

@@ -26,4 +26,16 @@ Die aktuell gültige Entscheidung für ARCH-001 steht in [DWD-006](tasks/DWD-006
 - Geprüft wurden AGENTS, CHANGELOG, DESIGN, ROADMAP, die Zusammenarbeitshandoffs, der DWD-Schlachtplan und das Konzept zu Zugrichtung und Kartenstilen. Die Originalkonzepte der Karten sind in FUTURE-MAP-001 zusammengeführt.
 - V3.7 liegt bei `c550f19a05b1b34a32057b232a868121248a1636`, main bei `2677778c0cfeea24d6c31261d37a51d3a1a5d459`. Der Arbeitsstand liegt in einem eigenen Worktree auf `develop/v3.8`.
 - Die Anhänge sind inhaltlich identische Ausfertigungen desselben Masterauftrags. Die Screenshots werden ausschließlich zur Befundzuordnung verwendet.
-- Nächster Schritt ist Phase B mit Augenpfad, 4×-Inventar und PRO-Logo. Die Korrektur des Pfads setzt bei der Qualitätsstufe der Mondbilder an, deren Verzeichnis bisher zugleich als Basis für die Augen verwendet wurde.
+
+## Überarbeitung · Phasen B bis F
+
+- Das Mondfenster lädt seine Originalaugen direkt und bezieht den Dateipfad nicht mehr aus der Grafikqualität des Mondes. Die Normalauswahl für das Logo verwendet den vorhandenen 1280-Pixel-Master. Der PRO-Stempel hat eine eigene Spalte im Logo-Block. [Grafiknachweis und offene Altbestandsprüfung](AUDIT-V3.8.46-QUELLEN-UND-GRAFIKEN.md#grafikauflösung)
+- Fachkarten teilen Titel, Navigation und Inhaltsraster. Die Rohwerte sind in Messungs- und Modellgruppen geordnet. Gemeinsame Angaben stehen am Gruppenkopf, abweichende Angaben am jeweiligen Wert. Die Ansichtsauswahl hat einen eigenen opaken Titel.
+- Die Karte löst das Radar anhand der aktualisierten sichtbaren Bounding Box auf. Der Beobachtungsraum ist weiterhin die analytische Bezugsgröße. DWD-WMS-Kacheln bleiben über den gesamten sichtbaren Ausschnitt anforderbar. „Weich“ nutzt eine gepolsterte WMS-Anfrage mit gleichem Pixelmaß. Ein separater, außen liegender Alphaverlauf lässt den Originalkern und die DWD-Farben im Kern bestehen. Der zusätzliche Abruf erfolgt nur bei Weich und für kompatible transparente WMS-Kacheln. Es gibt keine zusätzliche Kartenengine. Die DWD-Warnflächen beziehen sich auf aktuelle, am HA-Standort bestätigte Warnungen. Straßenglätte und Nebel aus Punktsignalen erhalten keine erfundenen Flächen.
+- Die Niederschlagskarte unterscheidet 0, Spuren und Lücken in einer Prognose. Lokales Feuchtesignal, Radar und MOSMIX behalten ihren jeweiligen Zeit- und Quellenbezug. Die frühere Ausfallmeldung mit bloßer Mindestversion ist durch den Produktstatus ersetzt. [Quellenprüfung und Fallmatrix](AUDIT-V3.8.46-QUELLEN-UND-GRAFIKEN.md)
+
+## Auslieferung · Phase G
+
+V3.8.46 DEV folgt dem vorhandenen DRA-Kanal `develop/v3.8` und dem Format `repository_contents`. Die Integration kann aus dem Installations-ZIP unter `custom_components/weather_station_premium/` installiert werden. Die private Geräteabnahme und die vollständige Motivprüfung des Altbestands bleiben offen. Der Quellenstand V3.8.45 ist als exakter Rückfall verfügbar.
+
+Gezielte Prüfung mit `node --test` für Fachkarten, DWD-Karte, PRO, Standort, DWD-Übersicht, Straßenwerte, Grafikqualität, Warnstatus und Straßenlogik. Der Browserlauf verwendet die Runtime aus der Integration und getrennt davon die erzeugte Demo-Datei. Synthetisches Radar und synthetische HA-Werte sind im Nachweispaket gekennzeichnet. Die WebSocket-Schnittstellenprüfung basiert auf `81b6ae99` im WeatherRouter-Repository. Abdeckung und Verfügbarkeit am privaten HA-Standort sowie die meteorologische Fallrekonstruktion brauchen die Betreiberabnahme.

@@ -2,7 +2,9 @@
    MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
-import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.45';
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.46';
+import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.46';
+import {radarHaloUrl,registerRadarHalo} from './radar-halo.js?v=3.8.46';
 
 export const MAPLIBRE_VERSION='6.6.0';
 export const MAP_STYLES=Object.freeze({
@@ -15,7 +17,7 @@ export const MAP_STYLES=Object.freeze({
  bronze:{label:'Bronze',sub:'Premium · warm',url:'https://tiles.openfreemap.org/styles/positron',dark:false,palette:{land:'#efe6d8',water:'#c8d4d8',road:'#f8f1e6',roadCase:'#c8a882',green:'#e4e2cf',built:'#e6dccd',text:'#5a4632',halo:'#f6efe4'}},
  graphit:{label:'Graphit',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#22262b',water:'#151a20',road:'#3a4048',roadCase:'#2b3036',green:'#232a27',built:'#2a2e34',text:'#b8bec6',halo:'#1a1d21'}},
  mitternacht:{label:'Mitternachtsblau',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#101c2a',water:'#0a1320',road:'#26394b',roadCase:'#1a2a3a',green:'#12222a',built:'#16243a',text:'#a9b8c8',halo:'#0b1420'}}});
-/* 3.8.45: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
+/* 3.8.46: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
 export function recolorStyle(json,pal){
  const st=JSON.parse(JSON.stringify(json));const role=l=>{const id=(l.id||'').toLowerCase(),sl=(l['source-layer']||'').toLowerCase();
   if(l.type==='background')return 'land';if(sl==='water'||/water|ocean|river|lake/.test(id))return 'water';
@@ -70,10 +72,10 @@ export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion
 /* ---------- Laden ---------- */
 let loading=null;
 export function loadMapLibre(){
- if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.45',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.46',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.45',import.meta.url).href;root.appendChild(l);}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.46',import.meta.url).href;root.appendChild(l);}
 const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
 
 const RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -87,19 +89,27 @@ export function radarFromResolution(r){
 }
 export function radarFromMosaic(r){
  if(!r||r.status==='unavailable'||!Array.isArray(r.layers))return null;
- const l=r.layers.find(x=>typeof x?.tile_url==='string'&&/^https:\/\//.test(x.tile_url)&&x.raster_plan?.plan_complete!==false);
+ const l=r.layers.find(x=>typeof x?.tile_url==='string'&&/^https:\/\//.test(x.tile_url)&&x.raster_plan?.plan_complete!==false&&
+  (/^dwd(?:\/|$)/.test(x.source_id)||/^https:\/\/(?:brz-)?maps\.dwd\.de\//.test(x.tile_url)));
  if(!l)return null;
  return {tile_url:l.tile_url,tile_size:Number(l.tile_size)||256,max_zoom:Number(l.max_zoom)||18,attribution:typeof l.attribution==='string'?l.attribution:'DWD Radar über WeatherRouter',data_time:l.times?.valid_at||l.data_time||null};
 }
 function vectorSource(map){const src=map.getStyle?.()?.sources||{};return Object.keys(src).find(k=>src[k].type==='vector')||null;}
 function addRadarAndBorders(map,state){
- const smooth=radarSmooth(),r=state.radar;
- if(r&&!map.getSource('wsp-radar'))map.addSource('wsp-radar',{type:'raster',tiles:[r.tile_url],tileSize:r.tile_size,maxzoom:r.max_zoom,attribution:r.attribution});
- if(r&&!map.getLayer('wsp-radar'))map.addLayer({id:'wsp-radar',type:'raster',source:'wsp-radar',paint:{'raster-opacity':0.72,'raster-resampling':smooth?'linear':'nearest','raster-fade-duration':0}});
- if(r&&map.getLayer('wsp-radar'))map.setPaintProperty('wsp-radar','raster-resampling',smooth?'linear':'nearest');
+ const r=state.radar,style=map.getStyle();
+ const before=style?.layers?.find(l=>l.type==='symbol'||l.id==='wsp-border-kreis'||l.id==='wsp-border-land'||l.id==='wsp-area-fill')?.id;
+ const raster=(id,url,opacity)=>{
+  if(!map.getSource(id))map.addSource(id,{type:'raster',tiles:[url],tileSize:r.tile_size,maxzoom:r.max_zoom,attribution:id==='wsp-radar'?r.attribution:undefined});
+  if(!map.getLayer(id))map.addLayer({id,type:'raster',source:id,paint:{'raster-opacity':opacity,'raster-resampling':'nearest','raster-fade-duration':0}},before);
+ };
+ const halo=r&&radarHaloUrl(r.tile_url);
+ if(halo&&radarSmooth())raster('wsp-radar-halo',halo,0.84);
+ if(r)raster('wsp-radar',r.tile_url,0.72);
+ if(map.getLayer('wsp-radar-halo'))map.setLayoutProperty('wsp-radar-halo','visibility',radarSmooth()?'visible':'none');
  const vs=vectorSource(map);
  if(vs&&!map.getLayer('wsp-border-kreis'))map.addLayer({id:'wsp-border-kreis',type:'line',source:vs,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],6],['!=',['get','maritime'],1]],paint:{'line-color':BRONZE,'line-width':['interpolate',['linear'],['zoom'],6,0.4,10,1.2],'line-opacity':0.75}});
  if(vs&&!map.getLayer('wsp-border-land'))map.addLayer({id:'wsp-border-land',type:'line',source:vs,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],4],['!=',['get','maritime'],1]],paint:{'line-color':GOLD,'line-width':['interpolate',['linear'],['zoom'],5,1,10,2.6],'line-opacity':0.95}});
+ if(vs&&!map.getLayer('wsp-border-state'))map.addLayer({id:'wsp-border-state',type:'line',source:vs,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#bd9347','line-width':['interpolate',['linear'],['zoom'],4,1.4,10,3.8],'line-opacity':0.98}});
 }
 function addLayers(map,f,state={}){
  try{addRadarAndBorders(map,state);}catch{}
@@ -109,6 +119,9 @@ function addLayers(map,f,state={}){
  layer({id:'wsp-motion-line',type:'line',source:'wsp-motion',filter:['!=',['get','part'],'rain'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4aa8ff','line-width':3,'line-opacity':0.9}});
  layer({id:'wsp-motion-rain',type:'circle',source:'wsp-motion',filter:['==',['get','part'],'rain'],paint:{'circle-radius':6,'circle-color':'#4aa8ff','circle-opacity':0.85,'circle-stroke-color':'#e8eef5','circle-stroke-width':1.5}});
  layer({id:'wsp-area-fill',type:'fill',source:'wsp-area',paint:{'fill-color':GOLD,'fill-opacity':0.06}});
+ add('wsp-warnings',{type:'FeatureCollection',features:(state.warnings||[]).filter(w=>w.geometry&&w.period==='active').map(w=>({type:'Feature',geometry:w.geometry,properties:{severity:w.severity}}))});
+ layer({id:'wsp-warnings-fill',type:'fill',source:'wsp-warnings',paint:{'fill-color':'#ee9757','fill-opacity':0.13}});
+ layer({id:'wsp-warnings-line',type:'line',source:'wsp-warnings',paint:{'line-color':'#ce693a','line-width':2,'line-opacity':0.94}});
  layer({id:'wsp-rings',type:'line',source:'wsp-rings',paint:{'line-color':['case',['get','outer'],GOLD,BRONZE],'line-width':['case',['get','outer'],2.4,1.2],'line-dasharray':['case',['get','outer'],['literal',[1]],['literal',[2,2]]],'line-opacity':0.95}});
  layer({id:'wsp-home',type:'circle',source:'wsp-home',paint:{'circle-radius':6,'circle-color':'#1c4fa8','circle-stroke-color':GOLD,'circle-stroke-width':2.5}});
  layer({id:'wsp-strike-halo',type:'circle',source:'wsp-strike',paint:{'circle-radius':13,'circle-color':'#f0c66c','circle-opacity':0.28}});
@@ -116,6 +129,28 @@ function addLayers(map,f,state={}){
 }
 
 const maps=new WeakMap();
+const wrappedLon=x=>((x+180)%360+360)%360-180;
+export function mapViewport(bounds){
+ const west=bounds.getWest(),east=bounds.getEast();
+ return {west:east-west>=360?-180:wrappedLon(west),south:Math.max(-90,bounds.getSouth()),east:east-west>=360?180:wrappedLon(east),north:Math.min(90,bounds.getNorth())};
+}
+
+export function refreshDwdRadar(c){
+ const e=maps.get(c);if(!e?.map||!e.ready||e.busy)return;
+ const now=Date.now(),viewport=mapViewport(e.map.getBounds()),key=Object.values(viewport).map(n=>n.toFixed(2)).join(',');
+ if(key===e.radarKey&&now-e.radarAt<300000)return;
+ e.busy=true;e.radarKey=key;e.radarAt=now;
+ const fallback=async()=>{
+  for(const cap of ['weather.precipitation.layer','weather.radar.precipitation']){
+   const r=await resolveLatest(c,cap).then(radarFromResolution).catch(()=>null);
+   if(r)return r;
+  }
+  return null;
+ };
+ void resolveRadarMosaic(c,undefined,viewport).then(r=>radarFromMosaic(r)||(r?.status==='unavailable'?null:fallback()),fallback).then(radar=>{
+  if(maps.get(c)===e)updateDwdMap(c,{radar});
+ }).finally(()=>{e.busy=false;if(e.queued){e.queued=false;refreshDwdRadar(c);}});
+}
 /* slot: sichtbares .dwd-map-slot-Element. state: {lat,lon,radius,lightning}. */
 export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject=null}={}){
  if(!slot)return null;const cur=maps.get(c);
@@ -125,30 +160,55 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
  if(!webgl()){slot.dataset.mapState='no_webgl';return null;}
  slot.dataset.mapState='loading';const entry={slot,map:null,style};maps.set(c,entry);
  try{
-  const ml=await loadMapLibre();if(maps.get(c)!==entry)return null;
+  const ml=await loadMapLibre();const selected=styleObject||globalThis.__WSP_MAP_STYLE_OVERRIDE__||await styleFor(style);if(maps.get(c)!==entry)return null;
+  registerRadarHalo(ml);
   ensureCSS(c.shadowRoot);
-  slot.innerHTML='<div class="dwd-map-canvas"></div><span class="dwd-map-label">DWD-Karte · Beobachtungsraum '+clampRadius(state.radius)+' km</span>';
+  slot.innerHTML='<div class="dwd-map-body"><div class="dwd-map-canvas"></div></div><div class="dwd-map-foot"><span class="dwd-map-label">DWD-Karte · Beobachtungsraum '+clampRadius(state.radius)+' km</span></div>';
   const f=mapFeatures(state);
-  const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:styleObject||globalThis.__WSP_MAP_STYLE_OVERRIDE__||await styleFor(style),bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
+  const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:selected,bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
   map.addControl(new ml.AttributionControl({compact:true,customAttribution:ATTRIBUTION}));
   map.touchZoomRotate.disableRotation();
   entry.map=map;entry.state=state;
-  map.on('load',()=>{addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);slot.dataset.mapState='ready';slot.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');});
+  map.on('style.load',()=>{entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);});
+  map.on('load',()=>{entry.ready=entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);slot.dataset.mapState='ready';slot.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');refreshDwdRadar(c);});
+  map.on('moveend',()=>{clearTimeout(entry.moveTimer);entry.moveTimer=setTimeout(()=>{if(maps.get(c)!==entry)return;if(entry.busy)entry.queued=true;else refreshDwdRadar(c);},240);});
   map.on('error',()=>{if(slot.dataset.mapState!=='ready')slot.dataset.mapState='style_error';});
   return map;
- }catch{slot.dataset.mapState='load_error';maps.delete(c);return null;}
+ }catch{if(maps.get(c)===entry){destroyDwdMap(c);slot.dataset.mapState='load_error';}return null;}
 }
 function paintRadarControl(slot,e){
  if(!slot)return;const r=e.state?.radar;let ctl=slot.querySelector('.dwd-radar-ctl');
- if(!r){ctl?.remove();return;}
- if(!ctl){slot.insertAdjacentHTML('beforeend','<div class="dwd-radar-ctl" role="group" aria-label="Radardarstellung"><button type="button" data-radar-mode="precise">Präzise</button><button type="button" data-radar-mode="smooth">Weich</button></div>');ctl=slot.querySelector('.dwd-radar-ctl');
-  ctl.addEventListener('click',ev=>{const b=ev.target.closest('[data-radar-mode]');if(!b)return;ev.stopPropagation();setRadarSmooth(b.dataset.radarMode==='smooth');if(e.map?.getLayer('wsp-radar'))e.map.setPaintProperty('wsp-radar','raster-resampling',radarSmooth()?'linear':'nearest');paintRadarControl(slot,e);});}
+ const lab=slot.querySelector('.dwd-map-label'),t=Date.parse(r?.data_time);
+ const hasWarnings=e.state.warnings?.some(w=>w.geometry&&w.period==='active');
+ if(lab){lab.textContent='DWD-Karte · '+(Number.isFinite(t)?'Radar '+new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' · ':'')+'Beobachtungsraum '+clampRadius(e.state.radius)+' km'+(hasWarnings?' · Warnflächen zum Standort':'');lab.title=hasWarnings?'Quelle: Deutscher Wetterdienst':'';}
+ const foot=slot.querySelector('.dwd-map-foot');
+ let source=foot.querySelector('.dwd-map-source');
+ if(!source){source=document.createElement('small');source.className='dwd-map-source';foot.appendChild(source);}
+ const radarSource=r?(radarSmooth()&&radarHaloUrl(r.tile_url)?'Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung':'Quelle: Deutscher Wetterdienst'):null;
+ source.textContent=[hasWarnings?'Warnflächen · Quelle: Deutscher Wetterdienst':'',radarSource].filter(Boolean).join(' · ');
+ source.hidden=!source.textContent;
+ if(!r||!radarHaloUrl(r.tile_url)){ctl?.remove();return;}
+ if(!ctl){source.insertAdjacentHTML('beforebegin','<div class="dwd-radar-ctl" role="group" aria-label="Radardarstellung"><button type="button" data-radar-mode="precise"><span>Präzise</span></button><button type="button" data-radar-mode="smooth"><span>Weich</span></button></div>');ctl=slot.querySelector('.dwd-radar-ctl');
+  ctl.addEventListener('click',ev=>{const b=ev.target.closest('[data-radar-mode]');if(!b)return;ev.stopPropagation();setRadarSmooth(b.dataset.radarMode==='smooth');addRadarAndBorders(e.map,e.state);paintRadarControl(slot,e);});}
  const sm=radarSmooth();for(const b of ctl.querySelectorAll('[data-radar-mode]'))b.setAttribute('aria-pressed',String((b.dataset.radarMode==='smooth')===sm));
- const lab=slot.querySelector('.dwd-map-label');if(lab&&r.data_time){const t=new Date(r.data_time);if(!Number.isNaN(t))lab.textContent='DWD-Karte · Radar '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+' · Beobachtungsraum '+clampRadius(e.state.radius)+' km';}
 }
-export function updateDwdMap(c,state){const e=maps.get(c);if(!e?.map)return;const hadRadar=!!e.state?.radar,newUrl=state.radar&&state.radar.tile_url!==e.state?.radar?.tile_url;e.state={...e.state,...state};if(!e.map.isStyleLoaded?.())return;if(newUrl&&hadRadar){try{e.map.removeLayer('wsp-radar');e.map.removeSource('wsp-radar');}catch{}}addLayers(e.map,mapFeatures(e.state),e.state);paintRadarControl(e.slot,e);}
-export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;}}
-export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map){e.style=s;void styleFor(s).then(st=>{if(e.style!==s)return;e.map.setStyle(st);e.map.once('styledata',()=>addLayers(e.map,mapFeatures(e.state),e.state));});}return s;}
+export function updateDwdMap(c,state){
+ const e=maps.get(c);if(!e?.map)return;
+ const old=e.state;
+ const warnings=dwdWarningSnapshot(c).items;
+ const warningKey=JSON.stringify(warnings.map(w=>[w.id,w.sent,w.period]));
+ e.state={...e.state,...state,warnings};
+ if(!e.styleReady)return;
+ if(warningKey===e.warningKey&&Object.keys(state).every(key=>old[key]===state[key]))return;
+ e.warningKey=warningKey;
+ if(Object.hasOwn(state,'radar')&&state.radar?.tile_url!==e.radarUrl){
+  for(const id of ['wsp-radar','wsp-radar-halo']){if(e.map.getLayer(id))e.map.removeLayer(id);if(e.map.getSource(id))e.map.removeSource(id);}
+  e.radarUrl=state.radar?.tile_url;
+ }
+ addLayers(e.map,mapFeatures(e.state),e.state);paintRadarControl(e.slot,e);
+}
+export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);clearTimeout(e?.moveTimer);try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;}}
+export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map&&e.style!==s){e.style=s;void styleFor(s).then(st=>{if(maps.get(c)!==e||e.style!==s)return;e.styleReady=false;e.map.setStyle(st,{diff:false});});}return s;}
 
 /* ---------- Einstellung mit Vorschaubildern ----------
    Ein unsichtbares Kartenfenster rendert jeden Stil einmal am HA-Standort; die Bilder bleiben nur im Speicher. */
@@ -176,13 +236,19 @@ export function mapStyleClick(c,b){const id=b.dataset.aieMapStyle;if(!id)return 
 
 export const dwdMapCSS=`
 .dwd-map-slot{position:relative}
-.dwd-map-slot[data-map-state=ready],.dwd-map-slot[data-map-state=loading]{padding:0;border-style:solid;background:#0b1322;overflow:hidden}
+.dwd-map-slot[data-map-state=ready],.dwd-map-slot[data-map-state=loading]{display:flex;align-items:stretch;justify-content:initial;gap:0;padding:0;border-style:solid;background:#0b1322;overflow:hidden}
 .dwd-map-slot[data-map-state=ready]>strong,.dwd-map-slot[data-map-state=ready]>small{display:none}
+.dwd-map-body{position:relative;flex:1;min-height:180px}
 .dwd-map-canvas,.dwd-map-canvas.maplibregl-map{position:absolute!important;inset:0}
-.dwd-radar-ctl{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:#0b1322d9;box-shadow:inset 0 0 0 1px #c9a76588}
-.dwd-radar-ctl button{all:unset;cursor:pointer;padding:3px 9px;border-radius:999px;font:600 10px/1.3 system-ui;color:#c9cfd9}
-.dwd-radar-ctl button[aria-pressed="true"]{color:#1b140a;background:linear-gradient(180deg,#fff1ce,#e5ca95 45%,#b08a4f)}
-.dwd-map-label{position:absolute;left:8px;bottom:8px;top:auto!important;opacity:.82;font-size:10px!important;z-index:2;padding:3px 8px;border:1px solid ${GOLD};border-radius:999px;background:#0b1322d9;color:#f1d395;font:600 10px/1.3 system-ui;letter-spacing:.04em;pointer-events:none}
+.dwd-map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding:4px 7px;background:#202e3d;text-align:left}
+.dwd-radar-ctl{display:inline-flex;margin-inline-start:auto;border:1px solid #c9a765;border-radius:6px;overflow:hidden;background:#0b1322}
+.dwd-map-foot .dwd-radar-ctl>button,.menu.menu[data-aie-dialog="fachkarte"] .menubox .dwd-radar-ctl>button{all:unset;cursor:pointer;display:grid;box-sizing:border-box;min-height:36px!important;padding:0!important;margin:0!important;font:600 11px/1.3 system-ui!important;color:#eef6ff!important}
+.dwd-radar-ctl>button>span{display:grid;place-items:center;padding:4px 9px}
+.menu.menu[data-aie-dialog="fachkarte"] .menubox .dwd-radar-ctl>button::before,.menu.menu[data-aie-dialog="fachkarte"] .menubox .dwd-radar-ctl>button::after{display:none!important}
+.dwd-radar-ctl>button[aria-pressed="true"]>span{background:#215680}
+.dwd-radar-ctl button:focus-visible{outline:2px solid #e8f4ff!important;outline-offset:-3px!important}
+.dwd-map-label{color:#f1d395;font:600 11px/1.3 system-ui}
+.dwd-map-source{flex:0 0 100%;min-height:2.6em;font:400 10px/1.3 system-ui;color:#d4deeb}
 .dwd-map-slot[data-map-state=no_webgl]::after,.dwd-map-slot[data-map-state=load_error]::after,.dwd-map-slot[data-map-state=style_error]::after,.dwd-map-slot[data-map-state=no_location]::after{content:'Karte zurzeit nicht verfügbar';font:400 11px/1.4 system-ui;color:#c9cfd9}
 .menu .aie-setting.dwd-map-style{display:block!important;grid-template-columns:none!important}
 .menu .aie-setting.dwd-map-style>*{grid-column:auto!important}

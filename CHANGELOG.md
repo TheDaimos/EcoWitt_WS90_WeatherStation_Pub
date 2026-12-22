@@ -1,3 +1,10 @@
+## 3.8.46 – 2026-12-22 · DEV
+- Mondfenster verwendet die originalen goldenen Schaltergrafiken in allen Qualitätsstufen. Der PRO-Stempel steht direkt neben dem Logo.
+- Vier Fachkarten haben einen gemeinsamen Dialogkopf und ein responsives Layout. Straßenmesswerte und Fahrbahnmodell sind in der Rohwertansicht getrennt gruppiert.
+- Das DWD-Radarmosaik folgt dem Kartenausschnitt. Präzise zeigt die scharf abgetastete Quelle, Weich ergänzt auf verfügbaren transparenten WMS-Kacheln einen Randverlauf. Aktive amtliche Warnflächen zum Standort werden mit ihrer gelieferten Geometrie dargestellt.
+- Niederschlagsreihen zeigen Lücken und gemeldete Spuren. Lokales Feuchtesignal, Radarvorhersage und MOSMIX bleiben bei der Anzeige unterscheidbar.
+- Rückfallstand ist 3.8.45 (`05bc7dd`).
+
 ## 3.8.45 – 2026-12-21 · DEV
 - Zwei neue Sensoren für Automationen (z. B. Fenster-/Markisen-Hinweis aufs Handy):
   - `binary_sensor.wetterstation_regen_naehert_sich` – an, wenn laut Radar-Zugrichtung Regen in höchstens 60 Minuten eintrifft (Zuverlässigkeit mittel oder hoch).

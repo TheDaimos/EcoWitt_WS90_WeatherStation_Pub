@@ -3,8 +3,8 @@
    offers at least one capability WSP actually uses for DWD. Derived from the existing
    router session only (no request, no timer). Switching off is debounced against short
    transport losses; an absent, disabled or incompatible router ends PRO at once. */
-import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.45';
-import {VIEWS} from './views.js?v=3.8.45';
+import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.46';
+import {VIEWS} from './views.js?v=3.8.46';
 
 export const PRO_HOLD_MS=90000;
 export const PRO_CAPABILITIES=Object.freeze([...dwdReferenceFields.map(f=>f.id),'weather.warning.official',
@@ -26,7 +26,7 @@ export function proState(c,now=Date.now()){
 
 /* DWD-006 S3 · stamp and DWD/Standard switch (design accepted by Christian Köhler 2026-12-19).
    Both start hidden; paintPro only toggles visibility and moves the existing status button into a
-   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.45. */
+   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.46. */
 /* Stempelgrafik: Christian Köhlers PRO-Stempel aus GewitterRadar (gewitterradar-pro-wordmark-v1.png, GR 183c8fd1),
    bewusst mit den Lücken des Originals freigestellt (Wunsch Christian 19.12.2026). */
 export const proStampMarkup=asset=>'<button type="button" class="wsp-pro-stamp" data-pro-stamp hidden title="WeatherRouter PRO · Status anzeigen" aria-label="PRO-Modus aktiv · Status anzeigen"><img src="'+asset('wsp-pro-stamp')+'" alt="PRO" width="330" height="233" draggable="false"><span class="wsp-pro-by">powered by · <i>WeatherRouter</i></span></button>';
@@ -50,12 +50,15 @@ export function proClick(c,e){
 }
 export const proCSS=`
 .wsp-brand-stack{position:relative}
-.wsp-pro-stamp{position:absolute;top:60%;right:-12px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;z-index:2;background:none;border:0;padding:0;font:inherit}
+.shell>header>.aie-brand.wsp-brand-lockup:has(>.wsp-pro-stamp:not([hidden])){display:grid;grid-template-columns:minmax(0,214px) 74px;column-gap:4px;align-items:center}
+.wsp-pro-stamp{grid-column:2;grid-row:1;display:grid;justify-items:center;align-content:center;min-height:44px;min-width:0;cursor:pointer;background:none;border:0;padding:0;font:inherit}
 .wsp-pro-stamp[hidden]{display:none}
-.wsp-pro-stamp img{display:block;width:62px;height:auto;filter:drop-shadow(0 1px 1px #0006)}
-.wsp-pro-by{display:none;margin-top:0;font-family:var(--primary-font-family,system-ui,sans-serif);font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#c9cfd9;opacity:.85}
-.wsp-pro-by i{font-style:normal;color:#e5ca95}
-@container station (min-width:1100px){.wsp-pro-by{display:block}.wsp-pro-stamp{right:-118px;top:46%}.wsp-pro-stamp img{width:86px}}
+.wsp-pro-stamp img{display:block;width:min(100%,74px);height:auto;filter:drop-shadow(0 1px 1px #0006)}
+.wsp-pro-stamp:focus-visible{outline:2px solid #e9cf96;outline-offset:2px;border-radius:4px}
+.wsp-pro-by{display:block;font-family:var(--primary-font-family,system-ui,sans-serif);font-size:9px;line-height:1.15;text-align:center;color:#c9cfd9}
+.wsp-pro-by i{display:block;font-style:normal;color:#e5ca95}
+@container station (min-width:760px){.shell>header:has(>.aie-brand>.wsp-pro-stamp:not([hidden])){grid-template-columns:minmax(0,292px) minmax(0,1fr) auto}.shell>header:has(>.aie-brand>.wsp-pro-stamp:not([hidden])):has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto}}
+@container station (max-width:600px){.shell>header>.aie-brand.wsp-brand-lockup:has(>.wsp-pro-stamp:not([hidden])){grid-template-columns:minmax(0,1fr) 60px}}
 .dwd-status-pair{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
 .dwd-mode-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:#0d0f14cc;box-shadow:inset 0 0 0 1px #c8ccd455}
 .dwd-mode-switch[hidden]{display:none}

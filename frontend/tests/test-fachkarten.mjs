@@ -53,3 +53,12 @@ test('own station rain rate falls back to AIE measurements',()=>{
  assert.equal(ownRainRate(mk({},{})),null);
  assert.equal(ownRainRate({_state:()=>({state:'2.5'})}),2.5);
 });
+test('gaps and trace amounts cannot become a dry forecast',()=>{
+ assert.equal(precipSummary(seriesPoints(res([null,null]),now),[]),null);
+ assert.equal(precipSummary(seriesPoints(res([0,null,0]),now),[]).trend,null);
+ assert.equal(precipSummary(seriesPoints(res([0,0.04,0]),now),[]).trend,'Niederschlagsspuren');
+ const points=[{t:now,v:0,kind:'observation'},{t:now+300000,v:null,kind:'forecast'},{t:now+600000,v:0,kind:'forecast'}];
+ assert.equal(nowcastSummary(points).trend,null);
+ assert.doesNotMatch(chartSVG(points,{from:now,to:now+600000,step:300000}),/stroke-width="3.4"/);
+ assert.match(chartSVG(points.map(p=>({...p,v:0})),{from:now,to:now+600000,step:300000}),/stroke-width="3.4"/);
+});

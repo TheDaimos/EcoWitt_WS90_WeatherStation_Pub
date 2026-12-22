@@ -1,3 +1,7 @@
+## 3.8.46 – 2026-12-22 · DEV
+- Originale Augen im Mondfenster, PRO-Logo, gemeinsames responsives Fachkartenlayout und kompakte Straßenwetter-Rohwerte.
+- Viewportbezogenes DWD-Radar, separater Kartenfuß und zweistufige WMS-Darstellung. Fehlende Zeitpunkte bleiben in Niederschlagsreihen sichtbar.
+
 ## 3.8.45 – 2026-12-21 · DEV
 - Zwei neue Sensoren für Automationen (z. B. Fenster-/Markisen-Hinweis aufs Handy):
   - `binary_sensor.wetterstation_regen_naehert_sich` – an, wenn laut Radar-Zugrichtung Regen in höchstens 60 Minuten eintrifft (Zuverlässigkeit mittel oder hoch).

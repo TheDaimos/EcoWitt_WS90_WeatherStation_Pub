@@ -1,5 +1,5 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.45';
+import {celestial} from './astronomy.js?v=3.8.46';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.45',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.46',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -256,9 +256,13 @@ export async function precipitationNowcast(c,{locationId=HOME_LOCATION}={}){cons
 /* DWD-005: einzelner Abruf einer im Katalog freigegebenen Fähigkeit am Standort `home` (kein eigenes Polling hier). */
 /* Zugrichtung + Vorhersage entlang der Zugbahn (WeatherRouter ab 1.0.6.5). */
 export async function precipitationMotion(c,{radius=150,locationId=HOME_LOCATION}={}){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),{type:requestType('precipitation_motion'),contract_version:1,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},radius_km:Math.max(20,Math.min(150,Math.round(radius))),consumer_id:'weather_station_premium'});}
-/* 3.8.45: Radarbild wie GewitterRadar über resolve_mosaic (V2, bbox um den Standort). */
-export function radarMosaicRequest(lat,lon,span=1.5){return {type:requestType('resolve_mosaic'),contract_version:2,capability:'weather.precipitation.layer',context:{type:'bbox',west:+(lon-span).toFixed(4),south:+(lat-span*0.6).toFixed(4),east:+(lon+span).toFixed(4),north:+(lat+span*0.6).toFixed(4),focus:{latitude:lat,longitude:lon}},time:{mode:'latest_coherent',allow_older_satellite_background:false},limits:{max_layers:4,max_tile_requests:48},consumer_id:'weather_station_premium'};}
-export async function resolveRadarMosaic(c,locationId=HOME_LOCATION){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),radarMosaicRequest(loc.latitude,loc.longitude));}
+/* 3.8.46: Radarbild wie GewitterRadar über resolve_mosaic (V2, bbox um den Standort). */
+export function radarMosaicRequest(lat,lon,viewport){
+ const bbox=viewport||{west:lon-1.5,south:lat-0.9,east:lon+1.5,north:lat+0.9};
+ const bounds=Object.fromEntries(['west','south','east','north'].map(key=>[key,+bbox[key].toFixed(4)]));
+ return {type:requestType('resolve_mosaic'),contract_version:2,capability:'weather.precipitation.layer',context:{type:'bbox',...bounds,focus:{latitude:lat,longitude:lon}},time:{mode:'latest_coherent',allow_older_satellite_background:false},limits:{max_layers:4,max_tile_requests:48},consumer_id:'weather_station_premium'};
+}
+export async function resolveRadarMosaic(c,locationId=HOME_LOCATION,viewport){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),radarMosaicRequest(loc.latitude,loc.longitude,viewport));}
 export async function resolveLatest(c,capability,locationId=HOME_LOCATION){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const row=s.catalog.find(x=>x.id===capability);if(!row||!eligible(row))throw {code:'not_available_in_catalog'};return call(hass(c),resolveRequest(row,ctxFor(hass(c),row,locationId)));}
 const resolveRequest=(row,context)=>({type:requestType('resolve'),contract_version:1,capability:row.id,context,time:{mode:'latest'},consumer_id:'weather_station_premium',correlation_id:id()});
 function moonRequest(h){
@@ -1073,9 +1077,10 @@ export function normalizeDwdWarnings(raw){
   const from=warningTime(ev.onset)||warningTime(ev.effective),until=warningTime(ev.expires)||warningTime(ev.ends);
   if((ev.onset||ev.effective)&&!from||(ev.expires||ev.ends)&&!until||from&&until&&Date.parse(from)>Date.parse(until))incomplete=true;
   const severity=warningText(ev.severity,30).toLowerCase();
+  const geometry=['Polygon','MultiPolygon'].includes(ev.geometry?.type)&&Array.isArray(ev.geometry.coordinates)?ev.geometry:null;
   items.push({id,headline,event:warningText(ev.event,250),severity:Object.hasOwn(warningSeverity,severity)?severity:'unknown',
    area:warningText(ev.area_desc,2000),description:warningText(ev.description),instruction:warningText(ev.instruction),
-   from,until,sent:warningTime(ev.sent)});
+   from,until,sent:warningTime(ev.sent),...(geometry?{geometry}:{})});
  }
  if(dwdCount!==spatial.matched_event_count||items.length!==dwdCount||payload.time_normalization_error){incomplete=true;reasons.push('incomplete_events');}
  // DWD-004: WR >= 1.0.5.7 reports a source-local DWD assessment. Only then can an
@@ -1527,8 +1532,20 @@ export async function refreshRoadWeather(c,{shouldContinue=()=>true,now=Date.now
 }
 const roadLabels={ready:'Bereit',partial:'Eingeschränkt',stale:'Veraltet',not_checked:'Noch nicht geprüft',unsupported:'Nicht angeboten',error:'Nicht abrufbar'};
 export function roadWeatherMarkup(w){
- const card=r=>'<div class="mv-card"><h3>'+esc(r.label)+'</h3><div class="mv-line"><b>'+esc(r.display_value||'—')+'</b><small>'+esc(roadLabels[r.status]||r.status)+'</small></div>'+(r.data_time?'<small>'+esc(r.kind==='model'?'Modelllauf: ':'Messzeit: ')+esc(warningDate(r.data_time))+'</small>':'')+(r.valid_at?'<small>Gültig: '+esc(warningDate(r.valid_at))+'</small>':'')+(r.station?'<small>Station '+esc(r.station)+(r.distance_km!==null?' · '+esc(moonNumber(r.distance_km,1))+' km':'')+'</small>':'')+(r.error?'<small>'+esc(r.error)+'</small>':'')+'</div>';
- return '<div class="mv-status"><strong>'+esc(w.running?'Straßenwetter wird abgefragt …':optionalStatusLabels[w.availability]||w.availability)+'</strong><small>'+esc(w.location_valid?'HA-Bezugsstandort':'HA-Bezugsstandort fehlt')+'</small></div><h3 class="view-family">Straßenmessungen · GMA/BUFR</h3>'+w.rows.filter(r=>r.kind==='station').map(card).join('')+'<h3 class="view-family">Fahrbahnprognose · SWSMOS</h3>'+w.rows.filter(r=>r.kind==='model').map(card).join('')+'<small>Messungen und Modellprognosen bleiben getrennt. Bezug auf die jeweils ausgewählte Mess-/Modellstation, keine Aussage über den Zustand deiner konkreten Straße. Fehlende Daten werden nicht als trockene Fahrbahn interpretiert.</small>';
+ const section=(kind,title)=>{
+  const rows=w.rows.filter(r=>r.kind===kind);
+  const fields=r=>[
+   roadLabels[r.status]||r.status,
+   r.station?'Station '+r.station+(Number.isFinite(r.distance_km)?' · '+moonNumber(r.distance_km,1)+' km':''):null,
+   r.data_time?(kind==='model'?'Modelllauf: ':'Messzeit: ')+warningDate(r.data_time):null,
+   r.valid_at?'Gültig: '+warningDate(r.valid_at):null,
+  ];
+  const meta=rows.map(fields);
+  const shared=meta[0]?.map((value,i)=>value&&meta.every(values=>values[i]===value)?value:null)||[];
+  const details=values=>values.filter(Boolean).map(esc).join(' · ');
+  return `<section class="mv-card road-group"><h3>${title}</h3>${shared.some(Boolean)?`<p class="road-meta">${details(shared)}</p>`:''}<dl>${rows.map((r,i)=>`<div><dt>${esc(r.label)}</dt><dd><b>${esc(r.display_value||'—')}</b>${details([...meta[i].filter((v,j)=>v!==shared[j]),r.error])?`<small>${details([...meta[i].filter((v,j)=>v!==shared[j]),r.error])}</small>`:''}</dd></div>`).join('')}</dl></section>`;
+ };
+ return '<div class="mv-status"><strong>'+esc(w.running?'Straßenwetter wird abgefragt …':optionalStatusLabels[w.availability]||w.availability)+'</strong><small>'+esc(w.location_valid?'HA-Bezugsstandort':'HA-Bezugsstandort fehlt')+'</small></div><div class="road-groups">'+section('station','Straßenmessungen · GMA/BUFR')+section('model','Fahrbahnprognose · SWSMOS')+'</div><small>Die Werte gelten für die angegebene Mess- oder Modellstation. Quelle: Deutscher Wetterdienst · über WeatherRouter.</small>';
 }
 function roadWeatherUpdate(c,m){
  if(!m?.open||m.dataset.aieDialog!=='road-weather')return;
