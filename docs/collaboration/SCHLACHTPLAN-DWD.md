@@ -1,5 +1,7 @@
 # Schlachtplan DWD · Weather Station Premium (ab 3.8.18)
 
+Aktive V3.8-Überarbeitung: [Masterauftrag Premium Polish](MASTER-PREMIUM-POLISH-MOBILE-MAPS.md). Die projektübergreifende Kartenidentität ist als [FUTURE-MAP-001](FUTURE-MAP-001-PREMIUM-MAP-BRANDING.md) in der zentralen Planung hinterlegt. Status **FUTURE / PLANNED**, nach den laufenden Korrekturen.
+
 Christian Köhler · Weather Station Premium. Angelegt 2026-12-19 von Claude.
 Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, ChatGPT, Codex) nach einem Abbruch exakt am letzten Stand weitermacht.
 

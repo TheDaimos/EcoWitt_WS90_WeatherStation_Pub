@@ -1,5 +1,9 @@
 # V1.3.0 DEV backlog
 
+## Aktuelle Kartenplanung
+
+- [FUTURE-MAP-001 · Projektübergreifendes Premium Map Branding](collaboration/FUTURE-MAP-001-PREMIUM-MAP-BRANDING.md) ist **FUTURE / PLANNED**. Die geplante Kartenbibliothek für GewitterRadar und Weather Station Premium baut auf Platin, Bronze, Graphit und Mitternachtsblau auf. Der [laufende V3.8-Premium-Polish](collaboration/MASTER-PREMIUM-POLISH-MOBILE-MAPS.md) hat Vorrang.
+
 All items are open unless verified in the actual repository. This is a work plan, not an implementation report.
 
 - [ ] Import and verify exact V1.2.0 rollback baseline and source, without exposing personal configuration or unlicensed assets.
