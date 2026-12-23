@@ -21,7 +21,7 @@ export function gustClass(kmh){const v=num(kmh);if(v===null)return null;const c=
 /* DWD-Warnereignis (Text) → Gefahr. Reihenfolge wichtig: spezifisch vor allgemein. */
 export function warningHazard(w){
  const t=String((w?.event||'')+' '+(w?.headline||'')).toUpperCase();
- if(/GLATTEIS|BLITZEIS|GEFRIERENDE?R? (REGEN|SPRÜH|NIESEL)/.test(t))return 'black_ice';
+ if(/GLATTEIS|BLITZEIS|GEFRIERENDE[MNRS]? (REGEN|SPRÜH|NIESEL)/.test(t))return 'black_ice';
  if(/ORKANBÖEN|ORKAN\b/.test(t)&&!/ORKANARTIG/.test(t))return 'orkan';
  if(/ORKANARTIG/.test(t))return 'orkanartig';
  if(/SCHWERE STURMBÖEN|EXTREME STURM/.test(t))return 'schwere_sturmboeen';

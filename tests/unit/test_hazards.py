@@ -36,3 +36,23 @@ def test_forecast_feeds_priority_and_points_parse():
     assert [(h["id"], h["source"]) for h in r] == [("sturmboeen", "forecast")]
     pts = hz.series_points({"records": [{"valid_at": "2026-12-23T18:00:00Z", "value": 20.0}, {"valid_at": "bad"}]}, 0)
     assert len(pts) == 1 and pts[0]["v"] == 20.0
+
+
+WCASES = json.loads((ROOT / "tests/fixtures/warning-hazard-cases.json").read_text())
+
+
+@pytest.mark.parametrize("case", WCASES, ids=[str(c["in"]) for c in WCASES])
+def test_warning_mapping_same_as_frontend(case):
+    assert hz.warning_hazard(case["in"]) == case["id"]
+
+
+def test_official_warnings_into_sensor():
+    res = {"status": "ready", "resource": {"type": "hazard_feed", "payload": {"events": [
+        {"event": "GLATTEIS", "headline": "Amtliche WARNUNG vor GLATTEIS", "status": "Actual", "message_type": "Alert", "expires": "2999-01-01T00:00:00Z", "provenance": {"provider_id": "dwd"}},
+        {"event": "FROST", "headline": "x", "status": "Actual", "message_type": "Alert", "expires": "2000-01-01T00:00:00Z"},
+        {"event": "STURMBÖEN", "headline": "Test", "status": "Test", "message_type": "Alert"}]}}}
+    w = hz.official_warnings(res, 1766500000000)
+    assert [x["period"] for x in w] == ["active", "expired"]
+    r = hz.assess_hazards(None, None, [], None, None, w)
+    assert [(h["id"], h["source"]) for h in r] == [("black_ice", "warning")]
+    assert hz.official_warnings({"status": "unavailable"}, 0) == []

@@ -36,7 +36,7 @@ def gust_class(kmh: Any) -> str | None:
     return next((c for m, c in GUST_CLASSES if v >= m), None)
 
 
-def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None, forecast=None) -> list[dict]:
+def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None, forecast=None, warnings=None) -> list[dict]:
     by: dict[str, dict] = {}
 
     def add(hid, source, detail):
@@ -48,6 +48,9 @@ def assess_hazards(road_level: str | None = None, road_kind: str | None = None, 
 
     if road_level and road_level != "none" and road_kind in ROAD_KIND:
         add(road_kind, road_level, "DWD-Straßenwetter")
+    for w in warnings or []:
+        if w.get("period") != "expired":
+            add(warning_hazard(w), "warning", w.get("headline") or w.get("event") or "")
     for f in forecast or []:
         add(f.get("id"), "forecast", f.get("detail", ""))
     fl = list(flags or [])
@@ -162,3 +165,60 @@ def series_points(result, now_ms: float) -> list[dict]:
         if t >= now_ms - 3600000:
             out.append({"t": t, "v": v if isinstance(v, (int, float)) and not isinstance(v, bool) else None})
     return sorted(out, key=lambda p: p["t"])
+
+
+# --- Amtliche DWD-Warnungen (gleiche Zuordnung wie warningHazard() im Frontend) ------------------
+import re as _re
+
+def warning_hazard(w: dict) -> str | None:
+    t = (str(w.get("event") or "") + " " + str(w.get("headline") or "")).upper()
+    if _re.search(r"GLATTEIS|BLITZEIS|GEFRIERENDE[MNRS]? (REGEN|SPRÜH|NIESEL)", t):
+        return "black_ice"
+    if _re.search(r"ORKANBÖEN|ORKAN\b", t) and "ORKANARTIG" not in t:
+        return "orkan"
+    if "ORKANARTIG" in t:
+        return "orkanartig"
+    if _re.search(r"SCHWERE STURMBÖEN|EXTREME STURM", t):
+        return "schwere_sturmboeen"
+    if _re.search(r"STURMBÖEN|STURM\b", t):
+        return "sturmboeen"
+    if _re.search(r"GLÄTTE|EISGLÄTTE|GLAETTE", t):
+        return "ice"
+    if _re.search(r"SCHNEE|SCHNEEVERWEHUNG", t):
+        return "snow"
+    if "FROST" in t:
+        return "frost"
+    if "GEWITTER" in t:
+        return "thunder"
+    if _re.search(r"STARKREGEN|DAUERREGEN|UNWETTER.*REGEN", t):
+        return "heavy_rain"
+    if "WINDBÖEN" in t:
+        return "windboeen"
+    if "NEBEL" in t:
+        return "fog"
+    return None
+
+
+WARNING_CAPABILITY = "weather.warning.official"
+
+
+def official_warnings(res: dict | None, now_ms: float) -> list[dict]:
+    """Punktgenaue DWD-Warnungen aus der WR-Antwort (resolve, hazard_feed). Konservativ: nur echte, aktuelle Meldungen."""
+    from datetime import datetime
+    if not isinstance(res, dict) or res.get("status") != "ready" or (res.get("resource") or {}).get("type") != "hazard_feed":
+        return []
+    out = []
+    for ev in ((res.get("resource") or {}).get("payload") or {}).get("events") or []:
+        if not isinstance(ev, dict) or (ev.get("provenance") or {}).get("provider_id") not in (None, "dwd"):
+            continue
+        if str(ev.get("status", "")).lower() != "actual" or str(ev.get("message_type", "")).lower() not in ("alert", "update"):
+            continue
+        until = ev.get("expires") or ev.get("ends")
+        period = "active"
+        try:
+            if until and datetime.fromisoformat(str(until).replace("Z", "+00:00")).timestamp() * 1000 <= now_ms:
+                period = "expired"
+        except ValueError:
+            pass
+        out.append({"event": str(ev.get("event") or "")[:250], "headline": str(ev.get("headline") or "")[:500], "period": period})
+    return out

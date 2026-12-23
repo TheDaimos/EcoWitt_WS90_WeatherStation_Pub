@@ -123,7 +123,7 @@ class RuntimeData:
         if eid in RAIN_ENTITIES:return self.rain.state(eid) if self.rain else (None,{})
         if eid in HAZARD_ENTITIES:
             ra=self.road.state(ENTITY_POSSIBLE)[1] if self.road else {}
-            return hazard_state(assess_hazards(ra.get('stufe'),ra.get('art'),aie_flags(self.hass),aie_messwerte(self.hass).get('gust_now'),getattr(self.road,'forecast_hazards',None) if self.road else None))
+            return hazard_state(assess_hazards(ra.get('stufe'),ra.get('art'),aie_flags(self.hass),aie_messwerte(self.hass).get('gust_now'),getattr(self.road,'forecast_hazards',None) if self.road else None,getattr(self.road,'warnings',None) if self.road else None))
         value,attrs=self.engine.output.get(eid,(None,{}))
         if eid=='sensor.wetterstation_wetterzustand':attrs={**attrs,'backend_version':VERSION}
         if eid=='sensor.wetterstation_konfiguration_quellen':value=self.entry.options.get('revision',0)

@@ -29,3 +29,5 @@ test('forecast hazards enter the priority list as forecast',()=>{
  assert.deepEqual(r.map(h=>[h.id,h.source]),[['sturmboeen','forecast']]);
  assert.deepEqual(assessHazards({gust:70,forecast:[{id:'sturmboeen',t:0,detail:''}]}).map(h=>h.source),['measured']);
 });
+const wcases=JSON.parse(readFileSync(new URL('../../tests/fixtures/warning-hazard-cases.json',import.meta.url)));
+for(const c of wcases)test('warning mapping: '+JSON.stringify(c.in),()=>assert.equal(warningHazard(c.in),c.id));

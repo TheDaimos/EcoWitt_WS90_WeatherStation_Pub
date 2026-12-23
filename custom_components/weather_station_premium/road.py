@@ -267,6 +267,7 @@ class RoadMonitor:
         self._on_update = on_update
         self._busy = False
         self.forecast_hazards: list[dict] = []
+        self.warnings: list[dict] = []
         self.states: dict[str, tuple[Any, dict]] = entity_states(None, None, None, {"grund": "noch_nicht_geprueft"})
 
     def state(self, eid: str) -> tuple[Any, dict]:
@@ -316,6 +317,7 @@ class RoadMonitor:
         from .hazards import FORECAST_CAPS, forecast_hazards, series_points
         if not hasattr(mod, "async_consumer_station_series"):
             self.forecast_hazards = []
+            self.warnings = []
             return
         now_ms = now.timestamp() * 1000
         series: dict[str, list] = {}
@@ -333,3 +335,13 @@ class RoadMonitor:
         except Exception:
             tz = None
         self.forecast_hazards = forecast_hazards(series.get("gusts", []), series.get("codes", []), series.get("temps", []), series.get("precip", []), now_ms=now_ms, tz=tz)
+        from .hazards import WARNING_CAPABILITY, official_warnings
+        self.warnings = []
+        if hasattr(mod, "async_consumer_resolve"):
+            req = {"contract_version": 1, "capability": WARNING_CAPABILITY, "context": {"type": "point", "latitude": lat, "longitude": lon},
+                   "time": {"mode": "latest"}, "requirements": {"resource_types": ["hazard_feed"], "source_classes": ["warning"]},
+                   "consumer_id": "weather_station_premium"}
+            try:
+                self.warnings = official_warnings(await mod.async_consumer_resolve(self.hass, req), now_ms)
+            except Exception:
+                self.warnings = []

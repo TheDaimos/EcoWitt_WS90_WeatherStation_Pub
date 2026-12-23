@@ -1,0 +1,87 @@
+[
+ {
+  "in": {
+   "event": "GLATTEIS"
+  },
+  "id": "black_ice"
+ },
+ {
+  "in": {
+   "event": "ORKANARTIGE BÖEN"
+  },
+  "id": "orkanartig"
+ },
+ {
+  "in": {
+   "event": "ORKANBÖEN"
+  },
+  "id": "orkan"
+ },
+ {
+  "in": {
+   "event": "SCHWERE STURMBÖEN"
+  },
+  "id": "schwere_sturmboeen"
+ },
+ {
+  "in": {
+   "event": "STURMBÖEN"
+  },
+  "id": "sturmboeen"
+ },
+ {
+  "in": {
+   "event": "GLÄTTE"
+  },
+  "id": "ice"
+ },
+ {
+  "in": {
+   "event": "LEICHTER SCHNEEFALL"
+  },
+  "id": "snow"
+ },
+ {
+  "in": {
+   "event": "FROST"
+  },
+  "id": "frost"
+ },
+ {
+  "in": {
+   "event": "STARKES GEWITTER"
+  },
+  "id": "thunder"
+ },
+ {
+  "in": {
+   "event": "DAUERREGEN"
+  },
+  "id": "heavy_rain"
+ },
+ {
+  "in": {
+   "event": "WINDBÖEN"
+  },
+  "id": "windboeen"
+ },
+ {
+  "in": {
+   "event": "NEBEL"
+  },
+  "id": "fog"
+ },
+ {
+  "in": {
+   "event": "",
+   "headline": "Amtliche WARNUNG vor GEFRIERENDEM REGEN"
+  },
+  "id": "black_ice"
+ },
+ {
+  "in": {
+   "event": "HITZE"
+  },
+  "id": null
+ }
+]
