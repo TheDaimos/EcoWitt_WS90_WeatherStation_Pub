@@ -18,7 +18,7 @@ test('road inputs from snapshot rows and local station',()=>{
  const i=roadInputs({_state:k=>st[k]},snap,now);
  assert.deepEqual(i.obs,{condition:2,temperature:0.3,age_min:10,station:'10147',distance_km:7.6});
  assert.equal(i.forecast.condition,6);assert.equal(i.forecast.hours_ahead,2);assert.equal(i.forecast.temperature,null);
- assert.deepEqual(i.local,{temperature:1.2,dew_point:0.8,rain_rate:0,wet:false,flags:[],note:null});
+ assert.deepEqual(i.local,{temperature:1.2,dew_point:0.8,rain_rate:0,wet:false,flags:[],note:null});assert.equal(i.max_station_km,30);
 });
 test('road messages only on level/kind change; first "none" is silent',()=>{
  const c={};const a=(level,kind,label)=>({level,kind,label,evidence:['x'],station:'10147',distance_km:7.6});

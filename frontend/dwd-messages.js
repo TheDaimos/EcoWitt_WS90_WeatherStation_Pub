@@ -104,7 +104,9 @@ export function roadInputs(c,snapshot,now=Date.now()){
  const on=k=>{const st=typeof c?._state==='function'?c._state(k):null;return st?st.state==='on':null;};
  const wet=on('rain_detected')===true||on('surface_moisture')===true;
  const ev=localEvidence(aieLocal(c,{sensorWet:wet,rainRate:num('rain_rate')}));
- return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet:ev.wet,flags:ev.flags,note:ev.note},evidence:ev};
+ const cfg=(c?._rawHass||c?._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.config?.pro?.road_station_max_km;
+ const max_station_km=Number.isInteger(cfg)&&cfg>=5&&cfg<=100?cfg:30;
+ return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet:ev.wet,flags:ev.flags,note:ev.note},evidence:ev,max_station_km};
 }
 /* AIE-Zustände und Messwerte der eigenen Station (gleiche Quellen wie road.py). */
 export function aieLocal(c,{sensorWet=false,rainRate=null}={}){

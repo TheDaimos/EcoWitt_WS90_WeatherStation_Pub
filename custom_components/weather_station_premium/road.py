@@ -49,16 +49,19 @@ def _fmt_h(h: float) -> str:
     return "unter 1 h" if h < 1 else f"{int(h)}–{int(h) + 1} h"
 
 
-def assess_road(obs: dict | None = None, forecast: dict | None = None, local: dict | None = None) -> dict:
+def assess_road(obs: dict | None = None, forecast: dict | None = None, local: dict | None = None, max_station_km: float | None = None) -> dict:
     """Gleiche Regeln wie assessRoad() im Frontend."""
     evidence: list[str] = []
-    o = obs if obs and _n(obs.get("age_min")) is not None and obs["age_min"] <= OBS_MAX_AGE_MIN else None
+    far = bool(obs) and _n(max_station_km) is not None and _n(obs.get("distance_km")) is not None and obs["distance_km"] > max_station_km
+    if far:
+        evidence.append(f"Messstelle {_fmt(obs['distance_km'])} km entfernt – außerhalb der eingestellten Reichweite ({_fmt(max_station_km)} km)")
+    o = obs if not far and obs and _n(obs.get("age_min")) is not None and obs["age_min"] <= OBS_MAX_AGE_MIN else None
     oc = OBS_CODES.get(o.get("condition")) if o else None
     ot = _n(o.get("temperature")) if o else None
     local = local or {}
     lt, ld, lr = _n(local.get("temperature")), _n(local.get("dew_point")), _n(local.get("rain_rate"))
     lw = local.get("wet") is True or (lr is not None and lr > 0)
-    if obs and not o:
+    if obs and not o and not far:
         evidence.append("Straßenmessung zu alt")
     if oc in ("ice", "glaze"):
         return _result("measured", "ice", o, oc, ot, None, evidence + [f"Messstelle meldet {CONDITION_LABELS[oc]}"])
@@ -301,5 +304,6 @@ class RoadMonitor:
         obs, forecast, local = build_inputs(rows, local_inputs(self.hass, self._config()), now)
         if obs and obs["age_min"] > OBS_MAX_AGE_MIN:
             pass  # assess_road ignoriert veraltete Messungen selbst
-        result = assess_road(obs, forecast, local)
+        pro = (self._config() or {}).get("pro") or {}
+        result = assess_road(obs, forecast, local, pro.get("road_station_max_km", 30))
         return entity_states(result, obs, forecast, {**meta, "grund": "bereit"})

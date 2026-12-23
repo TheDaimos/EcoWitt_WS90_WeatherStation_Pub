@@ -464,7 +464,12 @@ icons:
 #     local  = nur lokale Blitzerkennung; ohne zugeordnete Rolle keine Gewittermeldungen.
 #     router = nur WeatherRouter, lokale Rollen werden für Meldungen ignoriert.
 #   Ein lokaler Wert gilt als aktuell, wenn die Entfernung in den letzten 20 Minuten aktualisiert wurde.
-# Ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / auto.
+#   road_station_max_km: Reichweite der DWD-Straßenmessstellen in km, ganze Zahl 5–100, Default 30.
+#     Messstellen weiter entfernt werden für Fahrbahnzustand/-temperatur und Glätte nicht verwendet
+#     (Hinweis „außerhalb der eingestellten Reichweite“); dann zählen nur Prognose (SWSMOS) und eigene Station.
+#   Umgebung: Der Beobachtungsraum bestimmt zusätzlich, wie weit die Zugrichtung des Niederschlags
+#     stromaufwärts vorausschaut (mindestens 20 km).
+# Ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / auto / 30 km Straßenmessstellen.
 
 # V3.8.49 · Glätte- und Straßensensoren (keine YAML-Option, automatisch von der Integration angelegt)
 # Voraussetzung: WeatherRouter ab 1.0.6.0 (Python-Brücke). Ohne WeatherRouter sind die vier Sensoren
@@ -484,5 +489,16 @@ icons:
 #   sensor.wetterstation_regen_ankunft – Minuten bis Regenbeginn; Attribute: zugrichtung, geschwindigkeit_kmh, entfernung_km, spitze_mm_h, zuverlaessigkeit
 # Attribute: bewertung, art (ice/snow/frost/freezing_wet/black_ice), hinweise, messstelle, entfernung_km,
 # messalter_min, geprueft, grund (bereit, weatherrouter_nicht_installiert, weatherrouter_ohne_bruecke, standort_fehlt).
+# Ortsbefund (eigene Station, ohne YAML-Option): Nieselregen, Niederschlag, Nässesensor oder gesättigte Luft
+#   (Luftfeuchte ≥ 97 % bei Taupunktabstand ≤ 1 K) gelten nie als „trocken“. Meldet die Straßenmessstelle
+#   „Trocken“, steht in der Bewertung zusätzlich z. B. „am Standort Nieselregen“ (Attribut local_note).
+#   AIE-Zustände der eigenen Station (gefrierender Regen, Glätte, Schnee/Schneeregen, Reif) ergeben
+#   „möglich“, wenn keine stärkere DWD-Messung oder -Prognose vorliegt.
+#   sensor.wetterstation_gefahr – höchste aktuelle Gefahr nach Rangfolge: Blitzeis/Glatteis, Orkanböen, Eisglätte,
+#       orkanartige Böen, Schnee, schwere Sturmböen, überfrierende Nässe, Frost, Sturmböen, Gewitter, Starkregen,
+#       Windböen, Nebel; „keine“ ohne Gefahr. Böenstufen nach DWD (km/h): Windböen ≥ 50, Sturmböen ≥ 65,
+#       schwere Sturmböen ≥ 90, orkanartige Böen ≥ 105, Orkanböen ≥ 120 (aktuelle Böe der eigenen Station).
+#       Attribute: gefahren (Liste mit art, titel, quelle, hinweis), anzahl, stufe, art. Amtliche Warnungen
+#       erscheinen zusätzlich in der Karte (Leiste über den Wetter-Meldungen).
 # Gemessenes stammt nur von der DWD-Messstelle; „möglich“ ist eine Einschätzung, keine Bestätigung.
 # Gleiche Regeln wie die Straßenmeldungen in der Karte (tests/fixtures/dwd-road-cases.json).

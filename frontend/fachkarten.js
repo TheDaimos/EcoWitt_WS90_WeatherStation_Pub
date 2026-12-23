@@ -145,10 +145,12 @@ export function fkCacheAge(c,now=Date.now()){let min=null;for(const e of store(c
 function clip(res,hours,now){if(!res||!Array.isArray(res.records))return res;const end=now+hours*3600000;return {...res,records:res.records.filter(r=>{const t=Date.parse(r?.valid_at);return !Number.isFinite(t)||t<=end;})};}
 async function series(c,cap,hours,now=Date.now()){try{return {ok:true,res:clip(await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS})),hours,now)};}catch(e){return {ok:false,code:e?.code||'unavailable'};}}
 const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
-const motion=c=>cached(c,'motion',()=>precipitationMotion(c,{radius:150}));
+/* Zugrichtung schaut so weit voraus wie der eingestellte Beobachtungsraum (mindestens 20 km). */
+const motionRadius=c=>Math.max(20,proSettings(c._rawHass||c._hass).radius||30);
+const motion=c=>cached(c,'motion:'+motionRadius(c),()=>precipitationMotion(c,{radius:motionRadius(c)}));
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
-export function cachedMotion(c){const e=store(c).get('motion');return e&&'v' in e?e.v:null;}
-export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion');return e&&'v' in e?motionSummary(e.v,now):null;}
+export function cachedMotion(c){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?e.v:null;}
+export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?motionSummary(e.v,now):null;}
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;

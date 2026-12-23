@@ -48,8 +48,9 @@ def rain_states(res: dict | None, meta: dict) -> dict[str, tuple[Any, dict]]:
 class RainMonitor:
     """Abruf alle 5 min, nie parallel; Ergebnis über runtime.state()."""
 
-    def __init__(self, hass: Any, on_update) -> None:
+    def __init__(self, hass: Any, on_update, configuration_getter=None) -> None:
         self.hass = hass
+        self._config = configuration_getter
         self._on_update = on_update
         self._busy = False
         self.states = rain_states(None, {"grund": "noch_nicht_geprueft"})
@@ -77,7 +78,9 @@ class RainMonitor:
         lat, lon = _n(self.hass.config.latitude), _n(self.hass.config.longitude)
         if lat is None or lon is None:
             return rain_states(None, {**meta, "grund": "standort_fehlt"})
-        req = {"contract_version": 1, "context": {"type": "point", "latitude": lat, "longitude": lon}, "radius_km": 150,
+        pro = ((self._config() if self._config else None) or {}).get("pro") or {}
+        radius = max(20, min(150, int(pro.get("observation_radius_km", 30))))
+        req = {"contract_version": 1, "context": {"type": "point", "latitude": lat, "longitude": lon}, "radius_km": radius,
                "consumer_id": "weather_station_premium"}
         try:
             res = await mod.async_consumer_precipitation_motion(self.hass, req)

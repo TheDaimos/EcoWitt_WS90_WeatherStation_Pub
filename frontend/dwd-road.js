@@ -34,12 +34,14 @@ export function localEvidence({flags=[],messwerte=null,sensorWet=false,rainRate=
  return {wet,rain,drizzle,saturated,fog,wetSensor,humidity:rh,note,flags:[...fl]};
 }
 
-export function assessRoad({obs=null,forecast=null,local=null}={}){
+export function assessRoad({obs=null,forecast=null,local=null,max_station_km=null}={}){
  const evidence=[];
- const o=obs&&n(obs.age_min)!==null&&obs.age_min<=OBS_MAX_AGE_MIN?obs:null;
+ const far=obs&&n(max_station_km)!==null&&n(obs.distance_km)!==null&&obs.distance_km>max_station_km;
+ if(far)evidence.push('Messstelle '+fmt(obs.distance_km)+' km entfernt – außerhalb der eingestellten Reichweite ('+fmt(max_station_km)+' km)');
+ const o=!far&&obs&&n(obs.age_min)!==null&&obs.age_min<=OBS_MAX_AGE_MIN?obs:null;
  const oc=o?OBS_CODES[o.condition]??null:null,ot=o?n(o.temperature):null;
  const lt=n(local?.temperature),ld=n(local?.dew_point),lr=n(local?.rain_rate),lw=local?.wet===true||(lr!==null&&lr>0);
- if(obs&&!o)evidence.push('Straßenmessung zu alt');
+ if(obs&&!o&&!far)evidence.push('Straßenmessung zu alt');
  // 1. Gemessen (nur DWD-Straßenmessstelle)
  if(oc==='ice'||oc==='glaze')return result('measured','ice',{o,oc,ot,evidence:[...evidence,'Messstelle meldet '+CONDITION_LABELS[oc]]});
  if(oc==='snow')return result('measured','snow',{o,oc,ot,evidence:[...evidence,'Messstelle meldet Schnee']});

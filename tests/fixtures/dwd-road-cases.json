@@ -260,5 +260,45 @@
   },
   "level": "possible",
   "kind": "black_ice"
+ },
+ {
+  "name": "far road station ignored",
+  "in": {
+   "obs": {
+    "condition": 5,
+    "temperature": -2,
+    "age_min": 5,
+    "station": "F",
+    "distance_km": 42
+   },
+   "local": {
+    "temperature": 4,
+    "dew_point": 1,
+    "rain_rate": 0
+   },
+   "max_station_km": 30
+  },
+  "level": "none",
+  "kind": null
+ },
+ {
+  "name": "near road station within range",
+  "in": {
+   "obs": {
+    "condition": 5,
+    "temperature": -2,
+    "age_min": 5,
+    "station": "N",
+    "distance_km": 12
+   },
+   "local": {
+    "temperature": 4,
+    "dew_point": 1,
+    "rain_rate": 0
+   },
+   "max_station_km": 30
+  },
+  "level": "measured",
+  "kind": "ice"
  }
 ]

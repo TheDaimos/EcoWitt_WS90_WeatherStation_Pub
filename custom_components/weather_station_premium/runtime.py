@@ -57,7 +57,7 @@ class RuntimeData:
         self.unsubs.append(async_track_time_interval(self.hass,self._road_tick,timedelta(seconds=INTERVAL_S)))
         self.unsubs.append(async_call_later(self.hass,60,self._road_tick))
         # Regenannäherung über WeatherRouter precipitation_motion (optional), alle 5 min, erster Lauf nach 90 s.
-        self.rain=RainMonitor(self.hass,self._road_changed)
+        self.rain=RainMonitor(self.hass,self._road_changed,lambda:self.entry.options['configuration'])
         self.unsubs.append(async_track_time_interval(self.hass,self._rain_tick,timedelta(seconds=RAIN_INTERVAL_S)))
         self.unsubs.append(async_call_later(self.hass,90,self._rain_tick))
 

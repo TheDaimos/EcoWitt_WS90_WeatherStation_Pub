@@ -109,16 +109,17 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
             else:self._draft=candidate;return await self.async_step_summary()
         return self.async_show_form(step_id='parameters',data_schema=vol.Schema({vol.Optional(k,default=cfg.get(k,{})):selector.ObjectSelector() for k in ['parameters','helpers','effects','lightning']}),errors=errors)
     async def async_step_pro(self,user_input=None):
-        """PRO-Einstellungen (nur mit WeatherRouter wirksam): Beobachtungsraum und Blitzquelle."""
+        """PRO-Einstellungen (nur mit WeatherRouter wirksam): Umgebung (Beobachtungsraum, Reichweite der Straßenmessstellen) und Blitzquelle."""
         from .model import PRO_DEFAULT,LIGHTNING_SOURCES
         cfg=self.draft();errors={};cur={**PRO_DEFAULT,**(cfg.get('pro') or {})}
         if user_input is not None:
-            candidate={**cfg,'pro':{'observation_radius_km':int(round(float(user_input['observation_radius_km']))),'lightning_source':user_input['lightning_source']}}
+            candidate={**cfg,'pro':{'observation_radius_km':int(round(float(user_input['observation_radius_km']))),'lightning_source':user_input['lightning_source'],'road_station_max_km':int(round(float(user_input['road_station_max_km'])))}}
             try:validate(candidate)
             except ValueError:errors['base']='invalid_configuration'
             else:self._draft=candidate;return await self.async_step_summary()
         return self.async_show_form(step_id='pro',data_schema=vol.Schema({
             vol.Required('observation_radius_km',default=cur['observation_radius_km']):selector.NumberSelector(selector.NumberSelectorConfig(min=10,max=150,step=5,unit_of_measurement='km',mode=selector.NumberSelectorMode.SLIDER)),
+            vol.Required('road_station_max_km',default=cur['road_station_max_km']):selector.NumberSelector(selector.NumberSelectorConfig(min=5,max=100,step=5,unit_of_measurement='km',mode=selector.NumberSelectorMode.SLIDER)),
             vol.Required('lightning_source',default=cur['lightning_source']):selector.SelectSelector(selector.SelectSelectorConfig(options=list(LIGHTNING_SOURCES),translation_key='lightning_source',mode=selector.SelectSelectorMode.DROPDOWN))}),errors=errors)
     async def async_step_summary(self,user_input=None):
         errors={}
