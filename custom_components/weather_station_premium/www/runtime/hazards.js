@@ -38,15 +38,41 @@ export function warningHazard(w){
 const ROAD_KIND={black_ice:'black_ice',ice:'ice',snow:'snow',freezing_wet:'freezing_wet',frost:'frost'};
 const AIE_FLAG={freezing_rain_possible:'black_ice',ice:'ice',sunrise_ice_possible:'frost',hoarfrost_possible:'frost',snow_possible:'snow',sleet_possible:'snow',thunderstorm:'thunder',heavy_rain:'heavy_rain',fog_possible:'fog'};
 
+/* MOSMIX-Prognose (12 h) → vorhergesagte Gefahren. Reihen: [{t:ms, v:Zahl|null}].
+   Böen FX1 in m/s (×3,6 → km/h), Wetter ww (WMO), Temperatur TTT °C, Niederschlag RR1c mm. */
+export const WW_HAZARD=code=>{const c=num(code);if(c===null)return null;
+ if([56,57,66,67].includes(c))return 'black_ice';
+ if((c>=70&&c<=79)||c===85||c===86||c===68||c===69||c===83||c===84)return 'snow';
+ if(c>=95&&c<=99)return 'thunder';
+ if(c===65||c===82||c===81)return 'heavy_rain';
+ if(c>=40&&c<=49)return 'fog';
+ return null;};
+const WET_WW=c=>c!==null&&((c>=50&&c<=69)||(c>=80&&c<=84));
+export function forecastHazards({gusts=[],codes=[],temps=[],precip=[],hours=12,now=Date.now()}={}){
+ const end=now+hours*3600000,inW=p=>p&&Number.isFinite(p.t)&&p.t>=now-1800000&&p.t<=end&&num(p.v)!==null;
+ const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+ const out=new Map(),put=(id,t,detail)=>{if(!out.has(id)||t<out.get(id).t)out.set(id,{id,t,detail});};
+ const g=gusts.filter(inW);
+ if(g.length){const top=g.reduce((a,b)=>num(b.v)>num(a.v)?b:a);const kmh=num(top.v)*3.6,gc=gustClass(kmh);
+  if(gc){const first=g.find(p=>gustClass(num(p.v)*3.6)===gc);put(gc,first.t,HAZARD_TITLE[gc]+' bis '+Math.round(kmh)+' km/h ab '+hm(first.t)+' (DWD MOSMIX)');}}
+ for(const p of codes.filter(inW)){const id=WW_HAZARD(p.v);if(id)put(id,p.t,HAZARD_TITLE[id]+' ab '+hm(p.t)+' (DWD MOSMIX)');}
+ const tAt=t=>{const x=temps.filter(inW).reduce((a,b)=>!a||Math.abs(b.t-t)<Math.abs(a.t-t)?b:a,null);return x?num(x.v):null;};
+ for(const p of codes.filter(inW)){const c=num(p.v),tt=tAt(p.t);if(WET_WW(c)&&tt!==null&&tt<=0.5&&!out.has('black_ice'))put('freezing_wet',p.t,'Niederschlag bei '+String(Math.round(tt*10)/10).replace('.',',')+' °C ab '+hm(p.t)+' (DWD MOSMIX)');}
+ for(const p of precip.filter(inW)){const tt=tAt(p.t);if(num(p.v)>=0.1&&tt!==null&&tt<=0.5&&!out.has('black_ice')&&!out.has('freezing_wet')&&!out.has('snow'))put('freezing_wet',p.t,'Niederschlag bei '+String(Math.round(tt*10)/10).replace('.',',')+' °C ab '+hm(p.t)+' (DWD MOSMIX)');}
+ const cold=temps.filter(inW).find(p=>num(p.v)<=0);if(cold)put('frost',cold.t,'Frost ab '+hm(cold.t)+' (DWD MOSMIX)');
+ return [...out.values()].sort((a,b)=>a.t-b.t);
+}
+
 /* road = assessRoad()-Ergebnis, warnings = dwdWarningSnapshot().items, flags = AIE-Zustände,
    gust = aktuelle Böe der eigenen Station in km/h. Ergebnis: sortierte, deduplizierte Liste. */
-export function assessHazards({road=null,warnings=[],flags=[],gust=null}={}){
+export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast=[]}={}){
  const by=new Map();
  const add=(id,source,detail)=>{if(!id||!(id in HAZARD_RANK))return;const prev=by.get(id);
   if(!prev||SOURCE_RANK[source]>SOURCE_RANK[prev.source])by.set(id,{id,source,detail,rank:HAZARD_RANK[id],title:HAZARD_TITLE[id],icon:HAZARD_ICON[id],source_label:SOURCE_LABEL[source]});};
  for(const w of Array.isArray(warnings)?warnings:[]){if(w?.period==='expired')continue;add(warningHazard(w),'warning',w.headline||w.event||'');}
  if(road&&road.level&&road.level!=='none'&&ROAD_KIND[road.kind])add(ROAD_KIND[road.kind],road.level,(road.evidence||[]).slice(-1)[0]||road.label||'');
  for(const f of Array.isArray(flags)?flags:[])add(AIE_FLAG[f],'possible','Eigene Station');
+ for(const f of Array.isArray(forecast)?forecast:[])add(f.id,'forecast',f.detail);
  const g=num(gust),gc=gustClass(g);
  if(gc)add(gc,'measured','Böe '+Math.round(g)+' km/h an der eigenen Station');
  else if(flags.includes?.('storm')||flags.includes?.('storm_gust'))add('sturmboeen','possible','Eigene Station: Sturm');

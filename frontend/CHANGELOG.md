@@ -1,3 +1,9 @@
+## 3.8.51 – 2026-12-23 · DEV
+- **Vorhergesagte Gefahren (DWD MOSMIX, 12 h):** Böen (FX1) nach DWD-Böenstufen, Wetter (ww: gefrierender Regen → Blitzeis, Schnee/Schneeregen, Gewitter, Starkregen, Nebel), Niederschlag bei ≤ 0,5 °C → überfrierende Nässe, Temperatur ≤ 0 °C → Frost. Erscheinen in der Gefahrenleiste als „Vorhergesagt“ mit Uhrzeit, in der Glätteentwicklung als Zeile „Modell 12 h (MOSMIX)“ und im Sensor `sensor.wetterstation_gefahr` (Abruf mit dem Straßenwetter alle 15 min). Amtliche Warnung und Messung haben Vorrang.
+- Keine WeatherRouter-Änderung nötig (vorhandene `station_series`-Fähigkeiten `weather.point.wind_gusts`, `weather.point.weather_code`, `weather.point.temperature`, `weather.point.precipitation_1h`).
+- Gemeinsame Testfälle `tests/fixtures/forecast-hazard-cases.json` (Frontend und Integration).
+- Rückfall: 3.8.50 (`fdf9ef9`).
+
 ## 3.8.50 – 2026-12-23 · DEV
 - **Ortsbefund statt „trocken“:** Nieselregen, Niederschlag, Nässesensor oder gesättigte Luft (≥ 97 % bei Taupunktabstand ≤ 1 K) der eigenen Station werden nie als trocken gezeigt. Straßenverhältnisse: „Trocken (Messstelle) · am Standort Nieselregen“. Niederschlagsentwicklung: „Aktuell am Standort: Nieselregen“, auch wenn das Radar kein Echo zeigt. Frontend und Integration nutzen dieselben Regeln (gemeinsame Testfälle).
 - **Glätte aus der eigenen Station:** AIE-Zustände gefrierender Regen, Glätte, Schnee/Schneeregen und Reif ergeben „möglich“, wenn keine stärkere DWD-Messung/-Prognose vorliegt.
