@@ -4,6 +4,8 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
+import {localEvidence} from './dwd-road.js?v=3.8.49';
+
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';
 export const RADIUS_DEFAULT=30,RADIUS_MIN=10,RADIUS_MAX=150;
@@ -101,7 +103,15 @@ export function roadInputs(c,snapshot,now=Date.now()){
  const num=k=>{const st=typeof c?._state==='function'?c._state(k):null;const v=Number(st?.state);return st&&Number.isFinite(v)?v:null;};
  const on=k=>{const st=typeof c?._state==='function'?c._state(k):null;return st?st.state==='on':null;};
  const wet=on('rain_detected')===true||on('surface_moisture')===true;
- return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet}};
+ const ev=localEvidence(aieLocal(c,{sensorWet:wet,rainRate:num('rain_rate')}));
+ return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet:ev.wet,flags:ev.flags,note:ev.note},evidence:ev};
+}
+/* AIE-Zustände und Messwerte der eigenen Station (gleiche Quellen wie road.py). */
+export function aieLocal(c,{sensorWet=false,rainRate=null}={}){
+ const hs=(c?._rawHass||c?._hass)?.states||{},ws=hs['sensor.wetterstation_wetterzustand'],act=hs['sensor.wetterstation_aie_bewertung'];
+ const ok=v=>typeof v==='string'&&v&&v!=='unknown'&&v!=='unavailable';
+ const flags=[...(ok(ws?.state)?[ws.state]:[]),...(Array.isArray(ws?.attributes?.nebenzustaende)?ws.attributes.nebenzustaende:[]),...(Array.isArray(act?.attributes?.zustaende)?act.attributes.zustaende:[])].filter(ok);
+ return {flags:[...new Set(flags)],messwerte:ws?.attributes?.messwerte||null,sensorWet,rainRate};
 }
 const ROAD_KIND={measured:'observation',forecast:'forecast',possible:'assessment'};
 export function updateRoad(c,a,{now=Date.now(),locationId='home'}={}){

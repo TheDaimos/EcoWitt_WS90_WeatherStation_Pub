@@ -70,3 +70,15 @@ def test_monitor_collect_via_bridge(monkeypatch):
     assert m.state(road.ENTITY_CONDITION)[0]=='Eis' and m.state(road.ENTITY_TEMPERATURE)[0]==-1.5 and m.state(road.ENTITY_FORECAST)[0] is None
     hass.config.components=set();asyncio.run(m.async_update())
     assert m.state(road.ENTITY_POSSIBLE)[0] is None and m.state(road.ENTITY_POSSIBLE)[1]['grund']=='weatherrouter_nicht_installiert'
+
+
+EV_CASES=json.loads((ROOT/'tests/fixtures/local-evidence-cases.json').read_text())
+
+@pytest.mark.parametrize('case',EV_CASES,ids=[c['name'] for c in EV_CASES])
+def test_local_evidence_same_as_frontend(case):
+    i=case['in'];r=road.local_evidence(i.get('flags'),i.get('messwerte'),i.get('sensor_wet',False),i.get('rain_rate'))
+    for k in ('wet','rain','drizzle','saturated','note'):assert r[k]==case[k],k
+
+@pytest.mark.parametrize('case',[c for c in CASES if c.get('label')],ids=[c['name'] for c in CASES if c.get('label')])
+def test_labels_same_as_frontend(case):
+    assert road.assess_road(**case['in'])['label']==case['label']

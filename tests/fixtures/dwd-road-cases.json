@@ -1,14 +1,264 @@
 [
- {"name":"dry warm","in":{"obs":{"condition":0,"temperature":5,"age_min":10,"station":"A","distance_km":8},"local":{"temperature":6,"dew_point":2,"rain_rate":0}},"level":"none","kind":null,"road_condition":"Trocken"},
- {"name":"measured ice","in":{"obs":{"condition":5,"temperature":-2,"age_min":15}},"level":"measured","kind":"ice"},
- {"name":"measured glaze","in":{"obs":{"condition":6,"temperature":-1,"age_min":5}},"level":"measured","kind":"ice"},
- {"name":"measured snow","in":{"obs":{"condition":4,"temperature":-1,"age_min":5}},"level":"measured","kind":"snow"},
- {"name":"measured rime","in":{"obs":{"condition":3,"temperature":-3,"age_min":5}},"level":"measured","kind":"frost"},
- {"name":"stale ice is not measured","in":{"obs":{"condition":5,"temperature":-2,"age_min":90}},"level":"none","kind":null},
- {"name":"wet road at freezing","in":{"obs":{"condition":2,"temperature":0.2,"age_min":10}},"level":"possible","kind":"freezing_wet"},
- {"name":"local rain at frost","in":{"local":{"temperature":-0.5,"dew_point":-1,"rain_rate":0.4}},"level":"possible","kind":"black_ice"},
- {"name":"forecast freezing wet","in":{"obs":{"condition":2,"temperature":2,"age_min":10},"forecast":{"condition":5,"temperature":-0.5,"hours_ahead":3}},"level":"forecast","kind":"freezing_wet"},
- {"name":"forecast beyond window ignored","in":{"forecast":{"condition":6,"temperature":-2,"hours_ahead":9}},"level":"none","kind":null},
- {"name":"black ice wins over forecast","in":{"local":{"temperature":0,"dew_point":-0.5,"rain_rate":1.2},"forecast":{"condition":3,"hours_ahead":2}},"level":"possible","kind":"black_ice"},
- {"name":"road below zero humid air","in":{"obs":{"condition":0,"temperature":-1,"age_min":10},"local":{"temperature":0.8,"dew_point":0.1,"rain_rate":0}},"level":"possible","kind":"frost"}
+ {
+  "name": "dry warm",
+  "in": {
+   "obs": {
+    "condition": 0,
+    "temperature": 5,
+    "age_min": 10,
+    "station": "A",
+    "distance_km": 8
+   },
+   "local": {
+    "temperature": 6,
+    "dew_point": 2,
+    "rain_rate": 0
+   }
+  },
+  "level": "none",
+  "kind": null,
+  "road_condition": "Trocken"
+ },
+ {
+  "name": "measured ice",
+  "in": {
+   "obs": {
+    "condition": 5,
+    "temperature": -2,
+    "age_min": 15
+   }
+  },
+  "level": "measured",
+  "kind": "ice"
+ },
+ {
+  "name": "measured glaze",
+  "in": {
+   "obs": {
+    "condition": 6,
+    "temperature": -1,
+    "age_min": 5
+   }
+  },
+  "level": "measured",
+  "kind": "ice"
+ },
+ {
+  "name": "measured snow",
+  "in": {
+   "obs": {
+    "condition": 4,
+    "temperature": -1,
+    "age_min": 5
+   }
+  },
+  "level": "measured",
+  "kind": "snow"
+ },
+ {
+  "name": "measured rime",
+  "in": {
+   "obs": {
+    "condition": 3,
+    "temperature": -3,
+    "age_min": 5
+   }
+  },
+  "level": "measured",
+  "kind": "frost"
+ },
+ {
+  "name": "stale ice is not measured",
+  "in": {
+   "obs": {
+    "condition": 5,
+    "temperature": -2,
+    "age_min": 90
+   }
+  },
+  "level": "none",
+  "kind": null
+ },
+ {
+  "name": "wet road at freezing",
+  "in": {
+   "obs": {
+    "condition": 2,
+    "temperature": 0.2,
+    "age_min": 10
+   }
+  },
+  "level": "possible",
+  "kind": "freezing_wet"
+ },
+ {
+  "name": "local rain at frost",
+  "in": {
+   "local": {
+    "temperature": -0.5,
+    "dew_point": -1,
+    "rain_rate": 0.4
+   }
+  },
+  "level": "possible",
+  "kind": "black_ice"
+ },
+ {
+  "name": "forecast freezing wet",
+  "in": {
+   "obs": {
+    "condition": 2,
+    "temperature": 2,
+    "age_min": 10
+   },
+   "forecast": {
+    "condition": 5,
+    "temperature": -0.5,
+    "hours_ahead": 3
+   }
+  },
+  "level": "forecast",
+  "kind": "freezing_wet"
+ },
+ {
+  "name": "forecast beyond window ignored",
+  "in": {
+   "forecast": {
+    "condition": 6,
+    "temperature": -2,
+    "hours_ahead": 9
+   }
+  },
+  "level": "none",
+  "kind": null
+ },
+ {
+  "name": "black ice wins over forecast",
+  "in": {
+   "local": {
+    "temperature": 0,
+    "dew_point": -0.5,
+    "rain_rate": 1.2
+   },
+   "forecast": {
+    "condition": 3,
+    "hours_ahead": 2
+   }
+  },
+  "level": "possible",
+  "kind": "black_ice"
+ },
+ {
+  "name": "road below zero humid air",
+  "in": {
+   "obs": {
+    "condition": 0,
+    "temperature": -1,
+    "age_min": 10
+   },
+   "local": {
+    "temperature": 0.8,
+    "dew_point": 0.1,
+    "rain_rate": 0
+   }
+  },
+  "level": "possible",
+  "kind": "frost"
+ },
+ {
+  "name": "station dry but drizzle at home",
+  "in": {
+   "obs": {
+    "condition": 0,
+    "temperature": 4,
+    "age_min": 10,
+    "station": "A",
+    "distance_km": 6
+   },
+   "local": {
+    "temperature": 5,
+    "dew_point": 4.6,
+    "rain_rate": 0,
+    "wet": true,
+    "note": "am Standort Nieselregen",
+    "flags": [
+     "drizzle_possible"
+    ]
+   }
+  },
+  "level": "none",
+  "kind": null,
+  "road_condition": "Trocken",
+  "label": "Keine Glätte · am Standort Nieselregen"
+ },
+ {
+  "name": "aie freezing rain without road station",
+  "in": {
+   "local": {
+    "temperature": 0.8,
+    "dew_point": 0.5,
+    "rain_rate": 0.4,
+    "wet": true,
+    "flags": [
+     "freezing_rain_possible"
+    ]
+   }
+  },
+  "level": "possible",
+  "kind": "black_ice"
+ },
+ {
+  "name": "aie snow at 1 degree",
+  "in": {
+   "local": {
+    "temperature": 1,
+    "dew_point": 0.2,
+    "rain_rate": 0,
+    "wet": false,
+    "flags": [
+     "snow_possible"
+    ]
+   }
+  },
+  "level": "possible",
+  "kind": "snow"
+ },
+ {
+  "name": "aie hoarfrost",
+  "in": {
+   "local": {
+    "temperature": -1,
+    "dew_point": -1.5,
+    "rain_rate": 0,
+    "wet": false,
+    "flags": [
+     "hoarfrost_possible"
+    ]
+   }
+  },
+  "level": "possible",
+  "kind": "frost"
+ },
+ {
+  "name": "saturation below zero gives black ice",
+  "in": {
+   "obs": {
+    "condition": 0,
+    "temperature": -0.5,
+    "age_min": 5,
+    "station": "B",
+    "distance_km": 3
+   },
+   "local": {
+    "temperature": 0.2,
+    "dew_point": 0,
+    "rain_rate": 0,
+    "wet": true,
+    "note": "am Standort feucht (Luftfeuchte 99 %)",
+    "flags": []
+   }
+  },
+  "level": "possible",
+  "kind": "black_ice"
+ }
 ]

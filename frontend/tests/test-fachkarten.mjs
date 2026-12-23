@@ -62,3 +62,12 @@ test('gaps and trace amounts cannot become a dry forecast',()=>{
  assert.doesNotMatch(chartSVG(points,{from:now,to:now+600000,step:300000}),/stroke-width="3.4"/);
  assert.match(chartSVG(points.map(p=>({...p,v:0})),{from:now,to:now+600000,step:300000}),/stroke-width="3.4"/);
 });
+import {withLocal} from '../fachkarten.js';
+test('local drizzle overrides a dry radar headline; saturation adds a notice',()=>{
+ const args={kpis:[{label:'Erwarteter Regenbeginn',value:'Kein Niederschlag bis 18:00'}],rows:[{label:'Prognostizierte Entwicklung',value:'Trocken'}],notice:''};
+ const r=withLocal({rain:true,drizzle:true,saturated:true,humidity:99},args);
+ assert.equal(r.kpis[0].value,'Nieselregen');assert.match(r.kpis[0].sub,/Radar ohne Echo/);assert.equal(r.rows[0].value,'Niesel/Regen am Standort');
+ const s=withLocal({rain:false,saturated:true,humidity:99},args);
+ assert.equal(s.kpis[0].value,'Kein Niederschlag bis 18:00');assert.match(s.notice,/99 %/);
+ assert.equal(withLocal({rain:false,saturated:false},args),args);
+});

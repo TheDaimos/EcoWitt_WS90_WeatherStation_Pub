@@ -1,0 +1,97 @@
+[
+ {
+  "name": "drizzle flag",
+  "in": {
+   "flags": [
+    "drizzle_possible",
+    "light_rain"
+   ],
+   "messwerte": {
+    "humidity": 95,
+    "dew_delta": 0.8
+   }
+  },
+  "wet": true,
+  "rain": true,
+  "drizzle": true,
+  "saturated": false,
+  "note": "am Standort Nieselregen"
+ },
+ {
+  "name": "99 percent humidity",
+  "in": {
+   "flags": [],
+   "messwerte": {
+    "humidity": 99,
+    "dew_delta": 0.2
+   }
+  },
+  "wet": true,
+  "rain": false,
+  "drizzle": false,
+  "saturated": true,
+  "note": "am Standort feucht (Luftfeuchte 99 %)"
+ },
+ {
+  "name": "humid but spread too large",
+  "in": {
+   "flags": [],
+   "messwerte": {
+    "humidity": 97,
+    "dew_delta": 2.5
+   }
+  },
+  "wet": false,
+  "rain": false,
+  "drizzle": false,
+  "saturated": false,
+  "note": null
+ },
+ {
+  "name": "wet sensor",
+  "in": {
+   "flags": [],
+   "messwerte": {
+    "humidity": 80,
+    "wet": 1
+   }
+  },
+  "wet": true,
+  "rain": false,
+  "drizzle": false,
+  "saturated": false,
+  "note": "am Standort nass (Sensor)"
+ },
+ {
+  "name": "rain rate",
+  "in": {
+   "flags": [],
+   "messwerte": {
+    "humidity": 85
+   },
+   "rain_rate": 0.3
+  },
+  "wet": true,
+  "rain": true,
+  "drizzle": false,
+  "saturated": false,
+  "note": "am Standort Niederschlag"
+ },
+ {
+  "name": "dry",
+  "in": {
+   "flags": [
+    "calm"
+   ],
+   "messwerte": {
+    "humidity": 70,
+    "dew_delta": 6
+   }
+  },
+  "wet": false,
+  "rain": false,
+  "drizzle": false,
+  "saturated": false,
+  "note": null
+ }
+]

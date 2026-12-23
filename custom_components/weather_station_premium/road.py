@@ -76,16 +76,27 @@ def assess_road(obs: dict | None = None, forecast: dict | None = None, local: di
         possible = ("black_ice", "Niederschlag/Nässe bei Frost" + (f" (lokal {_fmt(lt)} °C)" if lt is not None else ""))
     elif ot is not None and ot <= 0 and lt is not None and ld is not None and lt - ld <= 1:
         possible = ("frost", "Fahrbahn unter 0 °C bei feuchter Luft")
+    fl = set(local.get("flags") or [])
+    if not possible:
+        if "freezing_rain_possible" in fl:
+            possible = ("black_ice", "Eigene Station: gefrierender Regen möglich")
+        elif "ice" in fl:
+            possible = ("ice", "Eigene Station: Glätte erkannt")
+        elif ("snow_possible" in fl or "sleet_possible" in fl) and (lt is None or lt <= 1.5):
+            possible = ("snow", "Eigene Station: " + ("Schneefall" if "snow_possible" in fl else "Schneeregen") + " möglich")
+        elif "hoarfrost_possible" in fl or "sunrise_ice_possible" in fl:
+            possible = ("frost", "Eigene Station: Reif/Eisansatz möglich")
+    note = local.get("note") if lw and isinstance(local.get("note"), str) else None
     if fkind and not (possible and possible[0] == "black_ice"):
-        return _result("forecast", fkind, o, oc, ot, forecast, evidence + [f"Prognose: {CONDITION_LABELS[fc]} in {_fmt_h(fh)}"])
+        return _result("forecast", fkind, o, oc, ot, forecast, evidence + [f"Prognose: {CONDITION_LABELS[fc]} in {_fmt_h(fh)}"], note)
     if possible:
-        return _result("possible", possible[0], o, oc, ot, forecast, evidence + [possible[1]])
-    return _result("none", None, o, oc, ot, None, evidence)
+        return _result("possible", possible[0], o, oc, ot, forecast, evidence + [possible[1]], note)
+    return _result("none", None, o, oc, ot, None, evidence + ([f"Messstelle trocken, {note}"] if note and oc == "dry" else []), note)
 
 
-def _result(level, kind, o, oc, ot, forecast, evidence):
+def _result(level, kind, o, oc, ot, forecast, evidence, note=None):
     if level == "none":
-        label = "Keine Glätte gemeldet" if oc else "Keine Glättehinweise"
+        label = f"Keine Glätte · {note}" if note else "Keine Glätte gemeldet" if oc else "Keine Glättehinweise"
     else:
         label = KIND_LABELS[kind] + {"measured": " gemessen", "forecast": " vorhergesagt", "possible": " möglich"}[level]
     return {
@@ -94,7 +105,7 @@ def _result(level, kind, o, oc, ot, forecast, evidence):
         "station": (o or {}).get("station"), "distance_km": _n((o or {}).get("distance_km")),
         "observation_age_min": _n((o or {}).get("age_min")),
         "forecast_hours": _n(forecast.get("hours_ahead")) if level == "forecast" and forecast else None,
-        "evidence": evidence,
+        "local_note": note, "evidence": evidence,
     }
 
 
@@ -167,8 +178,51 @@ def local_inputs(hass: Any, configuration: dict) -> dict:
             return None
         return converted(hass.states.get(src["entity"]), SOURCES[role])
 
-    wet = read("rain_detected") == 1 or read("surface_moisture") == 1
-    return {"temperature": read("temperature"), "dew_point": read("dew_point"), "rain_rate": read("rain_rate"), "wet": wet}
+    ev = local_evidence(aie_flags(hass), aie_messwerte(hass), read("rain_detected") == 1 or read("surface_moisture") == 1, read("rain_rate"))
+    return {"temperature": read("temperature"), "dew_point": read("dew_point"), "rain_rate": read("rain_rate"),
+            "wet": ev["wet"], "flags": ev["flags"], "note": ev["note"]}
+
+
+AIE_STATE = "sensor.wetterstation_wetterzustand"
+AIE_ACTIVE = "sensor.wetterstation_aie_bewertung"
+SATURATION_RH, SATURATION_SPREAD = 97, 1
+RAIN_FLAGS = ("drizzle_possible", "light_rain", "moderate_rain", "heavy_rain", "freezing_rain_possible", "sleet_possible", "snow_possible", "precip_recent")
+
+
+def aie_flags(hass: Any) -> list[str]:
+    """Aktuelle AIE-Zustände (bestätigt + aktiv) der eigenen Station."""
+    out: list[str] = []
+    st = hass.states.get(AIE_STATE)
+    if st is not None:
+        if st.state not in (None, "unknown", "unavailable"):
+            out.append(st.state)
+        out += [x for x in (st.attributes.get("nebenzustaende") or []) if isinstance(x, str)]
+    act = hass.states.get(AIE_ACTIVE)
+    if act is not None:
+        out += [x for x in (act.attributes.get("zustaende") or []) if isinstance(x, str)]
+    return list(dict.fromkeys(out))
+
+
+def aie_messwerte(hass: Any) -> dict:
+    st = hass.states.get(AIE_STATE)
+    m = st.attributes.get("messwerte") if st is not None else None
+    return m if isinstance(m, dict) else {}
+
+
+def local_evidence(flags=None, messwerte=None, sensor_wet=False, rain_rate=None) -> dict:
+    """Gleiche Regeln wie localEvidence() im Frontend: nie „trocken“ bei Niesel/Regen/Nässe/Sättigung."""
+    fl = list(dict.fromkeys(flags or []))
+    f = messwerte if isinstance(messwerte, dict) else {}
+    rh, spread = _n(f.get("humidity")), _n(f.get("dew_delta"))
+    rate = _n(rain_rate) if _n(rain_rate) is not None else _n(f.get("rain_rate"))
+    drizzle = "drizzle_possible" in fl
+    rain = drizzle or any(k in fl for k in RAIN_FLAGS) or f.get("rain_observed") is True or (rate is not None and rate > 0)
+    wet_sensor = sensor_wet is True or f.get("wet") in (1, True)
+    saturated = rh is not None and rh >= SATURATION_RH and (spread is None or spread <= SATURATION_SPREAD)
+    wet = rain or wet_sensor or saturated
+    note = ("am Standort Nieselregen" if drizzle else "am Standort Niederschlag" if rain else "am Standort nass (Sensor)" if wet_sensor
+            else f"am Standort feucht (Luftfeuchte {round(rh)} %)" if saturated else None)
+    return {"wet": wet, "rain": rain, "drizzle": drizzle, "saturated": saturated, "wet_sensor": wet_sensor, "humidity": rh, "note": note, "flags": fl}
 
 
 def entity_states(result: dict | None, obs: dict | None, forecast: dict | None, meta: dict) -> dict[str, tuple[Any, dict]]:

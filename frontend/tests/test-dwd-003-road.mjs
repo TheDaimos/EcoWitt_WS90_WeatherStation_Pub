@@ -18,7 +18,7 @@ test('road inputs from snapshot rows and local station',()=>{
  const i=roadInputs({_state:k=>st[k]},snap,now);
  assert.deepEqual(i.obs,{condition:2,temperature:0.3,age_min:10,station:'10147',distance_km:7.6});
  assert.equal(i.forecast.condition,6);assert.equal(i.forecast.hours_ahead,2);assert.equal(i.forecast.temperature,null);
- assert.deepEqual(i.local,{temperature:1.2,dew_point:0.8,rain_rate:0,wet:false});
+ assert.deepEqual(i.local,{temperature:1.2,dew_point:0.8,rain_rate:0,wet:false,flags:[],note:null});
 });
 test('road messages only on level/kind change; first "none" is silent',()=>{
  const c={};const a=(level,kind,label)=>({level,kind,label,evidence:['x'],station:'10147',distance_km:7.6});
@@ -35,4 +35,14 @@ test('without road observation and forecast "none" is no statement',()=>{
  assert.equal(roadAssessment({_state:()=>undefined},road),null);
  const st={temperature:{state:'-0.5'},dew_point:{state:'-1'},rain_rate:{state:'0.6'}};
  assert.equal(roadAssessment({_state:k=>st[k]},road).kind,'black_ice');
+});
+import {localEvidence} from '../dwd-road.js';
+const evCases=JSON.parse(readFileSync(new URL('../../tests/fixtures/local-evidence-cases.json',import.meta.url)));
+for(const c of evCases)test('local evidence: '+c.name,()=>{const i=c.in;const r=localEvidence({flags:i.flags,messwerte:i.messwerte,sensorWet:i.sensor_wet,rainRate:i.rain_rate});for(const k of ['wet','rain','drizzle','saturated','note'])assert.equal(r[k],c[k],k);});
+for(const c of cases.filter(x=>x.label))test('label '+c.name,()=>assert.equal(assessRoad(c.in).label,c.label));
+test('road inputs: drizzle and 99 % humidity from the AIE are never dry',()=>{
+ const hass={states:{'sensor.wetterstation_wetterzustand':{state:'cloudy',attributes:{nebenzustaende:[],messwerte:{humidity:99,dew_delta:0.3}}},'sensor.wetterstation_aie_bewertung':{state:'aktiv',attributes:{zustaende:['drizzle_possible','light_rain']}}}};
+ const i=roadInputs({_state:()=>null,_hass:hass},{rows:[{id:'weather.observation.road_surface_condition',status:'ready',value:0,data_time:new Date(Date.now()-600000).toISOString(),station:'X',distance_km:5}]});
+ assert.equal(i.local.wet,true);assert.equal(i.local.note,'am Standort Nieselregen');
+ const a=assessRoad(i);assert.equal(a.road_condition,'Trocken');assert.equal(a.label,'Keine Glätte · am Standort Nieselregen');
 });
