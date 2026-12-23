@@ -266,6 +266,7 @@ class RoadMonitor:
         self._config = configuration_getter
         self._on_update = on_update
         self._busy = False
+        self.forecast_hazards: list[dict] = []
         self.states: dict[str, tuple[Any, dict]] = entity_states(None, None, None, {"grund": "noch_nicht_geprueft"})
 
     def state(self, eid: str) -> tuple[Any, dict]:
@@ -306,4 +307,29 @@ class RoadMonitor:
             pass  # assess_road ignoriert veraltete Messungen selbst
         pro = (self._config() or {}).get("pro") or {}
         result = assess_road(obs, forecast, local, pro.get("road_station_max_km", 30))
+        await self._collect_forecast(mod, lat, lon, now)
         return entity_states(result, obs, forecast, {**meta, "grund": "bereit"})
+
+    async def _collect_forecast(self, mod, lat: float, lon: float, now: datetime) -> None:
+        """MOSMIX 12 h (Böen, Wetter, Temperatur, Niederschlag) für sensor.wetterstation_gefahr; fehlend = leer."""
+        from datetime import timedelta
+        from .hazards import FORECAST_CAPS, forecast_hazards, series_points
+        if not hasattr(mod, "async_consumer_station_series"):
+            self.forecast_hazards = []
+            return
+        now_ms = now.timestamp() * 1000
+        series: dict[str, list] = {}
+        for key, cap in FORECAST_CAPS.items():
+            req = {"contract_version": 1, "capability": cap, "context": {"type": "point", "latitude": lat, "longitude": lon},
+                   "start": (now - timedelta(minutes=5)).isoformat().replace("+00:00", "Z"),
+                   "end": (now + timedelta(hours=12)).isoformat().replace("+00:00", "Z"), "limit": 48, "consumer_id": "weather_station_premium"}
+            try:
+                series[key] = series_points(await mod.async_consumer_station_series(self.hass, req), now_ms)
+            except Exception:
+                series[key] = []
+        try:
+            from homeassistant.util import dt as dt_util
+            tz = dt_util.DEFAULT_TIME_ZONE
+        except Exception:
+            tz = None
+        self.forecast_hazards = forecast_hazards(series.get("gusts", []), series.get("codes", []), series.get("temps", []), series.get("precip", []), now_ms=now_ms, tz=tz)

@@ -1,3 +1,4 @@
+import {forecastHazards} from './hazards.js?v=3.8.50';
 /* Premium-Fachkarten (Masterkonzept §10.10; Schlachtplan F2/F3/F5) · Weather Station Premium by Christian Köhler.
    Eigene Kartenfamilie neben der unveränderten Wetterstation: atmosphärischer Kopf, zwei Kennzahlen,
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
@@ -132,7 +133,7 @@ const trendIcon=trend=>trend==='Zunehmend'?'↗':['Abnehmend','Abschwächend'].i
 /* Vorrat: WR-Antworten je Karte 5 min frisch, bis 30 min als Sofortanzeige (danach im Hintergrund erneuert).
    PRO lädt den Vorrat alle 5 min vor (nur sichtbarer Tab), damit Fachkarten ohne Wartezeit öffnen. */
 export const FK_FRESH_MS=300000,FK_MAX_AGE_MS=1800000,FK_HOURS=12;
-export const FK_CAPS=['weather.point.precipitation_1h','weather.point.precipitation_probability','weather.point.road_surface_condition','weather.point.road_surface_temperature'];
+export const FK_CAPS=['weather.point.precipitation_1h','weather.point.precipitation_probability','weather.point.road_surface_condition','weather.point.road_surface_temperature','weather.point.wind_gusts','weather.point.weather_code','weather.point.temperature'];
 const stores=new WeakMap();
 function store(c){let s=stores.get(c);if(!s){s=new Map();stores.set(c,s);}return s;}
 export function cached(c,key,load,now=Date.now()){
@@ -151,6 +152,11 @@ const motion=c=>cached(c,'motion:'+motionRadius(c),()=>precipitationMotion(c,{ra
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
 export function cachedMotion(c){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?e.v:null;}
 export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?motionSummary(e.v,now):null;}
+/* Vorhergesagte Gefahren (MOSMIX) nur aus dem Vorrat – kein zusätzlicher Abruf. */
+export function cachedForecastHazards(c,now=Date.now()){
+ const get=cap=>{const e=store(c).get('s:'+cap);return e&&'v' in e?seriesPoints(e.v,now):[];};
+ return forecastHazards({gusts:get('weather.point.wind_gusts'),codes:get('weather.point.weather_code'),temps:get('weather.point.temperature'),precip:get('weather.point.precipitation_1h'),now});
+}
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;
@@ -195,6 +201,7 @@ export async function iceCard(c,now=Date.now()){
   rows:[{icon:'⏱',label:'Möglicher Beginn',value:sum?.begin?(sum.begin<=now+1800000?'jetzt':'ab '+hm(sum.begin)):'—'},
    {icon:'⚠',label:'Gefahrenhöhepunkt',value:sum?.peak?(hm(sum.peak[0])+(sum.peak[1]!==sum.peak[0]?'–'+hm(sum.peak[1]):'')+' · '+sum.max):'—'},
    {icon:'≣',label:'Relevante Faktoren',value:sum?.factors?.length?sum.factors.join(', '):'—'},
+   ...((()=>{const fh=cachedForecastHazards(c,now).filter(h=>['black_ice','freezing_wet','ice','snow','frost'].includes(h.id));return [{icon:'⏱',label:'Modell 12 h (MOSMIX)',value:fh.length?fh.map(h=>h.detail.replace(' (DWD MOSMIX)','')).slice(0,3).join(' · '):'Keine Glätte-/Schneesignale'}];})()),
    {icon:'📣',label:'Amtliche Warnung',value:warn.length?warn.map(x=>x.event||x.headline).slice(0,2).join(', '):w.status==='ready'||w.status==='calm'?'Keine Glättewarnung':'nicht verfügbar',tone:warn.length?'alert':''},
    {icon:'🛡',label:'Quellenlage',value:['DWD-Prognose',a.road_condition?'Messstelle':null,localNum(c,'temperature')!==null?'WS90':null,warn.length?'Warnung':null].filter(Boolean).join(', ')||'—'}],
   result:sum?`Bewertung: ${sum.max==='Gering'||sum.max==='Leicht'?'Keine erhöhte Glättegefahr erwartet':'Lokal erhöhte Glättegefahr möglich'} · Modell, Warnung und Messung getrennt ausgewiesen`:'',
@@ -207,7 +214,7 @@ export async function precipCard(c,now=Date.now()){
  const [r,p]=await Promise.all([series(c,'weather.point.precipitation_1h',12),series(c,'weather.point.precipitation_probability',12)]);
  const rr=r.ok?seriesPoints(r.res,now):[],pr=p.ok?seriesPoints(p.res,now):[],s=precipSummary(rr,pr);
  const ev=localEvidence(aieLocal(c,{sensorWet:c?._state?.('rain_detected')?.state==='on',rainRate:ownRainRate(c)}));
- const local=localPrecipitation(c,ownRainRate(c))+(ev.note&&!ev.rain?' · '+ev.note.replace('am Standort ',''):''),pts=nc?.status==='available'?nowcastPoints(nc).filter(p=>p.t>=now-900000&&p.t<=now+120*60000):[],n=nowcastSummary(pts);
+ const local=localPrecipitation(c,ownRainRate(c))+(ev.note&&!ev.rain&&!ev.wetSensor?' · '+ev.note.replace('am Standort ',''):''),pts=nc?.status==='available'?nowcastPoints(nc).filter(p=>p.t>=now-900000&&p.t<=now+120*60000):[],n=nowcastSummary(pts);
  const win=t=>hm(t-300000)+'–'+hm(t+300000),f=pts[0]?.t??now;
  const modelComplete=s?.complete&&rr.length>=12;
  const modelStatus=s?.begin?precipClass(s.peak?.v)+' ab '+hm(s.begin):modelComplete?s.trend:'—';

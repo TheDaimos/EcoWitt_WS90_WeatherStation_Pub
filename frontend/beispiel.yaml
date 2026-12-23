@@ -498,6 +498,9 @@ icons:
 #       orkanartige Böen, Schnee, schwere Sturmböen, überfrierende Nässe, Frost, Sturmböen, Gewitter, Starkregen,
 #       Windböen, Nebel; „keine“ ohne Gefahr. Böenstufen nach DWD (km/h): Windböen ≥ 50, Sturmböen ≥ 65,
 #       schwere Sturmböen ≥ 90, orkanartige Böen ≥ 105, Orkanböen ≥ 120 (aktuelle Böe der eigenen Station).
+#       Vorhergesagt (DWD MOSMIX, 12 h, Abruf mit dem Straßenwetter alle 15 min): Böen (FX1), Wetter (ww:
+#       gefrierender Regen → Blitzeis, Schnee/Schneeregen, Gewitter, Starkregen, Nebel), Niederschlag bei ≤ 0,5 °C →
+#       überfrierende Nässe, Temperatur ≤ 0 °C → Frost. Quelle „forecast“; Messung und Warnung haben Vorrang.
 #       Attribute: gefahren (Liste mit art, titel, quelle, hinweis), anzahl, stufe, art. Amtliche Warnungen
 #       erscheinen zusätzlich in der Karte (Leiste über den Wetter-Meldungen).
 # Gemessenes stammt nur von der DWD-Messstelle; „möglich“ ist eine Einschätzung, keine Bestätigung.

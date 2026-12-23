@@ -36,7 +36,7 @@ def gust_class(kmh: Any) -> str | None:
     return next((c for m, c in GUST_CLASSES if v >= m), None)
 
 
-def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None) -> list[dict]:
+def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None, forecast=None) -> list[dict]:
     by: dict[str, dict] = {}
 
     def add(hid, source, detail):
@@ -48,6 +48,8 @@ def assess_hazards(road_level: str | None = None, road_kind: str | None = None, 
 
     if road_level and road_level != "none" and road_kind in ROAD_KIND:
         add(road_kind, road_level, "DWD-Straßenwetter")
+    for f in forecast or []:
+        add(f.get("id"), "forecast", f.get("detail", ""))
     fl = list(flags or [])
     for f in fl:
         add(AIE_FLAG.get(f), "possible", "Eigene Station")
@@ -66,3 +68,97 @@ def hazard_state(hazards: list[dict]) -> tuple[Any, dict]:
     return top["title"], {"gefahren": [{"art": h["id"], "titel": h["title"], "quelle": h["source"], "hinweis": h["detail"]} for h in hazards],
                           "anzahl": len(hazards), "stufe": top["source"], "art": top["id"],
                           "quelle": "DWD-Straßenwetter über WeatherRouter, eigene Station"}
+
+
+# --- MOSMIX-Prognose (gleiche Regeln wie forecastHazards() im Frontend) ---------------------------
+FORECAST_CAPS = {"gusts": "weather.point.wind_gusts", "codes": "weather.point.weather_code", "temps": "weather.point.temperature", "precip": "weather.point.precipitation_1h"}
+
+
+def ww_hazard(code) -> str | None:
+    c = _num(code)
+    if c is None:
+        return None
+    if c in (56, 57, 66, 67):
+        return "black_ice"
+    if 70 <= c <= 79 or c in (85, 86, 68, 69, 83, 84):
+        return "snow"
+    if 95 <= c <= 99:
+        return "thunder"
+    if c in (65, 82, 81):
+        return "heavy_rain"
+    if 40 <= c <= 49:
+        return "fog"
+    return None
+
+
+def _wet_ww(c) -> bool:
+    return c is not None and (50 <= c <= 69 or 80 <= c <= 84)
+
+
+def _hm(t_ms: float, tz=None) -> str:
+    from datetime import datetime, timezone
+    d = datetime.fromtimestamp(t_ms / 1000, tz or timezone.utc)
+    return f"{d.hour:02d}:{d.minute:02d}"
+
+
+def _dec(v: float) -> str:
+    x = round(v * 10) / 10
+    return (str(int(x)) if x == int(x) else str(x)).replace(".", ",")
+
+
+def forecast_hazards(gusts=(), codes=(), temps=(), precip=(), hours=12, now_ms=0, tz=None) -> list[dict]:
+    """Reihen als [{'t': ms, 'v': Zahl|None}]. Ergebnis nach erstem Auftreten sortiert."""
+    end = now_ms + hours * 3600000
+    inw = lambda p: p and p.get("t") is not None and now_ms - 1800000 <= p["t"] <= end and _num(p.get("v")) is not None
+    out: dict[str, dict] = {}
+
+    def put(hid, t, detail):
+        if hid not in out or t < out[hid]["t"]:
+            out[hid] = {"id": hid, "t": t, "detail": detail}
+
+    g = [p for p in gusts if inw(p)]
+    if g:
+        top = max(g, key=lambda p: _num(p["v"]))
+        kmh = _num(top["v"]) * 3.6
+        gc = gust_class(kmh)
+        if gc:
+            first = next(p for p in g if gust_class(_num(p["v"]) * 3.6) == gc)
+            put(gc, first["t"], f"{HAZARD_TITLE[gc]} bis {round(kmh)} km/h ab {_hm(first['t'], tz)} (DWD MOSMIX)")
+    cw = [p for p in codes if inw(p)]
+    for p in cw:
+        hid = ww_hazard(p["v"])
+        if hid:
+            put(hid, p["t"], f"{HAZARD_TITLE[hid]} ab {_hm(p['t'], tz)} (DWD MOSMIX)")
+    tw = [p for p in temps if inw(p)]
+
+    def t_at(t):
+        if not tw:
+            return None
+        return _num(min(tw, key=lambda x: abs(x["t"] - t))["v"])
+
+    for p in cw:
+        c, tt = _num(p["v"]), t_at(p["t"])
+        if _wet_ww(c) and tt is not None and tt <= 0.5 and "black_ice" not in out:
+            put("freezing_wet", p["t"], f"Niederschlag bei {_dec(tt)} °C ab {_hm(p['t'], tz)} (DWD MOSMIX)")
+    for p in [x for x in precip if inw(x)]:
+        tt = t_at(p["t"])
+        if _num(p["v"]) >= 0.1 and tt is not None and tt <= 0.5 and "black_ice" not in out and "freezing_wet" not in out and "snow" not in out:
+            put("freezing_wet", p["t"], f"Niederschlag bei {_dec(tt)} °C ab {_hm(p['t'], tz)} (DWD MOSMIX)")
+    cold = next((p for p in tw if _num(p["v"]) <= 0), None)
+    if cold:
+        put("frost", cold["t"], f"Frost ab {_hm(cold['t'], tz)} (DWD MOSMIX)")
+    return sorted(out.values(), key=lambda h: h["t"])
+
+
+def series_points(result, now_ms: float) -> list[dict]:
+    from datetime import datetime
+    out = []
+    for r in (result or {}).get("records") or []:
+        try:
+            t = datetime.fromisoformat(str(r.get("valid_at")).replace("Z", "+00:00")).timestamp() * 1000
+        except (TypeError, ValueError):
+            continue
+        v = r.get("value")
+        if t >= now_ms - 3600000:
+            out.append({"t": t, "v": v if isinstance(v, (int, float)) and not isinstance(v, bool) else None})
+    return sorted(out, key=lambda p: p["t"])

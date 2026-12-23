@@ -82,3 +82,18 @@ def test_local_evidence_same_as_frontend(case):
 @pytest.mark.parametrize('case',[c for c in CASES if c.get('label')],ids=[c['name'] for c in CASES if c.get('label')])
 def test_labels_same_as_frontend(case):
     assert road.assess_road(**case['in'])['label']==case['label']
+
+
+def test_monitor_collects_mosmix_hazards_for_sensor():
+    load('hazards')
+    now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    iso = lambda h: (now + timedelta(hours=h)).isoformat().replace('+00:00', 'Z')
+    data = {'weather.point.wind_gusts': [10, 21, 14], 'weather.point.weather_code': [2, 71, 71], 'weather.point.temperature': [1, -0.5, -1], 'weather.point.precipitation_1h': [0, 0.3, 0.2]}
+    class Bridge:
+        async def async_consumer_station_series(self, hass, req):
+            return {'records': [{'valid_at': iso(i), 'value': v} for i, v in enumerate(data[req['capability']])]}
+    mon = road.RoadMonitor(types.SimpleNamespace(), lambda: {}, lambda: None)
+    asyncio.run(mon._collect_forecast(Bridge(), 53.8, 9.9, now))
+    assert [h['id'] for h in mon.forecast_hazards] == ['sturmboeen', 'snow', 'frost']
+    class Old: pass
+    asyncio.run(mon._collect_forecast(Old(), 53.8, 9.9, now)); assert mon.forecast_hazards == []

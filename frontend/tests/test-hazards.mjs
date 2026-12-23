@@ -20,3 +20,12 @@ test('hazard messages only when a relevant hazard newly appears',()=>{
  assert.equal(updateHazardMessages(c,l2).length,0);
  assert.equal(updateHazardMessages(c,assessHazards({gust:55})).length,0); // Windböen below message rank
 });
+import {forecastHazards} from '../hazards.js';
+const fcases=JSON.parse(readFileSync(new URL('../../tests/fixtures/forecast-hazard-cases.json',import.meta.url)));
+for(const c of fcases)test('forecast hazards: '+c.name,()=>{const i=c.in;const r=forecastHazards({gusts:i.gusts||[],codes:i.codes||[],temps:i.temps||[],precip:i.precip||[],now:i.now});
+ assert.deepEqual(r.map(h=>h.id),c.ids);assert.deepEqual(r.map(h=>h.t),c.t);});
+test('forecast hazards enter the priority list as forecast',()=>{
+ const r=assessHazards({gust:30,forecast:[{id:'sturmboeen',t:0,detail:'Sturmböen bis 76 km/h ab 21:00 (DWD MOSMIX)'}]});
+ assert.deepEqual(r.map(h=>[h.id,h.source]),[['sturmboeen','forecast']]);
+ assert.deepEqual(assessHazards({gust:70,forecast:[{id:'sturmboeen',t:0,detail:''}]}).map(h=>h.source),['measured']);
+});
