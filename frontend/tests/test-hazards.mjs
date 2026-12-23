@@ -1,0 +1,22 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {assessHazards,warningHazard,gustClass,hazardsMarkup} from '../hazards.js';
+const cases=JSON.parse(readFileSync(new URL('../../tests/fixtures/hazard-cases.json',import.meta.url)));
+for(const c of cases)test('hazards: '+c.name,()=>{const r=assessHazards(c.in);assert.deepEqual(r.map(h=>h.id),c.ids);assert.deepEqual(r.map(h=>h.source),c.sources);});
+test('official DWD warnings map to hazards and win as source',()=>{
+ assert.equal(warningHazard({event:'GLATTEIS'}),'black_ice');assert.equal(warningHazard({event:'ORKANARTIGE BÖEN'}),'orkanartig');
+ assert.equal(warningHazard({event:'SCHWERE STURMBÖEN'}),'schwere_sturmboeen');assert.equal(warningHazard({event:'STURMBÖEN'}),'sturmboeen');
+ assert.equal(warningHazard({event:'GLÄTTE'}),'ice');assert.equal(warningHazard({event:'LEICHTER SCHNEEFALL'}),'snow');assert.equal(warningHazard({event:'FROST'}),'frost');
+ const r=assessHazards({road:{level:'possible',kind:'black_ice'},warnings:[{event:'GLATTEIS',headline:'Amtliche WARNUNG vor GLATTEIS',period:'active'},{event:'FROST',period:'expired'}]});
+ assert.deepEqual(r.map(h=>[h.id,h.source]),[['black_ice','warning']]);
+ assert.equal(gustClass(64.9),'windboeen');assert.equal(gustClass(65),'sturmboeen');assert.equal(gustClass(null),null);
+ assert.equal(hazardsMarkup([]),'');assert.match(hazardsMarkup(r),/Blitzeis \/ Glatteis/);
+});
+import {updateHazardMessages} from '../dwd-messages.js';
+test('hazard messages only when a relevant hazard newly appears',()=>{
+ const c={};const l1=assessHazards({gust:70});
+ assert.equal(updateHazardMessages(c,l1).length,0);                 // first look: baseline, no flood
+ const l2=assessHazards({gust:70,road:{level:'possible',kind:'black_ice'}});
+ const m=updateHazardMessages(c,l2);assert.equal(m.length,1);assert.equal(m[0].title,'Blitzeis / Glatteis · Möglich');
+ assert.equal(updateHazardMessages(c,l2).length,0);
+ assert.equal(updateHazardMessages(c,assessHazards({gust:55})).length,0); // Windböen below message rank
+});

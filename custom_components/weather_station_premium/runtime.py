@@ -13,6 +13,8 @@ from .engine import Engine
 from .model import ENTITIES,SOURCES,validate,reconcile_origins
 from .road import RoadMonitor,ROAD_ENTITIES,INTERVAL_S
 from .rain_approach import RainMonitor,RAIN_ENTITIES,INTERVAL_S as RAIN_INTERVAL_S
+from .hazards import HAZARD_ENTITIES,assess_hazards,hazard_state
+from .road import ENTITY_POSSIBLE,aie_flags,aie_messwerte
 
 class StateLookup:
     def __init__(self,hass):self.hass=hass
@@ -119,6 +121,9 @@ class RuntimeData:
             return self.entry.options.get('revision',0),{'config':deepcopy(self.entry.options['configuration']),'backup':deepcopy(self.entry.options.get('backup',{})),'revision':self.entry.options.get('revision',0),'request':self.request,'error':self.error,'backend':'native','backend_version':VERSION,'setup':{'ready':self.ready,'complete':bool(self.entry.data.get('setup_complete'))},'legacy':{}}
         if eid in ROAD_ENTITIES:return self.road.state(eid) if self.road else (None,{})
         if eid in RAIN_ENTITIES:return self.rain.state(eid) if self.rain else (None,{})
+        if eid in HAZARD_ENTITIES:
+            ra=self.road.state(ENTITY_POSSIBLE)[1] if self.road else {}
+            return hazard_state(assess_hazards(ra.get('stufe'),ra.get('art'),aie_flags(self.hass),aie_messwerte(self.hass).get('gust_now')))
         value,attrs=self.engine.output.get(eid,(None,{}))
         if eid=='sensor.wetterstation_wetterzustand':attrs={**attrs,'backend_version':VERSION}
         if eid=='sensor.wetterstation_konfiguration_quellen':value=self.entry.options.get('revision',0)

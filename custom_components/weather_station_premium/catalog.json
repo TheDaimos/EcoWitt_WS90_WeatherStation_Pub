@@ -685,6 +685,13 @@
       "unit_of_measurement": "min",
       "icon": "mdi:timer-sand",
       "has_availability": true
+    },
+    "sensor.wetterstation_gefahr": {
+      "name": "Wetterstation Gefahr",
+      "unique_id": "wsp_hazard_top",
+      "domain": "sensor",
+      "icon": "mdi:alert-octagon",
+      "has_availability": true
     }
   }
 }

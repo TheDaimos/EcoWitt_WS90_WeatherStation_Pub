@@ -1,0 +1,123 @@
+[
+ {
+  "name": "black ice beats storm gusts",
+  "in": {
+   "road": {
+    "level": "possible",
+    "kind": "black_ice"
+   },
+   "flags": [],
+   "gust": 70
+  },
+  "ids": [
+   "black_ice",
+   "sturmboeen"
+  ],
+  "sources": [
+   "possible",
+   "measured"
+  ]
+ },
+ {
+  "name": "hurricane gust beats ice",
+  "in": {
+   "road": {
+    "level": "measured",
+    "kind": "ice"
+   },
+   "flags": [],
+   "gust": 125
+  },
+  "ids": [
+   "orkan",
+   "ice"
+  ],
+  "sources": [
+   "measured",
+   "measured"
+  ]
+ },
+ {
+  "name": "aie snow and hoarfrost",
+  "in": {
+   "road": null,
+   "flags": [
+    "snow_possible",
+    "hoarfrost_possible"
+   ],
+   "gust": 20
+  },
+  "ids": [
+   "snow",
+   "frost"
+  ],
+  "sources": [
+   "possible",
+   "possible"
+  ]
+ },
+ {
+  "name": "measured road frost outranks aie frost",
+  "in": {
+   "road": {
+    "level": "measured",
+    "kind": "frost"
+   },
+   "flags": [
+    "hoarfrost_possible"
+   ],
+   "gust": null
+  },
+  "ids": [
+   "frost"
+  ],
+  "sources": [
+   "measured"
+  ]
+ },
+ {
+  "name": "severe gusts by class",
+  "in": {
+   "road": null,
+   "flags": [],
+   "gust": 95
+  },
+  "ids": [
+   "schwere_sturmboeen"
+  ],
+  "sources": [
+   "measured"
+  ]
+ },
+ {
+  "name": "storm flag without gust value",
+  "in": {
+   "road": null,
+   "flags": [
+    "storm_gust"
+   ],
+   "gust": null
+  },
+  "ids": [
+   "sturmboeen"
+  ],
+  "sources": [
+   "possible"
+  ]
+ },
+ {
+  "name": "calm",
+  "in": {
+   "road": {
+    "level": "none",
+    "kind": null
+   },
+   "flags": [
+    "calm"
+   ],
+   "gust": 12
+  },
+  "ids": [],
+  "sources": []
+ }
+]
