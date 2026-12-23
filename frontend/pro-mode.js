@@ -59,6 +59,8 @@ export const proCSS=`
 .wsp-pro-stamp:focus-visible{outline:2px solid #e9cf96;outline-offset:1px;border-radius:4px}
 .wsp-pro-by{display:block;position:relative;margin:0;text-align:center;white-space:nowrap;font:italic 10px/1.3 Georgia,serif;color:#c9cfd9}
 .wsp-pro-by i{font-style:normal;color:#e5ca95}
+/* „powered by · WeatherRouter“ mittig unter dem Weather-Station-Logo (82 % Breite), nicht unter Logo + Stempel. */
+.wsp-brand-signature:has(>.wsp-pro-stamp:not([hidden]))>.wsp-pro-by{width:82%}
 .shell>header>.aie-brand.wsp-brand-lockup:has(.wsp-pro-stamp:not([hidden]))>.wsp-silvester-ornament{width:82%;max-width:213.2px}
 @container station (min-width:760px){.shell>header:has(.wsp-brand-signature>.wsp-pro-stamp:not([hidden])){grid-template-columns:minmax(0,260px) minmax(0,1fr) auto}.shell>header:has(.wsp-brand-signature>.wsp-pro-stamp:not([hidden])):has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto}}
 @container station (max-width:600px){.wsp-pro-by{font-size:8px}}

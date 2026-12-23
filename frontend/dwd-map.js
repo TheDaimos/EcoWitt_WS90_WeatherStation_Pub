@@ -163,7 +163,11 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
   const ml=await loadMapLibre();const selected=styleObject||globalThis.__WSP_MAP_STYLE_OVERRIDE__||await styleFor(style);if(maps.get(c)!==entry)return null;
   registerRadarHalo(ml);
   ensureCSS(c.shadowRoot);
-  slot.innerHTML='<div class="dwd-map-body"><div class="dwd-map-canvas"></div></div><div class="dwd-map-foot"><span class="dwd-map-label">DWD-Karte · Beobachtungsraum '+clampRadius(state.radius)+' km</span></div>';
+  slot.innerHTML='<div class="dwd-map-body"><div class="dwd-map-canvas"></div></div>';
+  /* Fußzeile (Radarzeit, Präzise/Weich, Quelle) unter der Kartenkachel: die Karte behält ihre volle Fläche. */
+  let foot=slot.nextElementSibling?.classList?.contains('dwd-map-foot')?slot.nextElementSibling:null;
+  if(!foot){foot=document.createElement('div');foot.className='dwd-map-foot dwd-map-foot-out';slot.after(foot);}
+  foot.innerHTML='<span class="dwd-map-label">DWD-Karte · Beobachtungsraum '+clampRadius(state.radius)+' km</span>';slot._foot=foot;
   const f=mapFeatures(state);
   const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:selected,bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
   map.addControl(new ml.AttributionControl({compact:true,customAttribution:ATTRIBUTION}));
@@ -177,18 +181,18 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
  }catch{if(maps.get(c)===entry){destroyDwdMap(c);slot.dataset.mapState='load_error';}return null;}
 }
 function paintRadarControl(slot,e){
- if(!slot)return;const r=e.state?.radar;let ctl=slot.querySelector('.dwd-radar-ctl');
- const lab=slot.querySelector('.dwd-map-label'),t=Date.parse(r?.data_time);
+ if(!slot)return;const root=slot._foot||slot,r=e.state?.radar;let ctl=root.querySelector('.dwd-radar-ctl');
+ const lab=root.querySelector('.dwd-map-label'),t=Date.parse(r?.data_time);
  const hasWarnings=e.state.warnings?.some(w=>w.geometry&&w.period==='active');
  if(lab){lab.textContent='DWD-Karte · '+(Number.isFinite(t)?'Radar '+new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' · ':'')+'Beobachtungsraum '+clampRadius(e.state.radius)+' km'+(hasWarnings?' · Warnflächen zum Standort':'');lab.title=hasWarnings?'Quelle: Deutscher Wetterdienst':'';}
- const foot=slot.querySelector('.dwd-map-foot');
+ const foot=slot._foot||slot.querySelector('.dwd-map-foot');if(!foot)return;
  let source=foot.querySelector('.dwd-map-source');
  if(!source){source=document.createElement('small');source.className='dwd-map-source';foot.appendChild(source);}
  const radarSource=r?(radarSmooth()&&radarHaloUrl(r.tile_url)?'Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung':'Quelle: Deutscher Wetterdienst'):null;
  source.textContent=[hasWarnings?'Warnflächen · Quelle: Deutscher Wetterdienst':'',radarSource].filter(Boolean).join(' · ');
  source.hidden=!source.textContent;
  if(!r||!radarHaloUrl(r.tile_url)){ctl?.remove();return;}
- if(!ctl){source.insertAdjacentHTML('beforebegin','<div class="dwd-radar-ctl" role="group" aria-label="Radardarstellung"><button type="button" data-radar-mode="precise"><span>Präzise</span></button><button type="button" data-radar-mode="smooth"><span>Weich</span></button></div>');ctl=slot.querySelector('.dwd-radar-ctl');
+ if(!ctl){source.insertAdjacentHTML('beforebegin','<div class="dwd-radar-ctl" role="group" aria-label="Radardarstellung"><button type="button" data-radar-mode="precise"><span>Präzise</span></button><button type="button" data-radar-mode="smooth"><span>Weich</span></button></div>');ctl=root.querySelector('.dwd-radar-ctl');
   ctl.addEventListener('click',ev=>{const b=ev.target.closest('[data-radar-mode]');if(!b)return;ev.stopPropagation();setRadarSmooth(b.dataset.radarMode==='smooth');addRadarAndBorders(e.map,e.state);paintRadarControl(slot,e);});}
  const sm=radarSmooth();for(const b of ctl.querySelectorAll('[data-radar-mode]'))b.setAttribute('aria-pressed',String((b.dataset.radarMode==='smooth')===sm));
 }
@@ -207,7 +211,7 @@ export function updateDwdMap(c,state){
  }
  addLayers(e.map,mapFeatures(e.state),e.state);paintRadarControl(e.slot,e);
 }
-export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);clearTimeout(e?.moveTimer);try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;}}
+export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);clearTimeout(e?.moveTimer);try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;e.slot._foot?.remove();delete e.slot._foot;}}
 export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map&&e.style!==s){e.style=s;void styleFor(s).then(st=>{if(maps.get(c)!==e||e.style!==s)return;e.styleReady=false;e.map.setStyle(st,{diff:false});});}return s;}
 
 /* ---------- Einstellung mit Vorschaubildern ----------
@@ -241,6 +245,7 @@ export const dwdMapCSS=`
 .dwd-map-body{position:relative;flex:1;min-height:180px}
 .dwd-map-canvas,.dwd-map-canvas.maplibregl-map{position:absolute!important;inset:0}
 .dwd-map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding:4px 7px;background:#202e3d;text-align:left}
+.dwd-map-foot.dwd-map-foot-out{background:transparent;padding:6px 2px 0}
 .dwd-radar-ctl{display:inline-flex;margin-inline-start:auto;border:1px solid #c9a765;border-radius:6px;overflow:hidden;background:#0b1322}
 .dwd-map-foot .dwd-radar-ctl>button,.menu.menu[data-aie-dialog="fachkarte"] .menubox .dwd-radar-ctl>button{all:unset;cursor:pointer;display:grid;box-sizing:border-box;min-height:36px!important;padding:0!important;margin:0!important;font:600 11px/1.3 system-ui!important;color:#eef6ff!important}
 .dwd-radar-ctl>button>span{display:grid;place-items:center;padding:4px 9px}
