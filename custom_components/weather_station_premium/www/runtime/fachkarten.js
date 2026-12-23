@@ -3,13 +3,13 @@
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.49';
-import {motionSummary} from './precip-motion.js?v=3.8.49';
-import {mountDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.49';
-import {currentLightning,RADIUS_DEFAULT} from './dwd-messages.js?v=3.8.49';
+import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.50';
+import {motionSummary} from './precip-motion.js?v=3.8.50';
+import {mountDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.50';
+import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.50';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS} from './dwd-road.js?v=3.8.49';
-import {roadInputs} from './dwd-messages.js?v=3.8.49';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.50';
+import {roadInputs} from './dwd-messages.js?v=3.8.50';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -117,6 +117,17 @@ function localPrecipitation(c,rate){
  const detected=c?._state?.('rain_detected')?.state==='on';
  return rate===null?(detected?'Feuchtesignal aktiv':'—'):de(rate,rate>0&&rate<0.1?2:1)+' mm/h'+(detected?' · Feuchtesignal aktiv':'');
 }
+/* Ortsbefund hat Vorrang vor „trocken“: Niesel/Regen an der eigenen Station oder gesättigte Luft
+   werden nie als „kein Niederschlag“ gezeigt (Radar erfasst Niesel oft nicht). */
+export function withLocal(ev,args){
+ if(!ev||!(ev.rain||ev.saturated))return args;
+ const k=[...(args.kpis||[])],first=k[0]||{};
+ const radarDry=/Kein Niederschlag|Niederschlagsspuren|Trocken/.test(String(first.value||''));
+ if(ev.rain)k[0]={icon:'☂',label:'Aktuell am Standort',value:ev.drizzle?'Nieselregen':'Niederschlag',sub:'eigene Station'+(radarDry?' · Radar ohne Echo (Niesel oft unter der Erfassungsgrenze)':''),tone:'warn'};
+ const note=ev.saturated&&!ev.rain?'Luftfeuchte '+Math.round(ev.humidity)+' % – Nässe, Nebelnässen oder Nieselregen möglich, auch wenn Radar trocken zeigt.':'';
+ const rows=(args.rows||[]).map(r=>r.label==='Prognostizierte Entwicklung'&&ev.rain&&/Trocken|Niederschlagsspuren/.test(String(r.value))?{...r,value:'Niesel/Regen am Standort'}:r);
+ return {...args,kpis:k,rows,notice:[args.notice,note].filter(Boolean).join(' ')};
+}
 const trendIcon=trend=>trend==='Zunehmend'?'↗':['Abnehmend','Abschwächend'].includes(trend)?'↘':'→';
 /* Vorrat: WR-Antworten je Karte 5 min frisch, bis 30 min als Sofortanzeige (danach im Hintergrund erneuert).
    PRO lädt den Vorrat alle 5 min vor (nur sichtbarer Tab), damit Fachkarten ohne Wartezeit öffnen. */
@@ -134,10 +145,12 @@ export function fkCacheAge(c,now=Date.now()){let min=null;for(const e of store(c
 function clip(res,hours,now){if(!res||!Array.isArray(res.records))return res;const end=now+hours*3600000;return {...res,records:res.records.filter(r=>{const t=Date.parse(r?.valid_at);return !Number.isFinite(t)||t<=end;})};}
 async function series(c,cap,hours,now=Date.now()){try{return {ok:true,res:clip(await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS})),hours,now)};}catch(e){return {ok:false,code:e?.code||'unavailable'};}}
 const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
-const motion=c=>cached(c,'motion',()=>precipitationMotion(c,{radius:150}));
+/* Zugrichtung schaut so weit voraus wie der eingestellte Beobachtungsraum (mindestens 20 km). */
+const motionRadius=c=>Math.max(20,proSettings(c._rawHass||c._hass).radius||30);
+const motion=c=>cached(c,'motion:'+motionRadius(c),()=>precipitationMotion(c,{radius:motionRadius(c)}));
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
-export function cachedMotion(c){const e=store(c).get('motion');return e&&'v' in e?e.v:null;}
-export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion');return e&&'v' in e?motionSummary(e.v,now):null;}
+export function cachedMotion(c){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?e.v:null;}
+export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?motionSummary(e.v,now):null;}
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;
@@ -158,7 +171,7 @@ export async function roadCard(c,now=Date.now()){
  return fachkarteMarkup({title:FACHKARTEN.road,subtitle:'Fahrbahnmodell und regionale Messwerte via WeatherRouter',
   notice:!inp.obs&&!pts.length?'Zurzeit liefert WeatherRouter keine Straßenwetterdaten für deinen Standort.':'',
   kpis:[{icon:'🛣',label:'Fahrbahntemperatur',value:temp!==null?de(temp)+' °C':'—',sub:fromObs?'Messstelle'+(inp.obs.station?' '+inp.obs.station:'')+(inp.obs.distance_km!=null?' · '+Math.round(inp.obs.distance_km)+' km':''):pts.length?'DWD-Prognose (SWSMOS)':'nicht verfügbar',tone:temp!==null&&temp<=0?'cold':''},
-   {icon:'🛣',label:'Fahrbahnzustand',value:a.road_condition||fcLabel||'—',sub:a.road_condition?'Gemessen'+(a.station?' · Messstelle '+a.station:''):fcLabel?'DWD-Prognose (SWSMOS)':'',tone:a.level==='measured'?'alert':''}],
+   {icon:'🛣',label:'Fahrbahnzustand',value:a.road_condition||fcLabel||'—',sub:(a.road_condition?'Gemessen'+(a.station?' · Messstelle '+a.station:''):fcLabel?'DWD-Prognose (SWSMOS)':'')+(a.local_note?' · '+a.local_note:''),tone:a.level==='measured'?'alert':a.local_note?'warn':''}],
   chart:{title:'Fahrbahntemperatur – Verlauf',hint:'(nächste 6 Stunden · DWD-Prognose)',svg:chartSVG(pts,{min:lo,max:hi,zero:0,from:now,to:now+6*3600000,xTicks:hourTicks(now,6,2),yTicks:[[Math.ceil(hi)-1,'+'+(Math.ceil(hi)-1)+' °C'],[0,'0 °C'],[Math.floor(lo)+1,(Math.floor(lo)+1)+' °C']]})},
   rows:[{icon:'🌡',label:'Lufttemperatur (eigene Station)',value:localNum(c,'temperature')!==null?de(localNum(c,'temperature'))+' °C':'—'},
    {icon:'💧',label:'Taupunkt (eigene Station)',value:localNum(c,'dew_point')!==null?de(localNum(c,'dew_point'))+' °C':'—'},
@@ -193,7 +206,8 @@ export async function precipCard(c,now=Date.now()){
  const motionRows=mv?[{icon:'➤',label:'Zugrichtung',value:mv.direction},...(mv.detail?[{icon:'⌖',label:'Regen in Zugrichtung',value:mv.detail+(mv.reliability?' · Zuverlässigkeit '+mv.reliability:'')}]:[])]:[{icon:'➤',label:'Zugrichtung',value:'nicht bewertet'}];
  const [r,p]=await Promise.all([series(c,'weather.point.precipitation_1h',12),series(c,'weather.point.precipitation_probability',12)]);
  const rr=r.ok?seriesPoints(r.res,now):[],pr=p.ok?seriesPoints(p.res,now):[],s=precipSummary(rr,pr);
- const local=localPrecipitation(c,ownRainRate(c)),pts=nc?.status==='available'?nowcastPoints(nc).filter(p=>p.t>=now-900000&&p.t<=now+120*60000):[],n=nowcastSummary(pts);
+ const ev=localEvidence(aieLocal(c,{sensorWet:c?._state?.('rain_detected')?.state==='on',rainRate:ownRainRate(c)}));
+ const local=localPrecipitation(c,ownRainRate(c))+(ev.note&&!ev.rain?' · '+ev.note.replace('am Standort ',''):''),pts=nc?.status==='available'?nowcastPoints(nc).filter(p=>p.t>=now-900000&&p.t<=now+120*60000):[],n=nowcastSummary(pts);
  const win=t=>hm(t-300000)+'–'+hm(t+300000),f=pts[0]?.t??now;
  const modelComplete=s?.complete&&rr.length>=12;
  const modelStatus=s?.begin?precipClass(s.peak?.v)+' ab '+hm(s.begin):modelComplete?s.trend:'—';
@@ -203,7 +217,7 @@ export async function precipCard(c,now=Date.now()){
   const begin=n.raining?'Radar zeigt Niederschlag':n.begin?win(n.begin):complete?(n.mm>0?'Niederschlagsspuren':'Kein Niederschlag bis '+hm(n.lastT)):'—';
   const dur=n.end?(n.durationMin<=5?'etwa 5 min':(n.durationMin-5)+'–'+(n.durationMin+5)+' min'):n.begin&&complete?'Bis zum Ende der Reihe':'—';
   const yMax=Math.max(3,...pts.map(x=>x.v||0));
-  return fachkarteMarkup({title:FACHKARTEN.precip,subtitle:'Standortbezogene Kurzfristprognose via WeatherRouter',
+  return fachkarteMarkup(withLocal(ev,{title:FACHKARTEN.precip,subtitle:'Standortbezogene Kurzfristprognose via WeatherRouter',
    notice:complete?'':'Radarvorhersage mit Datenlücken. Der Verlauf zeigt die verfügbaren Zeitpunkte.',
    kpis:[{icon:'☂',label:n.raining?'Aktuell':'Erwarteter Regenbeginn',value:begin,sub:'DWD-Radar und Radarvorhersage',tone:n.raining||n.begin?'warn':''},
     {icon:'⏱',label:n.raining?'Voraussichtlich noch':'Voraussichtliche Dauer',value:n.raining&&n.end?Math.max(0,Math.round((n.end-now)/60000))+' min':dur}],
@@ -213,10 +227,10 @@ export async function precipCard(c,now=Date.now()){
     {icon:trendIcon(n.trend),label:'Prognostizierte Entwicklung',value:n.trend||'—'},
     ...motionRows,
     {icon:'☔',label:'Eigene Station jetzt',value:local},mosmixRow],
-   footer:'DWD-Niederschlagsradar und Radarvorhersage (RV/RADVOR) · DWD MOSMIX · eigene Station · über WeatherRouter'+(nc?.missing_frames>0?' · '+nc.missing_frames+' Radarbild'+(nc.missing_frames>1?'er':'')+' fehlt'+(nc.missing_frames>1?'en':''):'')});
+   footer:'DWD-Niederschlagsradar und Radarvorhersage (RV/RADVOR) · DWD MOSMIX · eigene Station · über WeatherRouter'+(nc?.missing_frames>0?' · '+nc.missing_frames+' Radarbild'+(nc.missing_frames>1?'er':'')+' fehlt'+(nc.missing_frames>1?'en':''):'')}));
  }
  const max=Math.max(1,...rr.map(x=>x.v||0));
- return fachkarteMarkup({title:FACHKARTEN.precip,subtitle:'Standortbezogene Prognose via WeatherRouter',
+ return fachkarteMarkup(withLocal(ev,{title:FACHKARTEN.precip,subtitle:'Standortbezogene Prognose via WeatherRouter',
   notice:!s?'Für den Standort sind Radarvorhersage und Niederschlagsprognose zurzeit nicht verfügbar.':modelComplete?'Radarvorhersage zurzeit nicht verfügbar. Angezeigt wird die stündliche DWD-Modellprognose (MOSMIX).':'Radarvorhersage zurzeit nicht verfügbar. Die stündliche DWD-Modellprognose (MOSMIX) ist lückenhaft.',
   kpis:[{icon:'☂',label:'Erwarteter Regenbeginn',value:s?.begin?'ab '+hm(s.begin):modelComplete?(s.sum>0?'Niederschlagsspuren':'Kein Niederschlag erwartet'):'—',sub:s?.probAtBegin!=null?'Wahrscheinlichkeit '+Math.round(s.probAtBegin)+' %':''},
    {icon:'⏱',label:'Voraussichtliche Dauer',value:s?.begin?(s.hours<=1?'etwa 1 Stunde':'etwa '+s.hours+' Stunden'):'—',sub:s?.begin?'stündliche Auflösung':''}],
@@ -225,7 +239,7 @@ export async function precipCard(c,now=Date.now()){
    {icon:'%',label:'Höchste Niederschlagswahrscheinlichkeit',value:s?.maxProb!=null?Math.round(s.maxProb)+' %':'—'},
    {icon:'☔',label:'Eigene Station jetzt',value:local},
    {icon:trendIcon(s?.trend),label:'Prognostizierte Entwicklung',value:modelComplete?s.trend:'—'},...motionRows],
-  footer:'Prognose: DWD MOSMIX (stündlich) · lokal: eigene Station · über WeatherRouter'});
+  footer:'Prognose: DWD MOSMIX (stündlich) · lokal: eigene Station · über WeatherRouter'}));
 }
 export async function regionCard(c,now=Date.now()){
  const wu=Promise.resolve().then(()=>updateDwdWarnings(c,{force:true})).catch(()=>{});if(!dwdWarningSnapshot(c)?.status||dwdWarningSnapshot(c).status==='loading')await wu;

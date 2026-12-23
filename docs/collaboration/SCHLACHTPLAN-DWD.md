@@ -111,3 +111,9 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 - 2026-12-21 02:10: WR 1.0.6.8 (`5b9b0605`, Nowcast-Wiederholung, `missing_frames`) + WSP 3.8.41 (Hinweis fehlende Radarbilder).
 - 2026-12-21 02:20: WSP 3.8.42 – Regionale Wetterlage: Radar über `resolve_mosaic` + Zugrichtungspfeil.
 - 2026-12-21 02:40: WR 1.0.6.9 (`81b6ae99`, Brücke v4 mit `async_consumer_precipitation_motion`) + WSP 3.8.45: HA-Sensoren `binary_sensor.wetterstation_regen_naehert_sich`, `sensor.wetterstation_regen_ankunft` (rain_approach.py, alle 5 min). Vorbestehender Testfehler test-v3811-optional-router Nr. 14 unverändert.
+
+### 2026-12-23 · WSP 3.8.50 / WR 1.0.7.0 (Claude, nach Codex-Übergabe 3.8.49)
+- WR 1.0.7.0 (`dca998a2`): leere DWD-Nowcast-Antwort = Datenlücke (`null`), nicht 0 mm/h – Christian-Freigabe 23.12.
+- WSP 3.8.50: Ortsbefund (`localEvidence` in dwd-road.js / `local_evidence` in road.py, gemeinsame Fälle), AIE-Glättezustände in der Straßenbewertung, priorisierte Gefahren (`frontend/hazards.js`, `hazards.py`, Sensor `sensor.wetterstation_gefahr`, Leiste + Meldungen), Umgebung: `pro.road_station_max_km` (5–100, Standard 30), Zugrichtung = Beobachtungsraum.
+- Geprüft: gezielte Node-Tests (10 Dateien, 79 Tests) und `tests/unit` (49). Nicht geprüft: Browser-/Gerätedarstellung der Gefahrenleiste; echte DWD-Warntexte gegen die Zuordnung `warningHazard` (Regex auf Ereignis/Überschrift).
+- Offen/Ideen: Böen-Prognose (MOSMIX FX) für vorhergesagte Sturmböen, Schnee-/Glätteprognose aus MOSMIX (Niederschlagsart), Warnungen auch für den HA-Sensor (bisher nur Frontend).

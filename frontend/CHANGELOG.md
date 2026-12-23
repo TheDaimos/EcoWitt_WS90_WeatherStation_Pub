@@ -1,3 +1,12 @@
+## 3.8.50 – 2026-12-23 · DEV
+- **Ortsbefund statt „trocken“:** Nieselregen, Niederschlag, Nässesensor oder gesättigte Luft (≥ 97 % bei Taupunktabstand ≤ 1 K) der eigenen Station werden nie als trocken gezeigt. Straßenverhältnisse: „Trocken (Messstelle) · am Standort Nieselregen“. Niederschlagsentwicklung: „Aktuell am Standort: Nieselregen“, auch wenn das Radar kein Echo zeigt. Frontend und Integration nutzen dieselben Regeln (gemeinsame Testfälle).
+- **Glätte aus der eigenen Station:** AIE-Zustände gefrierender Regen, Glätte, Schnee/Schneeregen und Reif ergeben „möglich“, wenn keine stärkere DWD-Messung/-Prognose vorliegt.
+- **Priorisierte Gefahren:** Blitzeis/Glatteis, Orkanböen, Eisglätte, orkanartige Böen, Schnee, schwere Sturmböen, überfrierende Nässe, Frost, Sturmböen, Gewitter, Starkregen, Windböen, Nebel – aus amtlicher DWD-Warnung, DWD-Straßenwetter und eigener Station (Böenstufen nach DWD). Leiste über den Wetter-Meldungen, Meldung beim neuen Auftreten (ab Sturmböen), neuer Sensor `sensor.wetterstation_gefahr`.
+- **Umgebung:** PRO-Option „Reichweite der Straßenmessstellen“ (5–100 km, Standard 30); weiter entfernte Messstellen werden nicht verwendet. Die Zugrichtung schaut so weit voraus wie der Beobachtungsraum.
+- Bestehende Tests mit festen Standardwerten um das neue Feld ergänzt (freigegeben); neue gemeinsame Testfälle `tests/fixtures/local-evidence-cases.json`, `hazard-cases.json`.
+- Passt zu WeatherRouter 1.0.7.0 (leere DWD-Antwort = Datenlücke statt trocken).
+- Rückfall: 3.8.49 (`6959474`).
+
 ## 3.8.49 – 2026-12-23 · DEV
 - Kompakter gemeinsamer Markenblock mit überlappendem PRO-Stempel und gemeinsamer WeatherRouter-Quellenzeile. About, PRO-Status und Taschenuhr bleiben getrennt bedienbar.
 

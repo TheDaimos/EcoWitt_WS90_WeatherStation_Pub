@@ -17,12 +17,31 @@ export const OBS_MAX_AGE_MIN=60,FORECAST_HOURS=6,FREEZE_C=0.5;
 const n=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
 const wetCond=c=>['moist','wet','not_dry'].includes(c);
 
-export function assessRoad({obs=null,forecast=null,local=null}={}){
+/* Ortsbefund der eigenen Station (AIE + Sensoren): nie „trocken“, wenn es am Standort nieselt,
+   regnet, der Nässesensor anspricht oder die Luft gesättigt ist (≥ 97 % bei Taupunktabstand ≤ 1 K). */
+export const SATURATION_RH=97,SATURATION_SPREAD=1;
+const RAIN_FLAGS=['drizzle_possible','light_rain','moderate_rain','heavy_rain','freezing_rain_possible','sleet_possible','snow_possible','precip_recent'];
+export function localEvidence({flags=[],messwerte=null,sensorWet=false,rainRate=null}={}){
+ const fl=new Set(Array.isArray(flags)?flags:[]),f=messwerte&&typeof messwerte==='object'?messwerte:{};
+ const rh=n(f.humidity),spread=n(f.dew_delta),rate=n(rainRate)??n(f.rain_rate);
+ const drizzle=fl.has('drizzle_possible');
+ const rain=drizzle||RAIN_FLAGS.some(k=>fl.has(k))||f.rain_observed===true||(rate!==null&&rate>0);
+ const wetSensor=sensorWet===true||f.wet===1||f.wet===true;
+ const saturated=rh!==null&&rh>=SATURATION_RH&&(spread===null||spread<=SATURATION_SPREAD);
+ const fog=fl.has('fog_possible')||fl.has('mist_possible');
+ const wet=rain||wetSensor||saturated;
+ const note=drizzle?'am Standort Nieselregen':rain?'am Standort Niederschlag':wetSensor?'am Standort nass (Sensor)':saturated?'am Standort feucht (Luftfeuchte '+Math.round(rh)+' %)':null;
+ return {wet,rain,drizzle,saturated,fog,wetSensor,humidity:rh,note,flags:[...fl]};
+}
+
+export function assessRoad({obs=null,forecast=null,local=null,max_station_km=null}={}){
  const evidence=[];
- const o=obs&&n(obs.age_min)!==null&&obs.age_min<=OBS_MAX_AGE_MIN?obs:null;
+ const far=obs&&n(max_station_km)!==null&&n(obs.distance_km)!==null&&obs.distance_km>max_station_km;
+ if(far)evidence.push('Messstelle '+fmt(obs.distance_km)+' km entfernt – außerhalb der eingestellten Reichweite ('+fmt(max_station_km)+' km)');
+ const o=!far&&obs&&n(obs.age_min)!==null&&obs.age_min<=OBS_MAX_AGE_MIN?obs:null;
  const oc=o?OBS_CODES[o.condition]??null:null,ot=o?n(o.temperature):null;
  const lt=n(local?.temperature),ld=n(local?.dew_point),lr=n(local?.rain_rate),lw=local?.wet===true||(lr!==null&&lr>0);
- if(obs&&!o)evidence.push('Straßenmessung zu alt');
+ if(obs&&!o&&!far)evidence.push('Straßenmessung zu alt');
  // 1. Gemessen (nur DWD-Straßenmessstelle)
  if(oc==='ice'||oc==='glaze')return result('measured','ice',{o,oc,ot,evidence:[...evidence,'Messstelle meldet '+CONDITION_LABELS[oc]]});
  if(oc==='snow')return result('measured','snow',{o,oc,ot,evidence:[...evidence,'Messstelle meldet Schnee']});
@@ -35,13 +54,22 @@ export function assessRoad({obs=null,forecast=null,local=null}={}){
  if(wetCond(oc)&&ot!==null&&ot<=FREEZE_C)possible=['freezing_wet','Nasse Fahrbahn bei '+fmt(ot)+' °C'];
  else if(lw&&((lt!==null&&lt<=FREEZE_C)||(ot!==null&&ot<=0)))possible=['black_ice','Niederschlag/Nässe bei Frost'+(lt!==null?' (lokal '+fmt(lt)+' °C)':'')];
  else if(ot!==null&&ot<=0&&lt!==null&&ld!==null&&lt-ld<=1)possible=['frost','Fahrbahn unter 0 °C bei feuchter Luft'];
- if(fkind&&!(possible&&possible[0]==='black_ice'))return result('forecast',fkind,{o,oc,ot,forecast,evidence:[...evidence,'Prognose: '+CONDITION_LABELS[fc]+' in '+fmtH(forecast.hours_ahead)]});
- if(possible)return result('possible',possible[0],{o,oc,ot,forecast,evidence:[...evidence,possible[1]]});
- return result('none',null,{o,oc,ot,evidence});
+ // 3b. Eigene Station (AIE-Zustände): gefrierender Regen, Eis, Schnee/Schneeregen, Reif.
+ const fl=new Set(Array.isArray(local?.flags)?local.flags:[]);
+ if(!possible){
+  if(fl.has('freezing_rain_possible'))possible=['black_ice','Eigene Station: gefrierender Regen möglich'];
+  else if(fl.has('ice'))possible=['ice','Eigene Station: Glätte erkannt'];
+  else if((fl.has('snow_possible')||fl.has('sleet_possible'))&&(lt===null||lt<=1.5))possible=['snow','Eigene Station: '+(fl.has('snow_possible')?'Schneefall':'Schneeregen')+' möglich'];
+  else if(fl.has('hoarfrost_possible')||fl.has('sunrise_ice_possible'))possible=['frost','Eigene Station: Reif/Eisansatz möglich'];
+ }
+ const note=lw&&typeof local?.note==='string'?local.note:null;
+ if(fkind&&!(possible&&possible[0]==='black_ice'))return result('forecast',fkind,{o,oc,ot,forecast,note,evidence:[...evidence,'Prognose: '+CONDITION_LABELS[fc]+' in '+fmtH(forecast.hours_ahead)]});
+ if(possible)return result('possible',possible[0],{o,oc,ot,forecast,note,evidence:[...evidence,possible[1]]});
+ return result('none',null,{o,oc,ot,note,evidence:note&&oc==='dry'?[...evidence,'Messstelle trocken, '+note]:evidence});
 }
 const fmt=v=>String(Math.round(v*10)/10).replace('.',',');
 const fmtH=h=>h<1?'unter 1 h':Math.floor(h)+'–'+(Math.floor(h)+1)+' h';
-function result(level,kind,{o,oc,ot,forecast=null,evidence}){
- const label=level==='none'?(oc?'Keine Glätte gemeldet':'Keine Glättehinweise'):level==='measured'?KIND_LABELS[kind]+' gemessen':level==='forecast'?KIND_LABELS[kind]+' vorhergesagt':KIND_LABELS[kind]+' möglich';
- return {level,kind,label,slippery_possible:level!=='none',road_condition:oc?CONDITION_LABELS[oc]:null,road_temperature:ot,station:o?.station||null,distance_km:n(o?.distance_km),observation_age_min:n(o?.age_min),forecast_hours:level==='forecast'?n(forecast?.hours_ahead):null,evidence};
+function result(level,kind,{o,oc,ot,forecast=null,note=null,evidence}){
+ const label=level==='none'?(note?'Keine Glätte · '+note:oc?'Keine Glätte gemeldet':'Keine Glättehinweise'):level==='measured'?KIND_LABELS[kind]+' gemessen':level==='forecast'?KIND_LABELS[kind]+' vorhergesagt':KIND_LABELS[kind]+' möglich';
+ return {level,kind,label,slippery_possible:level!=='none',road_condition:oc?CONDITION_LABELS[oc]:null,road_temperature:ot,station:o?.station||null,distance_km:n(o?.distance_km),observation_age_min:n(o?.age_min),forecast_hours:level==='forecast'?n(forecast?.hours_ahead):null,local_note:note,evidence};
 }

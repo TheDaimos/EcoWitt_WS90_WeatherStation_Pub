@@ -4,6 +4,8 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
+import {localEvidence} from './dwd-road.js?v=3.8.50';
+
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';
 export const RADIUS_DEFAULT=30,RADIUS_MIN=10,RADIUS_MAX=150;
@@ -101,7 +103,17 @@ export function roadInputs(c,snapshot,now=Date.now()){
  const num=k=>{const st=typeof c?._state==='function'?c._state(k):null;const v=Number(st?.state);return st&&Number.isFinite(v)?v:null;};
  const on=k=>{const st=typeof c?._state==='function'?c._state(k):null;return st?st.state==='on':null;};
  const wet=on('rain_detected')===true||on('surface_moisture')===true;
- return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet}};
+ const ev=localEvidence(aieLocal(c,{sensorWet:wet,rainRate:num('rain_rate')}));
+ const cfg=(c?._rawHass||c?._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.config?.pro?.road_station_max_km;
+ const max_station_km=Number.isInteger(cfg)&&cfg>=5&&cfg<=100?cfg:30;
+ return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet:ev.wet,flags:ev.flags,note:ev.note},evidence:ev,max_station_km};
+}
+/* AIE-Zustände und Messwerte der eigenen Station (gleiche Quellen wie road.py). */
+export function aieLocal(c,{sensorWet=false,rainRate=null}={}){
+ const hs=(c?._rawHass||c?._hass)?.states||{},ws=hs['sensor.wetterstation_wetterzustand'],act=hs['sensor.wetterstation_aie_bewertung'];
+ const ok=v=>typeof v==='string'&&v&&v!=='unknown'&&v!=='unavailable';
+ const flags=[...(ok(ws?.state)?[ws.state]:[]),...(Array.isArray(ws?.attributes?.nebenzustaende)?ws.attributes.nebenzustaende:[]),...(Array.isArray(act?.attributes?.zustaende)?act.attributes.zustaende:[])].filter(ok);
+ return {flags:[...new Set(flags)],messwerte:ws?.attributes?.messwerte||null,sensorWet,rainRate};
 }
 const ROAD_KIND={measured:'observation',forecast:'forecast',possible:'assessment'};
 export function updateRoad(c,a,{now=Date.now(),locationId='home'}={}){
@@ -112,6 +124,18 @@ export function updateRoad(c,a,{now=Date.now(),locationId='home'}={}){
  const msg=a.level==='none'?{event:'road_clear',title:'Keine Glättehinweise mehr',detail:'Weder Messstelle noch Prognose noch eigene Station zeigen Glätte.'+where}:{event:'road_'+a.level,title:a.label,detail:a.evidence.filter(Boolean).join(' · ')+where};
  const m={id:'m'+(++s.seq),kind:a.level==='none'?'observation':ROAD_KIND[a.level],type:'road',locationId,at:now,provider:'dwd',...msg};
  s.messages.unshift(m);s.messages=s.messages.filter(x=>now-x.at<MESSAGE_TTL_MS).slice(0,MESSAGE_MAX);s.unread++;return m;
+}
+/* Priorisierte Gefahren: Meldung, sobald eine Gefahr ab Rang „Sturmböen“ neu auftritt (nicht bei jeder Aktualisierung). */
+export const HAZARD_MESSAGE_RANK=56;
+export function updateHazardMessages(c,list,{now=Date.now(),locationId='home'}={}){
+ const s=session(c),cur=new Set((list||[]).filter(h=>h.rank>=HAZARD_MESSAGE_RANK).map(h=>h.id)),prev=s.hazards||null;s.hazards=cur;
+ if(prev===null)return [];
+ const out=[];
+ for(const h of list||[]){if(h.rank<HAZARD_MESSAGE_RANK||prev.has(h.id))continue;
+  const m={id:'m'+(++s.seq),kind:h.source==='warning'?'warning':h.source==='measured'?'observation':h.source==='forecast'?'forecast':'assessment',type:'hazard',locationId,at:now,provider:h.source==='warning'?'dwd':'local',event:'hazard_'+h.id,title:h.title+' · '+h.source_label,detail:h.detail||''};
+  s.messages.unshift(m);s.unread++;out.push(m);}
+ if(out.length)s.messages=s.messages.filter(x=>now-x.at<MESSAGE_TTL_MS).slice(0,MESSAGE_MAX);
+ return out;
 }
 /* Regenannäherung aus der Zugrichtung (WR precipitation_motion): Meldung beim Übergang zu „nähert sich“. */
 export function updateRainApproach(c,mv,{now=Date.now(),locationId='home'}={}){
@@ -175,9 +199,9 @@ export function messagesButton(unread,{open=false,chevron=''}={}){return '<butto
 const MAP_OPEN_KEY='wsp.dwd.map.open.v1';
 export function mapOpen(){try{return globalThis.localStorage?.getItem(MAP_OPEN_KEY)!=='0';}catch{return true;}}
 function setMapOpen(v){try{globalThis.localStorage?.setItem(MAP_OPEN_KEY,v?'1':'0');}catch{}}
-export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+(mapSlot?'<button type="button" class="dwd-map-toggle" data-dwd-map-toggle aria-expanded="'+mapOpen()+'"><span>DWD-Karte</span>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>':'')+(mapSlot?'<aside class="dwd-map-slot" data-dwd-map-slot aria-label="DWD-Karte"><strong>DWD-Karte</strong><small>Beobachtungsraum '+clampRadius(radius)+' km · Radar folgt</small></aside>':'')+'</div></div>';}
+export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd><div data-dwd-hazards></div>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+(mapSlot?'<button type="button" class="dwd-map-toggle" data-dwd-map-toggle aria-expanded="'+mapOpen()+'"><span>DWD-Karte</span>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>':'')+(mapSlot?'<aside class="dwd-map-slot" data-dwd-map-slot aria-label="DWD-Karte"><strong>DWD-Karte</strong><small>Beobachtungsraum '+clampRadius(radius)+' km · Radar folgt</small></aside>':'')+'</div></div>';}
 export function messagesPanel(list,{radius=RADIUS_DEFAULT}={}){
- const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.type==='rain'?'☂':m.type==='road'?(m.event==='road_clear'?'○':'❄'):m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+(m.provider==='blitzortung_local'?'':' über WeatherRouter')+'</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
+ const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.type==='hazard'?'⚠':m.type==='rain'?'☂':m.type==='road'?(m.event==='road_clear'?'○':'❄'):m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+(m.provider==='blitzortung_local'?'':' über WeatherRouter')+'</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
  return '<section class="dwd-messages" data-dwd-messages-panel><header><span>Wetter-Meldungen</span><small>Beobachtungsraum '+clampRadius(radius)+' km · neueste oben</small></header><ol>'+items+'</ol></section>';
 }
 export const dwdMessagesCSS=`
@@ -203,7 +227,7 @@ export const dwdMessagesCSS=`
 .dwd-msg-chevron{width:15px;height:15px;object-fit:contain;transform:rotate(-90deg);transition:transform .24s}
 .dwd-messages-button[aria-expanded=true]{border-color:#c9a765;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .dwd-messages-button[aria-expanded=true] .dwd-msg-chevron{transform:rotate(90deg)}
-.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.49: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
+.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.50: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
 .dwd-messages-pop[hidden]{display:none}
 .dwd-messages-pop .dwd-messages{border:1px solid #c9a765;border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(145deg,#26394b,#101c2a);box-shadow:0 10px 24px #0009}
 .dwd-messages-pop .dwd-messages>header span{display:none}
