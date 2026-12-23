@@ -692,6 +692,14 @@
       "domain": "sensor",
       "icon": "mdi:alert-octagon",
       "has_availability": true
+    },
+    "sensor.wetterstation_prognose_abweichung": {
+      "name": "Wetterstation Prognose-Abweichung",
+      "unique_id": "wsp_forecast_bias",
+      "domain": "sensor",
+      "unit_of_measurement": "°C",
+      "icon": "mdi:tune-variant",
+      "has_availability": true
     }
   }
 }

@@ -14,6 +14,7 @@ from .model import ENTITIES,SOURCES,validate,reconcile_origins
 from .road import RoadMonitor,ROAD_ENTITIES,INTERVAL_S
 from .rain_approach import RainMonitor,RAIN_ENTITIES,INTERVAL_S as RAIN_INTERVAL_S
 from .hazards import HAZARD_ENTITIES,assess_hazards,hazard_state
+from .forecast_bias import BIAS_ENTITIES,ForecastBias,STORE_KEY as BIAS_STORE_KEY,STORE_VERSION as BIAS_STORE_VERSION
 from .road import ENTITY_POSSIBLE,aie_flags,aie_messwerte
 
 class StateLookup:
@@ -55,11 +56,24 @@ class RuntimeData:
         from homeassistant.helpers.event import async_track_time_interval
         self.road=RoadMonitor(self.hass,lambda:self.entry.options['configuration'],self._road_changed)
         self.unsubs.append(async_track_time_interval(self.hass,self._road_tick,timedelta(seconds=INTERVAL_S)))
+        # Selbstkorrektur der Temperaturprognose (drei Zahlen in .storage, keine Wetterdaten).
+        from homeassistant.helpers.storage import Store
+        self._bias_store=Store(self.hass,BIAS_STORE_VERSION,BIAS_STORE_KEY)
+        self.road.bias=ForecastBias()
+        self.road.save_bias=lambda:self._bias_store.async_delay_save(self.road.bias.to_dict,60)
+        self.hass.async_create_task(self._load_bias())
         self.unsubs.append(async_call_later(self.hass,60,self._road_tick))
         # Regenannäherung über WeatherRouter precipitation_motion (optional), alle 5 min, erster Lauf nach 90 s.
         self.rain=RainMonitor(self.hass,self._road_changed,lambda:self.entry.options['configuration'])
         self.unsubs.append(async_track_time_interval(self.hass,self._rain_tick,timedelta(seconds=RAIN_INTERVAL_S)))
         self.unsubs.append(async_call_later(self.hass,90,self._rain_tick))
+
+    async def _load_bias(self):
+        try:
+            data=await self._bias_store.async_load()
+        except Exception:
+            data=None
+        if data and self.road:self.road.bias=ForecastBias(data)
 
     @callback
     def _rain_tick(self,*_):
@@ -121,6 +135,7 @@ class RuntimeData:
             return self.entry.options.get('revision',0),{'config':deepcopy(self.entry.options['configuration']),'backup':deepcopy(self.entry.options.get('backup',{})),'revision':self.entry.options.get('revision',0),'request':self.request,'error':self.error,'backend':'native','backend_version':VERSION,'setup':{'ready':self.ready,'complete':bool(self.entry.data.get('setup_complete'))},'legacy':{}}
         if eid in ROAD_ENTITIES:return self.road.state(eid) if self.road else (None,{})
         if eid in RAIN_ENTITIES:return self.rain.state(eid) if self.rain else (None,{})
+        if eid in BIAS_ENTITIES:return self.road.bias.state() if self.road and getattr(self.road,'bias',None) else (None,{})
         if eid in HAZARD_ENTITIES:
             ra=self.road.state(ENTITY_POSSIBLE)[1] if self.road else {}
             return hazard_state(assess_hazards(ra.get('stufe'),ra.get('art'),aie_flags(self.hass),aie_messwerte(self.hass).get('gust_now'),getattr(self.road,'forecast_hazards',None) if self.road else None,getattr(self.road,'warnings',None) if self.road else None,getattr(self.road,'stations',None) if self.road else None))

@@ -179,7 +179,10 @@ export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get
 /* Vorhergesagte Gefahren (MOSMIX) nur aus dem Vorrat – kein zusätzlicher Abruf. */
 export function cachedForecastHazards(c,now=Date.now()){
  const get=cap=>{const e=store(c).get('s:'+cap);return e&&'v' in e?seriesPoints(e.v,now):[];};
- return forecastHazards({gusts:get('weather.point.wind_gusts'),codes:get('weather.point.weather_code'),temps:get('weather.point.temperature'),precip:get('weather.point.precipitation_1h'),now});
+ /* Selbstkorrektur (gelernt in der Integration): sensor.wetterstation_prognose_abweichung, nur wenn angewendet. */
+ const bs=(c._rawHass||c._hass)?.states?.['sensor.wetterstation_prognose_abweichung'],bias=bs?.attributes?.angewendet===true&&Number.isFinite(Number(bs.state))?Number(bs.state):0;
+ const temps=get('weather.point.temperature').map(p=>p.v===null?p:{...p,v:p.v+bias});
+ return forecastHazards({gusts:get('weather.point.wind_gusts'),codes:get('weather.point.weather_code'),temps,precip:get('weather.point.precipitation_1h'),now});
 }
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
@@ -225,7 +228,7 @@ export async function iceCard(c,now=Date.now()){
   rows:[{icon:'⏱',label:'Möglicher Beginn',value:sum?.begin?(sum.begin<=now+1800000?'jetzt':'ab '+hm(sum.begin)):'—'},
    {icon:'⚠',label:'Gefahrenhöhepunkt',value:sum?.peak?(hm(sum.peak[0])+(sum.peak[1]!==sum.peak[0]?'–'+hm(sum.peak[1]):'')+' · '+sum.max):'—'},
    {icon:'≣',label:'Relevante Faktoren',value:sum?.factors?.length?sum.factors.join(', '):'—'},
-   ...((()=>{const fh=cachedForecastHazards(c,now).filter(h=>['black_ice','freezing_wet','ice','snow','frost'].includes(h.id));return [{icon:'⏱',label:'Modell 12 h (MOSMIX)',value:fh.length?fh.map(h=>h.detail.replace(' (DWD MOSMIX)','')).slice(0,3).join(' · '):'Keine Glätte-/Schneesignale'}];})()),
+   ...((()=>{const fh=cachedForecastHazards(c,now).filter(h=>['black_ice','freezing_wet','ice','snow','frost'].includes(h.id));const bs=(c._rawHass||c._hass)?.states?.['sensor.wetterstation_prognose_abweichung'],b=bs?.attributes?.angewendet===true?Number(bs.state):null;return [{icon:'⏱',label:'Modell 12 h (MOSMIX)'+(Number.isFinite(b)&&b!==0?' · an deine Station angepasst ('+(b>0?'+':'−')+String(Math.abs(b)).replace('.',',')+' °C)':''),value:fh.length?fh.map(h=>h.detail.replace(' (DWD MOSMIX)','')).slice(0,3).join(' · '):'Keine Glätte-/Schneesignale'}];})()),
    {icon:'📣',label:'Amtliche Warnung',value:warn.length?warn.map(x=>x.event||x.headline).slice(0,2).join(', '):(w.status==='no_matching_warnings'?'Keine Glättewarnung':warningStatusText(w).value),tone:warn.length?'alert':''},
    {icon:'🛡',label:'Quellenlage',value:['DWD-Prognose',a.road_condition?'Messstelle':null,localNum(c,'temperature')!==null?'WS90':null,warn.length?'Warnung':null].filter(Boolean).join(', ')||'—'}],
   result:sum?`Bewertung: ${sum.max==='Gering'||sum.max==='Leicht'?'Keine erhöhte Glättegefahr erwartet':'Lokal erhöhte Glättegefahr möglich'} · Modell, Warnung und Messung getrennt ausgewiesen`:'',

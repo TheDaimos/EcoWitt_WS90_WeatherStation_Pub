@@ -335,7 +335,16 @@ class RoadMonitor:
             tz = dt_util.DEFAULT_TIME_ZONE
         except Exception:
             tz = None
-        self.forecast_hazards = forecast_hazards(series.get("gusts", []), series.get("codes", []), series.get("temps", []), series.get("precip", []), now_ms=now_ms, tz=tz)
+        # Selbstkorrektur: Abweichung eigene Station − MOSMIX lernen und auf die Temperaturprognose anwenden.
+        from .forecast_bias import corrected, forecast_now
+        bias = getattr(self, "bias", None)
+        if bias is not None:
+            if bias.update(aie_messwerte(self.hass).get("temperature"), forecast_now(series.get("temps", []), now_ms), now.isoformat(timespec="minutes")):
+                saver = getattr(self, "save_bias", None)
+                if saver:
+                    saver()
+        temps = corrected(series.get("temps", []), bias.value() if bias is not None else None)
+        self.forecast_hazards = forecast_hazards(series.get("gusts", []), series.get("codes", []), temps, series.get("precip", []), now_ms=now_ms, tz=tz)
         self.stations = []
         if hasattr(mod, "async_consumer_station_ring"):
             pro = (self._config() or {}).get("pro") or {}
