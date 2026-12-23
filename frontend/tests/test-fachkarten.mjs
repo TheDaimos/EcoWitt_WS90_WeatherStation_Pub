@@ -71,3 +71,11 @@ test('local drizzle overrides a dry radar headline; saturation adds a notice',()
  assert.equal(s.kpis[0].value,'Kein Niederschlag bis 18:00');assert.match(s.notice,/99 %/);
  assert.equal(withLocal({rain:false,saturated:false},args),args);
 });
+import {warningStatusText} from '../fachkarten.js';
+test('warning status text matches the real snapshot states',()=>{
+ assert.equal(warningStatusText({status:'no_matching_warnings'}).value,'Keine');
+ assert.equal(warningStatusText({status:'partial',reason:'missing_geometry'}).sub,'Gebiet nicht vollständig zuordenbar');
+ assert.equal(warningStatusText({status:'warnings',count:2}).value,'2 Meldungen');
+ assert.equal(warningStatusText({status:'not_checked'}).value,'Wird geprüft …');
+ assert.equal(warningStatusText({status:'unsupported'}).value,'Nicht verfügbar');
+});

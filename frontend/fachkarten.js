@@ -129,6 +129,20 @@ export function withLocal(ev,args){
  const rows=(args.rows||[]).map(r=>r.label==='Prognostizierte Entwicklung'&&ev.rain&&/Trocken|Niederschlagsspuren/.test(String(r.value))?{...r,value:'Niesel/Regen am Standort'}:r);
  return {...args,kpis:k,rows,notice:[args.notice,note].filter(Boolean).join(' ')};
 }
+/* Warnstatus (dwdWarningSnapshot) in Klartext. Vorher wurden „ready“/„calm“ erwartet, die es nicht gibt –
+   deshalb stand selbst bei erfolgreicher Abfrage ohne Warnung „Nicht verfügbar“ (Befund 23.12.). */
+export function warningStatusText(w){
+ const st=w?.status;
+ if(st==='warnings')return {value:(w.count||0)+' Meldung'+(w.count===1?'':'en'),sub:''};
+ if(st==='no_matching_warnings')return {value:'Keine',sub:'DWD-Punktabfrage bestätigt'};
+ if(st==='partial')return {value:'Eingeschränkt',sub:w.reason==='coverage_unconfirmed'?'Gebietsabdeckung nicht bestätigt':w.reason==='missing_geometry'?'Gebiet nicht vollständig zuordenbar':w.reason==='source_error'?'DWD-Warnquelle gestört':'Teilantwort des DWD'};
+ if(st==='loading'||st==='not_checked')return {value:'Wird geprüft …',sub:''};
+ if(st==='stale')return {value:'Veraltet',sub:'letzter Abruf zu alt'};
+ if(st==='location_missing')return {value:'Nicht verfügbar',sub:'HA-Standort fehlt'};
+ if(st==='unsupported')return {value:'Nicht verfügbar',sub:'Warnquelle in WeatherRouter nicht freigegeben'};
+ if(st==='optional')return {value:'Nicht verfügbar',sub:'ohne WeatherRouter'};
+ return {value:'Nicht verfügbar',sub:w?.error?'Fehler: '+w.error:''};
+}
 const trendIcon=trend=>trend==='Zunehmend'?'↗':['Abnehmend','Abschwächend'].includes(trend)?'↘':'→';
 /* Vorrat: WR-Antworten je Karte 5 min frisch, bis 30 min als Sofortanzeige (danach im Hintergrund erneuert).
    PRO lädt den Vorrat alle 5 min vor (nur sichtbarer Tab), damit Fachkarten ohne Wartezeit öffnen. */
@@ -202,7 +216,7 @@ export async function iceCard(c,now=Date.now()){
    {icon:'⚠',label:'Gefahrenhöhepunkt',value:sum?.peak?(hm(sum.peak[0])+(sum.peak[1]!==sum.peak[0]?'–'+hm(sum.peak[1]):'')+' · '+sum.max):'—'},
    {icon:'≣',label:'Relevante Faktoren',value:sum?.factors?.length?sum.factors.join(', '):'—'},
    ...((()=>{const fh=cachedForecastHazards(c,now).filter(h=>['black_ice','freezing_wet','ice','snow','frost'].includes(h.id));return [{icon:'⏱',label:'Modell 12 h (MOSMIX)',value:fh.length?fh.map(h=>h.detail.replace(' (DWD MOSMIX)','')).slice(0,3).join(' · '):'Keine Glätte-/Schneesignale'}];})()),
-   {icon:'📣',label:'Amtliche Warnung',value:warn.length?warn.map(x=>x.event||x.headline).slice(0,2).join(', '):w.status==='ready'||w.status==='calm'?'Keine Glättewarnung':'nicht verfügbar',tone:warn.length?'alert':''},
+   {icon:'📣',label:'Amtliche Warnung',value:warn.length?warn.map(x=>x.event||x.headline).slice(0,2).join(', '):(w.status==='no_matching_warnings'?'Keine Glättewarnung':warningStatusText(w).value),tone:warn.length?'alert':''},
    {icon:'🛡',label:'Quellenlage',value:['DWD-Prognose',a.road_condition?'Messstelle':null,localNum(c,'temperature')!==null?'WS90':null,warn.length?'Warnung':null].filter(Boolean).join(', ')||'—'}],
   result:sum?`Bewertung: ${sum.max==='Gering'||sum.max==='Leicht'?'Keine erhöhte Glättegefahr erwartet':'Lokal erhöhte Glättegefahr möglich'} · Modell, Warnung und Messung getrennt ausgewiesen`:'',
   footer:'Amtliche Warnung · DWD SWSMOS · DWD-Messstelle · eigene Station – getrennt ausgewiesen'});
@@ -259,7 +273,7 @@ export async function regionCard(c,now=Date.now()){
  const t=localNum(c,'temperature'),td=localNum(c,'dew_point'),rh=localNum(c,'humidity'),lg=currentLightning(c),rad=proSettings(c._rawHass||c._hass).radius||RADIUS_DEFAULT;
  const glatt=a.level!=='none'?a.label:ice?(ice.max==='Gering'||ice.max==='Leicht'?'Keine erhöhte Glättegefahr':ice.max+' (Prognose)'):'—';
  return fachkarteMarkup({title:FACHKARTEN.region,subtitle:'DWD- und WeatherRouter-Daten für den Standort',
-  kpis:[{icon:'📣',label:'Amtliche Warnungen',value:act.length?act.length+' Meldung'+(act.length===1?'':'en'):w.status==='ready'||w.status==='calm'?'Keine':'Nicht verfügbar',sub:act[0]?(act[0].event||act[0].headline):'',tone:act.length?'alert':''},
+  kpis:[{icon:'📣',label:'Amtliche Warnungen',value:act.length?act.length+' Meldung'+(act.length===1?'':'en'):warningStatusText(w).value,sub:act[0]?(act[0].event||act[0].headline):warningStatusText(w).sub,tone:act.length?'alert':w.status==='partial'||w.status==='stale'?'warn':''},
    {icon:'☂',label:'Niederschlag nächste 3 h',value:next3?.peak?precipClass(next3.peak.v):next3?.complete&&r.filter(x=>x.t>=now&&x.t<=now+3*3600000).length>=3?next3.trend:'—',sub:next3?'DWD-Modell (MOSMIX)':''}],
   map:true,
   rows:[{icon:'❄',label:'Glätte',value:glatt,tone:a.level!=='none'||(ice&&!['Gering','Leicht'].includes(ice.max))?'warn':''},
