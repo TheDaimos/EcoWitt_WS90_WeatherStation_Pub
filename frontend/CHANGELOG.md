@@ -1,3 +1,9 @@
+## 3.8.54 – 2026-12-23 · DEV
+- **Pegel (WSV PEGELONLINE, Opt-in):** Neue PRO-Option „Pegel einbeziehen“ (`pro.gauges_enabled`, Standard aus). Eingeschaltet zeigt die DWD-Karte die nächsten Pegel (blau, rot über mittlerem Hochwasser), die Regionale Wetterlage eine Zeile „Pegel (WSV)“ mit Wasserstand und Trend. Stuft die WSV einen Pegel über MHW bzw. Höchstem Schifffahrtswasserstand ein, entsteht die gemessene Gefahr „Hochwasser“ – auch im Sensor `sensor.wetterstation_gefahr`. Benötigt WeatherRouter 1.0.7.2.
+- **Pollen:** Birke, Gräser, Erle ab 50, Beifuß ab 30, Ambrosia ab 20 Körner/m³ (CAMS-Modell über WeatherRouter) ergeben die Gefahr „Starker Pollenflug“ (niedrigste Stufe), Karte und Sensor gleich.
+- Tests ergänzt (Gefahren, Pollen, Karte, Optionen); bestehende Prüfungen nur additiv um das neue Feld erweitert.
+- Rückfall: 3.8.53 (`ac9bf145`).
+
 ## 3.8.53 – 2026-12-23 · DEV
 - **Fehler behoben:** Fachkarten „Regionale Wetterlage“ und „Glätteentwicklung“ zeigten „Amtliche Warnungen: Nicht verfügbar“, obwohl die DWD-Abfrage erfolgreich war (falsche Statusnamen). Jetzt: „Keine“, „Eingeschränkt“ (mit Grund), „Wird geprüft …“, „Veraltet“ oder „Nicht verfügbar“ mit Ursache.
 - **Sensor `sensor.wetterstation_gefahr`** berücksichtigt jetzt auch amtliche DWD-Warnungen (gleiche Zuordnung wie die Karte).

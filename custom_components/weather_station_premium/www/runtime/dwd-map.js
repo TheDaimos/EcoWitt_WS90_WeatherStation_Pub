@@ -2,9 +2,9 @@
    MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
-import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.53';
-import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.53';
-import {radarHaloUrl,registerRadarHalo} from './radar-halo.js?v=3.8.53';
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.54';
+import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.54';
+import {radarHaloUrl,registerRadarHalo} from './radar-halo.js?v=3.8.54';
 
 export const MAPLIBRE_VERSION='6.6.0';
 export const MAP_STYLES=Object.freeze({
@@ -17,7 +17,7 @@ export const MAP_STYLES=Object.freeze({
  bronze:{label:'Bronze',sub:'Premium · warm',url:'https://tiles.openfreemap.org/styles/positron',dark:false,palette:{land:'#efe6d8',water:'#c8d4d8',road:'#f8f1e6',roadCase:'#c8a882',green:'#e4e2cf',built:'#e6dccd',text:'#5a4632',halo:'#f6efe4'}},
  graphit:{label:'Graphit',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#22262b',water:'#151a20',road:'#3a4048',roadCase:'#2b3036',green:'#232a27',built:'#2a2e34',text:'#b8bec6',halo:'#1a1d21'}},
  mitternacht:{label:'Mitternachtsblau',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#101c2a',water:'#0a1320',road:'#26394b',roadCase:'#1a2a3a',green:'#12222a',built:'#16243a',text:'#a9b8c8',halo:'#0b1420'}}});
-/* 3.8.53: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
+/* 3.8.54: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
 export function recolorStyle(json,pal){
  const st=JSON.parse(JSON.stringify(json));const role=l=>{const id=(l.id||'').toLowerCase(),sl=(l['source-layer']||'').toLowerCase();
   if(l.type==='background')return 'land';if(sl==='water'||/water|ocean|river|lake/.test(id))return 'water';
@@ -53,7 +53,7 @@ export function destination(lat,lon,km,az){
 export function circle(lat,lon,km,steps=96){const ring=[];for(let i=0;i<=steps;i++)ring.push(destination(lat,lon,km,i*360/steps));return ring;}
 const dec1=v=>String(Math.round(v*10)/10).replace('.',',');
 export function stationLabel(s){const p=[];if(Number.isFinite(s?.temperature_c))p.push(dec1(s.temperature_c)+' °C');if(Number.isFinite(s?.wind_gust_kmh))p.push('Böe '+Math.round(s.wind_gust_kmh));if(Number.isFinite(s?.precipitation_10min_mm)&&s.precipitation_10min_mm>0)p.push(dec1(s.precipitation_10min_mm*6)+' mm/h');return p.join(' · ');}
-export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion=null,stations=null}){
+export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion=null,stations=null,gauges=null}){
  const r=clampRadius(radius),stages=stageThresholds(r);
  const rings={type:'FeatureCollection',features:stages.map((km,i)=>({type:'Feature',properties:{stage:i+1,outer:i===0},geometry:{type:'LineString',coordinates:circle(lat,lon,km)}}))};
  const area={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circle(lat,lon,r)]}}]};
@@ -72,16 +72,18 @@ export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion
  const stationFc={type:'FeatureCollection',features:(Array.isArray(stations)?stations:[]).filter(s=>Number.isFinite(s?.latitude)&&Number.isFinite(s?.longitude)).map(s=>({type:'Feature',
   properties:{name:s.name||'',label:stationLabel(s),gust:Number.isFinite(s.wind_gust_kmh)?s.wind_gust_kmh:-1,rain:Number.isFinite(s.precipitation_10min_mm)?s.precipitation_10min_mm:-1},
   geometry:{type:'Point',coordinates:[s.longitude,s.latitude]}}))};
- return {rings,area,home,strike,motion:motionFc,stations:stationFc,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
+ const gaugeFc={type:'FeatureCollection',features:(Array.isArray(gauges)?gauges:[]).filter(g=>Number.isFinite(g?.latitude)&&Number.isFinite(g?.longitude)).map(g=>({type:'Feature',
+  properties:{label:(g.water||g.name||'')+' '+g.water_level_cm+' cm'+(g.trend==='steigend'?' ↑':g.trend==='fallend'?' ↓':''),high:g.state_mnw_mhw==='high'?1:0},geometry:{type:'Point',coordinates:[g.longitude,g.latitude]}}))};
+ return {rings,area,home,strike,motion:motionFc,stations:stationFc,gauges:gaugeFc,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
 }
 
 /* ---------- Laden ---------- */
 let loading=null;
 export function loadMapLibre(){
- if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.53',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.54',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.53',import.meta.url).href;root.appendChild(l);}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.54',import.meta.url).href;root.appendChild(l);}
 const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
 
 const RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -120,8 +122,10 @@ function addRadarAndBorders(map,state){
 function addLayers(map,f,state={}){
  try{addRadarAndBorders(map,state);}catch{}
  const add=(id,data)=>{if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data});};
- add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);add('wsp-motion',f.motion);add('wsp-stations',f.stations);
+ add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);add('wsp-motion',f.motion);add('wsp-stations',f.stations);add('wsp-gauges',f.gauges);
  const layer=l=>{if(!map.getLayer(l.id))map.addLayer(l);};
+ layer({id:'wsp-gauge-dot',type:'circle',source:'wsp-gauges',paint:{'circle-radius':5,'circle-color':['case',['==',['get','high'],1],'#ff5a4a','#2f7fd8'],'circle-stroke-color':'#e8eef5','circle-stroke-width':1.5}});
+ layer({id:'wsp-gauge-label',type:'symbol',source:'wsp-gauges',layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':10,'text-offset':[0,1.1],'text-anchor':'top'},paint:{'text-color':'#cfe4ff','text-halo-color':'#0b1322','text-halo-width':1.2}});
  layer({id:'wsp-station-dot',type:'circle',source:'wsp-stations',paint:{'circle-radius':5,'circle-color':['case',['>=',['get','gust'],65],'#e0794f',['>',['get','rain'],0],'#4aa8ff','#e9cf96'],'circle-stroke-color':'#0b1322','circle-stroke-width':1.5}});
  layer({id:'wsp-station-label',type:'symbol',source:'wsp-stations',layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':10,'text-offset':[0,1.1],'text-anchor':'top','text-allow-overlap':false},paint:{'text-color':'#f1e3c2','text-halo-color':'#0b1322','text-halo-width':1.2}});
  layer({id:'wsp-motion-line',type:'line',source:'wsp-motion',filter:['!=',['get','part'],'rain'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4aa8ff','line-width':3,'line-opacity':0.9}});

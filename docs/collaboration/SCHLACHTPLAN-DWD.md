@@ -121,3 +121,6 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 
 ### 2026-12-23 abends · WSP 3.8.53 / WR 1.0.7.1
 Vollständige Übergabe: [`docs/V3.8.53-UEBERGABE-GEFAHREN-UMGEBUNG.md`](../V3.8.53-UEBERGABE-GEFAHREN-UMGEBUNG.md). Kurz: Warnstatus-Fehler behoben, Warnungen im Sensor, Stationsring, Hochwasser/Sturmflut (Warnungen), Hitze, UV, Selbstkorrektur. Offen: Pegel/BSH als WR-Provider (Freigabe nötig), Pollen, Realabnahme VM109.
+
+### 2026-12-23 spät · WSP 3.8.54 / WR 1.0.7.2
+Pegel (WSV PEGELONLINE, von Christian freigegeben, Opt-in) und Pollen (CAMS, über bestehenden WR-Provider) ergänzt; Nachtrag in der Übergabe. Einbau-Reihenfolge: WR 1.0.7.2 → WSP 3.8.54. Offen: BSH-Wasserstandsvorhersage (nicht freigegeben), Realabnahme VM109.
