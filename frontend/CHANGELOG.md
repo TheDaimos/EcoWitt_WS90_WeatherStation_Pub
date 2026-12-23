@@ -1,3 +1,6 @@
+## 3.8.48 – 2026-12-23 · DEV
+- Originaler Neujahrsgruß ab 00:00:10 Uhr am 1. Januar, ohne vorgezogene dauerhafte Signierung im Dialog. Die Live-Uhr unterstützt mobilen Zwei-Finger-Zoom und Verschieben.
+
 ## 3.8.47 – 2026-12-23 · DEV
 - Silberne Taschenuhr mit Sprung und Salto unter dem Logo. Ein eigener Dialog zeigt die Live-Uhr mit der Signierung von Alkje & Christian.
 - Sichtbar von drei Tagen vor dem ersten Advent bis einschließlich 6. Januar. Kleine örtliche Feuerwerkseffekte beginnen am 27. Dezember.

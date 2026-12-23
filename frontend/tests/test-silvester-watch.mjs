@@ -19,12 +19,12 @@ test('season begins three days before first Advent, fireworks on December 27, en
  assert.equal(state(2033,11,24,0).visible,true);
 });
 
-test('clock opens the live personal edition with an exclusive parent greeting',()=>{
+test('clock delegates the greeting to the original New Year sequence',()=>{
  const url=new URL(SILVESTER_LIVE_URL);
  assert.equal(url.origin,'https://thedaimos.github.io');
  assert.equal(url.pathname,'/Silvester-countdown-pub/ac/');
  assert.equal(url.searchParams.has('demo'),false);
- assert.equal(url.searchParams.get('sig'),'off');
+ assert.equal(url.searchParams.get('sig'),'newyear');
 });
 
 test('miniature keeps the original layers, an independent button and reduced motion',()=>{
@@ -50,7 +50,7 @@ test('opening is deduplicated and closing removes the remote iframe',()=>{
  const card={shadowRoot:root};
  openSilvesterWatch(card,name=>name+'.webp');
  assert.equal(elements.length,1);assert.equal(dialog.open,true);assert.equal(iframe.src,SILVESTER_LIVE_URL);
- assert.match(dialog.innerHTML,/wünschen/);assert.match(dialog.innerHTML,/Alkje &amp; Christian/);
+ assert.doesNotMatch(dialog.innerHTML,/<footer|wünschen|Alkje &amp; Christian/);
  assert.match(dialog.innerHTML,/referrerpolicy="no-referrer"/);
  openSilvesterWatch(card,name=>name+'.webp');assert.equal(elements.length,1);
  closeSilvesterWatch(card);assert.equal(elements.length,0);assert.equal(button.focused,true);

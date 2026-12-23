@@ -1,9 +1,8 @@
-import {silvesterWatchSeason,stopSilvesterWatch} from './silvester-watch-season.js?v=3.8.47';
-export {syncSilvesterWatch} from './silvester-watch-season.js?v=3.8.47';
+import {silvesterWatchSeason,stopSilvesterWatch} from './silvester-watch-season.js?v=3.8.48';
+export {syncSilvesterWatch} from './silvester-watch-season.js?v=3.8.48';
 /* Original watch artwork © Christian Köhler, Silvester-countdown-pub.
    Miniature choreography from the owner's accepted silver-watch preview. */
-export const SILVESTER_LIVE_URL='https://thedaimos.github.io/Silvester-countdown-pub/ac/?sig=off';
-const FONTS='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Parisienne&display=swap';
+export const SILVESTER_LIVE_URL='https://thedaimos.github.io/Silvester-countdown-pub/ac/?sig=newyear';
 
 export function silvesterWatchMarkup(asset,date=new Date()){
  const visible=silvesterWatchSeason(date).visible;
@@ -21,11 +20,7 @@ export function openSilvesterWatch(card,asset){
  const document=root.ownerDocument,dialog=document.createElement('dialog');
  dialog.className='wsp-silvester-dialog';
  dialog.setAttribute('aria-label','Silvester-Taschenuhr · Live');
- dialog.innerHTML=`<header><span>Silvester-Taschenuhr</span><button type="button" data-silvester-close aria-label="Schließen" autofocus><img src="${asset('close-premium')}" alt=""></button></header><iframe title="Originale Silvester-Taschenuhr · Live" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe><footer><span>wünschen</span><strong>Alkje &amp; Christian</strong></footer>`;
- if(!document.querySelector('[data-wsp-silvester-fonts]')){
-  const link=document.createElement('link');link.rel='stylesheet';link.href=FONTS;
-  link.setAttribute('data-wsp-silvester-fonts','');document.head.append(link);
- }
+ dialog.innerHTML=`<header><span>Silvester-Taschenuhr</span><button type="button" data-silvester-close aria-label="Schließen" autofocus><img src="${asset('close-premium')}" alt=""></button></header><iframe title="Originale Silvester-Taschenuhr · Live" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>`;
  dialog.addEventListener('click',event=>{if(event.target===dialog||event.target.closest?.('[data-silvester-close]'))dialog.close();});
  dialog.addEventListener('keydown',event=>{if(event.key!=='Escape')return;event.preventDefault();event.stopPropagation();dialog.close();});
  dialog.addEventListener('close',()=>{dialog.remove();root.querySelector('[data-silvester-watch]')?.focus({preventScroll:true});},{once:true});
@@ -72,10 +67,9 @@ export const silvesterWatchCSS=`
 @keyframes wsp-sw-shadow{0%,100%{transform:translateX(-50%)}12%{transform:translateX(calc(-50% - 13px)) scaleX(.91)}24%{transform:translateX(calc(-50% + 13px)) scaleX(.92)}39%{transform:translateX(calc(-50% - 5px)) scale(1.05,1)}56%{transform:translateX(calc(-50% + 2px)) scale(.58,.68);opacity:.46}72%{transform:translateX(calc(-50% + 8px)) scale(1.03,1)}82%{transform:translateX(calc(-50% + 4px)) scale(.84,.9);opacity:.82}}
 @keyframes wsp-sw-balance{from{transform:rotate(-210deg)}to{transform:rotate(210deg)}}
 .wsp-silvester-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;border:2px solid #9faebd;border-radius:18px;width:min(460px,calc(100vw - 20px));height:min(740px,calc(100dvh - 20px));max-width:none;max-height:none;overflow:hidden;background:#050506;color:#e6ecf5;box-shadow:0 18px 70px #000b}
-.wsp-silvester-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.wsp-silvester-dialog::backdrop{background:#03060be6}
+.wsp-silvester-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}.wsp-silvester-dialog::backdrop{background:#03060be6}
 .wsp-silvester-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 12px;border-bottom:1px solid #76889b44;background:#17212e;font:600 16px/1.3 Georgia,serif;color:#e7edf5}
 .wsp-silvester-dialog [data-silvester-close]{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:3px;border:0;background:transparent;cursor:pointer}.wsp-silvester-dialog [data-silvester-close]>img{display:block;width:36px;height:36px;object-fit:contain}.wsp-silvester-dialog [data-silvester-close]:focus-visible{outline:2px solid #c9dcf4;outline-offset:-2px;border-radius:8px}
 .wsp-silvester-dialog>iframe{width:100%;height:100%;min-height:0;border:0;background:#050506}
-.wsp-silvester-dialog>footer{padding:9px 16px 14px;text-align:center;background:#050506}.wsp-silvester-dialog>footer>span{display:block;color:#d9c08a;font:italic 500 18px/1.15 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em}.wsp-silvester-dialog>footer>strong{display:block;font:400 clamp(29px,8vw,40px)/1.2 'Parisienne','Brush Script MT',cursive;background:linear-gradient(180deg,#fff4cf,#f0c870 42%,#c48a2c 72%,#8e5d17);background-clip:text;-webkit-background-clip:text;color:transparent}
 @media(prefers-reduced-motion:reduce){.wsp-silvester-trigger *{animation:none!important}}
 `;
