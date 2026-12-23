@@ -1,3 +1,7 @@
+## 3.8.49 – 2026-12-23 · DEV
+- PRO-Stempel als überlappender Bestandteil des gemeinsamen Wetterstationslogos. „powered by · WeatherRouter“ steht als gemeinsame Zeile darunter; die separate Stempelspalte entfällt.
+- Originalgrafiken, About-Zugang, PRO-Diagnose und saisonale Taschenuhr bleiben erhalten.
+
 ## 3.8.48 – 2026-12-23 · DEV
 - Die Signierung „wünschen Alkje & Christian“ folgt wieder der Originalanimation: ab 1. Januar, 00:00:10 Uhr, mit etwa drei Sekunden Einblendung. Der dauerhafte Dialogfuß entfällt.
 - Die persönliche Live-Uhr unterstützt eigenen Zwei-Finger-Zoom und Verschieben im mobilen Dialog; die Korrektur liegt in der gemeinsam verwendeten Zoomsteuerung des Originalprojekts.

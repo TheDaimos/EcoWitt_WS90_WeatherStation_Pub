@@ -112,8 +112,8 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=compact]{--fit-dial:74px}
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=maximized]{--fit-dial:118px}
 /* V3.6.5: the operator's gold brand lockup replaces the typeset wordmark, emblem line and edition (kept for screen readers). */
-.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack>.wsp-brand-lockup-img{display:block;width:100%;max-width:214px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
-.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack:has(>.wsp-brand-lockup-img)>:is(.wsp-wordmark,.wsp-emblem-line,.wsp-edition){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}/* V3.6.6 Gläserne Instrumente (operator option, Wetterdarstellung): every instrument tile becomes the lunar window's
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-signature>.wsp-brand-stack>.wsp-brand-lockup-img{display:block;width:100%;max-width:214px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-signature>.wsp-brand-stack:has(>.wsp-brand-lockup-img)>:is(.wsp-wordmark,.wsp-emblem-line,.wsp-edition){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}/* V3.6.6 Gläserne Instrumente (operator option, Wetterdarstellung): every instrument tile becomes the lunar window's
    glass, more open, so the sky layer behind the tiles (stars, shooting stars, meteors, aurora, clouds) stays visible and
    glides on behind the instruments instead of ending at the tile edge. Off = the original opaque tiles, unchanged. */
 .shell[data-glass-instruments=on] :is(section.panel,.view-hero,.detail-panel,.detail-card){

@@ -3,8 +3,8 @@
    offers at least one capability WSP actually uses for DWD. Derived from the existing
    router session only (no request, no timer). Switching off is debounced against short
    transport losses; an absent, disabled or incompatible router ends PRO at once. */
-import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.48';
-import {VIEWS} from './views.js?v=3.8.48';
+import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.49';
+import {VIEWS} from './views.js?v=3.8.49';
 
 export const PRO_HOLD_MS=90000;
 export const PRO_CAPABILITIES=Object.freeze([...dwdReferenceFields.map(f=>f.id),'weather.warning.official',
@@ -26,16 +26,16 @@ export function proState(c,now=Date.now()){
 
 /* DWD-006 S3 · stamp and DWD/Standard switch (design accepted by Christian Köhler 2026-12-19).
    Both start hidden; paintPro only toggles visibility and moves the existing status button into a
-   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.48. */
+   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.49. */
 /* Stempelgrafik: Christian Köhlers PRO-Stempel aus GewitterRadar (gewitterradar-pro-wordmark-v1.png, GR 183c8fd1),
    bewusst mit den Lücken des Originals freigestellt (Wunsch Christian 19.12.2026). */
-export const proStampMarkup=asset=>'<button type="button" class="wsp-pro-stamp" data-pro-stamp hidden title="WeatherRouter PRO · Status anzeigen" aria-label="PRO-Modus aktiv · Status anzeigen"><img src="'+asset('wsp-pro-stamp')+'" alt="PRO" width="330" height="233" draggable="false"><span class="wsp-pro-by">powered by · <i>WeatherRouter</i></span></button>';
+export const proStampMarkup=asset=>'<button type="button" class="wsp-pro-stamp" data-pro-stamp hidden title="WeatherRouter PRO · Status anzeigen" aria-label="PRO-Modus aktiv · Status anzeigen"><img src="'+asset('wsp-pro-stamp')+'" alt="PRO" width="330" height="233" draggable="false"></button><span class="wsp-pro-by" data-pro-by hidden>powered by · <i>WeatherRouter</i></span>';
 export const proSwitchMarkup=()=>'<span class="dwd-mode-switch" data-dwd-switch role="group" aria-label="Ansicht DWD oder Standard" hidden><button type="button" data-dwd-mode="dwd" aria-pressed="false">DWD</button><button type="button" data-dwd-mode="standard" aria-pressed="false">Standard</button></span>';
 export function counterpart(choice){if(typeof choice!=='string')return null;const base=choice.endsWith('_dwd')?choice.slice(0,-4):choice;return Object.hasOwn(VIEWS,base)?{base,dwd:base+'_dwd',isDwd:choice.endsWith('_dwd')}:null;}
 export function paintPro(c,now=Date.now()){
  const r=c.shadowRoot;if(!r)return null;const p=proState(c,now),stamp=r.querySelector('[data-pro-stamp]'),row0=r.querySelector('.system-drawer .status-row');let sw=r.querySelector('[data-dwd-switch]');if(!sw&&row0){row0.insertAdjacentHTML('beforeend',proSwitchMarkup());sw=row0.lastElementChild;}const row=r.querySelector('.system-drawer .status-row'),status=row?.querySelector('[data-status]');
  autoSwap(c,p);
- if(stamp)stamp.hidden=!p.active;
+ if(stamp)stamp.hidden=!p.active;const by=r.querySelector('[data-pro-by]');if(by)by.hidden=!p.active;
  const pair=row?.querySelector('.dwd-status-pair'),cp=p.active?counterpart(c._viewChoice):null;
  if(sw&&status&&row){
   if(cp){if(!pair){const n=document.createElement('span');n.className='dwd-status-pair';status.before(n);n.append(sw,status);}sw.hidden=false;for(const b of sw.querySelectorAll('[data-dwd-mode]'))b.setAttribute('aria-pressed',String((b.dataset.dwdMode==='dwd')===cp.isDwd));}
@@ -49,16 +49,19 @@ export function proClick(c,e){
  const want=b.dataset.dwdMode==='dwd'?cp.dwd:cp.base;setModePref(cp.base,b.dataset.dwdMode==='dwd'?'dwd':'standard');if(want!==c._viewChoice)c._setPreset(want);paintPro(c);return 'switch';
 }
 export const proCSS=`
-.wsp-brand-stack{position:relative}
-.shell>header>.aie-brand.wsp-brand-lockup:has(>.wsp-pro-stamp:not([hidden])){display:grid;grid-template-columns:minmax(0,214px) 74px;column-gap:4px;align-items:center}
-.wsp-pro-stamp{grid-column:2;grid-row:1;display:grid;justify-items:center;align-content:center;min-height:44px;min-width:0;cursor:pointer;background:none;border:0;padding:0;font:inherit}
-.wsp-pro-stamp[hidden]{display:none}
-.wsp-pro-stamp img{display:block;width:min(100%,74px);height:auto;filter:drop-shadow(0 1px 1px #0006)}
-.wsp-pro-stamp:focus-visible{outline:2px solid #e9cf96;outline-offset:2px;border-radius:4px}
-.wsp-pro-by{display:block;font-family:var(--primary-font-family,system-ui,sans-serif);font-size:9px;line-height:1.15;text-align:center;color:#c9cfd9}
-.wsp-pro-by i{display:block;font-style:normal;color:#e5ca95}
-@container station (min-width:760px){.shell>header:has(>.aie-brand>.wsp-pro-stamp:not([hidden])){grid-template-columns:minmax(0,292px) minmax(0,1fr) auto}.shell>header:has(>.aie-brand>.wsp-pro-stamp:not([hidden])):has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto}}
-@container station (max-width:600px){.shell>header>.aie-brand.wsp-brand-lockup:has(>.wsp-pro-stamp:not([hidden])){grid-template-columns:minmax(0,1fr) 60px}}
+/* One compact visual mark, with independent About and PRO interactions. */
+.wsp-brand-signature{position:relative;display:block;width:100%;max-width:214px;min-width:0}
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-signature:has(>.wsp-pro-stamp:not([hidden])){max-width:260px}
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-signature:has(>.wsp-pro-stamp:not([hidden]))>.brand.wsp-brand-stack{width:82%;padding:0;gap:0;display:block}
+.wsp-pro-stamp{position:absolute;z-index:2;right:0;top:-3px;display:grid;place-items:start center;width:31.5%;max-width:82px;min-width:44px;min-height:44px;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.wsp-pro-stamp[hidden],.wsp-pro-by[hidden]{display:none}
+.wsp-pro-stamp img{display:block;width:100%;max-width:82px;height:auto;filter:drop-shadow(0 1px 1px #0006)}
+.wsp-pro-stamp:focus-visible{outline:2px solid #e9cf96;outline-offset:1px;border-radius:4px}
+.wsp-pro-by{display:block;position:relative;margin:0;text-align:center;white-space:nowrap;font:italic 10px/1.3 Georgia,serif;color:#c9cfd9}
+.wsp-pro-by i{font-style:normal;color:#e5ca95}
+.shell>header>.aie-brand.wsp-brand-lockup:has(.wsp-pro-stamp:not([hidden]))>.wsp-silvester-ornament{width:82%;max-width:213.2px}
+@container station (min-width:760px){.shell>header:has(.wsp-brand-signature>.wsp-pro-stamp:not([hidden])){grid-template-columns:minmax(0,260px) minmax(0,1fr) auto}.shell>header:has(.wsp-brand-signature>.wsp-pro-stamp:not([hidden])):has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto}}
+@container station (max-width:600px){.wsp-pro-by{font-size:8px}}
 .dwd-status-pair{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
 .dwd-mode-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:#0d0f14cc;box-shadow:inset 0 0 0 1px #c8ccd455}
 .dwd-mode-switch[hidden]{display:none}
