@@ -63,3 +63,10 @@ test('motion arrow points from upstream to home, rain dot at nearest wet distanc
  assert.equal(mf({lat:53.8,lon:9.9}).motion.features.length,0);
  assert.equal(mf({lat:53.8,lon:9.9,motion:{motion:{status:'not_assessable'}}}).motion.features.length,0);
 });
+import {stationLabel,mapFeatures as mf2} from '../dwd-map.js';
+test('station ring on the map: labels and points',()=>{
+ const st=[{station_id:'1',name:'Quickborn',latitude:53.73,longitude:9.9,distance_km:12,temperature_c:1.46,wind_gust_kmh:72.4,precipitation_10min_mm:0.1},{station_id:'2',latitude:null,longitude:1}];
+ assert.equal(stationLabel(st[0]),'1,5 °C · Böe 72 · 0,6 mm/h');
+ const f=mf2({lat:53.8,lon:9.9,stations:st});assert.equal(f.stations.features.length,1);assert.equal(f.stations.features[0].properties.gust,72.4);
+ assert.equal(mf2({lat:53.8,lon:9.9}).stations.features.length,0);
+});

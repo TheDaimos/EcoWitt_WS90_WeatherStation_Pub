@@ -119,5 +119,51 @@
   },
   "ids": [],
   "sources": []
+ },
+ {
+  "name": "ring station storm gust",
+  "in": {
+   "road": null,
+   "flags": [],
+   "gust": 30,
+   "stations": [
+    {
+     "name": "Quickborn",
+     "distance_km": 12.3,
+     "wind_gust_kmh": 78,
+     "temperature_c": 4,
+     "precipitation_10min_mm": 0
+    }
+   ]
+  },
+  "ids": [
+   "sturmboeen"
+  ],
+  "sources": [
+   "measured"
+  ]
+ },
+ {
+  "name": "ring station freezing precipitation",
+  "in": {
+   "road": null,
+   "flags": [],
+   "gust": null,
+   "stations": [
+    {
+     "name": "X",
+     "distance_km": 20,
+     "wind_gust_kmh": 20,
+     "temperature_c": 0.2,
+     "precipitation_10min_mm": 0.1
+    }
+   ]
+  },
+  "ids": [
+   "freezing_wet"
+  ],
+  "sources": [
+   "measured"
+  ]
  }
 ]

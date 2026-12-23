@@ -4,9 +4,9 @@ import {forecastHazards} from './hazards.js?v=3.8.52';
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.52';
+import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.52';
 import {motionSummary} from './precip-motion.js?v=3.8.52';
-import {mountDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.52';
+import {mountDwdMap,destroyDwdMap,stationLabel} from './dwd-map.js?v=3.8.52';
 import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.52';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.52';
@@ -163,6 +163,10 @@ const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
 /* Zugrichtung schaut so weit voraus wie der eingestellte Beobachtungsraum (mindestens 20 km). */
 const motionRadius=c=>Math.max(20,proSettings(c._rawHass||c._hass).radius||30);
 const motion=c=>cached(c,'motion:'+motionRadius(c),()=>precipitationMotion(c,{radius:motionRadius(c)}));
+/* Stationsring im Beobachtungsraum (höchstens 100 km, 6 Stationen). */
+const ringRadius=c=>Math.max(5,Math.min(100,proSettings(c._rawHass||c._hass).radius||30));
+const ring=c=>cached(c,'ring:'+ringRadius(c),()=>stationRing(c,{radius:ringRadius(c)}));
+export function cachedRing(c){const e=store(c).get('ring:'+ringRadius(c));return e&&'v' in e&&e.v?.status==='available'?e.v.stations||[]:[];}
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
 export function cachedMotion(c){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?e.v:null;}
 export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?motionSummary(e.v,now):null;}
@@ -175,7 +179,7 @@ export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;
  c._fkPrefetchAt=now;
- (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}try{await motion(c);}catch{}})();
+ (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}try{await motion(c);}catch{}try{await ring(c);}catch{}})();
  return true;
 }
 
@@ -276,7 +280,7 @@ export async function regionCard(c,now=Date.now()){
   kpis:[{icon:'📣',label:'Amtliche Warnungen',value:act.length?act.length+' Meldung'+(act.length===1?'':'en'):warningStatusText(w).value,sub:act[0]?(act[0].event||act[0].headline):warningStatusText(w).sub,tone:act.length?'alert':w.status==='partial'||w.status==='stale'?'warn':''},
    {icon:'☂',label:'Niederschlag nächste 3 h',value:next3?.peak?precipClass(next3.peak.v):next3?.complete&&r.filter(x=>x.t>=now&&x.t<=now+3*3600000).length>=3?next3.trend:'—',sub:next3?'DWD-Modell (MOSMIX)':''}],
   map:true,
-  rows:[{icon:'❄',label:'Glätte',value:glatt,tone:a.level!=='none'||(ice&&!['Gering','Leicht'].includes(ice.max))?'warn':''},
+  rows:[...(()=>{const st=cachedRing(c).filter(x=>stationLabel(x));return st.length?[{icon:'⌖',label:'Messstationen im Umkreis (DWD, 10 min)',value:st.slice(0,3).map(x=>(x.name||x.station_id)+' '+Math.round(x.distance_km)+' km: '+stationLabel(x)).join(' · ')}]:[];})(),{icon:'❄',label:'Glätte',value:glatt,tone:a.level!=='none'||(ice&&!['Gering','Leicht'].includes(ice.max))?'warn':''},
    {icon:'≡',label:'Nebel (eigene Station)',value:fogHint(t,td,rh)||'—'},
    {icon:'☔',label:'Niederschlag (6 h)',value:ps?.begin?precipClass(ps.peak?.v)+' ab '+hm(ps.begin):ps?.complete&&r.length>=6?ps.trend:'—'},
    {icon:'ϟ',label:'Gewitter (Beobachtungsraum '+rad+' km)',value:!lg?'—':lg.present&&lg.km<=rad?'Blitze '+Math.round(lg.km)+' km':'Keine Blitze',tone:lg?.present&&lg.km<=rad?'alert':''},
@@ -300,7 +304,7 @@ export function openFachkarte(c,asset,kind='road'){
 }
 function mountRegionMap(c,slot){
  const l=locationContext(c._rawHass||c._hass),ps=proSettings(c._rawHass||c._hass);
- void mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c),motion:cachedMotion(c)});
+ void mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c),motion:cachedMotion(c),stations:cachedRing(c)});
  const m=c.shadowRoot?.querySelector('.menu');if(m&&!m._fkCloseHook){m._fkCloseHook=true;m.addEventListener('close',()=>{if(m.open||!m.querySelector('[data-fk-map-slot]'))return;destroyDwdMap(c);const pop=c.shadowRoot?.querySelector('.dwd-messages-pop');if(pop&&!pop.hidden)c._onDwdMessagesToggle?.(true,pop);});}
 }
 export function fachkarteClick(c,asset,b){const k=b?.dataset?.fachkarte;if(!k)return false;openFachkarte(c,asset,k);return true;}

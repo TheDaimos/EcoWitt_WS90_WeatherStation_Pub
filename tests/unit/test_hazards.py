@@ -11,7 +11,7 @@ CASES = json.loads((ROOT / "tests/fixtures/hazard-cases.json").read_text())
 @pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
 def test_same_cases_as_frontend(case):
     i = case["in"]; road = i.get("road") or {}
-    r = hz.assess_hazards(road.get("level"), road.get("kind"), i.get("flags"), i.get("gust"))
+    r = hz.assess_hazards(road.get("level"), road.get("kind"), i.get("flags"), i.get("gust"), stations=i.get("stations"))
     assert [h["id"] for h in r] == case["ids"] and [h["source"] for h in r] == case["sources"]
 
 

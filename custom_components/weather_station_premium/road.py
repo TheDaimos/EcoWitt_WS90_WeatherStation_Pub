@@ -268,6 +268,7 @@ class RoadMonitor:
         self._busy = False
         self.forecast_hazards: list[dict] = []
         self.warnings: list[dict] = []
+        self.stations: list[dict] = []
         self.states: dict[str, tuple[Any, dict]] = entity_states(None, None, None, {"grund": "noch_nicht_geprueft"})
 
     def state(self, eid: str) -> tuple[Any, dict]:
@@ -335,6 +336,16 @@ class RoadMonitor:
         except Exception:
             tz = None
         self.forecast_hazards = forecast_hazards(series.get("gusts", []), series.get("codes", []), series.get("temps", []), series.get("precip", []), now_ms=now_ms, tz=tz)
+        self.stations = []
+        if hasattr(mod, "async_consumer_station_ring"):
+            pro = (self._config() or {}).get("pro") or {}
+            req = {"contract_version": 1, "context": {"type": "point", "latitude": lat, "longitude": lon},
+                   "radius_km": max(5, min(100, int(pro.get("observation_radius_km", 30)))), "max_stations": 6, "consumer_id": "weather_station_premium"}
+            try:
+                res = await mod.async_consumer_station_ring(self.hass, req)
+                self.stations = res.get("stations", []) if isinstance(res, dict) and res.get("status") == "available" else []
+            except Exception:
+                self.stations = []
         from .hazards import WARNING_CAPABILITY, official_warnings
         self.warnings = []
         if hasattr(mod, "async_consumer_resolve"):

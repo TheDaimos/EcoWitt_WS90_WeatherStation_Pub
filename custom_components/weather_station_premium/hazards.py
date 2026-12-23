@@ -36,7 +36,7 @@ def gust_class(kmh: Any) -> str | None:
     return next((c for m, c in GUST_CLASSES if v >= m), None)
 
 
-def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None, forecast=None, warnings=None) -> list[dict]:
+def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None, forecast=None, warnings=None, stations=None) -> list[dict]:
     by: dict[str, dict] = {}
 
     def add(hid, source, detail):
@@ -61,6 +61,16 @@ def assess_hazards(road_level: str | None = None, road_kind: str | None = None, 
         add(gc, "measured", f"Böe {round(_num(gust))} km/h an der eigenen Station")
     elif "storm" in fl or "storm_gust" in fl:
         add("sturmboeen", "possible", "Eigene Station: Sturm")
+    for st in stations or []:
+        sg = _num(st.get("wind_gust_kmh"))
+        sc = gust_class(sg)
+        dist = _num(st.get("distance_km"))
+        where = f" an Station {st.get('name') or st.get('station_id') or ''}" + (f" ({round(dist)} km)" if dist is not None else "")
+        if sc:
+            add(sc, "measured", f"Böe {round(sg)} km/h{where}")
+        rr, tt = _num(st.get("precipitation_10min_mm")), _num(st.get("temperature_c"))
+        if rr is not None and rr > 0 and tt is not None and tt <= 0.5:
+            add("freezing_wet", "measured", f"Niederschlag bei {_dec(tt)} °C{where}")
     return sorted(by.values(), key=lambda h: (-h["rank"], -SOURCE_RANK[h["source"]]))
 
 

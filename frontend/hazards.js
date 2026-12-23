@@ -65,7 +65,7 @@ export function forecastHazards({gusts=[],codes=[],temps=[],precip=[],hours=12,n
 
 /* road = assessRoad()-Ergebnis, warnings = dwdWarningSnapshot().items, flags = AIE-Zustände,
    gust = aktuelle Böe der eigenen Station in km/h. Ergebnis: sortierte, deduplizierte Liste. */
-export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast=[]}={}){
+export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast=[],stations=[]}={}){
  const by=new Map();
  const add=(id,source,detail)=>{if(!id||!(id in HAZARD_RANK))return;const prev=by.get(id);
   if(!prev||SOURCE_RANK[source]>SOURCE_RANK[prev.source])by.set(id,{id,source,detail,rank:HAZARD_RANK[id],title:HAZARD_TITLE[id],icon:HAZARD_ICON[id],source_label:SOURCE_LABEL[source]});};
@@ -76,6 +76,10 @@ export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast
  const g=num(gust),gc=gustClass(g);
  if(gc)add(gc,'measured','Böe '+Math.round(g)+' km/h an der eigenen Station');
  else if(flags.includes?.('storm')||flags.includes?.('storm_gust'))add('sturmboeen','possible','Eigene Station: Sturm');
+ /* Stationsring: gemessene Böen und gefrierender Niederschlag an DWD-Stationen im Beobachtungsraum. */
+ for(const st of Array.isArray(stations)?stations:[]){const sg=num(st?.wind_gust_kmh),sc=gustClass(sg),where=' an Station '+(st.name||st.station_id||'')+(num(st.distance_km)!==null?' ('+Math.round(st.distance_km)+' km)':'');
+  if(sc)add(sc,'measured','Böe '+Math.round(sg)+' km/h'+where);
+  const rr=num(st?.precipitation_10min_mm),tt=num(st?.temperature_c);if(rr!==null&&rr>0&&tt!==null&&tt<=0.5)add('freezing_wet','measured','Niederschlag bei '+String(Math.round(tt*10)/10).replace('.',',')+' °C'+where);}
  return [...by.values()].sort((a,b)=>b.rank-a.rank||SOURCE_RANK[b.source]-SOURCE_RANK[a.source]);
 }
 
