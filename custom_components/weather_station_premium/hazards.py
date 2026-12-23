@@ -8,14 +8,14 @@ from __future__ import annotations
 from typing import Any
 
 GUST_CLASSES = ((120, "orkan"), (105, "orkanartig"), (90, "schwere_sturmboeen"), (65, "sturmboeen"), (50, "windboeen"))
-HAZARD_RANK = {"black_ice": 100, "orkan": 96, "ice": 90, "orkanartig": 86, "snow": 80, "schwere_sturmboeen": 76, "freezing_wet": 72,
+HAZARD_RANK = {"black_ice": 100, "orkan": 96, "ice": 90, "orkanartig": 86, "storm_surge": 84, "flood": 70, "heat": 42, "uv": 25, "snow": 80, "schwere_sturmboeen": 76, "freezing_wet": 72,
                "frost": 60, "sturmboeen": 56, "thunder": 50, "heavy_rain": 45, "windboeen": 30, "fog": 20}
-HAZARD_TITLE = {"black_ice": "Blitzeis / Glatteis", "ice": "Eisglätte", "snow": "Schnee / Schneeglätte", "freezing_wet": "Überfrierende Nässe",
+HAZARD_TITLE = {"black_ice": "Blitzeis / Glatteis", "storm_surge": "Sturmflut", "flood": "Hochwasser", "heat": "Hitze", "uv": "Hohe UV-Strahlung", "ice": "Eisglätte", "snow": "Schnee / Schneeglätte", "freezing_wet": "Überfrierende Nässe",
                 "frost": "Frost / Reifglätte", "thunder": "Gewitter", "heavy_rain": "Starkregen", "fog": "Nebel", "orkan": "Orkanböen",
                 "orkanartig": "Orkanartige Böen", "schwere_sturmboeen": "Schwere Sturmböen", "sturmboeen": "Sturmböen", "windboeen": "Windböen"}
 SOURCE_RANK = {"warning": 4, "measured": 3, "forecast": 2, "possible": 1}
 ROAD_KIND = {"black_ice", "ice", "snow", "freezing_wet", "frost"}
-AIE_FLAG = {"freezing_rain_possible": "black_ice", "ice": "ice", "sunrise_ice_possible": "frost", "hoarfrost_possible": "frost",
+AIE_FLAG = {"uv_high": "uv", "freezing_rain_possible": "black_ice", "ice": "ice", "sunrise_ice_possible": "frost", "hoarfrost_possible": "frost",
             "snow_possible": "snow", "sleet_possible": "snow", "thunderstorm": "thunder", "heavy_rain": "heavy_rain", "fog_possible": "fog"}
 ENTITY_HAZARD = "sensor.wetterstation_gefahr"
 HAZARD_ENTITIES = (ENTITY_HAZARD,)
@@ -119,6 +119,50 @@ def _dec(v: float) -> str:
     return (str(int(x)) if x == int(x) else str(x)).replace(".", ",")
 
 
+HEAT_C, UV_HIGH = 30, 8
+FLOOD_CAPABILITY = "natural_hazards.flood.warning"
+UV_CAPABILITY = "weather.point.uv_index_max_today"
+
+
+def uv_hazard(value) -> dict | None:
+    v = _num(value)
+    return {"id": "uv", "t": 0, "detail": f"UV-Index heute bis {round(v)}" + (" (extrem)" if v >= 11 else " (sehr hoch)")} if v is not None and v >= UV_HIGH else None
+
+
+def flood_warnings(raw, now_ms: float) -> list[dict]:
+    """Wie floodWarnings() im Frontend: nur punktgefilterte hazard_feed-Antworten."""
+    from datetime import datetime
+    if not isinstance(raw, dict) or raw.get("status") != "ready" or (raw.get("resource") or {}).get("type") != "hazard_feed":
+        return []
+    p = (raw.get("resource") or {}).get("payload") or {}
+    sf = p.get("spatial_filter") or {}
+    if sf.get("mode") and sf.get("mode") != "point":
+        return []
+    out = []
+    for e in p.get("events") or []:
+        if not isinstance(e, dict) or not isinstance(e.get("headline"), str):
+            continue
+        period = "active"
+        until = e.get("expires") or e.get("ends")
+        try:
+            if until and datetime.fromisoformat(str(until).replace("Z", "+00:00")).timestamp() * 1000 <= now_ms:
+                period = "expired"
+        except ValueError:
+            pass
+        out.append({"event": str(e.get("event") or e.get("hazard_type") or "Hochwasser")[:250], "headline": e["headline"][:500], "period": period})
+    return out
+
+
+def first_number(raw) -> float | None:
+    p = ((raw or {}).get("resource") or {}).get("payload") or {}
+    vals = list(p.get("values").values()) if isinstance(p.get("values"), dict) else []
+    for v in [p.get("value"), *vals]:
+        n = v if isinstance(v, (int, float)) and not isinstance(v, bool) else (v.get("value") if isinstance(v, dict) else None)
+        if _num(n) is not None:
+            return float(n)
+    return None
+
+
 def forecast_hazards(gusts=(), codes=(), temps=(), precip=(), hours=12, now_ms=0, tz=None) -> list[dict]:
     """Reihen als [{'t': ms, 'v': Zahl|None}]. Ergebnis nach erstem Auftreten sortiert."""
     end = now_ms + hours * 3600000
@@ -160,6 +204,12 @@ def forecast_hazards(gusts=(), codes=(), temps=(), precip=(), hours=12, now_ms=0
     cold = next((p for p in tw if _num(p["v"]) <= 0), None)
     if cold:
         put("frost", cold["t"], f"Frost ab {_hm(cold['t'], tz)} (DWD MOSMIX)")
+    hot = None
+    for p in tw:
+        if _num(p["v"]) >= HEAT_C and (hot is None or _num(p["v"]) > _num(hot["v"])):
+            hot = p
+    if hot:
+        put("heat", hot["t"], f"Hitze bis {round(_num(hot['v']))} °C um {_hm(hot['t'], tz)} (DWD MOSMIX)")
     return sorted(out.values(), key=lambda h: h["t"])
 
 
@@ -182,6 +232,14 @@ import re as _re
 
 def warning_hazard(w: dict) -> str | None:
     t = (str(w.get("event") or "") + " " + str(w.get("headline") or "")).upper()
+    if _re.search(r"STURMFLUT|STORM SURGE", t):
+        return "storm_surge"
+    if _re.search(r"HOCHWASSER|ÜBERSCHWEMMUNG|FLOOD", t):
+        return "flood"
+    if "HITZE" in t:
+        return "heat"
+    if _re.search(r"UV-STRAHLUNG|UV-INDEX", t):
+        return "uv"
     if _re.search(r"GLATTEIS|BLITZEIS|GEFRIERENDE[MNRS]? (REGEN|SPRÜH|NIESEL)", t):
         return "black_ice"
     if _re.search(r"ORKANBÖEN|ORKAN\b", t) and "ORKANARTIG" not in t:

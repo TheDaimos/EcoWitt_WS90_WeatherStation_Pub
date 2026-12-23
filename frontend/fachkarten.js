@@ -1,10 +1,10 @@
-import {forecastHazards} from './hazards.js?v=3.8.52';
+import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard} from './hazards.js?v=3.8.52';
 /* Premium-Fachkarten (Masterkonzept §10.10; Schlachtplan F2/F3/F5) · Weather Station Premium by Christian Köhler.
    Eigene Kartenfamilie neben der unveränderten Wetterstation: atmosphärischer Kopf, zwei Kennzahlen,
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.52';
+import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.52';
 import {motionSummary} from './precip-motion.js?v=3.8.52';
 import {mountDwdMap,destroyDwdMap,stationLabel} from './dwd-map.js?v=3.8.52';
 import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.52';
@@ -166,6 +166,12 @@ const motion=c=>cached(c,'motion:'+motionRadius(c),()=>precipitationMotion(c,{ra
 /* Stationsring im Beobachtungsraum (höchstens 100 km, 6 Stationen). */
 const ringRadius=c=>Math.max(5,Math.min(100,proSettings(c._rawHass||c._hass).radius||30));
 const ring=c=>cached(c,'ring:'+ringRadius(c),()=>stationRing(c,{radius:ringRadius(c)}));
+const flood=c=>cached(c,'flood',()=>resolveHazardFeed(c,FLOOD_CAPABILITY));
+const uvmax=c=>cached(c,'uvmax',()=>resolveLatest(c,'weather.point.uv_index_max_today'));
+const firstNumber=raw=>{const p=raw?.resource?.payload;const vals=p?.values&&typeof p.values==='object'?Object.values(p.values):[];for(const v of [p?.value,...vals]){const n=typeof v==='number'?v:typeof v?.value==='number'?v.value:null;if(Number.isFinite(n))return n;}return null;};
+/* Zusätzliche Gefahrenquellen aus dem Vorrat: Hochwasser/Sturmflut (LHP/NINA) und UV-Tageshöchstwert. */
+export function cachedSeasonal(c,now=Date.now()){const f=store(c).get('flood'),u=store(c).get('uvmax');
+ return {warnings:f&&'v' in f?floodWarnings(f.v,now):[],forecast:[u&&'v' in u?uvHazard(firstNumber(u.v)):null].filter(Boolean)};}
 export function cachedRing(c){const e=store(c).get('ring:'+ringRadius(c));return e&&'v' in e&&e.v?.status==='available'?e.v.stations||[]:[];}
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
 export function cachedMotion(c){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?e.v:null;}
@@ -179,7 +185,7 @@ export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;
  c._fkPrefetchAt=now;
- (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}try{await motion(c);}catch{}try{await ring(c);}catch{}})();
+ (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}try{await motion(c);}catch{}try{await ring(c);}catch{}try{await flood(c);}catch{}try{await uvmax(c);}catch{}})();
  return true;
 }
 

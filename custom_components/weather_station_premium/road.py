@@ -346,6 +346,22 @@ class RoadMonitor:
                 self.stations = res.get("stations", []) if isinstance(res, dict) and res.get("status") == "available" else []
             except Exception:
                 self.stations = []
+        from .hazards import FLOOD_CAPABILITY, UV_CAPABILITY, first_number, flood_warnings, uv_hazard
+        extra: list[dict] = []
+        if hasattr(mod, "async_consumer_resolve"):
+            base = {"contract_version": 1, "context": {"type": "point", "latitude": lat, "longitude": lon}, "time": {"mode": "latest"},
+                    "consumer_id": "weather_station_premium"}
+            try:
+                extra = flood_warnings(await mod.async_consumer_resolve(self.hass, {**base, "capability": FLOOD_CAPABILITY,
+                                       "requirements": {"resource_types": ["hazard_feed"]}}), now_ms)
+            except Exception:
+                extra = []
+            try:
+                uv = uv_hazard(first_number(await mod.async_consumer_resolve(self.hass, {**base, "capability": UV_CAPABILITY})))
+                if uv:
+                    self.forecast_hazards = [*self.forecast_hazards, uv]
+            except Exception:
+                pass
         from .hazards import WARNING_CAPABILITY, official_warnings
         self.warnings = []
         if hasattr(mod, "async_consumer_resolve"):
@@ -356,3 +372,4 @@ class RoadMonitor:
                 self.warnings = official_warnings(await mod.async_consumer_resolve(self.hass, req), now_ms)
             except Exception:
                 self.warnings = []
+        self.warnings = [*self.warnings, *extra]

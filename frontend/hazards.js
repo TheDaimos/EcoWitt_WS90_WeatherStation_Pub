@@ -7,10 +7,10 @@
 /* DWD-Böenstufen (km/h): Windböen ab 50, Sturmböen ab 65, schwere Sturmböen ab 90,
    orkanartige Böen ab 105, Orkanböen ab 120. */
 export const GUST_CLASSES=[[120,'orkan','Orkanböen'],[105,'orkanartig','Orkanartige Böen'],[90,'schwere_sturmboeen','Schwere Sturmböen'],[65,'sturmboeen','Sturmböen'],[50,'windboeen','Windböen']];
-export const HAZARD_RANK={black_ice:100,orkan:96,ice:90,orkanartig:86,snow:80,schwere_sturmboeen:76,freezing_wet:72,frost:60,sturmboeen:56,thunder:50,heavy_rain:45,windboeen:30,fog:20};
-export const HAZARD_TITLE={black_ice:'Blitzeis / Glatteis',ice:'Eisglätte',snow:'Schnee / Schneeglätte',freezing_wet:'Überfrierende Nässe',frost:'Frost / Reifglätte',thunder:'Gewitter',heavy_rain:'Starkregen',fog:'Nebel',
+export const HAZARD_RANK={black_ice:100,orkan:96,ice:90,orkanartig:86,storm_surge:84,flood:70,heat:42,uv:25,snow:80,schwere_sturmboeen:76,freezing_wet:72,frost:60,sturmboeen:56,thunder:50,heavy_rain:45,windboeen:30,fog:20};
+export const HAZARD_TITLE={black_ice:'Blitzeis / Glatteis',storm_surge:'Sturmflut',flood:'Hochwasser',heat:'Hitze',uv:'Hohe UV-Strahlung',ice:'Eisglätte',snow:'Schnee / Schneeglätte',freezing_wet:'Überfrierende Nässe',frost:'Frost / Reifglätte',thunder:'Gewitter',heavy_rain:'Starkregen',fog:'Nebel',
  orkan:'Orkanböen',orkanartig:'Orkanartige Böen',schwere_sturmboeen:'Schwere Sturmböen',sturmboeen:'Sturmböen',windboeen:'Windböen'};
-export const HAZARD_ICON={black_ice:'⚠',ice:'❄',snow:'❄',freezing_wet:'❄',frost:'✱',thunder:'ϟ',heavy_rain:'☔',fog:'≋',orkan:'⇶',orkanartig:'⇶',schwere_sturmboeen:'⇶',sturmboeen:'⇶',windboeen:'〰'};
+export const HAZARD_ICON={black_ice:'⚠',storm_surge:'≋',flood:'≋',heat:'☀',uv:'☀',ice:'❄',snow:'❄',freezing_wet:'❄',frost:'✱',thunder:'ϟ',heavy_rain:'☔',fog:'≋',orkan:'⇶',orkanartig:'⇶',schwere_sturmboeen:'⇶',sturmboeen:'⇶',windboeen:'〰'};
 /* Stärke der Quelle: amtliche Warnung vor Messung vor Prognose vor eigener Einschätzung. */
 const SOURCE_RANK={warning:4,measured:3,forecast:2,possible:1};
 const SOURCE_LABEL={warning:'Amtliche Warnung',measured:'Gemessen',forecast:'Vorhergesagt',possible:'Möglich'};
@@ -21,6 +21,10 @@ export function gustClass(kmh){const v=num(kmh);if(v===null)return null;const c=
 /* DWD-Warnereignis (Text) → Gefahr. Reihenfolge wichtig: spezifisch vor allgemein. */
 export function warningHazard(w){
  const t=String((w?.event||'')+' '+(w?.headline||'')).toUpperCase();
+ if(/STURMFLUT|STORM SURGE/.test(t))return 'storm_surge';
+ if(/HOCHWASSER|ÜBERSCHWEMMUNG|FLOOD/.test(t))return 'flood';
+ if(/HITZE/.test(t))return 'heat';
+ if(/UV-STRAHLUNG|UV-INDEX/.test(t))return 'uv';
  if(/GLATTEIS|BLITZEIS|GEFRIERENDE[MNRS]? (REGEN|SPRÜH|NIESEL)/.test(t))return 'black_ice';
  if(/ORKANBÖEN|ORKAN\b/.test(t)&&!/ORKANARTIG/.test(t))return 'orkan';
  if(/ORKANARTIG/.test(t))return 'orkanartig';
@@ -36,7 +40,7 @@ export function warningHazard(w){
  return null;
 }
 const ROAD_KIND={black_ice:'black_ice',ice:'ice',snow:'snow',freezing_wet:'freezing_wet',frost:'frost'};
-const AIE_FLAG={freezing_rain_possible:'black_ice',ice:'ice',sunrise_ice_possible:'frost',hoarfrost_possible:'frost',snow_possible:'snow',sleet_possible:'snow',thunderstorm:'thunder',heavy_rain:'heavy_rain',fog_possible:'fog'};
+const AIE_FLAG={uv_high:'uv',freezing_rain_possible:'black_ice',ice:'ice',sunrise_ice_possible:'frost',hoarfrost_possible:'frost',snow_possible:'snow',sleet_possible:'snow',thunderstorm:'thunder',heavy_rain:'heavy_rain',fog_possible:'fog'};
 
 /* MOSMIX-Prognose (12 h) → vorhergesagte Gefahren. Reihen: [{t:ms, v:Zahl|null}].
    Böen FX1 in m/s (×3,6 → km/h), Wetter ww (WMO), Temperatur TTT °C, Niederschlag RR1c mm. */
@@ -48,6 +52,9 @@ export const WW_HAZARD=code=>{const c=num(code);if(c===null)return null;
  if(c>=40&&c<=49)return 'fog';
  return null;};
 const WET_WW=c=>c!==null&&((c>=50&&c<=69)||(c>=80&&c<=84));
+export const HEAT_C=30,UV_HIGH=8;
+/* UV-Tageshöchstwert (beliebige freigegebene Quelle über WeatherRouter) → Gefahr ab „sehr hoch“ (8). */
+export function uvHazard(value){const v=num(value);return v!==null&&v>=UV_HIGH?{id:'uv',t:0,detail:'UV-Index heute bis '+Math.round(v)+(v>=11?' (extrem)':' (sehr hoch)')}:null;}
 export function forecastHazards({gusts=[],codes=[],temps=[],precip=[],hours=12,now=Date.now()}={}){
  const end=now+hours*3600000,inW=p=>p&&Number.isFinite(p.t)&&p.t>=now-1800000&&p.t<=end&&num(p.v)!==null;
  const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
@@ -60,6 +67,7 @@ export function forecastHazards({gusts=[],codes=[],temps=[],precip=[],hours=12,n
  for(const p of codes.filter(inW)){const c=num(p.v),tt=tAt(p.t);if(WET_WW(c)&&tt!==null&&tt<=0.5&&!out.has('black_ice'))put('freezing_wet',p.t,'Niederschlag bei '+String(Math.round(tt*10)/10).replace('.',',')+' °C ab '+hm(p.t)+' (DWD MOSMIX)');}
  for(const p of precip.filter(inW)){const tt=tAt(p.t);if(num(p.v)>=0.1&&tt!==null&&tt<=0.5&&!out.has('black_ice')&&!out.has('freezing_wet')&&!out.has('snow'))put('freezing_wet',p.t,'Niederschlag bei '+String(Math.round(tt*10)/10).replace('.',',')+' °C ab '+hm(p.t)+' (DWD MOSMIX)');}
  const cold=temps.filter(inW).find(p=>num(p.v)<=0);if(cold)put('frost',cold.t,'Frost ab '+hm(cold.t)+' (DWD MOSMIX)');
+ const hot=temps.filter(inW).reduce((m,p)=>num(p.v)>=HEAT_C&&(!m||num(p.v)>num(m.v))?p:m,null);if(hot)put('heat',hot.t,'Hitze bis '+Math.round(num(hot.v))+' °C um '+hm(hot.t)+' (DWD MOSMIX)');
  return [...out.values()].sort((a,b)=>a.t-b.t);
 }
 
@@ -97,3 +105,14 @@ export const hazardsCSS=`.dwd-hazards{display:flex;flex-wrap:wrap;gap:6px;margin
 .dwd-hazard[data-source="warning"],.dwd-hazard[data-source="measured"]{border-color:#e0794f;background:rgba(80,28,18,.72);color:#ffe3d3}
 .dwd-hazard[data-hazard="black_ice"],.dwd-hazard[data-hazard="orkan"]{border-color:#ff5a4a;box-shadow:0 0 0 1px rgba(255,90,74,.35)}
 .dwd-hazard.more{border-style:dashed}`;
+
+/* Hochwasser/Sturmflut (LHP/NINA über WeatherRouter, Fähigkeit natural_hazards.flood.warning).
+   Nur punktgenau gefilterte Antworten werden verwendet; kein Raten aus einem Landesfeed. */
+export const FLOOD_CAPABILITY='natural_hazards.flood.warning';
+export function floodWarnings(raw,now=Date.now()){
+ if(raw?.status!=='ready'||raw?.resource?.type!=='hazard_feed')return [];
+ const p=raw.resource.payload||{},sf=p.spatial_filter;
+ if(sf&&sf.mode&&sf.mode!=='point')return [];
+ return (Array.isArray(p.events)?p.events:[]).filter(e=>e&&typeof e.headline==='string').map(e=>{const until=Date.parse(e.expires||e.ends||'');
+  return {event:String(e.event||e.hazard_type||'Hochwasser').slice(0,250),headline:e.headline.slice(0,500),period:Number.isFinite(until)&&until<=now?'expired':'active'};});
+}

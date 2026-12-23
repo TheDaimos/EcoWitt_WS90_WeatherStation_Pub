@@ -82,6 +82,37 @@
   "in": {
    "event": "HITZE"
   },
+  "id": "heat"
+ },
+ {
+  "in": {
+   "event": "STURMFLUT"
+  },
+  "id": "storm_surge"
+ },
+ {
+  "in": {
+   "event": "",
+   "headline": "Hochwasserinformation für die Weser"
+  },
+  "id": "flood"
+ },
+ {
+  "in": {
+   "event": "UV-INDEX"
+  },
+  "id": "uv"
+ },
+ {
+  "in": {
+   "event": "NEUSCHNEE"
+  },
+  "id": "snow"
+ },
+ {
+  "in": {
+   "event": "TAUWETTER"
+  },
   "id": null
  }
 ]

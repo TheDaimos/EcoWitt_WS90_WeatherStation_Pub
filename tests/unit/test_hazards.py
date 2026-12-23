@@ -56,3 +56,14 @@ def test_official_warnings_into_sensor():
     r = hz.assess_hazards(None, None, [], None, None, w)
     assert [(h["id"], h["source"]) for h in r] == [("black_ice", "warning")]
     assert hz.official_warnings({"status": "unavailable"}, 0) == []
+
+
+def test_flood_and_uv_same_as_frontend():
+    raw = {"status": "ready", "resource": {"type": "hazard_feed", "payload": {"spatial_filter": {"mode": "point"}, "events": [
+        {"headline": "Hochwasserinformation Weser", "hazard_type": "flood", "expires": "2999-01-01T00:00:00Z"}, {"headline": "alt", "expires": "2000-01-01T00:00:00Z"}]}}}
+    w = hz.flood_warnings(raw, 1766500000000)
+    assert [x["period"] for x in w] == ["active", "expired"]
+    assert [(h["id"], h["source"]) for h in hz.assess_hazards(warnings=w)] == [("flood", "warning")]
+    assert hz.flood_warnings({**raw, "resource": {**raw["resource"], "payload": {"spatial_filter": {"mode": "bbox"}, "events": raw["resource"]["payload"]["events"]}}}, 0) == []
+    assert hz.uv_hazard(7.9) is None and "extrem" in hz.uv_hazard(11.2)["detail"]
+    assert hz.first_number({"resource": {"payload": {"values": {"uv": {"value": 8.5}}}}}) == 8.5

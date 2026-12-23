@@ -21,7 +21,7 @@ import {proStampMarkup,paintPro,proClick,proCSS,proState,menuViewChoices} from '
 import {updateDwdMessages,dwdMessagesClick,dwdMessagesCSS,currentLightning,aieLocal,currentRoad,updateHazardMessages,paintDwdMessages} from './dwd-messages.js?v=3.8.52';
 import {assessHazards,hazardsMarkup,hazardsCSS} from './hazards.js?v=3.8.52';
 import {assessRoad} from './dwd-road.js?v=3.8.52';
-import {fachkarteClick,fachkartenCSS,prefetchFachkarten,cachedMotionSummary,cachedMotion,cachedForecastHazards,cachedRing} from './fachkarten.js?v=3.8.52';
+import {fachkarteClick,fachkartenCSS,prefetchFachkarten,cachedMotionSummary,cachedMotion,cachedForecastHazards,cachedRing,cachedSeasonal} from './fachkarten.js?v=3.8.52';
 import {mountDwdMap,updateDwdMap,destroyDwdMap,dwdMapCSS,refreshDwdRadar} from './dwd-map.js?v=3.8.52';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
@@ -511,7 +511,8 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
  /* Priorisierte Gefahren über den Wetter-Meldungen: amtliche Warnung, DWD-Straße, eigene Station (AIE, Böen). */
  _paintHazards(active){const slot=this.shadowRoot?.querySelector('[data-dwd-hazards]');if(!slot)return;if(!active){slot.innerHTML='';return;}
   const loc=aieLocal(this),gust=Number(loc.messwerte?.gust_now);
-  const list=assessHazards({road:currentRoad(this),warnings:dwdWarningSnapshot(this)?.items||[],flags:loc.flags,gust:Number.isFinite(gust)?gust:null,forecast:cachedForecastHazards(this),stations:cachedRing(this)});
+  const sea=cachedSeasonal(this);
+  const list=assessHazards({road:currentRoad(this),warnings:[...(dwdWarningSnapshot(this)?.items||[]),...sea.warnings],flags:loc.flags,gust:Number.isFinite(gust)?gust:null,forecast:[...cachedForecastHazards(this),...sea.forecast],stations:cachedRing(this)});
   const html=hazardsMarkup(list);if(slot.innerHTML!==html)slot.innerHTML=html;this._hazards=list;if(updateHazardMessages(this,list).length)paintDwdMessages(this,{radius:proSettings(this._rawHass||this._hass).radius});}
  _paintDwdOverview(){paintDwdOverview(this,this._asset);const p=paintPro(this);const ps=proSettings(this._rawHass||this._hass);updateDwdMessages(this,{pro:!!p?.active,resolve:id=>resolveLatest(this,id),radius:ps.radius,pref:ps.lightningSource,road:{refresh:c=>refreshRoadWeather(c),snapshot:c=>roadWeatherSnapshot(c),assess:assessRoad},rain:c=>cachedMotionSummary(c)});this._paintHazards(!!p?.active);if(p?.active)prefetchFachkarten(this);const dialog=this.shadowRoot?.querySelector('.menu[open][data-fachkarte="region"][data-aie-dialog="fachkarte"]');if(!p?.active||(!this._dwdView&&!dialog))destroyDwdMap(this);else{updateDwdMap(this,{radius:ps.radius,lightning:currentLightning(this),motion:cachedMotion(this),stations:cachedRing(this)});refreshDwdRadar(this);}}
  /* F4: Radar nur bei geöffneter Karte, höchstens alle 5 min, über WeatherRouter (raster_tile). */
