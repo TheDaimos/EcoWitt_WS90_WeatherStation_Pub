@@ -1,16 +1,16 @@
-import {forecastHazards} from './hazards.js?v=3.8.52';
+import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard} from './hazards.js?v=3.8.53';
 /* Premium-Fachkarten (Masterkonzept §10.10; Schlachtplan F2/F3/F5) · Weather Station Premium by Christian Köhler.
    Eigene Kartenfamilie neben der unveränderten Wetterstation: atmosphärischer Kopf, zwei Kennzahlen,
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.52';
-import {motionSummary} from './precip-motion.js?v=3.8.52';
-import {mountDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.52';
-import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.52';
+import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.53';
+import {motionSummary} from './precip-motion.js?v=3.8.53';
+import {mountDwdMap,destroyDwdMap,stationLabel} from './dwd-map.js?v=3.8.53';
+import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.53';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.52';
-import {roadInputs} from './dwd-messages.js?v=3.8.52';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.53';
+import {roadInputs} from './dwd-messages.js?v=3.8.53';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -129,6 +129,20 @@ export function withLocal(ev,args){
  const rows=(args.rows||[]).map(r=>r.label==='Prognostizierte Entwicklung'&&ev.rain&&/Trocken|Niederschlagsspuren/.test(String(r.value))?{...r,value:'Niesel/Regen am Standort'}:r);
  return {...args,kpis:k,rows,notice:[args.notice,note].filter(Boolean).join(' ')};
 }
+/* Warnstatus (dwdWarningSnapshot) in Klartext. Vorher wurden „ready“/„calm“ erwartet, die es nicht gibt –
+   deshalb stand selbst bei erfolgreicher Abfrage ohne Warnung „Nicht verfügbar“ (Befund 23.12.). */
+export function warningStatusText(w){
+ const st=w?.status;
+ if(st==='warnings')return {value:(w.count||0)+' Meldung'+(w.count===1?'':'en'),sub:''};
+ if(st==='no_matching_warnings')return {value:'Keine',sub:'DWD-Punktabfrage bestätigt'};
+ if(st==='partial')return {value:'Eingeschränkt',sub:w.reason==='coverage_unconfirmed'?'Gebietsabdeckung nicht bestätigt':w.reason==='missing_geometry'?'Gebiet nicht vollständig zuordenbar':w.reason==='source_error'?'DWD-Warnquelle gestört':'Teilantwort des DWD'};
+ if(st==='loading'||st==='not_checked')return {value:'Wird geprüft …',sub:''};
+ if(st==='stale')return {value:'Veraltet',sub:'letzter Abruf zu alt'};
+ if(st==='location_missing')return {value:'Nicht verfügbar',sub:'HA-Standort fehlt'};
+ if(st==='unsupported')return {value:'Nicht verfügbar',sub:'Warnquelle in WeatherRouter nicht freigegeben'};
+ if(st==='optional')return {value:'Nicht verfügbar',sub:'ohne WeatherRouter'};
+ return {value:'Nicht verfügbar',sub:w?.error?'Fehler: '+w.error:''};
+}
 const trendIcon=trend=>trend==='Zunehmend'?'↗':['Abnehmend','Abschwächend'].includes(trend)?'↘':'→';
 /* Vorrat: WR-Antworten je Karte 5 min frisch, bis 30 min als Sofortanzeige (danach im Hintergrund erneuert).
    PRO lädt den Vorrat alle 5 min vor (nur sichtbarer Tab), damit Fachkarten ohne Wartezeit öffnen. */
@@ -149,19 +163,32 @@ const nowcast=c=>cached(c,'nowcast',()=>precipitationNowcast(c));
 /* Zugrichtung schaut so weit voraus wie der eingestellte Beobachtungsraum (mindestens 20 km). */
 const motionRadius=c=>Math.max(20,proSettings(c._rawHass||c._hass).radius||30);
 const motion=c=>cached(c,'motion:'+motionRadius(c),()=>precipitationMotion(c,{radius:motionRadius(c)}));
+/* Stationsring im Beobachtungsraum (höchstens 100 km, 6 Stationen). */
+const ringRadius=c=>Math.max(5,Math.min(100,proSettings(c._rawHass||c._hass).radius||30));
+const ring=c=>cached(c,'ring:'+ringRadius(c),()=>stationRing(c,{radius:ringRadius(c)}));
+const flood=c=>cached(c,'flood',()=>resolveHazardFeed(c,FLOOD_CAPABILITY));
+const uvmax=c=>cached(c,'uvmax',()=>resolveLatest(c,'weather.point.uv_index_max_today'));
+const firstNumber=raw=>{const p=raw?.resource?.payload;const vals=p?.values&&typeof p.values==='object'?Object.values(p.values):[];for(const v of [p?.value,...vals]){const n=typeof v==='number'?v:typeof v?.value==='number'?v.value:null;if(Number.isFinite(n))return n;}return null;};
+/* Zusätzliche Gefahrenquellen aus dem Vorrat: Hochwasser/Sturmflut (LHP/NINA) und UV-Tageshöchstwert. */
+export function cachedSeasonal(c,now=Date.now()){const f=store(c).get('flood'),u=store(c).get('uvmax');
+ return {warnings:f&&'v' in f?floodWarnings(f.v,now):[],forecast:[u&&'v' in u?uvHazard(firstNumber(u.v)):null].filter(Boolean)};}
+export function cachedRing(c){const e=store(c).get('ring:'+ringRadius(c));return e&&'v' in e&&e.v?.status==='available'?e.v.stations||[]:[];}
 /* Für Wetter-Meldungen: Zugrichtung nur aus dem Vorrat (kein zusätzlicher Abruf). */
 export function cachedMotion(c){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?e.v:null;}
 export async function cachedMotionSummary(c,now=Date.now()){const e=store(c).get('motion:'+motionRadius(c));return e&&'v' in e?motionSummary(e.v,now):null;}
 /* Vorhergesagte Gefahren (MOSMIX) nur aus dem Vorrat – kein zusätzlicher Abruf. */
 export function cachedForecastHazards(c,now=Date.now()){
  const get=cap=>{const e=store(c).get('s:'+cap);return e&&'v' in e?seriesPoints(e.v,now):[];};
- return forecastHazards({gusts:get('weather.point.wind_gusts'),codes:get('weather.point.weather_code'),temps:get('weather.point.temperature'),precip:get('weather.point.precipitation_1h'),now});
+ /* Selbstkorrektur (gelernt in der Integration): sensor.wetterstation_prognose_abweichung, nur wenn angewendet. */
+ const bs=(c._rawHass||c._hass)?.states?.['sensor.wetterstation_prognose_abweichung'],bias=bs?.attributes?.angewendet===true&&Number.isFinite(Number(bs.state))?Number(bs.state):0;
+ const temps=get('weather.point.temperature').map(p=>p.v===null?p:{...p,v:p.v+bias});
+ return forecastHazards({gusts:get('weather.point.wind_gusts'),codes:get('weather.point.weather_code'),temps,precip:get('weather.point.precipitation_1h'),now});
 }
 export function prefetchFachkarten(c,now=Date.now()){
  if(c._fkPrefetchAt&&now-c._fkPrefetchAt<FK_FRESH_MS)return false;
  if(typeof document!=='undefined'&&document.visibilityState==='hidden')return false;
  c._fkPrefetchAt=now;
- (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}try{await motion(c);}catch{}})();
+ (async()=>{for(const cap of FK_CAPS){try{await cached(c,'s:'+cap,()=>stationSeries(c,cap,{hours:FK_HOURS}));}catch{}}try{await nowcast(c);}catch{}try{await motion(c);}catch{}try{await ring(c);}catch{}try{await flood(c);}catch{}try{await uvmax(c);}catch{}})();
  return true;
 }
 
@@ -201,8 +228,8 @@ export async function iceCard(c,now=Date.now()){
   rows:[{icon:'⏱',label:'Möglicher Beginn',value:sum?.begin?(sum.begin<=now+1800000?'jetzt':'ab '+hm(sum.begin)):'—'},
    {icon:'⚠',label:'Gefahrenhöhepunkt',value:sum?.peak?(hm(sum.peak[0])+(sum.peak[1]!==sum.peak[0]?'–'+hm(sum.peak[1]):'')+' · '+sum.max):'—'},
    {icon:'≣',label:'Relevante Faktoren',value:sum?.factors?.length?sum.factors.join(', '):'—'},
-   ...((()=>{const fh=cachedForecastHazards(c,now).filter(h=>['black_ice','freezing_wet','ice','snow','frost'].includes(h.id));return [{icon:'⏱',label:'Modell 12 h (MOSMIX)',value:fh.length?fh.map(h=>h.detail.replace(' (DWD MOSMIX)','')).slice(0,3).join(' · '):'Keine Glätte-/Schneesignale'}];})()),
-   {icon:'📣',label:'Amtliche Warnung',value:warn.length?warn.map(x=>x.event||x.headline).slice(0,2).join(', '):w.status==='ready'||w.status==='calm'?'Keine Glättewarnung':'nicht verfügbar',tone:warn.length?'alert':''},
+   ...((()=>{const fh=cachedForecastHazards(c,now).filter(h=>['black_ice','freezing_wet','ice','snow','frost'].includes(h.id));const bs=(c._rawHass||c._hass)?.states?.['sensor.wetterstation_prognose_abweichung'],b=bs?.attributes?.angewendet===true?Number(bs.state):null;return [{icon:'⏱',label:'Modell 12 h (MOSMIX)'+(Number.isFinite(b)&&b!==0?' · an deine Station angepasst ('+(b>0?'+':'−')+String(Math.abs(b)).replace('.',',')+' °C)':''),value:fh.length?fh.map(h=>h.detail.replace(' (DWD MOSMIX)','')).slice(0,3).join(' · '):'Keine Glätte-/Schneesignale'}];})()),
+   {icon:'📣',label:'Amtliche Warnung',value:warn.length?warn.map(x=>x.event||x.headline).slice(0,2).join(', '):(w.status==='no_matching_warnings'?'Keine Glättewarnung':warningStatusText(w).value),tone:warn.length?'alert':''},
    {icon:'🛡',label:'Quellenlage',value:['DWD-Prognose',a.road_condition?'Messstelle':null,localNum(c,'temperature')!==null?'WS90':null,warn.length?'Warnung':null].filter(Boolean).join(', ')||'—'}],
   result:sum?`Bewertung: ${sum.max==='Gering'||sum.max==='Leicht'?'Keine erhöhte Glättegefahr erwartet':'Lokal erhöhte Glättegefahr möglich'} · Modell, Warnung und Messung getrennt ausgewiesen`:'',
   footer:'Amtliche Warnung · DWD SWSMOS · DWD-Messstelle · eigene Station – getrennt ausgewiesen'});
@@ -259,10 +286,10 @@ export async function regionCard(c,now=Date.now()){
  const t=localNum(c,'temperature'),td=localNum(c,'dew_point'),rh=localNum(c,'humidity'),lg=currentLightning(c),rad=proSettings(c._rawHass||c._hass).radius||RADIUS_DEFAULT;
  const glatt=a.level!=='none'?a.label:ice?(ice.max==='Gering'||ice.max==='Leicht'?'Keine erhöhte Glättegefahr':ice.max+' (Prognose)'):'—';
  return fachkarteMarkup({title:FACHKARTEN.region,subtitle:'DWD- und WeatherRouter-Daten für den Standort',
-  kpis:[{icon:'📣',label:'Amtliche Warnungen',value:act.length?act.length+' Meldung'+(act.length===1?'':'en'):w.status==='ready'||w.status==='calm'?'Keine':'Nicht verfügbar',sub:act[0]?(act[0].event||act[0].headline):'',tone:act.length?'alert':''},
+  kpis:[{icon:'📣',label:'Amtliche Warnungen',value:act.length?act.length+' Meldung'+(act.length===1?'':'en'):warningStatusText(w).value,sub:act[0]?(act[0].event||act[0].headline):warningStatusText(w).sub,tone:act.length?'alert':w.status==='partial'||w.status==='stale'?'warn':''},
    {icon:'☂',label:'Niederschlag nächste 3 h',value:next3?.peak?precipClass(next3.peak.v):next3?.complete&&r.filter(x=>x.t>=now&&x.t<=now+3*3600000).length>=3?next3.trend:'—',sub:next3?'DWD-Modell (MOSMIX)':''}],
   map:true,
-  rows:[{icon:'❄',label:'Glätte',value:glatt,tone:a.level!=='none'||(ice&&!['Gering','Leicht'].includes(ice.max))?'warn':''},
+  rows:[...(()=>{const st=cachedRing(c).filter(x=>stationLabel(x));return st.length?[{icon:'⌖',label:'Messstationen im Umkreis (DWD, 10 min)',value:st.slice(0,3).map(x=>(x.name||x.station_id)+' '+Math.round(x.distance_km)+' km: '+stationLabel(x)).join(' · ')}]:[];})(),{icon:'❄',label:'Glätte',value:glatt,tone:a.level!=='none'||(ice&&!['Gering','Leicht'].includes(ice.max))?'warn':''},
    {icon:'≡',label:'Nebel (eigene Station)',value:fogHint(t,td,rh)||'—'},
    {icon:'☔',label:'Niederschlag (6 h)',value:ps?.begin?precipClass(ps.peak?.v)+' ab '+hm(ps.begin):ps?.complete&&r.length>=6?ps.trend:'—'},
    {icon:'ϟ',label:'Gewitter (Beobachtungsraum '+rad+' km)',value:!lg?'—':lg.present&&lg.km<=rad?'Blitze '+Math.round(lg.km)+' km':'Keine Blitze',tone:lg?.present&&lg.km<=rad?'alert':''},
@@ -286,7 +313,7 @@ export function openFachkarte(c,asset,kind='road'){
 }
 function mountRegionMap(c,slot){
  const l=locationContext(c._rawHass||c._hass),ps=proSettings(c._rawHass||c._hass);
- void mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c),motion:cachedMotion(c)});
+ void mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c),motion:cachedMotion(c),stations:cachedRing(c)});
  const m=c.shadowRoot?.querySelector('.menu');if(m&&!m._fkCloseHook){m._fkCloseHook=true;m.addEventListener('close',()=>{if(m.open||!m.querySelector('[data-fk-map-slot]'))return;destroyDwdMap(c);const pop=c.shadowRoot?.querySelector('.dwd-messages-pop');if(pop&&!pop.hidden)c._onDwdMessagesToggle?.(true,pop);});}
 }
 export function fachkarteClick(c,asset,b){const k=b?.dataset?.fachkarte;if(!k)return false;openFachkarte(c,asset,k);return true;}

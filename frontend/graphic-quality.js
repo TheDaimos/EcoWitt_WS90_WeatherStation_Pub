@@ -14,7 +14,7 @@ export function graphicPath(n,q){
  q=normalizeGraphicQuality(q);
  // The 640 px Normal lockup is below the resolution floor at the 214 px header size.
  const tier=q==='normal'&&master==='wsp-brand-lockup'?'high':q;
- return (tier==='extra'?master+'.png':'quality/'+tier+'/'+master+'.webp')+'?v=3.8.52';
+ return (tier==='extra'?master+'.png':'quality/'+tier+'/'+master+'.webp')+'?v=3.8.53';
 }
 export function graphicAsset(n,q='high'){
  const path=graphicPath(n,q)||n+(FIXED_NATIVE_PNG.has(n)?'.png':'.webp');

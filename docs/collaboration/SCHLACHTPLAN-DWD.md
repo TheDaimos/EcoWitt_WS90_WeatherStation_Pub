@@ -118,3 +118,6 @@ Zweck: kleine, einzeln gesicherte Schritte, damit jeder Bearbeiter (Claude, Chat
 - Geprüft: gezielte Node-Tests (10 Dateien, 79 Tests) und `tests/unit` (49). Nicht geprüft: Browser-/Gerätedarstellung der Gefahrenleiste; echte DWD-Warntexte gegen die Zuordnung `warningHazard` (Regex auf Ereignis/Überschrift).
 - Offen/Ideen: Böen-Prognose (MOSMIX FX) für vorhergesagte Sturmböen, Schnee-/Glätteprognose aus MOSMIX (Niederschlagsart), Warnungen auch für den HA-Sensor (bisher nur Frontend).
 - 2026-12-23 abends: WSP 3.8.51 – vorhergesagte Gefahren aus MOSMIX (`forecastHazards` / `forecast_hazards`, gemeinsame Fälle), Leiste, Glättekarte, Sensor. Erledigt damit: Böen- und Schneeprognose. Ungeprüft: ob WR für `weather.point.wind_gusts`/`weather_code`/`temperature` den DWD-MOSMIX-Kandidaten liefert (Katalog freigegeben?) – sonst bleiben die Prognosegefahren leer.
+
+### 2026-12-23 abends · WSP 3.8.53 / WR 1.0.7.1
+Vollständige Übergabe: [`docs/V3.8.53-UEBERGABE-GEFAHREN-UMGEBUNG.md`](../V3.8.53-UEBERGABE-GEFAHREN-UMGEBUNG.md). Kurz: Warnstatus-Fehler behoben, Warnungen im Sensor, Stationsring, Hochwasser/Sturmflut (Warnungen), Hitze, UV, Selbstkorrektur. Offen: Pegel/BSH als WR-Provider (Freigabe nötig), Pollen, Realabnahme VM109.

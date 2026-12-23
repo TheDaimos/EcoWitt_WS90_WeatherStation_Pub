@@ -447,7 +447,7 @@ icons:
 # sunrise_ice_possible: möglicher Risikokontext, keine bestätigte Straßenvereisung.
 # Bestehende persönliche PKG unverändert; die neue Erkennung ist ausschließlich nativ.
 
-# V3.8.52 · PRO-Einstellungen (keine YAML-Option, nur native Integrationsoptionen)
+# V3.8.53 · PRO-Einstellungen (keine YAML-Option, nur native Integrationsoptionen)
 # Einstellungen → Geräte & Dienste → Weather Station Premium → Konfigurieren →
 # „PRO: Beobachtungsraum und Blitzquelle“. Wirkt nur im PRO-Modus mit WeatherRouter;
 # ohne WeatherRouter bleibt Weather Station Premium unverändert.
@@ -471,7 +471,7 @@ icons:
 #     stromaufwärts vorausschaut (mindestens 20 km).
 # Ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / auto / 30 km Straßenmessstellen.
 
-# V3.8.52 · Glätte- und Straßensensoren (keine YAML-Option, automatisch von der Integration angelegt)
+# V3.8.53 · Glätte- und Straßensensoren (keine YAML-Option, automatisch von der Integration angelegt)
 # Voraussetzung: WeatherRouter ab 1.0.6.0 (Python-Brücke). Ohne WeatherRouter sind die vier Sensoren
 # „nicht verfügbar“; alles andere in Weather Station Premium bleibt unverändert.
 # Abruf über WeatherRouter alle 15 Minuten (erster Lauf 60 s nach dem Start), am HA-Standort:
@@ -489,6 +489,15 @@ icons:
 #   sensor.wetterstation_regen_ankunft – Minuten bis Regenbeginn; Attribute: zugrichtung, geschwindigkeit_kmh, entfernung_km, spitze_mm_h, zuverlaessigkeit
 # Attribute: bewertung, art (ice/snow/frost/freezing_wet/black_ice), hinweise, messstelle, entfernung_km,
 # messalter_min, geprueft, grund (bereit, weatherrouter_nicht_installiert, weatherrouter_ohne_bruecke, standort_fehlt).
+# Stationsring (ohne YAML-Option, WeatherRouter ab 1.0.7.1): bis zu 6 DWD-Stationen im Beobachtungsraum
+#   (höchstens 100 km) mit Temperatur, Böe und Niederschlag der letzten 10 Minuten. Punkte auf der DWD-Karte
+#   (orange = Sturmböen ≥ 65 km/h, blau = Niederschlag, gold = trocken), Zeile „Messstationen im Umkreis“
+#   in der Regionalen Wetterlage. Werte stammen nur von der jeweiligen Station.
+# Selbstkorrektur der Prognose (ohne YAML-Option):
+#   sensor.wetterstation_prognose_abweichung – gelernte Abweichung eigene Station minus DWD MOSMIX in °C
+#   (positiv = bei dir wärmer). Lernt bei jedem Lauf (15 min), wird erst ab 8 Vergleichen angewendet, höchstens
+#   ±5 °C. Damit werden Frost, überfrierende Nässe und Hitze in der Prognose an deinen Standort angepasst.
+#   Gespeichert werden nur Mittelwert, Anzahl und Zeitpunkt (Home-Assistant-Speicher, keine Wetterdaten).
 # Ortsbefund (eigene Station, ohne YAML-Option): Nieselregen, Niederschlag, Nässesensor oder gesättigte Luft
 #   (Luftfeuchte ≥ 97 % bei Taupunktabstand ≤ 1 K) gelten nie als „trocken“. Meldet die Straßenmessstelle
 #   „Trocken“, steht in der Bewertung zusätzlich z. B. „am Standort Nieselregen“ (Attribut local_note).
@@ -501,6 +510,12 @@ icons:
 #       Vorhergesagt (DWD MOSMIX, 12 h, Abruf mit dem Straßenwetter alle 15 min): Böen (FX1), Wetter (ww:
 #       gefrierender Regen → Blitzeis, Schnee/Schneeregen, Gewitter, Starkregen, Nebel), Niederschlag bei ≤ 0,5 °C →
 #       überfrierende Nässe, Temperatur ≤ 0 °C → Frost. Quelle „forecast“; Messung und Warnung haben Vorrang.
+#       Weitere Quellen (alle über WeatherRouter, alle 15 min mit dem Straßenwetter):
+#         amtliche DWD-Warnungen (weather.warning.official, punktgenau), Hochwasser/Sturmflut (LHP/NINA,
+#         natural_hazards.flood.warning), UV-Tageshöchstwert ≥ 8 (weather.point.uv_index_max_today),
+#         Hitze ab 30 °C (MOSMIX), Stationsring (DWD-Stationen im Beobachtungsraum: gemessene Böen,
+#         Niederschlag bei ≤ 0,5 °C). Rangfolge zusätzlich: Sturmflut nach orkanartigen Böen, Hochwasser
+#         nach überfrierender Nässe, Hitze nach Starkregen, UV nach Windböen.
 #       Attribute: gefahren (Liste mit art, titel, quelle, hinweis), anzahl, stufe, art. Amtliche Warnungen
 #       erscheinen zusätzlich in der Karte (Leiste über den Wetter-Meldungen).
 # Gemessenes stammt nur von der DWD-Messstelle; „möglich“ ist eine Einschätzung, keine Bestätigung.

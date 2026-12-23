@@ -1,3 +1,13 @@
+## 3.8.53 – 2026-12-23 · DEV
+- **Fehler behoben:** Fachkarten „Regionale Wetterlage“ und „Glätteentwicklung“ zeigten „Amtliche Warnungen: Nicht verfügbar“, obwohl die DWD-Abfrage erfolgreich war (falsche Statusnamen). Jetzt: „Keine“, „Eingeschränkt“ (mit Grund), „Wird geprüft …“, „Veraltet“ oder „Nicht verfügbar“ mit Ursache.
+- **Sensor `sensor.wetterstation_gefahr`** berücksichtigt jetzt auch amtliche DWD-Warnungen (gleiche Zuordnung wie die Karte).
+- **Stationsring:** DWD-Stationen im Beobachtungsraum mit Temperatur, Böe und 10-min-Niederschlag – Punkte auf der DWD-Karte, Zeile in der Regionalen Wetterlage, gemessene Gefahren (Böen nach DWD-Stufen, Niederschlag bei ≤ 0,5 °C). Benötigt WeatherRouter 1.0.7.1.
+- **Weitere Gefahren:** Sturmflut und Hochwasser (LHP/NINA über WeatherRouter), Hitze ab 30 °C (MOSMIX), UV-Index ≥ 8 (Tageshöchstwert) bzw. AIE „UV hoch“.
+- **Selbstkorrektur:** neuer Sensor `sensor.wetterstation_prognose_abweichung`; die gelernte Abweichung eigene Station − MOSMIX korrigiert Frost-, Glätte- und Hitzeprognosen (ab 8 Vergleichen, ±5 °C).
+- Pollen: von WeatherRouter derzeit nicht angeboten – nicht umgesetzt.
+- Gemeinsame Testfälle Frontend/Integration erweitert (Warnzuordnung, Stationsring, Hitze, Hochwasser).
+- Rückfall: 3.8.52 (`1adbe22`).
+
 ## 3.8.52 – 2026-12-23 · DEV
 - PRO-Kopf: „powered by · WeatherRouter“ steht mittig unter dem Weather-Station-Logo (nicht mehr unter Logo und Stempel zusammen). Im Browser nachgemessen: Textmitte = Logomitte bei 390 und 900 px.
 - DWD-Karte (Wetter-Meldungen und Regionale Wetterlage): Radarzeit, Umschalter Präzise/Weich und Quellenangabe stehen unter der Kartenkachel; die Karte behält ihre volle Fläche.
