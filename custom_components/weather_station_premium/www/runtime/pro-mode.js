@@ -3,8 +3,8 @@
    offers at least one capability WSP actually uses for DWD. Derived from the existing
    router session only (no request, no timer). Switching off is debounced against short
    transport losses; an absent, disabled or incompatible router ends PRO at once. */
-import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.51';
-import {VIEWS} from './views.js?v=3.8.51';
+import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.52';
+import {VIEWS} from './views.js?v=3.8.52';
 
 export const PRO_HOLD_MS=90000;
 export const PRO_CAPABILITIES=Object.freeze([...dwdReferenceFields.map(f=>f.id),'weather.warning.official',
@@ -26,7 +26,7 @@ export function proState(c,now=Date.now()){
 
 /* DWD-006 S3 · stamp and DWD/Standard switch (design accepted by Christian Köhler 2026-12-19).
    Both start hidden; paintPro only toggles visibility and moves the existing status button into a
-   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.51. */
+   pair container while PRO is active, so the normal header and drawer stay exactly as in 3.8.52. */
 /* Stempelgrafik: Christian Köhlers PRO-Stempel aus GewitterRadar (gewitterradar-pro-wordmark-v1.png, GR 183c8fd1),
    bewusst mit den Lücken des Originals freigestellt (Wunsch Christian 19.12.2026). */
 export const proStampMarkup=asset=>'<button type="button" class="wsp-pro-stamp" data-pro-stamp hidden title="WeatherRouter PRO · Status anzeigen" aria-label="PRO-Modus aktiv · Status anzeigen"><img src="'+asset('wsp-pro-stamp')+'" alt="PRO" width="330" height="233" draggable="false"></button><span class="wsp-pro-by" data-pro-by hidden>powered by · <i>WeatherRouter</i></span>';
@@ -59,6 +59,8 @@ export const proCSS=`
 .wsp-pro-stamp:focus-visible{outline:2px solid #e9cf96;outline-offset:1px;border-radius:4px}
 .wsp-pro-by{display:block;position:relative;margin:0;text-align:center;white-space:nowrap;font:italic 10px/1.3 Georgia,serif;color:#c9cfd9}
 .wsp-pro-by i{font-style:normal;color:#e5ca95}
+/* „powered by · WeatherRouter“ mittig unter dem Weather-Station-Logo (82 % Breite), nicht unter Logo + Stempel. */
+.wsp-brand-signature:has(>.wsp-pro-stamp:not([hidden]))>.wsp-pro-by{width:82%}
 .shell>header>.aie-brand.wsp-brand-lockup:has(.wsp-pro-stamp:not([hidden]))>.wsp-silvester-ornament{width:82%;max-width:213.2px}
 @container station (min-width:760px){.shell>header:has(.wsp-brand-signature>.wsp-pro-stamp:not([hidden])){grid-template-columns:minmax(0,260px) minmax(0,1fr) auto}.shell>header:has(.wsp-brand-signature>.wsp-pro-stamp:not([hidden])):has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) auto}}
 @container station (max-width:600px){.wsp-pro-by{font-size:8px}}

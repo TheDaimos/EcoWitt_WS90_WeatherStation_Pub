@@ -1,3 +1,8 @@
+## 3.8.52 – 2026-12-23 · DEV
+- PRO-Kopf: „powered by · WeatherRouter“ steht mittig unter dem Weather-Station-Logo (nicht mehr unter Logo und Stempel zusammen). Im Browser nachgemessen: Textmitte = Logomitte bei 390 und 900 px.
+- DWD-Karte (Wetter-Meldungen und Regionale Wetterlage): Radarzeit, Umschalter Präzise/Weich und Quellenangabe stehen unter der Kartenkachel; die Karte behält ihre volle Fläche.
+- Rückfall: 3.8.51 (`8e322a8`).
+
 ## 3.8.51 – 2026-12-23 · DEV
 - **Vorhergesagte Gefahren (DWD MOSMIX, 12 h):** Böen (FX1) nach DWD-Böenstufen, Wetter (ww: gefrierender Regen → Blitzeis, Schnee/Schneeregen, Gewitter, Starkregen, Nebel), Niederschlag bei ≤ 0,5 °C → überfrierende Nässe, Temperatur ≤ 0 °C → Frost. Erscheinen in der Gefahrenleiste als „Vorhergesagt“ mit Uhrzeit, in der Glätteentwicklung als Zeile „Modell 12 h (MOSMIX)“ und im Sensor `sensor.wetterstation_gefahr` (Abruf mit dem Straßenwetter alle 15 min). Amtliche Warnung und Messung haben Vorrang.
 - Keine WeatherRouter-Änderung nötig (vorhandene `station_series`-Fähigkeiten `weather.point.wind_gusts`, `weather.point.weather_code`, `weather.point.temperature`, `weather.point.precipitation_1h`).
