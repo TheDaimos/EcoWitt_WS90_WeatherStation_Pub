@@ -19,3 +19,9 @@ Unverändert mitgeliefert unter `frontend/vendor/maplibre/` bzw. `www/runtime/ve
 ## Kartendaten und Kartenstile (DWD-Karte)
 
 Kartenstile `positron`, `liberty`, `bright`, `dark`, `fiord` werden zur Laufzeit im Browser von OpenFreeMap (https://openfreemap.org) geladen, nicht mitgeliefert. Kartendaten © OpenStreetMap-Mitwirkende (ODbL), Kacheln © OpenMapTiles; die Quellenangabe wird in der Karte angezeigt.
+
+## Silvester-Taschenuhr (ab 3.8.47)
+
+Die sechs Bilddateien `silvester-watch-*.webp` stammen bytegleich aus Christian Köhlers Silvester-Countdown und werden auf seinen ausdrücklichen Wunsch in Weather Station Premium verwendet. © Christian Köhler. Der Rechtevermerk des Originalprojekts für Bilder, 3D-Modell und CK-Zeichen gilt für diese Originale. Quelle und Git-Blob-Nachweise sind in `docs/V3.8.47-TASCHENUHR.md` dokumentiert. [Originalrepository](https://github.com/TheDaimos/Silvester-countdown-pub)
+
+Die persönliche Live-Uhr wird beim Öffnen als externe Seite von GitHub Pages geladen. Die Schriften Cormorant Garamond und Parisienne werden für den geöffneten Dialog über Google Fonts bezogen.

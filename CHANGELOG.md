@@ -1,3 +1,9 @@
+## 3.8.47 – 2026-12-23 · DEV
+- Die silberne Taschenuhr springt und dreht sich als Miniatur unter dem Weather Station Premium Logo. Das antippbare Originalmotiv stammt von Christian Köhlers Silvester-Countdown.
+- Ein Klick öffnet die Live-Taschenuhr in einem eigenen Dialog mit „wünschen Alkje & Christian“. Der Dialog lädt die Originalseite beim Öffnen und beendet sie beim Schließen.
+- Die Miniatur berücksichtigt reduzierte Bewegung. Rückfall ist 3.8.46 (`d9e690f`).
+- Die Uhr erscheint jährlich drei Tage vor dem ersten Advent und bleibt bis einschließlich 6. Januar vor den Wettereffekten sichtbar. Ab dem 27. Dezember ergänzt die eigene Feuerwerk-Engine gelegentliche kleine Einzeleffekte nahe der Miniatur.
+
 ## 3.8.46 – 2026-12-22 · DEV
 - Mondfenster verwendet die originalen goldenen Schaltergrafiken in allen Qualitätsstufen. Der PRO-Stempel steht direkt neben dem Logo.
 - Vier Fachkarten haben einen gemeinsamen Dialogkopf und ein responsives Layout. Straßenmesswerte und Fahrbahnmodell sind in der Rohwertansicht getrennt gruppiert.

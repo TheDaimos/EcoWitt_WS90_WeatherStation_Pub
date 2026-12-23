@@ -1,3 +1,7 @@
+## 3.8.47 – 2026-12-23 · DEV
+- Silberne Taschenuhr mit Sprung und Salto unter dem Logo. Ein eigener Dialog zeigt die Live-Uhr mit der Signierung von Alkje & Christian.
+- Sichtbar von drei Tagen vor dem ersten Advent bis einschließlich 6. Januar. Kleine örtliche Feuerwerkseffekte beginnen am 27. Dezember.
+
 ## 3.8.46 – 2026-12-22 · DEV
 - Originale Augen im Mondfenster, PRO-Logo, gemeinsames responsives Fachkartenlayout und kompakte Straßenwetter-Rohwerte.
 - Viewportbezogenes DWD-Radar, separater Kartenfuß und zweistufige WMS-Darstellung. Fehlende Zeitpunkte bleiben in Niederschlagsreihen sichtbar.
