@@ -113,13 +113,14 @@ class WeatherStationPremiumOptionsFlow(OptionsFlowWithReload):
         from .model import PRO_DEFAULT,LIGHTNING_SOURCES
         cfg=self.draft();errors={};cur={**PRO_DEFAULT,**(cfg.get('pro') or {})}
         if user_input is not None:
-            candidate={**cfg,'pro':{'observation_radius_km':int(round(float(user_input['observation_radius_km']))),'lightning_source':user_input['lightning_source'],'road_station_max_km':int(round(float(user_input['road_station_max_km'])))}}
+            candidate={**cfg,'pro':{'observation_radius_km':int(round(float(user_input['observation_radius_km']))),'lightning_source':user_input['lightning_source'],'road_station_max_km':int(round(float(user_input['road_station_max_km']))),'gauges_enabled':bool(user_input.get('gauges_enabled',False))}}
             try:validate(candidate)
             except ValueError:errors['base']='invalid_configuration'
             else:self._draft=candidate;return await self.async_step_summary()
         return self.async_show_form(step_id='pro',data_schema=vol.Schema({
             vol.Required('observation_radius_km',default=cur['observation_radius_km']):selector.NumberSelector(selector.NumberSelectorConfig(min=10,max=150,step=5,unit_of_measurement='km',mode=selector.NumberSelectorMode.SLIDER)),
             vol.Required('road_station_max_km',default=cur['road_station_max_km']):selector.NumberSelector(selector.NumberSelectorConfig(min=5,max=100,step=5,unit_of_measurement='km',mode=selector.NumberSelectorMode.SLIDER)),
+            vol.Required('gauges_enabled',default=cur.get('gauges_enabled',False)):selector.BooleanSelector(),
             vol.Required('lightning_source',default=cur['lightning_source']):selector.SelectSelector(selector.SelectSelectorConfig(options=list(LIGHTNING_SOURCES),translation_key='lightning_source',mode=selector.SelectSelectorMode.DROPDOWN))}),errors=errors)
     async def async_step_summary(self,user_input=None):
         errors={}

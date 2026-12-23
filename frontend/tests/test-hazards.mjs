@@ -39,3 +39,6 @@ test('flood feed (LHP/NINA) and UV maximum become hazards',()=>{
  assert.deepEqual(assessHazards({warnings:w}).map(h=>[h.id,h.source]),[['flood','warning']]);
  assert.equal(uvHazard(7.9),null);assert.match(uvHazard(11.2).detail,/extrem/);
 });
+import {pollenHazard} from '../hazards.js';
+test('pollen thresholds same as integration',()=>{assert.equal(pollenHazard({'pollen.birch':49}),null);
+ assert.equal(pollenHazard({'pollen.birch':120,'pollen.ragweed':25,'pollen.grass':null}).detail,'Birke 120 Körner/m³ · Ambrosia 25 Körner/m³ (CAMS-Modell)');});

@@ -58,7 +58,7 @@ def defaults():
     return {'schema':1,'sources':sources,'parameters':{},'helpers':{**{k:v['default'] for k,v in HELPERS.items()},**{'hide_'+k:False for k in HIDES}},'effects':{},'lightning':{'enabled':False,'radius_km':10,'timeout_minutes':30},'pro':dict(PRO_DEFAULT)}
 
 # DWD-005/006 (PRO-Modus): Beobachtungsraum und Blitzquelle. Optionaler Abschnitt; ältere Stände ohne ihn bleiben gültig.
-PRO_DEFAULT={'observation_radius_km':30,'lightning_source':'auto','road_station_max_km':30}
+PRO_DEFAULT={'observation_radius_km':30,'lightning_source':'auto','road_station_max_km':30,'gauges_enabled':False}
 ROAD_STATION_RANGE=(5,100)
 LIGHTNING_SOURCES=('auto','local','router')
 
@@ -116,7 +116,7 @@ def validate(value, own_entities=()):
     if l['enabled'] and any(value['sources'][k]['mode']!='entity' or not value['sources'][k]['entity'] for k in ('lightning_distance','lightning_counter')):
         raise ValueError('Gewitter benötigt Entfernung und Zähler.')
     pro=value.get('pro',PRO_DEFAULT)
-    if type(pro) is not dict or set(pro)-set(PRO_DEFAULT) or ('observation_radius_km' in pro and (type(pro['observation_radius_km']) is not int or not 10<=pro['observation_radius_km']<=150)) or ('lightning_source' in pro and pro['lightning_source'] not in LIGHTNING_SOURCES) or ('road_station_max_km' in pro and (type(pro['road_station_max_km']) is not int or not ROAD_STATION_RANGE[0]<=pro['road_station_max_km']<=ROAD_STATION_RANGE[1])):
+    if type(pro) is not dict or set(pro)-set(PRO_DEFAULT) or ('observation_radius_km' in pro and (type(pro['observation_radius_km']) is not int or not 10<=pro['observation_radius_km']<=150)) or ('lightning_source' in pro and pro['lightning_source'] not in LIGHTNING_SOURCES) or ('road_station_max_km' in pro and (type(pro['road_station_max_km']) is not int or not ROAD_STATION_RANGE[0]<=pro['road_station_max_km']<=ROAD_STATION_RANGE[1])) or ('gauges_enabled' in pro and type(pro['gauges_enabled']) is not bool):
         raise ValueError('Ungültige PRO-Einstellungen.')
     effects=value.get('effects',{})
     if type(effects) is not dict or len(json.dumps(effects))>255 or any(k not in ['fog','dew','rain','snow','frost'] or n not in ['auto','clear','rain','snow','fog','dew','frost'] for k,n in effects.items()):

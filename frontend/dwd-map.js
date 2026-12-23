@@ -53,7 +53,7 @@ export function destination(lat,lon,km,az){
 export function circle(lat,lon,km,steps=96){const ring=[];for(let i=0;i<=steps;i++)ring.push(destination(lat,lon,km,i*360/steps));return ring;}
 const dec1=v=>String(Math.round(v*10)/10).replace('.',',');
 export function stationLabel(s){const p=[];if(Number.isFinite(s?.temperature_c))p.push(dec1(s.temperature_c)+' °C');if(Number.isFinite(s?.wind_gust_kmh))p.push('Böe '+Math.round(s.wind_gust_kmh));if(Number.isFinite(s?.precipitation_10min_mm)&&s.precipitation_10min_mm>0)p.push(dec1(s.precipitation_10min_mm*6)+' mm/h');return p.join(' · ');}
-export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion=null,stations=null}){
+export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion=null,stations=null,gauges=null}){
  const r=clampRadius(radius),stages=stageThresholds(r);
  const rings={type:'FeatureCollection',features:stages.map((km,i)=>({type:'Feature',properties:{stage:i+1,outer:i===0},geometry:{type:'LineString',coordinates:circle(lat,lon,km)}}))};
  const area={type:'FeatureCollection',features:[{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circle(lat,lon,r)]}}]};
@@ -72,7 +72,9 @@ export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion
  const stationFc={type:'FeatureCollection',features:(Array.isArray(stations)?stations:[]).filter(s=>Number.isFinite(s?.latitude)&&Number.isFinite(s?.longitude)).map(s=>({type:'Feature',
   properties:{name:s.name||'',label:stationLabel(s),gust:Number.isFinite(s.wind_gust_kmh)?s.wind_gust_kmh:-1,rain:Number.isFinite(s.precipitation_10min_mm)?s.precipitation_10min_mm:-1},
   geometry:{type:'Point',coordinates:[s.longitude,s.latitude]}}))};
- return {rings,area,home,strike,motion:motionFc,stations:stationFc,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
+ const gaugeFc={type:'FeatureCollection',features:(Array.isArray(gauges)?gauges:[]).filter(g=>Number.isFinite(g?.latitude)&&Number.isFinite(g?.longitude)).map(g=>({type:'Feature',
+  properties:{label:(g.water||g.name||'')+' '+g.water_level_cm+' cm'+(g.trend==='steigend'?' ↑':g.trend==='fallend'?' ↓':''),high:g.state_mnw_mhw==='high'?1:0},geometry:{type:'Point',coordinates:[g.longitude,g.latitude]}}))};
+ return {rings,area,home,strike,motion:motionFc,stations:stationFc,gauges:gaugeFc,bounds:[[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]]};
 }
 
 /* ---------- Laden ---------- */
@@ -120,8 +122,10 @@ function addRadarAndBorders(map,state){
 function addLayers(map,f,state={}){
  try{addRadarAndBorders(map,state);}catch{}
  const add=(id,data)=>{if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data});};
- add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);add('wsp-motion',f.motion);add('wsp-stations',f.stations);
+ add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);add('wsp-motion',f.motion);add('wsp-stations',f.stations);add('wsp-gauges',f.gauges);
  const layer=l=>{if(!map.getLayer(l.id))map.addLayer(l);};
+ layer({id:'wsp-gauge-dot',type:'circle',source:'wsp-gauges',paint:{'circle-radius':5,'circle-color':['case',['==',['get','high'],1],'#ff5a4a','#2f7fd8'],'circle-stroke-color':'#e8eef5','circle-stroke-width':1.5}});
+ layer({id:'wsp-gauge-label',type:'symbol',source:'wsp-gauges',layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':10,'text-offset':[0,1.1],'text-anchor':'top'},paint:{'text-color':'#cfe4ff','text-halo-color':'#0b1322','text-halo-width':1.2}});
  layer({id:'wsp-station-dot',type:'circle',source:'wsp-stations',paint:{'circle-radius':5,'circle-color':['case',['>=',['get','gust'],65],'#e0794f',['>',['get','rain'],0],'#4aa8ff','#e9cf96'],'circle-stroke-color':'#0b1322','circle-stroke-width':1.5}});
  layer({id:'wsp-station-label',type:'symbol',source:'wsp-stations',layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':10,'text-offset':[0,1.1],'text-anchor':'top','text-allow-overlap':false},paint:{'text-color':'#f1e3c2','text-halo-color':'#0b1322','text-halo-width':1.2}});
  layer({id:'wsp-motion-line',type:'line',source:'wsp-motion',filter:['!=',['get','part'],'rain'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4aa8ff','line-width':3,'line-opacity':0.9}});

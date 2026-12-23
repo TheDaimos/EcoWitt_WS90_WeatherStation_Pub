@@ -154,11 +154,12 @@
       },
       "pro": {
         "title": "PRO settings · Surroundings",
-        "description": "Only effective in PRO mode with WeatherRouter. Observation area: how far around your location weather is observed (10–150 km, default 30 km). Messages come in three steps as weather approaches – at 30 km: 30, 20 and 10 km. Road station range: DWD road weather stations farther away than this value are ignored (5–100 km, default 30 km); only the forecast and your own station are used then. The observation area also sets how far the precipitation motion looks ahead.",
+        "description": "Only effective in PRO mode with WeatherRouter. Observation area: how far around your location weather is observed (10–150 km, default 30 km). Messages come in three steps as weather approaches – at 30 km: 30, 20 and 10 km. Road station range: DWD road weather stations farther away than this value are ignored (5–100 km, default 30 km); only the forecast and your own station are used then. The observation area also sets how far the precipitation motion looks ahead. Include river gauges: with your consent WeatherRouter queries the water levels of the nearest federal waterway gauges (pegelonline.wsv.de, up to 50 km). If the WSV rates a gauge above mean high water, it appears as hazard “Hochwasser”. Default: off.",
         "data": {
           "observation_radius_km": "Observation area",
           "lightning_source": "Lightning source",
-          "road_station_max_km": "Road station range"
+          "road_station_max_km": "Road station range",
+          "gauges_enabled": "Include river gauges (WSV PEGELONLINE)"
         }
       }
     },

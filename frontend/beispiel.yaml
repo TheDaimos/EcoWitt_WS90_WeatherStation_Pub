@@ -467,6 +467,11 @@ icons:
 #   road_station_max_km: Reichweite der DWD-Straßenmessstellen in km, ganze Zahl 5–100, Default 30.
 #     Messstellen weiter entfernt werden für Fahrbahnzustand/-temperatur und Glätte nicht verwendet
 #     (Hinweis „außerhalb der eingestellten Reichweite“); dann zählen nur Prognose (SWSMOS) und eigene Station.
+#   gauges_enabled: true/false, Default false. Pegel einbeziehen: Mit dieser Einwilligung fragt WeatherRouter
+#     (ab 1.0.7.2) die Wasserstände der nächsten WSV-Pegel ab (pegelonline.wsv.de, Beobachtungsraum, höchstens 50 km).
+#     Wasserstand in cm über dem jeweiligen Pegelnullpunkt (keine absolute Höhe). Nur die WSV-eigene Einstufung
+#     „über mittlerem Hochwasser (MHW)“ bzw. „über Höchstem Schifffahrtswasserstand“ wird zur Gefahr „Hochwasser“.
+#     false: keine Verbindung zu PEGELONLINE.
 #   Umgebung: Der Beobachtungsraum bestimmt zusätzlich, wie weit die Zugrichtung des Niederschlags
 #     stromaufwärts vorausschaut (mindestens 20 km).
 # Ältere Konfigurationen ohne `pro` gelten unverändert mit 30 km / auto / 30 km Straßenmessstellen.
@@ -493,6 +498,8 @@ icons:
 #   (höchstens 100 km) mit Temperatur, Böe und Niederschlag der letzten 10 Minuten. Punkte auf der DWD-Karte
 #   (orange = Sturmböen ≥ 65 km/h, blau = Niederschlag, gold = trocken), Zeile „Messstationen im Umkreis“
 #   in der Regionalen Wetterlage. Werte stammen nur von der jeweiligen Station.
+# Pollen (ohne YAML-Option): Birke, Gräser, Erle ab 50, Beifuß ab 30, Ambrosia ab 20 Körner/m³ (modelliert, CAMS Europe
+#   über WeatherRouter/Open-Meteo) erscheinen als Gefahr „Starker Pollenflug“ (niedrigste Rangstufe).
 # Selbstkorrektur der Prognose (ohne YAML-Option):
 #   sensor.wetterstation_prognose_abweichung – gelernte Abweichung eigene Station minus DWD MOSMIX in °C
 #   (positiv = bei dir wärmer). Lernt bei jedem Lauf (15 min), wird erst ab 8 Vergleichen angewendet, höchstens

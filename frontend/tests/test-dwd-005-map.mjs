@@ -70,3 +70,7 @@ test('station ring on the map: labels and points',()=>{
  const f=mf2({lat:53.8,lon:9.9,stations:st});assert.equal(f.stations.features.length,1);assert.equal(f.stations.features[0].properties.gust,72.4);
  assert.equal(mf2({lat:53.8,lon:9.9}).stations.features.length,0);
 });
+test('river gauges on the map, red when above mean high water',()=>{
+ const f=mf2({lat:53.1,lon:8.5,gauges:[{name:'BREMEN',water:'WESER',latitude:53.08,longitude:8.81,water_level_cm:712,trend:'steigend',state_mnw_mhw:'high'}]});
+ assert.equal(f.gauges.features[0].properties.label,'WESER 712 cm ↑');assert.equal(f.gauges.features[0].properties.high,1);
+});

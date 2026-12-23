@@ -154,11 +154,12 @@
       },
       "pro": {
         "title": "PRO-Einstellungen · Umgebung",
-        "description": "Gilt nur im PRO-Modus mit WeatherRouter. Beobachtungsraum: Wie weit um deinen Standort Wetter beobachtet wird (10–150 km, Standard 30 km). Meldungen kommen in drei Stufen, wenn Wetter näher rückt – bei 30 km bei 30, 20 und 10 km. Größer: früher informiert, aber mehr Meldungen über Wetter, das dich nicht erreicht. Kleiner: weniger Meldungen, nur direkte Nähe. Reichweite der Straßenmessstellen: Messstellen des DWD-Straßenwetters weiter entfernt als dieser Wert werden nicht verwendet (5–100 km, Standard 30 km); dann gelten nur Prognose und eigene Station. Der Beobachtungsraum bestimmt auch, wie weit die Zugrichtung des Niederschlags vorausschaut.",
+        "description": "Gilt nur im PRO-Modus mit WeatherRouter. Beobachtungsraum: Wie weit um deinen Standort Wetter beobachtet wird (10–150 km, Standard 30 km). Meldungen kommen in drei Stufen, wenn Wetter näher rückt – bei 30 km bei 30, 20 und 10 km. Größer: früher informiert, aber mehr Meldungen über Wetter, das dich nicht erreicht. Kleiner: weniger Meldungen, nur direkte Nähe. Reichweite der Straßenmessstellen: Messstellen des DWD-Straßenwetters weiter entfernt als dieser Wert werden nicht verwendet (5–100 km, Standard 30 km); dann gelten nur Prognose und eigene Station. Der Beobachtungsraum bestimmt auch, wie weit die Zugrichtung des Niederschlags vorausschaut. Pegel einbeziehen: Mit deiner Einwilligung fragt WeatherRouter die Wasserstände der nächsten Pegel an Bundeswasserstraßen ab (pegelonline.wsv.de, höchstens 50 km). Meldet die WSV einen Pegel über mittlerem Hochwasser, erscheint das als Gefahr „Hochwasser“. Standard: aus.",
         "data": {
           "observation_radius_km": "Beobachtungsraum",
           "lightning_source": "Blitzquelle",
-          "road_station_max_km": "Reichweite der Straßenmessstellen"
+          "road_station_max_km": "Reichweite der Straßenmessstellen",
+          "gauges_enabled": "Pegel einbeziehen (WSV PEGELONLINE)"
         }
       }
     },

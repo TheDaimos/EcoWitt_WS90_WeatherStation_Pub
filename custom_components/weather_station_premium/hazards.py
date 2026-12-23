@@ -8,9 +8,9 @@ from __future__ import annotations
 from typing import Any
 
 GUST_CLASSES = ((120, "orkan"), (105, "orkanartig"), (90, "schwere_sturmboeen"), (65, "sturmboeen"), (50, "windboeen"))
-HAZARD_RANK = {"black_ice": 100, "orkan": 96, "ice": 90, "orkanartig": 86, "storm_surge": 84, "flood": 70, "heat": 42, "uv": 25, "snow": 80, "schwere_sturmboeen": 76, "freezing_wet": 72,
+HAZARD_RANK = {"pollen": 15, "black_ice": 100, "orkan": 96, "ice": 90, "orkanartig": 86, "storm_surge": 84, "flood": 70, "heat": 42, "uv": 25, "snow": 80, "schwere_sturmboeen": 76, "freezing_wet": 72,
                "frost": 60, "sturmboeen": 56, "thunder": 50, "heavy_rain": 45, "windboeen": 30, "fog": 20}
-HAZARD_TITLE = {"black_ice": "Blitzeis / Glatteis", "storm_surge": "Sturmflut", "flood": "Hochwasser", "heat": "Hitze", "uv": "Hohe UV-Strahlung", "ice": "Eisglätte", "snow": "Schnee / Schneeglätte", "freezing_wet": "Überfrierende Nässe",
+HAZARD_TITLE = {"pollen": "Starker Pollenflug", "black_ice": "Blitzeis / Glatteis", "storm_surge": "Sturmflut", "flood": "Hochwasser", "heat": "Hitze", "uv": "Hohe UV-Strahlung", "ice": "Eisglätte", "snow": "Schnee / Schneeglätte", "freezing_wet": "Überfrierende Nässe",
                 "frost": "Frost / Reifglätte", "thunder": "Gewitter", "heavy_rain": "Starkregen", "fog": "Nebel", "orkan": "Orkanböen",
                 "orkanartig": "Orkanartige Böen", "schwere_sturmboeen": "Schwere Sturmböen", "sturmboeen": "Sturmböen", "windboeen": "Windböen"}
 SOURCE_RANK = {"warning": 4, "measured": 3, "forecast": 2, "possible": 1}
@@ -36,7 +36,7 @@ def gust_class(kmh: Any) -> str | None:
     return next((c for m, c in GUST_CLASSES if v >= m), None)
 
 
-def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None, forecast=None, warnings=None, stations=None) -> list[dict]:
+def assess_hazards(road_level: str | None = None, road_kind: str | None = None, flags=None, gust=None, forecast=None, warnings=None, stations=None, gauges=None) -> list[dict]:
     by: dict[str, dict] = {}
 
     def add(hid, source, detail):
@@ -71,6 +71,12 @@ def assess_hazards(road_level: str | None = None, road_kind: str | None = None, 
         rr, tt = _num(st.get("precipitation_10min_mm")), _num(st.get("temperature_c"))
         if rr is not None and rr > 0 and tt is not None and tt <= 0.5:
             add("freezing_wet", "measured", f"Niederschlag bei {_dec(tt)} °C{where}")
+    for g in gauges or []:
+        hi, hsw = g.get("state_mnw_mhw") == "high", g.get("state_nsw_hsw") == "high"
+        if not hi and not hsw:
+            continue
+        add("flood", "measured", f"Pegel {g.get('name') or ''}" + (f" ({g['water']})" if g.get("water") else "") + f": {g.get('water_level_cm')} cm"
+            + (", über mittlerem Hochwasser" if hi else "") + (", über Höchstem Schifffahrtswasserstand" if hsw else "") + (f", {g['trend']}" if g.get("trend") else ""))
     return sorted(by.values(), key=lambda h: (-h["rank"], -SOURCE_RANK[h["source"]]))
 
 
@@ -290,3 +296,16 @@ def official_warnings(res: dict | None, now_ms: float) -> list[dict]:
             pass
         out.append({"event": str(ev.get("event") or "")[:250], "headline": str(ev.get("headline") or "")[:500], "period": period})
     return out
+
+
+# --- Pollen (CAMS Europe über WeatherRouter, modelliert) – gleiche Schwellen wie pollenHazard() --------
+POLLEN_CAPS = {"pollen.birch": ("Birke", 50), "pollen.grass": ("Gräser", 50), "pollen.alder": ("Erle", 50),
+               "pollen.mugwort": ("Beifuß", 30), "pollen.ragweed": ("Ambrosia", 20)}
+
+
+def pollen_hazard(values: dict) -> dict | None:
+    hits = [(name, _num((values or {}).get(cap))) for cap, (name, lim) in POLLEN_CAPS.items()
+            if _num((values or {}).get(cap)) is not None and _num(values[cap]) >= lim]
+    if not hits:
+        return None
+    return {"id": "pollen", "t": 0, "detail": " · ".join(f"{n} {round(v)} Körner/m³" for n, v in hits) + " (CAMS-Modell)"}

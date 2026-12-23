@@ -11,7 +11,7 @@ CASES = json.loads((ROOT / "tests/fixtures/hazard-cases.json").read_text())
 @pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
 def test_same_cases_as_frontend(case):
     i = case["in"]; road = i.get("road") or {}
-    r = hz.assess_hazards(road.get("level"), road.get("kind"), i.get("flags"), i.get("gust"), stations=i.get("stations"))
+    r = hz.assess_hazards(road.get("level"), road.get("kind"), i.get("flags"), i.get("gust"), stations=i.get("stations"), gauges=i.get("gauges"))
     assert [h["id"] for h in r] == case["ids"] and [h["source"] for h in r] == case["sources"]
 
 
@@ -67,3 +67,9 @@ def test_flood_and_uv_same_as_frontend():
     assert hz.flood_warnings({**raw, "resource": {**raw["resource"], "payload": {"spatial_filter": {"mode": "bbox"}, "events": raw["resource"]["payload"]["events"]}}}, 0) == []
     assert hz.uv_hazard(7.9) is None and "extrem" in hz.uv_hazard(11.2)["detail"]
     assert hz.first_number({"resource": {"payload": {"values": {"uv": {"value": 8.5}}}}}) == 8.5
+
+
+def test_pollen_same_thresholds_as_frontend():
+    assert hz.pollen_hazard({"pollen.birch": 49}) is None
+    h = hz.pollen_hazard({"pollen.birch": 120, "pollen.ragweed": 25, "pollen.grass": None})
+    assert h["id"] == "pollen" and h["detail"] == "Birke 120 Körner/m³ · Ambrosia 25 Körner/m³ (CAMS-Modell)"

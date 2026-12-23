@@ -7,10 +7,10 @@
 /* DWD-Böenstufen (km/h): Windböen ab 50, Sturmböen ab 65, schwere Sturmböen ab 90,
    orkanartige Böen ab 105, Orkanböen ab 120. */
 export const GUST_CLASSES=[[120,'orkan','Orkanböen'],[105,'orkanartig','Orkanartige Böen'],[90,'schwere_sturmboeen','Schwere Sturmböen'],[65,'sturmboeen','Sturmböen'],[50,'windboeen','Windböen']];
-export const HAZARD_RANK={black_ice:100,orkan:96,ice:90,orkanartig:86,storm_surge:84,flood:70,heat:42,uv:25,snow:80,schwere_sturmboeen:76,freezing_wet:72,frost:60,sturmboeen:56,thunder:50,heavy_rain:45,windboeen:30,fog:20};
-export const HAZARD_TITLE={black_ice:'Blitzeis / Glatteis',storm_surge:'Sturmflut',flood:'Hochwasser',heat:'Hitze',uv:'Hohe UV-Strahlung',ice:'Eisglätte',snow:'Schnee / Schneeglätte',freezing_wet:'Überfrierende Nässe',frost:'Frost / Reifglätte',thunder:'Gewitter',heavy_rain:'Starkregen',fog:'Nebel',
+export const HAZARD_RANK={pollen:15,black_ice:100,orkan:96,ice:90,orkanartig:86,storm_surge:84,flood:70,heat:42,uv:25,snow:80,schwere_sturmboeen:76,freezing_wet:72,frost:60,sturmboeen:56,thunder:50,heavy_rain:45,windboeen:30,fog:20};
+export const HAZARD_TITLE={pollen:'Starker Pollenflug',black_ice:'Blitzeis / Glatteis',storm_surge:'Sturmflut',flood:'Hochwasser',heat:'Hitze',uv:'Hohe UV-Strahlung',ice:'Eisglätte',snow:'Schnee / Schneeglätte',freezing_wet:'Überfrierende Nässe',frost:'Frost / Reifglätte',thunder:'Gewitter',heavy_rain:'Starkregen',fog:'Nebel',
  orkan:'Orkanböen',orkanartig:'Orkanartige Böen',schwere_sturmboeen:'Schwere Sturmböen',sturmboeen:'Sturmböen',windboeen:'Windböen'};
-export const HAZARD_ICON={black_ice:'⚠',storm_surge:'≋',flood:'≋',heat:'☀',uv:'☀',ice:'❄',snow:'❄',freezing_wet:'❄',frost:'✱',thunder:'ϟ',heavy_rain:'☔',fog:'≋',orkan:'⇶',orkanartig:'⇶',schwere_sturmboeen:'⇶',sturmboeen:'⇶',windboeen:'〰'};
+export const HAZARD_ICON={pollen:'✿',black_ice:'⚠',storm_surge:'≋',flood:'≋',heat:'☀',uv:'☀',ice:'❄',snow:'❄',freezing_wet:'❄',frost:'✱',thunder:'ϟ',heavy_rain:'☔',fog:'≋',orkan:'⇶',orkanartig:'⇶',schwere_sturmboeen:'⇶',sturmboeen:'⇶',windboeen:'〰'};
 /* Stärke der Quelle: amtliche Warnung vor Messung vor Prognose vor eigener Einschätzung. */
 const SOURCE_RANK={warning:4,measured:3,forecast:2,possible:1};
 const SOURCE_LABEL={warning:'Amtliche Warnung',measured:'Gemessen',forecast:'Vorhergesagt',possible:'Möglich'};
@@ -73,7 +73,7 @@ export function forecastHazards({gusts=[],codes=[],temps=[],precip=[],hours=12,n
 
 /* road = assessRoad()-Ergebnis, warnings = dwdWarningSnapshot().items, flags = AIE-Zustände,
    gust = aktuelle Böe der eigenen Station in km/h. Ergebnis: sortierte, deduplizierte Liste. */
-export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast=[],stations=[]}={}){
+export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast=[],stations=[],gauges=[]}={}){
  const by=new Map();
  const add=(id,source,detail)=>{if(!id||!(id in HAZARD_RANK))return;const prev=by.get(id);
   if(!prev||SOURCE_RANK[source]>SOURCE_RANK[prev.source])by.set(id,{id,source,detail,rank:HAZARD_RANK[id],title:HAZARD_TITLE[id],icon:HAZARD_ICON[id],source_label:SOURCE_LABEL[source]});};
@@ -88,6 +88,9 @@ export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast
  for(const st of Array.isArray(stations)?stations:[]){const sg=num(st?.wind_gust_kmh),sc=gustClass(sg),where=' an Station '+(st.name||st.station_id||'')+(num(st.distance_km)!==null?' ('+Math.round(st.distance_km)+' km)':'');
   if(sc)add(sc,'measured','Böe '+Math.round(sg)+' km/h'+where);
   const rr=num(st?.precipitation_10min_mm),tt=num(st?.temperature_c);if(rr!==null&&rr>0&&tt!==null&&tt<=0.5)add('freezing_wet','measured','Niederschlag bei '+String(Math.round(tt*10)/10).replace('.',',')+' °C'+where);}
+ /* Pegel: nur die WSV-eigene Einstufung (über MHW bzw. Höchstem Schifffahrtswasserstand) zählt. */
+ for(const p of Array.isArray(gauges)?gauges:[]){const hi=p?.state_mnw_mhw==='high',hsw=p?.state_nsw_hsw==='high';if(!hi&&!hsw)continue;
+  add('flood','measured','Pegel '+(p.name||'')+(p.water?' ('+p.water+')':'')+': '+p.water_level_cm+' cm'+(hi?', über mittlerem Hochwasser':'')+(hsw?', über Höchstem Schifffahrtswasserstand':'')+(p.trend?', '+p.trend:''));}
  return [...by.values()].sort((a,b)=>b.rank-a.rank||SOURCE_RANK[b.source]-SOURCE_RANK[a.source]);
 }
 
@@ -115,4 +118,11 @@ export function floodWarnings(raw,now=Date.now()){
  if(sf&&sf.mode&&sf.mode!=='point')return [];
  return (Array.isArray(p.events)?p.events:[]).filter(e=>e&&typeof e.headline==='string').map(e=>{const until=Date.parse(e.expires||e.ends||'');
   return {event:String(e.event||e.hazard_type||'Hochwasser').slice(0,250),headline:e.headline.slice(0,500),period:Number.isFinite(until)&&until<=now?'expired':'active'};});
+}
+
+/* Pollen (CAMS Europe über WeatherRouter, modelliert, Körner/m³). Ab „hoch“ als Gefahr. */
+export const POLLEN_CAPS={'pollen.birch':['Birke',50],'pollen.grass':['Gräser',50],'pollen.alder':['Erle',50],'pollen.mugwort':['Beifuß',30],'pollen.ragweed':['Ambrosia',20]};
+export function pollenHazard(values){
+ const hits=Object.entries(POLLEN_CAPS).map(([cap,[name,lim]])=>[name,num(values?.[cap]),lim]).filter(([,v,lim])=>v!==null&&v>=lim);
+ return hits.length?{id:'pollen',t:0,detail:hits.map(([n,v])=>n+' '+Math.round(v)+' Körner/m³').join(' · ')+' (CAMS-Modell)'}:null;
 }

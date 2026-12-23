@@ -269,6 +269,7 @@ class RoadMonitor:
         self.forecast_hazards: list[dict] = []
         self.warnings: list[dict] = []
         self.stations: list[dict] = []
+        self.gauges: list[dict] = []
         self.states: dict[str, tuple[Any, dict]] = entity_states(None, None, None, {"grund": "noch_nicht_geprueft"})
 
     def state(self, eid: str) -> tuple[Any, dict]:
@@ -355,7 +356,17 @@ class RoadMonitor:
                 self.stations = res.get("stations", []) if isinstance(res, dict) and res.get("status") == "available" else []
             except Exception:
                 self.stations = []
-        from .hazards import FLOOD_CAPABILITY, UV_CAPABILITY, first_number, flood_warnings, uv_hazard
+        from .hazards import FLOOD_CAPABILITY, UV_CAPABILITY, first_number, flood_warnings, uv_hazard, POLLEN_CAPS, pollen_hazard
+        pro_cfg = (self._config() or {}).get("pro") or {}
+        self.gauges = []
+        if pro_cfg.get("gauges_enabled") is True and hasattr(mod, "async_consumer_gauges"):
+            req = {"contract_version": 1, "context": {"type": "point", "latitude": lat, "longitude": lon}, "consent": True,
+                   "radius_km": max(5, min(50, int(pro_cfg.get("observation_radius_km", 25)))), "max_stations": 6, "consumer_id": "weather_station_premium"}
+            try:
+                res = await mod.async_consumer_gauges(self.hass, req)
+                self.gauges = res.get("stations", []) if isinstance(res, dict) and res.get("status") == "available" else []
+            except Exception:
+                self.gauges = []
         extra: list[dict] = []
         if hasattr(mod, "async_consumer_resolve"):
             base = {"contract_version": 1, "context": {"type": "point", "latitude": lat, "longitude": lon}, "time": {"mode": "latest"},
@@ -371,6 +382,15 @@ class RoadMonitor:
                     self.forecast_hazards = [*self.forecast_hazards, uv]
             except Exception:
                 pass
+            pv = {}
+            for cap in POLLEN_CAPS:
+                try:
+                    pv[cap] = first_number(await mod.async_consumer_resolve(self.hass, {**base, "capability": cap}))
+                except Exception:
+                    pv[cap] = None
+            ph = pollen_hazard(pv)
+            if ph:
+                self.forecast_hazards = [*self.forecast_hazards, ph]
         from .hazards import WARNING_CAPABILITY, official_warnings
         self.warnings = []
         if hasattr(mod, "async_consumer_resolve"):

@@ -165,5 +165,52 @@
   "sources": [
    "measured"
   ]
+ },
+ {
+  "name": "gauge above mean high water",
+  "in": {
+   "road": null,
+   "flags": [],
+   "gust": null,
+   "gauges": [
+    {
+     "name": "BREMEN",
+     "water": "WESER",
+     "water_level_cm": 712,
+     "state_mnw_mhw": "high",
+     "state_nsw_hsw": "normal",
+     "trend": "steigend"
+    },
+    {
+     "name": "X",
+     "water_level_cm": 300,
+     "state_mnw_mhw": "normal"
+    }
+   ]
+  },
+  "ids": [
+   "flood"
+  ],
+  "sources": [
+   "measured"
+  ]
+ },
+ {
+  "name": "normal gauges are no hazard",
+  "in": {
+   "road": null,
+   "flags": [],
+   "gust": null,
+   "gauges": [
+    {
+     "name": "X",
+     "water_level_cm": 300,
+     "state_mnw_mhw": "normal",
+     "state_nsw_hsw": "normal"
+    }
+   ]
+  },
+  "ids": [],
+  "sources": []
  }
 ]
