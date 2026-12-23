@@ -1,0 +1,727 @@
+{
+  "schema": "wsp.claude.changes.v1",
+  "baseline": "05bc7dd4042216520fded7522f007aacb5dabc02",
+  "product_head": "695947434a6eb8996815b2bc3e12fa8e3008b55f",
+  "branch": "develop/v3.8",
+  "scope": "Changes strictly after the 3.8.45 build, through 3.8.49; no runtime change by this documentation task",
+  "file_count": 81,
+  "commits": [
+    {
+      "sha": "7335d5790de6da2be958bdad504c9a3fda4603d9",
+      "title": "docs: plan shared premium map branding and V3.8 polish [skip ci]"
+    },
+    {
+      "sha": "ada2b06e6ef49e90c167c1a427943d344d23abca",
+      "title": "feat: polish premium dialogs and DWD maps for 3.8.46 DEV [skip ci]"
+    },
+    {
+      "sha": "d9e690f093d3b2ea0c3138583bf6319da7f14098",
+      "title": "fix: allow semantic wrapping in narrow specialist tabs [skip ci]"
+    },
+    {
+      "sha": "c0dbe8f637d6badae9d75a613718d113facbe986",
+      "title": "feat: add seasonal silver pocket watch and miniature fireworks [skip ci]"
+    },
+    {
+      "sha": "cbd64c8f632e1fd10958540bef84ac59a7a66641",
+      "title": "fix: restore midnight greeting in live pocket watch [skip ci]"
+    },
+    {
+      "sha": "695947434a6eb8996815b2bc3e12fa8e3008b55f",
+      "title": "fix: integrate PRO stamp into station branding [skip ci]"
+    }
+  ],
+  "files": [
+    {
+      "status": "M",
+      "path": "AGENTS.md",
+      "version_text_only": false,
+      "old_blob": "33dad08130ce6d975ad651a286fbd13f20f4da96",
+      "new_blob": "783b5fc81955631a18fa07b05894cd55c05b4cb0"
+    },
+    {
+      "status": "M",
+      "path": "CHANGELOG.md",
+      "version_text_only": false,
+      "old_blob": "935cbe9f6483f84b3fd3cf25c78aafa9fdd71c23",
+      "new_blob": "a6332d4bc4636bcdfbfa8edabac0bc3cdaedee0a"
+    },
+    {
+      "status": "M",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "version_text_only": false,
+      "old_blob": "822fa03890422f61e768c8c66bd74cd1107b55d9",
+      "new_blob": "321a2b0cd7d711be1fe52e42f2a1fa8fd359b11c"
+    },
+    {
+      "status": "M",
+      "path": "VERSION",
+      "version_text_only": false,
+      "old_blob": "8b3e57a35e686ae7e261c823cabf8985adcdea1b",
+      "new_blob": "711f08153be40aa8bd110373d178020ba35cd88e"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/THIRD_PARTY_NOTICES.md",
+      "version_text_only": false,
+      "old_blob": "b1bbcefa3b6d2edcc40321574a6afc569b20a1e0",
+      "new_blob": "067d797a21ed6f4b99bb648e21e2788207c9c216"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/build_info.py",
+      "version_text_only": true,
+      "old_blob": "c7525bcb9e51ef825f62c7febd4b9a470d7f71bd",
+      "new_blob": "aaefd77d4f0a75830106741a561f1b027073661d"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/const.py",
+      "version_text_only": true,
+      "old_blob": "b788bcfeb3fde4d632d6c67143b342c7320b27bb",
+      "new_blob": "8ea884aea6a32e4e307428777724a8d931adbf05"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/manifest.json",
+      "version_text_only": true,
+      "old_blob": "df5250ad8fb5026c453df1c15bf24081d74567c3",
+      "new_blob": "43306b6c564cb53a8ca72d250cf1a078757c3019"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/card-loader.js",
+      "version_text_only": true,
+      "old_blob": "d3f9a4751c7f2e267534f20d4e9064fbb48550cb",
+      "new_blob": "e15341dfd9ab1d8a896b62061dfd952b617ce5ff"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/panel.js",
+      "version_text_only": true,
+      "old_blob": "42315e51a7e9e10a05c83cc87096df0779b7c0f4",
+      "new_blob": "e2f758886e967124b6cfd3fb7f03ed3acc7ea1f9"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime-manifest.json",
+      "version_text_only": false,
+      "old_blob": "65943354a7e4f586727def73b59d368db59ff1ae",
+      "new_blob": "a6e413a571bf569115232d9109b11d0c3f4b5305"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/aie.js",
+      "version_text_only": false,
+      "old_blob": "9071912d7f692d31270a963506796d62cebca37e",
+      "new_blob": "87f3aa9b0df153d39d6b6f0e5fe6128131dd3bbf"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/assets/silvester-watch-balance.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "d4d81e4f9d892b0ccbf83a5800e89aef59e0639c"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/assets/silvester-watch-case.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "7261140d1c9941d7e9823bb3902d108c20620a56"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/assets/silvester-watch-hour.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "938916dab997e051d296fa0ed6fa00ab378d4832"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/assets/silvester-watch-lid.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "28b1a437a603655a751ca4d40f6dcde7d0e41c35"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/assets/silvester-watch-minute.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "00cef9f2cc20d88753ad834f6d3bd3a4a09ce2dd"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/assets/silvester-watch-second.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "bc9bca47fd5d6c3da591697f2c28293cf85c3d92"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/dwd-map.js",
+      "version_text_only": false,
+      "old_blob": "f314eb3973fb57876df8cad213050bbc74ef30ed",
+      "new_blob": "82782e385f00d8115943e1b0ca7b195ead2fdd5a"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/dwd-messages.js",
+      "version_text_only": true,
+      "old_blob": "fd3b9e42b4a82b9d16bcc88e6b05cdae8052cbfc",
+      "new_blob": "987110f4de4b36541c5a7cb046fc5f68f74c749c"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/dwd-overview.js",
+      "version_text_only": true,
+      "old_blob": "49ab18c5e9237dad9ef7a27eef0cf77ad961f57f",
+      "new_blob": "56a0b8e947a09b0e0862dc685a41e4286dfd2e26"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/fachkarten.js",
+      "version_text_only": false,
+      "old_blob": "281519489329602601b4a5ab85665cf1065e76b6",
+      "new_blob": "f8c0556d52a463163a1b0a8e9e1af02fb9b62ebf"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/glass-window.js",
+      "version_text_only": false,
+      "old_blob": "dd77fe6224c18227a4a04dac57a2b709dda9702e",
+      "new_blob": "b6aaae44efe62415c1f1e8b181e729e689f5f521"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/graphic-quality.js",
+      "version_text_only": false,
+      "old_blob": "4c80ef4bed67ce1ee48405309a2baefa27c63774",
+      "new_blob": "c2bfc19426e19574f1a5bb0d3b2f2a34887bbcfd"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/pro-diagnostics.js",
+      "version_text_only": false,
+      "old_blob": "34355e177af43559d389a139964f13143cb66059",
+      "new_blob": "4a4448421750658c0f831052191040510b98dfe5"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/pro-mode.js",
+      "version_text_only": false,
+      "old_blob": "3a2defbd5929536db174d5e7130cff760c9179cf",
+      "new_blob": "7d2ecf7876460a8dd1bcd6e71a7ed892675eca6c"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/radar-halo.js",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "f2e6fcd6067f647bebf14c0c938123cc4c17cf2b"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/silvester-watch-season.js",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "225716b8ce391648dd963d43aa167e9af58aa448"
+    },
+    {
+      "status": "A",
+      "path": "custom_components/weather_station_premium/www/runtime/silvester-watch.js",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "abb22c531dc67e3be20f393c545a219149dd3f09"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/weather-astro.js",
+      "version_text_only": true,
+      "old_blob": "9b22af89903d204949fe5aa3ee44d1f91d039e1b",
+      "new_blob": "d7551a25c37ef0f839344251c4ce4433ac8d1664"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/weather-effects-extras.js",
+      "version_text_only": true,
+      "old_blob": "beb6e9d34ec16e74dc05efbe3302077291f59796",
+      "new_blob": "e0cba4397561d0b7e396c927b51e2707925aa17d"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/weather-effects-plus.js",
+      "version_text_only": true,
+      "old_blob": "ae4cebb36166679d8689daa6c7490ec4317005f1",
+      "new_blob": "b9c0c496a3aa13c63c992d561ce50fad842f856a"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/weather-effects.js",
+      "version_text_only": true,
+      "old_blob": "08728a8311c6aa01eeb2772a2d0a7f2a51a5f421",
+      "new_blob": "f679347ea24843003aa6fd55c093a4acca032583"
+    },
+    {
+      "status": "M",
+      "path": "custom_components/weather_station_premium/www/runtime/weather-station-premium.js",
+      "version_text_only": false,
+      "old_blob": "feb64898f34ac5d20a95967b439f3dddccc4cd48",
+      "new_blob": "e1e373a35741fe4433359739d003e02ec794f599"
+    },
+    {
+      "status": "M",
+      "path": "docs/ROADMAP.md",
+      "version_text_only": false,
+      "old_blob": "77104b7da0eb453fc9fd3901e396e3e694959b27",
+      "new_blob": "7086ab914e8c3daf586bc86bc9b9107a2d60b674"
+    },
+    {
+      "status": "A",
+      "path": "docs/V3.8.47-TASCHENUHR.md",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "0ecf3e7e9ffedab6281be139f66fd06505de73f6"
+    },
+    {
+      "status": "A",
+      "path": "docs/V3.8.48-UHRENDIALOG.md",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "bea828fdf938f96b8868255f728a0ed4f9c25754"
+    },
+    {
+      "status": "A",
+      "path": "docs/V3.8.49-PRO-BRANDING.md",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "ef9f2cd07a3087098f5d881d276bb6fa35fa00d8"
+    },
+    {
+      "status": "A",
+      "path": "docs/collaboration/AUDIT-V3.8.46-QUELLEN-UND-GRAFIKEN.md",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "2eda6056c7a6c4d326cef8532e045113cc1919aa"
+    },
+    {
+      "status": "A",
+      "path": "docs/collaboration/FUTURE-MAP-001-PREMIUM-MAP-BRANDING.md",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "2953dccd18899f547dcee1cf4d5993e780a9af81"
+    },
+    {
+      "status": "A",
+      "path": "docs/collaboration/MASTER-PREMIUM-POLISH-MOBILE-MAPS.md",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "c8f50cb351e5501abb476e8d12ff26911f25f979"
+    },
+    {
+      "status": "M",
+      "path": "docs/collaboration/SCHLACHTPLAN-DWD.md",
+      "version_text_only": false,
+      "old_blob": "35802492dbc01208e481c790593e4484d417ae01",
+      "new_blob": "0ed40490061b944c482a566decf91ed074122915"
+    },
+    {
+      "status": "M",
+      "path": "frontend/CHANGELOG.md",
+      "version_text_only": false,
+      "old_blob": "4f13a6090eae232630d318a320753fae3a72b907",
+      "new_blob": "f15cad727b6a017db0e1ad78f2b70501a64b50b5"
+    },
+    {
+      "status": "M",
+      "path": "frontend/aie.js",
+      "version_text_only": false,
+      "old_blob": "9071912d7f692d31270a963506796d62cebca37e",
+      "new_blob": "87f3aa9b0df153d39d6b6f0e5fe6128131dd3bbf"
+    },
+    {
+      "status": "A",
+      "path": "frontend/assets/silvester-watch-balance.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "d4d81e4f9d892b0ccbf83a5800e89aef59e0639c"
+    },
+    {
+      "status": "A",
+      "path": "frontend/assets/silvester-watch-case.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "7261140d1c9941d7e9823bb3902d108c20620a56"
+    },
+    {
+      "status": "A",
+      "path": "frontend/assets/silvester-watch-hour.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "938916dab997e051d296fa0ed6fa00ab378d4832"
+    },
+    {
+      "status": "A",
+      "path": "frontend/assets/silvester-watch-lid.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "28b1a437a603655a751ca4d40f6dcde7d0e41c35"
+    },
+    {
+      "status": "A",
+      "path": "frontend/assets/silvester-watch-minute.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "00cef9f2cc20d88753ad834f6d3bd3a4a09ce2dd"
+    },
+    {
+      "status": "A",
+      "path": "frontend/assets/silvester-watch-second.webp",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "bc9bca47fd5d6c3da591697f2c28293cf85c3d92"
+    },
+    {
+      "status": "M",
+      "path": "frontend/beispiel.yaml",
+      "version_text_only": true,
+      "old_blob": "3838113044c7c05fe4dfaba3cdc3164ae7692d21",
+      "new_blob": "df49b1000598ee6692e73c80d977226ce88b1db3"
+    },
+    {
+      "status": "M",
+      "path": "frontend/build-demo.py",
+      "version_text_only": false,
+      "old_blob": "de09328931478fe19b163080d05c4b787588c6db",
+      "new_blob": "46bc37db9804061f733aecd39489fbec5d0b5632"
+    },
+    {
+      "status": "M",
+      "path": "frontend/demo.html",
+      "version_text_only": true,
+      "old_blob": "945019f54a34ab28f6473c847262319489604ec2",
+      "new_blob": "eacb28d28893713a48f74fcea71472ebb5b6797c"
+    },
+    {
+      "status": "M",
+      "path": "frontend/dwd-map.js",
+      "version_text_only": false,
+      "old_blob": "f314eb3973fb57876df8cad213050bbc74ef30ed",
+      "new_blob": "82782e385f00d8115943e1b0ca7b195ead2fdd5a"
+    },
+    {
+      "status": "M",
+      "path": "frontend/dwd-messages.js",
+      "version_text_only": true,
+      "old_blob": "fd3b9e42b4a82b9d16bcc88e6b05cdae8052cbfc",
+      "new_blob": "987110f4de4b36541c5a7cb046fc5f68f74c749c"
+    },
+    {
+      "status": "M",
+      "path": "frontend/dwd-overview.js",
+      "version_text_only": true,
+      "old_blob": "49ab18c5e9237dad9ef7a27eef0cf77ad961f57f",
+      "new_blob": "56a0b8e947a09b0e0862dc685a41e4286dfd2e26"
+    },
+    {
+      "status": "M",
+      "path": "frontend/fachkarten.js",
+      "version_text_only": false,
+      "old_blob": "281519489329602601b4a5ab85665cf1065e76b6",
+      "new_blob": "f8c0556d52a463163a1b0a8e9e1af02fb9b62ebf"
+    },
+    {
+      "status": "M",
+      "path": "frontend/glass-window.js",
+      "version_text_only": false,
+      "old_blob": "dd77fe6224c18227a4a04dac57a2b709dda9702e",
+      "new_blob": "b6aaae44efe62415c1f1e8b181e729e689f5f521"
+    },
+    {
+      "status": "M",
+      "path": "frontend/graphic-quality.js",
+      "version_text_only": false,
+      "old_blob": "4c80ef4bed67ce1ee48405309a2baefa27c63774",
+      "new_blob": "c2bfc19426e19574f1a5bb0d3b2f2a34887bbcfd"
+    },
+    {
+      "status": "M",
+      "path": "frontend/preview-dwd-005.html",
+      "version_text_only": true,
+      "old_blob": "af7aab7dfd2e975d542ec7ac545f888621e81bb5",
+      "new_blob": "f91e66f06f9d09fcf429a93e52c4053f5c4d0100"
+    },
+    {
+      "status": "M",
+      "path": "frontend/preview-dwd-006.html",
+      "version_text_only": true,
+      "old_blob": "a9a7151af1cdafb6ba073f006aef4bf160a5a51e",
+      "new_blob": "4577c6270e048344b74c98d0057616d3aa37af9d"
+    },
+    {
+      "status": "M",
+      "path": "frontend/preview-fachkarten.html",
+      "version_text_only": true,
+      "old_blob": "534c8be8e000cbe589ca3548ec40082c0c22922c",
+      "new_blob": "f2d284bec03cebd2a5a5c23ebcc6976225dd5431"
+    },
+    {
+      "status": "A",
+      "path": "frontend/preview-silvester.html",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "3178d5dd796cdbbe93148302d64485b847dbd970"
+    },
+    {
+      "status": "M",
+      "path": "frontend/pro-diagnostics.js",
+      "version_text_only": false,
+      "old_blob": "34355e177af43559d389a139964f13143cb66059",
+      "new_blob": "4a4448421750658c0f831052191040510b98dfe5"
+    },
+    {
+      "status": "M",
+      "path": "frontend/pro-mode.js",
+      "version_text_only": false,
+      "old_blob": "3a2defbd5929536db174d5e7130cff760c9179cf",
+      "new_blob": "7d2ecf7876460a8dd1bcd6e71a7ed892675eca6c"
+    },
+    {
+      "status": "A",
+      "path": "frontend/radar-halo.js",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "f2e6fcd6067f647bebf14c0c938123cc4c17cf2b"
+    },
+    {
+      "status": "A",
+      "path": "frontend/silvester-watch-season.js",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "225716b8ce391648dd963d43aa167e9af58aa448"
+    },
+    {
+      "status": "A",
+      "path": "frontend/silvester-watch.js",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "abb22c531dc67e3be20f393c545a219149dd3f09"
+    },
+    {
+      "status": "M",
+      "path": "frontend/tests/native-demo.js",
+      "version_text_only": false,
+      "old_blob": "975ed9a4492621584a8e62b13896696e82ccc68b",
+      "new_blob": "97b5f23eccad0089216178100760eb5e47a09f14"
+    },
+    {
+      "status": "M",
+      "path": "frontend/tests/test-dwd-001-overview.mjs",
+      "version_text_only": true,
+      "old_blob": "a807b27a2059573626b427e6cb1876023a458c37",
+      "new_blob": "f751edcf36a10ba24899ce5d678236da60e05a18"
+    },
+    {
+      "status": "M",
+      "path": "frontend/tests/test-dwd-005-map.mjs",
+      "version_text_only": false,
+      "old_blob": "114f63e3e73982a78219ae7cb8c837b828b311dc",
+      "new_blob": "03b94fe5767f9f37d9fc6e7b8fa17d33863475ab"
+    },
+    {
+      "status": "M",
+      "path": "frontend/tests/test-dwd-006-location.mjs",
+      "version_text_only": true,
+      "old_blob": "0d37c71fdd12427dc5f7cdcc11e73aae78151c49",
+      "new_blob": "3f0f0d72c487ab1b99f5f02192e4d32498fe9412"
+    },
+    {
+      "status": "M",
+      "path": "frontend/tests/test-dwd-006-pro-mode.mjs",
+      "version_text_only": true,
+      "old_blob": "fc8a38ddb5f9b01787e1db29a864db1444d6385f",
+      "new_blob": "66fbbe5221c61e47aea08aa38f57a88bebca1e09"
+    },
+    {
+      "status": "M",
+      "path": "frontend/tests/test-fachkarten.mjs",
+      "version_text_only": false,
+      "old_blob": "1ea39c782fa11653878a7212f64c9b74c5adbc44",
+      "new_blob": "e1d33bce017b2c966638cf99e116b383d37a0720"
+    },
+    {
+      "status": "A",
+      "path": "frontend/tests/test-silvester-watch.mjs",
+      "version_text_only": false,
+      "old_blob": null,
+      "new_blob": "998ab1171038693529a045c7078fbd3301807d8b"
+    },
+    {
+      "status": "M",
+      "path": "frontend/tests/test-v3816-graphic-quality.mjs",
+      "version_text_only": false,
+      "old_blob": "cbcb0bdf570241627f9f454040dcabb8ba1cb9aa",
+      "new_blob": "0d5a0a274fb49418765cf20c7fbe94b3981d113c"
+    },
+    {
+      "status": "M",
+      "path": "frontend/weather-astro.js",
+      "version_text_only": true,
+      "old_blob": "9b22af89903d204949fe5aa3ee44d1f91d039e1b",
+      "new_blob": "d7551a25c37ef0f839344251c4ce4433ac8d1664"
+    },
+    {
+      "status": "M",
+      "path": "frontend/weather-effects-extras.js",
+      "version_text_only": true,
+      "old_blob": "beb6e9d34ec16e74dc05efbe3302077291f59796",
+      "new_blob": "e0cba4397561d0b7e396c927b51e2707925aa17d"
+    },
+    {
+      "status": "M",
+      "path": "frontend/weather-effects-plus.js",
+      "version_text_only": true,
+      "old_blob": "ae4cebb36166679d8689daa6c7490ec4317005f1",
+      "new_blob": "b9c0c496a3aa13c63c992d561ce50fad842f856a"
+    },
+    {
+      "status": "M",
+      "path": "frontend/weather-effects.js",
+      "version_text_only": true,
+      "old_blob": "08728a8311c6aa01eeb2772a2d0a7f2a51a5f421",
+      "new_blob": "f679347ea24843003aa6fd55c093a4acca032583"
+    },
+    {
+      "status": "M",
+      "path": "frontend/weather-station-premium.js",
+      "version_text_only": false,
+      "old_blob": "feb64898f34ac5d20a95967b439f3dddccc4cd48",
+      "new_blob": "e1e373a35741fe4433359739d003e02ec794f599"
+    }
+  ],
+  "deliveries": [
+    {
+      "source_commit": "ada2b06e6ef49e90c167c1a427943d344d23abca",
+      "version": "3.8.46 DEV",
+      "managed_files": 371,
+      "managed_bytes": 112774427,
+      "runtime_manifest_assets": 331,
+      "requires_pkg": false,
+      "real_ha_installation": "not performed",
+      "artifacts": {
+        "Grafikinventar-V3.8.46.csv": {
+          "sha256": "42db0a19b1a5a5bf8558096969f4c3d8843a405874dea3ce00635d92815193ed",
+          "bytes": 19097
+        },
+        "Weather-Station-Premium-V3.8.46-Browsernachweise.zip": {
+          "sha256": "d0f8a41d687157cfbd47c33a4737821591fc4e0136557e217165f6a53366efeb",
+          "bytes": 5931295
+        },
+        "Weather-Station-Premium-V3.8.46-DEV-Demo.html": {
+          "sha256": "82ada7c18442a090ed679e27d4d90a3debe485cc58fb9edc11d5b5fac65bb66e",
+          "bytes": 149932568
+        },
+        "Weather-Station-Premium-V3.8.46-DEV.zip": {
+          "sha256": "b919b86dbe82a9a4f7f900e35c17b0d9b96cb0b382136958616120b7895f5379",
+          "bytes": 110066197
+        },
+        "WSP-V3.8.45-05bc7dd-ROLLBACK-SOURCE.zip": {
+          "sha256": "3a49881de01515933ad719bc8a8af20e13f881948f8a36b0dca7d86f260d3ec0",
+          "bytes": 958025689
+        }
+      }
+    },
+    {
+      "source_commit": "c0dbe8f637d6badae9d75a613718d113facbe986",
+      "version": "3.8.47 DEV",
+      "managed_files": 379,
+      "managed_bytes": 113447114,
+      "runtime_manifest_assets": 339,
+      "requires_pkg": false,
+      "real_ha_installation": "not performed",
+      "artifacts": {
+        "V3.8.47-TASCHENUHR.md": {
+          "sha256": "232e9cace1ec33cd10d4c660bdde9f230eec12df591cfe01211fe09a5eba95d3",
+          "bytes": 8371
+        },
+        "Weather-Station-Premium-V3.8.47-Browsernachweise.zip": {
+          "sha256": "572f19aed55376e8e3f8ddb6e755ff299a01e18ee6a64ee1a2ba8c1dd5f993d7",
+          "bytes": 6994511
+        },
+        "Weather-Station-Premium-V3.8.47-DEV-Demo.html": {
+          "sha256": "40240df8d868d7a477d758d3d8d318abf9270e240c8589fa3f6c6fd9dd613103",
+          "bytes": 150825362
+        },
+        "Weather-Station-Premium-V3.8.47-DEV.zip": {
+          "sha256": "c90a47d794e687bac436231f4108ca9df0339457c2ee0d19328518ee01e1732a",
+          "bytes": 110685862
+        },
+        "V3.8.47-CHATGPT-HANDOFF.md": {
+          "sha256": "18b3119010ec760612d051b2b397ac39a101802da694400ea42b9fd3ab859a91",
+          "bytes": 4239
+        }
+      }
+    },
+    {
+      "source_commit": "cbd64c8f632e1fd10958540bef84ac59a7a66641",
+      "version": "3.8.48 DEV",
+      "managed_files": 379,
+      "managed_bytes": 113446290,
+      "runtime_manifest_assets": 339,
+      "requires_pkg": false,
+      "real_ha_installation": "not performed",
+      "artifacts": {
+        "V3.8.48-UHRENDIALOG.md": {
+          "sha256": "6ea8ffdf9f94b200daef1ec51bf5723c993d3b79641979f6f955709b5a613332",
+          "bytes": 4447
+        },
+        "Weather-Station-Premium-V3.8.48-Browsernachweise.zip": {
+          "sha256": "33144150029c26b71fd9c2b6fd8c4dd940628493472097fc4e885075ec3cc8bb",
+          "bytes": 3027179
+        },
+        "Weather-Station-Premium-V3.8.48-DEV-Demo.html": {
+          "sha256": "a76ec035ff2294146e9297bf3375c905237745d6f0d0356bb5bfc578eb25e77f",
+          "bytes": 150824130
+        },
+        "Weather-Station-Premium-V3.8.48-DEV.zip": {
+          "sha256": "07cb5974f4d0d8ede23ece9552fa49b45f00554d29ffa58694104a166619357e",
+          "bytes": 110684041
+        },
+        "V3.8.48-CHATGPT-HANDOFF.md": {
+          "sha256": "45249695bdd9bfdf79ea64e546c247d2fa9eadd6ea700bf592b258ec199b9a76",
+          "bytes": 4958
+        }
+      }
+    },
+    {
+      "source_commit": "695947434a6eb8996815b2bc3e12fa8e3008b55f",
+      "version": "3.8.49 DEV",
+      "managed_files": 379,
+      "managed_bytes": 113446810,
+      "runtime_manifest_assets": 339,
+      "requires_pkg": false,
+      "real_ha_installation": "not performed",
+      "artifacts": {
+        "V3.8.49-PRO-BRANDING.md": {
+          "sha256": "1fffce13f0f604f55198168a94652ae9e809b766143013af4c5214047644b4df",
+          "bytes": 3991
+        },
+        "Weather-Station-Premium-V3.8.49-Browsernachweise.zip": {
+          "sha256": "d06c56b6faced357033e04b9642f7d4996a3613c527cdda91b09c2530724ce66",
+          "bytes": 5452696
+        },
+        "Weather-Station-Premium-V3.8.49-DEV.zip": {
+          "sha256": "883176593398c7eea84b5ff4c52bce221881737927ae35c59da8eed74d82b5ff",
+          "bytes": 110684188
+        },
+        "V3.8.49-CHATGPT-HANDOFF.md": {
+          "sha256": "a4e53395427fe0f6baae71e5190f721d7cb650095cf5fedb0689fd0f9c8e0693",
+          "bytes": 3456
+        }
+      }
+    }
+  ],
+  "runtime_files_before": 330,
+  "runtime_files_after": 339
+}

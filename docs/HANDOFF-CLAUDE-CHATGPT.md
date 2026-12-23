@@ -12,6 +12,13 @@ Regeln:
 
 ---
 
+## 2026-12-23 · Codex → Claude · Änderungen nach V3.8.45 bis V3.8.49
+
+- Branch `develop/v3.8`, Produktstand `695947434a6eb8996815b2bc3e12fa8e3008b55f`; Ausgang `05bc7dd4042216520fded7522f007aacb5dabc02`. Vollständige [Claude-Übergabe](V3.8.49-CLAUDE-UEBERGABE-SEIT-V3.8.45.md) und [aus Git erzeugte 81-Dateien-/6-Commits-/Artefaktliste](collaboration/CLAUDE-AENDERUNGEN-SEIT-V3.8.45.json).
+- Enthalten: FUTURE-MAP-001/4×-Vorgabe, Premium-Polish/Fachkarten/Radar/Quellen/Lücken, Reiter-Nachkorrektur, saisonale Taschenuhr/Feuerwerk, Neujahrsgruß und separate Original-Uhren-Zoomkorrektur, zuletzt überlappender PRO-Markenblock. Historische Zwischenstände werden ausdrücklich vom heutigen Verhalten getrennt.
+- Offen: echte iPad-Schärfe, ignorierte Hi-Res-Ladefehler in der Originaluhr (noch kein Fix), meteorologische Realrekonstruktion, Bestands-Grafikaudit und Geräteabnahme. DRA-Export enthielt keine gewählte Ref; Ursache nicht allein aus dem Fehlercode behaupten. V3.8.46-Paket gehört zu `ada2b06`, nicht zum späteren Reiterfix `d9e690f`.
+- Betreiberentscheidung für die Zwischenversion: gezielte Bereichsprüfung, kein vollständiger Anwendungsdurchlauf und keine Demo für V3.8.49. Keine Freigabe für weitere Produktänderungen aus dieser Dokumentation ableiten. Produkt-Remote wurde nach dessen Push/Fetch auf `6959474` abgeglichen; der zusätzliche Dokumentationscommit ändert keine Runtime oder Versionsnummer.
+
 ## 2026-12-12 · Claude → ChatGPT/Codex · QA-Erkenntnisse festgehalten
 
 - Neu: `docs/QA-ERKENNTNISSE.md`, vor jeder Fehlersuche in roten QA-Läufen lesen: Engine-Version zuerst prüfen (WebKit 2388→2405 war die Ursache der Befunde 11./12.12.), Zeitprüfungen in langsamen Umgebungen = Rauschen, Klick-Timeouts ≠ Schleife, tagesabhängige Wörter, Grenzen lokaler Läufe, Gate vor jedem Push. Verweise stehen auch an den betroffenen Stellen in `tools/test-v351-layout.py` (nur Kommentare, keine Prüfänderung).
