@@ -1,4 +1,4 @@
-import {adventStart} from './weather-effects-extras.js?v=3.8.56';
+import {adventStart} from './weather-effects-extras.js?v=3.8.57';
 
 export function silvesterWatchSeason(date=new Date()){
  const now=new Date(date),year=now.getFullYear();

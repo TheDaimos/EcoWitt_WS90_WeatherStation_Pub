@@ -1,5 +1,5 @@
 """DRA's existing version-marker discovery reads this integration version."""
-BUILD_VERSION = "3.8.56"
+BUILD_VERSION = "3.8.57"
 RELEASE_CHANNEL = "dev"
-FRONTEND_VERSION = "3.8.56"
+FRONTEND_VERSION = "3.8.57"
 AIE_PKG_VERSION = "2.4.0"

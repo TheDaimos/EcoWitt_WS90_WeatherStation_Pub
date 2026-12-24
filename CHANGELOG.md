@@ -1,3 +1,11 @@
+## 3.8.57 – 2026-12-24 · DEV
+- **Radar: DWD zuerst, OPERA ergänzend – beides über WeatherRouter.** WeatherRouter wählt Zeitpunkt und Quellen (`resolve_mosaic`). Der DWD-Radarstand (alle 5 min) ist immer die Hauptebene. Die OPERA-Ebene aus dem WeatherRouter-Ringpuffer (Kacheln aus Home Assistant, nur mit Anmeldung, typisch 25–30 min alt) erscheint nur
+  - außerhalb des DWD-Abdeckungsgebiets (innerhalb wird sie ausgeblendet, damit nie altes OPERA-Wetter unter aktuellem DWD durchscheint) oder
+  - als Ersatz, wenn WeatherRouter keinen DWD-Stand liefert.
+- Kartenzeile nennt die Quellen: „Radar 02:45 DWD · OPERA 02:15 außerhalb DWD“ bzw. „OPERA (DWD nicht verfügbar)“. Quellenangabe um „EUMETNET OPERA“ ergänzt.
+- Neues Modul `frontend/radar-opera.js`; das Anmeldezeichen steht nie in einer Kachel-Adresse.
+- Test ergänzt (`test-dwd-005-map.mjs`). Rückfall 3.8.56 (`e195fcbc`).
+
 ## 3.8.56 – 2026-12-24 · DEV
 - **DWD-Radar auf der Karte lädt deutlich schneller.** Die Radarkacheln holt der Browser direkt beim DWD-Kartendienst (WeatherRouter liefert nur Adresse und Zeitpunkt). Bisher:
   - jede Kachel wurde in der Darstellung „Weich“ zweimal angefordert (Radar und weicher Rand mit unterschiedlichem Ausschnitt);
