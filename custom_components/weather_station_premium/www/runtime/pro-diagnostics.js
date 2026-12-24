@@ -1,5 +1,5 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.58';
+import {celestial} from './astronomy.js?v=3.8.59';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -80,7 +80,7 @@ const sessions=new WeakMap(), limit=100, timeoutMs=15000;
 const safeCode=x=>typeof x==='string'&&/^[a-zA-Z0-9_.:-]{1,120}$/.test(x)?x:null;
 const version=x=>typeof x==='string'&&/^\d+\.\d+\.\d+(?:\.\d+)?(?:[- ](?:DEV|FINAL))?$/.test(x)?x:null;
 // Own module identity is deliberately separate from the loaded card class.
-const diagnosticModuleVersion='3.8.58',diagnosticModuleChannel='DEV';
+const diagnosticModuleVersion='3.8.59',diagnosticModuleChannel='DEV';
 function diagnosticIdentity(c){
  const actual=version(c?.frontendVersion),parts=actual?.match(/^(\d+\.\d+\.\d+(?:\.\d+)?)(?:[- ](DEV|FINAL))?$/);
  const loadedVersion=parts?.[1]??null,channel=parts?.[2]??null;
@@ -260,7 +260,7 @@ export async function precipitationMotion(c,{radius=150,locationId=HOME_LOCATION
 export async function riverGauges(c,{radius=25,consent=false,locationId=HOME_LOCATION}={}){if(consent!==true)throw {code:'consent_required'};const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),{type:requestType('gauges'),contract_version:1,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},consent:true,radius_km:Math.max(5,Math.min(50,Math.round(radius))),max_stations:6,consumer_id:'weather_station_premium'});}
 /* Stationsring: DWD-10-Minuten-Werte der nächsten Stationen im Beobachtungsraum (WeatherRouter ab 1.0.7.1). */
 export async function stationRing(c,{radius=30,maxStations=6,locationId=HOME_LOCATION}={}){const s=session(c);if(s.availability.status!=='ready')throw {code:'router_not_ready'};const loc=locationContext(hass(c),locationId);if(!loc)throw {code:'location_missing'};return call(hass(c),{type:requestType('station_ring'),contract_version:1,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},radius_km:Math.max(5,Math.min(100,Math.round(radius))),max_stations:maxStations,consumer_id:'weather_station_premium'});}
-/* 3.8.58: Radarbild wie GewitterRadar über resolve_mosaic (V2, bbox um den Standort). */
+/* 3.8.59: Radarbild wie GewitterRadar über resolve_mosaic (V2, bbox um den Standort). */
 export function radarMosaicRequest(lat,lon,viewport,zoom=null){
  const bbox=viewport||{west:lon-1.5,south:lat-0.9,east:lon+1.5,north:lat+0.9};
  const bounds=Object.fromEntries(['west','south','east','north'].map(key=>[key,+bbox[key].toFixed(4)]));

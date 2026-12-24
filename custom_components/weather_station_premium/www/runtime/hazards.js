@@ -99,9 +99,15 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 export function hazardsMarkup(list,{max=3}={}){
  if(!list?.length)return '';
  const top=list.slice(0,max),more=list.length-top.length;
- return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<span class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'"><b aria-hidden="true">'+esc(h.icon)+'</b>'+esc(h.title)+'<small>'+esc(h.source_label)+'</small></span>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
+ return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<span class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'"><b aria-hidden="true">'+esc(h.icon)+'</b>'+esc(h.title)+(h.source==='warning'?'':'<small>'+esc(h.source_label)+'</small>')+'</span>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
 }
 export const hazardsCSS=`.dwd-hazards{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.dwd-hazards-top:empty{display:none}
+/* Amtliche Warnungen und Gefahren über den Zustandssymbolen (eigene Zeile „warn“ im Kopf, nur wenn etwas anzuzeigen ist). */
+.shell>header>.wsp-warn-top{grid-area:warn;min-width:0;display:flex;flex-direction:column;gap:6px;position:relative;z-index:12}
+.shell>header>.wsp-warn-top .dwd-warning-banner{margin:0}
+.shell>header>.wsp-warn-top .dwd-hazards{margin:0}
+.shell>header>.wsp-warn-top:not(:has(>.dwd-warning-banner:not([hidden]))):not(:has(>.dwd-hazards-top:not(:empty))),.shell[data-preset=dwd_overview]>header>.wsp-warn-top:not(:has(>.dwd-hazards-top:not(:empty))){display:none}
 .dwd-hazard{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(214,178,96,.55);background:rgba(20,26,36,.82);color:#f1e3c2;font-size:13px;line-height:1.2}
 .dwd-hazard b{font-weight:400}
 .dwd-hazard small{opacity:.72;font-size:11px}

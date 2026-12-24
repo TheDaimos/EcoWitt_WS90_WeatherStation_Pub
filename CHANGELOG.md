@@ -1,3 +1,9 @@
+## 3.8.59 – 2026-12-24 · DEV
+- **Amtliche Warnungen über den Zustandssymbolen.** Kasten „Amtliche Wetterwarnungen“ und die Gefahren-Plaketten stehen jetzt im Kopf direkt über „Hohe Luftfeuchte · Etwas diesig · Nacht“ (Handy: unter Logo und Kondensator/Batterie/Empfang; breite Karte: als erste Zeile). Die Zeile erscheint nur, wenn es etwas anzuzeigen gibt.
+- Plaketten aus amtlichen Warnungen tragen keinen Zusatz „Amtliche Warnung“ mehr; „Gemessen“, „Vorhergesagt“ und „Möglich“ bleiben, weil sie die Herkunft unterscheiden.
+- **Fehler behoben: Richtungsbogen am Windkompass blieb stehen.** Der Bogen (Streuung der Windrichtung in 10 Minuten) zählte nur Meldungen innerhalb des Fensters. Ein Sensor meldet bei gleichbleibender Richtung aber keinen neuen Wert – die aktuelle Richtung fiel heraus, der Bogen blieb auf alten Richtungen stehen. Außerdem wurde er bei aktivem Wind nur bei neuen Messwerten neu gezeichnet. Jetzt: zeitgewichtet (jeder Wert gilt bis zur nächsten Meldung), Neuzeichnen alle 20 s, gültiger Wert wird beim Aufräumen nicht verworfen.
+- Neue Tests `test-wind-trail.mjs`. Browser-Tests (Kompass, AIE): unveränderte Altfehler wie in 3.8.58. Rückfall 3.8.58 (`cb16f81f`).
+
 ## 3.8.58 – 2026-12-24 · DEV
 - **Radar DWD/OPERA wie in GewitterRadar.** WSP fordert bei WeatherRouter jetzt den räumlichen Vertrag an (`resolve_mosaic` mit `tile_zoom` und `raster_contract: 2`). WeatherRouter liefert damit für OPERA die Ausschlussflächen des DWD und für den DWD-Lauf die NoData-Maske (wo der DWD nachweislich nicht misst).
   - Im DWD-Gebiet zeigt die Karte ausschließlich DWD (5-Minuten-Stand).

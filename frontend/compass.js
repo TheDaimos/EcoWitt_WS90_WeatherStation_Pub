@@ -23,7 +23,8 @@ function arcPath(cx,cy,r,startDeg,endDeg){
 export class WindTrail {
   constructor(){this.dir=[];this.spd=[];this.gust=[];this.fetched=0;this.busy=false;}
   _push(list,t,v){if(!Number.isFinite(t)||!Number.isFinite(v))return;const last=list[list.length-1];if(last&&last[0]===t)return;if(last&&last[0]>t){list.push([t,v]);list.sort((a,b)=>a[0]-b[0]);}else list.push([t,v]);}
-  _prune(now){for(const l of [this.dir,this.spd,this.gust]){let i=0;while(i<l.length&&l[i][0]<now-TRAIL_KEEP)i++;if(i)l.splice(0,i);}}
+  /* Der zuletzt gültige Wert vor dem Schnitt bleibt erhalten: ein Sensor meldet bei gleichbleibendem Wert keinen neuen Zeitpunkt. */
+  _prune(now){for(const l of [this.dir,this.spd,this.gust]){let i=0;while(i<l.length&&l[i][0]<now-TRAIL_KEEP)i++;if(l===this.dir||l===this.spd)i=Math.max(0,i-1);if(i)l.splice(0,i);}}
   live(card,now=Date.now()){
     if(!card?._state)return;
     const stamp=k=>{const st=card._state(k);return st?Date.parse(st.last_updated||st.last_changed||'')||now:NaN;};
@@ -50,14 +51,27 @@ export class WindTrail {
     }catch{}finally{this.busy=false;}
   }
   _speedAt(t){let v=NaN;for(const [ts,x] of this.spd){if(ts>t)break;v=x;}return v;}
-  // Circular spread of the directions in the last 10 minutes (central 80 %, calm samples ignored).
+  /* Streuung der Windrichtung in den letzten 10 Minuten, zeitgewichtet (central 80 %, Flaute ignoriert).
+     Jeder Wert gilt bis zur nächsten Meldung – auch der Wert, der schon vor dem Fenster gemeldet wurde und seither
+     unverändert ist. Vorher zählten nur Meldungen innerhalb des Fensters: eine seit Minuten gleichbleibende Richtung
+     fiel heraus und der Bogen blieb auf alten Richtungen stehen. */
   spread(now=Date.now()){
-    const d=this.dir.filter(([t])=>t>=now-TRAIL_WINDOW).filter(([t])=>{const v=this._speedAt(t);return !Number.isFinite(v)||v>=1;}).map(([,v])=>v);
-    if(d.length<3)return null;
-    let sx=0,sy=0;for(const v of d){sx+=Math.sin(v*Math.PI/180);sy+=Math.cos(v*Math.PI/180);}
-    const mean=norm(Math.atan2(sx,sy)*180/Math.PI),dev=d.map(v=>norm(v-mean+180)-180).sort((a,b)=>a-b);
-    const lo=dev[Math.floor((dev.length-1)*.1)],hi=dev[Math.ceil((dev.length-1)*.9)];
-    return {center:norm(mean+(lo+hi)/2),half:(hi-lo)/2,samples:d.length};
+    const ws=now-TRAIL_WINDOW,dir=this.dir.filter(([t])=>t<=now);
+    let k=0;for(let i=0;i<dir.length;i++)if(dir[i][0]<=ws)k=i;
+    const seg=[];
+    for(let i=k;i<dir.length;i++){
+      const start=Math.max(dir[i][0],ws),end=i+1<dir.length?Math.min(dir[i+1][0],now):now,w=end-start;
+      if(!(w>0)||!Number.isFinite(dir[i][1]))continue;
+      const v=this._speedAt(start);if(Number.isFinite(v)&&v<1)continue;
+      seg.push([dir[i][1],w]);
+    }
+    const total=seg.reduce((a,[,w])=>a+w,0);
+    if(!seg.length||total<60000)return null;
+    let sx=0,sy=0;for(const [v,w] of seg){sx+=w*Math.sin(v*Math.PI/180);sy+=w*Math.cos(v*Math.PI/180);}
+    const mean=norm(Math.atan2(sx,sy)*180/Math.PI),dev=seg.map(([v,w])=>[norm(v-mean+180)-180,w]).sort((a,b)=>a[0]-b[0]);
+    const pct=p=>{let c=0;for(const [d,w] of dev){c+=w;if(c>=p*total)return d;}return dev[dev.length-1][0];};
+    const lo=pct(.1),hi=pct(.9);
+    return {center:norm(mean+(lo+hi)/2),half:(hi-lo)/2,samples:seg.length};
   }
   lastAbove(threshold,now=Date.now()){let last=NaN;for(const l of [this.gust,this.spd])for(const [t,v] of l)if(v>=threshold&&t<=now&&!(t<=last))last=t;return last;}
 }
@@ -158,8 +172,8 @@ export class SpringCompass {
     paint(outer,115.6,half,[.20,1,.64]);paint(inner,96,half*.72,[.14,.90,.50]);
     if(marker){const c=ARC_COLOR[color];marker.querySelectorAll('[data-arc-color]').forEach(e=>e.setAttribute(e.dataset.arcColor,c));marker.setAttribute('opacity',String(Math.min(1,strength*(strength<1?1.4:1))));}
     svg.dataset.spread=sp?String(Math.round(half*2)):'';svg.dataset.arc=strength>=1?'active':'afterglow';svg.dataset.arcColor=color;
-    if(strength<1&&!this._glowTimer)this._glowTimer=setInterval(()=>this._arcs(),20000);
-    if(strength>=1&&this._glowTimer){clearInterval(this._glowTimer);this._glowTimer=null;}
+    /* Auch bei aktivem Bogen regelmäßig neu zeichnen: das 10-Minuten-Fenster wandert mit der Zeit, nicht nur mit neuen Messwerten. */
+    if(!this._glowTimer)this._glowTimer=setInterval(()=>{if(!this.svg.isConnected){clearInterval(this._glowTimer);this._glowTimer=null;return;}if(this._card)this.trail.live(this._card);this._arcs();},20000);
   }
   update(angle,speed,gust,cfg={},card=null){
     const value=cfg.color_source==='wind_gust'?gust:speed;
@@ -167,7 +181,7 @@ export class SpringCompass {
     // V3.6.1: amber between blue and red (Beaufort 6–7); skipped if a configured red threshold lies below it.
     const color=value>=t.purple?'Purple':value>=t.red?'Red':(value>=t.amber&&t.amber<t.red)?'Amber':value>=t.blue?'Blue':'Neutral';
     this.target.setAttribute('fill',`url(#needle${color})`);
-    this.svg.dataset.stage=color;this._stage=color;this._speed=speed;this._gust=gust;this._cfg=cfg;
+    this.svg.dataset.stage=color;this._stage=color;this._speed=speed;this._gust=gust;this._cfg=cfg;this._card=card;
     this._tint(speed,color==='Neutral'&&cfg.light_wind_tip!==false&&(Number.isFinite(angle)||Number.isFinite(this._compassVisualAzimuth)));
     this.trail.live(card);
     if(!Number.isFinite(angle)||speed===0){
