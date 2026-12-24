@@ -49,7 +49,7 @@ def assess_hazards(road_level: str | None = None, road_kind: str | None = None, 
     if road_level and road_level != "none" and road_kind in ROAD_KIND:
         add(road_kind, road_level, "DWD-Straßenwetter")
     for w in warnings or []:
-        if w.get("period") != "expired":
+        if w.get("period") == "active" and w.get('relevance','local') == 'local':
             add(warning_hazard(w), "warning", w.get("headline") or w.get("event") or "")
     for f in forecast or []:
         add(f.get("id"), "forecast", f.get("detail", ""))
@@ -278,23 +278,26 @@ WARNING_CAPABILITY = "weather.warning.official"
 
 def official_warnings(res: dict | None, now_ms: float) -> list[dict]:
     """Punktgenaue DWD-Warnungen aus der WR-Antwort (resolve, hazard_feed). Konservativ: nur echte, aktuelle Meldungen."""
-    from datetime import datetime
+    from .warning_assessment import warning_period
     if not isinstance(res, dict) or res.get("status") != "ready" or (res.get("resource") or {}).get("type") != "hazard_feed":
         return []
     out = []
-    for ev in ((res.get("resource") or {}).get("payload") or {}).get("events") or []:
+    payload = (res.get('resource') or {}).get('payload') or {}
+    source = res.get('provenance') or {}
+    single = source.get('provider_id') == 'dwd' and source.get('source_class') == 'warning'
+    dwd = next((s for s in payload.get('source_diagnostics',[]) if s.get('provider_id') == 'dwd' and s.get('capability_id') == 'official_weather_warnings'), {})
+    spatial = payload.get('spatial_filter',{}) if single else dwd.get('spatial_filter',{})
+    if spatial.get('mode') != 'point' or spatial.get('event_relevance_evidence') != 'runtime_event_geometry':
+        return []
+    for ev in payload.get('events') or []:
         if not isinstance(ev, dict) or (ev.get("provenance") or {}).get("provider_id") not in (None, "dwd"):
             continue
         if str(ev.get("status", "")).lower() != "actual" or str(ev.get("message_type", "")).lower() not in ("alert", "update"):
             continue
-        until = ev.get("expires") or ev.get("ends")
-        period = "active"
-        try:
-            if until and datetime.fromisoformat(str(until).replace("Z", "+00:00")).timestamp() * 1000 <= now_ms:
-                period = "expired"
-        except ValueError:
-            pass
-        out.append({"event": str(ev.get("event") or "")[:250], "headline": str(ev.get("headline") or "")[:500], "period": period})
+        if not single and (ev.get('provenance') or {}).get('provider_id') != 'dwd':
+            continue
+        out.append({"event": str(ev.get("event") or "")[:250], "headline": str(ev.get("headline") or "")[:500],
+                    "period": warning_period(ev,now_ms), 'relevance':'local'})
     return out
 
 

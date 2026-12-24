@@ -42,3 +42,13 @@ Dies sind Codebefunde; noch keine abgeschlossene Ursachenreparatur oder erneute 
 - Vor Fortsetzung aktuelle Remote-HEADs prüfen; diese Datei und beide HANDOVER-Einstiege mit Befunden, tatsächlichen Tests und nächstem Schritt fortschreiben. Versionsnummern erst nach Prüfung der nächsten freien DEV-Identitäten vergeben.
 
 Relevante WSP-Basis: `docs/V3.8.53-UEBERGABE-GEFAHREN-UMGEBUNG.md`, CHANGELOG bis 3.8.59, DWD-Schlachtplan, FUTURE-MAP-001. WR: AGENTS, HANDOVER, Bootstrap/Provider-Isolation, Storage-Persistenzregel, Consumer-V1-Vertrag. Frühere Fehlerbehebungen (u. a. WSP 3.8.55 Store-Import, DWD-/OPERA-Komposit 3.8.58, Windbogen 3.8.59) nicht erneut implementieren oder zurücksetzen.
+
+## Checkpoint B · 24.12.2026
+
+WR Checkpoint A synchronisiert: `d1790d559cf7e7477cbf2078ae4c8d5d0d382f24`. Ursache an Live-CAP bestätigt: fünf Meldungen ohne Polygon für drei Küstenabschnitte und zwei Bodenseegebiete, bisher nicht durch Gemeindeauflösung erfasst. WFS-Capabilities erreichbar; Einzel-Features bei Recherche 502/Timeout, keine reale Polygon-Abnahme.
+
+WSP: gemeinsame JS-/Python-Evidenzregel mit identischen Fixtures, strikte Trennung aktiv/angekündigt/abgelaufen/aufgehoben, amtliche Stufe nur aus explizitem Provider-Nachweis. Angekündigte oder historische Meldungen lösen keine aktuelle örtliche Gefahr aus. Bestehende meteorologische Mess-/Modellbewertung bleibt bestehen. Hochwasserherkunft im Quellcode: bestehender LHP/NINA-Warnfeed oder opt-in WSV-Pegel mit providerseitigem MHW/HSW-Status; keine DWD-Warnung aus einem Pegel ableiten. Gefahrenleiste verwendet vorhandene Premium-Grafiken statt Emoji; Quellenbezeichnung bleibt sichtbar.
+
+Gezielt ausgeführt: `node --test frontend/tests/test-warning-center.mjs frontend/tests/test-dwd-004-warning-status.mjs frontend/tests/test-v3813-dwd-warnings.mjs frontend/tests/test-hazards.mjs` → 63 bestanden im Arbeitsbaum. Python-Parität separat via runpy: 2 Checks bestanden. Globales WSP-pytest ohne HA-Testumgebung scheitert bereits am fehlenden Plugin `pytest_homeassistant_custom_component`; nicht als fachlich fehlgeschlagen oder bestanden verbucht. Der aktuelle neue Center-/Normalansichten-Code ist noch in Bearbeitung; keine installierbare DEV-Abnahme in diesem Checkpoint.
+
+Nächster Schritt: tatsächliche Browserdarstellung, Kartenlifecycle und neue read-only Pool-Consumer-Schnittstelle prüfen, Zwischenstand C/D/E sichern, danach konsistente Version/Runtime/Artefakte und abschließende gezielte QA. Keine Installation oder VM-Änderung.

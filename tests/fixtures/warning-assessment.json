@@ -1,0 +1,10 @@
+[
+ {"name":"complete empty local coverage","s":{"assessment_version":2,"unresolved_potentially_relevant_count":0,"excluded_missing_geometry":5,"source_status":"ready","source_fresh":true,"authority_coverage_status":"municipality_coverage_proven","evaluation_complete":true,"local_evaluation_complete":true},"complete":true},
+ {"name":"possibly relevant unresolved prevents all clear","s":{"assessment_version":2,"unresolved_potentially_relevant_count":1,"source_status":"ready","authority_coverage_status":"municipality_coverage_proven","evaluation_complete":false,"local_evaluation_complete":false},"complete":false},
+ {"name":"active point event proved","s":{"assessment_version":2,"unresolved_potentially_relevant_count":0,"source_status":"ready","authority_coverage_status":"event_match_proven","evaluation_complete":true,"local_evaluation_complete":true},"complete":true},
+ {"name":"source network failure","s":{"excluded_missing_geometry":0,"source_status":"source_error","authority_coverage_status":"municipality_coverage_proven"},"complete":false},
+ {"name":"stale stock","s":{"excluded_missing_geometry":0,"source_status":"ready","source_fresh":false,"authority_coverage_status":"municipality_coverage_proven"},"complete":false},
+ {"name":"coverage unknown","s":{"excluded_missing_geometry":0,"source_status":"ready","authority_coverage_status":"unknown"},"complete":false},
+ {"name":"bounded output truncated","s":{"assessment_version":2,"unresolved_potentially_relevant_count":0,"source_status":"ready","authority_coverage_status":"event_match_proven","evaluation_complete":true,"local_evaluation_complete":true,"output_truncated":true},"complete":false},
+ {"name":"legacy unresolved conservative","s":{"excluded_missing_geometry":1,"source_status":"ready","authority_coverage_status":"municipality_coverage_proven"},"complete":false}
+]
