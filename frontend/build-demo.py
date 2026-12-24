@@ -78,6 +78,7 @@ def build(template, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'demo-standalone.html')
+    parser.add_argument('--warnings', action='store_true')
     parser.add_argument('--fachkarten', action='store_true', help='Use simulated WeatherRouter and Fachkarten fixture')
     args = parser.parse_args()
-    build('preview-fachkarten.html' if args.fachkarten else 'demo.html', args.output)
+    build('preview-warnings.html' if args.warnings else 'preview-fachkarten.html' if args.fachkarten else 'demo.html', args.output)

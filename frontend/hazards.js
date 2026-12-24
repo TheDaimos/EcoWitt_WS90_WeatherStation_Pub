@@ -1,3 +1,4 @@
+import {hazardArtwork} from './warning-artwork.js?v=3.8.59';
 /* Priorisierte Gefahren · Weather Station Premium by Christian Köhler.
    Bündelt amtliche DWD-Warnungen, DWD-Straßenmessung/-prognose und die eigene Station (AIE)
    zu einer nach Gefährlichkeit sortierten Liste. Reine Logik, keine Abrufe.
@@ -99,8 +100,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 export function hazardsMarkup(list,{max=3,asset=null}={}){
  if(!list?.length)return '';
  const top=list.slice(0,max),more=list.length-top.length;
- const art={black_ice:'aie-02-glatteis',ice:'aie-02-glatteis',snow:'aie-02-schneefall-intensitaet',frost:'aie-02-kaelte',thunder:'aie-v308-polierter-silberrahmen-mit-gewitterwolken-3',heavy_rain:'rain',flood:'weather',storm_surge:'weather',heat:'aie-01-waerme',uv:'aie-02-sonnenstrahlen-durch-wolken'};
- return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<span class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'">'+(asset?'<img src="'+esc(asset(art[h.id]||'weather'))+'" alt="">':'')+'<span>'+esc(h.title)+'<small>'+esc(h.source_label)+'</small></span></span>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
+
+ return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<span class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'">'+(asset?'<img src="'+esc(asset(hazardArtwork(h.id)))+'" alt="">':'')+'<span>'+esc(h.title)+'<small>'+esc(h.source_label)+'</small></span></span>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
 }
 export const hazardsCSS=`.dwd-hazards{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .dwd-hazards-top:empty{display:none}

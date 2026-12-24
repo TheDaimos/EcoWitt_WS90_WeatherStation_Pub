@@ -268,6 +268,8 @@ class RoadMonitor:
         self._busy = False
         self.forecast_hazards: list[dict] = []
         self.warnings: list[dict] = []
+        self._official_warnings: list[dict] = []
+        self.warning_assessment = {'complete':False,'reason':'not_checked'}
         self.stations: list[dict] = []
         self.gauges: list[dict] = []
         self.states: dict[str, tuple[Any, dict]] = entity_states(None, None, None, {"grund": "noch_nicht_geprueft"})
@@ -392,13 +394,23 @@ class RoadMonitor:
             if ph:
                 self.forecast_hazards = [*self.forecast_hazards, ph]
         from .hazards import WARNING_CAPABILITY, official_warnings
-        self.warnings = []
         if hasattr(mod, "async_consumer_resolve"):
             req = {"contract_version": 1, "capability": WARNING_CAPABILITY, "context": {"type": "point", "latitude": lat, "longitude": lon},
                    "time": {"mode": "latest"}, "requirements": {"resource_types": ["hazard_feed"], "source_classes": ["warning"]},
                    "consumer_id": "weather_station_premium"}
             try:
-                self.warnings = official_warnings(await mod.async_consumer_resolve(self.hass, req), now_ms)
+                result = await mod.async_consumer_resolve(self.hass, req)
+                self._official_warnings = official_warnings(result, now_ms)
+                from .warning_assessment import assess_spatial
+                payload = (result.get('resource') or {}).get('payload') or {}
+                source = next((s for s in payload.get('source_diagnostics',[]) if s.get('provider_id')=='dwd'),{})
+                spatial = payload.get('spatial_filter') if (result.get('provenance') or {}).get('provider_id')=='dwd' else source.get('spatial_filter')
+                self.warning_assessment = assess_spatial(spatial or {})
+                if (result.get('freshness') or {}).get('stale'):
+                    self.warning_assessment.update(complete=False,reason='stale')
             except Exception:
-                self.warnings = []
-        self.warnings = [*self.warnings, *extra]
+                self.warning_assessment = {'complete':False,'reason':'source_error'}
+        from .warning_assessment import warning_period
+        self._official_warnings = [{**w,'period':warning_period(w,now_ms)} for w in self._official_warnings]
+        self._official_warnings = [w for w in self._official_warnings if w['period'] in ('active','upcoming')]
+        self.warnings = [*self._official_warnings, *extra]

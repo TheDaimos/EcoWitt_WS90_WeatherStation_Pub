@@ -145,7 +145,7 @@ function addRadarAndBorders(map,state){
  if(vs&&!map.getLayer('wsp-border-state'))map.addLayer({id:'wsp-border-state',type:'line',source:vs,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#bd9347','line-width':['interpolate',['linear'],['zoom'],4,1.4,10,3.8],'line-opacity':0.98}});
 }
 function addLayers(map,f,state={}){
- try{addRadarAndBorders(map,state);}catch{}
+ try{addRadarAndBorders(map,state.warningOnly?{...state,radar:null,opera:null}:state);}catch{}
  const add=(id,data)=>{if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data});};
  add('wsp-area',f.area);add('wsp-rings',f.rings);add('wsp-home',f.home);add('wsp-strike',f.strike);add('wsp-motion',f.motion);add('wsp-stations',f.stations);add('wsp-gauges',f.gauges);
  const layer=l=>{if(!map.getLayer(l.id))map.addLayer(l);};
@@ -156,9 +156,10 @@ function addLayers(map,f,state={}){
  layer({id:'wsp-motion-line',type:'line',source:'wsp-motion',filter:['!=',['get','part'],'rain'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4aa8ff','line-width':3,'line-opacity':0.9}});
  layer({id:'wsp-motion-rain',type:'circle',source:'wsp-motion',filter:['==',['get','part'],'rain'],paint:{'circle-radius':6,'circle-color':'#4aa8ff','circle-opacity':0.85,'circle-stroke-color':'#e8eef5','circle-stroke-width':1.5}});
  layer({id:'wsp-area-fill',type:'fill',source:'wsp-area',paint:{'fill-color':GOLD,'fill-opacity':0.06}});
- add('wsp-warnings',{type:'FeatureCollection',features:(state.warnings||[]).filter(w=>w.geometry&&w.period==='active').map(w=>({type:'Feature',geometry:w.geometry,properties:{severity:w.severity}}))});
- layer({id:'wsp-warnings-fill',type:'fill',source:'wsp-warnings',paint:{'fill-color':'#ee9757','fill-opacity':0.13}});
- layer({id:'wsp-warnings-line',type:'line',source:'wsp-warnings',paint:{'line-color':'#ce693a','line-width':2,'line-opacity':0.94}});
+ add('wsp-warnings',{type:'FeatureCollection',features:(state.warnings||[]).filter(w=>w.geometry&&['active','upcoming','expired','cancelled','historical'].includes(w.period)).map(w=>({type:'Feature',geometry:w.geometry,properties:{id:w.id,level:w.level||0,period:w.period,selected:w.id===state.selectedWarning}}))});
+ const warningColor=['match',['get','level'],1,'#ffeb3b',2,'#fb8c00',3,'#e53935',4,'#880e4f','#8c9aaa'];
+ layer({id:'wsp-warnings-fill',type:'fill',source:'wsp-warnings',paint:{'fill-color':warningColor,'fill-opacity':['case',['get','selected'],0.35,0.16]}});
+ layer({id:'wsp-warnings-line',type:'line',source:'wsp-warnings',paint:{'line-color':warningColor,'line-width':['case',['get','selected'],4,2],'line-opacity':0.94}});
  layer({id:'wsp-rings',type:'line',source:'wsp-rings',paint:{'line-color':['case',['get','outer'],GOLD,BRONZE],'line-width':['case',['get','outer'],2.4,1.2],'line-dasharray':['case',['get','outer'],['literal',[1]],['literal',[2,2]]],'line-opacity':0.95}});
  layer({id:'wsp-home',type:'circle',source:'wsp-home',paint:{'circle-radius':6,'circle-color':'#1c4fa8','circle-stroke-color':GOLD,'circle-stroke-width':2.5}});
  layer({id:'wsp-strike-halo',type:'circle',source:'wsp-strike',paint:{'circle-radius':13,'circle-color':'#f0c66c','circle-opacity':0.28}});
@@ -173,6 +174,7 @@ export function mapViewport(bounds){
 }
 
 export function refreshDwdRadar(c){
+ if(maps.get(c)?.state?.warningOnly)return;
  const e=maps.get(c);if(!e?.map||!e.ready||e.busy)return;
  const now=Date.now(),viewport=mapViewport(e.map.getBounds()),key=Object.values(viewport).map(n=>n.toFixed(2)).join(',');
  if(key===e.radarKey&&now-e.radarAt<300000)return;
@@ -211,6 +213,7 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
   map.addControl(new ml.AttributionControl({compact:true,customAttribution:ATTRIBUTION}));
   map.touchZoomRotate.disableRotation();
   entry.map=map;entry.state=state;
+  map.on('click','wsp-warnings-fill',event=>{const ids=[...new Set((event.features||[]).map(f=>f.properties?.id).filter(Boolean))];if(ids.length)entry.state.onWarningSelect?.(ids);});
   map.on('style.load',()=>{entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);});
   map.on('load',()=>{entry.ready=entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);slot.dataset.mapState='ready';slot.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');refreshDwdRadar(c);});
   map.on('moveend',()=>{clearTimeout(entry.moveTimer);entry.moveTimer=setTimeout(()=>{if(maps.get(c)!==entry)return;if(entry.busy)entry.queued=true;else refreshDwdRadar(c);},240);});
@@ -219,6 +222,7 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
  }catch{if(maps.get(c)===entry){destroyDwdMap(c);slot.dataset.mapState='load_error';}return null;}
 }
 function paintRadarControl(slot,e){
+ if(e.state?.warningOnly){const foot=slot?._foot;if(foot)foot.innerHTML='<span>Quelle: Deutscher Wetterdienst · Amtliche Warngebiete</span>';return;}
  if(!slot)return;const root=slot._foot||slot,r=e.state?.radar;let ctl=root.querySelector('.dwd-radar-ctl');
  const lab=root.querySelector('.dwd-map-label'),t=Date.parse(r?.data_time);
  const hasWarnings=e.state.warnings?.some(w=>w.geometry&&w.period==='active');
@@ -239,7 +243,7 @@ function paintRadarControl(slot,e){
 export function updateDwdMap(c,state){
  const e=maps.get(c);if(!e?.map)return;
  const old=e.state;
- const warnings=dwdWarningSnapshot(c).items;
+ const warnings=Object.hasOwn(state,'warnings')?state.warnings:e.state.warningOnly?e.state.warnings:dwdWarningSnapshot(c).items;
  const warningKey=JSON.stringify(warnings.map(w=>[w.id,w.sent,w.period]));
  e.state={...e.state,...state,warnings};
  if(!e.styleReady)return;

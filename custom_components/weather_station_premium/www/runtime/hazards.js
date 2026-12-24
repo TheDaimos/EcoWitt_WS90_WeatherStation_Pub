@@ -77,7 +77,7 @@ export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast
  const by=new Map();
  const add=(id,source,detail)=>{if(!id||!(id in HAZARD_RANK))return;const prev=by.get(id);
   if(!prev||SOURCE_RANK[source]>SOURCE_RANK[prev.source])by.set(id,{id,source,detail,rank:HAZARD_RANK[id],title:HAZARD_TITLE[id],icon:HAZARD_ICON[id],source_label:SOURCE_LABEL[source]});};
- for(const w of Array.isArray(warnings)?warnings:[]){if(w?.period==='expired')continue;add(warningHazard(w),'warning',w.headline||w.event||'');}
+ for(const w of Array.isArray(warnings)?warnings:[]){if(w?.period!=='active'||w?.relevance&&w.relevance!=='local')continue;add(warningHazard(w),'warning',w.headline||w.event||'');}
  if(road&&road.level&&road.level!=='none'&&ROAD_KIND[road.kind])add(ROAD_KIND[road.kind],road.level,(road.evidence||[]).slice(-1)[0]||road.label||'');
  for(const f of Array.isArray(flags)?flags:[])add(AIE_FLAG[f],'possible','Eigene Station');
  for(const f of Array.isArray(forecast)?forecast:[])add(f.id,'forecast',f.detail);
@@ -96,10 +96,11 @@ export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 /* Kompakte Leiste über den Wetter-Meldungen; leer, wenn keine Gefahr vorliegt. */
-export function hazardsMarkup(list,{max=3}={}){
+export function hazardsMarkup(list,{max=3,asset=null}={}){
  if(!list?.length)return '';
  const top=list.slice(0,max),more=list.length-top.length;
- return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<span class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'"><b aria-hidden="true">'+esc(h.icon)+'</b>'+esc(h.title)+(h.source==='warning'?'':'<small>'+esc(h.source_label)+'</small>')+'</span>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
+ const art={black_ice:'aie-02-glatteis',ice:'aie-02-glatteis',snow:'aie-02-schneefall-intensitaet',frost:'aie-02-kaelte',thunder:'aie-v308-polierter-silberrahmen-mit-gewitterwolken-3',heavy_rain:'aie-04-wolke-tropfen',flood:'weather',storm_surge:'weather',heat:'aie-01-waerme',uv:'aie-02-sonnenstrahlen-durch-wolken'};
+ return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<span class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'">'+(asset?'<img src="'+esc(asset(art[h.id]||'weather'))+'" alt="">':'')+'<span>'+esc(h.title)+'<small>'+esc(h.source_label)+'</small></span></span>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
 }
 export const hazardsCSS=`.dwd-hazards{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .dwd-hazards-top:empty{display:none}
@@ -111,7 +112,8 @@ export const hazardsCSS=`.dwd-hazards{display:flex;flex-wrap:wrap;gap:6px;margin
 .dwd-hazard{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(214,178,96,.55);background:rgba(20,26,36,.82);color:#f1e3c2;font-size:13px;line-height:1.2}
 .dwd-hazard b{font-weight:400}
 .dwd-hazard small{opacity:.72;font-size:11px}
-.dwd-hazard[data-source="warning"],.dwd-hazard[data-source="measured"]{border-color:#e0794f;background:rgba(80,28,18,.72);color:#ffe3d3}
+.dwd-hazard[data-source="warning"],.dwd-hazard[data-source="measured"]{border-color:#ba9b62;background:linear-gradient(180deg,#233849,#102032);color:#f1e3c2}
+.dwd-hazard>img{width:32px;height:32px;object-fit:contain;flex:none}.dwd-hazard>span{display:grid;gap:2px}.dwd-hazard small{display:block;font-size:10px}.dwd-hazard{border-radius:8px;min-height:40px;padding:4px 8px}
 .dwd-hazard[data-hazard="black_ice"],.dwd-hazard[data-hazard="orkan"]{border-color:#ff5a4a;box-shadow:0 0 0 1px rgba(255,90,74,.35)}
 .dwd-hazard.more{border-style:dashed}`;
 

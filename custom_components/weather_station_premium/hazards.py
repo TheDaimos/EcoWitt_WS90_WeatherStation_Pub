@@ -297,7 +297,8 @@ def official_warnings(res: dict | None, now_ms: float) -> list[dict]:
         if not single and (ev.get('provenance') or {}).get('provider_id') != 'dwd':
             continue
         out.append({"event": str(ev.get("event") or "")[:250], "headline": str(ev.get("headline") or "")[:500],
-                    "period": warning_period(ev,now_ms), 'relevance':'local'})
+                    "period": warning_period(ev,now_ms), 'relevance':'local',
+                    'onset':ev.get('onset') or ev.get('effective'),'expires':ev.get('expires') or ev.get('ends')})
     return out
 
 
