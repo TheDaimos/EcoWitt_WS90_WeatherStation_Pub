@@ -1,0 +1,44 @@
+# DWD-Warngebietsreparatur und Premium-Warnungscenter · Arbeitsstand
+
+Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Auftrag 24.12.2026, Umsetzung Codex auf Claudes Entwicklungsgrundlage.
+
+## Verifizierte Ausgangsstände
+
+- WSP `develop/v3.8`: 3.8.59 DEV, `361601b1239563493ca0a30f904ee91d0bd4f90f`.
+- WeatherRouter `deploy/dev`: 1.0.7.2, Loader 359, `c421d7c58992aef72fa3c07f351f93c8a1292f5d`.
+- WSP-Arbeitsbaum: `C:/Git/Work/Staging/wsp-v38-polish`.
+- Isolierter WR-Arbeitsbaum am aktuellen DEV-Stand: `C:/Git/Work/Staging/wr-warning-center-20261224` (detached; spätere Synchronisierung ausschließlich `HEAD:deploy/dev`). Der ältere WR-Arbeitsbaum und seine unversionierten Dateien werden nicht geändert.
+
+## Checkpoints und Reihenfolge
+
+| Checkpoint | Inhalt | Stand |
+|---|---|---|
+| A | WR: amtliche Kennungen/Geometrien, lokale Vollständigkeit, unabhängige Quellen, Pool/Recovery | Analyse läuft |
+| B | WSP: gemeinsame JS-/Python-Warnbewertung, Diagnose-/Gefahrensensor-Parität | folgt A |
+| C | Normale Ansichten: warnungsfrei ohne Fläche, aktive Warnungen kompakt, Einschränkung dezent | offen |
+| D | Eigenständige PRO-View „Amtliche Wetterwarnungen“ mit bestehender Navigation | offen |
+| E | Einzelwarnungen, amtliche Warnstufe, viewportbezogene Karte, regionale Relevanz, vorhandene Pool-Historie | offen |
+| F | gezielte Tests, Grafikinventar ≥4×, interaktive Szenariendemo, DEV-Pakete/SHA-256, STOPP vor manueller Abnahme | offen |
+
+Für diesen neuen Auftrag ist eine interaktive, versionsgleiche Warnungscenter-Demo ausdrücklich gefordert. Die frühere Demo-Ausnahme für die Logo-Zwischenversion gilt nicht für diesen Auftrag. Keine Gesamtsuite ohne konkreten Anlass, keine sachfremden Refactorings, keine neue Gefahrenleiste, keine neue Kartenengine. Bestehende Wetterstation, Sensoridentitäten, Gefahrenbewertung, lokale Meteorologie und Prognose-Selbstkorrektur schützen.
+
+## Bereits am aktuellen Code bestätigt
+
+- WR `providers/dwd.py`: nach der räumlichen Auswahl führt jeder positive `excluded_missing_geometry`-Zähler bei leerer Ergebnisliste zu `partial_geography`, noch vor der Auswertung einer bestätigten Gemeindeabdeckung.
+- WR `storage_cap_query.py`: fehlende Polygone werden bisher nur für vollständig bekannte Gemeinde-WARNCELLIDs (8 + 8 Ziffern) ergänzt. Für jede sonstige noch gültige Meldung ohne Geometrie steigt der Ausschlusszähler unabhängig von tatsächlich belegbarer Ortsfremdheit. Eigene Standortabdeckung und Vollständigkeit der Meldungszuordnung sind verschieden.
+- WR `dwd_warning_areas.py`: vorhandene gedrosselte, zusammengefasste Gemeinde-WFS-Abfragen und grobe Standortzellen; exakter Punkttest lokal. Noch keine nachhaltige Berücksichtigung weiterer tatsächlich gelieferter amtlicher Gebietstypen.
+- WSP `normalizeDwdWarnings`: derselbe Zähler macht die Antwort pauschal unvollständig. WSP darf bestätigte Ortsfremdheit künftig nur auf belegte additive Router-Evidenz stützen; unbekannte alte Antworten bleiben konservativ.
+- CAP-Originale und historische Generationen liegen bereits im zentralen WR-Speicherpool (`storage_cap.py` / `storage_cap_query.py`, konfigurierbare Aufbewahrung). Kein zweiter Warnungsspeicher in WSP.
+
+Dies sind Codebefunde; noch keine abgeschlossene Ursachenreparatur oder erneute VM109-Realabnahme. Nächster Schritt: tatsächliche DWD-CAP-Geocodes/Gebietstypen und vorhandene Tests prüfen; räumliche Klassifikation um gesicherte Kennungszuordnung erweitern und ortsfremde gegen möglicherweise relevante unaufgelöste Meldungen unterscheiden. Danach gemeinsame quellenspezifische Zustandsbewertung und kompatible Consumer-V1-Ergänzung.
+
+## Grenzen und Wiederaufnahme
+
+- Kanonische WR-Entwicklung ausschließlich privat `TheDaimos/weather-router-dev@deploy/dev`; `weather-router-dev-pub` ist nur freigegebener öffentlicher Teststand, keine Installationsquelle.
+- Private Actions absolut ausgeschlossen. Vor privatem Commit Trigger prüfen. Aktuelle Workflow-Dateien: `validate-m2.yml` nur Push `main`/`feature/**` und PR; Grafikworkflow nur Push `main` mit Assetpfad sowie Dispatch. Kein PR/Dispatch, nur `deploy/dev`-Push mit `[skip ci]`.
+- Reale Diagnoseexporte ausschließlich privat `Project-Log-And-Export@main`; keine privaten Koordinaten/Bilder/Rohberichte im öffentlichen WSP-Repository.
+- Wetterdaten/rekonstruierbare Indizes ausschließlich in WRs bestehendem backupausgeschlossenen Speicher unter `/config/.cache/weather_router/`, Pfade aus `storage_paths.py`, Limits/Aufbewahrung erhalten. Keine neuen Provider ohne Freigabe und keine WSP-DWD-Hintergrundabrufe.
+- WSP-main/FINAL, WR-main/FINAL, PROD VM101 bleiben unverändert. Keine automatische Installation, Konfigurationsänderung oder Neustarts auf VM109. Abschluss ist STOPP zur manuellen DEV-Abnahme.
+- Vor Fortsetzung aktuelle Remote-HEADs prüfen; diese Datei und beide HANDOVER-Einstiege mit Befunden, tatsächlichen Tests und nächstem Schritt fortschreiben. Versionsnummern erst nach Prüfung der nächsten freien DEV-Identitäten vergeben.
+
+Relevante WSP-Basis: `docs/V3.8.53-UEBERGABE-GEFAHREN-UMGEBUNG.md`, CHANGELOG bis 3.8.59, DWD-Schlachtplan, FUTURE-MAP-001. WR: AGENTS, HANDOVER, Bootstrap/Provider-Isolation, Storage-Persistenzregel, Consumer-V1-Vertrag. Frühere Fehlerbehebungen (u. a. WSP 3.8.55 Store-Import, DWD-/OPERA-Komposit 3.8.58, Windbogen 3.8.59) nicht erneut implementieren oder zurücksetzen.
