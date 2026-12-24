@@ -1,3 +1,11 @@
+## 3.8.56 – 2026-12-24 · DEV
+- **DWD-Radar auf der Karte lädt deutlich schneller.** Die Radarkacheln holt der Browser direkt beim DWD-Kartendienst (WeatherRouter liefert nur Adresse und Zeitpunkt). Bisher:
+  - jede Kachel wurde in der Darstellung „Weich“ zweimal angefordert (Radar und weicher Rand mit unterschiedlichem Ausschnitt);
+  - Kacheln mit 256 px, beim Herauszoomen sehr viele Einzelanfragen, die der DWD-Server jeweils neu zeichnet;
+  - bei jedem neuen Radarzeitpunkt (alle 5 min) wurde die Ebene gelöscht und komplett neu geladen.
+  Jetzt: eine Anfrage je Kachel für beide Ebenen, Kacheln mit 512 px (etwa ein Viertel der Anfragen), und ein neuer Zeitpunkt ersetzt die Kacheln, ohne dass die Karte zwischendurch leer wird.
+- Test ergänzt (`test-dwd-005-map.mjs`). Rückfall 3.8.55 (`df85bc32`).
+
 ## 3.8.55 – 2026-12-24 · DEV
 - **Fehler behoben (kritisch):** 3.8.53 und 3.8.54 starteten nicht („Error setting up entry“, `UnboundLocalError: Store` in `runtime.start`). Ursache: ein zusätzlicher lokaler Import für den Speicher der Prognose-Selbstkorrektur überdeckte den Modul-Import. 3.8.53 und 3.8.54 bitte nicht mehr installieren.
 - Neuer Regressionstest `tests/unit/test_no_local_import_shadowing.py`: prüft alle Integrationsmodule auf Namen, die vor ihrem lokalen Import benutzt werden.

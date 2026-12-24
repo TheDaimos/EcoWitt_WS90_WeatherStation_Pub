@@ -74,3 +74,12 @@ test('river gauges on the map, red when above mean high water',()=>{
  const f=mf2({lat:53.1,lon:8.5,gauges:[{name:'BREMEN',water:'WESER',latitude:53.08,longitude:8.81,water_level_cm:712,trend:'steigend',state_mnw_mhw:'high'}]});
  assert.equal(f.gauges.features[0].properties.label,'WESER 712 cm ↑');assert.equal(f.gauges.features[0].properties.high,1);
 });
+import {radarTileTemplate,radarCoreUrl} from '../radar-halo.js';
+test('radar tiles are requested at 512 px and radar plus halo share one WMS image',()=>{
+ const base='https://maps.dwd.de/geoserver/dwd/wms?service=WMS&request=GetMap&format=image%2Fpng&srs=EPSG%3A3857&transparent=true&width=256&height=256&bbox={bbox-epsg-3857}&time=2026-12-24T01:45:00Z';
+ const t=radarTileTemplate(base);assert.equal(t.size,512);assert.match(t.url,/width=512&height=512/);assert.match(t.url,/\{bbox-epsg-3857\}/);
+ assert.equal(radarTileTemplate('https://tiles.example/{z}/{x}/{y}.png').size,256);
+ assert.match(radarCoreUrl(t.url),/^wsp-radar-core:\/\//);
+ const a=radarHaloWmsRequest(radarCoreUrl(t.url).slice(17).replace('{bbox-epsg-3857}','0,0,512,512')),b=radarHaloWmsRequest(radarHaloUrl(t.url).slice(17).replace('{bbox-epsg-3857}','0,0,512,512'));
+ assert.equal(a.url,b.url);assert.equal(new URL(a.url).searchParams.get('width'),'536');
+});
