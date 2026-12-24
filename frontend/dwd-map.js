@@ -2,10 +2,11 @@
    MapLibre GL 6.6.0 (BSD-3, mitgeliefert unter vendor/maplibre) mit OpenFreeMap-Vektorstilen wie im
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
-import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.57';
-import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.57';
-import {operaLayerFromMosaic,operaProtocolUrl,registerRadarOpera,setOperaAuth,haAccessToken} from './radar-opera.js?v=3.8.57';
-import {radarHaloUrl,radarCoreUrl,radarTileTemplate,registerRadarHalo} from './radar-halo.js?v=3.8.57';
+import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.58';
+import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.58';
+import {operaPolicyFromMosaic} from './radar-composite.js?v=3.8.58';
+import {operaLayerFromMosaic,operaProtocolUrl,registerOperaPolicy,registerRadarOpera,setOperaAuth,haAccessToken} from './radar-opera.js?v=3.8.58';
+import {radarHaloUrl,radarCoreUrl,radarTileTemplate,registerRadarHalo} from './radar-halo.js?v=3.8.58';
 
 export const MAPLIBRE_VERSION='6.6.0';
 export const MAP_STYLES=Object.freeze({
@@ -18,7 +19,7 @@ export const MAP_STYLES=Object.freeze({
  bronze:{label:'Bronze',sub:'Premium · warm',url:'https://tiles.openfreemap.org/styles/positron',dark:false,palette:{land:'#efe6d8',water:'#c8d4d8',road:'#f8f1e6',roadCase:'#c8a882',green:'#e4e2cf',built:'#e6dccd',text:'#5a4632',halo:'#f6efe4'}},
  graphit:{label:'Graphit',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#22262b',water:'#151a20',road:'#3a4048',roadCase:'#2b3036',green:'#232a27',built:'#2a2e34',text:'#b8bec6',halo:'#1a1d21'}},
  mitternacht:{label:'Mitternachtsblau',sub:'Premium · dunkel',url:'https://tiles.openfreemap.org/styles/dark',dark:true,palette:{land:'#101c2a',water:'#0a1320',road:'#26394b',roadCase:'#1a2a3a',green:'#12222a',built:'#16243a',text:'#a9b8c8',halo:'#0b1420'}}});
-/* 3.8.57: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
+/* 3.8.58: Premium-Stile = OpenFreeMap-Basis, im Browser umgefärbt (keine eigenen Kacheln, keine Marken). */
 export function recolorStyle(json,pal){
  const st=JSON.parse(JSON.stringify(json));const role=l=>{const id=(l.id||'').toLowerCase(),sl=(l['source-layer']||'').toLowerCase();
   if(l.type==='background')return 'land';if(sl==='water'||/water|ocean|river|lake/.test(id))return 'water';
@@ -81,10 +82,10 @@ export function mapFeatures({lat,lon,radius=RADIUS_DEFAULT,lightning=null,motion
 /* ---------- Laden ---------- */
 let loading=null;
 export function loadMapLibre(){
- if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.57',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
+ if(!loading)loading=import(new URL('./vendor/maplibre/maplibre-gl.mjs?v=3.8.58',import.meta.url).href).then(m=>m.default&&m.default.Map?m.default:m).catch(e=>{loading=null;throw e;});
  return loading;
 }
-function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.57',import.meta.url).href;root.appendChild(l);}
+function ensureCSS(root){if(root.querySelector('link[data-maplibre-css]'))return;const l=document.createElement('link');l.rel='stylesheet';l.dataset.maplibreCss='';l.href=new URL('./vendor/maplibre/maplibre-gl.css?v=3.8.58',import.meta.url).href;root.appendChild(l);}
 const webgl=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
 
 const RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -107,9 +108,13 @@ export function radarFromMosaic(r){
 /* DWD zuerst (alle 5 min), OPERA aus dem WeatherRouter-Ringpuffer nur ergänzend: außerhalb der DWD-Abdeckung oder wenn DWD fehlt. */
 export function operaPlan(radar,opera){
  if(!opera)return null;
- if(!radar)return {url:operaProtocolUrl(opera.tile_url),role:'fallback'};
- if(!radar.coverage)return null;
- return {url:operaProtocolUrl(opera.tile_url,radar.coverage),role:'outside'};
+ if(!radar)return {url:operaProtocolUrl(opera.tile_url,'-'),role:'fallback'};
+ let policy=opera.policy;
+ if(policy?.unknown)return null;
+ /* Ältere WeatherRouter-Antwort ohne Ausschlüsse: DWD-Rechteck als Ausschluss, ohne Freigabe. */
+ if(!policy||!policy.draw_exclusions.length)policy=radar.coverage?{draw_exclusions:[{scope:'bbox',bbox:radar.coverage}],dwd_nodata_mask:null,key:'cov:'+JSON.stringify(radar.coverage)}:null;
+ if(!policy)return null;
+ return {url:operaProtocolUrl(opera.tile_url,registerOperaPolicy(policy)),role:'outside',released:!!policy.dwd_nodata_mask};
 }
 function vectorSource(map){const src=map.getStyle?.()?.sources||{};return Object.keys(src).find(k=>src[k].type==='vector')||null;}
 function addRadarAndBorders(map,state){
@@ -180,7 +185,7 @@ export function refreshDwdRadar(c){
   return null;
  };
  let opera=null;
- void resolveRadarMosaic(c,undefined,viewport).then(r=>{opera=operaLayerFromMosaic(r);return radarFromMosaic(r)||(r?.status==='unavailable'?null:fallback());},fallback).then(radar=>{
+ void resolveRadarMosaic(c,undefined,viewport,Math.round(e.map.getZoom())).then(r=>{opera=operaLayerFromMosaic(r);if(opera)opera.policy=operaPolicyFromMosaic(r);return radarFromMosaic(r)||(r?.status==='unavailable'?null:fallback());},fallback).then(radar=>{
   if(maps.get(c)===e)updateDwdMap(c,{radar,opera});
  }).finally(()=>{e.busy=false;if(e.queued){e.queued=false;refreshDwdRadar(c);}});
 }

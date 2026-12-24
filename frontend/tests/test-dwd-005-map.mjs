@@ -83,20 +83,33 @@ test('radar tiles are requested at 512 px and radar plus halo share one WMS imag
  const a=radarHaloWmsRequest(radarCoreUrl(t.url).slice(17).replace('{bbox-epsg-3857}','0,0,512,512')),b=radarHaloWmsRequest(radarHaloUrl(t.url).slice(17).replace('{bbox-epsg-3857}','0,0,512,512'));
  assert.equal(a.url,b.url);assert.equal(new URL(a.url).searchParams.get('width'),'536');
 });
-import {operaLayerFromMosaic,operaProtocolUrl,parseOperaProtocolUrl,clipRect} from '../radar-opera.js';
+import {operaLayerFromMosaic,operaProtocolUrl,parseOperaProtocolUrl} from '../radar-opera.js';
 import {operaPlan,radarFromMosaic as rfm} from '../dwd-map.js';
-test('DWD is primary; buffered OPERA from WeatherRouter only outside DWD coverage or as fallback',()=>{
- const dwd={source_id:'dwd/radar_precipitation',tile_url:'https://maps.dwd.de/geoserver/dwd/wms?request=GetMap&format=image%2Fpng&srs=EPSG%3A3857&transparent=true&width=256&height=256&bbox={bbox-epsg-3857}',coverage:{west:1.4,south:45.6,east:17.0,north:56.2},times:{valid_at:'2026-12-24T01:45:00Z'}};
- const opera={source_id:'opera/opera_rate_raster',tile_url:'/api/weather_router/opera_tile/RATE/20261224T011500Z/{z}/{x}/{y}.png',render:{tile_size:256,max_zoom:8},times:{valid_at:'2026-12-24T01:15:00Z'}};
- const mosaic={status:'ready',layers:[opera,dwd]};
- const r=rfm(mosaic),o=operaLayerFromMosaic(mosaic);
- assert.equal(r.coverage.west,1.4);assert.equal(o.data_time,'2026-12-24T01:15:00Z');
- assert.equal(operaPlan(r,o).role,'outside');assert.match(operaPlan(r,o).url,/^wsp-radar-opera:\/\/1\.4,45\.6,17,56\.2\|\/api\//);
- assert.equal(operaPlan(null,o).role,'fallback');assert.equal(operaPlan({...r,coverage:null},o),null);
- assert.equal(operaLayerFromMosaic({layers:[{...opera,tile_url:'https://evil/x/{z}/{x}/{y}.png'}]}),null);
+import {operaPolicyFromMosaic,operaProtectedRects} from '../radar-composite.js';
+const DWD={source_id:'dwd/radar_precipitation',tile_url:'https://maps.dwd.de/geoserver/dwd/wms?request=GetMap&format=image%2Fpng&srs=EPSG%3A3857&transparent=true&width=256&height=256&bbox={bbox-epsg-3857}',coverage:{west:1.4,south:45.6,east:17.0,north:56.2},times:{valid_at:'2026-12-24T01:45:00Z'}};
+const OPERA={source_id:'opera/opera_rate_raster',tile_url:'/api/weather_router/opera_tile/RATE/20261224T011500Z/{z}/{x}/{y}.png',render:{tile_size:256,max_zoom:8},times:{valid_at:'2026-12-24T01:15:00Z'}};
+/* NoData-Maske 2×1 über das DWD-Gebiet: links (westlich 9,2°) misst DWD, rechts (östlich) nicht. */
+const MASK={kind:'dwd_wcs_nodata_v1',valid_at:'2026-12-24T01:45:00Z',reference_at:'2026-12-24T01:45:00Z',width:2,height:1,bounds:[1.4,45.6,17.0,56.2],bits:btoa(String.fromCharCode(0b10))};
+test('DWD is primary; WR-buffered OPERA only where WR says DWD has no measurement, or as fallback',()=>{
+ const mosaic={status:'ready',layers:[{...OPERA,draw_exclusions:[{scope:'bbox',bbox:DWD.coverage,dwd_mask_source:'dwd/radar_precipitation'}]},{...DWD,dwd_nodata_mask:MASK}]};
+ const r=rfm(mosaic),o=operaLayerFromMosaic(mosaic);o.policy=operaPolicyFromMosaic(mosaic);
+ assert.equal(o.data_time,'2026-12-24T01:15:00Z');assert.ok(o.policy.dwd_nodata_mask);
+ const plan=operaPlan(r,o);assert.equal(plan.role,'outside');assert.equal(plan.released,true);assert.match(plan.url,/^wsp-radar-opera:\/\/p[0-9a-z]+\|\/api\//);
+ assert.equal(operaPlan(null,o).role,'fallback');assert.match(operaPlan(null,o).url,/^wsp-radar-opera:\/\/-\|/);
+ assert.equal(operaLayerFromMosaic({layers:[{...OPERA,tile_url:'https://evil/x/{z}/{x}/{y}.png'}]}),null);
  assert.equal(operaProtocolUrl('/api/other/{z}/{x}/{y}.png'),null);
- const t=parseOperaProtocolUrl(operaPlan(r,o).url.replace('{z}/{x}/{y}','6/33/20'));assert.deepEqual([t.z,t.x,t.y],[6,33,20]);
- assert.equal(t.path.includes('token'),false);
- assert.deepEqual(clipRect(t,256),[0,0,256,256]);/* Kachel mitten in Deutschland: komplett DWD */
- assert.equal(clipRect({z:6,x:40,y:20,clip:t.clip},256),null);/* weit östlich: OPERA bleibt */
+ const t=parseOperaProtocolUrl(plan.url.replace('{z}/{x}/{y}','5/16/10'));assert.deepEqual([t.z,t.x,t.y],[5,16,10]);assert.equal(t.path.includes('token'),false);
+ /* Kachel z5/16/10 (0–11,25°O, 48,9–55,8°N): westlicher Teil bleibt DWD (OPERA geleert), östlich von 9,2° darf OPERA zeigen. */
+ const rows=operaProtectedRects(o.policy,{z:5,x:16,y:10},256);
+ const covered=new Set();for(const q of rows)if(q.sy===128)for(let x=q.sx;x<q.sx+q.sw;x++)covered.add(x);
+ assert.ok(covered.has(100));assert.ok(!covered.has(240));
+ /* Ohne Maske (älterer WR): ganzes DWD-Rechteck geschützt. */
+ const noMask=operaPlan(r,{...o,policy:operaPolicyFromMosaic({layers:[{...OPERA,draw_exclusions:[{scope:'bbox',bbox:DWD.coverage}]},DWD]})});
+ assert.equal(noMask.released,false);
+ /* Weit östlich außerhalb DWD: nichts geleert. */
+ assert.equal(operaProtectedRects(o.policy,{z:5,x:19,y:10},256).length,0);
+});
+test('mosaic request asks WR for the spatial contract (tile_zoom, raster_contract 2)',()=>{
+ const q=radarMosaicRequest(53.6,9.9,{west:5,south:47,east:15,north:55},6);
+ assert.equal(q.context.tile_zoom,6);assert.equal(q.context.raster_contract,2);assert.equal(q.limits.max_tile_requests,128);
 });

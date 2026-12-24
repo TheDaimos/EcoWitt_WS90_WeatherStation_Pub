@@ -1,3 +1,11 @@
+## 3.8.58 – 2026-12-24 · DEV
+- **Radar DWD/OPERA wie in GewitterRadar.** WSP fordert bei WeatherRouter jetzt den räumlichen Vertrag an (`resolve_mosaic` mit `tile_zoom` und `raster_contract: 2`). WeatherRouter liefert damit für OPERA die Ausschlussflächen des DWD und für den DWD-Lauf die NoData-Maske (wo der DWD nachweislich nicht misst).
+  - Im DWD-Gebiet zeigt die Karte ausschließlich DWD (5-Minuten-Stand).
+  - Wo der DWD laut Maske nicht misst – praktisch jenseits der Landesgrenze –, füllt OPERA aus dem WeatherRouter-Ringpuffer auf. Gemischte Zellen bleiben DWD.
+  - Ohne Maske (älterer WeatherRouter) bleibt das ganze DWD-Rechteck DWD; ohne DWD-Stand zeigt OPERA allein.
+- Neues Modul `frontend/radar-composite.js`, übernommen aus GewitterRadar (`src/p7-010`, Stand `5798b534`, Autor Christian Köhler) – keine eigene Abdeckungslogik.
+- Tests ergänzt; der in 3.8.57 neu hinzugekommene OPERA-Test wurde auf die WeatherRouter-Vorgaben umgestellt. Rückfall 3.8.57 (`3aa50df4`).
+
 ## 3.8.57 – 2026-12-24 · DEV
 - **Radar: DWD zuerst, OPERA ergänzend – beides über WeatherRouter.** WeatherRouter wählt Zeitpunkt und Quellen (`resolve_mosaic`). Der DWD-Radarstand (alle 5 min) ist immer die Hauptebene. Die OPERA-Ebene aus dem WeatherRouter-Ringpuffer (Kacheln aus Home Assistant, nur mit Anmeldung, typisch 25–30 min alt) erscheint nur
   - außerhalb des DWD-Abdeckungsgebiets (innerhalb wird sie ausgeblendet, damit nie altes OPERA-Wetter unter aktuellem DWD durchscheint) oder
