@@ -57,7 +57,6 @@ class RuntimeData:
         self.road=RoadMonitor(self.hass,lambda:self.entry.options['configuration'],self._road_changed)
         self.unsubs.append(async_track_time_interval(self.hass,self._road_tick,timedelta(seconds=INTERVAL_S)))
         # Selbstkorrektur der Temperaturprognose (drei Zahlen in .storage, keine Wetterdaten).
-        from homeassistant.helpers.storage import Store
         self._bias_store=Store(self.hass,BIAS_STORE_VERSION,BIAS_STORE_KEY)
         self.road.bias=ForecastBias()
         self.road.save_bias=lambda:self._bias_store.async_delay_save(self.road.bias.to_dict,60)

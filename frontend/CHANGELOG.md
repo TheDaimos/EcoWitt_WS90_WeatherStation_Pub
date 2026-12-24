@@ -1,3 +1,8 @@
+## 3.8.55 – 2026-12-24 · DEV
+- **Fehler behoben (kritisch):** 3.8.53 und 3.8.54 starteten nicht („Error setting up entry“, `UnboundLocalError: Store` in `runtime.start`). Ursache: ein zusätzlicher lokaler Import für den Speicher der Prognose-Selbstkorrektur überdeckte den Modul-Import. 3.8.53 und 3.8.54 bitte nicht mehr installieren.
+- Neuer Regressionstest `tests/unit/test_no_local_import_shadowing.py`: prüft alle Integrationsmodule auf Namen, die vor ihrem lokalen Import benutzt werden.
+- Funktionsumfang sonst unverändert gegenüber 3.8.54. Rückfall ohne die neuen Funktionen: 3.8.52 (`1adbe220`).
+
 ## 3.8.54 – 2026-12-23 · DEV
 - **Pegel (WSV PEGELONLINE, Opt-in):** Neue PRO-Option „Pegel einbeziehen“ (`pro.gauges_enabled`, Standard aus). Eingeschaltet zeigt die DWD-Karte die nächsten Pegel (blau, rot über mittlerem Hochwasser), die Regionale Wetterlage eine Zeile „Pegel (WSV)“ mit Wasserstand und Trend. Stuft die WSV einen Pegel über MHW bzw. Höchstem Schifffahrtswasserstand ein, entsteht die gemessene Gefahr „Hochwasser“ – auch im Sensor `sensor.wetterstation_gefahr`. Benötigt WeatherRouter 1.0.7.2.
 - **Pollen:** Birke, Gräser, Erle ab 50, Beifuß ab 30, Ambrosia ab 20 Körner/m³ (CAMS-Modell über WeatherRouter) ergeben die Gefahr „Starker Pollenflug“ (niedrigste Stufe), Karte und Sensor gleich.

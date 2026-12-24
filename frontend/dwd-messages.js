@@ -4,7 +4,7 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
-import {localEvidence} from './dwd-road.js?v=3.8.54';
+import {localEvidence} from './dwd-road.js?v=3.8.55';
 
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';
@@ -227,7 +227,7 @@ export const dwdMessagesCSS=`
 .dwd-msg-chevron{width:15px;height:15px;object-fit:contain;transform:rotate(-90deg);transition:transform .24s}
 .dwd-messages-button[aria-expanded=true]{border-color:#c9a765;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .dwd-messages-button[aria-expanded=true] .dwd-msg-chevron{transform:rotate(90deg)}
-.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.54: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
+.dwd-messages-pop{position:relative;margin-top:-8px;padding:0}/* 3.8.55: klappt im Fluss auf und schiebt den Inhalt darunter, statt ihn halb zu verdecken */
 .dwd-messages-pop[hidden]{display:none}
 .dwd-messages-pop .dwd-messages{border:1px solid #c9a765;border-top:0;border-radius:0 0 8px 8px;background:linear-gradient(145deg,#26394b,#101c2a);box-shadow:0 10px 24px #0009}
 .dwd-messages-pop .dwd-messages>header span{display:none}
