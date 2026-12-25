@@ -528,7 +528,7 @@ icons:
 # Gemessenes stammt nur von der DWD-Messstelle; „möglich“ ist eine Einschätzung, keine Bestätigung.
 # Gleiche Regeln wie die Straßenmeldungen in der Karte (tests/fixtures/dwd-road-cases.json).
 
-# V3.8.61: Kein neuer YAML-Schalter fuer das Warnungscenter. Bei vorhandenem
+# V3.8.62: Kein neuer YAML-Schalter fuer das Warnungscenter. Bei vorhandenem
 # WeatherRouter ueber das PRO-Ansichtsmenue erreichbar; ohne WR unveraendert nutzbar.
 # Aktive Warnungen und Messhinweise im vorhandenen Wetter-Meldungen-Dropdown.
 # Keine zusaetzliche Kopfzeile; Quellenstatus im Warnungscenter. Standort, Beobachtungsradius, Quellen-

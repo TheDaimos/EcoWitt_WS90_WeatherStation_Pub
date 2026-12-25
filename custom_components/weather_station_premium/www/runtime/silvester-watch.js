@@ -1,5 +1,5 @@
-import {silvesterWatchSeason,stopSilvesterWatch} from './silvester-watch-season.js?v=3.8.61';
-export {syncSilvesterWatch} from './silvester-watch-season.js?v=3.8.61';
+import {silvesterWatchSeason,stopSilvesterWatch} from './silvester-watch-season.js?v=3.8.62';
+export {syncSilvesterWatch} from './silvester-watch-season.js?v=3.8.62';
 /* Original watch artwork © Christian Köhler, Silvester-countdown-pub.
    Miniature choreography from the owner's accepted silver-watch preview. */
 export const SILVESTER_LIVE_URL='https://thedaimos.github.io/Silvester-countdown-pub/ac/?sig=newyear';
@@ -43,6 +43,13 @@ export const silvesterWatchCSS=`
 .shell>header>.aie-brand.wsp-brand-lockup:has(.wsp-silvester-ornament:not([hidden])){z-index:12}
 .wsp-silvester-ornament{position:relative;z-index:12}
 .wsp-silvester-ornament[hidden]{display:none}
+/* The watch retains its original grid row, hit area and animation. On the two-row
+   mobile/tablet header a short, non-warning motto can share the unused right/centre
+   part of that row; the weather carousel and following content gain real space. */
+@container station (min-width:320px) and (max-width:759px){
+ .shell>header:has(>.aie-brand .wsp-silvester-ornament:not([hidden]))>.aie-center:not([hidden]):has(>.wsp-motto[data-compact-motto]:not([data-warn])){margin-top:-18px}
+}
+
 .wsp-silvester-trigger{z-index:2}
 .sw-fireworks-host{position:absolute;left:50%;bottom:-4px;width:156px;height:120px;transform:translateX(-50%);z-index:1;pointer-events:none;overflow:hidden}
 .wsp-silvester-ornament[data-motion-paused=true] .sw-scene *{animation-play-state:paused}

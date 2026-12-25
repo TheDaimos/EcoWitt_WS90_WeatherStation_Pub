@@ -3,7 +3,7 @@
    Zweite Quelle hinter DWD: OPERA ist deutlich älter (typisch ~25–30 min), DWD alle 5 min.
    DWD hat Vorrang: OPERA wird nach den Vorgaben von WeatherRouter im DWD-Gebiet ausgeblendet und nur dort
    gezeigt, wo der DWD nachweislich keine Messung hat (radar-composite.js, wie GewitterRadar). Das Anmeldezeichen steht nie in einer Adresse. */
-import {operaProtectedRects} from './radar-composite.js?v=3.8.61';
+import {operaProtectedRects} from './radar-composite.js?v=3.8.62';
 const PROTOCOL='wsp-radar-opera';
 const ROUTE=/^\/api\/weather_router\/opera_tile\/RATE\/20\d{6}T\d{6}Z\/\{z\}\/\{x\}\/\{y\}\.png$/;
 const TILE=/^\/api\/weather_router\/opera_tile\/RATE\/20\d{6}T\d{6}Z\/(\d+)\/(\d+)\/(\d+)\.png$/;

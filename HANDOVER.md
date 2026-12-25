@@ -2,6 +2,16 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
+25.12.2026 · **V3.8.62 DEV-Kandidat – kompakter saisonaler Header**.
+[Layoutänderung, Prüfnachweis und Abnahme](docs/dwd/WSP-V3.8.62-HEADER.md). Rückfall 3.8.61: bb6b4c089c45e442c050118bc91225b576f4c00f. Warnungsdropdown und WR unverändert. Keine FINAL-/PROD-Freigabe.
+
+---
+
+## Vorheriger Stand
+
+
+Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
+
 25.12.2026 · **V3.8.61 DEV-Kandidat: Wetter-Meldungen als zentraler Warnungsbereich**.
 [Befund, Umsetzung, 74 gezielte JS-Tests und offene Browser-/Paket-/VM109-Abnahme](docs/dwd/WARNCENTER-V3.8.61.md). Basis/Rückfall c3acc7ac381d48b7608dac489828422367e3ac74. WR 1.0.7.3 bleibt unverändert. Keine FINAL-/PROD-Freigabe.
 

@@ -1,5 +1,5 @@
-import {warningPeriod} from './warning-assessment.js?v=3.8.61';
-import {hazardArtwork} from './warning-artwork.js?v=3.8.61';
+import {warningPeriod} from './warning-assessment.js?v=3.8.62';
+import {hazardArtwork} from './warning-artwork.js?v=3.8.62';
 /* Priorisierte Gefahren · Weather Station Premium by Christian Köhler.
    Bündelt amtliche DWD-Warnungen, DWD-Straßenmessung/-prognose und die eigene Station (AIE)
    zu einer nach Gefährlichkeit sortierten Liste. Reine Logik, keine Abrufe.

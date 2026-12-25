@@ -1,15 +1,15 @@
-import {graphicQualityMarkup,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.61';
-import {routerSensorPreferenceMarkup,paintRouterSensorPreference,locationContext} from './pro-diagnostics.js?v=3.8.61';
-import {mapStyleSetting,mapStyleClick,renderMapStyleThumbs} from './dwd-map.js?v=3.8.61';
+import {graphicQualityMarkup,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.62';
+import {routerSensorPreferenceMarkup,paintRouterSensorPreference,locationContext} from './pro-diagnostics.js?v=3.8.62';
+import {mapStyleSetting,mapStyleClick,renderMapStyleThumbs} from './dwd-map.js?v=3.8.62';
 import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.13';
-import {solarContext,solarContextText} from './astronomy.js?v=3.8.61';
+import {solarContext,solarContextText} from './astronomy.js?v=3.8.62';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
-import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.8.61';
+import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.8.62';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.8.61';
-import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.8.61';
+import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.8.62';
+import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.8.62';
 import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
 const LABELS={...WEATHER_LABELS,...EXTRA_STATES.labels},DETAILS={...WEATHER_DETAILS,...EXTRA_STATES.details};
@@ -281,7 +281,7 @@ function rotateWeather(c,el,step){
 // V3.7.2: one motto line above the carousel (platinum; amber for warnings). The row is always reserved, so the title bar
 // keeps its height whether a motto shows or not.
 function syncMotto(c,el,keys){let m=el.querySelector(':scope>.wsp-motto');if(!m){m=document.createElement('div');m.className='wsp-motto';m.setAttribute('aria-live','polite');m.innerHTML='<span></span>';el.append(m);}
- const w=mottoWord(c,keys),t=w?.text||'',sp=m.firstElementChild;if(sp.textContent!==t)sp.textContent=t;if(w?.warn)m.setAttribute('data-warn','');else m.removeAttribute('data-warn');m.dataset.key=w?.key||'';}
+ const w=mottoWord(c,keys),t=w?.text||'',sp=m.firstElementChild;if(sp.textContent!==t)sp.textContent=t;if(w?.warn)m.setAttribute('data-warn','');else m.removeAttribute('data-warn');m.dataset.key=w?.key||'';m.toggleAttribute('data-compact-motto',!w?.warn&&t.length<=16);}
 export function aieUpdate(c,asset){bindIconFallback(c,c.shadowRoot,asset);syncMenu(c);const el=c.shadowRoot.querySelector('[data-aie-center]');if(!el)return;el.hidden=c._config.aie?.enabled===false;if(el.hidden)return;let list=ranked(c);if(c._preset==='one_pager'&&c._id('wind_speed'))list=list.filter(v=>v.k!=='calm');if(!list.length){el.hidden=true;return;}const k=list[0].k,quality=state(c)?.attributes?.datenqualitaet,size=weatherIconSize(c);el.dataset.weatherSize=size;let button=(v,i)=>{const main=i===0,offset=main?0:(i%2?-(i+1)/2:i/2),scale=main?1:Math.min(.88,Math.max(.49,(.58+.30*v.weight/100)-.09*(Math.ceil(i/2)-1)));return `<button data-aie-open="${ESC(v.k)}" data-aie-rank="${i}" class="${main?'aie-primary':'aie-secondary'}" style="--slot:${offset};--weight:${scale.toFixed(3)}" title="${ESC(liveLabel(c,v.k)+' · '+type(v.k)+' · Langdruck: Icon-Größe')}" aria-label="${ESC(liveLabel(c,v.k)+' · Wetteranalyse öffnen')}">${(()=>{let ww=null;try{ww=stateWord(c,v.k)}catch{}const lo=ww?.text||liveLabel(c,v.k),sh=ww?.short||liveLabel(c,v.k,true);return `<span class="name" data-wsp-long="${ESC(lo)}" data-wsp-short="${ESC(sh)}"${ww?.warn?' data-wsp-warn=""':''}${ww?.occasion?` data-wsp-occasion="${ESC(ww.occasion)}"`:''}>${ESC(sh)}</span>`;})()}<img src="${src(c,asset,v.k)}" alt="">${main?`<small>${quality==='eingeschraenkt'?'Daten eingeschränkt':quality==='unzureichend'?'Daten unzureichend':type(v.k)}</small>`:''}</button>`;};const html=list.slice(0,12).map(button).join('');if(el._aieHTML!==html){carouselSettle(c,el);reconcileWeatherIcons(el,html);el._aieHTML=html;}weatherCarousel(c,el);try{syncMotto(c,el,list.map(v=>v.k))}catch{}try{fitNames(c.shadowRoot)}catch{}if(!el._wspFitRO&&typeof ResizeObserver==='function'){let q=0;el._wspFitRO=new ResizeObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{fitNames(c.shadowRoot)}catch{}});});el._wspFitRO.observe(el);}}
 function syncMenu(c){ const m=c.shadowRoot.querySelector('.menu[data-aie-dialog]');if(m?.open){for(const b of m.querySelectorAll('[data-aie-toggle]')){const v=st(c,b.dataset.aieToggle);b.textContent=v===undefined?'—':v==='on'?'AUS':'AN';b.disabled=v===undefined||!!c._aiePending?.has(b.dataset.aieToggle);b.setAttribute('aria-pressed',String(v==='off'));}for(const n of m.querySelectorAll('[data-aie-weather-size]'))n.setAttribute('aria-pressed',String(n.dataset.aieWeatherSize===weatherIconSize(c)));const tech=m.querySelector('[data-aie-technical-values]');if(tech){const html=technicalValues(c);if(tech.innerHTML!==html)tech.innerHTML=html;}const cur=m.querySelector('[data-aie-current-label]');if(cur)cur.textContent=liveLabel(c,aieState(c));for(const n of m.querySelectorAll('[data-live-weather-label]'))n.textContent=liveLabel(c,n.dataset.liveWeatherLabel);for(const n of m.querySelectorAll('[data-solar-context]'))n.textContent=solarContextText(c);}}
 // Thunderstorm is independent of the selected glass mode (never invent local rain).

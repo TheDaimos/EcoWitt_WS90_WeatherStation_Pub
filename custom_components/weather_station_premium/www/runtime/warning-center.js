@@ -1,18 +1,18 @@
-import {cachedFloodResponse} from './fachkarten.js?v=3.8.61';
+import {cachedFloodResponse} from './fachkarten.js?v=3.8.62';
 /* Weather Station Premium · Christian Köhler. Read-only WR warning center.
    Same warning session as instruments/diagnostics; originals/history live in WR. */
-import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.8.61';
-import {warningPeriod,officialLevel,levelLabel} from './warning-assessment.js?v=3.8.61';
+import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.8.62';
+import {warningPeriod,officialLevel,levelLabel} from './warning-assessment.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {mountDwdMap,updateDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.61';
-import {warningHazard,floodWarnings} from './hazards.js?v=3.8.61';
+import {mountDwdMap,updateDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.62';
+import {warningHazard,floodWarnings} from './hazards.js?v=3.8.62';
 
 const sessions=new WeakMap(),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=x=>x?new Date(x).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'Nicht angegeben';
 const periods={active:'Aktiv',upcoming:'Angekündigt',expired:'Abgelaufen',cancelled:'Aufgehoben',historical:'Früherer Bestand',superseded:'Ersetzt',unknown:'Gültigkeit offen'};
 const relevance={local:'Eigener Bezugsstandort',regional:'Umgebung',outside:'Außerhalb des Beobachtungsraums',unresolved:'Zuordnung offen'};
-export {HAZARD_ART as WARNING_ART} from './warning-artwork.js?v=3.8.61';
-import {hazardArtwork} from './warning-artwork.js?v=3.8.61';
+export {HAZARD_ART as WARNING_ART} from './warning-artwork.js?v=3.8.62';
+import {hazardArtwork} from './warning-artwork.js?v=3.8.62';
 export const warningArtwork=w=>hazardArtwork(warningHazard(w));
 export function normalizeCenter(raw,now=Date.now()){
  if(raw?.schema!=='weather_router.consumer.warning_center.v1'||raw.contract_version!==1||raw.provider_id!=='dwd'||raw.status!=='available'||!Array.isArray(raw.events)||!Array.isArray(raw.history))throw new Error('contract_mismatch');

@@ -1,8 +1,8 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.61';
-import {assessSpatial,warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.61';
-import {hazardArtwork} from './warning-artwork.js?v=3.8.61';
-import {warningHazard} from './hazards.js?v=3.8.61';
+import {celestial} from './astronomy.js?v=3.8.62';
+import {assessSpatial,warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.62';
+import {hazardArtwork} from './warning-artwork.js?v=3.8.62';
+import {warningHazard} from './hazards.js?v=3.8.62';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -1195,7 +1195,7 @@ function warningViewUpdate(c,m){
  button.textContent=w.running?'Warnungen werden abgerufen …':w.retry_after_seconds>0?'Erneut in '+w.retry_after_seconds+' s':'Warnungen aktualisieren';
 }
 export function openDwdWarnings(c,asset,options={}){
- return import('./warning-center.js?v=3.8.61').then(m=>m.openWarningCenter(c,asset,options));
+ return import('./warning-center.js?v=3.8.62').then(m=>m.openWarningCenter(c,asset,options));
 }
 function legacyOpenDwdWarnings(c,asset,{fromOverview=false}={}){
  forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;

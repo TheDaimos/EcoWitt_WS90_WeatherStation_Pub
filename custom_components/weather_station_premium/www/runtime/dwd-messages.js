@@ -4,9 +4,9 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
-import {localEvidence} from './dwd-road.js?v=3.8.61';
-import {warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.61';
-import {warningHazard} from './hazards.js?v=3.8.61';
+import {localEvidence} from './dwd-road.js?v=3.8.62';
+import {warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.62';
+import {warningHazard} from './hazards.js?v=3.8.62';
 
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';

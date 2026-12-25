@@ -1,3 +1,7 @@
+## 3.8.62 – 2026-12-25 · DEV-Kandidat
+- Kompakter saisonaler Smartphone-/Tablet-Kopfbereich: kurzer, nicht warnender Spruch und Wetter-Carousel rücken bei sichtbarer Silvester-Taschenuhr 18 CSS-Pixel nach oben. Originaluhr, Animation und Touchfläche bleiben unverändert. Lange Sprüche, Warntexte und Einzeilen-Desktop-Header bleiben unbeeinflusst.
+- 74 gezielte JS-Tests bestanden; echte Browser-/VM109-Abnahme offen. [Übergabe](docs/dwd/WSP-V3.8.62-HEADER.md).
+
 ## 3.8.61 – 2026-12-25 · DEV-Kandidat
 - Amtliche Warnungen und bestätigte Messhinweise im vorhandenen Wetter-Meldungen-Dropdown; keine zusätzliche Kopfzeile oder Möglichkeit-Plakette. Farbiger Status, persistente aktive Anzahl, einzelne Warnungs-ID im Detailcenter.
 - AIE, DWD-Zuordnung, WeatherRouter und Originalgrafiken unverändert. 74 gezielte JS-Tests bestanden; echte Browser-/ZIP-/Geräteabnahme offen (Umgebungsbeschränkung). [Übergabe](docs/dwd/WARNCENTER-V3.8.61.md).
