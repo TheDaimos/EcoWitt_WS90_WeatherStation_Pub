@@ -2,7 +2,7 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
-**Aktueller Checkpoint: V3.8.63 DEV · WSP-WELCOME-001.** Eigenständige Begrüßung, optionale PRO-Statusanzeige, familienweiter Browser-Schlüssel und zusätzlicher Einstellungsmenüpunkt implementiert. [Technische Übergabe und ausgeführte QA](docs/WSP-WELCOME-001-V3.8.63.md). 29 gezielte JS-Tests und erster nativer Browser-Smoke bestanden; abschließende isolierte Browservergleiche, Portable-Demo, ZIP und Synchronisierung folgen. Rückfall `f8271ed28a8270b8ee8e4294f92867a4f7d7dbee`. WeatherRouter unverändert; keine VM-/FINAL-Freigabe.
+**V3.8.63 DEV · WSP-WELCOME-001: Umsetzung und gezielte QA abgeschlossen.** Eigenständige Begrüßung, optionale PRO-Statusanzeige, familienweiter Browser-Schlüssel und zusätzlicher Einstellungsmenüpunkt implementiert. [Technische Übergabe und ausgeführte QA](docs/WSP-WELCOME-001-V3.8.63.md). 29 gezielte JS-Tests, sieben Browserbreiten, vier Vorher-Nachher-Paare, native Interaktionen und separat geprüfte Portable-Demo bestanden. [QA-Nachweis](docs/WSP-WELCOME-001-QA.json), [Grafikinventar](docs/WSP-WELCOME-001-GRAFIKINVENTAR.json). Paketierung/abschließender Remote-Abgleich werden im [Liefernachweis](docs/WSP-WELCOME-001-DELIVERY.json) dokumentiert. Rückfall `f8271ed28a8270b8ee8e4294f92867a4f7d7dbee`. WeatherRouter unverändert; keine VM-/FINAL-Freigabe.
 
 ---
 

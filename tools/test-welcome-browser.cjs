@@ -61,13 +61,19 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
   const picture=async name=>{const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,(portable?'standalone-':'native-')+name+'.png'),Buffer.from(r.data,'base64'));};
   const address=mode=>portable?'file:///'+portable.replaceAll('\\','/'): 'http://127.0.0.1:'+site.address().port+'/frontend/preview-welcome.html?welcome='+mode;
   await send('Page.navigate',{url:address('absent')});await retry(()=>js('!!window.welcomeDemo'));
+  if(process.argv.includes('--status-previews')){
+   await send('Emulation.setDeviceMetricsOverride',{width:1024,height:900,deviceScaleFactor:1,mobile:false});
+   await js("localStorage.removeItem('wsp.welcome.v3.8.seen')");await send('Page.navigate',{url:address('checking')});await retry(()=>js(`${dlg}?.open`));await picture('desktop-checking');
+   for(const state of ['active','unavailable']){await js(`window.welcomeDemo.select('${state}')`);await retry(()=>js(`${dlg}.querySelector('[data-welcome-status]').dataset.status==='${state}'`));await picture('desktop-'+state);}
+   assert.deepEqual(errors,[]);return;
+  }
   for(const width of onlyWidth?[onlyWidth]:single||portable?[390]:[320,360,390,480,768,1024,1280]){
    await js("localStorage.removeItem('wsp.welcome.v3.8.seen')");
    await send('Emulation.setDeviceMetricsOverride',{width,height:width>=768?900:740,deviceScaleFactor:1,mobile:false});
    await send('Page.navigate',{url:address('absent')});await retry(()=>js(`${dlg}?.open`));
    await retry(()=>js(`[...${dlg}.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)`));
    const state=await js(`(()=>{const d=${dlg},f=d.querySelector('footer').getBoundingClientRect(),c=d.querySelector('.welcome-close').getBoundingClientRect(),l=d.querySelector('.welcome-logo').getBoundingClientRect(),p=d.querySelector('.welcome-pro').getBoundingClientRect();return {width,dialog:d.getBoundingClientRect().width,overflow:d.scrollWidth-d.clientWidth,status:d.querySelector('[data-welcome-status]').dataset.status,footerBottom:f.bottom,closeTop:c.top,overlap:l.right-p.left,images:[...d.querySelectorAll('img')].map(i=>({src:i.getAttribute('src').slice(0,130),width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,native:[i.naturalWidth,i.naturalHeight]}))}})()`.replace('return {width,','return {width:'+width+','));
-   assert.ok(state.overflow<=1&&state.dialog<=width,JSON.stringify(state));assert.ok(state.footerBottom<= (width>=768?900:740));assert.ok(state.closeTop>=0&&state.overlap>0);assert.equal(state.status,'absent');
+   assert.ok(state.overflow<=1&&state.dialog<=width,JSON.stringify(state));assert.ok(state.footerBottom<= (width>=768?900:740));assert.ok(state.closeTop>=0&&state.overlap>0);assert.equal(state.status,'absent');assert.equal(await js('window.welcomeDemo.calls()'),0);
    await picture(width+'-absent');checks.push(state);console.log('width '+width+' passed');
    const view=await js(`${card}._viewChoice`);await js(`${dlg}.querySelector('[data-welcome-action=start]').click()`);assert.equal(await js(`${card}._viewChoice`),view);
    assert.equal(await js("localStorage.getItem('wsp.welcome.v3.8.seen')"),'1');
@@ -79,6 +85,10 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
   assert.equal(await js(`[...document.querySelectorAll('weather-station-premium')].filter(c=>c.shadowRoot.querySelector('.wsp-welcome[open]')).length`),0);
   await js('window.welcomeDemo.settings()');await retry(()=>js(`!!${root}.querySelector('[data-wsp-welcome]')`));await js(`${root}.querySelector('[data-wsp-welcome]').click()`);await retry(()=>js(`${dlg}?.open`));
   await js(`${dlg}.querySelector('[data-welcome-action=back]').click()`);assert.equal(await js(`${root}.querySelector('.menu').dataset.aieDialog`),'settings');assert.ok(await js(`${root}.querySelector('.menu').open`));
+  await js(`${root}.querySelector('[data-wsp-welcome]').click()`);await js(`${dlg}.querySelector('.welcome-close').click()`);
+  assert.equal(await js(`${root}.querySelector('.menu').open&&${root}.querySelector('.menu').dataset.aieDialog==='settings'`),true);
+  await js(`${root}.querySelector('[data-wsp-welcome]').click()`);await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await retry(()=>js(`${root}.querySelector('.menu').open&&${root}.querySelector('.menu').dataset.aieDialog==='settings'`));
   await js(`${card}._closeMenu()`);
   if(!portable){
    await js("localStorage.removeItem('wsp.welcome.v3.8.seen')");await send('Page.navigate',{url:address('checking')});await retry(()=>js(`${dlg}?.open`));await retry(()=>js(`${dlg}.querySelector('[data-welcome-status]').dataset.status==='checking'`));
@@ -104,7 +114,7 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
    await js('window.welcomeDemo.open()');await js("window.welcomeDemo.select('active')");await retry(()=>js(`${dlg}.querySelector('[data-welcome-status]').dataset.status==='active'`));await picture('active');await js(`${dlg}.querySelector('.welcome-close').click()`);
   }
   assert.deepEqual(errors,[]);assert.equal(manifestSHA(),testedManifest);
-  const result={version:fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim(),runtime_manifest_sha256:testedManifest,portable:!!portable,checks,interactions:{reload:true,multiple_cards:true,manual_settings:true,back:true,status_focus:!portable,setup_priority:!portable},errors};
+  const result={version:fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim(),runtime_manifest_sha256:testedManifest,portable:!!portable,checks,interactions:{reload:true,multiple_cards:true,manual_settings:true,back:true,status_focus:!portable,setup_priority:!portable,manual_close:true,manual_escape:true,storage_denied:!portable,short_height:!portable,absent_discovery_calls:0},errors};
   fs.writeFileSync(path.join(out,portable?'welcome-standalone.json':'welcome-browser.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({widths:checks.length,portable:!!portable,errors}));
  }finally{socket?.close();edge.kill();site.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

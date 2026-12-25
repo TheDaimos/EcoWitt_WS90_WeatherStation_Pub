@@ -21,7 +21,7 @@ export async function installWelcomeDemo(card,hass,states){
  };
  function input(){hass.config={...hass.config,components:['weather_station_premium',...(mode==='absent'?[]:['weather_router'])]};hass.states=states;card._proWas=mode==='active';card.hass={...hass};}
  const select=async next=>{
-  const previous=mode;mode=next;for(const resolve of pending.splice(0))resolve({schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:mode==='active',enabled:true}});
+  const previous=mode;mode=next;bar.querySelector('select').value=mode;for(const resolve of pending.splice(0))resolve({schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:mode==='active',enabled:true}});
   if(previous!=='checking'||mode!=='active')stopOptionalRouter(card);input();const task=updateOptionalRouter(card);if(mode!=='checking'){await task;await updateOptionalRouter(card);}welcomePaint(card);
  };
  const bar=document.createElement('section');bar.id='welcome-demo-controls';bar.style.cssText='max-width:1000px;margin:12px auto;padding:12px;box-sizing:border-box;background:#172b3b;color:#edce8f;border:1px solid #bca16c;font:14px system-ui';

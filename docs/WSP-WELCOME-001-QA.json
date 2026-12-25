@@ -1,0 +1,200 @@
+{
+  "version": "3.8.63 DEV",
+  "baseline": "f8271ed28a8270b8ee8e4294f92867a4f7d7dbee",
+  "runtime_manifest_sha256": "68dd7a9bf72f869e77d747f72ed7e24285344f18787993c785f321ce5a7b00e7",
+  "environment": "Headless Microsoft Edge / actual installed ESM and actual portable file / simulated HA, no real device acceptance",
+  "unit_tests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "layouts": [
+    {
+      "width": 320,
+      "dialog": 300,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 727,
+      "closeTop": 27,
+      "overlap": 21.984375
+    },
+    {
+      "width": 360,
+      "dialog": 340,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 727,
+      "closeTop": 27,
+      "overlap": 21.984375
+    },
+    {
+      "width": 390,
+      "dialog": 370,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 727,
+      "closeTop": 27,
+      "overlap": 21.984375
+    },
+    {
+      "width": 480,
+      "dialog": 460,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 723.90625,
+      "closeTop": 28.09375,
+      "overlap": 21.984375
+    },
+    {
+      "width": 768,
+      "dialog": 748,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 765.96875,
+      "closeTop": 146.03125,
+      "overlap": 24.796875
+    },
+    {
+      "width": 1024,
+      "dialog": 760,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 765.96875,
+      "closeTop": 146.03125,
+      "overlap": 24.796875
+    },
+    {
+      "width": 1280,
+      "dialog": 760,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 765.96875,
+      "closeTop": 146.03125,
+      "overlap": 24.796875
+    }
+  ],
+  "interactions": {
+    "native": {
+      "reload": true,
+      "multiple_cards": true,
+      "manual_settings": true,
+      "back": true,
+      "status_focus": true,
+      "setup_priority": true,
+      "manual_close": true,
+      "manual_escape": true,
+      "storage_denied": true,
+      "short_height": true,
+      "absent_discovery_calls": 0
+    },
+    "portable": {
+      "reload": true,
+      "multiple_cards": true,
+      "manual_settings": true,
+      "back": true,
+      "status_focus": false,
+      "setup_priority": false,
+      "manual_close": true,
+      "manual_escape": true,
+      "storage_denied": false,
+      "short_height": false,
+      "absent_discovery_calls": 0
+    }
+  },
+  "protected_comparisons": [
+    {
+      "width": 390,
+      "kind": "about",
+      "normalized_dom_identical": true
+    },
+    {
+      "width": 390,
+      "kind": "setup",
+      "normalized_dom_identical": true
+    },
+    {
+      "width": 1024,
+      "kind": "about",
+      "normalized_dom_identical": true
+    },
+    {
+      "width": 1024,
+      "kind": "setup",
+      "normalized_dom_identical": true
+    }
+  ],
+  "protected_source": {
+    "baseline": "f8271ed28a8270b8ee8e4294f92867a4f7d7dbee",
+    "files": [
+      {
+        "path": "frontend/about.js",
+        "sha256": "165e6c2666f0c3f068fe4b67989bb5daab0830816d6dd891270da41451439a85",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/configuration-center.js",
+        "sha256": "a81825192b4a4c043d88fd15f8bc6971ee1e84be3fded1031449bd988e001588",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/pro-mode.js",
+        "sha256": "63924b8d3240f41d2d6bb94161de73e3015bd46ae27adbba9b83eb5d16472e70",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/warning-center.js",
+        "sha256": "a84de85b558949cc7f228c43f8fb9829520757d5706d00c947cf1f3a883df95c",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/warning-assessment.js",
+        "sha256": "9b4fa9a6790bcc953f2e95d49216315d2c6d93d2bbb3d110b2c0d83c246df3fa",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/dwd-messages.js",
+        "sha256": "af80b3d7fc97752a8b389761a9fb2cb7bacb7943cb8599166625c5684ed553e5",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/hazards.js",
+        "sha256": "9a39252ff02385419af305a5eef86fbe06150babf7fe4760b9c6275cb1a15eaf",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/weather-effects.js",
+        "sha256": "761507403d605f8f972f40628a6ab5e12b8feaa03bcadb38a8beed591dc95e65",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/weather-effects-plus.js",
+        "sha256": "596c5d782ef74544dd7dbb73322cc342ce7d32d22262c6c89a4c7d75b15e1970",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/silvester-watch.js",
+        "sha256": "8d778c4518ecac1caab32e5321238cf1178c6deda47c2308244b182ee3c4da37",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/silvester-watch-season.js",
+        "sha256": "e4a4a6fc8703ba7c1a49a24615913c785e65f93b3dbb658f346581459278aa9e",
+        "unchanged": true
+      },
+      {
+        "path": "frontend/moon-material.js",
+        "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8",
+        "unchanged": true
+      }
+    ],
+    "assets_and_licenses_unchanged": true
+  },
+  "earlier_failed_attempts": [
+    "Stale .59 PRO test import: four failures before fixture identity correction; no weakened assertions",
+    "Combined multi-navigation runs: CDP Page.captureScreenshot timeout; replaced by isolated successful browser runs"
+  ],
+  "limitations": [
+    "No Safari/iPad or real Companion/HA/VM109 acceptance",
+    "No real WeatherRouter/DWD availability test; no provider changes"
+  ],
+  "installation_performed": false
+}

@@ -8,12 +8,12 @@ import zipfile
 
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
-def package(repo,domain,version,output):
+def package(repo,domain,version,output,reports=None,demo=None):
     repo=repo.resolve();output.mkdir(parents=True,exist_ok=True)
     component=f'custom_components/{domain}/'
     inputs=[component.rstrip('/'),'deploy-relay.json','deploy-relay-channel.json','CHANGELOG.md','README.md','LICENSE','LICENSE.md','THIRD_PARTY_NOTICES.md']
     if domain=='weather_station_premium':
-        inputs+=['frontend/beispiel.yaml','frontend/ecowitt_ws90_pkg.yaml','docs/dwd/WARNCENTER-V3.8.60.md','docs/dwd/WARNCENTER-GRAFIKINVENTAR.json']
+        inputs+=['HANDOVER.md','frontend/beispiel.yaml','frontend/ecowitt_ws90_pkg.yaml']+(reports or ['docs/dwd/WARNCENTER-V3.8.60.md','docs/dwd/WARNCENTER-GRAFIKINVENTAR.json'])
     else:inputs+=['docs/WARNING_CENTER_2026-12-24.md','docs/WARNING_AREA_LIVE_2026-12-24.json','docs/INTEGRATION_CONTRACT.md']
     git=lambda *args:subprocess.check_output(['git',*args],cwd=repo)
     assert not git('status','--porcelain','--untracked-files=no','--',*inputs),'Commit delivery inputs before packaging'
@@ -42,6 +42,9 @@ def package(repo,domain,version,output):
             raw=files[component+'www/runtime/'+name];assert sha(raw)==record['sha256'] and len(raw)==record['bytes']
         files['ecowitt_ws90_card.yaml']=files['frontend/beispiel.yaml']
         files['ecowitt_ws90_pkg.yaml']=files['frontend/ecowitt_ws90_pkg.yaml']
+    if demo:
+        assert demo.is_file() and ('V'+version) in demo.name
+        files['demo/'+demo.name]=demo.read_bytes()
     evidence=dict(project=domain,version=version,channel='DEV',branch=expected,source_commit=commit,
         managed_files=len(managed),managed_bytes=sum(map(len,managed.values())),installed=False,
         sha256={name:sha(raw) for name,raw in sorted(files.items())})
@@ -61,5 +64,5 @@ def package(repo,domain,version,output):
     print(json.dumps(result))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--domain',required=True);p.add_argument('--version',required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    package(a.repo,a.domain,a.version,a.output)
+    p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--domain',required=True);p.add_argument('--version',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--report',action='append');p.add_argument('--demo',type=Path);a=p.parse_args()
+    package(a.repo,a.domain,a.version,a.output,a.report,a.demo)
