@@ -1,0 +1,3 @@
+/* Existing native premium masters, shared by warning banner, center and hazards. */
+export const HAZARD_ART={black_ice:'aie-02-glatteis',ice:'aie-02-glatteis',freezing_wet:'aie-02-glatteis',snow:'aie-02-schneefall-intensitaet',frost:'aie-02-kaelte',thunder:'aie-v308-polierter-silberrahmen-mit-gewitterwolken-3',heavy_rain:'aie-04-wolke-tropfen',flood:'weather',storm_surge:'weather',heat:'aie-01-waerme',uv:'aie-02-sonnenstrahlen-durch-wolken',fog:'aie-01-tropfen-nebel',orkan:'wind',orkanartig:'wind',schwere_sturmboeen:'wind',sturmboeen:'wind',windboeen:'wind'};
+export const hazardArtwork=id=>HAZARD_ART[id]||'weather';

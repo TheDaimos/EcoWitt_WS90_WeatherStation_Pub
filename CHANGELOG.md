@@ -1,3 +1,13 @@
+## 3.8.60 – 2026-12-24 · DEV
+Christian Köhler · Weather Station Premium. DWD-Warngebietsreparatur auf Claudes V3.8.59-Grundlage.
+- Keine Warnungsleiste und kein Leerplatz bei vollständig belegter warnungsfreier Lage; kompakte amtliche/regionale Warnungen, Quellenfehler getrennt und dezentes Statussymbol.
+- Neues PRO-Warnungscenter mit unveränderten Originaltexten, belegter offizieller Stufe, Standort/Umgebung, Ankündigungen, Filtern, Einzelwarnung und begrenzter Pool-Historie. Bestehende MapLibre-Karte mit scharfen amtlichen Warngebieten, Auswahl/Überlappung und Hervorhebung; keine Radarabrufe im Center.
+- Gemeinsame JS-/Python-Evidenz, angekündigt/historisch nicht als aktive örtliche Gefahr; LHP/NINA und WSV-Messung getrennt. Bestehende Gefahrenleiste mit Original-Premium-Grafiken statt Emoji.
+- WR 1.0.7.3 / Loader 360 / Bridge 7 ergänzt amtliche Gebietstypen, Pool-Recovery und read-only Warnungskatalog; fünf echte polygonlose Küsten-/Seenmeldungen live aufgelöst. Konservative Unterstützung älterer WR.
+- Versionsgleiche interaktive Szenariendemo; bestehender MapLibre-Worker lokal für file:// gebündelt, keine neue Engine/Abhängigkeit. 39 Grafikvarianten mindestens 4× nutzbare native Pixel. Keine Änderung der Original-/Mondgrafiken.
+- Gezielte QA: 76 JS-, 44 reine Python- und 17 WR-Tests; tatsächliche simulierte Browserprüfungen und Live-DWD-Probe getrennt dokumentiert. [Bericht](docs/dwd/WARNCENTER-V3.8.60.md). Rückfall 3.8.59 `361601b`, Partner WR 1.0.7.2 `c421d7c5`.
+- STOPP zur manuellen DEV-Abnahme; keine DRA-Installation oder VM109-/VM101-Änderung durchgeführt.
+
 ## 3.8.59 – 2026-12-24 · DEV
 - **Amtliche Warnungen über den Zustandssymbolen.** Kasten „Amtliche Wetterwarnungen“ und die Gefahren-Plaketten stehen jetzt im Kopf direkt über „Hohe Luftfeuchte · Etwas diesig · Nacht“ (Handy: unter Logo und Kondensator/Batterie/Empfang; breite Karte: als erste Zeile). Die Zeile erscheint nur, wenn es etwas anzuzeigen gibt.
 - Plaketten aus amtlichen Warnungen tragen keinen Zusatz „Amtliche Warnung“ mehr; „Gemessen“, „Vorhergesagt“ und „Möglich“ bleiben, weil sie die Herkunft unterscheiden.

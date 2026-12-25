@@ -29,3 +29,14 @@ def warning_period(x,now_ms):
     if start is not None and start > now_ms:
         return 'upcoming'
     return 'active' if start is not None else 'unknown'
+
+
+def catalogue_resolution(raw):
+    """Normalize actual WR pool catalogue into the existing local warning seam."""
+    if (raw.get('schema')!='weather_router.consumer.warning_center.v1' or raw.get('contract_version')!=1
+            or raw.get('provider_id')!='dwd' or raw.get('status')!='available' or not isinstance(raw.get('events'),list)):
+        raise ValueError('warning_catalogue_invalid')
+    return dict(schema='weather_router.consumer.resolution.v1',contract_version=1,capability='weather.warning.official',status='ready',
+        provenance={'provider_id':'dwd','source_class':'warning'},resource={'type':'hazard_feed','payload':{
+            'events':[e for e in raw['events'] if e.get('relevance')=='local'],'spatial_filter':raw.get('spatial_filter',{})}},
+        freshness={'stale':raw.get('source_stale') is True,'fetched_at':raw.get('last_success_at')})

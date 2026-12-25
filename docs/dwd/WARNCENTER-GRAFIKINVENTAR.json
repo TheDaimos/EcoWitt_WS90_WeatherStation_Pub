@@ -1,0 +1,556 @@
+{
+  "new_artwork": false,
+  "upscaled": false,
+  "method": "actual graphicAsset paths; native pixels and nontransparent alpha bounds",
+  "limitations": [
+    "Generic premium weather emblem for flood/storm surge; no dedicated new flood artwork created."
+  ],
+  "images": [
+    {
+      "name": "aie-02-glatteis",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        480
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.5
+    },
+    {
+      "name": "aie-02-glatteis",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        480
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.5
+    },
+    {
+      "name": "aie-02-glatteis",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        480
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.5
+    },
+    {
+      "name": "aie-02-schneefall-intensitaet",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        484,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.55
+    },
+    {
+      "name": "aie-02-schneefall-intensitaet",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        484,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.55
+    },
+    {
+      "name": "aie-02-schneefall-intensitaet",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        484,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.55
+    },
+    {
+      "name": "aie-02-kaelte",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        479
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-02-kaelte",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        479
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-02-kaelte",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        479
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-v308-polierter-silberrahmen-mit-gewitterwolken-3",
+      "quality": "normal",
+      "native": [
+        1024,
+        1024
+      ],
+      "usable": [
+        965,
+        960
+      ],
+      "max_css_px": 64,
+      "usable_factor": 15.0
+    },
+    {
+      "name": "aie-v308-polierter-silberrahmen-mit-gewitterwolken-3",
+      "quality": "high",
+      "native": [
+        1024,
+        1024
+      ],
+      "usable": [
+        965,
+        960
+      ],
+      "max_css_px": 64,
+      "usable_factor": 15.0
+    },
+    {
+      "name": "aie-v308-polierter-silberrahmen-mit-gewitterwolken-3",
+      "quality": "extra",
+      "native": [
+        1024,
+        1024
+      ],
+      "usable": [
+        965,
+        960
+      ],
+      "max_css_px": 64,
+      "usable_factor": 15.0
+    },
+    {
+      "name": "aie-04-wolke-tropfen",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-04-wolke-tropfen",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-04-wolke-tropfen",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "weather",
+      "quality": "normal",
+      "native": [
+        1536,
+        1024
+      ],
+      "usable": [
+        1508,
+        965
+      ],
+      "max_css_px": 64,
+      "usable_factor": 15.08
+    },
+    {
+      "name": "weather",
+      "quality": "high",
+      "native": [
+        1536,
+        1024
+      ],
+      "usable": [
+        1508,
+        965
+      ],
+      "max_css_px": 64,
+      "usable_factor": 15.08
+    },
+    {
+      "name": "weather",
+      "quality": "extra",
+      "native": [
+        1536,
+        1024
+      ],
+      "usable": [
+        1508,
+        965
+      ],
+      "max_css_px": 64,
+      "usable_factor": 15.08
+    },
+    {
+      "name": "aie-01-waerme",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        480,
+        479
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-01-waerme",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        480,
+        479
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-01-waerme",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        480,
+        479
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-02-sonnenstrahlen-durch-wolken",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        483,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.55
+    },
+    {
+      "name": "aie-02-sonnenstrahlen-durch-wolken",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        483,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.55
+    },
+    {
+      "name": "aie-02-sonnenstrahlen-durch-wolken",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        483,
+        483
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.55
+    },
+    {
+      "name": "aie-01-tropfen-nebel",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        481
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-01-tropfen-nebel",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        481
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "aie-01-tropfen-nebel",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        481
+      ],
+      "max_css_px": 64,
+      "usable_factor": 7.48
+    },
+    {
+      "name": "wind",
+      "quality": "normal",
+      "native": [
+        1302,
+        1208
+      ],
+      "usable": [
+        1286,
+        1208
+      ],
+      "max_css_px": 64,
+      "usable_factor": 18.88
+    },
+    {
+      "name": "wind",
+      "quality": "high",
+      "native": [
+        1302,
+        1208
+      ],
+      "usable": [
+        1286,
+        1208
+      ],
+      "max_css_px": 64,
+      "usable_factor": 18.88
+    },
+    {
+      "name": "wind",
+      "quality": "extra",
+      "native": [
+        1302,
+        1208
+      ],
+      "usable": [
+        1286,
+        1208
+      ],
+      "max_css_px": 64,
+      "usable_factor": 18.88
+    },
+    {
+      "name": "info",
+      "quality": "normal",
+      "native": [
+        520,
+        520
+      ],
+      "usable": [
+        485,
+        505
+      ],
+      "max_css_px": 24,
+      "usable_factor": 20.21
+    },
+    {
+      "name": "info",
+      "quality": "high",
+      "native": [
+        520,
+        520
+      ],
+      "usable": [
+        485,
+        505
+      ],
+      "max_css_px": 24,
+      "usable_factor": 20.21
+    },
+    {
+      "name": "info",
+      "quality": "extra",
+      "native": [
+        520,
+        520
+      ],
+      "usable": [
+        485,
+        505
+      ],
+      "max_css_px": 24,
+      "usable_factor": 20.21
+    },
+    {
+      "name": "close-premium",
+      "quality": "normal",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        481,
+        485
+      ],
+      "max_css_px": 44,
+      "usable_factor": 10.93
+    },
+    {
+      "name": "close-premium",
+      "quality": "high",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        481,
+        485
+      ],
+      "max_css_px": 44,
+      "usable_factor": 10.93
+    },
+    {
+      "name": "close-premium",
+      "quality": "extra",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        481,
+        485
+      ],
+      "max_css_px": 44,
+      "usable_factor": 10.93
+    },
+    {
+      "name": "system-chevron-silver",
+      "quality": "normal",
+      "native": [
+        128,
+        128
+      ],
+      "usable": [
+        94,
+        115
+      ],
+      "max_css_px": 16,
+      "usable_factor": 5.88
+    },
+    {
+      "name": "system-chevron-silver",
+      "quality": "high",
+      "native": [
+        256,
+        256
+      ],
+      "usable": [
+        183,
+        225
+      ],
+      "max_css_px": 16,
+      "usable_factor": 11.44
+    },
+    {
+      "name": "system-chevron-silver",
+      "quality": "extra",
+      "native": [
+        1254,
+        1254
+      ],
+      "usable": [
+        876,
+        1082
+      ],
+      "max_css_px": 16,
+      "usable_factor": 54.75
+    }
+  ]
+}

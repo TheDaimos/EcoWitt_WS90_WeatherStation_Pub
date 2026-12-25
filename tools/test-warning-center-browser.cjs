@@ -34,6 +34,11 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
    await send('Page.navigate',{url:portable?'file:///'+portable.replaceAll('\\','/'):'http://127.0.0.1:'+site.address().port+'/frontend/preview-warnings.html'});
    await retry(()=>js('!!window.warningDemo'));
+   assert.equal(await js(`${card}.frontendVersion`),fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim());
+   if(process.argv.includes('--worker-probe')){
+    console.log(JSON.stringify(await js(`(async()=>{const probe=(code,module=true)=>new Promise(resolve=>{const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'})),w=new Worker(url,module?{type:'module'}:undefined);let timer;const finish=value=>{clearTimeout(timer);w.terminate();URL.revokeObjectURL(url);resolve(value);};w.onmessage=e=>finish(e.data);w.onerror=e=>finish({error:e.message,filename:e.filename?.slice(0,100),line:e.lineno});timer=setTimeout(()=>finish('timeout'),3000);});return {simple:await probe("self.postMessage('ready')"),classic:await probe("self.postMessage('classic ready')",false),vendor:await probe('import '+JSON.stringify(globalThis.wspDemoMapWorker)+';self.postMessage({loaded:true,worker:!!self.worker})')};})()`)));
+    continue;
+   }
    const onlyScenario=process.argv.find(x=>x.startsWith('--scenario='))?.slice(11);
    for(const scenario of onlyScenario?[onlyScenario]:width===768?['multiple']:['none','local','multiple','regional','upcoming','limited','history']){
     await js(`window.warningDemo.select(${JSON.stringify(scenario)})`);
@@ -69,7 +74,7 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
     await js(`${card}._closeMenu()`);
    }
   }
-  assert.deepEqual(errors,[]);const result={source:'actual installed ESM / simulated HA',portable:!!portable,basemap:'offline QA background, actual MapLibre warning vectors',checks,errors};
+  assert.deepEqual(errors,[]);const result={source:'actual installed ESM / simulated HA',version:fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim(),runtime_manifest_sha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(repo,'custom_components/weather_station_premium/www/runtime-manifest.json'))).digest('hex'),browser:await send('Browser.getVersion'),portable:!!portable,basemap:'offline QA background, actual MapLibre warning vectors',checks,errors};
   fs.writeFileSync(path.join(out,portable?'standalone-results.json':`browser-results-${onlyWidth||'all'}-${process.argv.find(x=>x.startsWith('--scenario='))?.slice(11)||'all'}.json`),JSON.stringify(result,null,2));console.log(JSON.stringify({checks:checks.length,errors,portable:!!portable}));
  }finally{socket?.close();edge.kill();site.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

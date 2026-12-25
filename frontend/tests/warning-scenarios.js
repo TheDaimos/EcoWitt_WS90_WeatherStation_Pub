@@ -1,5 +1,5 @@
 /* DEMO ONLY: synthetic provider responses, no DWD request or availability claim. */
-import {updateOptionalRouter,updateDwdWarnings,openDwdWarnings,paintDwdWarnings} from '../pro-diagnostics.js?v=3.8.59';
+import {updateOptionalRouter,updateDwdWarnings,openDwdWarnings,paintDwdWarnings} from '../pro-diagnostics.js?v=3.8.60';
 export const WARNING_SCENARIOS=['none','local','multiple','regional','upcoming','limited','history'];
 export function syntheticWarnings(mode,now=Date.now()){
  const at=n=>new Date(now+n).toISOString(),ring=[[8.7,50.05],[8.8,50.05],[8.8,50.15],[8.7,50.15],[8.7,50.05]],other=ring.map(([x,y])=>[x+0.12,y]);

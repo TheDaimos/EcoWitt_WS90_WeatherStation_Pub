@@ -1,3 +1,5 @@
+import {warningPeriod} from './warning-assessment.js?v=3.8.60';
+import {hazardArtwork} from './warning-artwork.js?v=3.8.60';
 /* Priorisierte Gefahren · Weather Station Premium by Christian Köhler.
    Bündelt amtliche DWD-Warnungen, DWD-Straßenmessung/-prognose und die eigene Station (AIE)
    zu einer nach Gefährlichkeit sortierten Liste. Reine Logik, keine Abrufe.
@@ -77,7 +79,7 @@ export function assessHazards({road=null,warnings=[],flags=[],gust=null,forecast
  const by=new Map();
  const add=(id,source,detail)=>{if(!id||!(id in HAZARD_RANK))return;const prev=by.get(id);
   if(!prev||SOURCE_RANK[source]>SOURCE_RANK[prev.source])by.set(id,{id,source,detail,rank:HAZARD_RANK[id],title:HAZARD_TITLE[id],icon:HAZARD_ICON[id],source_label:SOURCE_LABEL[source]});};
- for(const w of Array.isArray(warnings)?warnings:[]){if(w?.period!=='active'||w?.relevance&&w.relevance!=='local')continue;add(warningHazard(w),'warning',w.headline||w.event||'');}
+ for(const w of Array.isArray(warnings)?warnings:[]){if(w?.period!=='active'||w?.relevance&&w.relevance!=='local')continue;add(warningHazard(w),'warning',w.headline||w.event||'');const row=by.get(warningHazard(w));if(row&&w.source_label)row.source_label=w.source_label;}
  if(road&&road.level&&road.level!=='none'&&ROAD_KIND[road.kind])add(ROAD_KIND[road.kind],road.level,(road.evidence||[]).slice(-1)[0]||road.label||'');
  for(const f of Array.isArray(flags)?flags:[])add(AIE_FLAG[f],'possible','Eigene Station');
  for(const f of Array.isArray(forecast)?forecast:[])add(f.id,'forecast',f.detail);
@@ -99,8 +101,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 export function hazardsMarkup(list,{max=3,asset=null}={}){
  if(!list?.length)return '';
  const top=list.slice(0,max),more=list.length-top.length;
- const art={black_ice:'aie-02-glatteis',ice:'aie-02-glatteis',snow:'aie-02-schneefall-intensitaet',frost:'aie-02-kaelte',thunder:'aie-v308-polierter-silberrahmen-mit-gewitterwolken-3',heavy_rain:'aie-04-wolke-tropfen',flood:'weather',storm_surge:'weather',heat:'aie-01-waerme',uv:'aie-02-sonnenstrahlen-durch-wolken'};
- return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<span class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'">'+(asset?'<img src="'+esc(asset(art[h.id]||'weather'))+'" alt="">':'')+'<span>'+esc(h.title)+'<small>'+esc(h.source_label)+'</small></span></span>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
+
+ return '<div class="dwd-hazards" role="status" aria-label="Priorisierte Gefahren">'+top.map(h=>'<'+(h.source==='warning'?'button type="button" data-open-dwd-warnings':'span')+' class="dwd-hazard" data-hazard="'+esc(h.id)+'" data-source="'+esc(h.source)+'" title="'+esc(h.detail)+'">'+(asset?'<img src="'+esc(asset(hazardArtwork(h.id)))+'" alt="">':'')+'<span>'+esc(h.title)+'<small>'+esc(h.source_label)+'</small></span></'+(h.source==='warning'?'button':'span')+'>').join('')+(more>0?'<span class="dwd-hazard more">+'+more+'</span>':'')+'</div>';
 }
 export const hazardsCSS=`.dwd-hazards{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .dwd-hazards-top:empty{display:none}
@@ -122,10 +124,16 @@ export const hazardsCSS=`.dwd-hazards{display:flex;flex-wrap:wrap;gap:6px;margin
 export const FLOOD_CAPABILITY='natural_hazards.flood.warning';
 export function floodWarnings(raw,now=Date.now()){
  if(raw?.status!=='ready'||raw?.resource?.type!=='hazard_feed')return [];
- const p=raw.resource.payload||{},sf=p.spatial_filter;
- if(sf&&sf.mode&&sf.mode!=='point')return [];
- return (Array.isArray(p.events)?p.events:[]).filter(e=>e&&typeof e.headline==='string').map(e=>{const until=Date.parse(e.expires||e.ends||'');
-  return {event:String(e.event||e.hazard_type||'Hochwasser').slice(0,250),headline:e.headline.slice(0,500),period:Number.isFinite(until)&&until<=now?'expired':'active'};});
+ const p=raw.resource.payload||{},diagnostics=p.source_diagnostics||[],single=p.spatial_filter;
+ return (Array.isArray(p.events)?p.events:[]).filter(e=>{
+  const sf=single||diagnostics.find(s=>s.provider_id===e.provenance?.provider_id)?.spatial_filter;
+  return sf?.mode==='point'&&typeof e?.headline==='string'&&(!e.status||e.status==='actual')&&!['cancel','cancelled'].includes(e.message_type);
+ }).map((e,i)=>{const end=Date.parse(e.expires||e.ends||''),start=Date.parse(e.onset||e.effective||'');
+  return {...e,id:e.id||'flood:'+i,event:String(e.event||e.hazard_type||'Hochwasser'),headline:e.headline,
+   period:warningPeriod(e,now),relevance:'local',
+   source_label:e.provenance?.attribution||'LHP/NINA · amtliche Hochwasserinformation',provider:e.provenance?.provider_id||'nina_flood',level:null,
+   from:e.onset||e.effective,until:e.expires||e.ends,area:e.area_desc,sender:e.sender_name||'BBK / warnung.bund.de',description:e.description,instruction:e.instruction};
+ });
 }
 
 /* Pollen (CAMS Europe über WeatherRouter, modelliert, Körner/m³). Ab „hoch“ als Gefahr. */

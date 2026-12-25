@@ -33,7 +33,7 @@ const wcases=JSON.parse(readFileSync(new URL('../../tests/fixtures/warning-hazar
 for(const c of wcases)test('warning mapping: '+JSON.stringify(c.in),()=>assert.equal(warningHazard(c.in),c.id));
 import {floodWarnings,uvHazard} from '../hazards.js';
 test('flood feed (LHP/NINA) and UV maximum become hazards',()=>{
- const raw={status:'ready',resource:{type:'hazard_feed',payload:{spatial_filter:{mode:'point'},events:[{headline:'Hochwasserinformation Weser',hazard_type:'flood',expires:'2999-01-01T00:00:00Z'},{headline:'alt',expires:'2000-01-01T00:00:00Z'}]}}};
+ const raw={status:'ready',resource:{type:'hazard_feed',payload:{spatial_filter:{mode:'point'},events:[{headline:'Hochwasserinformation Weser',hazard_type:'flood',onset:'2000-01-01T00:00:00Z',expires:'2999-01-01T00:00:00Z'},{headline:'alt',expires:'2000-01-01T00:00:00Z'}]}}};
  const w=floodWarnings(raw);assert.deepEqual(w.map(x=>x.period),['active','expired']);
  assert.deepEqual(floodWarnings({...raw,resource:{...raw.resource,payload:{...raw.resource.payload,spatial_filter:{mode:'bbox'}}}}),[]);
  assert.deepEqual(assessHazards({warnings:w}).map(h=>[h.id,h.source]),[['flood','warning']]);

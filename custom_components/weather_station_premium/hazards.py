@@ -137,25 +137,20 @@ def uv_hazard(value) -> dict | None:
 
 def flood_warnings(raw, now_ms: float) -> list[dict]:
     """Wie floodWarnings() im Frontend: nur punktgefilterte hazard_feed-Antworten."""
-    from datetime import datetime
+    from .warning_assessment import warning_period
     if not isinstance(raw, dict) or raw.get("status") != "ready" or (raw.get("resource") or {}).get("type") != "hazard_feed":
         return []
     p = (raw.get("resource") or {}).get("payload") or {}
-    sf = p.get("spatial_filter") or {}
-    if sf.get("mode") and sf.get("mode") != "point":
-        return []
     out = []
     for e in p.get("events") or []:
         if not isinstance(e, dict) or not isinstance(e.get("headline"), str):
             continue
-        period = "active"
-        until = e.get("expires") or e.get("ends")
-        try:
-            if until and datetime.fromisoformat(str(until).replace("Z", "+00:00")).timestamp() * 1000 <= now_ms:
-                period = "expired"
-        except ValueError:
-            pass
-        out.append({"event": str(e.get("event") or e.get("hazard_type") or "Hochwasser")[:250], "headline": e["headline"][:500], "period": period})
+        sf = p.get('spatial_filter') or next((s.get('spatial_filter') for s in p.get('source_diagnostics',[])
+            if s.get('provider_id')==(e.get('provenance') or {}).get('provider_id')),None) or {}
+        if sf.get('mode')!='point' or e.get('status') not in (None,'actual') or e.get('message_type') in ('cancel','cancelled'):
+            continue
+        out.append({"event": str(e.get("event") or e.get("hazard_type") or "Hochwasser")[:250], "headline": e["headline"][:500],
+            "period":warning_period(e,now_ms),'relevance':'local','onset':e.get('onset') or e.get('effective'),'expires':e.get('expires') or e.get('ends')})
     return out
 
 

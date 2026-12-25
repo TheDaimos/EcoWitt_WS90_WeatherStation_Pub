@@ -32,7 +32,7 @@ test('confirmed active warning stays visible with a partial status and names the
  const r=normalize(res);assert.equal(r.items.length,1);assert.equal(r.incomplete,true);assert.ok(r.evidence.reasons.includes('missing_geometry'));
  const c={_dwdView:true,_config:{entities:{}},isConnected:true,_rawHass:{config:{latitude:53,longitude:10,components:['weather_router']},connection:{connected:true},callWS:async q=>q.type.endsWith('/discovery')?{schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:true,enabled:true}}:q.type.endsWith('/capabilities')?{schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:[{id:'weather.warning.official',enabled:true,available:true,resource_types:['hazard_feed'],spatial_contexts:['point'],time_modes:['latest']}]}:res}};
  await discover(c);await update(c);const w=snap(c);
- assert.equal(w.status,'partial');assert.equal(w.count,1);assert.equal(label(w),'1 Warnmeldung · Gebiet nicht vollständig zuordenbar');
+ assert.equal(w.status,'partial');assert.equal(w.count,1);assert.equal(label(w),'1 Warnmeldung · Warnstufe offen · Gebiet nicht vollständig zuordenbar');
 });
 
 test('unknown coverage, source error and contradictions never become an all-clear',()=>{
@@ -47,7 +47,7 @@ test('unknown coverage, source error and contradictions never become an all-clea
 
 test('older router without new evidence keeps the conservative behaviour; stale data no all-clear',()=>{
  const old=wr1057([],{official_warning_status:undefined,source_status:undefined,source_reason:undefined,authority_coverage_status:'unknown'});
- const r=normalize(old);assert.equal(r.incomplete,true);assert.deepEqual(r.evidence.reasons,['aggregate_degraded']);assert.equal(r.evidence.official_warning_status,null);
+ const r=normalize(old);assert.equal(r.incomplete,true);assert.deepEqual(r.evidence.reasons,['aggregate_degraded','zero_matches_not_confirmed']);assert.equal(r.evidence.official_warning_status,null);
  const stale=normalize(wr1057([],{},{freshness:{stale:true}}));assert.equal(stale.source_stale,true);
 });
 

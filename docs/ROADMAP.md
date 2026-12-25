@@ -22,3 +22,8 @@ All items are open unless verified in the actual repository. This is a work plan
 
 ## Done criteria
 Working code in the DEV branch, reproducible tests, screenshot evidence, installable package, known limitations recorded. Do not replace V1.2.0 baseline or claim production readiness without owner approval.
+
+
+## DWD-Warnungscenter · V3.8.60 DEV (24.12.2026)
+
+Christian Köhler · Live-belegte Warngebietsreparatur mit WR 1.0.7.3; ruhige normale Ansichten, PRO-Warnungscenter, offizielle Polygonkarte/Einzeltexte und begrenzte Pool-Historie. [Bericht und QA](dwd/WARNCENTER-V3.8.60.md). DEV-Bereitstellung, danach gemeinsame manuelle VM109-Abnahme; keine Installation/FINAL-Freigabe. FUTURE-MAP-001 bleibt FUTURE / PLANNED, keine Engine-Migration in diesem Auftrag.

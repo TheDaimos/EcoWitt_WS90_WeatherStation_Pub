@@ -4,7 +4,7 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
-import {localEvidence} from './dwd-road.js?v=3.8.59';
+import {localEvidence} from './dwd-road.js?v=3.8.60';
 
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';

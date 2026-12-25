@@ -1,11 +1,12 @@
 """Priorisierte Gefahren: gleiche Fälle wie frontend/tests/test-hazards.mjs."""
-import importlib.util, json
+import importlib.util, json, sys, types
 from pathlib import Path
 import pytest
 ROOT = Path(__file__).parents[2]
-spec = importlib.util.spec_from_file_location("hz", ROOT / "custom_components/weather_station_premium/hazards.py")
+pkg=types.ModuleType("wsp_hazard_test");pkg.__path__=[str(ROOT/"custom_components/weather_station_premium")];sys.modules[pkg.__name__]=pkg
+spec = importlib.util.spec_from_file_location("wsp_hazard_test.hazards", ROOT / "custom_components/weather_station_premium/hazards.py")
 hz = importlib.util.module_from_spec(spec); spec.loader.exec_module(hz)
-CASES = json.loads((ROOT / "tests/fixtures/hazard-cases.json").read_text())
+CASES = json.loads((ROOT / "tests/fixtures/hazard-cases.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
@@ -21,7 +22,7 @@ def test_sensor_state():
     assert v == "Blitzeis / Glatteis" and a["anzahl"] == 2 and a["gefahren"][1]["titel"] == "Sturmböen"
 
 
-FCASES = json.loads((ROOT / "tests/fixtures/forecast-hazard-cases.json").read_text())
+FCASES = json.loads((ROOT / "tests/fixtures/forecast-hazard-cases.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("case", FCASES, ids=[c["name"] for c in FCASES])
@@ -38,7 +39,7 @@ def test_forecast_feeds_priority_and_points_parse():
     assert len(pts) == 1 and pts[0]["v"] == 20.0
 
 
-WCASES = json.loads((ROOT / "tests/fixtures/warning-hazard-cases.json").read_text())
+WCASES = json.loads((ROOT / "tests/fixtures/warning-hazard-cases.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("case", WCASES, ids=[str(c["in"]) for c in WCASES])
@@ -47,9 +48,9 @@ def test_warning_mapping_same_as_frontend(case):
 
 
 def test_official_warnings_into_sensor():
-    res = {"status": "ready", "resource": {"type": "hazard_feed", "payload": {"events": [
-        {"event": "GLATTEIS", "headline": "Amtliche WARNUNG vor GLATTEIS", "status": "Actual", "message_type": "Alert", "expires": "2999-01-01T00:00:00Z", "provenance": {"provider_id": "dwd"}},
-        {"event": "FROST", "headline": "x", "status": "Actual", "message_type": "Alert", "expires": "2000-01-01T00:00:00Z"},
+    res = {"schema":"weather_router.consumer.resolution.v1","contract_version":1,"capability":"weather.warning.official","provenance":{"provider_id":"dwd","source_class":"warning"},"status": "ready", "resource": {"type": "hazard_feed", "payload": {"spatial_filter":{"mode":"point","event_relevance_evidence":"runtime_event_geometry"},"events": [
+        {"event": "GLATTEIS", "headline": "Amtliche WARNUNG vor GLATTEIS", "status": "Actual", "message_type": "Alert", "source_semantics":"warning_authority","onset":"2000-01-01T00:00:00Z", "expires": "2999-01-01T00:00:00Z", "provenance": {"provider_id": "dwd"}},
+        {"event": "FROST", "headline": "x", "status": "Actual", "message_type": "Alert", "source_semantics":"warning_authority","onset":"2000-01-01T00:00:00Z", "expires": "2000-01-01T00:00:00Z"},
         {"event": "STURMBÖEN", "headline": "Test", "status": "Test", "message_type": "Alert"}]}}}
     w = hz.official_warnings(res, 1766500000000)
     assert [x["period"] for x in w] == ["active", "expired"]
@@ -60,7 +61,7 @@ def test_official_warnings_into_sensor():
 
 def test_flood_and_uv_same_as_frontend():
     raw = {"status": "ready", "resource": {"type": "hazard_feed", "payload": {"spatial_filter": {"mode": "point"}, "events": [
-        {"headline": "Hochwasserinformation Weser", "hazard_type": "flood", "expires": "2999-01-01T00:00:00Z"}, {"headline": "alt", "expires": "2000-01-01T00:00:00Z"}]}}}
+        {"headline": "Hochwasserinformation Weser", "hazard_type": "flood", "onset":"2000-01-01T00:00:00Z", "expires": "2999-01-01T00:00:00Z"}, {"headline": "alt", "expires": "2000-01-01T00:00:00Z"}]}}}
     w = hz.flood_warnings(raw, 1766500000000)
     assert [x["period"] for x in w] == ["active", "expired"]
     assert [(h["id"], h["source"]) for h in hz.assess_hazards(warnings=w)] == [("flood", "warning")]

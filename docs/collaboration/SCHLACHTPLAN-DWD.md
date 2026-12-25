@@ -124,3 +124,8 @@ Vollständige Übergabe: [`docs/V3.8.53-UEBERGABE-GEFAHREN-UMGEBUNG.md`](../V3.8
 
 ### 2026-12-23 spät · WSP 3.8.54 / WR 1.0.7.2
 Pegel (WSV PEGELONLINE, von Christian freigegeben, Opt-in) und Pollen (CAMS, über bestehenden WR-Provider) ergänzt; Nachtrag in der Übergabe. Einbau-Reihenfolge: WR 1.0.7.2 → WSP 3.8.54. Offen: BSH-Wasserstandsvorhersage (nicht freigegeben), Realabnahme VM109.
+
+
+## DWD-Warnungscenter · V3.8.60 DEV (24.12.2026)
+
+Christian Köhler · Live-belegte Warngebietsreparatur mit WR 1.0.7.3; ruhige normale Ansichten, PRO-Warnungscenter, offizielle Polygonkarte/Einzeltexte und begrenzte Pool-Historie. [Bericht und QA](../dwd/WARNCENTER-V3.8.60.md). DEV-Bereitstellung, danach gemeinsame manuelle VM109-Abnahme; keine Installation/FINAL-Freigabe. FUTURE-MAP-001 bleibt FUTURE / PLANNED, keine Engine-Migration in diesem Auftrag.

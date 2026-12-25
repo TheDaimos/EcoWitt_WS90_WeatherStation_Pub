@@ -400,6 +400,17 @@ class RoadMonitor:
                    "consumer_id": "weather_station_premium"}
             try:
                 result = await mod.async_consumer_resolve(self.hass, req)
+                if hasattr(mod,'async_consumer_warning_center'):
+                    from .warning_assessment import catalogue_resolution
+                    try:
+                        current = await mod.async_consumer_warning_center(self.hass,{
+                            'contract_version':1,'context':req['context'],'consumer_id':'weather_station_premium',
+                            'radius_km':((self._config() or {}).get('pro') or {}).get('observation_radius_km',30),'include_history':False})
+                        result = catalogue_resolution(current)
+                    except Exception:
+                        pass  # DWD point result survives independent catalogue failure.
+                if result.get('status')!='ready':
+                    raise ValueError('warning_source_unavailable')
                 self._official_warnings = official_warnings(result, now_ms)
                 from .warning_assessment import assess_spatial
                 payload = (result.get('resource') or {}).get('payload') or {}

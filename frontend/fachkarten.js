@@ -1,16 +1,16 @@
-import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard,POLLEN_CAPS,pollenHazard} from './hazards.js?v=3.8.59';
+import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard,POLLEN_CAPS,pollenHazard} from './hazards.js?v=3.8.60';
 /* Premium-Fachkarten (Masterkonzept §10.10; Schlachtplan F2/F3/F5) · Weather Station Premium by Christian Köhler.
    Eigene Kartenfamilie neben der unveränderten Wetterstation: atmosphärischer Kopf, zwei Kennzahlen,
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.59';
-import {motionSummary} from './precip-motion.js?v=3.8.59';
-import {mountDwdMap,destroyDwdMap,stationLabel} from './dwd-map.js?v=3.8.59';
-import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.59';
+import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.60';
+import {motionSummary} from './precip-motion.js?v=3.8.60';
+import {mountDwdMap,destroyDwdMap,stationLabel} from './dwd-map.js?v=3.8.60';
+import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.60';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.59';
-import {roadInputs} from './dwd-messages.js?v=3.8.59';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.60';
+import {roadInputs} from './dwd-messages.js?v=3.8.60';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -167,6 +167,7 @@ const motion=c=>cached(c,'motion:'+motionRadius(c),()=>precipitationMotion(c,{ra
 const ringRadius=c=>Math.max(5,Math.min(100,proSettings(c._rawHass||c._hass).radius||30));
 const ring=c=>cached(c,'ring:'+ringRadius(c),()=>stationRing(c,{radius:ringRadius(c)}));
 const flood=c=>cached(c,'flood',()=>resolveHazardFeed(c,FLOOD_CAPABILITY));
+export function cachedFloodResponse(c){return store(c).get('flood')?.v||null;}
 const uvmax=c=>cached(c,'uvmax',()=>resolveLatest(c,'weather.point.uv_index_max_today'));
 const firstNumber=raw=>{const p=raw?.resource?.payload;const vals=p?.values&&typeof p.values==='object'?Object.values(p.values):[];for(const v of [p?.value,...vals]){const n=typeof v==='number'?v:typeof v?.value==='number'?v.value:null;if(Number.isFinite(n))return n;}return null;};
 /* Zusätzliche Gefahrenquellen aus dem Vorrat: Hochwasser/Sturmflut (LHP/NINA) und UV-Tageshöchstwert. */
