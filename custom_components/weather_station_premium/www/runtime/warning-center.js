@@ -1,18 +1,18 @@
-import {cachedFloodResponse} from './fachkarten.js?v=3.8.60';
+import {cachedFloodResponse} from './fachkarten.js?v=3.8.61';
 /* Weather Station Premium · Christian Köhler. Read-only WR warning center.
    Same warning session as instruments/diagnostics; originals/history live in WR. */
-import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.8.60';
-import {warningPeriod,officialLevel,levelLabel} from './warning-assessment.js?v=3.8.60';
+import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.8.61';
+import {warningPeriod,officialLevel,levelLabel} from './warning-assessment.js?v=3.8.61';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {mountDwdMap,updateDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.60';
-import {warningHazard,floodWarnings} from './hazards.js?v=3.8.60';
+import {mountDwdMap,updateDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.61';
+import {warningHazard,floodWarnings} from './hazards.js?v=3.8.61';
 
 const sessions=new WeakMap(),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=x=>x?new Date(x).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'Nicht angegeben';
 const periods={active:'Aktiv',upcoming:'Angekündigt',expired:'Abgelaufen',cancelled:'Aufgehoben',historical:'Früherer Bestand',superseded:'Ersetzt',unknown:'Gültigkeit offen'};
 const relevance={local:'Eigener Bezugsstandort',regional:'Umgebung',outside:'Außerhalb des Beobachtungsraums',unresolved:'Zuordnung offen'};
-export {HAZARD_ART as WARNING_ART} from './warning-artwork.js?v=3.8.60';
-import {hazardArtwork} from './warning-artwork.js?v=3.8.60';
+export {HAZARD_ART as WARNING_ART} from './warning-artwork.js?v=3.8.61';
+import {hazardArtwork} from './warning-artwork.js?v=3.8.61';
 export const warningArtwork=w=>hazardArtwork(warningHazard(w));
 export function normalizeCenter(raw,now=Date.now()){
  if(raw?.schema!=='weather_router.consumer.warning_center.v1'||raw.contract_version!==1||raw.provider_id!=='dwd'||raw.status!=='available'||!Array.isArray(raw.events)||!Array.isArray(raw.history))throw new Error('contract_mismatch');
@@ -36,11 +36,11 @@ export function warningCenterMenu(c){
  return installed||routerCapabilityState(c).status==='ready'?'<button class="choice view-choice" data-open-dwd-warnings><span>Amtliche Wetterwarnungen<small>Warnungscenter · Standort, Umgebung & Verlauf</small></span><span>›</span></button>':'';
 }
 
-export function openWarningCenter(c,asset,{hazard=null}={}){
+export function openWarningCenter(c,asset,{hazard=null,warningId=null}={}){
  c._warningCenter?.destroy?.();destroyDwdMap(c);
  const m=c.shadowRoot.querySelector('.menu');if(!m)return;
  const s=sessions.get(c)||{filters:{scope:'all',period:'current',level:'all',event:'all'},data:null,attempt:0,selected:null};sessions.set(c,s);
- s.requestedHazard=hazard;s.asset=asset;s.menu=m;s.c=c;s.destroyed=false;s.busy=false;s.map=null;s.mounting=false;s.mapKey=null;s.epoch=(s.epoch||0)+1;
+ s.listKey=null;s.requestedHazard=hazard;s.requestedId=warningId;if(warningId){s.filters={scope:'all',period:'current',level:'all',event:'all'};s.selected=null;}s.asset=asset;s.menu=m;s.c=c;s.destroyed=false;s.busy=false;s.map=null;s.mounting=false;s.mapKey=null;s.epoch=(s.epoch||0)+1;
  m.dataset.aieDialog='warning-center';delete m.dataset.fachkarte;delete m.dataset.diagnosticDialog;delete m.dataset.rainDialog;delete m.dataset.instrumentDialog;
  m.hidden=false;m.setAttribute('aria-label','Amtliche Wetterwarnungen');
  m.querySelector('.menubox').innerHTML='<style>'+warningCenterCSS+'</style><div class="menutitle"><span>Amtliche Wetterwarnungen</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="'+esc(asset('close-premium'))+'" alt=""></button></div><main class="wc"><div class="wc-heading"><div><span class="wc-kicker">Warnungscenter · Amtliche Quellen</span><h2>Dein Bezugsstandort</h2><p data-wc-status role="status" aria-live="polite"></p><small data-wc-time></small></div><button data-wc-refresh title="Gespeicherten Warnbestand aktualisieren">Aktualisieren</button></div><div class="wc-summary" data-wc-summary></div><details class="wc-filters"><summary data-wc-filter-label>Filter</summary><div>'+[['scope','Gebiet',[['all','Standort & Umgebung'],['local','Eigener Standort'],['regional','Umgebung'],['outside','Weiter entfernte Gebiete'],['unresolved','Zuordnung offen']]],['period','Zeitraum',[['current','Aktiv & angekündigt'],['active','Aktiv'],['upcoming','Angekündigt'],['history','Historisch'],['all','Alle gespeicherten Meldungen']]],['level','Warnstufe',[['all','Alle Stufen'],['1','Stufe 1'],['2','Stufe 2'],['3','Stufe 3'],['4','Stufe 4']]],['event','Ereignis',[['all','Alle Ereignisse']]]].map(([key,title,values])=>'<label>'+title+'<select data-wc-filter="'+key+'">'+values.map(([value,text])=>'<option value="'+value+'">'+text+'</option>').join('')+'</select></label>').join('')+'</div></details><div class="wc-layout"><section class="wc-map-column"><div class="dwd-map-slot wc-map" data-wc-map>Karte wird vorbereitet …</div><small>Quelle: Deutscher Wetterdienst · Amtliche Warnflächen bleiben scharf begrenzt.</small><div data-wc-overlap></div><div data-wc-detail></div></section><section class="wc-list-column"><h3 data-wc-list-title>Warnmeldungen</h3><div data-wc-list></div><p data-wc-history></p></section></div><details class="wc-diagnostics"><summary><img src="'+esc(asset('info'))+'" alt="">Quellenstatus & Zuordnung</summary><div data-wc-diagnostics></div></details><footer>Quelle: Deutscher Wetterdienst · Darstellung über WeatherRouter<br>Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung (Zuordnung und Entfernung).<br>Eigene Messungen und Gefahrenbewertungen stehen getrennt in den Wetteransichten.</footer></main>';
@@ -65,7 +65,7 @@ async function refresh(s,force){
  try{
   if(loc&&(force||Date.now()-s.attempt>300000)){
    s.attempt=Date.now();const raw=await ha.callWS({type:'weather_router/consumer/warning_center',contract_version:1,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},consumer_id:'weather_station_premium',radius_km:proSettings(ha).radius});
-   if(!s.destroyed&&s.epoch===epoch&&JSON.stringify(loc)===JSON.stringify(locationContext(s.c._rawHass||s.c._hass))){s.data=normalizeCenter(raw);applyWarningCatalogue(s.c,raw);s.error=null;paintDwdWarnings(s.c);}
+   if(!s.destroyed&&s.epoch===epoch&&JSON.stringify(loc)===JSON.stringify(locationContext(s.c._rawHass||s.c._hass))){s.data=normalizeCenter(raw);applyWarningCatalogue(s.c,raw);s.error=null;paintDwdWarnings(s.c);s.c._paintDwdOverview?.();}
   }
  }catch{s.error='Umgebungs- und Verlaufskatalog nicht verfügbar. Örtliche Warnungen bleiben sichtbar.';}
  finally{s.busy=false;if(!s.destroyed)paint(s);}
@@ -96,7 +96,7 @@ function paint(s){
  const list=centerItems({items,history:[]},w,s.filters),listKey=JSON.stringify(list.map(x=>[x.id,x.sent,x.period,x.level,x.relevance]));
  if(s.listKey!==listKey){s.listKey=listKey;put('[data-wc-list]',list.map(x=>'<button class="wc-alert" data-wc-id="'+esc(x.id)+'" data-level="'+(x.level||0)+'"><img src="'+esc(s.asset(warningArtwork(x)))+'" alt=""><span><small>'+esc(periods[x.period]||x.period)+' · '+esc(relevance[x.relevance]||'Eigener Standort')+'</small><strong>'+esc(x.provider==='nina_flood'?x.headline:x.event||x.headline)+'</strong><span>'+esc(levelLabel(x))+'</span><small>'+esc(x.source_label||'DWD · Amtliche Wetterwarnung')+'</small><small>'+esc(date(x.from))+' – '+esc(date(x.until))+'</small></span><img class="wc-chevron" src="'+esc(s.asset('system-chevron-silver'))+'" alt=""></button>').join('')||'<p class="wc-empty">'+(active?'Keine Meldung für diesen Filter.':'Keine aktiven oder angekündigten Meldungen im angezeigten Bestand.')+'</p>');}
  text('[data-wc-list-title]','Warnmeldungen · '+list.length);text('[data-wc-history]',s.data?'Verlauf aus begrenzt aufbewahrten Originalbeständen ab '+date(s.data.history_from)+'. Keine vollständige Warnhistorie.':s.error||'Umgebung und Verlauf werden aus dem WeatherRouter-Speicherpool geladen.');
- if(s.requestedHazard){const target=items.find(x=>x.period==='active'&&warningHazard(x)===s.requestedHazard);if(target){s.selected=target.id;s.requestedHazard=null;}}if(!s.selected)s.selected=local[0]?.id||regional[0]?.id||future[0]?.id;
+ if(s.requestedId){const target=items.find(x=>x.id===s.requestedId);if(target){s.selected=target.id;s.requestedId=null;}}if(s.requestedHazard){const target=items.find(x=>x.period==='active'&&warningHazard(x)===s.requestedHazard);if(target){s.selected=target.id;s.requestedHazard=null;}}if(!s.selected)s.selected=local[0]?.id||regional[0]?.id||future[0]?.id;
  const selected=items.find(x=>x.id===s.selected),detail=selected?detailMarkup(selected,s.asset):'<p class="wc-empty">Wähle eine Warnung in der Liste oder auf der Karte.</p>';put('[data-wc-detail]',detail);
  put('[data-wc-overlap]',s.overlaps?.length>1?'<p>Überlappende Warngebiete · '+s.overlaps.length+'</p>'+s.overlaps.map(id=>{const x=items.find(y=>y.id===id);return x?'<button data-wc-id="'+esc(id)+'">'+esc(x.provider==='nina_flood'?x.headline:x.event||x.headline)+'</button>':'';}).join(''):'');
  const e=w.evidence||{},sf=s.data?.spatial_filter||{};

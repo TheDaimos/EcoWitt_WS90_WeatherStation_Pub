@@ -4,7 +4,9 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
-import {localEvidence} from './dwd-road.js?v=3.8.60';
+import {localEvidence} from './dwd-road.js?v=3.8.61';
+import {warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.61';
+import {warningHazard} from './hazards.js?v=3.8.61';
 
 export const LIGHTNING_DISTANCE='weather.lightning.observed.nearest_distance';
 export const LIGHTNING_AZIMUTH='weather.lightning.observed.nearest_azimuth';
@@ -128,10 +130,11 @@ export function updateRoad(c,a,{now=Date.now(),locationId='home'}={}){
 /* Priorisierte Gefahren: Meldung, sobald eine Gefahr ab Rang „Sturmböen“ neu auftritt (nicht bei jeder Aktualisierung). */
 export const HAZARD_MESSAGE_RANK=56;
 export function updateHazardMessages(c,list,{now=Date.now(),locationId='home'}={}){
- const s=session(c),cur=new Set((list||[]).filter(h=>h.rank>=HAZARD_MESSAGE_RANK).map(h=>h.id)),prev=s.hazards||null;s.hazards=cur;
+ const shown=(list||[]).filter(h=>h.source!=='possible');
+ const s=session(c),cur=new Set(shown.filter(h=>h.rank>=HAZARD_MESSAGE_RANK).map(h=>h.id)),prev=s.hazards||null;s.hazards=cur;
  if(prev===null)return [];
  const out=[];
- for(const h of list||[]){if(h.rank<HAZARD_MESSAGE_RANK||prev.has(h.id))continue;
+ for(const h of shown){if(h.rank<HAZARD_MESSAGE_RANK||prev.has(h.id))continue;
   const m={id:'m'+(++s.seq),kind:h.source==='warning'?'warning':h.source==='measured'?'observation':h.source==='forecast'?'forecast':'assessment',type:'hazard',locationId,at:now,provider:h.source==='warning'?'dwd':'local',event:'hazard_'+h.id,title:h.title+' · '+h.source_label,detail:h.detail||''};
   s.messages.unshift(m);s.unread++;out.push(m);}
  if(out.length)s.messages=s.messages.filter(x=>now-x.at<MESSAGE_TTL_MS).slice(0,MESSAGE_MAX);
@@ -154,8 +157,9 @@ const runs=new WeakMap();
 /* Aufruf bei jedem Kartenupdate: lokal ist billig (HA-Zustand); WeatherRouter nur als Rückfall,
    nur in DWD-Ansichten mit PRO, höchstens alle 2 min, nie parallel. */
 export function updateDwdMessages(c,{now=Date.now(),pro=false,resolve=null,radius=RADIUS_DEFAULT,pref='auto',road=null,rain=null}={}){
- const host=c.shadowRoot?.querySelector('[data-dwd-messages-host]');const show=!!(pro&&c._dwdView);
+ const host=c.shadowRoot?.querySelector('[data-dwd-messages-host]');const show=!!pro;
  if(host)host.hidden=!show;if(!show)return null;
+ if(!c._dwdView){paintDwdMessages(c,{radius,now});return null;}
  const r=runs.get(c)||{at:0,busy:false,obs:null};runs.set(c,r);
  const local=pref==='router'?null:localLightningObservation(c,now);
  if(!local&&pref!=='local'&&resolve&&!r.busy&&now-r.at>=ROUTER_INTERVAL_MS){r.busy=true;r.at=now;
@@ -170,20 +174,72 @@ export function updateDwdMessages(c,{now=Date.now(),pro=false,resolve=null,radiu
  const pick=chooseLightning(c,local?null:r.obs,{pref,now});
  updateLightning(c,pick.obs,{now,radius});paintDwdMessages(c,{radius,now});return pick.source;
 }
+/* Only verified official local/regional events and evidenced measurements belong in the
+   current section. Keep each official ID, even when hazard mapping is unknown or two
+   alerts share a phenomenon. Forecasts and AIE indications remain separate. */
+export function activeMessageRows({snapshot={},regional=[],other=[],hazards=[],now=Date.now()}={}){
+ const by=new Map(),types=new Set();
+ const add=(w,source,stale=false)=>{
+  if(!w?.id||!w.headline||!['local','regional'].includes(w.relevance)||warningPeriod(w,now)!=='active')return;
+  const hazard=warningHazard(w),level=Number.isInteger(w.level)&&w.level>=1&&w.level<=4?w.level:officialLevel(w);
+  if(by.has(String(w.id)))return;
+  by.set(String(w.id),{id:String(w.id),kind:'warning',title:w.headline,source,scope:w.relevance,level,stale,hazard});
+  if(hazard&&w.relevance==='local')types.add(hazard);
+ };
+ for(const w of snapshot.items||[])add(w,'DWD',snapshot.status==='stale');
+ for(const w of regional||[])if(w.relevance==='regional'&&w.status==='actual'&&['alert','update'].includes(w.message_type)&&w.source_semantics==='warning_authority')add(w,'DWD',snapshot.status==='stale');
+ for(const w of other||[])add(w,w.source_label||'Amtliche Hochwasserinformation');
+ const rows=[...by.values()].sort((a,b)=>(b.level||0)-(a.level||0)||(a.scope==='regional')-(b.scope==='regional'));
+ for(const h of hazards||[])if(h.source==='measured'&&!types.has(h.id)){
+  // A high gauge and precipitation near freezing are observations, not proof of inundation or ice.
+  const title=h.id==='flood'?'Erhöhter Pegel':h.id==='freezing_wet'?'Niederschlag bei niedriger Temperatur':h.title;
+  rows.push({id:'measurement:'+h.id,kind:'observation',title,source:'Messhinweis',detail:h.detail,hazard:h.id,level:null});
+ }
+ return rows;
+}
+export function activeMessageSummary(rows=[]){
+ const warnings=rows.filter(x=>x.kind==='warning'),measured=rows.length-warnings.length;
+ const level=Math.max(0,...warnings.map(x=>x.level||0));
+ const stale=warnings.some(x=>x.stale);
+ const label=[warnings.length?warnings.length+(warnings.length===1?' Warnung':' Warnungen'):'',measured?measured+(measured===1?' Messhinweis':' Messhinweise'):''].filter(Boolean).join(' · ');
+ return {level:level||null,tone:warnings.length?(level===4?'extreme':level===3?'severe':level===1?'minor':'moderate'):measured?'observation':'normal',label:label+(stale?' · zuletzt bekannt':''),warnings:warnings.length,measured};
+}
+function summaryMarkup(unread,rows,open){
+ const x=activeMessageSummary(rows);
+ return x.label?esc(x.label)+(unread&&!open?' <b class="dwd-msg-count">'+unread+'</b> neu':''):unread&&!open?'<b class="dwd-msg-count">'+unread+'</b> neu':'keine neuen';
+}
+export function activeMessagesMarkup(rows=[],status=null){
+ const contents=rows.map(x=>'<li class="dwd-current-row" data-current-kind="'+esc(x.kind)+'" data-current-level="'+esc(x.level||'unknown')+'">'+
+ (x.kind==='warning'?'<button type="button" data-open-dwd-warnings data-warning-id="'+esc(x.id)+'" class="dwd-current-action">':'<div class="dwd-current-action">')+
+ '<span><strong>'+esc(x.title)+'</strong><small>'+esc(x.source)+(x.scope?' · '+(x.scope==='regional'?'Umgebung':'Bezugsstandort'):'')+(x.level?' · Stufe '+x.level:'')+(x.stale?' · letzter bekannter Stand':'')+(x.detail?' · '+esc(x.detail):'')+'</small></span>'+
+ (x.kind==='warning'?'<span aria-hidden="true">›</span></button>':'</div>')+'</li>').join('');
+ const warningLink=status&&status!=='optional'?'<button type="button" class="dwd-current-link" data-open-dwd-warnings>Amtliche Wetterwarnungen &amp; Quellenstatus <span aria-hidden="true">›</span></button>':'';
+ return contents||warningLink?'<section class="dwd-current" aria-label="Aktuelle Warnungen und Messhinweise">'+(contents?'<ul>'+contents+'</ul>':'')+warningLink+'</section>':'';
+}
 export function paintDwdMessages(c,{radius=RADIUS_DEFAULT,now=Date.now()}={}){
  const host=c.shadowRoot?.querySelector('[data-dwd-messages-host]');if(!host||host.hidden)return;
- const snap=messageSnapshot(c,now),btn=host.querySelector('[data-dwd-messages]');
- if(!btn){host.innerHTML=messagesDropdown(snap.unread,snap.messages,{open:false,chevron:c._asset?.('system-chevron-silver')||'',radius,mapSlot:true});return;}
+ const snap=messageSnapshot(c,now),btn=host.querySelector('[data-dwd-messages]'),rows=c._activeWeatherMessages||[],status=c._activeWarningStatus||null;
+ const mapSlot=!!c._dwdView;
+ if(!btn||host._messageMapSlot!==mapSlot){
+  const wasOpen=btn?.getAttribute('aria-expanded')==='true';
+  if(btn&&host._messageMapSlot)c._onDwdMessagesToggle?.(false,null);
+  host._messageMapSlot=mapSlot;host._messagePanelHTML=messagesPanel(snap.messages,{radius,rows,status});
+  host.innerHTML=messagesDropdown(snap.unread,snap.messages,{open:wasOpen,chevron:c._asset?.('system-chevron-silver')||'',radius,mapSlot,rows,status});
+  if(wasOpen&&mapSlot)c._onDwdMessagesToggle?.(true,host.querySelector('.dwd-messages-pop'));
+  return;
+ }
  const open=btn.getAttribute('aria-expanded')==='true';
- btn.querySelector('strong').innerHTML=snap.unread>0&&!open?'<b class="dwd-msg-count">'+snap.unread+'</b> neu':'keine neuen';
- const panel=host.querySelector('[data-dwd-messages-panel]');if(panel)panel.outerHTML=messagesPanel(snap.messages,{radius});
+ const summary=summaryMarkup(snap.unread,rows,open);if(btn.querySelector('strong').innerHTML!==summary)btn.querySelector('strong').innerHTML=summary;
+ const tone=activeMessageSummary(rows).tone;if(btn.dataset.warningTone!==tone)btn.dataset.warningTone=tone;
+ const panel=host.querySelector('[data-dwd-messages-panel]'),html=messagesPanel(snap.messages,{radius,rows,status});
+ if(panel&&host._messagePanelHTML!==html){host._messagePanelHTML=html;panel.outerHTML=html;}
 }
 export function dwdMessagesClick(c,e){
  const t=e.target.closest?.('[data-dwd-map-toggle]');
  if(t){const open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',String(open));setMapOpen(open);c._onDwdMessagesToggle?.(true,t.closest('.dwd-messages-pop'));return true;}
  const b=e.target.closest?.('[data-dwd-messages]');if(!b)return false;
  const pop=b.parentElement.querySelector('.dwd-messages-pop'),open=pop.hidden;pop.hidden=!open;b.setAttribute('aria-expanded',String(open));
- if(open){markRead(c);b.querySelector('strong').textContent='keine neuen';}
+ if(open){markRead(c);b.querySelector('strong').innerHTML=summaryMarkup(0,c._activeWeatherMessages||[],true);}
  c._onDwdMessagesToggle?.(open,pop);
  return true;
 }
@@ -193,19 +249,41 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 const KIND={observation:'Beobachtung',warning:'Amtliche Warnung',forecast:'Prognose',assessment:'Einschätzung'};
 const time=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
 const PROVIDERS={dwd:'Deutscher Wetterdienst (DWD) · Straßenwetter',blitzortung_local:'Lokale Blitzerkennung (Home Assistant)',fmi:'Finnischer Wetterdienst (FMI)',dwd:'Deutscher Wetterdienst (DWD)',eccc:'Environment Canada'};
-export function messagesButton(unread,{open=false,chevron=''}={}){return '<button type="button" class="dwd-messages-button" data-dwd-messages aria-haspopup="true" aria-expanded="'+open+'" aria-controls="wsp-dwd-messages"><span>Wetter-Meldungen</span><strong>'+(unread>0?'<b class="dwd-msg-count">'+unread+'</b> neu':'keine neuen')+'</strong>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>';}
+export function messagesButton(unread,{open=false,chevron='',rows=[]}={}){return '<button type="button" class="dwd-messages-button" data-warning-tone="'+activeMessageSummary(rows).tone+'" data-dwd-messages aria-expanded="'+open+'" aria-controls="wsp-dwd-messages"><span>Wetter-Meldungen</span><strong>'+summaryMarkup(unread,rows,open)+'</strong>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>';}
 /* Drop-down: das Fenster liegt als Ebene unter dem Knopf und verschiebt keine Kacheln. */
 /* mapSlot: DWD-Karte – schmal unter der Liste (ein-/ausklappbar, Zustand pro Browser), ab 900 px rechts daneben. */
 const MAP_OPEN_KEY='wsp.dwd.map.open.v1';
 export function mapOpen(){try{return globalThis.localStorage?.getItem(MAP_OPEN_KEY)!=='0';}catch{return true;}}
 function setMapOpen(v){try{globalThis.localStorage?.setItem(MAP_OPEN_KEY,v?'1':'0');}catch{}}
-export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius})+(mapSlot?'<button type="button" class="dwd-map-toggle" data-dwd-map-toggle aria-expanded="'+mapOpen()+'"><span>DWD-Karte</span>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>':'')+(mapSlot?'<aside class="dwd-map-slot" data-dwd-map-slot aria-label="DWD-Karte"><strong>DWD-Karte</strong><small>Beobachtungsraum '+clampRadius(radius)+' km · Radar folgt</small></aside>':'')+'</div></div>';}
-export function messagesPanel(list,{radius=RADIUS_DEFAULT}={}){
+export function messagesDropdown(unread,list,{open=false,chevron='',radius=RADIUS_DEFAULT,mapSlot=false,rows=[],status=null}={}){return '<div class="dwd-messages-dd" data-dwd-messages-dd>'+messagesButton(unread,{open,chevron,rows})+'<div class="dwd-messages-pop'+(mapSlot?' has-map-slot':'')+'" id="wsp-dwd-messages" role="region" aria-label="Wetter-Meldungen"'+(open?'':' hidden')+'>'+messagesPanel(list,{radius,rows,status})+(mapSlot?'<button type="button" class="dwd-map-toggle" data-dwd-map-toggle aria-expanded="'+mapOpen()+'"><span>DWD-Karte</span>'+(chevron?'<img class="dwd-msg-chevron" src="'+chevron+'" alt="">':'<span aria-hidden="true">›</span>')+'</button>':'')+(mapSlot?'<aside class="dwd-map-slot" data-dwd-map-slot aria-label="DWD-Karte"><strong>DWD-Karte</strong><small>Beobachtungsraum '+clampRadius(radius)+' km · Radar folgt</small></aside>':'')+'</div></div>';}
+export function messagesPanel(list,{radius=RADIUS_DEFAULT,rows=[],status=null}={}){
+ const activeTypes=new Set(rows.map(x=>x.hazard).filter(Boolean));
+ list=list.filter(m=>!(m.type==='hazard'&&activeTypes.has(String(m.event).replace(/^hazard_/,''))));
  const items=list.length?list.map(m=>'<li class="dwd-msg" data-kind="'+esc(m.kind)+'" data-event="'+esc(m.event)+'"><time>'+time(m.at)+'</time><span class="dwd-msg-icon" aria-hidden="true">'+(m.type==='hazard'?'⚠':m.type==='rain'?'☂':m.type==='road'?(m.event==='road_clear'?'○':'❄'):m.event==='end'?'○':'ϟ')+'</span><div><strong>'+esc(m.title)+'</strong><small>'+esc(m.detail)+'</small><em>'+KIND[m.kind]+' · '+esc(PROVIDERS[m.provider]||m.provider||'Quelle unbekannt')+(m.provider==='blitzortung_local'?'':' über WeatherRouter')+'</em></div></li>').join(''):'<li class="dwd-msg-empty">Zurzeit keine Meldungen im Umkreis von '+clampRadius(radius)+' km.</li>';
- return '<section class="dwd-messages" data-dwd-messages-panel><header><span>Wetter-Meldungen</span><small>Beobachtungsraum '+clampRadius(radius)+' km · neueste oben</small></header><ol>'+items+'</ol></section>';
+ return '<section class="dwd-messages" data-dwd-messages-panel>'+activeMessagesMarkup(rows,status)+'<header><span>Weitere Wetter-Meldungen</span><small>Beobachtungsraum '+clampRadius(radius)+' km · neueste oben</small></header><ol>'+items+'</ol></section>';
 }
 export const dwdMessagesCSS=`
 .dwd-messages-button{box-sizing:border-box;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;width:100%;margin:0 0 7px;padding:7px 10px;border:1px solid #bca16c;border-radius:8px;background:linear-gradient(180deg,#26394a,#0d1e30);color:#e1c68e;font:500 11px/1.35 system-ui;text-align:left;cursor:pointer}
+.dwd-messages-button[data-warning-tone=minor]{border-color:#d6bd69;background:#453c24;color:#f3d283}
+.dwd-messages-button[data-warning-tone=moderate]{border-color:#e68d49;background:#4b3021;color:#ffbc83}
+.dwd-messages-button[data-warning-tone=severe]{border-color:#e26861;background:#54262a;color:#ffb5ad}
+.dwd-messages-button[data-warning-tone=extreme]{border-color:#ce78b7;background:#47243e;color:#f3b1e6}
+.dwd-messages-button[data-warning-tone=observation]{border-color:#bca16c;background:#3a3325;color:#e5c27e}
+.dwd-messages-button[data-warning-tone]:not([data-warning-tone=normal]) strong{color:inherit;text-align:right;overflow-wrap:anywhere}
+.dwd-messages-button{grid-template-columns:minmax(0,1fr) minmax(0,auto) auto}
+.dwd-current{padding:7px;min-width:0}
+.dwd-current ul{list-style:none;padding:0;margin:0;display:grid;gap:4px;max-height:none;overflow:visible}
+.dwd-current-row{min-width:0;list-style:none;border:1px solid #e68d49;border-radius:8px;background:#4b3021;color:#ffdbc5}
+.dwd-current-row[data-current-level="1"]{border-color:#d6bd69;background:#453c24;color:#f3d283}
+.dwd-current-row[data-current-level="3"]{border-color:#e26861;background:#54262a;color:#ffb5ad}
+.dwd-current-row[data-current-level="4"]{border-color:#ce78b7;background:#47243e;color:#f3b1e6}
+.dwd-current-row[data-current-kind=observation]{border-color:#bca16c;background:#3a3325;color:#e5c27e}
+.dwd-current-action,.dwd-current-link{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:44px;padding:6px 9px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;overflow-wrap:anywhere}
+button.dwd-current-action,.dwd-current-link{cursor:pointer}
+.dwd-current-action strong,.dwd-current-action small{display:block;font:500 11px/1.35 system-ui}
+.dwd-current-action small{font-weight:400;opacity:.88}
+.dwd-current-link{color:#e1c68e;font:500 11px/1.35 system-ui}
+.dwd-current-action:focus-visible,.dwd-current-link:focus-visible{outline:2px solid #f1d395;outline-offset:-2px;border-radius:6px}
 .dwd-messages-button strong{font:500 11px/1.35 system-ui;color:#b9c9d7}
 .dwd-msg-count{display:inline-block;min-width:16px;padding:0 5px;margin-right:3px;border-radius:999px;background:linear-gradient(180deg,#fff1ce,#e5ca95 45%,#b08a4f);color:#1b140a;font:700 10px/16px system-ui;text-align:center}
 .dwd-messages{margin:0;border:1px solid #c1cbd2b0;border-radius:12px;background:#0b1322e6;overflow:hidden}

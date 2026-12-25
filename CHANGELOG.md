@@ -1,3 +1,7 @@
+## 3.8.61 – 2026-12-25 · DEV-Kandidat
+- Amtliche Warnungen und bestätigte Messhinweise im vorhandenen Wetter-Meldungen-Dropdown; keine zusätzliche Kopfzeile oder Möglichkeit-Plakette. Farbiger Status, persistente aktive Anzahl, einzelne Warnungs-ID im Detailcenter.
+- AIE, DWD-Zuordnung, WeatherRouter und Originalgrafiken unverändert. 74 gezielte JS-Tests bestanden; echte Browser-/ZIP-/Geräteabnahme offen (Umgebungsbeschränkung). [Übergabe](docs/dwd/WARNCENTER-V3.8.61.md).
+
 ## 3.8.60 – 2026-12-24 · DEV
 Christian Köhler · Weather Station Premium. DWD-Warngebietsreparatur auf Claudes V3.8.59-Grundlage.
 - Keine Warnungsleiste und kein Leerplatz bei vollständig belegter warnungsfreier Lage; kompakte amtliche/regionale Warnungen, Quellenfehler getrennt und dezentes Statussymbol.

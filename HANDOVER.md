@@ -2,6 +2,16 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
+25.12.2026 · **V3.8.61 DEV-Kandidat: Wetter-Meldungen als zentraler Warnungsbereich**.
+[Befund, Umsetzung, 74 gezielte JS-Tests und offene Browser-/Paket-/VM109-Abnahme](docs/dwd/WARNCENTER-V3.8.61.md). Basis/Rückfall c3acc7ac381d48b7608dac489828422367e3ac74. WR 1.0.7.3 bleibt unverändert. Keine FINAL-/PROD-Freigabe.
+
+---
+
+## Vorheriger Stand 3.8.60
+
+
+Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
+
 24.12.2026 · **V3.8.60 DEV – DWD-Warngebietsreparatur und Premium-Warnungscenter.** Ausgang V3.8.59 / `361601b1239563493ca0a30f904ee91d0bd4f90f`, ausschließlich `develop/v3.8`. Partner WR 1.0.7.3 / Loader 360 / Bridge 7 auf `deploy/dev`, Ausgang 1.0.7.2 / `c421d7c58992aef72fa3c07f351f93c8a1292f5d`.
 
 [Technischer Bericht und tatsächliche QA](docs/dwd/WARNCENTER-V3.8.60.md), [Grafikinventar](docs/dwd/WARNCENTER-GRAFIKINVENTAR.json), [fortlaufende Checkpoints](docs/collaboration/WARNCENTER-2026-12-24.md). Claudes Sensorik, Selbstkorrektur, Radar und Premium-Assets bleiben die Entwicklungsgrundlage. Zwischenstände sind separat gesichert; keine Neuimplementierung dieser Bereiche.

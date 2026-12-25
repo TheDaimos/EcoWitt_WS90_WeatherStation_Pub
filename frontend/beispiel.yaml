@@ -528,9 +528,9 @@ icons:
 # Gemessenes stammt nur von der DWD-Messstelle; „möglich“ ist eine Einschätzung, keine Bestätigung.
 # Gleiche Regeln wie die Straßenmeldungen in der Karte (tests/fixtures/dwd-road-cases.json).
 
-# V3.8.60: Kein neuer YAML-Schalter fuer das Warnungscenter. Bei vorhandenem
+# V3.8.61: Kein neuer YAML-Schalter fuer das Warnungscenter. Bei vorhandenem
 # WeatherRouter ueber das PRO-Ansichtsmenue erreichbar; ohne WR unveraendert nutzbar.
-# Bestaetigt warnungsfreie Lage: keine Kopfzeile/Leerflaeche. Aktive Warnungen und
-# echte Einschraenkungen bleiben sichtbar. Standort, Beobachtungsradius, Quellen-
+# Aktive Warnungen und Messhinweise im vorhandenen Wetter-Meldungen-Dropdown.
+# Keine zusaetzliche Kopfzeile; Quellenstatus im Warnungscenter. Standort, Beobachtungsradius, Quellen-
 # freigaben und gauges_enabled behalten die oben dokumentierten Werte/Defaults.
 # Filter im Center gelten nur fuer die Kartensitzung, keine HA-Konfigurationsaenderung.

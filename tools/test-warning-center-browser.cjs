@@ -43,14 +43,28 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
    const onlyScenario=process.argv.find(x=>x.startsWith('--scenario='))?.slice(11);
    for(const scenario of onlyScenario?[onlyScenario]:width===768?['multiple']:['none','local','multiple','regional','upcoming','limited','history']){
     await js(`window.warningDemo.select(${JSON.stringify(scenario)})`);
-    const normal=await js(`(()=>{const b=${root}.querySelector('.dwd-warning-banner');return {hidden:b.hidden,statusOnly:b.classList.contains('dwd-warning-status-only'),label:b.getAttribute('aria-label'),overflow:document.documentElement.scrollWidth-innerWidth,space:b.hidden?getComputedStyle(b.parentElement).display:null};})()`);
-    if(['none','upcoming','history'].includes(scenario))assert.ok(normal.hidden,JSON.stringify({scenario,normal}));
-    if(scenario==='local')assert.ok(!normal.hidden&&!normal.statusOnly,JSON.stringify({scenario,normal}));
-    if(scenario==='regional')assert.match(normal.label,/Umgebung/);
-    if(scenario==='limited')assert.ok(normal.statusOnly&&!normal.hidden);
+    await retry(()=>js(`!!${root}.querySelector('[data-dwd-messages]')`));
+    await js(`(()=>{const b=${root}.querySelector('[data-dwd-messages]');if(b.getAttribute('aria-expanded')==='true')b.click();})()`);
+    const normal=await js(`(()=>{const r=${root},b=r.querySelector('[data-dwd-messages]');return {tone:b.dataset.warningTone,label:b.innerText,header:r.querySelector('.wsp-warn-top')!==null,overflow:document.documentElement.scrollWidth-innerWidth};})()`);
+    assert.equal(normal.header,false,JSON.stringify(normal));
+    const expected=({local:1,multiple:3,regional:1})[scenario]||0;
+    if(expected)assert.match(normal.label,new RegExp(expected+' Warnung'));
+    else assert.equal(normal.tone,'normal',JSON.stringify({scenario,normal}));
     await screenshot(`${width}-${scenario}-normal`);
     assert.ok(normal.overflow<=3,JSON.stringify(normal));
-    await js('window.warningDemo.open()');await retry(()=>js(`${root}.querySelector('.menu')?.dataset.aieDialog==='warning-center'&&!!${root}.querySelector('.wc')`));
+    await js(`${root}.querySelector('[data-dwd-messages]').click()`);
+    assert.equal(await js(`${root}.querySelectorAll('[data-warning-id]').length`),expected);
+    assert.equal(await js(`${root}.querySelector('[data-dwd-messages]').getAttribute('aria-expanded')`),'true');
+    await js(`${card}._paintDwdOverview()`);
+    assert.equal(await js(`${root}.querySelector('[data-dwd-messages]').getAttribute('aria-expanded')`),'true');
+    assert.ok(await js(`!!${root}.querySelector('.dwd-current-link')`));
+    await screenshot(`${width}-${scenario}-expanded`);
+    if(expected){
+     const label=await js(`${root}.querySelector('[data-warning-id] strong').textContent`);
+     await js(`${root}.querySelector('[data-warning-id]').click()`);
+     await retry(()=>js(`${root}.querySelector('[data-wc-detail]')?.textContent.includes(${JSON.stringify(label)})`));
+    }else await js('window.warningDemo.open()');
+    await retry(()=>js(`${root}.querySelector('.menu')?.dataset.aieDialog==='warning-center'&&!!${root}.querySelector('.wc')`));
     await retry(()=>js(`${root}.querySelector('[data-wc-refresh]')?.disabled===false`));
     if(scenario==='history')await js(`(()=>{const f=${root}.querySelector('[data-wc-filter="period"]');f.value='history';f.dispatchEvent(new Event('change',{bubbles:true}));})()`);
     try{await retry(()=>js(`${root}.querySelector('[data-wc-map]').dataset.mapState==='ready'`));}catch(e){throw Error(scenario+' '+JSON.stringify(await js(`(()=>{const slot=${root}.querySelector('[data-wc-map]');return {state:slot?.dataset.mapState,text:slot?.textContent?.slice(0,120),open:${root}.querySelector('.menu')?.open,controller:!!${card}._warningCenter}})()`))+' '+e.message);}

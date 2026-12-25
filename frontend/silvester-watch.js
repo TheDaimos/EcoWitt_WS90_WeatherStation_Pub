@@ -1,5 +1,5 @@
-import {silvesterWatchSeason,stopSilvesterWatch} from './silvester-watch-season.js?v=3.8.60';
-export {syncSilvesterWatch} from './silvester-watch-season.js?v=3.8.60';
+import {silvesterWatchSeason,stopSilvesterWatch} from './silvester-watch-season.js?v=3.8.61';
+export {syncSilvesterWatch} from './silvester-watch-season.js?v=3.8.61';
 /* Original watch artwork © Christian Köhler, Silvester-countdown-pub.
    Miniature choreography from the owner's accepted silver-watch preview. */
 export const SILVESTER_LIVE_URL='https://thedaimos.github.io/Silvester-countdown-pub/ac/?sig=newyear';

@@ -16,7 +16,7 @@ test('hazard messages only when a relevant hazard newly appears',()=>{
  const c={};const l1=assessHazards({gust:70});
  assert.equal(updateHazardMessages(c,l1).length,0);                 // first look: baseline, no flood
  const l2=assessHazards({gust:70,road:{level:'possible',kind:'black_ice'}});
- const m=updateHazardMessages(c,l2);assert.equal(m.length,1);assert.equal(m[0].title,'Blitzeis / Glatteis · Möglich');
+ const m=updateHazardMessages(c,l2);assert.equal(m.length,0); // mere possibility stays in AIE/details
  assert.equal(updateHazardMessages(c,l2).length,0);
  assert.equal(updateHazardMessages(c,assessHazards({gust:55})).length,0); // Windböen below message rank
 });

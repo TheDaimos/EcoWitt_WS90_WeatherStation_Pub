@@ -1,8 +1,8 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.60';
-import {assessSpatial,warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.60';
-import {hazardArtwork} from './warning-artwork.js?v=3.8.60';
-import {warningHazard} from './hazards.js?v=3.8.60';
+import {celestial} from './astronomy.js?v=3.8.61';
+import {assessSpatial,warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.61';
+import {hazardArtwork} from './warning-artwork.js?v=3.8.61';
+import {warningHazard} from './hazards.js?v=3.8.61';
 /* Curated diagnostic scope, not an assertion that the operational card already
    consumes these values. Point readings and forecasts intentionally separate. */
 const profileGroups=[
@@ -1166,7 +1166,8 @@ const warningStateLabel={announced:'Angekündigte Warnungen',optional:'WeatherRo
 export function dwdWarningBanner(asset){return '<button type="button" class="dwd-warning-banner" data-open-dwd-warnings hidden>'+(asset?'<img data-warning-emblem src="'+esc(asset('weather'))+'" alt="">':'')+'<span>Amtliche Wetterwarnungen</span><strong data-dwd-warning-summary></strong><span aria-hidden="true">›</span></button>';}
 export function warningCenterMenu(c){return (hass(c)?.config?.components?.includes('weather_router')||session(c).availability.status==='ready')?'<button class="choice view-choice" data-open-dwd-warnings><span>Amtliche Wetterwarnungen<small>Warnungscenter · Standort, Umgebung & Verlauf</small></span><span>›</span></button>':'';}
 export function paintDwdWarnings(c){
- const root=c.shadowRoot,b=root?.querySelector('[data-open-dwd-warnings]');if(!b)return;
+ const root=c.shadowRoot,b=root?.querySelector('.dwd-warning-banner[data-open-dwd-warnings]');
+ if(!b){const m=root?.querySelector('.menu');if(m?.open&&m.dataset.aieDialog==='dwd-warnings')warningViewUpdate(c,m);c._warningCenter?.paint?.();return;}
  const w=dwdWarningSnapshot(c),known=!!warningCatalog(c)||!!warningSession(c).result;
  const label=!w.count&&!w.regional_count&&w.evidence?.aggregate_degraded&&['no_matching_warnings','announced'].includes(w.status)?'Zusätzliche Quellenprüfung eingeschränkt · DWD vollständig geprüft':dwdWarningLabel(w);
  b.hidden=!known||w.status==='optional'||(!w.regional_count&&!w.evidence?.aggregate_degraded&&['no_matching_warnings','announced'].includes(w.status));b.dataset.warningState=w.status;
@@ -1194,7 +1195,7 @@ function warningViewUpdate(c,m){
  button.textContent=w.running?'Warnungen werden abgerufen …':w.retry_after_seconds>0?'Erneut in '+w.retry_after_seconds+' s':'Warnungen aktualisieren';
 }
 export function openDwdWarnings(c,asset,options={}){
- return import('./warning-center.js?v=3.8.60').then(m=>m.openWarningCenter(c,asset,options));
+ return import('./warning-center.js?v=3.8.61').then(m=>m.openWarningCenter(c,asset,options));
 }
 function legacyOpenDwdWarnings(c,asset,{fromOverview=false}={}){
  forgetProDiagnosticParent(c);const m=c.shadowRoot.querySelector('.menu');if(!m)return;
