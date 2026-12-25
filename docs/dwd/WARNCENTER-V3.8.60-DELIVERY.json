@@ -1,0 +1,76 @@
+{
+  "schema": "weather_station_premium.warning_center.delivery.v1",
+  "date": "2026-12-24",
+  "creator": "Christian Köhler, ursprünglicher Schöpfer und Projektgründer",
+  "wsp": {
+    "project": "weather_station_premium",
+    "version": "3.8.60",
+    "channel": "DEV",
+    "branch": "develop/v3.8",
+    "source_commit": "117881706bf80571c1c54479a593e003b09c8b41",
+    "managed_files": 388,
+    "managed_bytes": 113569006,
+    "installed": false,
+    "path": "C:\\Git\\Work\\Artifacts\\WSP-3.8.60-Warnungscenter\\Weather-Station-Premium-V3.8.60-DEV-Install.zip",
+    "bytes": 110795721,
+    "sha256": "a75e89ee963ea7be43a06f2eef7ff5a2858565fcc8cded991e1b910593e47daa"
+  },
+  "weather_router": {
+    "project": "weather_router",
+    "version": "1.0.7.3",
+    "channel": "DEV",
+    "branch": "deploy/dev",
+    "source_commit": "50443665cc0f023cabf033b39cb0308e3f6637d6",
+    "managed_files": 222,
+    "managed_bytes": 5297431,
+    "installed": false,
+    "path": "C:\\Git\\Work\\Artifacts\\WR-1.0.7.3-Warngebiete\\WeatherRouter-1.0.7.3-DEV-Install.zip",
+    "bytes": 2446182,
+    "sha256": "ba5994149b661f4ff781e20b6e0c432a958e295d29d4946b68094d03aedf3782"
+  },
+  "demo": {
+    "path": "C:/Git/Work/Artifacts/WSP-3.8.60-Warnungscenter/Weather-Station-Premium-V3.8.60-DEV-Demo.html",
+    "bytes": 150795589,
+    "sha256": "43beb4db4a2b1c10f7f34007d412e75790ab5e05a830c7e4649ecd3a0e20d28d"
+  },
+  "previews": {
+    "path": "C:/Git/Work/Artifacts/WSP-3.8.60-Warnungscenter/Weather-Station-Premium-V3.8.60-DEV-Previews.zip",
+    "bytes": 9022471,
+    "sha256": "8d39424bfdd86b9a4ceaf798423c996eee8c85eaa88a95eefa0888e82efc5b81"
+  },
+  "runtime_manifest_sha256": "ccd65c7ff8bb3cab5fba40c0dd78515fa7c884f55c346e78459d6d2839a0492c",
+  "qa": {
+    "javascript_tests": 76,
+    "python_tests": 44,
+    "router_tests": 17,
+    "browser_scenarios": 16,
+    "browser_evidence": [
+      "browser-results-1280-multiple.json",
+      "browser-results-390-all.json",
+      "browser-results-768-multiple.json",
+      "standalone-results.json"
+    ],
+    "graphics_quality_paths": 39,
+    "minimum_usable_native_factor": 5.88,
+    "simulation_explicit": true,
+    "live_dwd_probe": true,
+    "real_ha_device_acceptance": false,
+    "offline_qa_basemap": "synthetic background; actual MapLibre, vectors, selection and navigation"
+  },
+  "rollback": {
+    "wsp": "361601b1239563493ca0a30f904ee91d0bd4f90f",
+    "weather_router": "c421d7c58992aef72fa3c07f351f93c8a1292f5d"
+  },
+  "installed": false,
+  "vm109_modified": false,
+  "vm101_modified": false,
+  "final_approval": false,
+  "next_step": "STOPP zur gemeinsamen manuellen DEV-Abnahme auf VM109; keine Installation ohne separate Freigabe.",
+  "limits": [
+    "Historie nur aus vorhandenen begrenzten Poolbeständen; ausdrücklich unvollständig.",
+    "Keine reale HA-/Companion-/Android-/iPad-/Safari-Abnahme.",
+    "OpenFreeMap-Basiskarte benötigt Internet; keine behauptete Live-Verfügbarkeit in der Demo.",
+    "NINA/LHP-Zusatztexte nur soweit im vorhandenen Vertrag vorhanden; keine erfundenen Empfehlungen.",
+    "Neutrales vorhandenes Premium-Emblem für Hochwasser, keine neue Grafik."
+  ]
+}

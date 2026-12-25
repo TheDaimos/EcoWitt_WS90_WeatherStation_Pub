@@ -2,6 +2,14 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Auftrag 24.12.2026, Umsetzung Codex auf Claudes Entwicklungsgrundlage.
 
+## Aktueller Abschluss · 3.8.60 DEV / WR 1.0.7.3
+
+Implementierung, gezielte QA, echte Installations-ZIPs, versionsgleiche interaktive Demo und Quellen-/Grafik-/Prüfsummennachweise sind abgeschlossen. [Endbericht](../dwd/WARNCENTER-V3.8.60.md), [Bereitstellungsmanifest](../dwd/WARNCENTER-V3.8.60-DELIVERY.json). Paketierte Source-SHAs: WSP `117881706bf80571c1c54479a593e003b09c8b41`, WR `50443665cc0f023cabf033b39cb0308e3f6637d6`. 76 JS / 44 Python / 17 WR / 16 Browser-Szenarien bestanden. Native und portable Prüfung sind über denselben unveränderten Runtime-Manifesthash verbunden. Vorherige kombinierte/parallel ausgeführte Software-WebGL-Läufe hatten Timeouts; finale begrenzte isolierte Läufe sind erfolgreich, keine Dauerlast-/Geräteabnahme behauptet.
+
+DWD live: fünf fehlende Küsten-/Seenpolygone aufgelöst, ungeklärt 5→0 am öffentlichen Beispielpunkt; ohne Abdeckungsbeweis weiterhin keine Entwarnung. NINA/LHP ignorierte Punktkoordinaten ebenfalls tatsächlich repariert, unabhängig vom DWD-Status. Kein neuer Provider, keine andere Kartenengine, keine privaten Standortdaten oder Betreiberbilder im öffentlichen Index.
+
+**A–F zur DEV-Prüfung bereit. STOPP zur gemeinsamen manuellen VM109-Abnahme. Nichts installiert, keine Konfiguration/Neustarts/VM101-/FINAL-/develop-v3.7-Änderung.** Die folgenden Abschnitte sind die fortlaufenden historischen Zwischenstände, keine noch offenen Implementierungsschritte.
+
 ## Verifizierte Ausgangsstände
 
 - WSP `develop/v3.8`: 3.8.59 DEV, `361601b1239563493ca0a30f904ee91d0bd4f90f`.
