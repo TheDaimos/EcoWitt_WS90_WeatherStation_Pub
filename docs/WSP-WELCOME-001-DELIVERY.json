@@ -1,0 +1,290 @@
+{
+  "version": "3.8.63 DEV",
+  "creator": "Christian Köhler, ursprünglicher Schöpfer und Projektgründer",
+  "baseline": "f8271ed28a8270b8ee8e4294f92867a4f7d7dbee",
+  "implementation_checkpoint": "b19bf0d8e0d77581617c4e3112b5b6f426a2ccf6",
+  "payload_source_commit": "c3f1c580424aa2d3717f002bbf00af07b1ee3506",
+  "payload": {
+    "project": "weather_station_premium",
+    "version": "3.8.63",
+    "channel": "DEV",
+    "branch": "develop/v3.8",
+    "source_commit": "c3f1c580424aa2d3717f002bbf00af07b1ee3506",
+    "managed_files": 389,
+    "managed_bytes": 113589377,
+    "installed": false,
+    "path": "C:\\Git\\Work\\Artifacts\\WSP-3.8.63-Welcome\\Weather-Station-Premium-V3.8.63-DEV-Install.zip",
+    "bytes": 222710563,
+    "sha256": "3257ab226f8177dc1f8ed724dfce496930b7d3f525a897300a3fcdb15d01bde0"
+  },
+  "runtime_manifest_sha256": "68dd7a9bf72f869e77d747f72ed7e24285344f18787993c785f321ce5a7b00e7",
+  "qa_report": "docs/WSP-WELCOME-001-QA.json",
+  "technical_handoff": "docs/WSP-WELCOME-001-V3.8.63.md",
+  "artwork_inventory": "docs/WSP-WELCOME-001-GRAFIKINVENTAR.json",
+  "artifacts": [
+    {
+      "name": "Weather-Station-Premium-V3.8.63-DEV-Install.zip",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/Weather-Station-Premium-V3.8.63-DEV-Install.zip",
+      "bytes": 222710563,
+      "sha256": "3257ab226f8177dc1f8ed724dfce496930b7d3f525a897300a3fcdb15d01bde0"
+    },
+    {
+      "name": "Weather-Station-Premium-V3.8.63-DEV-Demo.html",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/Weather-Station-Premium-V3.8.63-DEV-Demo.html",
+      "bytes": 150819428,
+      "sha256": "59e8549b17dd81d3604901e3ea48832a35cdfa2f2910ac2af4cf775b9a3457d2"
+    },
+    {
+      "name": "Browsernachweis.html",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/Browsernachweis.html",
+      "bytes": 5688,
+      "sha256": "b4807bb10b5cc0b633740a3fff500e2b5ada2149c43677f7b0187108b3f46c11"
+    },
+    {
+      "name": "native-1024-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-1024-absent.png",
+      "bytes": 442815,
+      "sha256": "fddcfc81d8e3423df27d8c1f7ca2326f6eb5170a506b9a9360883360fb133ed0"
+    },
+    {
+      "name": "native-1280-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-1280-absent.png",
+      "bytes": 507970,
+      "sha256": "456dc7b4b7f6a8020aee992265cb469b54dcf97574eab6ccc349f28730f81dcc"
+    },
+    {
+      "name": "native-320-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-320-absent.png",
+      "bytes": 148298,
+      "sha256": "a4abb708cc0430629e2421de1cb5b8e1bcae921d4c0f5c9801fded2398da91ce"
+    },
+    {
+      "name": "native-360-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-360-absent.png",
+      "bytes": 162215,
+      "sha256": "f4bf5257c26764c9651355cba3a207a5bf97a848eee8eff8deccaaacfcf0c768"
+    },
+    {
+      "name": "native-390-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-390-absent.png",
+      "bytes": 168057,
+      "sha256": "3b8ec67550208c385ce8d1f16cb729315f7d29af15923ed2234d8c5f1f15458f"
+    },
+    {
+      "name": "native-480-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-480-absent.png",
+      "bytes": 198987,
+      "sha256": "037551f100f9b0b8043fe8a5fab0c31779fe0093923b89cecd928a40e61b2dc1"
+    },
+    {
+      "name": "native-768-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-768-absent.png",
+      "bytes": 317206,
+      "sha256": "a71fbf4a3f2aee947f3f9d188b5493ec12dfec3a3c6065dd7383221a6326df5b"
+    },
+    {
+      "name": "native-active-stable-focus.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-active-stable-focus.png",
+      "bytes": 168714,
+      "sha256": "b301aee8d767183de2d189fd8a527f6c843ff01617ea22c47a7109f9cd560309"
+    },
+    {
+      "name": "native-after-setup.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-after-setup.png",
+      "bytes": 168049,
+      "sha256": "75bb678726cb6a607a7e1173581f9a2e1f45294167623ad5af9e78989b3cb796"
+    },
+    {
+      "name": "native-desktop-active.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-desktop-active.png",
+      "bytes": 440514,
+      "sha256": "1428f5dba915737708e6a19f6746dc5fe9e9f0dae98076901719a159e5525c14"
+    },
+    {
+      "name": "native-desktop-checking.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-desktop-checking.png",
+      "bytes": 410055,
+      "sha256": "4a0fef87bf6873be0bef547d17e688a222988cea2ff66a8766780624d82c272d"
+    },
+    {
+      "name": "native-desktop-unavailable.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-desktop-unavailable.png",
+      "bytes": 442667,
+      "sha256": "66a51e1cb17a0a60df32efffe9573e2faef035ca693c84c83161cdfe33831ca7"
+    },
+    {
+      "name": "native-short-landscape-storage-denied.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-short-landscape-storage-denied.png",
+      "bytes": 96742,
+      "sha256": "fd90acd7a6d823829cbeefadbe401e51615084679f8536858330b389f1d673a7"
+    },
+    {
+      "name": "native-unavailable.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/native-unavailable.png",
+      "bytes": 167927,
+      "sha256": "9801282537d6b7bd8459156950756e168f2dd2cb3f0f73cba32bddff9ccfcbdd"
+    },
+    {
+      "name": "protected-1024-about-after.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-1024-about-after.png",
+      "bytes": 363490,
+      "sha256": "9bdd1eb72e713d9a8a193fdd9fd30d15204f406a7f43ee27b5ec1a41002181fa"
+    },
+    {
+      "name": "protected-1024-about-before.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-1024-about-before.png",
+      "bytes": 363848,
+      "sha256": "dd006557cc5b7e2a5d61f80b45ffcaf961cbdfa5e51cbb3a1e8eee019b23099b"
+    },
+    {
+      "name": "protected-1024-setup-after.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-1024-setup-after.png",
+      "bytes": 730835,
+      "sha256": "96a6b41f26057899d2aca9aa935881deb1d6e1870e84b98103917eb6077dc00b"
+    },
+    {
+      "name": "protected-1024-setup-before.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-1024-setup-before.png",
+      "bytes": 729772,
+      "sha256": "42af5d794fb3e100603a323246d80c954f7499cd188da4d98e73bd3bcc1b3cb0"
+    },
+    {
+      "name": "protected-390-about-after.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-390-about-after.png",
+      "bytes": 170633,
+      "sha256": "29add014b10c264622620ca67caa409ec90882fce0ed8903fd40ec4b702112b1"
+    },
+    {
+      "name": "protected-390-about-before.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-390-about-before.png",
+      "bytes": 170578,
+      "sha256": "8bb4aa786cea644d18ec5327f18d9e20070e09fe80ecce480e146c80bc082293"
+    },
+    {
+      "name": "protected-390-setup-after.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-390-setup-after.png",
+      "bytes": 299833,
+      "sha256": "437b69d6e00a0e8601b5b89245fece9aedae9f33f10c208986fc63e086ef3578"
+    },
+    {
+      "name": "protected-390-setup-before.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-390-setup-before.png",
+      "bytes": 297838,
+      "sha256": "bcb34bf83e798c4b2f90561e3d24a80f183d6f52f8cd3aa23844c7c26006fb2f"
+    },
+    {
+      "name": "standalone-390-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/standalone-390-absent.png",
+      "bytes": 167995,
+      "sha256": "57c141ef59159a29b371081c8f318313619e95fb2d79e411b9d160709abbe276"
+    },
+    {
+      "name": "standalone-active.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/standalone-active.png",
+      "bytes": 170341,
+      "sha256": "903726ffca18c25b017b37d1802c7f72e3dc1bb5e33f1543d7f8e220b6c1143e"
+    },
+    {
+      "name": "layout-1024.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/layout-1024.json",
+      "bytes": 1905,
+      "sha256": "9ec1b93df58a423ce1161f167f792f6d6a387cf396c67ff53472f2582f6c7987"
+    },
+    {
+      "name": "layout-1280.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/layout-1280.json",
+      "bytes": 1905,
+      "sha256": "d4fa975159ba447a136d6b00e58f94438064dc8150ad41c52a530c0cd1fdb778"
+    },
+    {
+      "name": "layout-320.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/layout-320.json",
+      "bytes": 1903,
+      "sha256": "6ea4895ee55608f061f21ac139402c76d23effd431705a650fb5ab91b61cf009"
+    },
+    {
+      "name": "layout-360.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/layout-360.json",
+      "bytes": 1903,
+      "sha256": "1ecb26601372cda768c5e3b91ca4aa25578c66da615dda6db39d0fe6d1af2017"
+    },
+    {
+      "name": "layout-390.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/layout-390.json",
+      "bytes": 1903,
+      "sha256": "880b8e73f769a258d8cb520fddd25a3e07cf529abc04c016c042c9a6d0f70bfa"
+    },
+    {
+      "name": "layout-480.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/layout-480.json",
+      "bytes": 1915,
+      "sha256": "68c936f5b1aa483718fd263edeb668a70b19f5444153201b51ff10f63312bef1"
+    },
+    {
+      "name": "layout-768.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/layout-768.json",
+      "bytes": 1904,
+      "sha256": "e48dac94f774befedf836be3451c06622f01a29a1ad82f50afdec945db871ad6"
+    },
+    {
+      "name": "protected-1024-about.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-1024-about.json",
+      "bytes": 189,
+      "sha256": "506959fa7963fb2347731fecb197ee5163a1bc35a66b1a144c20ea695c9928f1"
+    },
+    {
+      "name": "protected-1024-setup.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-1024-setup.json",
+      "bytes": 189,
+      "sha256": "c1063efb5a7ead51da7470059ed2cf5d2e81c0af59cd68ba4c9f5fa9bcfc602f"
+    },
+    {
+      "name": "protected-390-about.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-390-about.json",
+      "bytes": 188,
+      "sha256": "c1c552e062de0d3e561d1d51ebce06b0b8ded801063e5f41c1a555b2149b8cdd"
+    },
+    {
+      "name": "protected-390-setup.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-390-setup.json",
+      "bytes": 188,
+      "sha256": "6444be7cc1a73ca64349fd9c3e7f530794158adbdb9b83ca12d4eee446e65cf5"
+    },
+    {
+      "name": "protected-source.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/protected-source.json",
+      "bytes": 2166,
+      "sha256": "7ace595b45b3a1e41c2cf8ff39e37c33824bfda44c85b8a43faa42c7d0aaf36a"
+    },
+    {
+      "name": "Weather-Station-Premium-V3.8.63-DELIVERY.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/Weather-Station-Premium-V3.8.63-DELIVERY.json",
+      "bytes": 475,
+      "sha256": "8d462172904d6c904274de1c9d52cf64c6ec4a0b6f3f8a299bb2bcae092398c7"
+    },
+    {
+      "name": "welcome-browser.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/welcome-browser.json",
+      "bytes": 2273,
+      "sha256": "e1d0436eedeaee46f79045fb62b315b2c757d525ac0a19de70da192faae43ea7"
+    },
+    {
+      "name": "welcome-standalone.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/welcome-standalone.json",
+      "bytes": 2731,
+      "sha256": "39bb5ecd68be7b6e6653f178baef5efe5d06f4b17328f56d713c32f2944db3a9"
+    }
+  ],
+  "checksum_file": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/SHA256SUMS.txt",
+  "remote_verification_file": "C:/Git/Work/Artifacts/WSP-3.8.63-Welcome/REMOTE-VERIFIED.json",
+  "dev_branches": [
+    "develop/v3.8",
+    "WSP-3.8.xx"
+  ],
+  "synchronization": "Final branch HEAD adds only this delivery evidence after the exact packaged source. Actual post-push remote refs are recorded in REMOTE-VERIFIED.json and the final handoff.",
+  "weather_router_changed": false,
+  "pme_changed": false,
+  "installed": false,
+  "final_approved": false,
+  "acceptance": "STOPP: gemeinsame manuelle DEV-Abnahme auf VM109; keine Installation/Neustarts/FINAL ohne separate Freigabe."
+}
