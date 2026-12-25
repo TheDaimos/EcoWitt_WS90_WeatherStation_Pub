@@ -9,7 +9,7 @@ def build():
     target=ROOT/'custom_components/weather_station_premium/www/runtime'
     manifest_path=target.parent/'runtime-manifest.json'
     manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
-    paths=set(manifest['files'])|{'warning-assessment.js','warning-center.js','warning-artwork.js'}
+    paths=set(manifest['files'])|{'warning-assessment.js','warning-center.js','warning-artwork.js','welcome.js'}
     records={}
     for name in sorted(paths):
         source=ROOT/'frontend'/name

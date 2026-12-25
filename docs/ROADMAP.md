@@ -1,5 +1,9 @@
 # V1.3.0 DEV backlog
 
+## Aktuelle DEV-Einführung
+
+- [WSP-WELCOME-001 · V3.8.63](WSP-WELCOME-001-V3.8.63.md): zusätzliche Einführung vorhandener 3.8-PRO-Funktionen; DEV-Abnahme ausstehend. Kein PME-/LIVE-/3D-Umfang.
+
 ## Aktuelle Kartenplanung
 
 - [FUTURE-MAP-001 · Projektübergreifendes Premium Map Branding](collaboration/FUTURE-MAP-001-PREMIUM-MAP-BRANDING.md) ist **FUTURE / PLANNED**. Die geplante Kartenbibliothek für GewitterRadar und Weather Station Premium baut auf Platin, Bronze, Graphit und Mitternachtsblau auf. Der [laufende V3.8-Premium-Polish](collaboration/MASTER-PREMIUM-POLISH-MOBILE-MAPS.md) hat Vorrang.

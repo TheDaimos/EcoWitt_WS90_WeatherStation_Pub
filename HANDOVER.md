@@ -2,6 +2,12 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
+**Aktueller Checkpoint: V3.8.63 DEV · WSP-WELCOME-001.** Eigenständige Begrüßung, optionale PRO-Statusanzeige, familienweiter Browser-Schlüssel und zusätzlicher Einstellungsmenüpunkt implementiert. [Technische Übergabe und ausgeführte QA](docs/WSP-WELCOME-001-V3.8.63.md). 29 gezielte JS-Tests und erster nativer Browser-Smoke bestanden; abschließende isolierte Browservergleiche, Portable-Demo, ZIP und Synchronisierung folgen. Rückfall `f8271ed28a8270b8ee8e4294f92867a4f7d7dbee`. WeatherRouter unverändert; keine VM-/FINAL-Freigabe.
+
+---
+
+Vorheriger Stand:
+
 25.12.2026 · **V3.8.62 DEV-Kandidat – kompakter saisonaler Header**.
 [Layoutänderung, Prüfnachweis und Abnahme](docs/dwd/WSP-V3.8.62-HEADER.md). Rückfall 3.8.61: bb6b4c089c45e442c050118bc91225b576f4c00f. Warnungsdropdown und WR unverändert. Keine FINAL-/PROD-Freigabe.
 

@@ -1,0 +1,513 @@
+{
+  "version": "3.8.63",
+  "new_artwork": false,
+  "upscaled": false,
+  "method": "Actual graphicAsset resolver; nontransparent alpha bounds / actual contain footprint, both dimensions, all three tiers",
+  "frame": "Existing platinum AIE gradient formula, resolution-independent CSS; unchanged original graphics",
+  "images": [
+    {
+      "name": "wsp-brand-lockup",
+      "quality": "normal",
+      "path": "frontend/assets/quality/high/wsp-brand-lockup.webp",
+      "native": [
+        1280,
+        442
+      ],
+      "usable": [
+        1265,
+        442
+      ],
+      "max_css": [
+        228.8,
+        79.008
+      ],
+      "effective_factor": 5.529,
+      "pass_4x": true,
+      "sha256": "cc66c8d47c5812313e140d732c8ebad03d3d38dfa9b4af378a42fb4fbe781e7e",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "wsp-brand-lockup",
+      "quality": "high",
+      "path": "frontend/assets/quality/high/wsp-brand-lockup.webp",
+      "native": [
+        1280,
+        442
+      ],
+      "usable": [
+        1265,
+        442
+      ],
+      "max_css": [
+        228.8,
+        79.008
+      ],
+      "effective_factor": 5.529,
+      "pass_4x": true,
+      "sha256": "cc66c8d47c5812313e140d732c8ebad03d3d38dfa9b4af378a42fb4fbe781e7e",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "wsp-brand-lockup",
+      "quality": "extra",
+      "path": "frontend/assets/wsp-brand-lockup.png",
+      "native": [
+        2134,
+        737
+      ],
+      "usable": [
+        2113,
+        737
+      ],
+      "max_css": [
+        228.8,
+        79.019
+      ],
+      "effective_factor": 9.235,
+      "pass_4x": true,
+      "sha256": "43cc7f0a6a4f0a60c8d196a87335861dd96e7e036900151257d5bef2effdcf47",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "wsp-pro-stamp",
+      "quality": "normal",
+      "path": "frontend/assets/wsp-pro-stamp.webp",
+      "native": [
+        330,
+        233
+      ],
+      "usable": [
+        329,
+        232
+      ],
+      "max_css": [
+        56.0,
+        39.539
+      ],
+      "effective_factor": 5.868,
+      "pass_4x": true,
+      "sha256": "4499dbabf92fad5a204e4648e026b62b848f9bea584e743084a9e89bb95c0fd0",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "wsp-pro-stamp",
+      "quality": "high",
+      "path": "frontend/assets/wsp-pro-stamp.webp",
+      "native": [
+        330,
+        233
+      ],
+      "usable": [
+        329,
+        232
+      ],
+      "max_css": [
+        56.0,
+        39.539
+      ],
+      "effective_factor": 5.868,
+      "pass_4x": true,
+      "sha256": "4499dbabf92fad5a204e4648e026b62b848f9bea584e743084a9e89bb95c0fd0",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "wsp-pro-stamp",
+      "quality": "extra",
+      "path": "frontend/assets/wsp-pro-stamp.webp",
+      "native": [
+        330,
+        233
+      ],
+      "usable": [
+        329,
+        232
+      ],
+      "max_css": [
+        56.0,
+        39.539
+      ],
+      "effective_factor": 5.868,
+      "pass_4x": true,
+      "sha256": "4499dbabf92fad5a204e4648e026b62b848f9bea584e743084a9e89bb95c0fd0",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "weather",
+      "quality": "normal",
+      "path": "frontend/assets/weather.webp",
+      "native": [
+        1536,
+        1024
+      ],
+      "usable": [
+        1508,
+        965
+      ],
+      "max_css": [
+        48.0,
+        32.0
+      ],
+      "effective_factor": 30.156,
+      "pass_4x": true,
+      "sha256": "cb8403d4a1b3927e23e04cfb577d38889584846324d1c62bbf5e8cd0b4a6360c",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "weather",
+      "quality": "high",
+      "path": "frontend/assets/weather.webp",
+      "native": [
+        1536,
+        1024
+      ],
+      "usable": [
+        1508,
+        965
+      ],
+      "max_css": [
+        48.0,
+        32.0
+      ],
+      "effective_factor": 30.156,
+      "pass_4x": true,
+      "sha256": "cb8403d4a1b3927e23e04cfb577d38889584846324d1c62bbf5e8cd0b4a6360c",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "weather",
+      "quality": "extra",
+      "path": "frontend/assets/weather.webp",
+      "native": [
+        1536,
+        1024
+      ],
+      "usable": [
+        1508,
+        965
+      ],
+      "max_css": [
+        48.0,
+        32.0
+      ],
+      "effective_factor": 30.156,
+      "pass_4x": true,
+      "sha256": "cb8403d4a1b3927e23e04cfb577d38889584846324d1c62bbf5e8cd0b4a6360c",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-04-wolke-tropfen",
+      "quality": "normal",
+      "path": "frontend/assets/aie-04-wolke-tropfen.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 9.979,
+      "pass_4x": true,
+      "sha256": "7a87fbf57453bd75f13012fd684b3bbf6aa881c98af915a512ad5b10c329548f",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-04-wolke-tropfen",
+      "quality": "high",
+      "path": "frontend/assets/aie-04-wolke-tropfen.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 9.979,
+      "pass_4x": true,
+      "sha256": "7a87fbf57453bd75f13012fd684b3bbf6aa881c98af915a512ad5b10c329548f",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-04-wolke-tropfen",
+      "quality": "extra",
+      "path": "frontend/assets/aie-04-wolke-tropfen.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        479,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 9.979,
+      "pass_4x": true,
+      "sha256": "7a87fbf57453bd75f13012fd684b3bbf6aa881c98af915a512ad5b10c329548f",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-03-schnee-glaettewarnung",
+      "quality": "normal",
+      "path": "frontend/assets/aie-03-schnee-glaettewarnung.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 10.042,
+      "pass_4x": true,
+      "sha256": "09076c8534bdaf392d23c1173641abf6a85f19e527a8b2676048ae5388c71b6c",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-03-schnee-glaettewarnung",
+      "quality": "high",
+      "path": "frontend/assets/aie-03-schnee-glaettewarnung.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 10.042,
+      "pass_4x": true,
+      "sha256": "09076c8534bdaf392d23c1173641abf6a85f19e527a8b2676048ae5388c71b6c",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-03-schnee-glaettewarnung",
+      "quality": "extra",
+      "path": "frontend/assets/aie-03-schnee-glaettewarnung.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        482,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 10.042,
+      "pass_4x": true,
+      "sha256": "09076c8534bdaf392d23c1173641abf6a85f19e527a8b2676048ae5388c71b6c",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-03-nebel-strassenverkehr",
+      "quality": "normal",
+      "path": "frontend/assets/aie-03-nebel-strassenverkehr.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        483,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 10.062,
+      "pass_4x": true,
+      "sha256": "0459f2229dbae962b0d2e2e41b6327d714b97e6b4c9dfb65aef57574161b8109",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-03-nebel-strassenverkehr",
+      "quality": "high",
+      "path": "frontend/assets/aie-03-nebel-strassenverkehr.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        483,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 10.062,
+      "pass_4x": true,
+      "sha256": "0459f2229dbae962b0d2e2e41b6327d714b97e6b4c9dfb65aef57574161b8109",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "aie-03-nebel-strassenverkehr",
+      "quality": "extra",
+      "path": "frontend/assets/aie-03-nebel-strassenverkehr.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        483,
+        483
+      ],
+      "max_css": [
+        48.0,
+        48.0
+      ],
+      "effective_factor": 10.062,
+      "pass_4x": true,
+      "sha256": "0459f2229dbae962b0d2e2e41b6327d714b97e6b4c9dfb65aef57574161b8109",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "close-premium",
+      "quality": "normal",
+      "path": "frontend/assets/close-premium.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        481,
+        485
+      ],
+      "max_css": [
+        34.0,
+        34.0
+      ],
+      "effective_factor": 14.147,
+      "pass_4x": true,
+      "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "close-premium",
+      "quality": "high",
+      "path": "frontend/assets/close-premium.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        481,
+        485
+      ],
+      "max_css": [
+        34.0,
+        34.0
+      ],
+      "effective_factor": 14.147,
+      "pass_4x": true,
+      "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "close-premium",
+      "quality": "extra",
+      "path": "frontend/assets/close-premium.webp",
+      "native": [
+        512,
+        512
+      ],
+      "usable": [
+        481,
+        485
+      ],
+      "max_css": [
+        34.0,
+        34.0
+      ],
+      "effective_factor": 14.147,
+      "pass_4x": true,
+      "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "system-chevron-silver",
+      "quality": "normal",
+      "path": "frontend/assets/quality/normal/system-chevron-left.webp",
+      "native": [
+        128,
+        128
+      ],
+      "usable": [
+        94,
+        115
+      ],
+      "max_css": [
+        18.0,
+        18.0
+      ],
+      "effective_factor": 5.222,
+      "pass_4x": true,
+      "sha256": "3ac5635edf26d747b989ab5f50e9a81c3ae012ae0dc326ae0d29048b40e75d4e",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "system-chevron-silver",
+      "quality": "high",
+      "path": "frontend/assets/quality/high/system-chevron-left.webp",
+      "native": [
+        256,
+        256
+      ],
+      "usable": [
+        183,
+        225
+      ],
+      "max_css": [
+        18.0,
+        18.0
+      ],
+      "effective_factor": 10.167,
+      "pass_4x": true,
+      "sha256": "4179181e7d6bad2b71e5948be6816bbc8d5119c86a8282194a4663b6b557fce4",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    },
+    {
+      "name": "system-chevron-silver",
+      "quality": "extra",
+      "path": "frontend/assets/system-chevron-left.png",
+      "native": [
+        1254,
+        1254
+      ],
+      "usable": [
+        876,
+        1082
+      ],
+      "max_css": [
+        18.0,
+        18.0
+      ],
+      "effective_factor": 48.667,
+      "pass_4x": true,
+      "sha256": "589afa6cdd4193078c19926bc58f552ab04b0f1c0f0fac2e76cbe25c47b68e7b",
+      "provenance": "Existing unchanged project original/runtime at f8271ed; graphic-quality.js resolver; no generated or upscaled artwork"
+    }
+  ]
+}

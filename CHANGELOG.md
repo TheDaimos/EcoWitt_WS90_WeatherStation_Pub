@@ -1,3 +1,7 @@
+## 3.8.63 – 2026-12-25 · DEV
+- WSP-WELCOME-001: eigenständige Einführung der Versionsfamilie 3.8 und optionaler PRO-Funktionen; vier vorhandene Premium-Grafiken, vier vorhandene Consumer-Zustände, familienweite bewusste Bestätigung und manueller Aufruf über Einstellungen.
+- Einrichtung und offene Dialoge haben Vorrang; Über-Ansicht, Logo-Klick, Footer, Warnungslogik, WeatherRouter und Originalgrafiken unverändert. 29 gezielte JS-Tests; [technische Übergabe und QA](docs/WSP-WELCOME-001-V3.8.63.md). Keine Installation oder FINAL-Freigabe.
+
 ## 3.8.62 – 2026-12-25 · DEV-Kandidat
 - Kompakter saisonaler Smartphone-/Tablet-Kopfbereich: kurzer, nicht warnender Spruch und Wetter-Carousel rücken bei sichtbarer Silvester-Taschenuhr 18 CSS-Pixel nach oben. Originaluhr, Animation und Touchfläche bleiben unverändert. Lange Sprüche, Warntexte und Einzeilen-Desktop-Header bleiben unbeeinflusst.
 - 74 gezielte JS-Tests bestanden; echte Browser-/VM109-Abnahme offen. [Übergabe](docs/dwd/WSP-V3.8.62-HEADER.md).
