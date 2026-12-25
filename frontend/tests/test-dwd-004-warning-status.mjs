@@ -55,6 +55,7 @@ test('full check evaluates the existing warning answer: transport and warning st
  const {assessWarningResponse:assess}=await import('../pro-diagnostics.js');
  const ok=assess(wr1057());assert.equal(ok.status,'no_matching_warnings');assert.equal(ok.evidence.dwd_specific_complete,true);
  const active=assess(wr1057([event()]));assert.equal(active.status,'warnings');assert.equal(active.count,1);assert.ok(!JSON.stringify(active).includes('GLÄTTE'));
+ const announced=assess(wr1057([event({onset:iso(60000)})]));assert.equal(announced.status,'announced');assert.equal(announced.count,0);assert.equal(announced.announced_count,1);
  assert.equal(assess({schema:'x'}).status,'not_assessable');
  const c={_dwdView:false,_config:{entities:{}},isConnected:true,_rawHass:{config:{latitude:53,longitude:10,components:['weather_router']},connection:{connected:true},callWS:async q=>q.type.endsWith('/discovery')?{schema:'weather_router.consumer.discovery.v1',contract:{supported_versions:[1]},router:{ready:true,enabled:true}}:{schema:'weather_router.consumer.capabilities.v1',contract_version:1,capabilities:[]}}};
  await discover(c);const w=report(c).weather_router.official_warnings;

@@ -1134,7 +1134,7 @@ export function applyWarningCatalogue(c,raw){
 }
 /* DWD-004: evaluates an already received warning point response (full check). No request, no raw payload, no coordinates. */
 export function assessWarningResponse(result){
- try{const n=normalizeDwdWarnings(result);return {status:result.freshness?.stale===true?'stale':n.incomplete?'partial':n.items.length?'warnings':n.no_matches?'no_matching_warnings':'partial',count:n.items.length,evidence:n.evidence};}
+ try{const n=normalizeDwdWarnings(result),items=n.items.map(x=>({...x,period:warningPeriod(x)})),count=items.filter(x=>x.period==='active').length,announced=items.filter(x=>x.period==='upcoming').length;return {status:result.freshness?.stale===true?'stale':n.incomplete?'partial':count?'warnings':announced?'announced':n.no_matches?'no_matching_warnings':'partial',count,announced_count:announced,evidence:n.evidence};}
  catch(x){return {status:'not_assessable',error_code:safeCode(x?.code)||'assessment_error'};}
 }
 function warningDiagnostic(c){

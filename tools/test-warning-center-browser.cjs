@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const repo=path.resolve(__dirname,'..'),out=process.env.WSP_WARNING_QA||'C:/Git/Work/Artifacts/WSP-Warning-Center';
+const manifestSHA=()=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(repo,'custom_components/weather_station_premium/www/runtime-manifest.json'))).digest('hex'),testedManifest=manifestSHA();
 fs.mkdirSync(out,{recursive:true});
 const site=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1'),relative=decodeURIComponent(url.pathname),installed=path.resolve(repo,'custom_components/weather_station_premium/www/runtime',relative.slice('/frontend/'.length));
@@ -74,7 +75,7 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
     await js(`${card}._closeMenu()`);
    }
   }
-  assert.deepEqual(errors,[]);const result={source:'actual installed ESM / simulated HA',version:fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim(),runtime_manifest_sha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(repo,'custom_components/weather_station_premium/www/runtime-manifest.json'))).digest('hex'),browser:await send('Browser.getVersion'),portable:!!portable,basemap:'offline QA background, actual MapLibre warning vectors',checks,errors};
+  assert.deepEqual(errors,[]);assert.equal(manifestSHA(),testedManifest,'Runtime changed during browser QA');const result={source:'actual installed ESM / simulated HA',version:fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim(),runtime_manifest_sha256:testedManifest,browser:await send('Browser.getVersion'),portable:!!portable,basemap:'offline QA background, actual MapLibre warning vectors',checks,errors};
   fs.writeFileSync(path.join(out,portable?'standalone-results.json':`browser-results-${onlyWidth||'all'}-${process.argv.find(x=>x.startsWith('--scenario='))?.slice(11)||'all'}.json`),JSON.stringify(result,null,2));console.log(JSON.stringify({checks:checks.length,errors,portable:!!portable}));
  }finally{socket?.close();edge.kill();site.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
