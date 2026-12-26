@@ -1,0 +1,270 @@
+{
+  "version": "3.8.65 DEV",
+  "creator": "Christian Köhler, ursprünglicher Schöpfer und Projektgründer",
+  "baseline": "8c6757ff2bc426d1b1772700fc5b4a50e277a38f",
+  "implementation_checkpoint": "6aebb3a86ff5998118f4b01e0cfab4de5dfc1dff",
+  "payload_source_commit": "a76cc3877fd3de3612ddcde14dda86d34e105893",
+  "payload": {
+    "project": "weather_station_premium",
+    "version": "3.8.65",
+    "channel": "DEV",
+    "branch": "develop/v3.8",
+    "source_commit": "a76cc3877fd3de3612ddcde14dda86d34e105893",
+    "managed_files": 389,
+    "managed_bytes": 113594182,
+    "installed": false,
+    "path": "C:\\Git\\Work\\Artifacts\\WSP-3.8.65-Welcome-Router\\Weather-Station-Premium-V3.8.65-DEV-Install.zip",
+    "bytes": 222718927,
+    "sha256": "2b5f1d7af225169f845397108c510147eb8a333c7f31e25a9c6d02d68863551a"
+  },
+  "runtime_manifest_sha256": "1a3d307ccee7baf394791f45af8bca0abcd7c9a029e852e40a1c7175ea03a136",
+  "technical_handoff": "docs/WSP-V3.8.65-WEATHERROUTER.md",
+  "qa": "docs/WSP-V3.8.65-QA.json",
+  "artwork_inventory": "docs/WSP-V3.8.65-GRAFIKINVENTAR.json",
+  "artifacts": [
+    {
+      "name": "Weather-Station-Premium-V3.8.65-DEV-Install.zip",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/Weather-Station-Premium-V3.8.65-DEV-Install.zip",
+      "bytes": 222718927,
+      "sha256": "2b5f1d7af225169f845397108c510147eb8a333c7f31e25a9c6d02d68863551a"
+    },
+    {
+      "name": "Weather-Station-Premium-V3.8.65-DEV-Demo.html",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/Weather-Station-Premium-V3.8.65-DEV-Demo.html",
+      "bytes": 150825840,
+      "sha256": "e543bdca3fb2e9f42b91cd023899cc0774f4fe2803d7d9c003c4975a026af127"
+    },
+    {
+      "name": "Browsernachweis.html",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/Browsernachweis.html",
+      "bytes": 5815,
+      "sha256": "4ff5ccf40b3363de2008ab5d952e80ce29362b115319328c8a207385f00d0acc"
+    },
+    {
+      "name": "native-1024-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-1024-absent.png",
+      "bytes": 448586,
+      "sha256": "71770957b4f232c39049cec93faddda1565480fe41c9b87e729d5cee4d1c3e38"
+    },
+    {
+      "name": "native-1024-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-1024-router-introduction.png",
+      "bytes": 431504,
+      "sha256": "0b642925a2790722a959d4ce1dfe9eda1a1a9c68e5a51d29c860126d3ce36a1b"
+    },
+    {
+      "name": "native-1280-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-1280-absent.png",
+      "bytes": 572577,
+      "sha256": "0f94f64fd3be204fd3cd604d217631bd10629bbae3cbc3ebac7c6b4d5a122f2a"
+    },
+    {
+      "name": "native-1280-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-1280-router-introduction.png",
+      "bytes": 550482,
+      "sha256": "96d66377ffd1f66beb7cf1d131025a98a30153eea9375231126a294b55534e44"
+    },
+    {
+      "name": "native-320-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-320-absent.png",
+      "bytes": 148381,
+      "sha256": "a9089847d17d403bb36c078564a2d86b345648b29d4d32d205bc965a9695e15d"
+    },
+    {
+      "name": "native-320-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-320-router-introduction.png",
+      "bytes": 112753,
+      "sha256": "484e987aaf5e121174c46e9062cc8200e2ae942bb8f0d20fe3ba3b84dbc2afa2"
+    },
+    {
+      "name": "native-360-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-360-absent.png",
+      "bytes": 161822,
+      "sha256": "73561c356b799ad0548815a23dba90216def387695e1981d9f9eab9c1870a2ca"
+    },
+    {
+      "name": "native-360-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-360-router-introduction.png",
+      "bytes": 125765,
+      "sha256": "627e5673c88c847e6e3bfa0ea2cf56c353307f0d1e408d3ed90926e703088d07"
+    },
+    {
+      "name": "native-390-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-390-absent.png",
+      "bytes": 167875,
+      "sha256": "72ec6469d81513410f60c1f68162666c458714c57e532bdd98d155a33164acab"
+    },
+    {
+      "name": "native-390-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-390-router-introduction.png",
+      "bytes": 135004,
+      "sha256": "034dd58eaf283c7c9fc8ba9a2d9f0c849aa7019bdf6bb6deee55cc97c410b641"
+    },
+    {
+      "name": "native-480-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-480-absent.png",
+      "bytes": 197866,
+      "sha256": "edbb0129f9ebf390a6e8b83a9397889e513c71561a5b87442ee6d33081b89a10"
+    },
+    {
+      "name": "native-480-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-480-router-introduction.png",
+      "bytes": 159611,
+      "sha256": "8aaa0d760f7f076a4eb7c6f0a0461fc07760e872a9ea48168404679b8ed3f5d9"
+    },
+    {
+      "name": "native-768-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-768-absent.png",
+      "bytes": 327416,
+      "sha256": "bc8d4cf6b8af30c4a130f0b686654c8b74af131bea8759edfc7a02cc6bcd6a47"
+    },
+    {
+      "name": "native-768-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-768-router-introduction.png",
+      "bytes": 305705,
+      "sha256": "c64fb68869e0fdd2040dc40c15237149963e4296fb8f381438cd744318251b5a"
+    },
+    {
+      "name": "native-active-stable-focus.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-active-stable-focus.png",
+      "bytes": 168714,
+      "sha256": "b6c307a9f84189238fda4c14e4dc37d2734d840b7aecdc4687cb949f77eb30a4"
+    },
+    {
+      "name": "native-after-setup.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-after-setup.png",
+      "bytes": 167997,
+      "sha256": "9352f8d252fd4d06bef0c121860bbb0afd0787e9ce86129a2d4cd4f91fb7de1d"
+    },
+    {
+      "name": "native-short-landscape-storage-denied.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-short-landscape-storage-denied.png",
+      "bytes": 96553,
+      "sha256": "6c017804b17596df322c390c27073ee4f01a5d9bcabdd1eeb24b87ad15489508"
+    },
+    {
+      "name": "native-unavailable.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/native-unavailable.png",
+      "bytes": 167893,
+      "sha256": "a05a5bc0fd21939fbf3034a41ceb4fbd808c17428d026300d4a5399a998b0327"
+    },
+    {
+      "name": "standalone-390-absent.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/standalone-390-absent.png",
+      "bytes": 167854,
+      "sha256": "add090a42eabc18024f7b7128e5e62ce9362b2cd86f47f57a5492441fed5828f"
+    },
+    {
+      "name": "standalone-390-router-introduction.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/standalone-390-router-introduction.png",
+      "bytes": 134998,
+      "sha256": "fb076415c8219142a30802d0b12e187da579202b7e7ffd9591428bc44f2b1cc1"
+    },
+    {
+      "name": "standalone-active.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/standalone-active.png",
+      "bytes": 170339,
+      "sha256": "7c90556ab7c3c86c1c370842938ac754a49aab47019764778d8ac2547a20d6b2"
+    },
+    {
+      "name": "layout-1024.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/layout-1024.json",
+      "bytes": 2327,
+      "sha256": "2c4f0a8120cf8cc9a510b4e06923355699298d83c4bae3c221237c121d51503d"
+    },
+    {
+      "name": "layout-1280.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/layout-1280.json",
+      "bytes": 2327,
+      "sha256": "59ff75da1780c0d9c06afd856761eaa477db0600b64a82c7682aca970a14274d"
+    },
+    {
+      "name": "layout-320.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/layout-320.json",
+      "bytes": 2338,
+      "sha256": "6732a1165ca33fb279640e976f839b6708c756333c58bad5354a35f26bec68ab"
+    },
+    {
+      "name": "layout-360.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/layout-360.json",
+      "bytes": 2338,
+      "sha256": "129aaacb501f79dd636af804130ccd22177ca49cf51269a793d599b4e45e438c"
+    },
+    {
+      "name": "layout-480.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/layout-480.json",
+      "bytes": 2338,
+      "sha256": "8ab3874db94195580f36296682edf76bfded0cf6cc96192508f858a79ff0ca30"
+    },
+    {
+      "name": "layout-768.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/layout-768.json",
+      "bytes": 2326,
+      "sha256": "a826d9135d600f0d2aca550be49e1e31ca5ebe5d35b77dba2c276c1247b9c2cc"
+    },
+    {
+      "name": "Weather-Station-Premium-V3.8.65-DELIVERY.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/Weather-Station-Premium-V3.8.65-DELIVERY.json",
+      "bytes": 482,
+      "sha256": "916f5d3578db1edd01d5c26284865ac40f9cf98fed44aca89abb183ed161eef4"
+    },
+    {
+      "name": "welcome-browser.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/welcome-browser.json",
+      "bytes": 2839,
+      "sha256": "a919229a7a185c497d0c7bae6ca9465319539ab00d22c1fa4877483f162ea956"
+    },
+    {
+      "name": "welcome-standalone.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/welcome-standalone.json",
+      "bytes": 3297,
+      "sha256": "ebda64be1cd8ca693c2aa3d4612603dfb0f43baef6971f3e551dcffc604386d0"
+    },
+    {
+      "name": "map-regression/native-320-credits-below-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/map-regression/native-320-credits-below-map.png",
+      "bytes": 177315,
+      "sha256": "2a922f7b03d3ed88314dda24b78b0e10f6809bce690368fe4e355b5afce9b767"
+    },
+    {
+      "name": "map-regression/native-320-menu.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/map-regression/native-320-menu.png",
+      "bytes": 233910,
+      "sha256": "05279a6bc5827b8eede64cb08be0dc1e53ae089a795734ae769c2277e3a9b80d"
+    },
+    {
+      "name": "map-regression/native-320-regional-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/map-regression/native-320-regional-map.png",
+      "bytes": 157595,
+      "sha256": "11dc9c83572b0204a2a9968843fb612359044987724440d1eaa8ef53a666b9ee"
+    },
+    {
+      "name": "map-regression/native-320.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/map-regression/native-320.json",
+      "bytes": 2076,
+      "sha256": "a7c8f730934b1ad472b27cbc2d727f36421d0f646335336dfecb7823bac1732b"
+    }
+  ],
+  "checksum_file": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/SHA256SUMS.txt",
+  "remote_verification_file": "C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router/REMOTE-VERIFIED.json",
+  "branches": [
+    "develop/v3.8",
+    "WSP-3.8.xx"
+  ],
+  "synchronization": "Final branch HEAD adds only this delivery evidence after the exact packaged source. Fresh remote refs are recorded in REMOTE-VERIFIED.json and the final handoff.",
+  "release_requirements": {
+    "weatherrouter_public_target": "1.0.5 FINAL",
+    "order": [
+      "WeatherRouter FINAL",
+      "Weather Station Premium 3.8 FINAL"
+    ],
+    "final_compatibility_verified": false,
+    "compatibility_gate": "OPEN: mandatory before WSP finalization",
+    "pme_integration_this_cycle": false
+  },
+  "weatherrouter_changed": false,
+  "pme_changed": false,
+  "installed": false,
+  "final_approved": false,
+  "acceptance": "STOPP zur manuellen DEV-Abnahme auf VM109; keine Installation/Neustarts/FINAL-/PROD-Freigabe."
+}
