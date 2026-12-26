@@ -1,7 +1,7 @@
 {
   "version": "3.8.64 DEV",
   "baseline": "25ebb0a788296c5e038ef8d4f51165a6470910b2",
-  "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+  "runtime_manifest_sha256": "3de56562d97130fdb3509bb8f7881514d964a73f5d1b83c39ed84d34993b9f18",
   "unit_tests": {
     "passed": 28,
     "failed": 0
@@ -12,7 +12,7 @@
       "version": "3.8.64 DEV",
       "width": 320,
       "portable": false,
-      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "runtime_manifest_sha256": "3de56562d97130fdb3509bb8f7881514d964a73f5d1b83c39ed84d34993b9f18",
       "menu": {
         "children": 3,
         "first": "HA-ICON",
@@ -20,6 +20,11 @@
         "buttonHeight": 79,
         "overflow": 1,
         "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "dialog": {
+        "overflow": 0,
+        "boxRight": 289,
+        "viewport": 320
       },
       "checks": [
         {
@@ -83,7 +88,7 @@
       "version": "3.8.64 DEV",
       "width": 390,
       "portable": false,
-      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "runtime_manifest_sha256": "3de56562d97130fdb3509bb8f7881514d964a73f5d1b83c39ed84d34993b9f18",
       "menu": {
         "children": 3,
         "first": "HA-ICON",
@@ -91,6 +96,11 @@
         "buttonHeight": 71,
         "overflow": 1,
         "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "dialog": {
+        "overflow": 0,
+        "boxRight": 359,
+        "viewport": 390
       },
       "checks": [
         {
@@ -154,7 +164,7 @@
       "version": "3.8.64 DEV",
       "width": 768,
       "portable": false,
-      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "runtime_manifest_sha256": "3de56562d97130fdb3509bb8f7881514d964a73f5d1b83c39ed84d34993b9f18",
       "menu": {
         "children": 3,
         "first": "HA-ICON",
@@ -162,6 +172,11 @@
         "buttonHeight": 61,
         "overflow": 1,
         "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "dialog": {
+        "overflow": 0,
+        "boxRight": 736.5,
+        "viewport": 768
       },
       "checks": [
         {
@@ -225,7 +240,7 @@
       "version": "3.8.64 DEV",
       "width": 1280,
       "portable": false,
-      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "runtime_manifest_sha256": "3de56562d97130fdb3509bb8f7881514d964a73f5d1b83c39ed84d34993b9f18",
       "menu": {
         "children": 3,
         "first": "HA-ICON",
@@ -233,6 +248,11 @@
         "buttonHeight": 61,
         "overflow": 1,
         "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "dialog": {
+        "overflow": 0,
+        "boxRight": 992.5,
+        "viewport": 1280
       },
       "checks": [
         {
@@ -296,7 +316,7 @@
       "version": "3.8.64 DEV",
       "width": 390,
       "portable": true,
-      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "runtime_manifest_sha256": "3de56562d97130fdb3509bb8f7881514d964a73f5d1b83c39ed84d34993b9f18",
       "menu": {
         "children": 3,
         "first": "HA-ICON",
@@ -304,6 +324,11 @@
         "buttonHeight": 71,
         "overflow": 1,
         "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "dialog": {
+        "overflow": 0,
+        "boxRight": 359,
+        "viewport": 390
       },
       "checks": [
         {
