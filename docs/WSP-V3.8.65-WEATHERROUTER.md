@@ -30,13 +30,16 @@ Keine PME-Integration in diesem Releasezyklus, keine neue Engine/Abhängigkeit u
 
 Keine neuen Rastergrafiken. [Grafikinventar](WSP-V3.8.65-GRAFIKINVENTAR.json): alle 24 bestehenden Varianten und maximalen Bildgrößen erhalten, überprüfte identische Asset-Hashes. Mindestfaktor 5,222× aus dem bestehenden Alpha-/Contain-Nachweis. Neue Elemente sind Text, Links und native Eingabe-/Kopierbedienelemente.
 
-## Ausgeführte Prüfungen / Checkpoint
+## Ausgeführte Prüfungen
 
 - Beide vom Urheber vorgegebenen öffentlichen URLs am 26.12.2026 per lesendem HTTP-HEAD geprüft: **200 OK**. Das Web-Recherchewerkzeug konnte sie nicht öffnen; der direkte CLI-Abruf war erfolgreich. Keine privaten HTTP-Header/Cookies im Repository gespeichert. Erreichbarkeit beweist keine HACS-/Marketplace-Aufnahme und keine Produktkompatibilität.
 - `python tools/build-current-runtime.py`: 346 Runtime-Dateien synchronisiert.
 - `node --test frontend/tests/test-welcome.mjs frontend/tests/test-dwd-006-pro-mode.mjs`: **13/13 bestanden**; bestehende Tests nicht entfernt oder abgeschwächt.
 - `node tools/test-welcome-browser.cjs --smoke`: tatsächliche installierte ESM. Projekt-/Repository-Adresse und Optionalität, absichtliches Kopieren mit simulierter Clipboard-API, verweigerte API mit Vollauswahl, keine Bestätigung beim Kopieren; bisherige Zustandswechsel, Fokus, mehrere Karten, Reload, Rückwege, Setup-Vorrang, Speicherfehler und kurze 390×420-Ansicht bestanden. Der persönliche System-Clipboard wurde nicht überschrieben; reale Companion-/Safari-Kopierabnahme steht aus.
-- Größenprüfungen, portable Datei und Kartenregression werden im abschließenden QA-/Liefernachweis dokumentiert. Keine echte 1.0.5-FINAL-Abnahme behauptet.
+- `node tools/test-welcome-browser.cjs --layout-only --width=N`: alle sieben Breiten 320/360/390/480/768/1024/1280 bestanden (390 im Smoke-Lauf). Keine horizontale Dialogüberbreite, feste Schließen-/Startbereiche, korrekte öffentliche URLs und explizite Optionalität.
+- `python tools/build-welcome-preview.py`, `python frontend/build-demo.py --welcome --output …/Weather-Station-Premium-V3.8.65-DEV-Demo.html`, anschließend `node tools/test-welcome-browser.cjs --file=…/Weather-Station-Premium-V3.8.65-DEV-Demo.html`: tatsächliche Einzeldatei über file:// separat bei 390px bestanden, einschließlich Kopier-Simulation, verweigertem API-Zugriff, Reload, mehreren Karten und manuellen Rückwegen.
+- `WSP_WARNING_QA=…/map-regression node tools/test-map-footer-browser.cjs --width=320`: bisherige Kartenkorrekturen mit tatsächlicher installierter ESM erneut bestanden: Quellen unter der Karte, Deduplizierung/dynamische Quellen, Grid-/Menübreite, kein Dialogüberlauf, Stilwechsel/Zoom/HA-Updates ohne Canvas-Neubau und Aufräumen/Wiederöffnen samt regionaler Fachkarte.
+- [Maschinenlesbarer QA-Nachweis](WSP-V3.8.65-QA.json): 15 geschützte Quell-/Runtime-Dateien bytegleich zur Basis, darunter alle 3.8.64-Kartenkorrekturen; Hauptmodul ausschließlich Versionsmarker geändert, Integrationsmanifest ausschließlich Versionsnummer geändert. Lizenz-/Assetbäume unverändert. Keine echte 1.0.5-FINAL-Abnahme behauptet.
 
 ## Verbindlicher Kompatibilitäts-Prüfplan vor WSP FINAL
 

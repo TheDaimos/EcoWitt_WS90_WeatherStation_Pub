@@ -1,0 +1,971 @@
+{
+  "version": "3.8.65 DEV",
+  "baseline": "8c6757ff2bc426d1b1772700fc5b4a50e277a38f",
+  "runtime_manifest_sha256": "1a3d307ccee7baf394791f45af8bca0abcd7c9a029e852e40a1c7175ea03a136",
+  "unit_tests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "layouts": [
+    {
+      "width": 320,
+      "dialog": 300,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 727,
+      "closeTop": 27,
+      "overlap": 21.984375,
+      "images": [
+        {
+          "src": "http://127.0.0.1:58414/frontend/assets/close-premium.webp",
+          "width": 34,
+          "height": 34,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:58414/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+          "width": 193.59375,
+          "height": 66.84375,
+          "native": [
+            1280,
+            442
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:58414/frontend/assets/wsp-pro-stamp.webp",
+          "width": 48.390625,
+          "height": 34.15625,
+          "native": [
+            330,
+            233
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:58414/frontend/assets/weather.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:58414/frontend/assets/aie-04-wolke-tropfen.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:58414/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:58414/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        }
+      ],
+      "links": {
+        "project": "https://thedaimos.github.io/weather-router-pub/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "repository": "https://github.com/TheDaimos/weather-router-pub",
+        "readonly": true,
+        "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+      }
+    },
+    {
+      "width": 360,
+      "dialog": 340,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 727,
+      "closeTop": 27,
+      "overlap": 21.984375,
+      "images": [
+        {
+          "src": "http://127.0.0.1:55200/frontend/assets/close-premium.webp",
+          "width": 34,
+          "height": 34,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55200/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+          "width": 193.59375,
+          "height": 66.84375,
+          "native": [
+            1280,
+            442
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55200/frontend/assets/wsp-pro-stamp.webp",
+          "width": 48.390625,
+          "height": 34.15625,
+          "native": [
+            330,
+            233
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55200/frontend/assets/weather.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55200/frontend/assets/aie-04-wolke-tropfen.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55200/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55200/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        }
+      ],
+      "links": {
+        "project": "https://thedaimos.github.io/weather-router-pub/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "repository": "https://github.com/TheDaimos/weather-router-pub",
+        "readonly": true,
+        "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+      }
+    },
+    {
+      "width": 390,
+      "dialog": 370,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 727,
+      "closeTop": 27,
+      "overlap": 21.984375,
+      "images": [
+        {
+          "src": "http://127.0.0.1:57616/frontend/assets/close-premium.webp",
+          "width": 34,
+          "height": 34,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:57616/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+          "width": 193.59375,
+          "height": 66.84375,
+          "native": [
+            1280,
+            442
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:57616/frontend/assets/wsp-pro-stamp.webp",
+          "width": 48.390625,
+          "height": 34.15625,
+          "native": [
+            330,
+            233
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:57616/frontend/assets/weather.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:57616/frontend/assets/aie-04-wolke-tropfen.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:57616/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:57616/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        }
+      ],
+      "links": {
+        "project": "https://thedaimos.github.io/weather-router-pub/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "repository": "https://github.com/TheDaimos/weather-router-pub",
+        "readonly": true,
+        "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+      },
+      "clipboard": {
+        "simulated_write": true,
+        "manual_fallback": true,
+        "no_acknowledgement": true
+      }
+    },
+    {
+      "width": 480,
+      "dialog": 460,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 727,
+      "closeTop": 25,
+      "overlap": 21.984375,
+      "images": [
+        {
+          "src": "http://127.0.0.1:53978/frontend/assets/close-premium.webp",
+          "width": 34,
+          "height": 34,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53978/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+          "width": 193.59375,
+          "height": 66.84375,
+          "native": [
+            1280,
+            442
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53978/frontend/assets/wsp-pro-stamp.webp",
+          "width": 48.390625,
+          "height": 34.15625,
+          "native": [
+            330,
+            233
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53978/frontend/assets/weather.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53978/frontend/assets/aie-04-wolke-tropfen.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53978/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53978/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+          "width": 42,
+          "height": 42,
+          "native": [
+            512,
+            512
+          ]
+        }
+      ],
+      "links": {
+        "project": "https://thedaimos.github.io/weather-router-pub/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "repository": "https://github.com/TheDaimos/weather-router-pub",
+        "readonly": true,
+        "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+      }
+    },
+    {
+      "width": 768,
+      "dialog": 748,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 887,
+      "closeTop": 25,
+      "overlap": 24.796875,
+      "images": [
+        {
+          "src": "http://127.0.0.1:51801/frontend/assets/close-premium.webp",
+          "width": 34,
+          "height": 34,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:51801/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+          "width": 228.796875,
+          "height": 79,
+          "native": [
+            1280,
+            442
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:51801/frontend/assets/wsp-pro-stamp.webp",
+          "width": 56,
+          "height": 39.53125,
+          "native": [
+            330,
+            233
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:51801/frontend/assets/weather.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:51801/frontend/assets/aie-04-wolke-tropfen.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:51801/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:51801/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        }
+      ],
+      "links": {
+        "project": "https://thedaimos.github.io/weather-router-pub/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "repository": "https://github.com/TheDaimos/weather-router-pub",
+        "readonly": true,
+        "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+      }
+    },
+    {
+      "width": 1024,
+      "dialog": 760,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 887,
+      "closeTop": 25,
+      "overlap": 24.796875,
+      "images": [
+        {
+          "src": "http://127.0.0.1:55736/frontend/assets/close-premium.webp",
+          "width": 34,
+          "height": 34,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55736/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+          "width": 228.796875,
+          "height": 79,
+          "native": [
+            1280,
+            442
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55736/frontend/assets/wsp-pro-stamp.webp",
+          "width": 56,
+          "height": 39.53125,
+          "native": [
+            330,
+            233
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55736/frontend/assets/weather.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55736/frontend/assets/aie-04-wolke-tropfen.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55736/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:55736/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        }
+      ],
+      "links": {
+        "project": "https://thedaimos.github.io/weather-router-pub/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "repository": "https://github.com/TheDaimos/weather-router-pub",
+        "readonly": true,
+        "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+      }
+    },
+    {
+      "width": 1280,
+      "dialog": 760,
+      "overflow": 0,
+      "status": "absent",
+      "footerBottom": 887,
+      "closeTop": 25,
+      "overlap": 24.796875,
+      "images": [
+        {
+          "src": "http://127.0.0.1:53076/frontend/assets/close-premium.webp",
+          "width": 34,
+          "height": 34,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53076/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+          "width": 228.796875,
+          "height": 79,
+          "native": [
+            1280,
+            442
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53076/frontend/assets/wsp-pro-stamp.webp",
+          "width": 56,
+          "height": 39.53125,
+          "native": [
+            330,
+            233
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53076/frontend/assets/weather.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53076/frontend/assets/aie-04-wolke-tropfen.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53076/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "http://127.0.0.1:53076/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+          "width": 48,
+          "height": 48,
+          "native": [
+            512,
+            512
+          ]
+        }
+      ],
+      "links": {
+        "project": "https://thedaimos.github.io/weather-router-pub/",
+        "target": "_blank",
+        "rel": "noopener noreferrer",
+        "repository": "https://github.com/TheDaimos/weather-router-pub",
+        "readonly": true,
+        "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+      }
+    }
+  ],
+  "native": {
+    "version": "3.8.65 DEV",
+    "runtime_manifest_sha256": "1a3d307ccee7baf394791f45af8bca0abcd7c9a029e852e40a1c7175ea03a136",
+    "portable": false,
+    "checks": [
+      {
+        "width": 390,
+        "dialog": 370,
+        "overflow": 0,
+        "status": "absent",
+        "footerBottom": 727,
+        "closeTop": 27,
+        "overlap": 21.984375,
+        "images": [
+          {
+            "src": "http://127.0.0.1:57616/frontend/assets/close-premium.webp",
+            "width": 34,
+            "height": 34,
+            "native": [
+              512,
+              512
+            ]
+          },
+          {
+            "src": "http://127.0.0.1:57616/frontend/assets/quality/high/wsp-brand-lockup.webp?v=3.8.62",
+            "width": 193.59375,
+            "height": 66.84375,
+            "native": [
+              1280,
+              442
+            ]
+          },
+          {
+            "src": "http://127.0.0.1:57616/frontend/assets/wsp-pro-stamp.webp",
+            "width": 48.390625,
+            "height": 34.15625,
+            "native": [
+              330,
+              233
+            ]
+          },
+          {
+            "src": "http://127.0.0.1:57616/frontend/assets/weather.webp",
+            "width": 42,
+            "height": 42,
+            "native": [
+              1536,
+              1024
+            ]
+          },
+          {
+            "src": "http://127.0.0.1:57616/frontend/assets/aie-04-wolke-tropfen.webp",
+            "width": 42,
+            "height": 42,
+            "native": [
+              512,
+              512
+            ]
+          },
+          {
+            "src": "http://127.0.0.1:57616/frontend/assets/aie-03-schnee-glaettewarnung.webp",
+            "width": 42,
+            "height": 42,
+            "native": [
+              512,
+              512
+            ]
+          },
+          {
+            "src": "http://127.0.0.1:57616/frontend/assets/aie-03-nebel-strassenverkehr.webp",
+            "width": 42,
+            "height": 42,
+            "native": [
+              512,
+              512
+            ]
+          }
+        ],
+        "links": {
+          "project": "https://thedaimos.github.io/weather-router-pub/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "repository": "https://github.com/TheDaimos/weather-router-pub",
+          "readonly": true,
+          "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+        },
+        "clipboard": {
+          "simulated_write": true,
+          "manual_fallback": true,
+          "no_acknowledgement": true
+        }
+      }
+    ],
+    "interactions": {
+      "reload": true,
+      "multiple_cards": true,
+      "manual_settings": true,
+      "back": true,
+      "status_focus": true,
+      "setup_priority": true,
+      "manual_close": true,
+      "manual_escape": true,
+      "storage_denied": true,
+      "short_height": true,
+      "absent_discovery_calls": 0
+    },
+    "errors": []
+  },
+  "portable": {
+    "version": "3.8.65 DEV",
+    "runtime_manifest_sha256": "1a3d307ccee7baf394791f45af8bca0abcd7c9a029e852e40a1c7175ea03a136",
+    "portable": true,
+    "checks": [
+      {
+        "width": 390,
+        "dialog": 370,
+        "overflow": 0,
+        "status": "absent",
+        "footerBottom": 727,
+        "closeTop": 27,
+        "overlap": 21.984375,
+        "images": [
+          {
+            "src": "data:image/webp;base64,UklGRr55AgBXRUJQVlA4TLF5AgAv/8F/EA14EgBJkiRJkgIQkQgIGYD+/2AiFhU1s1xqOUT0fwLwf4sX8r+4/0Ib+M9vZf7DovBjyf4RCvH",
+            "width": 34,
+            "height": 34,
+            "native": [
+              512,
+              512
+            ]
+          },
+          {
+            "src": "data:image/webp;base64,UklGRrzvCABXRUJQVlA4TK/vCAAv/0RuEI1IjCRbbpuafe/j4DzkHzBASD4CiOj/BIBALHlUjICgICJAUoAA0RZAUGihA6g3rSTeyaO6Z8Q",
+            "width": 193.59375,
+            "height": 66.84375,
+            "native": [
+              1280,
+              442
+            ]
+          },
+          {
+            "src": "data:image/webp;base64,UklGRmqOAABXRUJQVlA4WAoAAAAQAAAASQEA6AAAQUxQSJc/AAABDAdtI0lSxfxZz9zeowMQEROwf8r8BvITCn1PsZm+Q7HZWj6Gsm0UYx5",
+            "width": 48.390625,
+            "height": 34.15625,
+            "native": [
+              330,
+              233
+            ]
+          },
+          {
+            "src": "data:image/webp;base64,UklGRjxhAgBXRUJQVlA4WAoAAAAQAAAA/wUA/wMAQUxQSJ2RAAABGYmRJMeNFFWDwXOI899gDEhqLYjo/wTwy/TT71KX+ZfO/ANx6e34gxE",
+            "width": 42,
+            "height": 42,
+            "native": [
+              1536,
+              1024
+            ]
+          },
+          {
+            "src": "data:image/webp;base64,UklGRkwGAQBXRUJQVlA4WAoAAAAQAAAA/wEA/wEAQUxQSMwhAAABsMb/t2ot0X+tvc996O60u7tbsRun7K4JEzsm7W6xu7sLY7AY0UEUAbG",
+            "width": 42,
+            "height": 42,
+            "native": [
+              512,
+              512
+            ]
+          },
+          {
+            "src": "data:image/webp;base64,UklGRjKOAQBXRUJQVlA4WAoAAAAQAAAA/wEA/wEAQUxQSIIdAAAB0IZtt2q3rfaOMbZBkiWDDLHDaaBOCqFimFPmMJ/zlZNyGyg37bnKDRX",
+            "width": 42,
+            "height": 42,
+            "native": [
+              512,
+              512
+            ]
+          },
+          {
+            "src": "data:image/webp;base64,UklGRkItAQBXRUJQVlA4WAoAAAAQAAAA/wEA/wEAQUxQSEMfAAAB8Idtt2o50fbdc46xdpKqSlkKEoIFCcEdgtMuyNNY64M3LbyN9yM4/bS",
+            "width": 42,
+            "height": 42,
+            "native": [
+              512,
+              512
+            ]
+          }
+        ],
+        "links": {
+          "project": "https://thedaimos.github.io/weather-router-pub/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "repository": "https://github.com/TheDaimos/weather-router-pub",
+          "readonly": true,
+          "optional": "WeatherRouter ist eine vollständig optionale, separate Home-Assistant-Integration. Deine Wetterstation funktioniert weiterhin auch ohne WeatherRouter."
+        },
+        "clipboard": {
+          "simulated_write": true,
+          "manual_fallback": true,
+          "no_acknowledgement": true
+        }
+      }
+    ],
+    "interactions": {
+      "reload": true,
+      "multiple_cards": true,
+      "manual_settings": true,
+      "back": true,
+      "status_focus": false,
+      "setup_priority": false,
+      "manual_close": true,
+      "manual_escape": true,
+      "storage_denied": false,
+      "short_height": false,
+      "absent_discovery_calls": 0
+    },
+    "errors": []
+  },
+  "map_regression": {
+    "source": "Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance",
+    "version": "3.8.65 DEV",
+    "width": 320,
+    "portable": false,
+    "runtime_manifest_sha256": "1a3d307ccee7baf394791f45af8bca0abcd7c9a029e852e40a1c7175ea03a136",
+    "menu": {
+      "children": 3,
+      "first": "HA-ICON",
+      "labelWidth": 160,
+      "buttonHeight": 79,
+      "overflow": 1,
+      "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+    },
+    "dialog": {
+      "overflow": 0,
+      "boxRight": 289,
+      "viewport": 320
+    },
+    "checks": [
+      {
+        "stage": "fallback",
+        "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+        "links": [
+          "https://openfreemap.org/",
+          "https://www.openmaptiles.org/",
+          "https://www.openstreetmap.org/copyright"
+        ],
+        "below": true,
+        "inside": false,
+        "mapControls": 0,
+        "creditCount": 1,
+        "overflow": 0,
+        "summaryDisplay": "none",
+        "canvasSame": true,
+        "creditsSame": true
+      },
+      {
+        "stage": "source-deduplicated",
+        "text": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+        "links": [
+          "https://openfreemap.org/",
+          "https://www.openmaptiles.org/",
+          "https://www.openstreetmap.org/copyright"
+        ],
+        "below": true,
+        "inside": false,
+        "mapControls": 0,
+        "creditCount": 1,
+        "overflow": 0,
+        "summaryDisplay": "none",
+        "canvasSame": true,
+        "creditsSame": true
+      },
+      {
+        "stage": "style-zoom-update",
+        "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+        "links": [
+          "https://openfreemap.org/",
+          "https://www.openmaptiles.org/",
+          "https://www.openstreetmap.org/copyright"
+        ],
+        "below": true,
+        "inside": false,
+        "mapControls": 0,
+        "creditCount": 1,
+        "overflow": 0,
+        "summaryDisplay": "none",
+        "canvasSame": true,
+        "creditsSame": true
+      }
+    ],
+    "lifecycle_cleanup": true,
+    "regional_shared_footer": true,
+    "errors": []
+  },
+  "protected": [
+    {
+      "path": "frontend/dwd-map.js",
+      "sha256": "5c4223023213574b0109b03ee78fa4535db0f5b7e7e0160162e83e1d5c404003",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/warning-center.js",
+      "sha256": "ae10644588a41a7ea5baf2b72725e10c7e5960ec55f7453ef1b2434b8b944874",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/pro-diagnostics.js",
+      "sha256": "3314c35735e25de971d380ac3a318ca4794838325f3f9a0ad42cd434d26a7489",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/fachkarten.js",
+      "sha256": "c8d931a7fca35f6d3136194f45a26e47b95e515497c145237f819ff4eb93e6a1",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/about.js",
+      "sha256": "165e6c2666f0c3f068fe4b67989bb5daab0830816d6dd891270da41451439a85",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/aie.js",
+      "sha256": "1d75c0c4aa538a3ed74f90df61628f6d4ee6b8e3d817478c623049da1a0decbd",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/configuration-center.js",
+      "sha256": "a81825192b4a4c043d88fd15f8bc6971ee1e84be3fded1031449bd988e001588",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/warning-assessment.js",
+      "sha256": "9b4fa9a6790bcc953f2e95d49216315d2c6d93d2bbb3d110b2c0d83c246df3fa",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/hazards.js",
+      "sha256": "9a39252ff02385419af305a5eef86fbe06150babf7fe4760b9c6275cb1a15eaf",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/dwd-messages.js",
+      "sha256": "af80b3d7fc97752a8b389761a9fb2cb7bacb7943cb8599166625c5684ed553e5",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/weather-effects.js",
+      "sha256": "761507403d605f8f972f40628a6ab5e12b8feaa03bcadb38a8beed591dc95e65",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/ecowitt_ws90_pkg.yaml",
+      "sha256": "9df5650fde3118f193efdd38468306b5bf77f19d12785415816d68b417113af2",
+      "unchanged": true
+    },
+    {
+      "path": "custom_components/weather_station_premium/www/runtime/dwd-map.js",
+      "sha256": "5c4223023213574b0109b03ee78fa4535db0f5b7e7e0160162e83e1d5c404003",
+      "unchanged": true
+    },
+    {
+      "path": "custom_components/weather_station_premium/www/runtime/warning-center.js",
+      "sha256": "ae10644588a41a7ea5baf2b72725e10c7e5960ec55f7453ef1b2434b8b944874",
+      "unchanged": true
+    },
+    {
+      "path": "custom_components/weather_station_premium/www/runtime/pro-diagnostics.js",
+      "sha256": "3314c35735e25de971d380ac3a318ca4794838325f3f9a0ad42cd434d26a7489",
+      "unchanged": true
+    }
+  ],
+  "main_source_only_version_marker_changed": true,
+  "manifest_only_version_changed": true,
+  "assets_and_licenses_unchanged": true,
+  "public_urls_http_status": {
+    "https://thedaimos.github.io/weather-router-pub/": 200,
+    "https://github.com/TheDaimos/weather-router-pub": 200
+  },
+  "clipboard": "Isolated simulated clipboard writes and denial fallback; personal system clipboard not touched",
+  "weatherrouter_1_0_5_final_compatibility": "OPEN: mandatory before WSP FINAL; no real FINAL artifact/system acceptance in this iteration",
+  "pme_integration": false,
+  "installed": false,
+  "final_approved": false
+}

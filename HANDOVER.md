@@ -2,7 +2,7 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
-**V3.8.65 DEV · verbindlicher WeatherRouter-Nachtrag zur Begrüßung.** Mehrwert, autorisierte öffentliche Projektseite und Repository-URL zum Kopieren; optionale separate HA-Integration. [Technische Übergabe und verbindlicher Prüfplan](docs/WSP-V3.8.65-WEATHERROUTER.md). **Release-Reihenfolge: WeatherRouter 1.0.5 FINAL vor WSP 3.8 FINAL. Kompatibilität mit dem tatsächlichen öffentlichen FINAL-Build bleibt ungeprüft und vor WSP-Finalisierung verpflichtend.** Die 3.8.64-Karten-/Warnungscenter-/Überlaufkorrekturen bleiben erhalten. Keine PME-Integration in diesem Releasezyklus. 13 gezielte Tests und erster nativer Browser-Smoke bestanden; abschließende QA und [Liefernachweis](docs/WSP-V3.8.65-DELIVERY.json) folgen. Rückfall `8c6757ff2bc426d1b1772700fc5b4a50e277a38f`. Keine VM-/FINAL-/PROD-Freigabe.
+**V3.8.65 DEV · verbindlicher WeatherRouter-Nachtrag zur Begrüßung.** Mehrwert, autorisierte öffentliche Projektseite und Repository-URL zum Kopieren; optionale separate HA-Integration. [Technische Übergabe und verbindlicher Prüfplan](docs/WSP-V3.8.65-WEATHERROUTER.md). **Release-Reihenfolge: WeatherRouter 1.0.5 FINAL vor WSP 3.8 FINAL. Kompatibilität mit dem tatsächlichen öffentlichen FINAL-Build bleibt ungeprüft und vor WSP-Finalisierung verpflichtend.** Die 3.8.64-Karten-/Warnungscenter-/Überlaufkorrekturen bleiben erhalten. Keine PME-Integration in diesem Releasezyklus. 13 gezielte Tests, sieben Breiten, native Kopier-/Rückwegprüfung, separate Portable-Datei und Kartenregression bei 320px bestanden. [QA-Nachweis](docs/WSP-V3.8.65-QA.json); [Liefernachweis](docs/WSP-V3.8.65-DELIVERY.json). Rückfall `8c6757ff2bc426d1b1772700fc5b4a50e277a38f`. Keine VM-/FINAL-/PROD-Freigabe.
 
 ---
 
