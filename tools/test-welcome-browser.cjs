@@ -1,7 +1,7 @@
 /* Targeted installed-ESM / portable-artifact browser test, synthetic HA only. */
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {spawn,execFileSync}=require('node:child_process');
-const repo=path.resolve(__dirname,'..'),out=process.env.WSP_WARNING_QA||'C:/Git/Work/Artifacts/WSP-3.8.63-Welcome';
+const repo=path.resolve(__dirname,'..'),out=process.env.WSP_WARNING_QA||'C:/Git/Work/Artifacts/WSP-3.8.65-Welcome-Router';
 const manifestSHA=()=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(repo,'custom_components/weather_station_premium/www/runtime-manifest.json'))).digest('hex'),testedManifest=manifestSHA();
 fs.mkdirSync(out,{recursive:true});
 const site=http.createServer((req,res)=>{
@@ -74,7 +74,19 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
    await retry(()=>js(`[...${dlg}.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)`));
    const state=await js(`(()=>{const d=${dlg},f=d.querySelector('footer').getBoundingClientRect(),c=d.querySelector('.welcome-close').getBoundingClientRect(),l=d.querySelector('.welcome-logo').getBoundingClientRect(),p=d.querySelector('.welcome-pro').getBoundingClientRect();return {width,dialog:d.getBoundingClientRect().width,overflow:d.scrollWidth-d.clientWidth,status:d.querySelector('[data-welcome-status]').dataset.status,footerBottom:f.bottom,closeTop:c.top,overlap:l.right-p.left,images:[...d.querySelectorAll('img')].map(i=>({src:i.getAttribute('src').slice(0,130),width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,native:[i.naturalWidth,i.naturalHeight]}))}})()`.replace('return {width,','return {width:'+width+','));
    assert.ok(state.overflow<=1&&state.dialog<=width,JSON.stringify(state));assert.ok(state.footerBottom<= (width>=768?900:740));assert.ok(state.closeTop>=0&&state.overlap>0);assert.equal(state.status,'absent');assert.equal(await js('window.welcomeDemo.calls()'),0);
-   await picture(width+'-absent');checks.push(state);console.log('width '+width+' passed');
+   await picture(width+'-absent');
+   const links=await js(`(()=>{const d=${dlg},a=d.querySelector('.welcome-router-link'),i=d.querySelector('[data-welcome-repository]');return {project:a.href,target:a.target,rel:a.rel,repository:i.value,readonly:i.readOnly,optional:d.querySelector('.welcome-router-optional').textContent}})()`);
+   assert.equal(links.project,'https://thedaimos.github.io/weather-router-pub/');assert.equal(links.repository,'https://github.com/TheDaimos/weather-router-pub');assert.equal(links.target,'_blank');assert.ok(links.rel.includes('noopener')&&links.readonly);assert.match(links.optional,/vollständig optionale, separate Home-Assistant-Integration/);
+   await js(`${dlg}.querySelector('.welcome-router-link').scrollIntoView({block:'center'})`);await picture(width+'-router-introduction');state.links=links;
+   if(single||portable){
+    await js(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.qaCopiedURL=text;}}});${dlg}.querySelector('[data-welcome-copy]').click()`);
+    await retry(()=>js(`${dlg}.querySelector('[data-welcome-copy-status]').textContent==='Repository-URL kopiert.'`));assert.equal(await js('window.qaCopiedURL'),links.repository);
+    assert.equal(await js("localStorage.getItem('wsp.welcome.v3.8.seen')"),null);assert.ok(await js(`${dlg}.open`));
+    await js(`navigator.clipboard.writeText=async()=>{throw Error('QA clipboard denied')};${dlg}.querySelector('[data-welcome-copy]').click()`);
+    await retry(()=>js(`${dlg}.querySelector('[data-welcome-copy-status]').textContent.includes('URL ist markiert')`));
+    assert.ok(await js(`(()=>{const i=${dlg}.querySelector('[data-welcome-repository]');return ${root}.activeElement===i&&i.selectionStart===0&&i.selectionEnd===i.value.length})()`));state.clipboard={simulated_write:true,manual_fallback:true,no_acknowledgement:true};
+   }
+   checks.push(state);console.log('width '+width+' passed');
    const view=await js(`${card}._viewChoice`);await js(`${dlg}.querySelector('[data-welcome-action=start]').click()`);assert.equal(await js(`${card}._viewChoice`),view);
    assert.equal(await js("localStorage.getItem('wsp.welcome.v3.8.seen')"),'1');
   }

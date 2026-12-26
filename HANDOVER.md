@@ -2,6 +2,12 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
+**V3.8.65 DEV · verbindlicher WeatherRouter-Nachtrag zur Begrüßung.** Mehrwert, autorisierte öffentliche Projektseite und Repository-URL zum Kopieren; optionale separate HA-Integration. [Technische Übergabe und verbindlicher Prüfplan](docs/WSP-V3.8.65-WEATHERROUTER.md). **Release-Reihenfolge: WeatherRouter 1.0.5 FINAL vor WSP 3.8 FINAL. Kompatibilität mit dem tatsächlichen öffentlichen FINAL-Build bleibt ungeprüft und vor WSP-Finalisierung verpflichtend.** Die 3.8.64-Karten-/Warnungscenter-/Überlaufkorrekturen bleiben erhalten. Keine PME-Integration in diesem Releasezyklus. 13 gezielte Tests und erster nativer Browser-Smoke bestanden; abschließende QA und [Liefernachweis](docs/WSP-V3.8.65-DELIVERY.json) folgen. Rückfall `8c6757ff2bc426d1b1772700fc5b4a50e277a38f`. Keine VM-/FINAL-/PROD-Freigabe.
+
+---
+
+Vorheriger Stand:
+
 **V3.8.64 DEV · Kartenquellen und Warnungsmenü korrigiert.** OpenFreeMap-/OpenMapTiles-/OpenStreetMap-Quellen dauerhaft unter der Karte, keine verdeckende Bubble oder doppelte Attribution. Warnungscenter-Menüeintrag mit korrekter Textspalte. [Ursache, Module, QA und Grenzen](docs/WSP-V3.8.64-KARTENQUELLEN.md); [Liefernachweis](docs/WSP-V3.8.64-DELIVERY.json). 28 gezielte Tests, vier native Browserbreiten und die separat geladene Portable-Datei bestanden. [QA-Nachweis](docs/WSP-V3.8.64-QA.json); Paket- und Remote-Nachweise im Liefernachweis. Rückfall `25ebb0a788296c5e038ef8d4f51165a6470910b2`. Willkommen/Über/Footer/AIE/WR/PME unverändert. Keine VM-/FINAL-Freigabe.
 
 ---

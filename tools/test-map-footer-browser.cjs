@@ -29,7 +29,7 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:portable?'file:///'+portable.replaceAll('\\','/'):'http://127.0.0.1:'+site.address().port+'/frontend/preview-warnings.html'});await retry(()=>js('!!window.warningDemo'));
   const card='window.warningDemo.card',root=card+'.shadowRoot';
-  assert.equal(await js(`${card}.frontendVersion`),'3.8.64 DEV');
+  assert.equal(await js(`${card}.frontendVersion`),fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim());
   const picture=async name=>{const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,(portable?'portable-':'native-')+width+'-'+name+'.png'),Buffer.from(r.data,'base64'));};
   await js(`${card}._openViewMenu()`);
   const menu=await js(`(()=>{const b=${root}.querySelector('.menu [data-open-dwd-warnings]'),t=b.children[1],r=t.getBoundingClientRect();return {children:b.children.length,first:b.firstElementChild.tagName,labelWidth:r.width,buttonHeight:b.getBoundingClientRect().height,overflow:b.scrollWidth-b.clientWidth,text:t.textContent}})()`);
@@ -59,7 +59,7 @@ async function retry(fn){const until=Date.now()+40000;while(Date.now()<until){tr
   await js(`${card}._openViewMenu();${root}.querySelector('[data-fachkarte=region]').click()`);await retry(()=>js(`!!${root}.querySelector('.dwd-map-credits')`));
   assert.equal(await js(`${root}.querySelector('.dwd-map-slot').contains(${root}.querySelector('.dwd-map-credits'))`),false);
   await picture('regional-map');await js(`${card}._closeMenu()`);
-  assert.deepEqual(errors,[]);assert.equal(manifestSHA(),testedManifest);const result={source:'Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance',version:'3.8.64 DEV',width,portable:!!portable,runtime_manifest_sha256:testedManifest,menu,dialog,checks,lifecycle_cleanup:true,regional_shared_footer:true,errors};
+  assert.deepEqual(errors,[]);assert.equal(manifestSHA(),testedManifest);const result={source:'Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance',version:fs.readFileSync(path.join(repo,'VERSION'),'utf8').trim(),width,portable:!!portable,runtime_manifest_sha256:testedManifest,menu,dialog,checks,lifecycle_cleanup:true,regional_shared_footer:true,errors};
   fs.writeFileSync(path.join(out,(portable?'portable':'native')+'-'+width+'.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({width,portable:!!portable,checks:checks.length,errors}));
  }finally{socket?.close();edge.kill();site.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,5 +1,11 @@
 # V1.3.0 DEV backlog
 
+## Verbindliche Release-Reihenfolge für WSP 3.8
+
+- WeatherRouter wird zuerst als öffentliche Version **1.0.5 FINAL** finalisiert.
+- Vor WSP-Finalisierung muss die endgültige Kompatibilität mit diesem tatsächlichen FINAL-Build nachgewiesen und dokumentiert werden; derzeit **offen**. [Prüfplan und Willkommens-Nachtrag V3.8.65](WSP-V3.8.65-WEATHERROUTER.md).
+- WeatherRouter bleibt eine vollständig optionale, separate HA-Integration. Keine PME-Integration in diesem Releasezyklus. Keine FINAL-/PROD-Freigabe durch diesen DEV-Auftrag.
+
 ## Aktuelle DEV-Einführung
 
 - [WSP-WELCOME-001 · V3.8.63](WSP-WELCOME-001-V3.8.63.md): zusätzliche Einführung vorhandener 3.8-PRO-Funktionen; DEV-Abnahme ausstehend. Kein PME-/LIVE-/3D-Umfang.

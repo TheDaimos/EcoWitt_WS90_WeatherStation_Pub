@@ -1,3 +1,7 @@
+## 3.8.65 – 2026-12-26 · DEV
+- Willkommensfenster mit WeatherRouter-Mehrwert, öffentlicher Projektseite und kopierbarer Repository-URL für HACS / Marketplace erweitert. Optionale separate Integration, manuelle Kopierauswahl bei verweigertem Clipboard-Zugriff; Bestätigung der Versionsfamilie bleibt unverändert.
+- Verbindliche Release-Reihenfolge und offener Kompatibilitätsnachweis: WeatherRouter 1.0.5 FINAL vor WSP 3.8 FINAL. Keine PME-Integration; Kartenattribution, Warnungscenter und Dialogüberlauf-Korrekturen aus 3.8.64 erhalten. [Bericht und Prüfplan](docs/WSP-V3.8.65-WEATHERROUTER.md). Keine Installation oder FINAL-/PROD-Freigabe.
+
 ## 3.8.64 – 2026-12-25 · DEV
 - Kartenquellen dauerhaft unter der Karte statt als verdeckende OpenFreeMap-Bubble. Native dynamische Quellenaggregation und Links erhalten; keine doppelte feste Zusatzattribution. Stilwechsel, Fallback und Lifecycle geprüft.
 - Warnungscenter-Eintrag im Ansichtsmenü mit korrekter Icon-/Text-/Chevron-Spalte. Keine Änderung an Warnungsbewertung, Begrüßung, Über-Ansicht, Footer, WeatherRouter oder PME. [Bericht und gezielte QA](docs/WSP-V3.8.64-KARTENQUELLEN.md). Keine Installation oder FINAL-Freigabe.
