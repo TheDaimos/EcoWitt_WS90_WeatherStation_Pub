@@ -33,7 +33,7 @@ export function centerItems(data,w,filters,now=Date.now()){
 }
 export function warningCenterMenu(c){
  const installed=(c._rawHass||c._hass)?.config?.components?.includes('weather_router');
- return installed||routerCapabilityState(c).status==='ready'?'<button class="choice view-choice" data-open-dwd-warnings><span>Amtliche Wetterwarnungen<small>Warnungscenter · Standort, Umgebung & Verlauf</small></span><span>›</span></button>':'';
+ return installed||routerCapabilityState(c).status==='ready'?'<button class="choice view-choice" data-open-dwd-warnings><ha-icon icon="mdi:alert-outline"></ha-icon><span>Amtliche Wetterwarnungen<small>Warnungscenter · Standort, Umgebung & Verlauf</small></span><span>›</span></button>':'';
 }
 
 export function openWarningCenter(c,asset,{hazard=null,warningId=null}={}){

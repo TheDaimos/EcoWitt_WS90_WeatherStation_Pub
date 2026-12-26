@@ -1,0 +1,416 @@
+{
+  "version": "3.8.64 DEV",
+  "baseline": "25ebb0a788296c5e038ef8d4f51165a6470910b2",
+  "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+  "unit_tests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "runs": [
+    {
+      "source": "Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance",
+      "version": "3.8.64 DEV",
+      "width": 320,
+      "portable": false,
+      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "menu": {
+        "children": 3,
+        "first": "HA-ICON",
+        "labelWidth": 160,
+        "buttonHeight": 79,
+        "overflow": 1,
+        "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "checks": [
+        {
+          "stage": "fallback",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "source-deduplicated",
+          "text": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "style-zoom-update",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        }
+      ],
+      "lifecycle_cleanup": true,
+      "regional_shared_footer": true,
+      "errors": []
+    },
+    {
+      "source": "Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance",
+      "version": "3.8.64 DEV",
+      "width": 390,
+      "portable": false,
+      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "menu": {
+        "children": 3,
+        "first": "HA-ICON",
+        "labelWidth": 230,
+        "buttonHeight": 71,
+        "overflow": 1,
+        "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "checks": [
+        {
+          "stage": "fallback",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "source-deduplicated",
+          "text": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "style-zoom-update",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        }
+      ],
+      "lifecycle_cleanup": true,
+      "regional_shared_footer": true,
+      "errors": []
+    },
+    {
+      "source": "Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance",
+      "version": "3.8.64 DEV",
+      "width": 768,
+      "portable": false,
+      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "menu": {
+        "children": 3,
+        "first": "HA-ICON",
+        "labelWidth": 365,
+        "buttonHeight": 61,
+        "overflow": 1,
+        "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "checks": [
+        {
+          "stage": "fallback",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "source-deduplicated",
+          "text": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "style-zoom-update",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        }
+      ],
+      "lifecycle_cleanup": true,
+      "regional_shared_footer": true,
+      "errors": []
+    },
+    {
+      "source": "Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance",
+      "version": "3.8.64 DEV",
+      "width": 1280,
+      "portable": false,
+      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "menu": {
+        "children": 3,
+        "first": "HA-ICON",
+        "labelWidth": 365,
+        "buttonHeight": 61,
+        "overflow": 1,
+        "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "checks": [
+        {
+          "stage": "fallback",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "source-deduplicated",
+          "text": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "style-zoom-update",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        }
+      ],
+      "lifecycle_cleanup": true,
+      "regional_shared_footer": true,
+      "errors": []
+    },
+    {
+      "source": "Actual installed ESM / actual portable artifact, synthetic HA and offline base map; no real DWD/device acceptance",
+      "version": "3.8.64 DEV",
+      "width": 390,
+      "portable": true,
+      "runtime_manifest_sha256": "1d703e33255ee78bb3a786b54c67959780196ea2b06f49058c6911c6e56d5546",
+      "menu": {
+        "children": 3,
+        "first": "HA-ICON",
+        "labelWidth": 230,
+        "buttonHeight": 71,
+        "overflow": 1,
+        "text": "Amtliche WetterwarnungenWarnungscenter · Standort, Umgebung & Verlauf"
+      },
+      "checks": [
+        {
+          "stage": "fallback",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "source-deduplicated",
+          "text": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        },
+        {
+          "stage": "style-zoom-update",
+          "text": "OpenFreeMap © OpenMapTiles Daten von OpenStreetMap",
+          "links": [
+            "https://openfreemap.org/",
+            "https://www.openmaptiles.org/",
+            "https://www.openstreetmap.org/copyright"
+          ],
+          "below": true,
+          "inside": false,
+          "mapControls": 0,
+          "creditCount": 1,
+          "overflow": 0,
+          "summaryDisplay": "none",
+          "canvasSame": true,
+          "creditsSame": true
+        }
+      ],
+      "lifecycle_cleanup": true,
+      "regional_shared_footer": true,
+      "errors": []
+    }
+  ],
+  "protected": [
+    {
+      "path": "frontend/welcome.js",
+      "sha256": "3ee0c4e64c6befca4e2b80e9ecd5fa59b1637aaed87fe4c517469a23158232b3",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/about.js",
+      "sha256": "165e6c2666f0c3f068fe4b67989bb5daab0830816d6dd891270da41451439a85",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/aie.js",
+      "sha256": "1d75c0c4aa538a3ed74f90df61628f6d4ee6b8e3d817478c623049da1a0decbd",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/configuration-center.js",
+      "sha256": "a81825192b4a4c043d88fd15f8bc6971ee1e84be3fded1031449bd988e001588",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/warning-assessment.js",
+      "sha256": "9b4fa9a6790bcc953f2e95d49216315d2c6d93d2bbb3d110b2c0d83c246df3fa",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/hazards.js",
+      "sha256": "9a39252ff02385419af305a5eef86fbe06150babf7fe4760b9c6275cb1a15eaf",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/dwd-messages.js",
+      "sha256": "af80b3d7fc97752a8b389761a9fb2cb7bacb7943cb8599166625c5684ed553e5",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/ecowitt_ws90_pkg.yaml",
+      "sha256": "9df5650fde3118f193efdd38468306b5bf77f19d12785415816d68b417113af2",
+      "unchanged": true
+    }
+  ],
+  "assets_licenses_unchanged": true,
+  "new_raster_assets": 0,
+  "installed": false,
+  "real_device_acceptance": false,
+  "limitations": [
+    "Offline simulated basemap and synthetic source metadata; no live DWD or real device acceptance",
+    "iOS/iPad/Safari manual acceptance pending"
+  ]
+}

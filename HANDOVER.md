@@ -2,6 +2,12 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
+**V3.8.64 DEV · Kartenquellen und Warnungsmenü korrigiert.** OpenFreeMap-/OpenMapTiles-/OpenStreetMap-Quellen dauerhaft unter der Karte, keine verdeckende Bubble oder doppelte Attribution. Warnungscenter-Menüeintrag mit korrekter Textspalte. [Ursache, Module, QA und Grenzen](docs/WSP-V3.8.64-KARTENQUELLEN.md); [Liefernachweis](docs/WSP-V3.8.64-DELIVERY.json). 28 gezielte Tests, vier native Browserbreiten und die separat geladene Portable-Datei bestanden. [QA-Nachweis](docs/WSP-V3.8.64-QA.json); Paket- und Remote-Nachweise im Liefernachweis. Rückfall `25ebb0a788296c5e038ef8d4f51165a6470910b2`. Willkommen/Über/Footer/AIE/WR/PME unverändert. Keine VM-/FINAL-Freigabe.
+
+---
+
+Vorheriger Stand:
+
 **V3.8.63 DEV · WSP-WELCOME-001: Umsetzung und gezielte QA abgeschlossen.** Eigenständige Begrüßung, optionale PRO-Statusanzeige, familienweiter Browser-Schlüssel und zusätzlicher Einstellungsmenüpunkt implementiert. [Technische Übergabe und ausgeführte QA](docs/WSP-WELCOME-001-V3.8.63.md). 29 gezielte JS-Tests, sieben Browserbreiten, vier Vorher-Nachher-Paare, native Interaktionen und separat geprüfte Portable-Demo bestanden. [QA-Nachweis](docs/WSP-WELCOME-001-QA.json), [Grafikinventar](docs/WSP-WELCOME-001-GRAFIKINVENTAR.json). Paketierung/abschließender Remote-Abgleich werden im [Liefernachweis](docs/WSP-WELCOME-001-DELIVERY.json) dokumentiert. Rückfall `f8271ed28a8270b8ee8e4294f92867a4f7d7dbee`. WeatherRouter unverändert; keine VM-/FINAL-Freigabe.
 
 ---

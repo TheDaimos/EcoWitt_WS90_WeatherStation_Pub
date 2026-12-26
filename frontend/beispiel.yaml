@@ -1,3 +1,5 @@
+# V3.8.64 DEV · Kartenquellen unter der Karte; Warnungsmenü korrigiert.
+# Keine neue YAML-Option; vorhandene Kartenstile und Begrüßungsbestätigung bleiben erhalten.
 # V3.8.63 DEV · Keine neue YAML-Option: „Neu in Version 3.8“ in Einstellungen.
 # Automatische Begrüßung nach Einrichtung; nur bewusstes Schließen/Starten bestätigt
 # browserweit die Familie 3.8 (wsp.welcome.v3.8.seen=1), keine Sensor-/Standortdaten.

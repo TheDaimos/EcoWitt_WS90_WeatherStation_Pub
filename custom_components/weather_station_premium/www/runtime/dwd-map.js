@@ -191,6 +191,17 @@ export function refreshDwdRadar(c){
   if(maps.get(c)===e)updateDwdMap(c,{radar,opera});
  }).finally(()=>{e.busy=false;if(e.queued){e.queued=false;refreshDwdRadar(c);}});
 }
+/* Keep MapLibre's live source attribution and lifecycle, but place it adjacent to
+   the map. A separate fallback covers pending/offline source metadata only. */
+function mountMapCredits(ml,map,slot,foot,entry){
+ const control=new ml.AttributionControl({compact:false});map.addControl(control);
+ const native=slot.querySelector('.maplibregl-ctrl-attrib');
+ const credits=document.createElement('div');credits.className='dwd-map-credits';credits.setAttribute('aria-label','Kartenquellen');
+ const fallback=document.createElement('span');fallback.innerHTML=ATTRIBUTION;
+ if(native)credits.append(native);credits.append(fallback);foot.after(credits);slot._credits=credits;
+ const paint=()=>{fallback.hidden=!!native&&!native.classList.contains('maplibregl-attrib-empty')&&!!native.querySelector('.maplibregl-ctrl-attrib-inner')?.textContent.trim();};
+ paint();if(native){entry.creditObserver=new MutationObserver(paint);entry.creditObserver.observe(native,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});}
+}
 /* slot: sichtbares .dwd-map-slot-Element. state: {lat,lon,radius,lightning}. */
 export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject=null}={}){
  if(!slot)return null;const cur=maps.get(c);
@@ -210,12 +221,11 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
   foot.innerHTML='<span class="dwd-map-label">DWD-Karte · Beobachtungsraum '+clampRadius(state.radius)+' km</span>';slot._foot=foot;
   const f=mapFeatures(state);
   const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:selected,bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
-  map.addControl(new ml.AttributionControl({compact:true,customAttribution:ATTRIBUTION}));
+  entry.map=map;entry.state=state;mountMapCredits(ml,map,slot,foot,entry);
   map.touchZoomRotate.disableRotation();
-  entry.map=map;entry.state=state;
   map.on('click','wsp-warnings-fill',event=>{const ids=[...new Set((event.features||[]).map(f=>f.properties?.id).filter(Boolean))];if(ids.length)entry.state.onWarningSelect?.(ids);});
   map.on('style.load',()=>{entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);});
-  map.on('load',()=>{entry.ready=entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);slot.dataset.mapState='ready';slot.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');refreshDwdRadar(c);});
+  map.on('load',()=>{entry.ready=entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);slot.dataset.mapState='ready';refreshDwdRadar(c);});
   map.on('moveend',()=>{clearTimeout(entry.moveTimer);entry.moveTimer=setTimeout(()=>{if(maps.get(c)!==entry)return;if(entry.busy)entry.queued=true;else refreshDwdRadar(c);},240);});
   map.on('error',()=>{if(slot.dataset.mapState!=='ready')slot.dataset.mapState='style_error';});
   return map;
@@ -255,7 +265,7 @@ export function updateDwdMap(c,state){
  }
  addLayers(e.map,mapFeatures(e.state),e.state);paintRadarControl(e.slot,e);
 }
-export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);clearTimeout(e?.moveTimer);try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;e.slot._foot?.remove();delete e.slot._foot;}}
+export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);clearTimeout(e?.moveTimer);e?.creditObserver?.disconnect();try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;e.slot._foot?.remove();e.slot._credits?.remove();delete e.slot._foot;delete e.slot._credits;}}
 export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map&&e.style!==s){e.style=s;void styleFor(s).then(st=>{if(maps.get(c)!==e||e.style!==s)return;e.styleReady=false;e.map.setStyle(st,{diff:false});});}return s;}
 
 /* ---------- Einstellung mit Vorschaubildern ----------
@@ -290,6 +300,13 @@ export const dwdMapCSS=`
 .dwd-map-canvas,.dwd-map-canvas.maplibregl-map{position:absolute!important;inset:0}
 .dwd-map-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding:4px 7px;background:#202e3d;text-align:left}
 .dwd-map-foot.dwd-map-foot-out{background:transparent;padding:6px 2px 0}
+.dwd-map-credits{min-width:0;margin:6px 2px 0;color:#c5d3e1;font:400 12px/1.5 system-ui;text-align:left;overflow-wrap:anywhere}
+.dwd-map-credits .maplibregl-ctrl-attrib{float:none;margin:0;padding:0;background:transparent;color:inherit;font:inherit;border:0;border-radius:0;box-shadow:none;text-align:inherit;max-width:100%}
+.dwd-map-credits .maplibregl-ctrl-attrib-inner{display:block;color:inherit;font:inherit}
+.dwd-map-credits .maplibregl-ctrl-attrib-button{display:none!important}
+.dwd-map-credits a,.dwd-map-credits .maplibregl-ctrl-attrib a{color:#d8bf8c;text-decoration:underline;text-underline-offset:2px}
+.dwd-map-credits a:focus-visible{outline:2px solid #e8cd93;outline-offset:2px}
+.dwd-map-credits [hidden]{display:none!important}
 .dwd-radar-ctl{display:inline-flex;margin-inline-start:auto;border:1px solid #c9a765;border-radius:6px;overflow:hidden;background:#0b1322}
 .dwd-map-foot .dwd-radar-ctl>button,.menu.menu[data-aie-dialog="fachkarte"] .menubox .dwd-radar-ctl>button{all:unset;cursor:pointer;display:grid;box-sizing:border-box;min-height:36px!important;padding:0!important;margin:0!important;font:600 11px/1.3 system-ui!important;color:#eef6ff!important}
 .dwd-radar-ctl>button>span{display:grid;place-items:center;padding:4px 9px}
