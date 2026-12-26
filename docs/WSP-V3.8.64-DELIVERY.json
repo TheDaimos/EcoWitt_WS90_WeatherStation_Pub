@@ -1,0 +1,194 @@
+{
+  "version": "3.8.64 DEV",
+  "creator": "Christian Köhler, ursprünglicher Schöpfer und Projektgründer",
+  "baseline": "25ebb0a788296c5e038ef8d4f51165a6470910b2",
+  "implementation_checkpoint": "5c47fecccc9df9808a29d8121f202495ca561475",
+  "payload_source_commit": "ae9c54e81e8f787a5e82aeab3bb9f998b1a5a8bc",
+  "payload": {
+    "project": "weather_station_premium",
+    "version": "3.8.64",
+    "channel": "DEV",
+    "branch": "develop/v3.8",
+    "source_commit": "ae9c54e81e8f787a5e82aeab3bb9f998b1a5a8bc",
+    "managed_files": 389,
+    "managed_bytes": 113591296,
+    "installed": false,
+    "path": "C:\\Git\\Work\\Artifacts\\WSP-3.8.64-Map-Footer\\Weather-Station-Premium-V3.8.64-DEV-Install.zip",
+    "bytes": 222710879,
+    "sha256": "2856d1df6159b6c0fd41c8864b2f87f4d3b025e98f9a58667f865a017ba3a509"
+  },
+  "runtime_manifest_sha256": "3de56562d97130fdb3509bb8f7881514d964a73f5d1b83c39ed84d34993b9f18",
+  "technical_handoff": "docs/WSP-V3.8.64-KARTENQUELLEN.md",
+  "qa": "docs/WSP-V3.8.64-QA.json",
+  "checks": {
+    "unit_passed": 28,
+    "native_widths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "portable_width": 390,
+    "dialog_overflow_px": 0,
+    "source_block_overflow_px": 0,
+    "assets_unchanged": true
+  },
+  "artifacts": [
+    {
+      "name": "Weather-Station-Premium-V3.8.64-DEV-Install.zip",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/Weather-Station-Premium-V3.8.64-DEV-Install.zip",
+      "bytes": 222710879,
+      "sha256": "2856d1df6159b6c0fd41c8864b2f87f4d3b025e98f9a58667f865a017ba3a509"
+    },
+    {
+      "name": "Weather-Station-Premium-V3.8.64-DEV-Demo.html",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/Weather-Station-Premium-V3.8.64-DEV-Demo.html",
+      "bytes": 150825587,
+      "sha256": "588ff86cc7c8abb5ac47f6924406e0e6eea1f3f8f83b549b0c7ab67fe5e2e870"
+    },
+    {
+      "name": "Browsernachweis.html",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/Browsernachweis.html",
+      "bytes": 3620,
+      "sha256": "1898af2c5a9408156fd0543f08f24c543f1112fcf29b4bd3970ecd98da6d059f"
+    },
+    {
+      "name": "native-1280-credits-below-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-1280-credits-below-map.png",
+      "bytes": 716436,
+      "sha256": "5b93c5fed32d9f5c7a960a9fdc06f6238c9961388d6ee9aee528bed274d0d1f1"
+    },
+    {
+      "name": "native-1280-menu.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-1280-menu.png",
+      "bytes": 705410,
+      "sha256": "2373ed8f243acd1e24d524fa68c06008bd8d5ce24550df65a2cad5d088bda1ab"
+    },
+    {
+      "name": "native-1280-regional-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-1280-regional-map.png",
+      "bytes": 491067,
+      "sha256": "92b5e3a834e7a778bf1f4f9371080fd625e9c7a3532aac928d74fe88a1e681a5"
+    },
+    {
+      "name": "native-320-credits-below-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-320-credits-below-map.png",
+      "bytes": 177307,
+      "sha256": "95fbc99d64a7a6468701cd91cf2417bdf9861ef49bd6715f7ceb28ec195a667c"
+    },
+    {
+      "name": "native-320-menu.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-320-menu.png",
+      "bytes": 234023,
+      "sha256": "b60aa5a42835af96da57cc4596ef4e83ceb2197aec9d72db5869a53cf96884a6"
+    },
+    {
+      "name": "native-320-regional-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-320-regional-map.png",
+      "bytes": 147888,
+      "sha256": "590e262112e28648ecdb36abe11a311b292b542ed5eae4435211f01458f968f7"
+    },
+    {
+      "name": "native-390-credits-below-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-390-credits-below-map.png",
+      "bytes": 208645,
+      "sha256": "da460f9fca6f4b7b720bc257e91d2a9352f8688264935ade4d706fb275ed0a5d"
+    },
+    {
+      "name": "native-390-menu.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-390-menu.png",
+      "bytes": 272951,
+      "sha256": "2b0bc0a1eb12b2f37e35a84f64e66a8fefc657aaeece9b86db3b0159ae500123"
+    },
+    {
+      "name": "native-390-regional-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-390-regional-map.png",
+      "bytes": 166036,
+      "sha256": "ae9593bf892ff24440d1c3f65f81345c6831dce7e600cf7b80c60ef72a53463d"
+    },
+    {
+      "name": "native-768-credits-below-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-768-credits-below-map.png",
+      "bytes": 474598,
+      "sha256": "29a326d37099eca4e04ad00891c6353068cd12ae90961629a6e170224cd4f2ba"
+    },
+    {
+      "name": "native-768-menu.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-768-menu.png",
+      "bytes": 461641,
+      "sha256": "abe41cc8292d3a00963bf226afef72e26a90c5cf89a698319afd32bbf012ae14"
+    },
+    {
+      "name": "native-768-regional-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-768-regional-map.png",
+      "bytes": 325280,
+      "sha256": "878f7700f1bd28378d372fc79fdc8719ea1ad49a40145bd5ebb810922068f385"
+    },
+    {
+      "name": "portable-390-credits-below-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/portable-390-credits-below-map.png",
+      "bytes": 208741,
+      "sha256": "f1824ef0b94ea443bc6e829907f45afe101be971fdbae6c0a5055889afa114a7"
+    },
+    {
+      "name": "portable-390-menu.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/portable-390-menu.png",
+      "bytes": 271369,
+      "sha256": "ff48dc96ed4079798cf2b7d2043ac6f4430724ae433bd894048e3df9a621148e"
+    },
+    {
+      "name": "portable-390-regional-map.png",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/portable-390-regional-map.png",
+      "bytes": 179080,
+      "sha256": "942659ee145d8af9b6f2a6c07a71e6a985c705f512b2a389a6d3592ca39dd149"
+    },
+    {
+      "name": "native-1280.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-1280.json",
+      "bytes": 2080,
+      "sha256": "ed36d5d8988a2c73c5a948fe975dea04ab01f2ad96458e43ee2c1f2ad8a2abe9"
+    },
+    {
+      "name": "native-320.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-320.json",
+      "bytes": 2076,
+      "sha256": "84ef9bb7de017924081080a2413615cf7e78d6b069466f8c21dffecb87f760d2"
+    },
+    {
+      "name": "native-390.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-390.json",
+      "bytes": 2076,
+      "sha256": "548f040f7a0c526fdc3604dc21a8f0e3d96ba86ca5b114f61731fe53e4b5d94a"
+    },
+    {
+      "name": "native-768.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/native-768.json",
+      "bytes": 2078,
+      "sha256": "22be113582141f2431f15a00185d131af61c51846274eb4627ef2b5e2c39d900"
+    },
+    {
+      "name": "portable-390.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/portable-390.json",
+      "bytes": 2075,
+      "sha256": "9302efcc107706c6f88c8a2b6ad425af7de7c63b8b0968488d5eb6373fcbbdbc"
+    },
+    {
+      "name": "Weather-Station-Premium-V3.8.64-DELIVERY.json",
+      "path": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/Weather-Station-Premium-V3.8.64-DELIVERY.json",
+      "bytes": 478,
+      "sha256": "cd8d4b873435eacfe7359ee09fd40b50b68d253a0077d8f471730985932ec3b6"
+    }
+  ],
+  "checksum_file": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/SHA256SUMS.txt",
+  "remote_verification_file": "C:/Git/Work/Artifacts/WSP-3.8.64-Map-Footer/REMOTE-VERIFIED.json",
+  "branches": [
+    "develop/v3.8",
+    "WSP-3.8.xx"
+  ],
+  "synchronization": "Final branch HEAD adds only this delivery evidence after the exact packaged source. Actual post-push remote refs are recorded in REMOTE-VERIFIED.json and the final handoff.",
+  "weather_router_changed": false,
+  "pme_changed": false,
+  "installed": false,
+  "final_approved": false,
+  "acceptance": "STOPP zur gemeinsamen manuellen DEV-Abnahme auf VM109. Keine Installation oder Neustarts ohne separate Freigabe."
+}
