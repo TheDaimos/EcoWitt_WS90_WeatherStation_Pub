@@ -214,8 +214,11 @@ function switchToOwn(c,s,code){
  remembersCamera(s);known.code=code;s.link?.reportFallback?.(code);if(Date.now()-s.since>RADAR_MS)s.tries=0;dropPme(s);s.slot.dataset.mapState='loading';void useOwn(c,s,code);
 }
 function planRetry(c,s,code){
+ /* Nach einem Grafikausfall braucht das Gerät Ruhe: der kürzeste Versuch entfällt. */
+ if(code==='browser.context_lost')s.tries=Math.max(s.tries,1);
  clearTimeout(s.timer);if(!pmeWanted()||!isTemporary(code)||s.tries>=RETRY_DELAYS.length)return;
- s.timer=setTimeout(()=>{if(sessions.get(c)!==s||s.engine!=='own'||!pmeWanted()||!s.slot.isConnected){if(sessions.get(c)===s)sessionOf(c);return;}if(!online(hassOf(c))||globalThis.document?.hidden){planRetry(c,s,code);return;}s.tries++;void usePme(c,s,{keep:true});},RETRY_DELAYS[s.tries]);
+ s.timer=setTimeout(()=>{if(sessions.get(c)!==s||s.engine!=='own'||!pmeWanted()||!s.slot.isConnected){if(sessions.get(c)===s)sessionOf(c);return;}/* Erst die interne Karte fertig aufbauen lassen, sonst sähe man auf langsamen Geräten nur den Wechsel. */
+  if(!online(hassOf(c))||globalThis.document?.hidden||s.slot.dataset.mapState==='loading'){planRetry(c,s,code);return;}s.tries++;void usePme(c,s,{keep:true});},RETRY_DELAYS[s.tries]);
 }
 /* Hinweis unter der internen Karte; die Karte selbst bleibt frei. */
 function note(c,s,code){

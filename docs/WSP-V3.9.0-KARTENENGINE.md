@@ -41,7 +41,7 @@ Ansichten (weather-station-premium.js, fachkarten.js, warning-center.js)
 | Grafik des Geräts fällt aus und kommt 12 s nicht zurück | interne Karte am selben Ausschnitt |
 | PME verschwindet, während ihre Karte läuft | Bild bleibt stehen; nach 45 s ohne Antwort interne Karte |
 | Home Assistant startet neu | Bild bleibt stehen, danach neue Anmeldung |
-| Wiederverbindung | vorübergehende Fehler: nach 15 s, 1 min und 5 min je ein Versuch, dann nur über „Erneut verbinden“ |
+| Wiederverbindung | vorübergehende Fehler: nach 15 s, 1 min und 5 min je ein Versuch, dann nur über „Erneut verbinden“. Nach einem Grafikausfall frühestens nach 1 min, und nie, bevor die interne Karte fertig aufgebaut ist |
 
 Der Wunsch bleibt in jedem Fall gespeichert.
 
