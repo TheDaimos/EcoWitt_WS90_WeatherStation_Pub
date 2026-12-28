@@ -62,10 +62,13 @@ Warnungen ohne amtliche Stufe zeichnet die PME ab Engine 0.10.1 grau mit „ohne
 | automatisch | davon neu: `test-map-engine.mjs` | 10/10 |
 | automatisch | `tests/unit` | 88/88 |
 | automatisch | `tests/integration` | 14 bestanden, 4 Fehlschläge wie in 3.8.65 |
-| echtes Home Assistant 2026.10.4 mit Browser im Testsystem | `tests/ha/wsp.py` im PME-Repository, 13 Fälle des Auftrags | siehe dort, [Abnahmematrix](https://github.com/TheDaimos/premium-map-engine-dev/blob/main/docs/ABNAHME_PME-01.md) |
+| echtes Home Assistant 2026.10.4 mit Browser im Testsystem | `tests/ha/wsp.py` im PME-Repository, 13 Fälle des Auftrags | 59 Einzelprüfungen und 7 zur Aktualisierung, 0 Fehler, [Abnahmematrix](https://github.com/TheDaimos/premium-map-engine-dev/blob/main/docs/ABNAHME_PME-01.md) |
 | **nicht geprüft** | VM109, echte Wetterdaten, echte Geräte, Safari | Christian |
 
 Im Testsystem war der WeatherRouter nachgestellt, seine Werte waren erfunden.
+
+## Bilder
+Testsystem, Wetterdaten erfunden, Grundkarte ohne Orte und Straßen: [intern](bilder-3.9.0/03-karte-intern.webp) · [mit PME](bilder-3.9.0/05-karte-pme.webp) · [Wetter-Meldungen](bilder-3.9.0/05b-wetter-meldungen.webp) · [Einstellungen](bilder-3.9.0/02-installiert-aus.webp) · [Rückfall](bilder-3.9.0/06-rueckfall-grafik.webp) · [nicht erreichbar](bilder-3.9.0/07-nicht-erreichbar.webp) · [iPad](bilder-3.9.0/08-ipad-pme.webp) · [Android](bilder-3.9.0/10-android-pme.webp)
 
 ## Grenzen
 - Die Wahl gilt je Browser, nicht für alle Geräte zugleich.

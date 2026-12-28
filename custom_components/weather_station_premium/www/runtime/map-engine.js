@@ -17,7 +17,8 @@ export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';
 export const RETRY_DELAYS=Object.freeze([15000,60000,300000]); // höchstens drei selbsttätige Versuche, danach nur von Hand
 const RADAR_MS=300000,LOST_MS=45000,CONTEXT_MS=12000;
-const LIMITS={handshakeTimeout:6000,loadTimeout:15000,readyTimeout:15000};
+/* Bereit heißt: erster vollständiger Aufbau. Die Karte ist schon vorher zu sehen; langsame Netze und Geräte bekommen Zeit. */
+const LIMITS={handshakeTimeout:6000,loadTimeout:30000,readyTimeout:45000};
 const REQUEST={required:['core.map','data.weather_station'],optional:['precipitation.radar_tiles','hazard.areas','hydrology.gauges'],dataContracts:{'pme.layers':[1],'weather_router.consumer':[1,2]}};
 /* Gleichnamige Premiumstile sind in beiden Engines vorhanden; die übrigen bekommen den nächstliegenden. */
 export const PME_THEMES=Object.freeze({platin:'platin',bronze:'bronze',graphit:'graphit',mitternacht:'mitternacht',positron:'meteo-light',liberty:'aurora-color',bright:'aurora-light',dark:'meteo-dark',fiord:'aurora-dark'});
@@ -66,7 +67,7 @@ export function engineStatus(c){
  else state=known.status==='degraded'?'partial':'ready';
  const effective=s?.engine||null;
  return {state,...ENGINE_STATES[state],wanted,installed,effective,code:wanted?known.code:null,reason:wanted&&known.code&&installed?reasonText(known.code):null,version:installed?known.version:null,engine:known.engine,profile:known.profile,missing:[...new Set([...(s?.limited||[]),...known.missing])],
-  used:effective==='pme'?'Premium Map Engine '+(known.engine||''):effective==='own'?'Interne Kartenengine (MapLibre '+MAPLIBRE_VERSION+')':'Zurzeit keine Karte geöffnet',retryable:wanted&&installed&&effective!=='pme'&&!!known.code};
+  used:effective==='pme'?'Premium Map Engine'+(known.engine?' (Engine '+known.engine+')':''):effective==='own'?'Interne Kartenengine (MapLibre '+MAPLIBRE_VERSION+')':'Zurzeit keine Karte geöffnet',retryable:wanted&&installed&&effective!=='pme'&&!!known.code};
 }
 
 /* ---------- Verbindung ---------- */
@@ -246,7 +247,7 @@ function footer(s,out){
   /* Vor Engine 0.10.1 zeichnet die PME keine Warnfläche ohne amtliche Stufe: dann hier nennen, nie verschweigen. */
   silent=typeof s.card.map.setBaseMap==='function'?0:(warned?.data.features||[]).filter(f=>f.properties.level===null).length,lost=silent+out.rejected.filter(x=>!/^Radar$|^Messstellen$|^Pegel/.test(x.what)).length;
  foot.querySelector('.dwd-map-label').textContent='DWD-Karte · '+(dwd?.validAt?'Radar '+clock(dwd.validAt)+' DWD · ':'')+(opera?.validAt?'OPERA '+clock(opera.validAt)+(dwd?' außerhalb DWD · ':' (DWD nicht verfügbar) · '):'')+'Beobachtungsraum '+clampRadius(s.state.radius)+' km';
- foot.querySelector('.dwd-map-source').textContent=[s.state.simulated?'SIMULATION – erfundene Wetterdaten':'',warned&&!s.state.simulated?'Warnflächen · Quelle: Deutscher Wetterdienst':'',dwd?(radarSmooth()?'Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung':'Quelle: Deutscher Wetterdienst'):'',opera?'Radar außerhalb DWD: EUMETNET OPERA':'',lost?lost+' Angabe'+(lost===1?'':'n')+' nicht darstellbar':'','Dargestellt mit Premium Map Engine '+(known.engine||'')].filter(Boolean).join(' · ');
+ foot.querySelector('.dwd-map-source').textContent=[s.state.simulated?'SIMULATION – erfundene Wetterdaten':'',warned&&!s.state.simulated?'Warnflächen · Quelle: Deutscher Wetterdienst':'',dwd?(radarSmooth()?'Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung':'Quelle: Deutscher Wetterdienst'):'',opera?'Radar außerhalb DWD: EUMETNET OPERA':'',lost?lost+' Angabe'+(lost===1?'':'n')+' nicht darstellbar':'','Dargestellt mit Premium Map Engine'+(known.engine?' (Engine '+known.engine+')':'')].filter(Boolean).join(' · ');
  const ctl=foot.querySelector('.dwd-radar-ctl');ctl.hidden=!radar;for(const b of ctl.querySelectorAll('button'))b.setAttribute('aria-pressed',String((b.dataset.radarMode==='smooth')===radarSmooth()));
 }
 /* Radar für den sichtbaren Ausschnitt, höchstens alle fünf Minuten je Ausschnitt – dieselbe Anfrage wie die interne Karte. */
@@ -347,7 +348,7 @@ export async function openEngine({engine,hass,root,slot,state,style='graphit',li
  if(engine==='own')await new Promise(ok=>{if(map.loaded())ok();else{map.once('load',ok);setTimeout(ok,15000);}});
  /* Die interne Radarsuche setzt die Warnflächen auf den Bestand der Wetterstation zurück: die übergebenen danach wieder einsetzen. */
  if(engine==='own'&&s.state.warnings){map.on('idle',()=>{if(sessions.get(c)===s)updateDwdMap(c,{warnings:s.state.warnings});});updateDwdMap(c,{warnings:s.state.warnings});}
- return {map,link,card,readyMs:Math.round(performance.now()-from),label:engine==='pme'?'Premium Map Engine '+(card.engine?.PME_VERSION||''):'Interne Kartenengine · Weather Station Premium '+APP_VERSION,
+ return {map,link,card,readyMs:Math.round(performance.now()-from),label:engine==='pme'?'Premium Map Engine · Engine '+(card.engine?.PME_VERSION||''):'Interne Kartenengine · Weather Station Premium '+APP_VERSION,
   update:next=>updateMap(c,next),refresh:()=>refreshRadar(c),setStyle(id){s.style=normalizeMapStyle(id);if(engine==='pme')card.map.setTheme(PME_THEMES[s.style]);else setStyleOnly(c,s.style);},destroy:()=>destroyMap(c)};
 }
 /* setDwdMapStyle speichert die Wahl der Person; im Labor darf das nicht passieren. */
