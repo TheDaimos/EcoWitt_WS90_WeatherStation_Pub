@@ -6,6 +6,7 @@ import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.
 import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.62';
 import {operaPolicyFromMosaic} from './radar-composite.js?v=3.8.62';
 import {operaLayerFromMosaic,operaProtocolUrl,registerOperaPolicy,registerRadarOpera,setOperaAuth,haAccessToken} from './radar-opera.js?v=3.8.62';
+import {guardTouches} from './touch-guard.js?v=3.9.1';
 import {radarHaloUrl,radarCoreUrl,radarTileTemplate,registerRadarHalo} from './radar-halo.js?v=3.8.62';
 
 export const MAPLIBRE_VERSION='6.6.0';
@@ -223,6 +224,7 @@ export async function mountDwdMap(c,slot,state,{style=readMapStyle(),styleObject
   const map=new ml.Map({container:slot.querySelector('.dwd-map-canvas'),style:selected,bounds:f.bounds,fitBoundsOptions:{padding:18},attributionControl:false,dragRotate:false,pitchWithRotate:false,maxZoom:13,minZoom:4});
   entry.map=map;entry.state=state;mountMapCredits(ml,map,slot,foot,entry);
   map.touchZoomRotate.disableRotation();
+  entry.touchGuard=guardTouches(map); /* Phantomfinger nach dem Drei-Finger-Screenshot zählen nicht mit */
   map.on('click','wsp-warnings-fill',event=>{const ids=[...new Set((event.features||[]).map(f=>f.properties?.id).filter(Boolean))];if(ids.length)entry.state.onWarningSelect?.(ids);});
   map.on('style.load',()=>{entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);});
   map.on('load',()=>{entry.ready=entry.styleReady=true;addLayers(map,mapFeatures(entry.state),entry.state);paintRadarControl(slot,entry);slot.dataset.mapState='ready';refreshDwdRadar(c);});
@@ -265,7 +267,7 @@ export function updateDwdMap(c,state){
  }
  addLayers(e.map,mapFeatures(e.state),e.state);paintRadarControl(e.slot,e);
 }
-export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);clearTimeout(e?.moveTimer);e?.creditObserver?.disconnect();try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;e.slot._foot?.remove();e.slot._credits?.remove();delete e.slot._foot;delete e.slot._credits;}}
+export function destroyDwdMap(c){const e=maps.get(c);maps.delete(c);clearTimeout(e?.moveTimer);e?.creditObserver?.disconnect();e?.touchGuard?.stop();try{e?.map?.remove();}catch{}if(e?.slot){delete e.slot.dataset.mapState;e.slot._foot?.remove();e.slot._credits?.remove();delete e.slot._foot;delete e.slot._credits;}}
 export function setDwdMapStyle(c,s){const e=maps.get(c);s=saveMapStyle(s);if(e?.map&&e.style!==s){e.style=s;void styleFor(s).then(st=>{if(maps.get(c)!==e||e.style!==s)return;e.styleReady=false;e.map.setStyle(st,{diff:false});});}return s;}
 
 /* ---------- Einstellung mit Vorschaubildern ----------

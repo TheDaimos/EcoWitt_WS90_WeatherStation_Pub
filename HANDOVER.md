@@ -2,6 +2,8 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
+**V3.9.1 DEV · Schutz vor Phantomfingern auf der internen Karte (Christian, 28.12.2026, 18:43).** `frontend/touch-guard.js` ist eine unveränderte Kopie von `platform/client/touch-guard.js` der Premium Map Engine; Änderungen nur dort vornehmen und dann übernehmen. Rückfall 3.9.0 `c5c5767`. Offen: Sichtprüfung auf dem Android-Gerät.
+
 **V3.9.0 DEV · Kartenengine wählbar, optionale Premium Map Engine (Auftrag PME-01).** Linie `WSP-3.9.xx`, Grundlage und Rückfall 3.8.65 `182ba4a` (`WSP-3.8.xx`, FINAL `v3.8.65`). Alle Kartenansichten sprechen mit `frontend/map-engine.js`; dahinter die unveränderte interne Karte oder die PME. Pilot ist die DWD-Karte, Vorgabe Aus. [Architektur, Prüfungen, Grenzen und nächste Schritte](docs/WSP-V3.9.0-KARTENENGINE.md). Offen: Christians Sichtprüfung auf VM109 mit echten Wetterdaten und Geräten.
 
 ---

@@ -1,3 +1,8 @@
+## 3.9.1 – 2026-12-28 · DEV
+- **„3-Finger-Joe“ auch auf der internen Karte behoben:** Nach einem Drei-Finger-Screenshot meldet die Home-Assistant-App unter Android Finger, die niemand auflegt. Die interne Karte (Regionale Wetterlage, Wetter-Meldungen, Warnungscenter) zählt sie nicht mehr; ein Finger verschiebt wieder, statt zu zoomen.
+- Neue Datei `touch-guard.js`, unverändert übernommen aus der Premium Map Engine 0.11.4-dev, dort auf Christians Gerät bestätigt. Sie arbeitet ohne PME. Zeichnet die PME, bringt sie denselben Schutz selbst mit.
+- Ohne Phantomfinger ändert sich kein Ereignis. Darstellung, Datenabrufe, Warnungsbewertung und WeatherRouter unverändert. Keine Installation, keine FINAL-Freigabe.
+
 ## 3.9.0 – 2026-12-28 · DEV
 Christian Köhler · Weather Station Premium. Auftrag PME-01, neue Linie `WSP-3.9.xx` auf Grundlage 3.8.65 (`182ba4a`). 3.8 bleibt unverändert.
 - **Kartenengine wählbar (Einstellungen):** „Premium Map Engine (PME) verwenden“, Vorgabe **Aus**, je Browser gespeichert. Umschalten wirkt sofort, ohne Neustart von Home Assistant. Anzeige von Wunsch, tatsächlich verwendeter Engine, PME-Version und neun unterscheidbaren Zuständen.
