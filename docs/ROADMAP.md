@@ -6,6 +6,10 @@
 - Vor WSP-Finalisierung muss die endgültige Kompatibilität mit diesem tatsächlichen FINAL-Build nachgewiesen und dokumentiert werden; derzeit **offen**. [Prüfplan und Willkommens-Nachtrag V3.8.65](WSP-V3.8.65-WEATHERROUTER.md).
 - WeatherRouter bleibt eine vollständig optionale, separate HA-Integration. Keine PME-Integration in diesem Releasezyklus. Keine FINAL-/PROD-Freigabe durch diesen DEV-Auftrag.
 
+## Linie 3.9 · Kartenengine
+
+- [3.9.0 DEV · Kartenengine und optionale Premium Map Engine](WSP-V3.9.0-KARTENENGINE.md): **REVIEW**. Pilot DWD-Karte, Vorgabe Aus. Als Nächstes Christians Sichtprüfung auf VM109, danach mit eigenem Auftrag das Warnungscenter. Der Satz „Keine PME-Integration in diesem Releasezyklus“ gilt weiter für 3.8.
+
 ## Aktuelle DEV-Einführung
 
 - [WSP-WELCOME-001 · V3.8.63](WSP-WELCOME-001-V3.8.63.md): zusätzliche Einführung vorhandener 3.8-PRO-Funktionen; DEV-Abnahme ausstehend. Kein PME-/LIVE-/3D-Umfang.

@@ -2,6 +2,12 @@
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
+**V3.9.0 DEV · Kartenengine wählbar, optionale Premium Map Engine (Auftrag PME-01).** Linie `WSP-3.9.xx`, Grundlage und Rückfall 3.8.65 `182ba4a` (`WSP-3.8.xx`, FINAL `v3.8.65`). Alle Kartenansichten sprechen mit `frontend/map-engine.js`; dahinter die unveränderte interne Karte oder die PME. Pilot ist die DWD-Karte, Vorgabe Aus. [Architektur, Prüfungen, Grenzen und nächste Schritte](docs/WSP-V3.9.0-KARTENENGINE.md). Offen: Christians Sichtprüfung auf VM109 mit echten Wetterdaten und Geräten.
+
+---
+
+Vorheriger Stand:
+
 **V3.8.65 DEV · verbindlicher WeatherRouter-Nachtrag zur Begrüßung.** Mehrwert, autorisierte öffentliche Projektseite und Repository-URL zum Kopieren; optionale separate HA-Integration. [Technische Übergabe und verbindlicher Prüfplan](docs/WSP-V3.8.65-WEATHERROUTER.md). **Release-Reihenfolge: WeatherRouter 1.0.5 FINAL vor WSP 3.8 FINAL. Kompatibilität mit dem tatsächlichen öffentlichen FINAL-Build bleibt ungeprüft und vor WSP-Finalisierung verpflichtend.** Die 3.8.64-Karten-/Warnungscenter-/Überlaufkorrekturen bleiben erhalten. Keine PME-Integration in diesem Releasezyklus. 13 gezielte Tests, sieben Breiten, native Kopier-/Rückwegprüfung, separate Portable-Datei und Kartenregression bei 320px bestanden. [QA-Nachweis](docs/WSP-V3.8.65-QA.json); [Liefernachweis](docs/WSP-V3.8.65-DELIVERY.json). Rückfall `8c6757ff2bc426d1b1772700fc5b4a50e277a38f`. Keine VM-/FINAL-/PROD-Freigabe.
 
 ---

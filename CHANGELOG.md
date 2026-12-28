@@ -1,3 +1,12 @@
+## 3.9.0 – 2026-12-28 · DEV
+Christian Köhler · Weather Station Premium. Auftrag PME-01, neue Linie `WSP-3.9.xx` auf Grundlage 3.8.65 (`182ba4a`). 3.8 bleibt unverändert.
+- **Kartenengine wählbar (Einstellungen):** „Premium Map Engine (PME) verwenden“, Vorgabe **Aus**, je Browser gespeichert. Umschalten wirkt sofort, ohne Neustart von Home Assistant. Anzeige von Wunsch, tatsächlich verwendeter Engine, PME-Version und neun unterscheidbaren Zuständen.
+- **Pilot: DWD-Karte** (Fachkarte „Regionale Wetterlage“ und Wetter-Meldungen). Warnungscenter und Stilvorschau bleiben bei der internen Karte.
+- Ohne PME arbeitet alles wie bisher. Fällt die PME aus, zeichnet die interne Karte weiter, mit Hinweis und „Erneut verbinden“; höchstens drei selbsttätige Versuche.
+- Neue Datei `map-engine.js` als Schnittstelle; `dwd-map.js` ist unverändert. Datenabrufe, Bewertung und WeatherRouter unverändert.
+- Behoben: Eine Karte hinter einem anderen Dialog lief weiter. Quellenzeile unter der Karte ohne grauen Kasten, wenn das MapLibre-Stylesheet zuletzt lädt.
+- [Bericht, Architektur und Prüfungen](docs/WSP-V3.9.0-KARTENENGINE.md). Keine Installation, keine FINAL-Freigabe.
+
 ## 3.8.65 – 2026-12-26 · DEV
 - Willkommensfenster mit WeatherRouter-Mehrwert, öffentlicher Projektseite und kopierbarer Repository-URL für HACS / Marketplace erweitert. Optionale separate Integration, manuelle Kopierauswahl bei verweigertem Clipboard-Zugriff; Bestätigung der Versionsfamilie bleibt unverändert.
 - Verbindliche Release-Reihenfolge und offener Kompatibilitätsnachweis: WeatherRouter 1.0.5 FINAL vor WSP 3.8 FINAL. Keine PME-Integration; Kartenattribution, Warnungscenter und Dialogüberlauf-Korrekturen aus 3.8.64 erhalten. [Bericht und Prüfplan](docs/WSP-V3.8.65-WEATHERROUTER.md). Keine Installation oder FINAL-/PROD-Freigabe.

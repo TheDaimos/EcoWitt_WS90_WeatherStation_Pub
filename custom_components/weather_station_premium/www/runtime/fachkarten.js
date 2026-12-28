@@ -6,7 +6,8 @@ import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard,POLLEN_CAPS,poll
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
 import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.62';
 import {motionSummary} from './precip-motion.js?v=3.8.62';
-import {mountDwdMap,destroyDwdMap,stationLabel} from './dwd-map.js?v=3.8.62';
+import {stationLabel} from './dwd-map.js?v=3.8.62';
+import {mountMap,destroyMap} from './map-engine.js?v=3.9.0';
 import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.62';
@@ -314,14 +315,14 @@ export function openFachkarte(c,asset,kind='road'){
  m.querySelector('.menubox').innerHTML=`<div class="menutitle fk-head">${HEAD}<span>${esc(FACHKARTEN[kind])}</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="${asset('close-premium')}" alt=""></button></div><nav class="fk-tabs" aria-label="Fachkarten">${tabs}</nav><div class="fk-host" data-fk-host><p class="fk-loading">Daten werden über WeatherRouter geladen …</p></div>`;
  m.querySelector('.menubox').scrollTop=0;if(!m.open)m.showModal();
  const token=(c._fkToken=(c._fkToken||0)+1);
- destroyDwdMap(c);
+ destroyMap(c);
  BUILD[kind](c).then(html=>{if(c._fkToken!==token||!m.open||m.dataset.fachkarte!==kind)return;const h=m.querySelector('[data-fk-host]');if(h)h.innerHTML=html;const slot=h?.querySelector('[data-fk-map-slot]');if(slot)mountRegionMap(c,slot);})
   .catch(()=>{const h=m.querySelector('[data-fk-host]');if(h&&c._fkToken===token)h.innerHTML='<p class="fk-loading">Fachkarte zurzeit nicht verfügbar.</p>';});
 }
 function mountRegionMap(c,slot){
  const l=locationContext(c._rawHass||c._hass),ps=proSettings(c._rawHass||c._hass);
- void mountDwdMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c),motion:cachedMotion(c),stations:cachedRing(c),gauges:cachedGauges(c)});
- const m=c.shadowRoot?.querySelector('.menu');if(m&&!m._fkCloseHook){m._fkCloseHook=true;m.addEventListener('close',()=>{if(m.open||!m.querySelector('[data-fk-map-slot]'))return;destroyDwdMap(c);const pop=c.shadowRoot?.querySelector('.dwd-messages-pop');if(pop&&!pop.hidden)c._onDwdMessagesToggle?.(true,pop);});}
+ void mountMap(c,slot,{lat:l?.latitude,lon:l?.longitude,radius:ps.radius,lightning:currentLightning(c),motion:cachedMotion(c),stations:cachedRing(c),gauges:cachedGauges(c)},{view:'dwd',instance:'fachkarte-region'});
+ const m=c.shadowRoot?.querySelector('.menu');if(m&&!m._fkCloseHook){m._fkCloseHook=true;m.addEventListener('close',()=>{if(m.open||!m.querySelector('[data-fk-map-slot]'))return;destroyMap(c);const pop=c.shadowRoot?.querySelector('.dwd-messages-pop');if(pop&&!pop.hidden)c._onDwdMessagesToggle?.(true,pop);});}
 }
 export function fachkarteClick(c,asset,b){const k=b?.dataset?.fachkarte;if(!k)return false;openFachkarte(c,asset,k);return true;}
 

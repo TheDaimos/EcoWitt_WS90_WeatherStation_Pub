@@ -1,3 +1,5 @@
+# V3.9.0 DEV · Keine neue YAML-Option. „Premium Map Engine (PME) verwenden“ steht in Einstellungen → Kartenengine,
+# Vorgabe Aus, je Browser gespeichert (wsp.map.engine.v1 = own | pme). Ohne PME unverändert die interne Karte.
 # V3.8.65 DEV · WeatherRouter-Projektseite und kopierbare Repository-URL in der Begrüßung.
 # Keine neue YAML-Option und keine Pflichtabhängigkeit; Familienbestätigung 3.8 bleibt erhalten.
 # V3.8.64 DEV · Kartenquellen unter der Karte; Warnungsmenü korrigiert.

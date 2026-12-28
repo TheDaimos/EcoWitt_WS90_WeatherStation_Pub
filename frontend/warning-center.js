@@ -4,7 +4,7 @@ import {cachedFloodResponse} from './fachkarten.js?v=3.8.62';
 import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.8.62';
 import {warningPeriod,officialLevel,levelLabel} from './warning-assessment.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {mountDwdMap,updateDwdMap,destroyDwdMap} from './dwd-map.js?v=3.8.62';
+import {mountMap,updateMap,destroyMap} from './map-engine.js?v=3.9.0';
 import {warningHazard,floodWarnings} from './hazards.js?v=3.8.62';
 
 const sessions=new WeakMap(),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -37,7 +37,7 @@ export function warningCenterMenu(c){
 }
 
 export function openWarningCenter(c,asset,{hazard=null,warningId=null}={}){
- c._warningCenter?.destroy?.();destroyDwdMap(c);
+ c._warningCenter?.destroy?.();destroyMap(c);
  const m=c.shadowRoot.querySelector('.menu');if(!m)return;
  const s=sessions.get(c)||{filters:{scope:'all',period:'current',level:'all',event:'all'},data:null,attempt:0,selected:null};sessions.set(c,s);
  s.listKey=null;s.requestedHazard=hazard;s.requestedId=warningId;if(warningId){s.filters={scope:'all',period:'current',level:'all',event:'all'};s.selected=null;}s.asset=asset;s.menu=m;s.c=c;s.destroyed=false;s.busy=false;s.map=null;s.mounting=false;s.mapKey=null;s.epoch=(s.epoch||0)+1;
@@ -53,7 +53,7 @@ export function openWarningCenter(c,asset,{hazard=null,warningId=null}={}){
   if(b.hasAttribute('data-wc-highlight')){e.stopPropagation();const item=allItems(s).find(x=>x.id===s.selected);if(item?.geometry){s.map?.fitBounds(bounds(item.geometry),{padding:30,maxZoom:10});s.highlight=s.selected;paintMap(s);}}
  });
  for(const el of root.querySelectorAll('[data-wc-filter]'))el.value=s.filters[el.dataset.wcFilter];
- c._warningCenter={paint:()=>paint(s),destroy:()=>{s.destroyed=true;s.epoch++;s.map=null;s.mounting=false;destroyDwdMap(c);delete c._warningCenter;}};
+ c._warningCenter={paint:()=>paint(s),destroy:()=>{s.destroyed=true;s.epoch++;s.map=null;s.mounting=false;destroyMap(c);delete c._warningCenter;}};
  if(!m.open)m.showModal();m.querySelector('.menubox').scrollTop=0;paint(s);void refresh(s,false);
 }
 const allItems=s=>{const current=warningCatalogue(s.c),base=current?[...normalizeCenter(current).items,...(s.data?.history||[])]:s.data?[...s.data.items,...s.data.history]:dwdWarningSnapshot(s.c).items;return [...base,...floodWarnings(cachedFloodResponse(s.c))];};
@@ -77,8 +77,8 @@ function paintMap(s){
  const key=JSON.stringify([loc,proSettings(ha).radius,s.selected,s.highlight,warnings.map(x=>[x.id,x.sent,x.period])]);if(s.map&&s.mapKey===key)return;s.mapKey=key;
  s.onSelect??=ids=>{s.overlaps=ids;s.selected=ids[0];paint(s);};
  const state={lat:loc.latitude,lon:loc.longitude,radius:proSettings(ha).radius,warningOnly:true,warningHistory:s.filters.period==='history'||warnings.some(x=>x.id===s.selected&&!['active','upcoming'].includes(x.period)),warnings,selectedWarning:s.highlight||s.selected,onWarningSelect:s.onSelect};
- if(s.map){updateDwdMap(s.c,state);return;}
- if(s.mounting)return;s.mounting=true;const epoch=s.epoch;void mountDwdMap(s.c,slot,state).then(map=>{if(s.epoch===epoch){s.mounting=false;if(!s.destroyed)s.map=map;}});
+ if(s.map){updateMap(s.c,state);return;}
+ if(s.mounting)return;s.mounting=true;const epoch=s.epoch;void mountMap(s.c,slot,state).then(map=>{if(s.epoch===epoch){s.mounting=false;if(!s.destroyed)s.map=map;}});
 }
 function paint(s){
  if(s.destroyed||!s.menu.open||s.menu.dataset.aieDialog!=='warning-center')return;
