@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Weather Station Premium · Lunar Engine · Prototyp-Benchmark</title>
+<style>body{background:#0b1020;color:#dfe6f5;font:13px system-ui;margin:16px}canvas{background:#000;margin:2px;width:160px;height:160px}.row{display:flex;gap:6px;align-items:center}pre{white-space:pre-wrap}</style>
+<h1>Lunar Engine · Prototyp-Benchmark</h1>
+<p>Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Misst die vier Rendering-Ansätze (siehe RENDERING-VERGLEICH.md). Aufruf über <code>python3 -m http.server</code> im Repository-Wurzelordner.</p>
+<div id="grid"></div><pre id="out">läuft …</pre>
+<script type="module">
+import {PROTOTYPES,prepare,compareCanvases,prototypeStats,resetPrototypes} from './prototypes.js';
+import {eclipseAt} from '../../../frontend/lunar-engine/lunar-engine.js?v=3.9.2';
+const D=Math.PI/180;
+const SCEN=[
+ {id:'crescent-25',state:{phaseAngle:155*D,waxing:true}},
+ {id:'quarter',state:{phaseAngle:90*D,waxing:true}},
+ {id:'gibbous',state:{phaseAngle:40*D,waxing:false}},
+ {id:'tilted-crescent',state:{phaseAngle:140*D,brightLimbPA:235*D}},
+ {id:'full',state:{phaseAngle:0}},
+ {id:'eclipse-partial',state:{phaseAngle:0},eclipse:eclipseAt('partial',.5)},
+ {id:'eclipse-total',state:{phaseAngle:0},eclipse:eclipseAt('total',.5)}];
+const SIZES=[[96,'normal'],[192,'normal'],[384,'normal'],[512,'normal'],[768,'normal'],[1024,'high'],[1254,'extra']];
+const params=new URLSearchParams(location.search),reps=+(params.get('reps')||5);
+const now=()=>performance.now();
+async function run(){
+ const res={generated:new Date().toISOString(),userAgent:navigator.userAgent,dpr:devicePixelRatio,reps,timing:[],quality:[],stats:null};
+ const grid=document.getElementById('grid');
+ for(const [N,tier] of SIZES){
+  const inp=await prepare(tier,N);
+  for(const [id,p] of Object.entries(PROTOTYPES)){
+   resetPrototypes();
+   // cold: first render of a phase not seen before (mask build, shader compile, texture upload)
+   let t0=now();const first=p.render(inp,{phaseAngle:123*D,waxing:true},null);const cold=now()-t0;
+   if(!first){res.timing.push({prototype:id,N,tier,unavailable:true});continue;}
+   // warm: new phase angles each time (no tile cache), i.e. the cost of an actual state change
+   const warm=[];for(let k=0;k<reps;k++){const ang=(20+k*29)%170*D;t0=now();p.render(inp,{phaseAngle:ang,waxing:k%2===0},null);warm.push(now()-t0);}
+   const ecl=[];for(let k=0;k<Math.max(2,reps>>1);k++){t0=now();p.render(inp,{phaseAngle:0},eclipseAt('partial',.3+k*.1));ecl.push(now()-t0);}
+   warm.sort((a,b)=>a-b);ecl.sort((a,b)=>a-b);
+   res.timing.push({prototype:id,N,tier,cold_ms:+cold.toFixed(2),warm_median_ms:+warm[warm.length>>1].toFixed(2),warm_max_ms:+warm.at(-1).toFixed(2),eclipse_median_ms:+ecl[ecl.length>>1].toFixed(2),cache:prototypeStats()});
+  }
+  if(N===512){
+   for(const s of SCEN){
+    const ref=PROTOTYPES.cpu.render(inp,s.state,s.eclipse||null);
+    const row=document.createElement('div');row.className='row';row.innerHTML=`<b style="width:130px">${s.id}</b>`;grid.append(row);
+    for(const [id,p] of Object.entries(PROTOTYPES)){
+     const c=p.render(inp,s.state,s.eclipse||null);if(!c)continue;c.title=id;c.dataset.prototype=id;c.dataset.scenario=s.id;row.append(c);
+     res.quality.push({scenario:s.id,prototype:id,N,...compareCanvases(ref,c)});
+    }
+   }
+  }
+ }
+ res.stats=prototypeStats();
+ window.benchResult=res;document.getElementById('out').textContent=JSON.stringify(res,null,1);
+}
+run().catch(e=>{window.benchResult={error:String(e&&e.stack||e)};document.getElementById('out').textContent=String(e&&e.stack||e);});
+</script>
+</html>

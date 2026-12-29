@@ -12,7 +12,7 @@ Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 Deterministic: sorted entries, fixed timestamp (1980-01-01), fixed permissions, no __pycache__/.pyc.
 Because DEFLATE output can differ between zlib builds, the reproducibility anchor is content_sha256
 (SHA-256 over the sorted list of "path sha256 size" lines); the ZIP SHA-256 identifies this exact file.
-Usage: python3 tools/build-marketplace-zip.py [--out DIR]
+Usage: python3 tools/build-marketplace-zip.py [--out DIR]   (default deliveries/V<version>, not tracked)
 """
 import argparse, hashlib, json, re, subprocess, sys, zipfile
 from pathlib import Path
@@ -58,12 +58,14 @@ def content_hash(entries):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--out', type=Path, default=ROOT / 'build' / 'packages'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--out', type=Path, default=ROOT / 'deliveries' / ('V' + (ROOT / 'VERSION').read_text(encoding='utf-8').split()[0])); a = ap.parse_args()
     out = a.out.resolve(); out.mkdir(parents=True, exist_ok=True)
     version = (ROOT / 'VERSION').read_text(encoding='utf-8').split()[0]
     manifest = json.loads((INTEGRATION / 'manifest.json').read_text(encoding='utf-8'))
     assert manifest['version'].startswith(version), (manifest['version'], version)
     commit = subprocess.run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    # the integration's own source commit (last commit touching custom_components/) – stable across later doc-only commits
+    integration_commit = subprocess.run(['git', '-C', str(ROOT), 'log', '-1', '--format=%H', '--', 'custom_components'], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', '--', 'custom_components'], capture_output=True, text=True).stdout.strip())
     # runtime manifest must describe exactly the shipped runtime
     rm = json.loads((INTEGRATION / 'www' / 'runtime-manifest.json').read_text(encoding='utf-8'))
@@ -84,8 +86,8 @@ def main():
         '1. Home Assistant sichern.\n2. Ordner `custom_components/weather_station_premium/` in das HA-Konfigurationsverzeichnis kopieren '
         '(vorhandenen Ordner ersetzen) oder per Deploy Relay Agent den Zweig `WSP-3.9.xx` installieren.\n3. Home Assistant neu starten, '
         'Browser-Cache leeren (Version im Info-Dialog prüfen).\n\nDEV-Stand, keine FINAL-Freigabe. Rückweg: 3.9.1 DEV (Commit 3a45e60).\n'
-        f'\nQuellstand: {commit}\n').encode()
-    result = {'product': 'Weather Station Premium', 'author': 'Christian Köhler', 'version': version + ' DEV', 'source_commit': commit,
+        f'\nQuellstand der Integration: {integration_commit}\n').encode()
+    result = {'product': 'Weather Station Premium', 'author': 'Christian Köhler', 'version': version + ' DEV', 'source_commit': commit, 'integration_commit': integration_commit,
               'integration_tree_dirty': dirty, 'limit_bytes': LIMIT, 'packages': {}}
     for name, entries in (('weather_station_premium.zip', market), (f'Weather-Station-Premium-V{version}-DEV-Installation.zip', install)):
         path = out / name; write_zip(path, entries); expanded = verify(path, entries); size = path.stat().st_size

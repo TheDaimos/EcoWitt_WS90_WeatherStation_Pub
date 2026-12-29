@@ -1,0 +1,92 @@
+{
+ "stats": {
+  "version": "1.0.0",
+  "renders": 37,
+  "render_ms": {
+   "median": 0.3,
+   "p90": 1.7,
+   "max": 4.7,
+   "samples": 37
+  },
+  "tiles": {
+   "entries": 37,
+   "bytes": 522488,
+   "limitBytes": 25165824,
+   "hits": 329,
+   "misses": 66,
+   "evictions": 0
+  },
+  "urls": {
+   "entries": 40,
+   "bytes": 238968,
+   "limitBytes": 1000000000000000,
+   "hits": 0,
+   "misses": 366,
+   "evictions": 1
+  },
+  "assets": {
+   "masters": {
+    "entries": 1,
+    "bytes": 2359296,
+    "limitBytes": 67108864,
+    "hits": 45,
+    "misses": 145,
+    "evictions": 0
+   },
+   "textures": {
+    "entries": 8,
+    "bytes": 80968,
+    "limitBytes": 50331648,
+    "hits": 29,
+    "misses": 8,
+    "evictions": 0
+   },
+   "loads": 1,
+   "decodeMs": 507,
+   "errors": 0,
+   "pending": 0
+  }
+ },
+ "tiers": {
+  "normal": {
+   "card_quality": "normal",
+   "tier_for_440css_dpr3": "normal",
+   "tile_px": 768,
+   "masters": 1,
+   "urls": 40,
+   "tiles": 37,
+   "bytes": 522488
+  },
+  "extra": {
+   "card_quality": "extra",
+   "tier_for_440css_dpr3": "extra",
+   "tile_px": 1254,
+   "masters": 1,
+   "urls": 40,
+   "tiles": 37,
+   "bytes": 522488
+  },
+  "high": {
+   "card_quality": "high",
+   "tier_for_440css_dpr3": "high",
+   "tile_px": 1024,
+   "masters": 1,
+   "urls": 40,
+   "tiles": 37,
+   "bytes": 522488
+  }
+ },
+ "lunar_requests": [
+  "assets/lunar-chevron.webp",
+  "assets/lunar/silver-normal.webp",
+  "lunar-engine/lunar-assets.js",
+  "lunar-engine/lunar-cache.js",
+  "lunar-engine/lunar-eclipse.js",
+  "lunar-engine/lunar-engine.js",
+  "lunar-engine/lunar-geometry.js",
+  "lunar-engine/lunar-masters.js",
+  "lunar-engine/lunar-renderer.js",
+  "lunar-refinement.js",
+  "lunar-view.js"
+ ]
+}

@@ -60,7 +60,8 @@ LEGEND_JS = """()=>{const r=demoCard.shadowRoot,dpr=devicePixelRatio;return [...
 with sync_playwright() as pw:
     browser = launch(getattr(pw, args.browser))
     for dpr in (1, 2):
-        page = browser.new_page(viewport={'width': 1180, 'height': 820}, device_scale_factor=dpr, has_touch=True)
+        # DPR 2 also runs with prefers-reduced-motion: reduce (touch device profile)
+        page = browser.new_page(viewport={'width': 1180, 'height': 820}, device_scale_factor=dpr, has_touch=True, reduced_motion='reduce' if dpr == 2 else 'no-preference')
         page.set_default_timeout(15000)
         errors, requests, bad = [], [], []
         page.on('pageerror', lambda e: errors.append(str(e)))
@@ -88,7 +89,14 @@ with sync_playwright() as pw:
             check('no_page_overflow', page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), name)
             page.locator('ha-card').screenshot(path=str(OUT / f'lunar-{name}-dpr{dpr}.png'))
             if GAL and dpr == 2: page.locator('ha-card').screenshot(path=str(GAL / f'karte-{name}-mondfenster.png'), scale='css')
-            page.locator('[data-lunar-toggle]').first.click(); page.wait_for_timeout(150)
+            icons = page.evaluate("[...demoCard.shadowRoot.querySelectorAll('.lunar-toggle img, .moon-cycle img:not([data-lunar])')].map(i=>i.getAttribute('src').split('/').pop().split('?')[0])")
+            check('original_eye_and_chevron_artwork', 'lunar-chevron.webp' in icons and 'sensor-eye-open.png' in icons, (name, icons))
+            page.locator('[data-lunar-toggle]').first.click()
+            # the closing transition takes ~0.4–0.8 s in 3.9.1 and 3.9.2 alike; it must end, leaving nothing visible
+            try: page.wait_for_function("(()=>{const m=demoCard.shadowRoot.querySelector('.moon-cycle');const s=m&&getComputedStyle(m);return !m||s.visibility==='hidden'||s.opacity==='0'||s.display==='none'})()", timeout=2500)
+            except Exception: pass
+            closed = page.evaluate("(()=>{const r=demoCard.shadowRoot,d=r.querySelector('[data-lunar-dock]'),m=r.querySelector('.moon-cycle');const s=m&&getComputedStyle(m),vis=m&&m.getClientRects().length&&s.visibility!=='hidden'&&s.opacity!=='0'&&m.getBoundingClientRect().height>2;return {open:d?.dataset.open,visible:!!vis,aria:m?.getAttribute('aria-hidden')}})()")
+            check('closed_leaves_no_moon_window', closed['open'] != 'true' and not closed['visible'], (name, closed))
         # live sky marker
         page.set_viewport_size({'width': 1280, 'height': 900}); page.wait_for_timeout(300)
         page.evaluate("demoCard._skyMinute=null;demoCard._updateSky()")

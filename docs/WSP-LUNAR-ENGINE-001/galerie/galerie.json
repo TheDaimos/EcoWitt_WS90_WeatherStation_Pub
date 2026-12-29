@@ -1,0 +1,815 @@
+{
+ "project": "Weather Station Premium",
+ "author": "Christian Köhler",
+ "version": "3.9.2 DEV",
+ "engine": "1.0.0",
+ "source_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+ "engine_tree_dirty_at_render": false,
+ "engine_sources_sha256": "b8529f9ee57d04919ae8de87f7d6c45cfef3b62e7121ae2ddfbd1a9959ee54c4",
+ "items": [
+  {
+   "file": "phasen/phase-0.jpg",
+   "group": "phasen",
+   "title": "Neumond",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "phasen/phase-1.jpg",
+   "group": "phasen",
+   "title": "Zunehmende Sichel",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "phasen/phase-2.jpg",
+   "group": "phasen",
+   "title": "Erstes Viertel",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "phasen/phase-3.jpg",
+   "group": "phasen",
+   "title": "Zunehmender Mond",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "phasen/phase-4.jpg",
+   "group": "phasen",
+   "title": "Vollmond",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "phasen/phase-5.jpg",
+   "group": "phasen",
+   "title": "Abnehmender Mond",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "phasen/phase-6.jpg",
+   "group": "phasen",
+   "title": "Letztes Viertel",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "phasen/phase-7.jpg",
+   "group": "phasen",
+   "title": "Abnehmende Sichel",
+   "sub": "kanonische Phase, Nordhalbkugel, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-00.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.021",
+   "sub": "Zwischenstufe 1/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-01.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.062",
+   "sub": "Zwischenstufe 2/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-02.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.104",
+   "sub": "Zwischenstufe 3/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-03.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.146",
+   "sub": "Zwischenstufe 4/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-04.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.188",
+   "sub": "Zwischenstufe 5/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-05.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.229",
+   "sub": "Zwischenstufe 6/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-06.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.271",
+   "sub": "Zwischenstufe 7/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-07.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.312",
+   "sub": "Zwischenstufe 8/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-08.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.354",
+   "sub": "Zwischenstufe 9/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-09.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.396",
+   "sub": "Zwischenstufe 10/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-10.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.438",
+   "sub": "Zwischenstufe 11/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-11.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.479",
+   "sub": "Zwischenstufe 12/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-12.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.521",
+   "sub": "Zwischenstufe 13/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-13.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.562",
+   "sub": "Zwischenstufe 14/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-14.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.604",
+   "sub": "Zwischenstufe 15/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-15.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.646",
+   "sub": "Zwischenstufe 16/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-16.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.688",
+   "sub": "Zwischenstufe 17/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-17.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.729",
+   "sub": "Zwischenstufe 18/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-18.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.771",
+   "sub": "Zwischenstufe 19/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-19.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.812",
+   "sub": "Zwischenstufe 20/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-20.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.854",
+   "sub": "Zwischenstufe 21/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-21.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.896",
+   "sub": "Zwischenstufe 22/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-22.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.938",
+   "sub": "Zwischenstufe 23/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "zwischenphasen/syn-23.jpg",
+   "group": "zwischenphasen",
+   "title": "Synodisch 0.979",
+   "sub": "Zwischenstufe 24/24 (alle 15°)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "sicheln/crescent-165-es.jpg",
+   "group": "sicheln",
+   "title": "Sichel i=165° mit Erdschein",
+   "sub": "zunehmend, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "sicheln/crescent-165-noes.jpg",
+   "group": "sicheln",
+   "title": "Sichel i=165° ohne Erdschein",
+   "sub": "zunehmend, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "sicheln/crescent-150-es.jpg",
+   "group": "sicheln",
+   "title": "Sichel i=150° mit Erdschein",
+   "sub": "zunehmend, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "sicheln/crescent-150-noes.jpg",
+   "group": "sicheln",
+   "title": "Sichel i=150° ohne Erdschein",
+   "sub": "zunehmend, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "sicheln/crescent-135-es.jpg",
+   "group": "sicheln",
+   "title": "Sichel i=135° mit Erdschein",
+   "sub": "zunehmend, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "sicheln/crescent-135-noes.jpg",
+   "group": "sicheln",
+   "title": "Sichel i=135° ohne Erdschein",
+   "sub": "zunehmend, Nord oben",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "geneigt/tilt-235-0.jpg",
+   "group": "geneigt",
+   "title": "Geneigte Sichel · Hellrand-PA 235°",
+   "sub": "i = 140°",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "geneigt/tilt-300-0.jpg",
+   "group": "geneigt",
+   "title": "Geneigte Sichel · Hellrand-PA 300°",
+   "sub": "i = 140°",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "geneigt/tilt-270--40.jpg",
+   "group": "geneigt",
+   "title": "Geneigte Sichel · Parallaktisch −40°",
+   "sub": "i = 140°",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "geneigt/tilt-270-55.jpg",
+   "group": "geneigt",
+   "title": "Geneigte Sichel · Parallaktisch +55°",
+   "sub": "i = 140°",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "geneigt/tilt-90-180.jpg",
+   "group": "geneigt",
+   "title": "Geneigte Sichel · Südhalbkugel (180°)",
+   "sub": "i = 140°",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-002.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 2 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-012.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 12 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-020.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 20 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-030.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 30 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-038.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 38 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-046.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 46 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-050.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 50 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-062.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 62 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-072.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 72 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-080.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 80 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-090.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 90 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-total-098.jpg",
+   "group": "finsternis",
+   "title": "Totale Finsternis · 98 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-partial-020.jpg",
+   "group": "finsternis",
+   "title": "Partielle Finsternis · 20 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-partial-035.jpg",
+   "group": "finsternis",
+   "title": "Partielle Finsternis · 35 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-partial-050.jpg",
+   "group": "finsternis",
+   "title": "Partielle Finsternis · 50 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-partial-065.jpg",
+   "group": "finsternis",
+   "title": "Partielle Finsternis · 65 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-partial-080.jpg",
+   "group": "finsternis",
+   "title": "Partielle Finsternis · 80 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-penumbral-030.jpg",
+   "group": "finsternis",
+   "title": "Halbschattenfinsternis · 30 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-penumbral-050.jpg",
+   "group": "finsternis",
+   "title": "Halbschattenfinsternis · 50 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "finsternis/ecl-penumbral-070.jpg",
+   "group": "finsternis",
+   "title": "Halbschattenfinsternis · 70 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-0.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-0",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-0.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Neumond",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-1.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-1",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-1.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Zunehmende Sichel",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-2.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-2",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-2.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Erstes Viertel",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-3.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-3",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-3.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Zunehmender Mond",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-4.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-4",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-4.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Vollmond",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-5.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-5",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-5.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Abnehmender Mond",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-6.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-6",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-6.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Letztes Viertel",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-phase-7.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: moon-7",
+   "sub": "V3.9.1-Einzelbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-phase-7.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Abnehmende Sichel",
+   "sub": "Dynamic Lunar Engine",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/old-blood-1.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: 01-partial-half",
+   "sub": "V3.9.1-Schlüsselbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/old-blood-3.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: 03-total-early",
+   "sub": "V3.9.1-Schlüsselbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/old-blood-4.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: 04-total-bright",
+   "sub": "V3.9.1-Schlüsselbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/old-blood-5.jpg",
+   "group": "alt-neu",
+   "title": "Bisher: 05-total-deep",
+   "sub": "V3.9.1-Schlüsselbild",
+   "synthetic": false,
+   "source": "V3.9.1-Original"
+  },
+  {
+   "file": "alt-neu/new-ecl-17.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Totale Finsternis 17 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/new-ecl-33.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Totale Finsternis 33 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/new-ecl-42.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Totale Finsternis 42 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "alt-neu/new-ecl-50.jpg",
+   "group": "alt-neu",
+   "title": "Neu: Totale Finsternis 50 %",
+   "sub": "synthetisches Szenario",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "stufen/tier-normal.jpg",
+   "group": "stufen",
+   "title": "Qualitätsstufe normal",
+   "sub": "i = 60°, 2× DPR",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "stufen/tier-normal-crop.jpg",
+   "group": "stufen",
+   "title": "Ausschnitt 4× · normal",
+   "sub": "Terminator-Bereich, Anzeige vergrößert (Prüfansicht)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "stufen/tier-high.jpg",
+   "group": "stufen",
+   "title": "Qualitätsstufe high",
+   "sub": "i = 60°, 2× DPR",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "stufen/tier-high-crop.jpg",
+   "group": "stufen",
+   "title": "Ausschnitt 4× · high",
+   "sub": "Terminator-Bereich, Anzeige vergrößert (Prüfansicht)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "stufen/tier-extra.jpg",
+   "group": "stufen",
+   "title": "Qualitätsstufe extra",
+   "sub": "i = 60°, 2× DPR",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "stufen/tier-extra-crop.jpg",
+   "group": "stufen",
+   "title": "Ausschnitt 4× · extra",
+   "sub": "Terminator-Bereich, Anzeige vergrößert (Prüfansicht)",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "stufen/crop-eclipse-edge.jpg",
+   "group": "stufen",
+   "title": "Ausschnitt 3× · Kernschattenrand",
+   "sub": "partiell, Simulation, Anzeige vergrößert",
+   "synthetic": true,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "abstand/dist-356500.jpg",
+   "group": "abstand",
+   "title": "Supermond (356 500 km)",
+   "sub": "scheinbare Größe ∝ 1/Abstand",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "abstand/dist-384400.jpg",
+   "group": "abstand",
+   "title": "Mittlerer Abstand",
+   "sub": "scheinbare Größe ∝ 1/Abstand",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  },
+  {
+   "file": "abstand/dist-406700.jpg",
+   "group": "abstand",
+   "title": "Mikromond (406 700 km)",
+   "sub": "scheinbare Größe ∝ 1/Abstand",
+   "synthetic": false,
+   "source": "Dynamic Lunar Engine"
+  }
+ ],
+ "films": [
+  {
+   "file": "film-01-mondzyklus.mp4",
+   "poster": "film-01-mondzyklus-poster.jpg",
+   "title": "Synodischer Monat (Nord oben)",
+   "frames": 210,
+   "fps": 30,
+   "bytes": 323007
+  },
+  {
+   "file": "film-02-totale-finsternis.mp4",
+   "poster": "film-02-totale-finsternis-poster.jpg",
+   "title": "Totale Mondfinsternis (Simulation)",
+   "frames": 210,
+   "fps": 30,
+   "bytes": 397579
+  },
+  {
+   "file": "film-03-nacht-parallaktisch.mp4",
+   "poster": "film-03-nacht-parallaktisch-poster.jpg",
+   "title": "Eine Nacht am Beispielort 50° N 10° O (Drehung durch parallaktischen Winkel)",
+   "frames": 210,
+   "fps": 30,
+   "bytes": 434135
+  }
+ ],
+ "browser_errors": [],
+ "note": "Finsternisbilder sind synthetische Szenarien (keine realen Kontaktzeiten). Alt-Bilder: V3.9.1 legacy-runtime/high."
+}

@@ -1,0 +1,84 @@
+{
+ "project": "Weather Station Premium",
+ "author": "Christian Köhler",
+ "version": "3.9.2 DEV",
+ "task": "WSP-LUNAR-ENGINE-001",
+ "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+ "branch": "WSP-3.9.xx",
+ "baseline": {
+  "commit": "3a45e6026d406bb0cc5ed1ea8547586009ba4932",
+  "version": "3.9.1 DEV",
+  "branch_head_before": "1e89880 (Master-Prompt)"
+ },
+ "integration_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+ "documentation_commit": "der unmittelbar folgende Commit auf WSP-3.9.xx (Hash im Abschlussbericht an Christian; ein Commit kann seinen eigenen Hash nicht enthalten)",
+ "rollback": {
+  "commit": "3a45e6026d406bb0cc5ed1ea8547586009ba4932",
+  "how": "DRA/Zweig auf 3.9.1 DEV; als Marketplace-ZIP nicht möglich (113 638 403 B > Grenze)"
+ },
+ "gate": {
+  "limit_bytes": 99000000,
+  "marketplace_zip_bytes": 66207318,
+  "marketplace_expanded_bytes": 68471496,
+  "passed": true
+ },
+ "packages": {
+  "weather_station_premium.zip": {
+   "file": "weather_station_premium.zip",
+   "bytes": 66207318,
+   "expanded_bytes": 68471496,
+   "entries": 341,
+   "sha256": "1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58",
+   "content_sha256": "7ce199408cc739a66734ccddbac56f9f3ddfcd3ba9acbdc6e41331692d5c8fa5",
+   "below_limit_compressed": true,
+   "below_limit_expanded": true,
+   "headroom_compressed_bytes": 32792682,
+   "headroom_expanded_bytes": 30528504,
+   "root_layout": "integration root (manifest.json at ZIP root)"
+  },
+  "Weather-Station-Premium-V3.9.2-DEV-Installation.zip": {
+   "file": "Weather-Station-Premium-V3.9.2-DEV-Installation.zip",
+   "bytes": 66297167,
+   "expanded_bytes": 68626541,
+   "entries": 348,
+   "sha256": "23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46",
+   "content_sha256": "8eb69b4d2e9f019d69eb2c8192de823be016693db891d36bae93989096cb10d6",
+   "below_limit_compressed": true,
+   "below_limit_expanded": true,
+   "headroom_compressed_bytes": 32702833,
+   "headroom_expanded_bytes": 30373459
+  }
+ },
+ "delivery_files": {
+  "Lunar-Engine-Laboratory-V3.9.2.html": {
+   "bytes": 12294142,
+   "sha256": "221833c9d4fb718a626cac030bd2243e29151374428eb2f9bdb5462c05f686d6"
+  },
+  "WSP-LUNAR-ENGINE-001-Galerie.zip": {
+   "bytes": 9156149,
+   "sha256": "d5f01dfd485c58cea7fe8360dc19ce38e47a60c3aef6bbb3fefd37112bc46342"
+  },
+  "Weather-Station-Premium-V3.9.2-DEV-Demo.html": {
+   "bytes": 90664220,
+   "sha256": "14bd43fc144911c54fc4714608b7c30f83cd8007709c60bed64869e2ff55f909"
+  },
+  "Weather-Station-Premium-V3.9.2-DEV-Installation.zip": {
+   "bytes": 66297167,
+   "sha256": "23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46"
+  },
+  "weather_station_premium.zip": {
+   "bytes": 66207318,
+   "sha256": "1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58"
+  }
+ },
+ "delivery_location": "deliveries/V3.9.2/ (lokal, nicht eingecheckt; reproduzierbar mit tools/build-marketplace-zip.py, tools/build-lunar-lab.py, frontend/build-demo.py). Marketplace-ZIP deterministisch; Anker content_sha256.",
+ "in_repository": {
+  "lab": "docs/WSP-LUNAR-ENGINE-001/lab/index.html (python3 -m http.server im Repository-Wurzelordner)",
+  "gallery": "docs/WSP-LUNAR-ENGINE-001/galerie/index.html",
+  "reports": "docs/WSP-LUNAR-ENGINE-001/"
+ },
+ "final": false,
+ "published_release": false,
+ "installed_on": null,
+ "note": "Keine FINAL-Freigabe, keine Installation auf VM109/PROD, kein Release."
+}

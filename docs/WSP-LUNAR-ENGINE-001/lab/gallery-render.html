@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Lunar Engine · Galerie-Renderer</title>
+<body style="background:#05080f;color:#ccd">
+<p>Erzeugt die Galeriebilder mit der ausgelieferten Engine (Aufruf durch tools/render-lunar-gallery.py).</p>
+<script type="module">
+import {sharedLunarEngine,canonicalPhase,eclipseAt,DEFAULT_LOOK,DISC_FRACTION,LUNAR_ENGINE_VERSION} from '../../../frontend/lunar-engine/lunar-engine.js?v=3.9.2';
+const engine=sharedLunarEngine(),D=Math.PI/180;
+const OLD='../../../artwork/originals/lunar-v3.9.1/legacy-runtime/high/';
+const load=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
+/** Render one labelled frame. spec: {state, eclipse, quality, css, dpr, look, title, sub, old, crop} */
+async function frame(spec){
+ const W=spec.W||480,H=spec.H||(spec.noLabel?W:W+64),dpr=spec.dpr||1,css=spec.css||W*.98;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#03060d';x.fillRect(0,0,W,H);
+ const R=css*DISC_FRACTION/2*(spec.scale||1);
+ if(spec.old){const im=await load(OLD+spec.old+'.webp'),S=2*R/(spec.oldDisc||.803);x.drawImage(im,W/2-S/2,W/2-S/2,S,S);}
+ else{
+  const opts={quality:spec.quality||'high',dpr,look:spec.look||undefined,eclipse:spec.eclipse||null,css:2*R/DISC_FRACTION};
+  await engine.tileAsync(spec.state,opts);
+  if(spec.crop){ // magnified crop: render large, show a window
+   const z=spec.crop.zoom,cx=spec.crop.x,cy=spec.crop.y;x.save();x.beginPath();x.rect(0,0,W,W);x.clip();
+   await engine.tileAsync(spec.state,{...opts,css:2*R*z/DISC_FRACTION});
+   engine.draw(x,W/2-cx*R*z,W/2-cy*R*z,R*z,spec.state,{...opts,css:undefined});x.restore();
+  }else engine.draw(x,W/2,W/2,R,spec.state,opts);
+ }
+ if(!spec.noLabel){
+  x.fillStyle='#0b1222';x.fillRect(0,W,W,H-W);x.fillStyle='#d9b46a';x.font='600 16px system-ui';x.fillText(spec.title,12,W+24);
+  x.fillStyle='#93a1c0';x.font='12px system-ui';x.fillText(spec.sub||'',12,W+44);
+  x.fillText(`Weather Station Premium 3.9.2 DEV · Lunar Engine ${LUNAR_ENGINE_VERSION}${spec.synthetic?' · Simulation':''}`,12,W+59);
+ }
+ return c.toDataURL('image/png');
+}
+window.galleryFrame=frame;
+window.galleryReady=true;
+</script>
+</body></html>

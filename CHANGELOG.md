@@ -1,3 +1,20 @@
+## 3.9.2 – 2026-12-29 · DEV
+Christian Köhler · Weather Station Premium. Auftrag WSP-LUNAR-ENGINE-001, Linie `WSP-3.9.xx` auf Grundlage 3.9.1 (`3a45e60`).
+- **Dynamic Lunar Engine:** Der Mond wird nicht mehr aus 8 Phasen- und 8 Blutmondbildern ausgewählt, sondern aus zwei Originalen berechnet. Das sind der Silber-Vollmond und der auf ihn registrierte Blutmond.
+  - Stufenlose Phasen mit Kugelbeleuchtung, weichem Terminator und phasenabhängigem Erdschein.
+  - Echte Lage am Himmel über Hellrand-Positionswinkel und parallaktischen Winkel: Zenit oben, wenn der HA-Standort bekannt ist, sonst Nord oben; auf der Südhalbkugel gedreht.
+- **Mondfinsternis-Engine:** gekrümmter Halb- und Kernschatten mit Kupferlicht aus dem registrierten Blutmond, ohne Doppelkrater und ohne Größensprung.
+  - Die Vorschauen sind synthetisch und als Simulation gekennzeichnet.
+  - Reale Finsternisse werden weiter angekündigt, aber ohne Kontaktzeiten nicht als Live-Verlauf vorgetäuscht.
+- **Eine Engine für alle Mondansichten:** Mondfenster, Himmelskarte, Live-Himmel, Effekt- und Astro-Vorschauen (Blutmond, Super-/Mikromond) und WeatherRouter-Mondansicht.
+  - Kein WebGL nötig, keine Dauer-Schleife, begrenzte Caches, Kacheln in Geräteauflösung.
+  - Ohne WeatherRouter vollständig lokal.
+- **Paket:** Marketplace-ZIP und entpackte Integration liegen weit unter 99 000 000 Byte (Werte im [Liefernachweis](docs/WSP-LUNAR-ENGINE-001/LIEFERNACHWEIS.json)). Mondgrafiken in der Laufzeit: 46,99 MB → 5,82 MB.
+  - Extra-Stufe von Logo und Chevrons als verlustfreies WebP wie 3.8.67 FINAL.
+  - Alle Originale unverändert unter `artwork/originals/`.
+- Normal-Stufe der Mondmaster 768 px, damit auch Normal 4× für die größte Ansicht erreicht.
+- [Bericht, Architektur, Galerie, Labor und Prüfungen](docs/WSP-LUNAR-ENGINE-001/BERICHT_CHATGPT.md). Keine neue YAML-Option. Keine Installation, keine FINAL-Freigabe.
+
 ## 3.9.1 – 2026-12-28 · DEV
 - **„3-Finger-Joe“ auch auf der internen Karte behoben:** Nach einem Drei-Finger-Screenshot meldet die Home-Assistant-App unter Android Finger, die niemand auflegt. Die interne Karte (Regionale Wetterlage, Wetter-Meldungen, Warnungscenter) zählt sie nicht mehr; ein Finger verschiebt wieder, statt zu zoomen.
 - Neue Datei `touch-guard.js`, unverändert übernommen aus der Premium Map Engine 0.11.4-dev, dort auf Christians Gerät bestätigt. Sie arbeitet ohne PME. Zeichnet die PME, bringt sie denselben Schutz selbst mit.

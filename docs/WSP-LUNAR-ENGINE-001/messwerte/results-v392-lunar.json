@@ -1,0 +1,17 @@
+{
+ "overlay_keeps_card_height": true,
+ "legend_items": true,
+ "legend_engine_urls": true,
+ "legend_device_resolution": true,
+ "current_is_now": true,
+ "no_page_overflow": true,
+ "original_eye_and_chevron_artwork": true,
+ "closed_leaves_no_moon_window": true,
+ "sky_marker_engine": true,
+ "quality_switch_tiers": true,
+ "caches_bounded": true,
+ "object_url_refs_bounded": true,
+ "no_retired_asset_requests": true,
+ "no_http_errors": true,
+ "no_page_errors": true
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Weather Station Premium · Lunar Engine Laboratory</title>
+<style>
+:root{--bg:#070b16;--panel:#0f1628;--line:#25304a;--ink:#e4eaf7;--muted:#8d9ab6;--gold:#d9b46a;--accent:#7fb2ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#16223f 0,var(--bg) 60%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;padding:16px 20px 8px}
+header h1{font-size:19px;margin:0;letter-spacing:.02em}
+header h1 b{color:var(--gold);font-weight:600}
+header small{color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:8px 20px 24px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+figure{margin:0;background:#03060d;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+figure canvas,figure img{width:100%;max-width:440px;aspect-ratio:1;display:block}
+figcaption{font-size:12px;color:var(--muted);text-align:center}
+figcaption b{color:var(--ink);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px;font-size:11px;margin-left:4px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:8px 10px;display:grid;gap:6px}
+legend{color:var(--gold);font-size:12px;padding:0 4px;letter-spacing:.04em;text-transform:uppercase}
+label{display:grid;grid-template-columns:118px minmax(0,1fr) 54px;align-items:center;gap:6px;font-size:12.5px}
+label output{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+label.check{grid-template-columns:auto 1fr}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:24px}
+select,button,input[type=number]{background:#141d33;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;min-height:32px}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.metrics{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#b9c6e2;white-space:pre-wrap;background:#03060d;border-radius:10px;padding:8px;border:1px solid var(--line);max-height:260px;overflow:auto}
+.note{font-size:12px;color:var(--muted)}
+footer{padding:0 20px 24px;color:var(--muted);font-size:12px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+ <h1>Weather Station Premium · <b>Lunar Engine Laboratory</b></h1>
+ <small>Christian Köhler, ursprünglicher Schöpfer und Projektgründer · <span id="ver"></span></small>
+</header>
+<main>
+ <section class="stage">
+  <div class="seg" role="group" aria-label="Modus">
+   <button data-mode="phase" aria-pressed="true">Phase</button>
+   <button data-mode="eclipse" aria-pressed="false">Finsternis</button>
+   <button data-mode="now" aria-pressed="false">Jetzt (Ephemeride)</button>
+   <button data-mode="cycle" aria-pressed="false">Zyklus-Übersicht</button>
+  </div>
+  <div class="views">
+   <figure><canvas id="newView" width="880" height="880" aria-label="Neue Darstellung"></canvas><figcaption><b>Neu</b> · Dynamic Lunar Engine <span id="protoLabel" class="badge">CPU</span><br><span id="newCap"></span></figcaption></figure>
+   <figure id="oldFig"><canvas id="oldView" width="880" height="880" aria-label="Bisherige Darstellung"></canvas><figcaption><b>Bisher</b> · V3.9.1-Einzelbild <span class="badge">Original</span><br><span id="oldCap"></span></figcaption></figure>
+  </div>
+  <div id="cycle" class="views" hidden></div>
+  <div class="note" id="sim"></div>
+ </section>
+ <aside>
+  <fieldset><legend>Phase &amp; Ausrichtung</legend>
+   <label>Phasenwinkel i<input type="range" id="phase" min="0" max="180" step=".5" value="90"><output></output></label>
+   <label class="check"><input type="checkbox" id="waxing" checked> zunehmend (Hellrand rechts bei Nordausrichtung)</label>
+   <label>Hellrand-PA χ<input type="range" id="chi" min="-1" max="360" step="1" value="-1"><output></output></label>
+   <label>Drehung q<input type="range" id="rot" min="-180" max="180" step="1" value="0"><output></output></label>
+   <label>Halbkugel<select id="hemi"><option value="n">Nord</option><option value="s">Süd</option></select><output></output></label>
+  </fieldset>
+  <fieldset id="eclBox"><legend>Finsternis (Simulation)</legend>
+   <label>Art<select id="eclType"><option value="total">Total</option><option value="partial">Partiell</option><option value="penumbral">Halbschatten</option></select><output></output></label>
+   <label>Verlauf<input type="range" id="eclP" min="0" max="1" step=".002" value=".5"><output></output></label>
+  </fieldset>
+  <fieldset><legend>Ort für „Jetzt“ (optional, wird nicht gespeichert)</legend>
+   <label>Breite<input type="number" id="lat" step=".1" placeholder="ohne"><output>°</output></label>
+   <label>Länge<input type="number" id="lon" step=".1" placeholder="ohne"><output>°</output></label>
+   <label>Zeitversatz<input type="range" id="dt" min="-720" max="720" step="1" value="0"><output></output></label>
+  </fieldset>
+  <fieldset><legend>Licht &amp; Material</legend>
+   <label>Erdschein<input type="range" id="earthshine" min="0" max=".12" step=".001"><output></output></label>
+   <label>Nachtboden<input type="range" id="night" min="0" max=".05" step=".001"><output></output></label>
+   <label>Terminator<input type="range" id="terminator" min=".005" max=".3" step=".005"><output></output></label>
+   <label>Oberflächengesetz<input type="range" id="surfaceLaw" min="0" max="1" step=".01"><output></output></label>
+   <label>Glanz außen<input type="range" id="glow" min="0" max="1" step=".01"><output></output></label>
+   <label>Kernschattenrand<input type="range" id="umbraEdge" min=".01" max=".3" step=".005"><output></output></label>
+   <label>Kernschatten gedimmt<input type="range" id="umbraDim" min="0" max="1" step=".01"><output></output></label>
+   <label>Kernschattentiefe<input type="range" id="umbraDepth" min="0" max="1" step=".01"><output></output></label>
+   <button id="resetLook" type="button">Standardwerte</button>
+  </fieldset>
+  <fieldset><legend>Darstellung</legend>
+   <label>Qualität<select id="quality"><option value="normal">Normal</option><option value="high" selected>Hoch</option><option value="extra">Extra</option></select><output></output></label>
+   <label>CSS-Größe<input type="range" id="css" min="32" max="440" step="1" value="300"><output></output></label>
+   <label>DPR<select id="dpr"><option value="0">Gerät</option><option>1</option><option>1.5</option><option>2</option><option>3</option></select><output></output></label>
+   <label>Mondabstand<input type="range" id="dist" min="356400" max="406700" step="100" value="384400"><output></output></label>
+   <label>Verfahren<select id="proto"><option value="engine">Engine (ausgeliefert)</option><option value="canvas">Prototyp Canvas 2D</option><option value="mask">Prototyp Masken</option><option value="webgl">Prototyp WebGL</option></select><output></output></label>
+   <label class="check"><input type="checkbox" id="showOld" checked> Vergleich mit bisherigem Einzelbild</label>
+  </fieldset>
+  <fieldset><legend>Animation</legend>
+   <div class="seg"><button id="play" type="button" aria-pressed="false">▶ Abspielen</button>
+   <label style="grid-template-columns:auto 1fr 40px;flex:1">Tempo<input type="range" id="speed" min=".1" max="4" step=".1" value="1"><output></output></label></div>
+   <div class="note" id="motionNote"></div>
+  </fieldset>
+  <div class="metrics" id="metrics" aria-live="polite"></div>
+ </aside>
+</main>
+<footer>Alle Finsternisdarstellungen sind synthetische Szenarien, keine realen Kontaktzeiten. Masterbilder: Originale von Christian Köhler. Siehe <a href="../ARCHITEKTUR.md">ARCHITEKTUR.md</a> · <a href="../RENDERING-VERGLEICH.md">RENDERING-VERGLEICH.md</a> · <a href="../galerie/index.html">Galerie</a>.</footer>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>

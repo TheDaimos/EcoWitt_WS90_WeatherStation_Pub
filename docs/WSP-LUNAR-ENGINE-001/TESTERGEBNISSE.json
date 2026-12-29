@@ -1,0 +1,431 @@
+{
+ "project": "Weather Station Premium",
+ "author": "Christian Köhler",
+ "version": "3.9.2 DEV",
+ "task": "WSP-LUNAR-ENGINE-001",
+ "tested_integration_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+ "baseline": "3a45e6026d406bb0cc5ed1ea8547586009ba4932",
+ "environment": {
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "os": "Linux container, 2 CPU, no GPU (WebGL via SwiftShader)",
+  "data": "simulated HA (frontend/demo.html, real ESM)",
+  "real_devices": false,
+  "webkit": "not available (download blocked by network policy)"
+ },
+ "A_math": {
+  "command": "node --test frontend/tests/test-lunar-engine.mjs",
+  "tests": 16,
+  "passed": 16,
+  "failed": 0
+ },
+ "B_graphics": {
+  "command": "python3 tools/audit-lunar-graphics.py",
+  "masters": 6,
+  "lossless_verified": true,
+  "silver_extra_pixel_identical": true,
+  "runtime_parity": true,
+  "retired_files": 134,
+  "retired_all_archived": true,
+  "audit_4x_all_pass": true,
+  "min_factor": 4.15,
+  "extra_tier_identical_to_final": true,
+  "prototype_quality_512": [
+   {
+    "scenario": "crescent-25",
+    "prototype": "cpu",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 120421
+   },
+   {
+    "scenario": "crescent-25",
+    "prototype": "canvas",
+    "N": 512,
+    "mean": 20.05,
+    "p99": 242,
+    "max": 252,
+    "pixels": 238887
+   },
+   {
+    "scenario": "crescent-25",
+    "prototype": "mask",
+    "N": 512,
+    "mean": 19.72,
+    "p99": 244,
+    "max": 253,
+    "pixels": 238887
+   },
+   {
+    "scenario": "crescent-25",
+    "prototype": "webgl",
+    "N": 512,
+    "mean": 0.33,
+    "p99": 2,
+    "max": 14,
+    "pixels": 120421
+   },
+   {
+    "scenario": "quarter",
+    "prototype": "cpu",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 169421
+   },
+   {
+    "scenario": "quarter",
+    "prototype": "canvas",
+    "N": 512,
+    "mean": 17.57,
+    "p99": 223,
+    "max": 252,
+    "pixels": 238887
+   },
+   {
+    "scenario": "quarter",
+    "prototype": "mask",
+    "N": 512,
+    "mean": 16.54,
+    "p99": 227,
+    "max": 253,
+    "pixels": 238887
+   },
+   {
+    "scenario": "quarter",
+    "prototype": "webgl",
+    "N": 512,
+    "mean": 0.87,
+    "p99": 13,
+    "max": 14,
+    "pixels": 169421
+   },
+   {
+    "scenario": "gibbous",
+    "prototype": "cpu",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 186325
+   },
+   {
+    "scenario": "gibbous",
+    "prototype": "canvas",
+    "N": 512,
+    "mean": 12.95,
+    "p99": 173,
+    "max": 251,
+    "pixels": 238887
+   },
+   {
+    "scenario": "gibbous",
+    "prototype": "mask",
+    "N": 512,
+    "mean": 12.16,
+    "p99": 180,
+    "max": 252,
+    "pixels": 238887
+   },
+   {
+    "scenario": "gibbous",
+    "prototype": "webgl",
+    "N": 512,
+    "mean": 1.11,
+    "p99": 13,
+    "max": 14,
+    "pixels": 186325
+   },
+   {
+    "scenario": "tilted-crescent",
+    "prototype": "cpu",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 134082
+   },
+   {
+    "scenario": "tilted-crescent",
+    "prototype": "canvas",
+    "N": 512,
+    "mean": 19.02,
+    "p99": 227,
+    "max": 252,
+    "pixels": 238887
+   },
+   {
+    "scenario": "tilted-crescent",
+    "prototype": "mask",
+    "N": 512,
+    "mean": 19.39,
+    "p99": 231,
+    "max": 255,
+    "pixels": 238887
+   },
+   {
+    "scenario": "tilted-crescent",
+    "prototype": "webgl",
+    "N": 512,
+    "mean": 0.41,
+    "p99": 12,
+    "max": 14,
+    "pixels": 134082
+   },
+   {
+    "scenario": "full",
+    "prototype": "cpu",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 238887
+   },
+   {
+    "scenario": "full",
+    "prototype": "canvas",
+    "N": 512,
+    "mean": 2.86,
+    "p99": 16,
+    "max": 18,
+    "pixels": 238887
+   },
+   {
+    "scenario": "full",
+    "prototype": "mask",
+    "N": 512,
+    "mean": 7.5,
+    "p99": 63,
+    "max": 64,
+    "pixels": 238887
+   },
+   {
+    "scenario": "full",
+    "prototype": "webgl",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 238887
+   },
+   {
+    "scenario": "eclipse-partial",
+    "prototype": "cpu",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 173775
+   },
+   {
+    "scenario": "eclipse-partial",
+    "prototype": "canvas",
+    "N": 512,
+    "mean": 22.24,
+    "p99": 167,
+    "max": 247,
+    "pixels": 238887
+   },
+   {
+    "scenario": "eclipse-partial",
+    "prototype": "mask",
+    "N": 512,
+    "mean": 17.86,
+    "p99": 167,
+    "max": 247,
+    "pixels": 238887
+   },
+   {
+    "scenario": "eclipse-partial",
+    "prototype": "webgl",
+    "N": 512,
+    "mean": 0.2,
+    "p99": 1,
+    "max": 2,
+    "pixels": 173775
+   },
+   {
+    "scenario": "eclipse-total",
+    "prototype": "cpu",
+    "N": 512,
+    "mean": 0,
+    "p99": 0,
+    "max": 0,
+    "pixels": 183685
+   },
+   {
+    "scenario": "eclipse-total",
+    "prototype": "canvas",
+    "N": 512,
+    "mean": 16.61,
+    "p99": 166,
+    "max": 190,
+    "pixels": 238887
+   },
+   {
+    "scenario": "eclipse-total",
+    "prototype": "mask",
+    "N": 512,
+    "mean": 21.93,
+    "p99": 166,
+    "max": 192,
+    "pixels": 238887
+   },
+   {
+    "scenario": "eclipse-total",
+    "prototype": "webgl",
+    "N": 512,
+    "mean": 0.2,
+    "p99": 1,
+    "max": 2,
+    "pixels": 183685
+   }
+  ]
+ },
+ "C_browser": {
+  "test-v392-lunar.py": {
+   "result": "PASS",
+   "checks": 15,
+   "profiles": [
+    "320x640",
+    "360x800",
+    "390x844",
+    "480x900",
+    "768x1024",
+    "900x700",
+    "1024x768",
+    "1440x900",
+    "844x390",
+    "1024x1366"
+   ],
+   "dpr": [
+    1,
+    2
+   ],
+   "reduced_motion": "DPR 2 run"
+  },
+  "test-v350-effects.py": {
+   "new": "PASS 129",
+   "baseline": "FAIL preview_sky_uses_phase_artwork (pre-existing)"
+  },
+  "legacy_demo_tests": {
+   "tests": [
+    "test-aie",
+    "test-v136",
+    "test-v137",
+    "test-v139",
+    "test-v201",
+    "test-v202",
+    "test-v203",
+    "test-v222",
+    "test-v223"
+   ],
+   "new": "fail on non-lunar expectations of earlier versions",
+   "baseline": "not comparable here: 150 MB standalone demo exceeds 30 s set_content timeout",
+   "parity_proven": false
+  },
+  "wr_moon_view": "engine image 216 px for 108 CSS px at DPR 2, no errors",
+  "lab": "all modes, no console errors, no overflow 390/1440",
+  "standalone_demo": "engine URLs, no errors"
+ },
+ "suites": {
+  "node_all": {
+   "command": "node --test frontend/tests/*.mjs",
+   "tests": 280,
+   "passed": 265,
+   "failed": 15,
+   "baseline_failed": 15,
+   "identical_failure_names": true
+  },
+  "pytest_unit": {
+   "command": "python3 -m pytest -q --noconftest tests/unit tests/test_warning_assessment.py",
+   "passed": 90,
+   "failed": 0,
+   "baseline": "90/0"
+  },
+  "pytest_ha": {
+   "command": "python3 -m pytest -q tests",
+   "passed": 94,
+   "failed": 14,
+   "baseline": "94/14",
+   "identical_failure_names": true,
+   "cause": "environment: DependencyError brands, frontend"
+  }
+ },
+ "D_soak": {
+  "command": "python3 frontend/tests/soak-v392-lunar.py --minutes 125 --out <dir>",
+  "verdict": {
+   "minutes": 125.0,
+   "samples": 126,
+   "cycles": 3150,
+   "page_errors": [],
+   "heap_q2_mb": 8.74,
+   "heap_q4_mb": 8.865,
+   "dom_q2": 5134.5,
+   "dom_q4": 5431.0,
+   "max_urls": 40,
+   "max_tiles": 64,
+   "max_tile_mb": 2.46,
+   "max_url_refs": 19,
+   "max_urls_held_minus_shown": 1,
+   "max_render_p90_ms": 13.8,
+   "renders_total": 1489,
+   "pass": true
+  }
+ },
+ "E_package": {
+  "product": "Weather Station Premium",
+  "author": "Christian Köhler",
+  "version": "3.9.2 DEV",
+  "source_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+  "integration_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+  "integration_tree_dirty": false,
+  "limit_bytes": 99000000,
+  "packages": {
+   "weather_station_premium.zip": {
+    "file": "weather_station_premium.zip",
+    "bytes": 66207318,
+    "expanded_bytes": 68471496,
+    "entries": 341,
+    "sha256": "1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58",
+    "content_sha256": "7ce199408cc739a66734ccddbac56f9f3ddfcd3ba9acbdc6e41331692d5c8fa5",
+    "below_limit_compressed": true,
+    "below_limit_expanded": true,
+    "headroom_compressed_bytes": 32792682,
+    "headroom_expanded_bytes": 30528504,
+    "root_layout": "integration root (manifest.json at ZIP root)"
+   },
+   "Weather-Station-Premium-V3.9.2-DEV-Installation.zip": {
+    "file": "Weather-Station-Premium-V3.9.2-DEV-Installation.zip",
+    "bytes": 66297167,
+    "expanded_bytes": 68626541,
+    "entries": 348,
+    "sha256": "23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46",
+    "content_sha256": "8eb69b4d2e9f019d69eb2c8192de823be016693db891d36bae93989096cb10d6",
+    "below_limit_compressed": true,
+    "below_limit_expanded": true,
+    "headroom_compressed_bytes": 32702833,
+    "headroom_expanded_bytes": 30373459
+   }
+  }
+ },
+ "changed_tests": [
+  "test-dwd-006-pro-mode.mjs",
+  "warning-scenarios.js",
+  "welcome-scenarios.js",
+  "test-dwd-001-overview.mjs",
+  "test-v3814-moon-view.mjs",
+  "test-v3816-graphic-quality.mjs",
+  "test-v350-effects.py"
+ ],
+ "open": [
+  "WebKit",
+  "real devices Android/iPhone/iPad",
+  "VM109 installation and HA Panel/Sections",
+  "HACS download from a real release",
+  "legacy demo test parity vs 3.9.1",
+  "Watt/battery"
+ ]
+}

@@ -6,7 +6,7 @@ Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 Uses the shipped runtime modules unchanged except for one documented rewrite: master URLs come from an
 embedded asset table instead of import.meta.url. The comparison column uses the former V3.9.1 runtime
 images of the Normal tier (512 px) to keep the file small; the in-repository lab uses the High tier.
-Usage: python3 tools/build-lunar-lab.py [--output build/Lunar-Engine-Laboratory-V3.9.2.html]
+Usage: python3 tools/build-lunar-lab.py [--output deliveries/V3.9.2/Lunar-Engine-Laboratory-V3.9.2.html]
 """
 import argparse, base64, json, posixpath, re
 from pathlib import Path
@@ -65,5 +65,5 @@ def build(output):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--output', type=Path, default=ROOT / 'build' / 'Lunar-Engine-Laboratory-V3.9.2.html')
+    ap.add_argument('--output', type=Path, default=ROOT / 'deliveries' / 'V3.9.2' / 'Lunar-Engine-Laboratory-V3.9.2.html')
     build(ap.parse_args().output)

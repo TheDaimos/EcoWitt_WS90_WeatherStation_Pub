@@ -147,11 +147,11 @@ def write_index(meta):
          f'<h1>Weather Station Premium · Dynamic Lunar Engine · Vergleichsgalerie</h1><p>Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Version {meta["version"]}, Engine {meta["engine"]}, Quellstand <code>{meta["source_commit"][:12]}</code>. Finsternisse sind synthetische Szenarien.</p>']
     if meta['films']:
         h.append('<h2>Filme</h2><div class="g">' + ''.join(f'<figure><video src="{f["file"]}" poster="{f["poster"]}" controls muted playsinline preload="none"></video><figcaption>{f["title"]}</figcaption></figure>' for f in meta['films']) + '</div>')
-    resp = sorted((OUT / 'responsiv').glob('*.png')) if (OUT / 'responsiv').exists() else []
+    resp = sorted([*(OUT / 'responsiv').glob('*.png'), *(OUT / 'responsiv').glob('*.jpg')]) if (OUT / 'responsiv').exists() else []
     for g, its in groups.items():
         h.append(f'<h2>{names.get(g, g)}</h2><div class="g">' + ''.join(f'<figure><img loading="lazy" src="{i["file"]}" alt="{i["title"]}"><figcaption>{i["title"]}</figcaption></figure>' for i in its) + '</div>')
     if resp:
-        h.append(f'<h2>{names["responsiv"]}</h2><div class="g">' + ''.join(f'<figure><img loading="lazy" src="responsiv/{p.name}"><figcaption>{p.stem}</figcaption></figure>' for p in resp) + '</div>')
+        h.append(f'<h2>{names["responsiv"]}</h2><div class="g">' + ''.join(f'<figure><img loading="lazy" src="responsiv/{p.name}"><figcaption>{p.stem} · simulierte HA-Daten (test-v392-lunar.py)</figcaption></figure>' for p in resp) + '</div>')
     (OUT / 'index.html').write_text('\n'.join(h) + '\n', encoding='utf-8')
 
 

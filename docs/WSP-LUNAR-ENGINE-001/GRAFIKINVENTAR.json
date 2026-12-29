@@ -1,0 +1,1765 @@
+{
+ "project": "Weather Station Premium",
+ "author": "Christian Köhler",
+ "version": "3.9.2 DEV",
+ "task": "WSP-LUNAR-ENGINE-001",
+ "base_commit": "3a45e6026d406bb0cc5ed1ea8547586009ba4932",
+ "audited_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+ "license_note": "Alle Mondmaster sind eigene Originale aus dem Projekt (Quelle siehe docs/V3.8.15-HIRES-WR-ANSICHTEN.md); keine fremden Bilder, keine generierten Ersatzbilder.",
+ "higher_resolution_search": "Kein Original über 1254 × 1254 px im Repository, in artwork/, im FINAL-Klon oder in der GewitterRadar-Quelle gefunden (maximale native Größe 1254 px).",
+ "runtime_masters": [
+  {
+   "file": "assets/lunar/silver-normal.webp",
+   "tier": "normal",
+   "kind": "silver",
+   "bytes": 666052,
+   "sha256": "5b27296023da69f86c87cab857b6c18206be5027f2b364a7b724925da462a8a8",
+   "px": [
+    768,
+    768
+   ],
+   "mode": "RGBA",
+   "codec": "WebP lossless (VP8L)",
+   "alpha": true,
+   "lossless_verified": true,
+   "disc_px": 540.8,
+   "source_original": "artwork/originals/lunar-v3.9.1/moon-4.png",
+   "source_sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20",
+   "processing": "Lanczos-Verkleinerung (vormultipliziertes Alpha) aus dem Original",
+   "pixel_identical_to_original": null,
+   "runtime_parity": true,
+   "upscaled": false
+  },
+  {
+   "file": "assets/lunar/blood-normal.webp",
+   "tier": "normal",
+   "kind": "blood",
+   "bytes": 390586,
+   "sha256": "ed5d3b7b47198951ebcda45df946c839de2dad4c8cba2219373678af43260a9e",
+   "px": [
+    550,
+    550
+   ],
+   "mode": "RGBA",
+   "codec": "WebP lossless (VP8L)",
+   "alpha": true,
+   "lossless_verified": true,
+   "disc_px": 540.8,
+   "source_original": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-04-total-bright.png",
+   "source_sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0",
+   "processing": "Registrierung auf die Silbergeometrie (Ähnlichkeit + geglätteter optischer Fluss), bikubisch, vormultipliziert; Scheibe = Silberstufe",
+   "pixel_identical_to_original": null,
+   "runtime_parity": true,
+   "upscaled": false
+  },
+  {
+   "file": "assets/lunar/silver-high.webp",
+   "tier": "high",
+   "kind": "silver",
+   "bytes": 1188152,
+   "sha256": "f6153c86c16e55306cc98c0606cd13afcd96386af28e68cee697381b994fb90f",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "codec": "WebP lossless (VP8L)",
+   "alpha": true,
+   "lossless_verified": true,
+   "disc_px": 721.1,
+   "source_original": "artwork/originals/lunar-v3.9.1/moon-4.png",
+   "source_sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20",
+   "processing": "Lanczos-Verkleinerung (vormultipliziertes Alpha) aus dem Original",
+   "pixel_identical_to_original": null,
+   "runtime_parity": true,
+   "upscaled": false
+  },
+  {
+   "file": "assets/lunar/blood-high.webp",
+   "tier": "high",
+   "kind": "blood",
+   "bytes": 663328,
+   "sha256": "f78c4facd2eb0a0b5fb02851645e2a0af4c6e2e40ad6c2a7a42b1aa5ec326085",
+   "px": [
+    730,
+    730
+   ],
+   "mode": "RGBA",
+   "codec": "WebP lossless (VP8L)",
+   "alpha": true,
+   "lossless_verified": true,
+   "disc_px": 721.1,
+   "source_original": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-04-total-bright.png",
+   "source_sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0",
+   "processing": "Registrierung auf die Silbergeometrie (Ähnlichkeit + geglätteter optischer Fluss), bikubisch, vormultipliziert; Scheibe = Silberstufe",
+   "pixel_identical_to_original": null,
+   "runtime_parity": true,
+   "upscaled": false
+  },
+  {
+   "file": "assets/lunar/silver-extra.webp",
+   "tier": "extra",
+   "kind": "silver",
+   "bytes": 1404048,
+   "sha256": "926d6d54e9c8cdb5d03001d37096770566afe89e790ff80a15bc894440a112c4",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA",
+   "codec": "WebP lossless (VP8L)",
+   "alpha": true,
+   "lossless_verified": true,
+   "disc_px": 883.0,
+   "source_original": "artwork/originals/lunar-v3.9.1/moon-4.png",
+   "source_sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20",
+   "processing": "pixel-identisch zum Original",
+   "pixel_identical_to_original": true,
+   "runtime_parity": true,
+   "upscaled": false
+  },
+  {
+   "file": "assets/lunar/blood-extra.webp",
+   "tier": "extra",
+   "kind": "blood",
+   "bytes": 1503620,
+   "sha256": "cf06c42bd9ccf626588b78db94d7800e942db2d8fd7a6297e0d8963095892786",
+   "px": [
+    1162,
+    1162
+   ],
+   "mode": "RGBA",
+   "codec": "WebP lossless (VP8L)",
+   "alpha": true,
+   "lossless_verified": true,
+   "disc_px": 1152.6,
+   "source_original": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-04-total-bright.png",
+   "source_sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0",
+   "processing": "Registrierung auf die Silbergeometrie (Ähnlichkeit + geglätteter optischer Fluss), bikubisch, vormultipliziert; native Scheibengröße",
+   "pixel_identical_to_original": null,
+   "runtime_parity": true,
+   "upscaled": false
+  }
+ ],
+ "audit_4x": [
+  {
+   "view": "Mondfenster Legende (8 Phasen)",
+   "tile_css_max": 76,
+   "source": "CSS .moon-cycle-img max-width 76px (Browser: 58–62 px gemessen, test-v392-lunar.py)",
+   "disc_css_max": 53.5,
+   "factor": {
+    "normal": 10.11,
+    "high": 13.47,
+    "extra": 16.5
+   },
+   "pass_4x_all_tiers": true
+  },
+  {
+   "view": "Mondfenster Titel",
+   "tile_css_max": 32,
+   "source": "data-lunar-css 32 / gemessen 30 px",
+   "disc_css_max": 22.5,
+   "factor": {
+    "normal": 24.0,
+    "high": 32.0,
+    "extra": 39.19
+   },
+   "pass_4x_all_tiers": true
+  },
+  {
+   "view": "Himmelskarte Mondmarke (SVG <image>)",
+   "tile_css_max": 38,
+   "source": "astronomy.js skySVG, Rendergröße folgt Layout",
+   "disc_css_max": 26.8,
+   "factor": {
+    "normal": 20.21,
+    "high": 26.95,
+    "extra": 33.0
+   },
+   "pass_4x_all_tiers": true
+  },
+  {
+   "view": "Live-Wetter Umgebungsmond (.ambient-moon)",
+   "tile_css_max": 185,
+   "source": "views.js clamp(64px,18cqw,185px)",
+   "disc_css_max": 130.3,
+   "factor": {
+    "normal": 4.15,
+    "high": 5.54,
+    "extra": 6.78
+   },
+   "pass_4x_all_tiers": true
+  },
+  {
+   "view": "WeatherRouter-Mondansicht (PRO)",
+   "tile_css_max": 108,
+   "source": "pro-diagnostics.js .mv-moon min(100%,108px)",
+   "disc_css_max": 76.1,
+   "factor": {
+    "normal": 7.11,
+    "high": 9.48,
+    "extra": 11.61
+   },
+   "pass_4x_all_tiers": true
+  },
+  {
+   "view": "Effekt-Himmel / Astro-Vorschau inkl. Supermond",
+   "tile_css_max": 185,
+   "source": "weather-astro.js R=min(W,H)·0.045·1.14, Scheibe 2R·0.877 → bei 1440 px Höhe ≈ 130 px Scheibe ≈ 185 px Kachel",
+   "disc_css_max": 130.3,
+   "factor": {
+    "normal": 4.15,
+    "high": 5.54,
+    "extra": 6.78
+   },
+   "pass_4x_all_tiers": true
+  }
+ ],
+ "retired_runtime_files": [
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-01-partial-half.png",
+   "blob": "54a51b4c6cc6ab98c3ed72bed6e4e2122bf56338",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-01-partial-half.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-01-partial-half.webp",
+   "blob": "944832dd4d8d9bd9f863c062a41406c59c1d9f5c",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-01-partial-half.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-02-partial-crescent.png",
+   "blob": "96453542471886afc25b63bc3f3d4678935eecff",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-02-partial-crescent.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-02-partial-crescent.webp",
+   "blob": "5ef45017a04709c961f69c2e11429f9275171c97",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-02-partial-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-03-total-early.png",
+   "blob": "3034b19abf8f81220817a958d83e083faf32dc24",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-03-total-early.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-03-total-early.webp",
+   "blob": "2e8c4cd8ebd1f5e9cae7386e318bbe26b9475ce0",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-03-total-early.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-04-total-bright.png",
+   "blob": "d6e0fb06fc8993cc875e0283dceccb011d37de6b",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-04-total-bright.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-04-total-bright.webp",
+   "blob": "b5f1fcaa071fcad71b1edb6cdb0b2dea87474d00",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-04-total-bright.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-05-total-deep.png",
+   "blob": "6f7a70f4c486e38fd91c91a2ce3bc75462fb43b3",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-05-total-deep.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-05-total-deep.webp",
+   "blob": "09a9e751c5585824230cad6d14754abd3328d614",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-05-total-deep.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-06-total-late.png",
+   "blob": "7d28f7d1cacebf95c88d02edc12dc6e407a05067",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-06-total-late.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-06-total-late.webp",
+   "blob": "4aef5911396f96f522a260afe8943116682dee1a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-06-total-late.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-07-egress-crescent.png",
+   "blob": "7392586112a1cb6ff6a401cad3cfd7bd4596fc42",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-07-egress-crescent.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-07-egress-crescent.webp",
+   "blob": "4435148dc92f88b17e5dd3ea991931aadc9d303e",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-07-egress-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-08-egress-half.png",
+   "blob": "11ea37e6bc6698ca5a54dd130fb5910ad4319be8",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-08-egress-half.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/astronomy/blood-moon/blood-moon-08-egress-half.webp",
+   "blob": "934ec4557bea1c4465f2506987c2962eec75dbec",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-08-egress-half.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-0.png",
+   "blob": "f95ba7dbeace2026286c6b3ab9a657377e7af231",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-0.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-0.webp",
+   "blob": "bf907171300568565315c7958d61c4c543d3d81a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-0.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-1.png",
+   "blob": "95d38e07c56b436b230515808020a03bcabdd73a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-1.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-1.webp",
+   "blob": "94b3da33c4e0234119c913d6f5d01580a7e1d2f5",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-1.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-2.png",
+   "blob": "48412cc5005e867698cf4a536ba5b7e5b791f5b8",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-2.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-2.webp",
+   "blob": "7d6d76a3575d9ff291cdf537f0296cd9d000d140",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-2.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-3.png",
+   "blob": "78d94acc4adc49d35c77a8fe2cbb10511c41c1ab",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-3.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-3.webp",
+   "blob": "09a210bf660afd3dfa2f41e9feb8de5844eef7ba",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-3.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-4.png",
+   "blob": "e288868362de6f529f44325c50dbae28eece2250",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-4.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-4.webp",
+   "blob": "1123033cec99c7a1ec8ce142e33282ff79a3b008",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-4.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-5.png",
+   "blob": "880ee0289738664405c8e5a2f8b18da0fcd5e3f9",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-5.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-5.webp",
+   "blob": "1e621f0666da5a472be0fa5bcea02df5f6ef3270",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-5.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-6.png",
+   "blob": "eb83f4577ac6bb982428cb5e4b42c27c49a7fce7",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-6.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-6.webp",
+   "blob": "ecd21acf1dad08dfc43fef6ae6fda4d843ca4ac2",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-6.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-7.png",
+   "blob": "c5baf368416e6fd66cdd26c83ff917ff84b8d244",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-7.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/moon-7.webp",
+   "blob": "f56dec8b89f0cd6301eeeb25e538647c613f2e55",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-7.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-01-partial-half.webp",
+   "blob": "3d457353b03557e9bc16e93496299ee772172b35",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-01-partial-half.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-02-partial-crescent.webp",
+   "blob": "c7c4dc11d5465b3bbdfcb1943849a73cce424767",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-02-partial-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-03-total-early.webp",
+   "blob": "f830426dedbdab4765f611b2067d25bda76056e5",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-03-total-early.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-04-total-bright.webp",
+   "blob": "87320ffccc4dc8bc20f1804cfbf1ee42560cbb46",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-04-total-bright.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-05-total-deep.webp",
+   "blob": "7e3bb0f76e0c88e73e256adca3d9815a5d1f083e",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-05-total-deep.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-06-total-late.webp",
+   "blob": "4917e6e98d2046bd30b5757770632ec44ad7833c",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-06-total-late.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-07-egress-crescent.webp",
+   "blob": "89a9f4729817e8422a9c0c5557d55b5340f394f6",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-07-egress-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/astronomy/blood-moon/blood-moon-08-egress-half.webp",
+   "blob": "9b601a91fe2c2f240bc3fa8429be146c2e191e79",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-08-egress-half.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-0.webp",
+   "blob": "c48530e4a2369e8f7e44b1bad9073fcce78bc3d7",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-0.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-1.webp",
+   "blob": "3c74fea8b9898d6882b8d62d498a7c8e9e516dbd",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-1.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-2.webp",
+   "blob": "192a1b3dc05b5402bb88efb2b957aa87b6c7bf1a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-2.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-3.webp",
+   "blob": "918bda43a18d4e150ae3d6b40ce2aad3505c6ba4",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-3.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-4.webp",
+   "blob": "78a9839f0f9c8a19285f5f4f3fa1f5b0b61c5071",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-4.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-5.webp",
+   "blob": "12bd16910fc5a0f3f3ae6fad91ad6361eb77225c",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-5.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-6.webp",
+   "blob": "bdc01e91a9b7a46f367d37abcd9d25bdd9943ea5",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-6.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/high/moon-7.webp",
+   "blob": "dbfa536c5eb7dc10b7875120ddc5508cc63a51ed",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-7.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-01-partial-half.webp",
+   "blob": "b0a85fc5616da1377b9d362cf0556b24540b29e3",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-01-partial-half.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-02-partial-crescent.webp",
+   "blob": "4e6dd07f6734c83ab1c52fca7484d94e8c278b5f",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-02-partial-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-03-total-early.webp",
+   "blob": "52ade7007cf0445fe0e884bc719113f34fc5a9d2",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-03-total-early.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-04-total-bright.webp",
+   "blob": "0ab3b5a567e823e87e616a9a22ad7089b2342bd6",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-04-total-bright.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-05-total-deep.webp",
+   "blob": "a581aee326a377674dc2cc02a845078cbf4a5d91",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-05-total-deep.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-06-total-late.webp",
+   "blob": "bcfbfe2f4f68794f03dbf9fbd67d536ea734e398",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-06-total-late.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-07-egress-crescent.webp",
+   "blob": "f730d81dd66e3618d1840ed1aa1f3a7d761fa97f",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-07-egress-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/astronomy/blood-moon/blood-moon-08-egress-half.webp",
+   "blob": "4bd128bf69047c96156d5d185dfcdfcbf1612ef8",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-08-egress-half.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-0.webp",
+   "blob": "19c218efce3f8bc91108a8861bf2fe73a7ec2376",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-0.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-1.webp",
+   "blob": "db7f0445e2c20014a8dee014166342c537898d0e",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-1.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-2.webp",
+   "blob": "3b483aa35dfdeae46842c71a01bcb34a33b6e6f6",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-2.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-3.webp",
+   "blob": "915a11a1943d558584c5bee20cfecd91cee2b272",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-3.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-4.webp",
+   "blob": "ad8410d8b31d71ceb2ec89e62307183b9e42e352",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-4.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-5.webp",
+   "blob": "d05e46c55b4c78376eaa57ee1f7707f768a8af50",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-5.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-6.webp",
+   "blob": "2191790a3c5bda902592341599b1ce0193dad1c0",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-6.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/quality/normal/moon-7.webp",
+   "blob": "85469ab1c3952e22f05e5dbf67b9022c2858bb94",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-7.webp",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/system-chevron-left.png",
+   "blob": "af385b223afb4be36484d8180c8512b7ee6e391c",
+   "archived_copy": "artwork/originals/v3.8.66/system-chevron-left.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/system-chevron-right.png",
+   "blob": "a5a29b1538f688bd30aacb19c73609be9bbaf92c",
+   "archived_copy": "artwork/originals/v3.8.66/system-chevron-right.png",
+   "archived": true
+  },
+  {
+   "path": "custom_components/weather_station_premium/www/runtime/assets/wsp-brand-lockup.png",
+   "blob": "3c4f96d24dcb0bb9e16514ebfc90a66444dc55ed",
+   "archived_copy": "artwork/brand-lockup/originals/luxurioeses-goldemblem-mit-wetterstation.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-01-partial-half.png",
+   "blob": "54a51b4c6cc6ab98c3ed72bed6e4e2122bf56338",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-01-partial-half.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-01-partial-half.webp",
+   "blob": "944832dd4d8d9bd9f863c062a41406c59c1d9f5c",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-01-partial-half.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-02-partial-crescent.png",
+   "blob": "96453542471886afc25b63bc3f3d4678935eecff",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-02-partial-crescent.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-02-partial-crescent.webp",
+   "blob": "5ef45017a04709c961f69c2e11429f9275171c97",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-02-partial-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-03-total-early.png",
+   "blob": "3034b19abf8f81220817a958d83e083faf32dc24",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-03-total-early.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-03-total-early.webp",
+   "blob": "2e8c4cd8ebd1f5e9cae7386e318bbe26b9475ce0",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-03-total-early.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-04-total-bright.png",
+   "blob": "d6e0fb06fc8993cc875e0283dceccb011d37de6b",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-04-total-bright.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-04-total-bright.webp",
+   "blob": "b5f1fcaa071fcad71b1edb6cdb0b2dea87474d00",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-04-total-bright.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-05-total-deep.png",
+   "blob": "6f7a70f4c486e38fd91c91a2ce3bc75462fb43b3",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-05-total-deep.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-05-total-deep.webp",
+   "blob": "09a9e751c5585824230cad6d14754abd3328d614",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-05-total-deep.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-06-total-late.png",
+   "blob": "7d28f7d1cacebf95c88d02edc12dc6e407a05067",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-06-total-late.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-06-total-late.webp",
+   "blob": "4aef5911396f96f522a260afe8943116682dee1a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-06-total-late.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-07-egress-crescent.png",
+   "blob": "7392586112a1cb6ff6a401cad3cfd7bd4596fc42",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-07-egress-crescent.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-07-egress-crescent.webp",
+   "blob": "4435148dc92f88b17e5dd3ea991931aadc9d303e",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-07-egress-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-08-egress-half.png",
+   "blob": "11ea37e6bc6698ca5a54dd130fb5910ad4319be8",
+   "archived_copy": "artwork/astronomy/blood-moon/hires/blood-moon-08-egress-half.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/astronomy/blood-moon/blood-moon-08-egress-half.webp",
+   "blob": "934ec4557bea1c4465f2506987c2962eec75dbec",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-08-egress-half.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-0.png",
+   "blob": "f95ba7dbeace2026286c6b3ab9a657377e7af231",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-0.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-0.webp",
+   "blob": "bf907171300568565315c7958d61c4c543d3d81a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-0.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-1.png",
+   "blob": "95d38e07c56b436b230515808020a03bcabdd73a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-1.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-1.webp",
+   "blob": "94b3da33c4e0234119c913d6f5d01580a7e1d2f5",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-1.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-2.png",
+   "blob": "48412cc5005e867698cf4a536ba5b7e5b791f5b8",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-2.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-2.webp",
+   "blob": "7d6d76a3575d9ff291cdf537f0296cd9d000d140",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-2.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-3.png",
+   "blob": "78d94acc4adc49d35c77a8fe2cbb10511c41c1ab",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-3.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-3.webp",
+   "blob": "09a210bf660afd3dfa2f41e9feb8de5844eef7ba",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-3.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-4.png",
+   "blob": "e288868362de6f529f44325c50dbae28eece2250",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-4.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-4.webp",
+   "blob": "1123033cec99c7a1ec8ce142e33282ff79a3b008",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-4.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-5.png",
+   "blob": "880ee0289738664405c8e5a2f8b18da0fcd5e3f9",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-5.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-5.webp",
+   "blob": "1e621f0666da5a472be0fa5bcea02df5f6ef3270",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-5.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-6.png",
+   "blob": "eb83f4577ac6bb982428cb5e4b42c27c49a7fce7",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-6.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-6.webp",
+   "blob": "ecd21acf1dad08dfc43fef6ae6fda4d843ca4ac2",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-6.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-7.png",
+   "blob": "c5baf368416e6fd66cdd26c83ff917ff84b8d244",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/moon-7.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/moon-7.webp",
+   "blob": "f56dec8b89f0cd6301eeeb25e538647c613f2e55",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-7.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-01-partial-half.webp",
+   "blob": "3d457353b03557e9bc16e93496299ee772172b35",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-01-partial-half.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-02-partial-crescent.webp",
+   "blob": "c7c4dc11d5465b3bbdfcb1943849a73cce424767",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-02-partial-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-03-total-early.webp",
+   "blob": "f830426dedbdab4765f611b2067d25bda76056e5",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-03-total-early.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-04-total-bright.webp",
+   "blob": "87320ffccc4dc8bc20f1804cfbf1ee42560cbb46",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-04-total-bright.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-05-total-deep.webp",
+   "blob": "7e3bb0f76e0c88e73e256adca3d9815a5d1f083e",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-05-total-deep.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-06-total-late.webp",
+   "blob": "4917e6e98d2046bd30b5757770632ec44ad7833c",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-06-total-late.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-07-egress-crescent.webp",
+   "blob": "89a9f4729817e8422a9c0c5557d55b5340f394f6",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-07-egress-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/astronomy/blood-moon/blood-moon-08-egress-half.webp",
+   "blob": "9b601a91fe2c2f240bc3fa8429be146c2e191e79",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-08-egress-half.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-0.webp",
+   "blob": "c48530e4a2369e8f7e44b1bad9073fcce78bc3d7",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-0.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-1.webp",
+   "blob": "3c74fea8b9898d6882b8d62d498a7c8e9e516dbd",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-1.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-2.webp",
+   "blob": "192a1b3dc05b5402bb88efb2b957aa87b6c7bf1a",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-2.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-3.webp",
+   "blob": "918bda43a18d4e150ae3d6b40ce2aad3505c6ba4",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-3.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-4.webp",
+   "blob": "78a9839f0f9c8a19285f5f4f3fa1f5b0b61c5071",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-4.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-5.webp",
+   "blob": "12bd16910fc5a0f3f3ae6fad91ad6361eb77225c",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-5.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-6.webp",
+   "blob": "bdc01e91a9b7a46f367d37abcd9d25bdd9943ea5",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-6.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/high/moon-7.webp",
+   "blob": "dbfa536c5eb7dc10b7875120ddc5508cc63a51ed",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-7.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-01-partial-half.webp",
+   "blob": "b0a85fc5616da1377b9d362cf0556b24540b29e3",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-01-partial-half.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-02-partial-crescent.webp",
+   "blob": "4e6dd07f6734c83ab1c52fca7484d94e8c278b5f",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-02-partial-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-03-total-early.webp",
+   "blob": "52ade7007cf0445fe0e884bc719113f34fc5a9d2",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-03-total-early.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-04-total-bright.webp",
+   "blob": "0ab3b5a567e823e87e616a9a22ad7089b2342bd6",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-04-total-bright.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-05-total-deep.webp",
+   "blob": "a581aee326a377674dc2cc02a845078cbf4a5d91",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-05-total-deep.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-06-total-late.webp",
+   "blob": "bcfbfe2f4f68794f03dbf9fbd67d536ea734e398",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-06-total-late.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-07-egress-crescent.webp",
+   "blob": "f730d81dd66e3618d1840ed1aa1f3a7d761fa97f",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-07-egress-crescent.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/astronomy/blood-moon/blood-moon-08-egress-half.webp",
+   "blob": "4bd128bf69047c96156d5d185dfcdfcbf1612ef8",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-08-egress-half.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-0.webp",
+   "blob": "19c218efce3f8bc91108a8861bf2fe73a7ec2376",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-0.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-1.webp",
+   "blob": "db7f0445e2c20014a8dee014166342c537898d0e",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-1.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-2.webp",
+   "blob": "3b483aa35dfdeae46842c71a01bcb34a33b6e6f6",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-2.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-3.webp",
+   "blob": "915a11a1943d558584c5bee20cfecd91cee2b272",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-3.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-4.webp",
+   "blob": "ad8410d8b31d71ceb2ec89e62307183b9e42e352",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-4.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-5.webp",
+   "blob": "d05e46c55b4c78376eaa57ee1f7707f768a8af50",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-5.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-6.webp",
+   "blob": "2191790a3c5bda902592341599b1ce0193dad1c0",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-6.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/quality/normal/moon-7.webp",
+   "blob": "85469ab1c3952e22f05e5dbf67b9022c2858bb94",
+   "archived_copy": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-7.webp",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/system-chevron-left.png",
+   "blob": "af385b223afb4be36484d8180c8512b7ee6e391c",
+   "archived_copy": "artwork/originals/v3.8.66/system-chevron-left.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/system-chevron-right.png",
+   "blob": "a5a29b1538f688bd30aacb19c73609be9bbaf92c",
+   "archived_copy": "artwork/originals/v3.8.66/system-chevron-right.png",
+   "archived": true
+  },
+  {
+   "path": "frontend/assets/wsp-brand-lockup.png",
+   "blob": "3c4f96d24dcb0bb9e16514ebfc90a66444dc55ed",
+   "archived_copy": "artwork/brand-lockup/originals/luxurioeses-goldemblem-mit-wetterstation.png",
+   "archived": true
+  }
+ ],
+ "retired_all_archived": true,
+ "originals_archive": [
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-01-partial-half.png",
+   "bytes": 2047877,
+   "sha256": "f4115d634c77496bbde910fc0ca1096931c32627bb836ce9532732244271a1ba",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-02-partial-crescent.png",
+   "bytes": 1713208,
+   "sha256": "9d9f34999163c79eb8040a7e91b4f75418d086f7a476a948f8cf42014074842b",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-03-total-early.png",
+   "bytes": 2284447,
+   "sha256": "3c70c9febbebeb22b959a533e5be60609c8a895ca8e99a9a904ec602eac8229f",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-04-total-bright.png",
+   "bytes": 2309683,
+   "sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-05-total-deep.png",
+   "bytes": 1497110,
+   "sha256": "3f6f94c3ab800b8159ae32c66aaeed13994f5d9e8d89d25557ddff633c8c9699",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-06-total-late.png",
+   "bytes": 2377831,
+   "sha256": "89b3c5881a6b3cc1a9809a7236b31a26e3d72fa731765b22e4d4db9d2e4e370a",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-07-egress-crescent.png",
+   "bytes": 1662851,
+   "sha256": "faa9f6d70ab7142681b334e6cbea4ef61744c77178c09c330111eda1cb7991a6",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-08-egress-half.png",
+   "bytes": 2028124,
+   "sha256": "cc5d3fda7d14ecbe6f4005562e8a09cf3407730b08b8d73e991358aafbfd1cc0",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-01-partial-half.webp",
+   "bytes": 974370,
+   "sha256": "ac8d3ce598bae269d6fddc4bc7b93bf00706f1263a7cab68cb2b112515b0e299",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-02-partial-crescent.webp",
+   "bytes": 814886,
+   "sha256": "2bdc04d83e6aae8884e2c7c8a798739cdc9f5f41c743cccd0db2baa057bb6b1b",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-03-total-early.webp",
+   "bytes": 1092066,
+   "sha256": "e5e3a3e33487f5e6ac5a5b4a768d1e99d6e98af6c3218344673f89b1c034453d",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-04-total-bright.webp",
+   "bytes": 1095922,
+   "sha256": "e2033db49dcfb6a491bd9acba2d217256ec30bb8829d4f23124fb566151934e3",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-05-total-deep.webp",
+   "bytes": 691300,
+   "sha256": "7dfcfce7d363713a6d2afbdb27bbf6ca1e6d4fc6b1ee98bc5725ee4ccfb445e1",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-06-total-late.webp",
+   "bytes": 1109662,
+   "sha256": "5d7959ef8f40155c16fd4755ea8d0f6aa99cb1d760b114b27117064df3ebb82e",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-07-egress-crescent.webp",
+   "bytes": 775758,
+   "sha256": "95375f9b593c93c374d70f07e9bd7b5e987b78f14a78445042c5a000d667c1bd",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/blood-moon/blood-moon-08-egress-half.webp",
+   "bytes": 969688,
+   "sha256": "bc39f5613d4297da9e80e6ec51156f19dcf3532481a1e36343daa79c623eb72f",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-0.webp",
+   "bytes": 392846,
+   "sha256": "febf070799177633ec333baec079895b0c65b25ca8258107981a8ec1ea2b9e02",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-1.webp",
+   "bytes": 516000,
+   "sha256": "970b92c0c7f8a9a2405ebf62b6e17b8b170b312328dd8c7e7662c5d2fe9ea67c",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-2.webp",
+   "bytes": 681406,
+   "sha256": "de06c9c211daaad7e4a26addf7b8134ba7cce610e23a23dde8157da2fc4641bd",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-3.webp",
+   "bytes": 827050,
+   "sha256": "5b732f7fd51c004934493e1eb9e5e29887d98f05ad313e46b9fbfddd4805ded8",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-4.webp",
+   "bytes": 1042458,
+   "sha256": "b6a2abab5e77f07cea2bb73734282657d8ab392458e88e67e4cb7de8df6cc3b4",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-5.webp",
+   "bytes": 828438,
+   "sha256": "06d0f13c89adf011eeebe55c19fafd14a104fdca6597708a11fdb1fd5338a439",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-6.webp",
+   "bytes": 684906,
+   "sha256": "17f614dea0f47568649fbb6e469f9a87a6ab0a289083fa9ea8f41a0e2b830e4e",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/high/moon-7.webp",
+   "bytes": 518244,
+   "sha256": "ff4461e4d2595b858dedcf6539b7cb3ab318301a96f82bb797dbe5fd1525b464",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-01-partial-half.webp",
+   "bytes": 256338,
+   "sha256": "d9e1fb64c4ec0103264b4b17350f1dacaea75ee0c683d2aa99f1184980c76124",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-02-partial-crescent.webp",
+   "bytes": 211398,
+   "sha256": "605b16233da8efd01e47267750ab03cf205f2443df798a1cbb4d423d113c68ac",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-03-total-early.webp",
+   "bytes": 281076,
+   "sha256": "68a666b658dc5e0832874760cdbfa2eae383934eddf81d175659afd20ea29246",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-04-total-bright.webp",
+   "bytes": 275266,
+   "sha256": "e1ca5c23dd1e10eea37b953eca96ab1816872db63d1db0935749f31037b1849a",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-05-total-deep.webp",
+   "bytes": 177010,
+   "sha256": "4e59e3dde24e835276dc6bfe2094c137925226d157027d08c09fc611cb36422f",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-06-total-late.webp",
+   "bytes": 280504,
+   "sha256": "e5ad5aba72b337af3bea2efb864a5ef9cbf50a39c43eb69e0e079ee68c657abe",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-07-egress-crescent.webp",
+   "bytes": 200694,
+   "sha256": "016a47baf032465e2c962fdf9d3a0e7ebedc67119c3292eccc31a8fdb1c8a0cb",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/blood-moon/blood-moon-08-egress-half.webp",
+   "bytes": 247908,
+   "sha256": "9093ec4d52e586d1e968f41590f93dbad87426435b82ee75e920f98d26c1a079",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-0.webp",
+   "bytes": 100518,
+   "sha256": "8a227409060030d40a08e0ed8b9e26640ea6478aac8f83982847ec4fa3e2128a",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-1.webp",
+   "bytes": 133478,
+   "sha256": "5dcf71c73d647318cc4ca14e106587f4b497e02b2aa2861fcc41178ebf26dad3",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-2.webp",
+   "bytes": 176962,
+   "sha256": "0cb3d9f06eea27c6de2153a1e1a9779fb159cc22a1141ea8196a811d7067b370",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-3.webp",
+   "bytes": 212702,
+   "sha256": "c5832183231ba093babe6f21c5c0237d2cc313be3e0f58f6e87c060456b270dc",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-4.webp",
+   "bytes": 262374,
+   "sha256": "50f36787da723285038a7a3817d8d714d1aa3dd524661fb549ee51aeae1c1bb6",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-5.webp",
+   "bytes": 213534,
+   "sha256": "7a906f56fdb319a3cc252502a2f44de9a5e2adfcf14452982eceb870ec53be19",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-6.webp",
+   "bytes": 175212,
+   "sha256": "d158fbcaa2720fee9ecfee6bb20656f60841c24780e4cd0647470c9aeadd7c31",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/normal/moon-7.webp",
+   "bytes": 133632,
+   "sha256": "96d9aad77458290252462fd8b2a58ab842818eb44bb27db31079c5efd4646e59",
+   "px": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-01-partial-half.webp",
+   "bytes": 210514,
+   "sha256": "50aaef48a2f3ddd3ea83dcf21f735a6fc42cea71983a643ae513ca206e1ecc53",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-02-partial-crescent.webp",
+   "bytes": 151706,
+   "sha256": "c6d9f3626f193fd4bf29e2b55fb1dd92f46cbf5c458fc33266c501a0f76d0596",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-03-total-early.webp",
+   "bytes": 258162,
+   "sha256": "4d786f899ccc4b60c157cb67cfb1b4a8c3cb79cc9a58eb23c89e4b7f48493aca",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-04-total-bright.webp",
+   "bytes": 312572,
+   "sha256": "70771a874ac6b1cc93a88b56317103be3286350bca64aeabb406c2e194a01cc4",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-05-total-deep.webp",
+   "bytes": 88444,
+   "sha256": "0c2a2671b0c432e7aaad094eef83d1fbac123af49fc1802250c651cf0777e235",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-06-total-late.webp",
+   "bytes": 269506,
+   "sha256": "201bc173278d4d104ca810de946536eb46297a9e909480caf3046c39dc1c7347",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-07-egress-crescent.webp",
+   "bytes": 127258,
+   "sha256": "3fa2e8dcbc5dcaa13a8422a4faae9dec7bab6404057ae711f2687533e01790f9",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/blood-moon/blood-moon-08-egress-half.webp",
+   "bytes": 199442,
+   "sha256": "42e3cfede59be63db8dc52030abddd38c15385825b9415c9bb78cc0d6026f977",
+   "px": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-0.webp",
+   "bytes": 14540,
+   "sha256": "8799435a2aaccec41ecb4db5a5ef16c4b6edcd2c05be1aa8058649ca55224362",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-1.webp",
+   "bytes": 20486,
+   "sha256": "426fe6183d14d131ba6bc358d834fdc80dd8a6bbb5d7061a21833cfef149bc17",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-2.webp",
+   "bytes": 27128,
+   "sha256": "7288f45d6d5230ef321607829b86b6a6d35db63b96c01e7a292bc30aa3d5f4c2",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-3.webp",
+   "bytes": 34258,
+   "sha256": "b4cb0c6915bd9b696efe1db35b821c4037b9dbab983ab4ab41c4fd644b14d5bd",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-4.webp",
+   "bytes": 45232,
+   "sha256": "8970fe0b7ea26aa4d8c522044067ac320216b45fbc72509c4c2d3abf666942d2",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-5.webp",
+   "bytes": 34688,
+   "sha256": "02e7d4ce90c5d1129339201722781e8682cbc1c1ffc2c8216bffced468585406",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-6.webp",
+   "bytes": 27254,
+   "sha256": "46f7740353d010686f0c2a4f84c5f27413ff9120b92d73f6f00d5334c1360697",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/legacy-runtime/root/moon-7.webp",
+   "bytes": 20380,
+   "sha256": "dde7083d726da512471342ae1026ab1e6263cd6e496eec07a0facda4205444de",
+   "px": [
+    320,
+    320
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-0.png",
+   "bytes": 906278,
+   "sha256": "1d7632f206ef3c84fb22aa2c818f9aed0e27a358df69968b3ec5e6be08911b51",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-1.png",
+   "bytes": 1253349,
+   "sha256": "08db803675b173c879475ba1bd304bb93477d2f8826b44d8312a2456521b1200",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-2.png",
+   "bytes": 1664925,
+   "sha256": "de0b4af24f099832136a8c7c4a910f78238c29fd00213a40f1918043d218191d",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-3.png",
+   "bytes": 1980826,
+   "sha256": "46fa83aa0aef2e64391c3914f4135230c817eccf4fb161c6a1dbbde4ca925cad",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-4.png",
+   "bytes": 2138593,
+   "sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-5.png",
+   "bytes": 1989893,
+   "sha256": "c938699fdf51c2ab1637bae9cca262f6d442909ef5a222ead56e50c7cf41db5a",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-6.png",
+   "bytes": 1674513,
+   "sha256": "826a2004fbdcc889cbfc84cbf7f02f1b0fbbc9a898302f3c901f7db50d63bddd",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/lunar-v3.9.1/moon-7.png",
+   "bytes": 1261191,
+   "sha256": "0c18f009a9ae6b8cf6968b8557c72726690366ea1bdccd09aeacb8e556abffe4",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/v3.8.66/system-chevron-left.png",
+   "bytes": 2233183,
+   "sha256": "589afa6cdd4193078c19926bc58f552ab04b0f1c0f0fac2e76cbe25c47b68e7b",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/v3.8.66/system-chevron-right.png",
+   "bytes": 2176961,
+   "sha256": "fe94746cec56ef91c17ff77ff4af514ec804c4c6e0abf12d15c735ce3ad22582",
+   "px": [
+    1254,
+    1254
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "path": "artwork/originals/v3.8.66/wsp-brand-lockup.png",
+   "bytes": 1886929,
+   "sha256": "43cc7f0a6a4f0a60c8d196a87335861dd96e7e036900151257d5bef2effdcf47",
+   "px": [
+    2134,
+    737
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "extra_tier_hybrid": [
+  {
+   "file": "frontend/assets/quality/extra/system-chevron-left.webp",
+   "bytes": 430868,
+   "sha256": "959e7db9553e7d6a873ccf9f3eff9e836eef64744269dc9ffd1d3d115e495209",
+   "px": [
+    940,
+    940
+   ],
+   "identical_to_3_8_67_FINAL": true
+  },
+  {
+   "file": "frontend/assets/quality/extra/system-chevron-right.webp",
+   "bytes": 403548,
+   "sha256": "6fd42fbf09a9824960bb0cec722a183d3f8f6b304467f1858eaf071b1edb9aea",
+   "px": [
+    940,
+    940
+   ],
+   "identical_to_3_8_67_FINAL": true
+  },
+  {
+   "file": "frontend/assets/quality/extra/wsp-brand-lockup.webp",
+   "bytes": 1434630,
+   "sha256": "36747763e2ad64b8a13bf454011ddc9d1952009dd65b3ae11cb0adce3da6cbdd",
+   "px": [
+    2134,
+    737
+   ],
+   "identical_to_3_8_67_FINAL": true
+  }
+ ],
+ "registration": {
+  "similarity": {
+   "scale": 0.98197,
+   "rotation_deg": 6.6727,
+   "offset_px512": [
+    -11.993,
+    -9.924
+   ]
+  },
+  "refinement": "DIS optical flow on band-pass luminance, Gaussian σ=16 px at 512, faded to a limb-to-limb mapping over the outer 30 % of the radius",
+  "flow_rms_px512": 4.284,
+  "optimisation": [
+   {
+    "band_sigma_px512": 6,
+    "ncc": 0.8589
+   },
+   {
+    "band_sigma_px512": 3,
+    "ncc": 0.7536
+   },
+   {
+    "band_sigma_px512": 1.5,
+    "ncc": 0.4797
+   }
+  ],
+  "correlation": {
+   "sigma_3": {
+    "similarity": 0.7509,
+    "registered": 0.8752
+   },
+   "sigma_1.5": {
+    "similarity": 0.4749,
+    "registered": 0.7584
+   }
+  }
+ }
+}
