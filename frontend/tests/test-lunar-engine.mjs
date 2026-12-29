@@ -98,3 +98,15 @@ test('A15 shadow terms monotonic and continuous across the umbra edge',()=>{
 test('A16 bounded cache evicts, honours pins and disposes',()=>{
  const gone=[];const c=new LunarCache(100,3,(v,k)=>gone.push(k));c.set('a',1,40);c.set('b',2,40);c.pin('a');c.set('c',3,40);assert.ok(c.has('a')&&!c.has('b'));c.set('d',4,10);c.set('e',5,10);assert.ok(c.map.size<=3);assert.ok(gone.includes('b'));
 });
+
+test('A17 orientation rule: overview uniform, current/sky/WeatherRouter actual (owner decision 29.12.2026)',async()=>{
+ const {lunarStateFor}=await import('../lunar-view.js');
+ const card={_hass:{config:{latitude:53.6,longitude:10.0}}},t=Date.UTC(2026,2,26,16);
+ const legend=[0,1,2,3,4,5,6,7].map(i=>lunarStateFor('canon:'+i,card,t));
+ assert.ok(legend.every(s=>s.rotation===0),'legend uniform (north-up, northern hemisphere)');
+ const now=lunarStateFor('now',card,t),sky=lunarStateFor('sky:60:w',card,t);
+ assert.ok(Math.abs(now.rotation)>0.05,'current moon uses the parallactic angle');
+ assert.equal(sky.rotation,now.rotation,'WeatherRouter view uses the same actual orientation');
+ assert.ok(Math.abs(sky.fraction-.6)<1e-9&&sky.waxing===true,'WeatherRouter illumination is kept');
+ const nowhere=lunarStateFor('sky:60:w',{},t);assert.equal(nowhere.rotation,0);assert.equal(nowhere.orientation,'celestial-north-up-fallback');
+});

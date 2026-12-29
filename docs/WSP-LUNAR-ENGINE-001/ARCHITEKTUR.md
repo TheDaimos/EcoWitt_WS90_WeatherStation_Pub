@@ -49,7 +49,7 @@ Alle Mondansichten nutzen dieselbe Instanz, `sharedLunarEngine()`:
 | Live-Wetter: Umgebungsmond | weather-station-premium.js | `data-lunar="now"`, neu gebunden bei Minuten-/Qualitätswechsel |
 | Effekt-Himmel: Phasenmond, Super-/Mikromond, Konjunktion | weather-astro.js | `drawLunar()` → `engine.draw()` |
 | Finsternis-Vorschauen `lunar.total`, `lunar.partial`, `lunar.penumbral` | weather-astro.js | `eclipseAt()` + `diskCoverage()` → `draw(…, {eclipse})` |
-| WeatherRouter-Mondansicht (PRO) | pro-diagnostics.js | `data-lunar="phase:<°>:<w/n>"` aus `illumination_percent` |
+| WeatherRouter-Mondansicht (PRO) | pro-diagnostics.js | `data-lunar="sky:<%>:<w/n>"`: Beleuchtung der Quelle, tatsächliche Lage (Zeit + HA-Standort) |
 | Glasflächen-Mond der Effekte | weather-effects.js | übernimmt die Object-URL der aktuellen Legendenphase |
 | Lunar Engine Laboratory, Galerie | docs/…/lab | dieselben Module, unverändert |
 

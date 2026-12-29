@@ -1423,7 +1423,7 @@ function moonViewDate(t,zone){if(!t)return '—';try{return new Intl.DateTimeFor
 /* V3.9.2: the comparison shows each source's own phase angle through the Dynamic Lunar Engine (legend orientation). */
 /* phase_angle_deg of this comparison is the elongation (0–360°), not the Sun–Moon–Earth angle: derive the
    lighting from the illuminated fraction of the same source and its waxing/waning phase name. */
-function lunarSpec(x){const i=moonPhases.indexOf(x.phase),wax=i>0&&i<4,k=Number.isFinite(x.illumination_percent)?Math.max(0,Math.min(1,x.illumination_percent/100)):[0,.25,.5,.75,1,.75,.5,.25][i];if(i<0||!Number.isFinite(k))return 'canon:4';return 'phase:'+Math.round(Math.acos(2*k-1)*18000/Math.PI)/100+':'+(wax?'w':'n');}
+function lunarSpec(x){const i=moonPhases.indexOf(x.phase),wax=i>0&&i<4,k=Number.isFinite(x.illumination_percent)?Math.max(0,Math.min(1,x.illumination_percent/100)):[0,.25,.5,.75,1,.75,.5,.25][i];if(i<0||!Number.isFinite(k))return 'now';/* V3.9.2: actual orientation (time + HA location), illumination of this source */return 'sky:'+Math.round(k*10000)/100+':'+(wax?'w':'n');}
 export function moonViewMarkup(w,asset,zone){
  const line=(label,value)=>'<div class="mv-line"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
  const val=(n,unit,d)=>Number.isFinite(n)?moonNumber(n,d)+' '+unit:'—';

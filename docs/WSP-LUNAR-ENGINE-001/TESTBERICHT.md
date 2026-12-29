@@ -12,7 +12,7 @@ Weather Station Premium 3.9.2 DEV · Christian Köhler, ursprünglicher Schöpfe
 
 ## A · Mathematik und Geometrie
 
-`node --test frontend/tests/test-lunar-engine.mjs` → **16/16 bestanden**.
+`node --test frontend/tests/test-lunar-engine.mjs` → **17/17 bestanden**.
 
 | Test | Inhalt |
 |---|---|
@@ -32,6 +32,7 @@ Weather Station Premium 3.9.2 DEV · Christian Köhler, ursprünglicher Schöpfe
 | A14 | Finsternis-Schattierung ohne NaN, außerhalb pixelgleich |
 | A15 | Schattenterme monoton und stetig |
 | A16 | Cache verdrängt, beachtet Pins, gibt frei |
+| A17 | Ausrichtungsregel: Übersicht einheitlich; aktuell und WeatherRouter tatsächlich; Rückfall ohne Standort |
 
 ## B · Grafik
 
@@ -74,7 +75,7 @@ Weather Station Premium 3.9.2 DEV · Christian Köhler, ursprünglicher Schöpfe
 | Prüfung | 3.9.2 | 3.9.1 (Basis) |
 |---|---|---|
 | `test-v350-effects.py` (Effekte inkl. Blutmond, Phasen-Vorschau, Mondfenster-Glas) | **PASS 129** | bricht bei `preview_sky_uses_phase_artwork` ab (vorbestehend) |
-| WeatherRouter-Mondansicht (Moon Engine · Vergleich) im Browser | Mond von der Engine, 216 px Kachel für 108 CSS-px bei DPR 2 ([Bild](galerie/responsiv/wr-mondansicht-900-dpr2.jpg)) | – |
+| WeatherRouter-Mondansicht (Moon Engine · Vergleich) im Browser | Mond von der Engine in tatsächlicher Ausrichtung (`sky:`), 216 px Kachel für 108 CSS-px bei DPR 2 ([Bild](galerie/responsiv/wr-mondansicht-900-dpr2.jpg)) | – |
 | Standalone-Demo (portabel, `build-demo.py`) | Mondfenster mit Engine-URLs, keine Fehler | – |
 | Lunar Engine Laboratory (Repository und Standalone) | alle Modi, Prototypen, Qualitäten, keine Konsolenfehler, kein Überlauf bei 390 und 1440 px | – |
 
@@ -92,13 +93,13 @@ Weather Station Premium 3.9.2 DEV · Christian Köhler, ursprünglicher Schöpfe
 
 | Suite | Kommando | 3.9.2 | 3.9.1 |
 |---|---|---|---|
-| Node, alle | `node --test frontend/tests/*.mjs` | 280 Tests, 265 bestanden, 15 fehlgeschlagen | 264 Tests, 15 fehlgeschlagen; **identische Namen** |
+| Node, alle | `node --test frontend/tests/*.mjs` | 281 Tests, 266 bestanden, 15 fehlgeschlagen | 264 Tests, 15 fehlgeschlagen; **identische Namen** |
 | Python Unit | `python3 -m pytest -q --noconftest tests/unit tests/test_warning_assessment.py` | 90/90 | 90/90 |
 | Python HA-Harness | `python3 -m pytest -q tests` | 94 bestanden, 14 fehlgeschlagen | 94/14, **identische Namen** (Ursache Umgebung: `DependencyError: brands, frontend`) |
 
 **Geänderte Prüfungen** (dokumentiert, nicht abgeschwächt):
 - `test-dwd-006-pro-mode.mjs`, `warning-scenarios.js`, `welcome-scenarios.js`, `test-dwd-001-overview.mjs`: Modul-Query `?v=3.8.62` → `?v=3.9.2`, damit die Instanzen nicht auseinanderfallen.
-- `test-v3814-moon-view.mjs`: `/moon-0/` → `/data-lunar="phase:180:n"/` (Neumond über die Engine).
+- `test-v3814-moon-view.mjs`: `/moon-0/` → `/data-lunar="sky:0:n"/` (Neumond über die Engine, tatsächliche Ausrichtung nach Christians Entscheidung vom 29.12.2026).
 - `test-v3816-graphic-quality.mjs`:
   - Anzahl verwalteter Grafiken 19 → 3, weil die Mondbilder entfallen.
   - Pfad der Extra-Stufe `quality/extra/*.webp`.

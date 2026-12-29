@@ -13,6 +13,7 @@ Christian Köhler · Weather Station Premium. Auftrag WSP-LUNAR-ENGINE-001, Lini
   - Extra-Stufe von Logo und Chevrons als verlustfreies WebP wie 3.8.67 FINAL.
   - Alle Originale unverändert unter `artwork/originals/`.
 - Normal-Stufe der Mondmaster 768 px, damit auch Normal 4× für die größte Ansicht erreicht.
+- Ausrichtungsregel (Entscheidung 29.12.2026): Mondphasenübersicht einheitlich; aktueller Mond, Live-Himmel und WeatherRouter-Mondansicht in tatsächlicher Ausrichtung nach Standort und Uhrzeit.
 - [Bericht, Architektur, Galerie, Labor und Prüfungen](docs/WSP-LUNAR-ENGINE-001/BERICHT_CHATGPT.md). Keine neue YAML-Option. Keine Installation, keine FINAL-Freigabe.
 
 ## 3.9.1 – 2026-12-28 · DEV

@@ -5,6 +5,9 @@
      data-lunar="canon:<0..7>"          phase legend (named phases, documented legend orientation)
      data-lunar="now"                   actual moon now (local ephemeris, zenith-up when the HA location exists)
      data-lunar="phase:<deg>:<w|n>"     given phase angle, waxing (w) / waning (n), legend orientation
+     data-lunar="sky:<pct>:<w|n>"       given illumination (e.g. WeatherRouter) in the actual orientation
+   Orientation rule (owner decision 29.12.2026): phase overview = uniform legend orientation;
+   current moon, live sky and WeatherRouter moon view = actual orientation for time and HA location.
    bindLunarImages() renders each one once through the shared engine and sets an object URL.
    Tile size follows the element's laid-out size (data-lunar-css is only the fallback while hidden);
    a ResizeObserver re-renders on growth. URLs of elements removed by re-rendered markup are released
@@ -30,6 +33,11 @@ export function lunarStateFor(spec,card,now){
  const s=String(spec||'');
  if(s==='now')return lunarStateNow(card,now,card?._lunarRouter||null);
  let m=s.match(/^canon:([0-7])$/);if(m)return canonicalPhase(+m[1],lunarHemisphere(card));
+ // sky:<illumination %>:<w|n> – a given illumination (e.g. a WeatherRouter value) shown in the moon's actual
+ // orientation at this time and HA location (parallactic angle; north-up fallback without location)
+ m=s.match(/^sky:(-?[\d.]+):([wn])$/);
+ if(m&&fin(+m[1])){const pct=Math.max(0,Math.min(100,+m[1]));const st=lunarStateNow(card,now,{illumination_percent:pct,phase:m[2]==='w'?'waxing':'waning'});
+  if(st){st.source='given-illumination';st.orientation=st.orientation||'actual';}return st;}
  m=s.match(/^phase:(-?[\d.]+):([wn])$/);
  if(m&&fin(+m[1])){const i=Math.max(0,Math.min(180,+m[1]))*D2R,wax=m[2]==='w',south=lunarHemisphere(card)==='south';
   return {phaseAngle:i,waxing:wax,brightLimbPA:(wax?270:90)*D2R,rotation:south?Math.PI:0,orientation:'legend'};}

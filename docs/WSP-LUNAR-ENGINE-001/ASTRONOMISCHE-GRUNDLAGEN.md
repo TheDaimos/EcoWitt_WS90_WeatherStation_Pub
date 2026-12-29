@@ -19,7 +19,16 @@ Dieses Dokument beschreibt die Modelle, Konventionen und Vereinfachungen der Dyn
 - **Sonnenrichtung** im Texturrahmen: s = (−sin χ · sin i, cos χ · sin i, cos i), mit x nach rechts, y nach oben, z zum Beobachter.
 - **Parallaktischer Winkel** q (Meeus 14.1): tan q = sin H / (tan φ cos δ − sin δ cos H). H ist der Stundenwinkel, φ die geografische Breite. Ist der HA-Standort bekannt, wird die Textur um q gedreht, sodass der **Zenit oben** liegt. Der Hellrand steht dann bei χ − q vom Zenit. So entstehen die vertikalen, geneigten und nahezu waagerechten Sicheln, ohne pauschale Drehung.
 - **Ohne Standort:** Nord oben als Rückfall, sichtbar gekennzeichnet als `celestial-north-up-fallback`. Auf der Südhalbkugel, erkannt an der HA-Breite < 0, wird um 180° gedreht.
-- **Legende des Mondfensters:** benannte Phasen in fester, dokumentierter Darstellung (zunehmend χ = 270°, abnehmend χ = 90°; Nordhalbkugel 0°, Südhalbkugel 180°). Nur das Element „aktuell“ zeigt die echte, zenitbezogene Lage.
+- **Ausrichtungsregel** (Entscheidung Christian, 29.12.2026):
+
+  | Ansicht | Ausrichtung |
+  |---|---|
+  | Mondphasenübersicht (Legende) | einheitlich für Harmonie und Vergleichbarkeit: zunehmend χ = 270°, abnehmend χ = 90°; Nordhalbkugel 0°, Südhalbkugel 180° |
+  | aktueller Mond (Element „aktuell“ im Mondfenster) | tatsächlich, nach Standort und Uhrzeit |
+  | Live-Himmel (Umgebungsmond, Himmelskarte, Effekt-Himmel) | tatsächlich |
+  | WeatherRouter-Mondansicht | tatsächlich; Beleuchtung aus der jeweiligen Quelle, Lage aus Zeit und HA-Standort (`sky:<%>:<w/n>`) |
+
+  Ohne HA-Standort gilt überall Nord oben bzw. 180° auf der Südhalbkugel, gekennzeichnet. Geprüft in Test A17.
 - **Einheiten** von `lunarGeometry()`: Winkel in Radiant. Ausnahmen sind Höhe und Azimut in Grad; der Azimut wird von Nord über Ost gezählt.
 
 ## 3. Beleuchtung auf der Kugel

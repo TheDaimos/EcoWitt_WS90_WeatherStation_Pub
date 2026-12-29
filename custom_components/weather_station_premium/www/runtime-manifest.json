@@ -1038,8 +1038,8 @@
       "bytes": 2648
     },
     "lunar-view.js": {
-      "sha256": "a49d2b53ebb30d5abe3e2180da7c15e5922017ce95a2ee4a6e06f3ad7d06ccc2",
-      "bytes": 7303
+      "sha256": "d29e2768e155f30ae1d9c027ea75dff775b8bf059cbec21ae5011bdb948f1bb7",
+      "bytes": 8106
     },
     "map-engine.js": {
       "sha256": "2a3c03fc81c09935a8a555f8370c77da22f9849f100cdf76a88af77b391cc7a4",
@@ -1066,8 +1066,8 @@
       "bytes": 11062
     },
     "pro-diagnostics.js": {
-      "sha256": "78b779d94f9b183e7c10fe1ef854d0436682718fe7311d51d63770808c674899",
-      "bytes": 187982
+      "sha256": "aadbe978d942259f91153e53bfa3627f7d1a800b781a209782203d683530bc62",
+      "bytes": 188035
     },
     "pro-mode.js": {
       "sha256": "9a58ffc02e74da684a551530f5c5f74db6cdb3d7854163ba8019127bc281e12b",

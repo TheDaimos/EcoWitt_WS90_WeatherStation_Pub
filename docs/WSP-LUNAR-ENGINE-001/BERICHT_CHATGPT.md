@@ -69,7 +69,7 @@ Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Umsetzung: Cla
 **Orientierung:**
 - Phasenwinkel nach Meeus 48.3, Hellrand-PA χ nach Meeus 48.5, parallaktischer Winkel q nach Meeus 14.1.
 - Mit HA-Standort Zenit oben (Drehung q). Ohne Standort Nord oben, gekennzeichnet; Südhalbkugel 180°.
-- Die Legende hat eine feste, dokumentierte Darstellung; nur „aktuell“ zeigt die echte Lage.
+- Ausrichtungsregel nach Christians Entscheidung: Phasenübersicht einheitlich; aktueller Mond, Live-Himmel und WeatherRouter-Ansicht tatsächlich.
 
 Tests A1–A11 [V]. Details: [ASTRONOMISCHE-GRUNDLAGEN.md](ASTRONOMISCHE-GRUNDLAGEN.md).
 
@@ -169,8 +169,8 @@ Installations-ZIP: 66 297 167 Byte, SHA-256 `23795f09774925207c01c160b6d7c9e4104
 
 | Suite | Kommando | Ergebnis |
 |---|---|---|
-| Engine | `node --test frontend/tests/test-lunar-engine.mjs` | 16/16 |
-| Node gesamt | `node --test frontend/tests/*.mjs` | 280: 265 bestanden / 15 fehlgeschlagen, Fehlernamen identisch zu 3.9.1 |
+| Engine | `node --test frontend/tests/test-lunar-engine.mjs` | 17/17 |
+| Node gesamt | `node --test frontend/tests/*.mjs` | 281: 266 bestanden / 15 fehlgeschlagen, Fehlernamen identisch zu 3.9.1 |
 | Python Unit | `python3 -m pytest -q --noconftest tests/unit tests/test_warning_assessment.py` | 90/90 |
 | Python HA-Harness | `python3 -m pytest -q tests` | 94/14, identisch zu 3.9.1 (Umgebung: `DependencyError brands, frontend`) |
 | Lunar-Browsertest | `python3 frontend/tests/test-v392-lunar.py --out <dir>` | PASS, 15 Prüfungen |
@@ -190,9 +190,7 @@ Sieben bestehende Tests wurden angepasst, dokumentiert und nicht abgeschwächt (
   - Auf 3.9.1 sind sie hier nicht vergleichbar lauffähig, weil die 150-MB-Demo das Ladelimit überschreitet.
   - Die Gleichheit der Fehlbilder ist deshalb nicht nachgewiesen.
 - **[O]** Kein natives Original über 1254 px, daher kein 4× über ~220 CSS-px Scheibe.
-- **[O] Designfrage für Christian:**
-  - In der Legende zeigt das Feld „aktuell“ die echte, zenitbezogene Lage. Es kann deshalb gegenüber den nordausgerichteten Nachbarn gedreht wirken.
-  - Wenn gewünscht, kann es leicht ebenfalls kanonisch dargestellt werden (Spezifikation `canon:` statt `now`).
+- **Entschieden (Christian, 29.12.2026):** Die Mondphasenübersicht ist einheitlich ausgerichtet. Der aktuelle Mond, der Live-Himmel und die WeatherRouter-Mondansicht zeigen die tatsächliche Ausrichtung nach Standort und Uhrzeit. Die WR-Ansicht ist dafür von `phase:` auf `sky:` umgestellt [I][V], geprüft mit Test A17 und im Browser.
 - **[O] Helligkeit der Totalität:** Das Maximum ist mit umbraGain 1,0 heller als das alte Bild „total-deep“. Das ist im Labor einstellbar und gehört zur Geschmacksabnahme.
 - **[F]** Libration, reale Finsterniskontakte, optionale GPU-Bahn, Höhen- oder Normal-Map (nur mit autorisiertem Relief).
 

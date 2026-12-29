@@ -14,8 +14,8 @@
  },
  "A_math": {
   "command": "node --test frontend/tests/test-lunar-engine.mjs",
-  "tests": 16,
-  "passed": 16,
+  "tests": 17,
+  "passed": 17,
   "failed": 0
  },
  "B_graphics": {
@@ -333,8 +333,8 @@
  "suites": {
   "node_all": {
    "command": "node --test frontend/tests/*.mjs",
-   "tests": 280,
-   "passed": 265,
+   "tests": 281,
+   "passed": 266,
    "failed": 15,
    "baseline_failed": 15,
    "identical_failure_names": true
@@ -427,5 +427,14 @@
   "HACS download from a real release",
   "legacy demo test parity vs 3.9.1",
   "Watt/battery"
- ]
+ ],
+ "orientation_rule": {
+  "decided_by": "Christian Köhler",
+  "date": "2026-12-29",
+  "overview": "uniform legend orientation",
+  "current_moon": "actual",
+  "live_sky": "actual",
+  "weather_router_view": "actual (sky:<pct>:<w|n>)",
+  "test": "A17"
+ }
 }
