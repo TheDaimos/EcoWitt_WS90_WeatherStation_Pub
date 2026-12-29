@@ -1,3 +1,18 @@
+**V3.9.3 DEV · Gelände auf der Premiumkarte (29.12.2026).** Alles in `frontend/map-engine.js`:
+- `TERRAIN_*`, `terrainScene()`, `chooseTerrain()`, `terrainState()`; Einstellung in `mapEngineSetting()`.
+- PME-Funktion `terrain.relief3d` optional.
+- Szene immer mit `shading`/`terrain` an `link.mount`; Umschalten über `card.map.setScene`.
+
+Prüfen:
+- `node --test frontend/tests/test-v393-terrain.mjs`
+- echtes HA: `python frontend/tests/ha-terrain-v393.py --pme <premium-map-engine-dev mit dist/> [--alt <älteres PME-Paket>] --shots …`
+  - Python 3.14 mit `<PME>/tests/ha/requirements.txt` und `mapbox-vector-tile`
+  - Höhendaten aus `<PME>/fixtures/dem`
+
+Leistung auf dem Telefon beurteilt nur Christian. Rückfall 3.9.2 `53390c2`.
+
+---
+
 # Weather Station Premium · aktuelle Entwicklungsübergabe
 
 Christian Köhler, ursprünglicher Schöpfer und Projektgründer.

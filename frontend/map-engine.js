@@ -11,7 +11,7 @@ import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
-export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.2',PME_PROFILE='WSP-DEV';
+export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.3',PME_PROFILE='WSP-DEV';
 /* Erprobung Schritt für Schritt: nur diese Ansichten dürfen PME benutzen. Warnungscenter und Vorschaubilder bleiben intern. */
 export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -19,7 +19,7 @@ export const RETRY_DELAYS=Object.freeze([15000,60000,300000]); // höchstens dre
 const RADAR_MS=300000,LOST_MS=45000,CONTEXT_MS=12000;
 /* Bereit heißt: erster vollständiger Aufbau. Die Karte ist schon vorher zu sehen; langsame Netze und Geräte bekommen Zeit. */
 const LIMITS={handshakeTimeout:6000,loadTimeout:30000,readyTimeout:45000};
-const REQUEST={required:['core.map','data.weather_station'],optional:['precipitation.radar_tiles','hazard.areas','hydrology.gauges'],dataContracts:{'pme.layers':[1],'weather_router.consumer':[1,2]}};
+const REQUEST={required:['core.map','data.weather_station'],optional:['precipitation.radar_tiles','hazard.areas','hydrology.gauges','terrain.relief3d'],dataContracts:{'pme.layers':[1],'weather_router.consumer':[1,2]}};
 /* Gleichnamige Premiumstile sind in beiden Engines vorhanden; die übrigen bekommen den nächstliegenden. */
 export const PME_THEMES=Object.freeze({platin:'platin',bronze:'bronze',graphit:'graphit',mitternacht:'mitternacht',positron:'meteo-light',liberty:'aurora-color',bright:'aurora-light',dark:'meteo-dark',fiord:'aurora-dark'});
 
@@ -27,6 +27,51 @@ export const PME_THEMES=Object.freeze({platin:'platin',bronze:'bronze',graphit:'
 let volatileWish=null;
 export function pmeWanted(){try{return globalThis.localStorage?.getItem(WISH_KEY)==='pme';}catch{return volatileWish===true;}}
 function saveWish(on){volatileWish=!!on;try{globalThis.localStorage?.setItem(WISH_KEY,on?'pme':'own');}catch{}}
+
+/* ---------- Gelände (3.9.3, je Browser wie der Kartenstil) ----------
+   Aus · Schattierung · Schattierung und 3D. Nur mit der Premium Map Engine und deren Funktion terrain.relief3d
+   (optional angefragt: ohne Freigabe bleibt die Karte flach). Höhen werden nicht überhöht (exaggeration 1). */
+const TERRAIN_KEY='wsp.dwd.map.terrain.v1';
+export const TERRAIN_MODES=Object.freeze([['off','Aus'],['shade','Schattierung'],['3d','Schattierung und 3D']]);
+export const TERRAIN_DEFAULT='shade';
+let volatileTerrain=null;
+export const normalizeTerrain=v=>TERRAIN_MODES.some(([id])=>id===v)?v:TERRAIN_DEFAULT;
+export function readTerrain(){try{const v=globalThis.localStorage?.getItem(TERRAIN_KEY);return normalizeTerrain(v??volatileTerrain);}catch{return normalizeTerrain(volatileTerrain);}}
+export function saveTerrain(v){v=normalizeTerrain(v);volatileTerrain=v;try{globalThis.localStorage?.setItem(TERRAIN_KEY,v);}catch{}return v;}
+/** Szene für die PME: shading und terrain stehen immer drin, auch bei „Aus“, sonst lädt der Client die Höhenquelle nicht. */
+export function terrainScene(terrain=readTerrain(),style=readMapStyle()){
+ const t=normalizeTerrain(terrain),dark=!!MAP_STYLES[normalizeMapStyle(style)]?.dark;
+ return {shading:t!=='off',shadingStrength:dark?1.7:.8,terrain:t==='3d',exaggeration:1};
+}
+export const TERRAIN_MISSING='Höhendaten fehlen. In der Premium Map Engine unter ‚Speicher‘ laden, dann diese Ansicht neu öffnen.';
+export const TERRAIN_REFUSED='Gelände ist in dieser Fassung der Premium Map Engine nicht freigegeben. Die Karte bleibt flach.';
+/* Zuletzt gesehene Lage der Höhenquelle: Die Einstellungen schließen die Karte dahinter, der Hinweis soll trotzdem stimmen. */
+const terrainSeen={granted:null,available:null};
+/** Lage des Geländes: 'off' | 'refused' | 'missing' | 'ok' | null (noch keine PME-Karte gesehen). */
+export function terrainState(c){
+ const s=sessions.get(c);
+ if(s?.engine==='pme'&&s.card){
+  terrainSeen.granted=s.link?.has?!!s.link.has('terrain.relief3d'):true;
+  let scene=null;try{scene=s.card.map.getScene?.();}catch{}
+  if(scene&&typeof scene.terrainAvailable==='boolean')terrainSeen.available=scene.terrainAvailable;
+ }else if(terrainSeen.granted===null)return null;
+ if(readTerrain()==='off')return 'off';
+ if(terrainSeen.granted===false)return 'refused';
+ return terrainSeen.available===false?'missing':'ok';
+}
+function applyTerrain(c,s){
+ if(s?.engine!=='pme'||!s.card)return;
+ try{s.card.map.setScene?.(terrainScene(readTerrain(),s.style));}catch{}
+ terrainNote(c,s);
+}
+/** Hinweis unter der Karte, nur bei eingeschaltetem Gelände ohne Höhendaten. Kein Fehler, kein Rückfall. */
+function terrainNote(c,s){
+ const box=s.slot._foot?.querySelector('[data-terrain-note]');if(!box)return;
+ const state=terrainState(c),text=state==='missing'?TERRAIN_MISSING:'';
+ if(box.textContent!==text)box.textContent=text;box.hidden=!text;
+}
+/** Einstellung „Gelände“ wurde geändert: speichern und eine offene PME-Karte ohne Neuaufbau umstellen. */
+export function chooseTerrain(c,v){const t=saveTerrain(v);const s=sessions.get(c);if(s)applyTerrain(c,s);changed();return t;}
 
 /* ---------- Zustände ---------- */
 export const ENGINE_STATES=Object.freeze({
@@ -166,12 +211,12 @@ async function usePme(c,s,{keep=false}={}){
   if(s.engine==='own'){remembersCamera(s);destroyDwdMap(c);}
   s.link?.dispose();s.link=link;s.engine=null;s.raw=null;
   const canvas=frame(s),f=mapFeatures(s.state),mid=s.camera?.center||[(f.bounds[0][0]+f.bounds[1][0])/2,(f.bounds[0][1]+f.bounds[1][1])/2];
-  const card=await link.mount(canvas,{base:'openfreemap',themeId:PME_THEMES[normalizeMapStyle(s.style)],center:mid,zoom:s.camera?.zoom??7.5,radiusKm:clampRadius(s.state.radius)});
+  const card=await link.mount(canvas,{base:'openfreemap',themeId:PME_THEMES[normalizeMapStyle(s.style)],center:mid,zoom:s.camera?.zoom??7.5,radiusKm:clampRadius(s.state.radius),scene:terrainScene(readTerrain(),s.style)});
   if(!live()){card.destroy();link.dispose();return null;}
   s.card=card;s.raw=card.map;s.engine='pme';s.phase=null;s.since=Date.now();known.code=null;known.engine=card.engine?.PME_VERSION||null;
   s.slot.dataset.mapState='ready';s.slot.dataset.mapEngine='pme';
   if(!s.camera)card.map.fitBounds(f.bounds,{padding:18,duration:0});
-  creditsBelow(s,card);watch(c,s);draw(c,s,true);refreshPmeRadar(c,s);changed();return card.map;
+  creditsBelow(s,card);watch(c,s);terrainNote(c,s);draw(c,s,true);refreshPmeRadar(c,s);changed();return card.map;
  }catch(e){
   if(!live()){link?.dispose();return null;}
   const code=e?.code&&String(e.code).includes('.')?e.code:'core.init_failed';known.code=code;
@@ -186,7 +231,7 @@ function remembersCamera(s){try{if(s.engine==='own'&&s.raw?.getCenter){const p=s
 /* Kartenfläche und Fußzeile wie bei der internen Karte, damit der Wechsel nichts verschiebt. */
 function frame(s){
  const {slot}=s;clearFrame(s);slot.innerHTML='<div class="dwd-map-body"><div class="dwd-map-canvas"></div></div>';slot.dataset.mapState='loading';
- const foot=document.createElement('div');foot.className='dwd-map-foot dwd-map-foot-out';foot.innerHTML='<span class="dwd-map-label"></span><div class="dwd-radar-ctl" role="group" aria-label="Radardarstellung" hidden><button type="button" data-radar-mode="precise"><span>Präzise</span></button><button type="button" data-radar-mode="smooth"><span>Weich</span></button></div><small class="dwd-map-source"></small>';
+ const foot=document.createElement('div');foot.className='dwd-map-foot dwd-map-foot-out';foot.innerHTML='<span class="dwd-map-label"></span><div class="dwd-radar-ctl" role="group" aria-label="Radardarstellung" hidden><button type="button" data-radar-mode="precise"><span>Präzise</span></button><button type="button" data-radar-mode="smooth"><span>Weich</span></button></div><small class="dwd-map-source"></small><p class="wsp-terrain-note" data-terrain-note role="note" hidden></p>';
  foot.querySelector('.dwd-radar-ctl').addEventListener('click',e=>{const b=e.target.closest('[data-radar-mode]');if(!b)return;e.stopPropagation();try{localStorage.setItem(RADAR_KEY,b.dataset.radarMode);}catch{}s.redraw?.();});
  const credits=document.createElement('div');credits.className='dwd-map-credits';credits.setAttribute('aria-label','Kartenquellen');credits.innerHTML='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Daten von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
  slot.after(foot);foot.after(credits);slot._foot=foot;slot._credits=credits;return slot.querySelector('.dwd-map-canvas');
@@ -282,7 +327,7 @@ export function destroyMap(c){
 export function suspendMap(c){const s=sessions.get(c);if(!s)return;if(s.engine!=='pme'&&s.phase!=='starting'){clearTimeout(s.timer);return;}remembersCamera(s);const {slot,state,view,instance,style,camera}=s;destroyMap(c);c._mapResume={slot,state,view,instance,style,camera};}
 export function resumeMap(c){const r=c._mapResume;delete c._mapResume;const open=sessions.get(c);if(open?.engine==='own'&&pmeWanted()&&known.code)planRetry(c,open,known.code);if(!r||!r.slot.isConnected||open)return;void mountMap(c,r.slot,r.state,{view:r.view,instance:r.instance,style:r.style});const s=sessions.get(c);if(s)s.camera=r.camera;}
 /** Kartenstil wurde in den Einstellungen geändert. Die interne Karte hat ihn schon übernommen. */
-export function syncMapStyle(c){const s=sessions.get(c);if(!s)return;s.style=readMapStyle();if(s.engine==='pme')s.card.map.setTheme(PME_THEMES[normalizeMapStyle(s.style)]);}
+export function syncMapStyle(c){const s=sessions.get(c);if(!s)return;s.style=readMapStyle();if(s.engine==='pme'){s.card.map.setTheme(PME_THEMES[normalizeMapStyle(s.style)]);applyTerrain(c,s);}}
 export function engineMap(c){const s=sessions.get(c);return s?.raw||null;}
 
 /** Schalter: speichern und eine offene Karte sofort umstellen. Kein Neustart von Home Assistant, kein Neuladen. */
@@ -314,19 +359,27 @@ function statusMarkup(c){
   '<dl><dt>Gewünscht</dt><dd>'+(e.wanted?'Premium Map Engine':'Interne Kartenengine')+'</dd><dt>Verwendet</dt><dd>'+esc(e.used)+'</dd><dt>Installierte PME</dt><dd>'+esc(e.installed?e.version||'Version wird gelesen …':'Nicht installiert')+'</dd>'+(e.wanted&&e.profile?'<dt>Kartenprofil</dt><dd>'+esc(e.profile)+'</dd>':'')+(e.wanted&&e.missing.length?'<dt>Nicht verfügbar</dt><dd>'+esc(e.missing.length)+' Kartenfunktion'+(e.missing.length===1?'':'en')+'</dd>':'')+'</dl>'+
   (e.retryable?'<button type="button" class="wsp-map-engine-retry" data-aie-map-engine-retry>Erneut verbinden</button>':'');
 }
+function terrainMarkup(c){
+ const cur=readTerrain(),st=terrainState(c),note=st==='missing'?TERRAIN_MISSING:st==='refused'?TERRAIN_REFUSED:'';
+ return '<div class="wsp-map-terrain" data-map-terrain-setting'+(pmeWanted()?'':' hidden')+'><div class="wsp-map-engine-row"><span id="wsp-terrain-label">Gelände</span><div class="aie-size-options" role="radiogroup" aria-labelledby="wsp-terrain-label">'+TERRAIN_MODES.map(([v,l])=>'<button type="button" role="radio" data-aie-map-terrain="'+v+'" aria-checked="'+(v===cur)+'" aria-pressed="'+(v===cur)+'">'+l+'</button>').join('')+'</div></div><small data-terrain-setting-note'+(note?'':' hidden')+'>'+esc(note)+'</small><small>Höhenschattierung und echte Höhen ohne Überhöhung, nur mit der Premium Map Engine. Gilt nur für diesen Browser.</small></div>';
+}
 export function mapEngineSetting(c){
  const on=pmeWanted();
- return '<div class="aie-setting wsp-map-engine" data-map-engine-setting><span>Kartenengine</span><div class="wsp-map-engine-row"><span id="wsp-pme-label">Premium Map Engine (PME) verwenden</span><div class="aie-size-options" role="group" aria-labelledby="wsp-pme-label">'+[['own','Aus'],['pme','An']].map(([v,l])=>'<button type="button" data-aie-map-engine="'+v+'" aria-pressed="'+((v==='pme')===on)+'">'+l+'</button>').join('')+'</div></div><div data-map-engine-status aria-live="polite">'+statusMarkup(c)+'</div><small>Gilt für die DWD-Karte und nur für diesen Browser. Die Premium Map Engine ist eine eigene, freiwillige Integration. Fällt sie aus, zeichnet sofort die interne Karte; deine Wahl bleibt gespeichert.</small></div>';
+ return '<div class="aie-setting wsp-map-engine" data-map-engine-setting><span>Kartenengine</span><div class="wsp-map-engine-row"><span id="wsp-pme-label">Premium Map Engine (PME) verwenden</span><div class="aie-size-options" role="group" aria-labelledby="wsp-pme-label">'+[['own','Aus'],['pme','An']].map(([v,l])=>'<button type="button" data-aie-map-engine="'+v+'" aria-pressed="'+((v==='pme')===on)+'">'+l+'</button>').join('')+'</div></div><div data-map-engine-status aria-live="polite">'+statusMarkup(c)+'</div>'+terrainMarkup(c)+'<small>Gilt für die DWD-Karte und nur für diesen Browser. Die Premium Map Engine ist eine eigene, freiwillige Integration. Fällt sie aus, zeichnet sofort die interne Karte; deine Wahl bleibt gespeichert.</small></div>';
 }
 /** Nach dem Öffnen der Einstellungen: Anzeige aktuell halten und die Verfügbarkeit einmal prüfen. */
 export function bindMapEngineSetting(c,root){
  const box=root?.querySelector('[data-map-engine-setting]');if(!box)return;let off=null;
- const paint=()=>{if(!box.isConnected){off?.();return;}const out=box.querySelector('[data-map-engine-status]'),html=statusMarkup(c);if(out._html!==html){out._html=html;out.innerHTML=html;}const on=pmeWanted();for(const b of box.querySelectorAll('[data-aie-map-engine]'))b.setAttribute('aria-pressed',String((b.dataset.aieMapEngine==='pme')===on));};
+ const paint=()=>{if(!box.isConnected){off?.();return;}const out=box.querySelector('[data-map-engine-status]'),html=statusMarkup(c);if(out._html!==html){out._html=html;out.innerHTML=html;}const on=pmeWanted();for(const b of box.querySelectorAll('[data-aie-map-engine]'))b.setAttribute('aria-pressed',String((b.dataset.aieMapEngine==='pme')===on));
+  const tb=box.querySelector('[data-map-terrain-setting]');if(tb){tb.hidden=!on;const cur=readTerrain(),st=terrainState(c),note=st==='missing'?TERRAIN_MISSING:st==='refused'?TERRAIN_REFUSED:'',n=tb.querySelector('[data-terrain-setting-note]');
+   for(const b of tb.querySelectorAll('[data-aie-map-terrain]')){const v=String(b.dataset.aieMapTerrain===cur);b.setAttribute('aria-checked',v);b.setAttribute('aria-pressed',v);}
+   if(n.textContent!==note)n.textContent=note;n.hidden=!note;}};
  off=onEngineChange(paint);paint();void checkEngine(c);
 }
 export function mapEngineClick(c,b,feedback=()=>{}){
  const d=b?.dataset;if(!d)return false;
  if(d.aieMapEngine){const on=d.aieMapEngine==='pme';feedback(c,on?'Premium Map Engine gewünscht.':'Interne Kartenengine aktiv.');void chooseEngine(c,on);return true;}
+ if(d.aieMapTerrain){const t=chooseTerrain(c,d.aieMapTerrain);feedback(c,'Gelände: '+TERRAIN_MODES.find(([id])=>id===t)[1]+'.');return true;}
  if(d.aieMapEngineRetry!==undefined){feedback(c,'Verbindung wird geprüft …');void reconnectEngine(c);return true;}
  return false;
 }
@@ -375,6 +428,14 @@ export const mapEngineCSS=`
 .wsp-map-engine-note button{all:unset;cursor:pointer;font:600 11px/1.4 system-ui;color:#eef6ff;text-decoration:underline;text-underline-offset:2px;min-height:32px;display:inline-flex;align-items:center}
 .wsp-map-engine-note button[hidden]{display:none}.wsp-map-engine-note button:focus-visible{outline:2px solid #e8f4ff;outline-offset:2px}
 .dwd-map-foot .dwd-radar-ctl[hidden]{display:none}
+.wsp-map-terrain{margin:4px 0 10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+.wsp-map-terrain[hidden]{display:none}
+.wsp-map-terrain .wsp-map-engine-row{margin-bottom:2px}
+.wsp-map-terrain .aie-size-options{flex-wrap:wrap;justify-content:flex-end}
+.wsp-map-terrain>small{display:block;margin-top:6px;font:400 11px/1.45 system-ui;color:#9fb0c0;text-align:left}
+.wsp-map-terrain>small[data-terrain-setting-note]{color:#f1d395}.wsp-map-terrain>small[hidden]{display:none}
+.dwd-map-foot .wsp-terrain-note{flex:0 0 100%;margin:2px 0 0;font:400 11px/1.4 system-ui;color:#f1d395}
+.dwd-map-foot .wsp-terrain-note[hidden]{display:none}
 .dwd-map-credits .maplibregl-ctrl.maplibregl-ctrl-attrib{background:transparent}
 `;
 /** Beide Stilblöcke für einen fremden Platz (Labor). */

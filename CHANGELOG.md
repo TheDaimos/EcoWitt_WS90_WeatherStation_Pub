@@ -1,3 +1,16 @@
+## 3.9.3 – 2026-12-29 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.2 (`53390c2`).
+- **Gelände auf der Premiumkarte:** neue Einstellung „Gelände“ mit *Aus · Schattierung · Schattierung und 3D*, Vorgabe Schattierung.
+  - Gespeichert je Browser wie der Kartenstil (`wsp.dwd.map.terrain.v1`).
+  - Sichtbar nur bei gewählter Premium Map Engine, mit eigenen Knöpfen im Stil der Wetterstation.
+- **Anfrage an die PME:** Die Funktion `terrain.relief3d` wird optional angefragt, nicht verlangt. Ohne Freigabe bleibt die Karte flach, und die Einstellung sagt das.
+- **Szene beim Aufbau:** `link.mount` erhält die Szene immer mit `shading` und `terrain`, auch bei „Aus“, damit der Client die Höhenquelle lädt und ohne Neuaufbau umgeschaltet werden kann. Die Höhen werden nicht überhöht (`exaggeration: 1`).
+- **Schattierungsstärke** folgt dem Kartenstil: dunkel 1,7, hell 0,8. Sie wird auch beim Stilwechsel neu gesetzt (`syncMapStyle`).
+- **Fehlende Höhendaten:** Unter der Karte und in den Einstellungen steht dann „Höhendaten fehlen. In der Premium Map Engine unter ‚Speicher‘ laden, dann diese Ansicht neu öffnen.“ Es gibt keine Fehlermeldung und keinen Rückfall.
+- **Quellenvermerk:** „© GeoBasis-DE / BKG (2026) dl-de/by-2-0 (Daten verändert)“ kommt vollständig über die Quellenzeile der Engine. Geprüft bei 360–412 px Hochformat: nicht abgeschnitten, kein Knopf verdeckt.
+- Interne Kartenengine unverändert; ohne PME alles wie bisher. Keine neue YAML-Option.
+- Prüfungen: `test-v393-terrain.mjs` (6) und `ha-terrain-v393.py` im echten Home Assistant mit PME 0.11.7-dev und Höhendaten. Das Update von PME 0.11.6-dev zeigt dabei, dass die Karte flach bleibt und einen Hinweis zeigt, bis die Profilrevision aktiviert ist.
+
 ## 3.9.2 – 2026-12-29 · DEV
 Christian Köhler · Weather Station Premium. Auftrag WSP-LUNAR-ENGINE-001, Linie `WSP-3.9.xx` auf Grundlage 3.9.1 (`3a45e60`).
 - **Dynamic Lunar Engine:** Der Mond wird nicht mehr aus 8 Phasen- und 8 Blutmondbildern ausgewählt, sondern aus zwei Originalen berechnet. Das sind der Silber-Vollmond und der auf ihn registrierte Blutmond.
