@@ -4,7 +4,7 @@ import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard,POLLEN_CAPS,poll
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.8.62';
+import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.9.2';
 import {motionSummary} from './precip-motion.js?v=3.8.62';
 import {stationLabel} from './dwd-map.js?v=3.9.1';
 import {mountMap,destroyMap} from './map-engine.js?v=3.9.1';

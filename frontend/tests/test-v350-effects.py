@@ -122,7 +122,11 @@ try:
     # Live moon from the card's lunar artwork, placed in the free sky above the tiles; corona on fogged glass, cleared by wiping.
     page.evaluate("demoCard._setWeatherEngine('living',false)")
     env=page.evaluate("(()=>{const e=demoCard._effectEnv();return {img:e.moonImage,alt:typeof e.moonAltitude,frac:typeof e.moonFraction}})()")
-    check('moon_env_from_card',('moon-' in env['img'] and env['img'].startswith('http')) or env['img'].startswith('data:image'),env)
+    # V3.9.2 (WSP-LUNAR-ENGINE-001): the live moon is rendered by the Dynamic Lunar Engine; the card hands the
+    # engine's object URL of the current legend item to the effects. Same intent, stricter check: the URL must be
+    # exactly the one the card shows for the current phase (no fixed moon-N.png any more).
+    env['card']=page.evaluate("demoCard.shadowRoot.querySelector('.moon-cycle-item.is-current .moon-cycle-img')?.dataset.lunarUrl||''")
+    check('moon_env_from_card',env['img'].startswith('blob:') and env['img']==env['card'],env)
     mo=page.evaluate("""(async()=>{const g=demoCard._glass,X=g.extras;g.pause(true);g.clearAll(true);X.reset();X.refreshAnchors(true);const url=demoCard._effectEnv().moonImage;
       g.setMode('dew');g.update({temperature:6.4,dewPoint:5.9,windSpeed:1,sunAltitude:-30,cloud:0,atmosphere:'stars',aieStates:'dew_possible',moonImage:url,moonAltitude:30,moonAzimuth:230,moonFraction:.97});
       for(let i=0;i<40&&!X.moonImg;i++)await new Promise(r=>setTimeout(r,50));g.warm(40);g.renderSky();g.render();const p=X.moonPos(),top=Math.min(...X.anchors.tiles.map(t=>t.y)),C=g.CELL,i=Math.floor(p.y/C)*g.GW+Math.floor(p.x/C),before=g.fog[i],corona=!!X.coronaC;
@@ -226,17 +230,22 @@ try:
         if not r:bad.append(i)
     check('astro_preview_all_ids',off==1 and len(ids)==len(am['ids']) and set(ids)==set(am['ids']) and not bad,{'missing':sorted(set(am['ids'])^set(ids)),'bad':bad})
     # Moon artwork: phase images in the preview sky, the operator's blood-moon series for lunar eclipses, corona follows the eclipse.
+    # V3.9.2 (WSP-LUNAR-ENGINE-001, documented test change): the eight phase images and eight blood-moon key frames are replaced
+    # by the Dynamic Lunar Engine (silver master + registered blood master, derived from the operator's originals
+    # moon-4 / blood-moon-04). Same intent, checked on the engine: the blood master is decoded and actually used, totality is
+    # red and dim, the eclipse starts with the uneclipsed moon, the free sky still shows a lit phase moon.
     card.locator('[data-wgp-sky-id="lunar.total"]').click()
-    page.wait_for_function("(()=>{const A=demoCard._effectsPreview.glass.extras.astro;A.bloodImg(1);for(let k=1;k<=8;k++)A.bloodImg(k);A.img('moon-4.webp');return [1,2,3,4,5,6,7,8].every(k=>A.bloodImg(k))&&!!A.img('moon-4.webp')})()",timeout=20000)
-    bm=page.evaluate("""(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro,r={};for(const t of [1,15,18,33]){A.pt=t;g.renderSky();r[t]={a:A.ecl.a,b:A.ecl.b,red:+A.ecl.red.toFixed(2),tint:A.moonTint(),own:A.ownsMoon()}}
-      r.src=A.bloodImg(4).src;r.w=A.bloodImg(4).naturalWidth;return r})()""")
-    check('blood_moon_artwork_loaded',bm['w']>=1000 and 'astronomy/blood-moon/blood-moon-04' in bm['src'],bm['src'][:120])
-    check('blood_moon_totality_frames',bm['15']['a'] in (3,4,5) and bm['15']['red']>.8 and bm['15']['tint']['r']>.8 and bm['15']['tint']['l']<.3 and bm['15']['own'],bm)
-    check('blood_moon_starts_with_phase_image',bm['1']['a']=='full' and bm['1']['tint']['l']>.9 and bm['1']['tint']['r']==0,bm['1'])
+    page.wait_for_function("(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro;A.pt=15;g.renderSky();const s=A.lunar().stats();return s.assets.masters.entries>=2&&s.renders>0})()",timeout=20000)
+    bm=page.evaluate("""(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro,r={};for(const t of [1,15,18,33]){A.pt=t;g.renderSky();r[t]={stage:A.ecl.stage.key,synthetic:A.ecl.shadow.synthetic,red:+A.ecl.red.toFixed(2),tint:A.moonTint(),own:A.ownsMoon()}}
+      const e=A.lunar(),m=[...e.assets.images.map.values()].map(v=>v.value).find(v=>v.kind==='blood');r.src=m?.url||'';r.w=m?.w||0;r.disc=m?Math.round(2*m.disc.r*m.w):0;return r})()""")
+    check('blood_moon_artwork_loaded',bm['disc']>=250 and 'assets/lunar/blood-' in bm['src'],{k:bm[k] for k in ('src','w','disc')})
+    check('blood_moon_totality_frames',bm['15']['stage'] in ('total','maximum') and bm['15']['synthetic'] and bm['15']['red']>.8 and bm['15']['tint']['r']>.8 and bm['15']['tint']['l']<.3 and bm['15']['own'],bm)
+    check('blood_moon_starts_with_phase_image',bm['1']['stage']=='outside' and bm['1']['tint']['l']>.9 and bm['1']['tint']['r']==0,bm['1'])
     card.locator('.wgp-stage').screenshot(path=str(OUT/'v350-preview-blutmond.png'))
     card.locator('[data-wgp-sky-id="aurora.high"]').click()
-    ph=page.evaluate("""(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro;A.phaseImg(g.D.moon);return new Promise(res=>setTimeout(()=>{g.renderSky();const k=Object.keys(A.imgs||{}).filter(n=>/^moon-[0-7]\\.webp$/.test(n));res({own:A.ownsMoon(),phase:k,ok:!!A.phaseImg(g.D.moon)})},400))})()""")
-    check('preview_sky_uses_phase_artwork',not ph['own'] and ph['ok'] and len(ph['phase'])>=1,ph)
+    ph=page.evaluate("""(()=>{const g=demoCard._effectsPreview.glass,A=g.extras.astro,c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+      return new Promise(res=>{const go=()=>{const ok=A.phaseMoon(x,32,32,24,g.D.moon);if(!ok)return setTimeout(go,100);const d=x.getImageData(0,0,64,64).data;let lit=0;for(let k=3;k<d.length;k+=4)if(d[k]>200&&d[k-3]>120)lit++;g.renderSky();res({own:A.ownsMoon(),ok,lit})};go()})})()""")
+    check('preview_sky_uses_phase_artwork',not ph['own'] and ph['ok'] and ph['lit']>20,ph)
     sol={}
     for typ in ['partial','annular','total']:
         card.locator(f'[data-wgp-sky-id="solar.{typ}"]').click()

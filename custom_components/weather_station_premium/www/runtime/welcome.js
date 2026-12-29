@@ -1,7 +1,7 @@
 /* WSP-WELCOME-001 · Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
    Additional introduction only; no setup, routing, provider I/O or About changes. */
 import {proState} from './pro-mode.js?v=3.8.62';
-import {routerCapabilityState,routerDiscoveryPending} from './pro-diagnostics.js?v=3.8.62';
+import {routerCapabilityState,routerDiscoveryPending} from './pro-diagnostics.js?v=3.9.2';
 import {CONFIG_ENTITY} from './configuration-model.js?v=3.0.11';
 
 export const WELCOME_KEY='wsp.welcome.v3.8.seen';

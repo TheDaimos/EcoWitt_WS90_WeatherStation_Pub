@@ -1,5 +1,6 @@
 /* WeatherStation Pro · Diagnose — read-only Consumer V1, session-local. */
-import {celestial} from './astronomy.js?v=3.8.62';
+import {celestial} from './astronomy.js?v=3.9.2';
+import {bindLunarImages,LUNAR_PLACEHOLDER} from './lunar-view.js?v=3.9.2';
 import {assessSpatial,warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.62';
 import {hazardArtwork} from './warning-artwork.js?v=3.8.62';
 import {warningHazard} from './hazards.js?v=3.8.62';
@@ -1419,10 +1420,14 @@ export async function refreshMoonView(c,{background=false,now=Date.now()}={}){
 const moonViewLabels={ready:'Vergleich verfügbar',loading:'Mondberechnung wird abgerufen …',optional:'WeatherRouter nicht aktiv · optional',unavailable:'WeatherRouter nicht verfügbar',location_missing:'HA-Bezugsstandort fehlt',not_checked:'Noch nicht abgefragt',error:'Mondberechnung nicht verfügbar',stale:'Letzter Vergleich · veraltet'};
 const moonNumber=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{maximumFractionDigits:d}):'—';
 function moonViewDate(t,zone){if(!t)return '—';try{return new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short',timeZone:zone||'UTC'}).format(new Date(t));}catch{return t;}}
+/* V3.9.2: the comparison shows each source's own phase angle through the Dynamic Lunar Engine (legend orientation). */
+/* phase_angle_deg of this comparison is the elongation (0–360°), not the Sun–Moon–Earth angle: derive the
+   lighting from the illuminated fraction of the same source and its waxing/waning phase name. */
+function lunarSpec(x){const i=moonPhases.indexOf(x.phase),wax=i>0&&i<4,k=Number.isFinite(x.illumination_percent)?Math.max(0,Math.min(1,x.illumination_percent/100)):[0,.25,.5,.75,1,.75,.5,.25][i];if(i<0||!Number.isFinite(k))return 'canon:4';return 'phase:'+Math.round(Math.acos(2*k-1)*18000/Math.PI)/100+':'+(wax?'w':'n');}
 export function moonViewMarkup(w,asset,zone){
  const line=(label,value)=>'<div class="mv-line"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
  const val=(n,unit,d)=>Number.isFinite(n)?moonNumber(n,d)+' '+unit:'—';
- const card=(title,x,sub)=>'<section class="mv-card"><h3>'+esc(title)+'</h3>'+(x?'<img class="mv-moon" src="'+esc(asset('moon-'+moonPhases.indexOf(x.phase)))+'" alt=""><strong class="mv-phase">'+esc(moonName(x.phase))+'</strong>'+line('Beleuchtung',val(x.illumination_percent,'%',2))+line('Phasenwinkel',val(x.phase_angle_deg,'°',2)):'<div class="mv-empty">—</div>')+'<small>'+esc(sub)+'</small></section>';
+ const card=(title,x,sub)=>'<section class="mv-card"><h3>'+esc(title)+'</h3>'+(x?'<img class="mv-moon" src="'+LUNAR_PLACEHOLDER+'" data-lunar="'+esc(lunarSpec(x))+'" data-lunar-css="108" alt=""><strong class="mv-phase">'+esc(moonName(x.phase))+'</strong>'+line('Beleuchtung',val(x.illumination_percent,'%',2))+line('Phasenwinkel',val(x.phase_angle_deg,'°',2)):'<div class="mv-empty">—</div>')+'<small>'+esc(sub)+'</small></section>';
  const r=w.remote;
  return '<div class="mv-status" data-mv-state="'+esc(w.status)+'"><strong>'+esc(moonViewLabels[w.status])+'</strong>'+(w.error?'<small>'+esc(w.error)+'</small>':'')+'<small>HA-Bezugsstandort · '+esc(moonViewDate(w.compared_at,zone))+'</small></div><div class="mv-grid">'+card('Weather Station',w.local,'Lokale Berechnung · unabhängig')+card('WeatherRouter',r,'Moon Engine · optional')+'</div>'+(r?'<section class="mv-card"><h3>WeatherRouter · Monddaten</h3>'+line('Mondalter',val(r.moon_age_days,'Tage',2))+line('Entfernung',val(r.distance_km,'km',0))+line('Mondaufgang',moonViewDate(r.moonrise_utc,zone))+line('Monduntergang',moonViewDate(r.moonset_utc,zone))+line('Nächste Hauptphase',moonName(r.next_major_phase))+line('Zeitpunkt',moonViewDate(r.next_major_phase_utc,zone))+'</section><section class="mv-card"><h3>Modellvergleich</h3>'+line('Beleuchtung · Differenz',val(r.illumination_difference_pp,'Prozentpunkte',2))+line('Phasenwinkel · Differenz',val(r.phase_difference_deg,'°',2))+line('Antwortzeit',val(w.rtt_ms,'ms',1))+line('WR-Modell',r.model||'—')+'</section>':'')+'<small>Berechnete astronomische Werte, keine Messung. Verglichen wird am selben Zeitpunkt und HA-Standort; fehlende Ereignisse bleiben offen. Die bestehende Astronomie bleibt unverändert.</small>';
 }
@@ -1431,7 +1436,7 @@ function moonViewUpdate(c,m){
  const w=moonViewSnapshot(c),out=m.querySelector('[data-moon-view]'),button=m.querySelector('[data-moon-refresh]');
  if(!out||!button)return;
  const html=moonViewMarkup(w,m._moonAsset,hass(c)?.config?.time_zone);
- if(out._moonHtml!==html){out._moonHtml=html;out.innerHTML=html;}
+ if(out._moonHtml!==html){out._moonHtml=html;out.innerHTML=html;bindLunarImages(c,out);}
  button.disabled=w.running||w.status==='optional'||w.status==='location_missing'||session(c).busy||refSession(c).running||warningSession(c).running;
  button.textContent=w.running?'Wird berechnet …':'Mondvergleich aktualisieren';
 }

@@ -1,0 +1,134 @@
+{
+ "schema": "wsp-lunar-masters.v1",
+ "author": "Christian Köhler, ursprünglicher Schöpfer und Projektgründer",
+ "silver": {
+  "original": "artwork/originals/lunar-v3.9.1/moon-4.png",
+  "original_sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20",
+  "original_px": 1254,
+  "disc": {
+   "cx": 0.4987933215252242,
+   "cy": 0.5000453143863535,
+   "r": 0.35208407396863345
+  },
+  "disc_reference": "artwork/originals/lunar-v3.9.1/moon-2.png",
+  "note": "Full moon with original glow and sparkle. Extra tier is pixel-identical to the original."
+ },
+ "blood": {
+  "original": "artwork/originals/lunar-v3.9.1/blood-moon/blood-moon-04-total-bright.png",
+  "original_sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0",
+  "original_px": 1254,
+  "original_disc_px": {
+   "cx": 623.4243981923395,
+   "cy": 619.6455686713814,
+   "r": 576.2781633300409
+  },
+  "registration": {
+   "similarity": {
+    "scale": 0.98197,
+    "rotation_deg": 6.6727,
+    "offset_px512": [
+     -11.993,
+     -9.924
+    ]
+   },
+   "refinement": "DIS optical flow on band-pass luminance, Gaussian σ=16 px at 512, faded to a limb-to-limb mapping over the outer 30 % of the radius",
+   "flow_rms_px512": 4.284,
+   "optimisation": [
+    {
+     "band_sigma_px512": 6,
+     "ncc": 0.8589
+    },
+    {
+     "band_sigma_px512": 3,
+     "ncc": 0.7536
+    },
+    {
+     "band_sigma_px512": 1.5,
+     "ncc": 0.4797
+    }
+   ],
+   "correlation": {
+    "sigma_3": {
+     "similarity": 0.7509,
+     "registered": 0.8752
+    },
+    "sigma_1.5": {
+     "similarity": 0.4749,
+     "registered": 0.7584
+    }
+   }
+  },
+  "note": "Separately drawn surface; geometrically registered onto the silver geometry. Pixels resampled (bicubic), not retouched."
+ },
+ "tiers": {
+  "normal": {
+   "silver": {
+    "file": "assets/lunar/silver-normal.webp",
+    "px": 768,
+    "disc_px": 540.8,
+    "sha256": "5b27296023da69f86c87cab857b6c18206be5027f2b364a7b724925da462a8a8",
+    "bytes": 666052,
+    "derivation": "Lanczos 1254→768 (premultiplied alpha)"
+   },
+   "blood": {
+    "file": "assets/lunar/blood-normal.webp",
+    "px": 550,
+    "disc_px": 540.8,
+    "disc": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "r": 0.4916373978325645
+    },
+    "sha256": "ed5d3b7b47198951ebcda45df946c839de2dad4c8cba2219373678af43260a9e",
+    "bytes": 390586,
+    "derivation": "registered warp of the original (bicubic, premultiplied alpha), disc diameter = silver tier disc"
+   }
+  },
+  "high": {
+   "silver": {
+    "file": "assets/lunar/silver-high.webp",
+    "px": 1024,
+    "disc_px": 721.1,
+    "sha256": "f6153c86c16e55306cc98c0606cd13afcd96386af28e68cee697381b994fb90f",
+    "bytes": 1188152,
+    "derivation": "Lanczos 1254→1024 (premultiplied alpha)"
+   },
+   "blood": {
+    "file": "assets/lunar/blood-high.webp",
+    "px": 730,
+    "disc_px": 721.1,
+    "disc": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "r": 0.49388231745737077
+    },
+    "sha256": "f78c4facd2eb0a0b5fb02851645e2a0af4c6e2e40ad6c2a7a42b1aa5ec326085",
+    "bytes": 663328,
+    "derivation": "registered warp of the original (bicubic, premultiplied alpha), disc diameter = silver tier disc"
+   }
+  },
+  "extra": {
+   "silver": {
+    "file": "assets/lunar/silver-extra.webp",
+    "px": 1254,
+    "disc_px": 883.0,
+    "sha256": "926d6d54e9c8cdb5d03001d37096770566afe89e790ff80a15bc894440a112c4",
+    "bytes": 1404048,
+    "derivation": "original, pixel-identical"
+   },
+   "blood": {
+    "file": "assets/lunar/blood-extra.webp",
+    "px": 1162,
+    "disc_px": 1152.6,
+    "disc": {
+     "cx": 0.5,
+     "cy": 0.5,
+     "r": 0.4959364572547684
+    },
+    "sha256": "cf06c42bd9ccf626588b78db94d7800e942db2d8fd7a6297e0d8963095892786",
+    "bytes": 1503620,
+    "derivation": "registered warp of the original (bicubic, premultiplied alpha), native disc diameter"
+   }
+  }
+ }
+}

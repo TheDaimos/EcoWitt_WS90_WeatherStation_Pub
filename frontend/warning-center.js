@@ -1,7 +1,7 @@
 import {cachedFloodResponse} from './fachkarten.js?v=3.8.62';
 /* Weather Station Premium · Christian Köhler. Read-only WR warning center.
    Same warning session as instruments/diagnostics; originals/history live in WR. */
-import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.8.62';
+import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.9.2';
 import {warningPeriod,officialLevel,levelLabel} from './warning-assessment.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {mountMap,updateMap,destroyMap} from './map-engine.js?v=3.9.1';

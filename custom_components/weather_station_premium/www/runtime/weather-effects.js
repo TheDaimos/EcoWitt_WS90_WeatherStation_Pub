@@ -4,7 +4,7 @@
    via setMode(); measured values passed to update() only decide HOW strong it looks. Nothing here confirms weather. */
 import {WeatherExtras} from './weather-effects-extras.js?v=3.8.62';
 import {SKY_PREVIEW_GROUPS,METEOR_SHOWERS} from './astro-catalog.js?v=3.7.13';
-import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.8.62';
+import {readSkyPrefs,writeSkyPrefs,skyStatus} from './weather-astro.js?v=3.9.2';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const fin=v=>typeof v==='number'&&Number.isFinite(v);

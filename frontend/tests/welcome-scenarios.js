@@ -1,6 +1,6 @@
 /* DEMO ONLY: existing HA/WR consumer seams, no real provider or install actions. */
 import {CONFIG_ENTITY} from '../configuration-model.js?v=3.0.11';
-import {stopOptionalRouter,updateOptionalRouter} from '../pro-diagnostics.js?v=3.8.62';
+import {stopOptionalRouter,updateOptionalRouter} from '../pro-diagnostics.js?v=3.9.2';
 import {openWelcome,welcomeMaybe,welcomePaint} from '../welcome.js?v=3.8.63';
 import {aieDialog} from '../aie.js?v=3.8.62';
 

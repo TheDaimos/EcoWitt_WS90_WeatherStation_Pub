@@ -3,7 +3,7 @@
    GewitterRadar-MapLibre-Labor V0.90. Geladen erst beim Öffnen; ohne WebGL/Netz ruhiger Hinweis statt Karte.
    Ebenen: Beobachtungsraum (Gold), Stufenringe, HA-Standort, nächster Blitz. Radar/Grenzen folgen (WR). */
 import {RADIUS_DEFAULT,clampRadius,stageThresholds} from './dwd-messages.js?v=3.8.62';
-import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.8.62';
+import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.9.2';
 import {operaPolicyFromMosaic} from './radar-composite.js?v=3.8.62';
 import {operaLayerFromMosaic,operaProtocolUrl,registerOperaPolicy,registerRadarOpera,setOperaAuth,haAccessToken} from './radar-opera.js?v=3.8.62';
 import {guardTouches} from './touch-guard.js?v=3.9.1';

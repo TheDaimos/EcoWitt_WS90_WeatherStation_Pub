@@ -3,7 +3,7 @@
    offers at least one capability WSP actually uses for DWD. Derived from the existing
    router session only (no request, no timer). Switching off is debounced against short
    transport losses; an absent, disabled or incompatible router ends PRO at once. */
-import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.8.62';
+import {routerCapabilityState,dwdReferenceFields} from './pro-diagnostics.js?v=3.9.2';
 import {VIEWS} from './views.js?v=3.8.62';
 
 export const PRO_HOLD_MS=90000;

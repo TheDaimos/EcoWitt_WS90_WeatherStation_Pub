@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#0b1220">
+<canvas id="c" width="1800" height="700"></canvas>
+<script type="module">
+import {LunarEngine,canonicalPhase,eclipseAt} from '../lunar-engine/lunar-engine.js';
+const e=new LunarEngine();const c=document.getElementById('c'),x=c.getContext('2d');
+window.run=async(q='extra',R=95,look=null)=>{
+ x.fillStyle='#0b1220';x.fillRect(0,0,c.width,c.height);
+ const states=[...Array(9)].map((_,i)=>canonicalPhase(i));
+ for(let i=0;i<9;i++){const s=states[i];await e.tileAsync(s,{css:2*R/.704,quality:q,look});e.draw(x,100+i*200,110,R,s,{quality:q,look});}
+ const types=['total','total','total','total','partial','penumbral','total','total','total'],ps=[.08,.2,.3,.38,.5,.5,.5,.65,.8];
+ for(let i=0;i<9;i++){const ec=eclipseAt(types[i],ps[i]);const st={phaseAngle:0};const o={css:2*R/.704,quality:q,eclipse:ec,look};await e.tileAsync(st,o);e.draw(x,100+i*200,330,R,st,o);x.fillStyle='#ccc';x.font='12px sans-serif';x.fillText(types[i]+' '+ec.stage.key,40+i*200,450);}
+ const th={phaseAngle:165*Math.PI/180,brightLimbPA:300*Math.PI/180,rotation:.6};await e.tileAsync(th,{css:2*R/.704,quality:q,look});e.draw(x,100,560,R,th,{quality:q,look});
+ return e.stats();
+};
+</script>

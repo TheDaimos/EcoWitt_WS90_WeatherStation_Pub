@@ -14,7 +14,7 @@ export function iconPool(c,k){const frame=iconPreferences(c)._frames?.[k];let po
 export function resolveWeatherIcon(c,k,fallback){fallback=safeFallback(c,k,fallback);const p=iconPreferences(c),mode=iconMode(c,k);if(mode==='manual')return iconValid(c,p[k])?p[k]:fallback;if(mode!=='auto')return fallback;const current=c._hass?.states?.[c._config.aie?.entity||'sensor.wetterstation_wetterzustand']?.state||'unknown';let dirty=false;if(p._autoState!==current){p._autoState=current;p._auto={};dirty=true;}const pool=iconPool(c,k);p._auto??={};if(!pool.includes(p._auto[k])){p._auto[k]=pool.length?pool[Math.floor(Math.random()*pool.length)]:fallback;dirty=true;}if(dirty)writeIconPreferences(c,()=>{});return iconValid(c,p._auto[k])?p._auto[k]:fallback;}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const solarKinds=new Set(['twilight','night','low_sun','dark']);
-import {solarContextText} from './astronomy.js?v=3.0.11';
+import {solarContextText} from './astronomy.js?v=3.9.2';
 const optionDetails=k=>WEATHER_DETAILS[k]?` data-detail="${esc(WEATHER_DETAILS[k])}" data-search="${esc(weatherSearchText(k))}"`:'';
 const method={system:'Systembedingt',manual:'Manuell',auto:'Automatisch nach Rubrik'};
 export function artworkCategories(asset){const exact=WEATHER_ARTWORK.find(a=>a.asset===asset);if(exact)return [exact.category];const keys=Object.keys(WEATHER_DEFAULTS).filter(k=>WEATHER_DEFAULTS[k]===asset);return keys.length?keys:['design'];}

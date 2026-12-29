@@ -1,3 +1,4 @@
+# V3.9.2 DEV · Keine neue YAML-Option. Mondphasen, Mondfenster, Astronomie-Vorschau und Blutmond werden von der Dynamic Lunar Engine aus zwei Original-Mastern berechnet; die Grafikqualität (Normal/High/Extra High) gilt dafür unverändert.
 # V3.9.1 DEV · Keine neue YAML-Option. Kartengesten bleiben nach einem Drei-Finger-Screenshot unter Android bedienbar.
 # V3.9.0 DEV · Keine neue YAML-Option. „Premium Map Engine (PME) verwenden“ steht in Einstellungen → Kartenengine,
 # Vorgabe Aus, je Browser gespeichert (wsp.map.engine.v1 = own | pme). Ohne PME unverändert die interne Karte.

@@ -64,6 +64,13 @@ def build(template, output):
             source = source.replace("n=>new URL('./assets/'+n,import.meta.url).href", 'globalThis.wspDemoAsset')
         if name == 'weather-effects.js':
             source = re.sub(r"new URL\('\./assets/([^']+)',import.meta.url\)\.href", r'globalThis.wspDemoAsset("\1")', source)
+        if name == 'lunar-engine/lunar-assets.js':
+            # V3.9.2: the two lunar masters come from the embedded asset table (data URLs) in the portable demo.
+            before = source
+            source = source.replace("const BASE=new URL('../assets/',import.meta.url);", 'const BASE=null;')
+            source = source.replace("new URL(LUNAR_MASTERS.tiers[tier][kind].file.replace(/^assets\\//,'')+'?v=3.9.2',BASE).href",
+                                    "globalThis.wspDemoAsset(LUNAR_MASTERS.tiers[tier][kind].file.replace(/^assets\\//,''))")
+            assert source != before and 'import.meta' not in source, 'lunar-assets.js changed: update the demo rewrite'
         if name == 'configuration-center.js':
             source = source.replace("new URL(import.meta.url).searchParams.get('v')||''", json.dumps(version))
         if name == 'dwd-map.js':

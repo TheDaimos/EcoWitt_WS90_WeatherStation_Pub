@@ -9,7 +9,7 @@
    - warnings are marked (amber), playful sayings and occasions can be switched off ("Lockere Sprüche"),
    - the shared light phase (Abenddämmerung, Einbrechende Nacht …) comes from the computed sun and the measured light.
    The backend state ids stay unchanged; this module only changes what the card shows. Nothing here measures weather. */
-import {solarContext} from './astronomy.js?v=3.0.11';
+import {solarContext} from './astronomy.js?v=3.9.2';
 
 const fin=v=>typeof v==='number'&&Number.isFinite(v);
 const num=v=>fin(v)?v:null;

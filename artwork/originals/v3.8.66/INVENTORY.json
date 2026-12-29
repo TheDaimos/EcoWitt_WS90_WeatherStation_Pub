@@ -1,0 +1,63 @@
+{
+ "note": "Byte-identical originals of the three Extra-High graphics; delivery WebPs taken unchanged from WSP 3.8.67 FINAL (hybrid Marketplace correction, adopted in 3.9.2 DEV without merging the FINAL line).",
+ "source_release": "v3.8.67 FINAL 3d652ee4e7f5ed6f9c04c7c2027e5ea0cbec6a1d",
+ "files": [
+  {
+   "delivery": "quality/extra/wsp-brand-lockup.webp",
+   "delivery_bytes": 1434630,
+   "delivery_sha256": "36747763e2ad64b8a13bf454011ddc9d1952009dd65b3ae11cb0adce3da6cbdd",
+   "delivery_size": [
+    2134,
+    737
+   ],
+   "encoding": "lossless-webp",
+   "original": "wsp-brand-lockup.png",
+   "original_bytes": 1886929,
+   "original_sha256": "43cc7f0a6a4f0a60c8d196a87335861dd96e7e036900151257d5bef2effdcf47",
+   "original_size": [
+    2134,
+    737
+   ],
+   "resampled": false,
+   "roundtrip_rgba_sha256": "b8f089c96ec935852505651de6aa48dbe9f719a9babcce479aa0664dc1123a04"
+  },
+  {
+   "delivery": "quality/extra/system-chevron-left.webp",
+   "delivery_bytes": 430868,
+   "delivery_sha256": "959e7db9553e7d6a873ccf9f3eff9e836eef64744269dc9ffd1d3d115e495209",
+   "delivery_size": [
+    940,
+    940
+   ],
+   "encoding": "lossless-webp",
+   "original": "system-chevron-left.png",
+   "original_bytes": 2233183,
+   "original_sha256": "589afa6cdd4193078c19926bc58f552ab04b0f1c0f0fac2e76cbe25c47b68e7b",
+   "original_size": [
+    1254,
+    1254
+   ],
+   "resampled": true,
+   "roundtrip_rgba_sha256": "fbbe2d68007187d4e6ec676478a4fa8e10619ff8ec7bb4bedd8e4ea2f7e617a7"
+  },
+  {
+   "delivery": "quality/extra/system-chevron-right.webp",
+   "delivery_bytes": 403548,
+   "delivery_sha256": "6fd42fbf09a9824960bb0cec722a183d3f8f6b304467f1858eaf071b1edb9aea",
+   "delivery_size": [
+    940,
+    940
+   ],
+   "encoding": "lossless-webp",
+   "original": "system-chevron-right.png",
+   "original_bytes": 2176961,
+   "original_sha256": "fe94746cec56ef91c17ff77ff4af514ec804c4c6e0abf12d15c735ce3ad22582",
+   "original_size": [
+    1254,
+    1254
+   ],
+   "resampled": true,
+   "roundtrip_rgba_sha256": "260f20536219dd35ba36f15fbd8aeca2902c97cd0d2e819d965bafe2f1dc5abd"
+  }
+ ]
+}
