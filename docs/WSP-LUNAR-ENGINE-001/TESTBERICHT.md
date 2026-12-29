@@ -4,7 +4,7 @@ Weather Station Premium 3.9.2 DEV · Christian Köhler, ursprünglicher Schöpfe
 
 | | |
 |---|---|
-| Geprüfter Integrationsstand | `7aed80f` (Code) |
+| Geprüfter Integrationsstand | `6e19312` (Engine `7aed80f` + Ausrichtungsregel) |
 | Vergleichsbasis | 3.9.1 DEV `3a45e60` (Worktree), ausgeführt in derselben Umgebung |
 | Maschinenlesbar | [TESTERGEBNISSE.json](TESTERGEBNISSE.json) |
 
@@ -126,8 +126,8 @@ Siehe [PERFORMANCE.md](PERFORMANCE.md).
 
 | Datei | ZIP | entpackt | Grenze |
 |---|---:|---:|---|
-| `weather_station_premium.zip` | 66 207 318 B | 68 471 496 B | < 99 000 000 B: bestanden |
-| `Weather-Station-Premium-V3.9.2-DEV-Installation.zip` | 66 297 167 B | 68 626 541 B | bestanden |
+| `weather_station_premium.zip` | 66 207 571 B | 68 472 352 B | < 99 000 000 B: bestanden |
+| `Weather-Station-Premium-V3.9.2-DEV-Installation.zip` | 66 297 488 B | 68 627 593 B | bestanden |
 
 **Strukturprüfungen:**
 - CRC, Pfadsicherheit, Eintragsliste, Inhaltsgleichheit

@@ -3,7 +3,7 @@
  "author": "Christian Köhler",
  "version": "3.9.2 DEV",
  "task": "WSP-LUNAR-ENGINE-001",
- "tested_integration_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+ "tested_integration_commit": "6e1931281e13c1531f073acdee8de7729047a3b6",
  "baseline": "3a45e6026d406bb0cc5ed1ea8547586009ba4932",
  "environment": {
   "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
@@ -379,35 +379,35 @@
   "product": "Weather Station Premium",
   "author": "Christian Köhler",
   "version": "3.9.2 DEV",
-  "source_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
-  "integration_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+  "source_commit": "6e1931281e13c1531f073acdee8de7729047a3b6",
+  "integration_commit": "6e1931281e13c1531f073acdee8de7729047a3b6",
   "integration_tree_dirty": false,
   "limit_bytes": 99000000,
   "packages": {
    "weather_station_premium.zip": {
     "file": "weather_station_premium.zip",
-    "bytes": 66207318,
-    "expanded_bytes": 68471496,
+    "bytes": 66207571,
+    "expanded_bytes": 68472352,
     "entries": 341,
-    "sha256": "1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58",
-    "content_sha256": "7ce199408cc739a66734ccddbac56f9f3ddfcd3ba9acbdc6e41331692d5c8fa5",
+    "sha256": "416ac3a2993c73a84771ae5223974df720cd5cceaf7a97c4f2f9a11864fb96c6",
+    "content_sha256": "a31d66a504f9384ad6bf26385734c4dc09229dbeed4b56b29e32c3444b924b96",
     "below_limit_compressed": true,
     "below_limit_expanded": true,
-    "headroom_compressed_bytes": 32792682,
-    "headroom_expanded_bytes": 30528504,
+    "headroom_compressed_bytes": 32792429,
+    "headroom_expanded_bytes": 30527648,
     "root_layout": "integration root (manifest.json at ZIP root)"
    },
    "Weather-Station-Premium-V3.9.2-DEV-Installation.zip": {
     "file": "Weather-Station-Premium-V3.9.2-DEV-Installation.zip",
-    "bytes": 66297167,
-    "expanded_bytes": 68626541,
+    "bytes": 66297488,
+    "expanded_bytes": 68627593,
     "entries": 348,
-    "sha256": "23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46",
-    "content_sha256": "8eb69b4d2e9f019d69eb2c8192de823be016693db891d36bae93989096cb10d6",
+    "sha256": "c9dba0933d696fce1b2faaff3e58b0b815d8b8d963b82d6a491d8170db744d3b",
+    "content_sha256": "3e2a5272835f5ecaf635fad7773535ce50a233fb26d45ecfdd4efd7f0bca25b5",
     "below_limit_compressed": true,
     "below_limit_expanded": true,
-    "headroom_compressed_bytes": 32702833,
-    "headroom_expanded_bytes": 30373459
+    "headroom_compressed_bytes": 32702512,
+    "headroom_expanded_bytes": 30372407
    }
   }
  },

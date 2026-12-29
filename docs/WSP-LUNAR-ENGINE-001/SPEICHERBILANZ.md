@@ -3,17 +3,17 @@
 Weather Station Premium 3.9.2 DEV · Christian Köhler, ursprünglicher Schöpfer und Projektgründer.
 
 Alle Werte sind gemessen, keine Schätzungen.
-- Integration: Git-Baum `custom_components/weather_station_premium/` von 3.9.1 (`3a45e60`) und 3.9.2 (Integrationsstand `7aed80f`).
+- Integration: Git-Baum `custom_components/weather_station_premium/` von 3.9.1 (`3a45e60`) und 3.9.2 (Integrationsstand `6e19312`).
 - ZIP: `tools/build-marketplace-zip.py`.
 
 ## Paket (Gate: strikt unter 99 000 000 Byte)
 
 | | Bytes | Abstand zur Grenze |
 |---|---:|---:|
-| `weather_station_premium.zip` (Marketplace, Integrationswurzel) | **66 207 318** | 32 792 682 |
-| entpackt (341 Dateien) | **68 471 496** | 30 528 504 |
-| `Weather-Station-Premium-V3.9.2-DEV-Installation.zip` | 66 297 167 | 32 702 833 |
-| entpackt (348 Dateien) | 68 626 541 | 30 373 459 |
+| `weather_station_premium.zip` (Marketplace, Integrationswurzel) | **66 207 571** | 32 792 429 |
+| entpackt (341 Dateien) | **68 472 352** | 30 527 648 |
+| `Weather-Station-Premium-V3.9.2-DEV-Installation.zip` | 66 297 488 | 32 702 512 |
+| entpackt (348 Dateien) | 68 627 593 | 30 372 407 |
 | zum Vergleich: Integration 3.9.1 DEV entpackt | 113 638 403 | **über der Grenze** |
 
 **Verprobung:**
@@ -28,14 +28,14 @@ Alle Werte sind gemessen, keine Schätzungen.
 | Phasenbilder moon-0…7 (PNG + WebP root/normal/high) | 32 | 19 993 294 | – | – |
 | Blutmondbilder (PNG + WebP root/normal/high) | 32 | 26 992 581 | – | – |
 | Lunar-Master `assets/lunar/*.webp` | – | – | 6 | 5 815 786 |
-| Engine-Code (`lunar-engine/*.js`, `lunar-view.js`) | – | – | 8 | 39 317 |
+| Engine-Code (`lunar-engine/*.js`, `lunar-view.js`) | – | – | 8 | 40 120 |
 | Logo/Chevrons (alle Stufen) | 10 | 7 334 191 | 10 | 3 306 164 |
-| Übrige Integration | 317 | 59 318 337 | 317 | 59 310 229 |
-| **Summe** | **391** | **113 638 403** | **341** | **68 471 496** |
+| Übrige Integration | 317 | 59 318 337 | 317 | 59 310 282 |
+| **Summe** | **391** | **113 638 403** | **341** | **68 472 352** |
 
-- **Mond:** 46 985 875 → 5 855 103 Byte inklusive Code, Einsparung **41 130 772 Byte (−87,5 %)**.
+- **Mond:** 46 985 875 → 5 855 906 Byte inklusive Code, Einsparung **41 129 969 Byte (−87,5 %)**.
 - **Logo und Chevrons:** Die Original-PNGs mit 6 297 073 Byte liegen nur noch im Archiv. Neu ist die Extra-Stufe als verlustfreies WebP mit 2 269 046 Byte, wie in 3.8.67 FINAL.
-- **Gesamt:** −45 166 907 Byte entpackt.
+- **Gesamt:** −45 166 051 Byte entpackt.
 
 Die Prognose des Auftrags lag bei ca. 69,77 MB entpackt und 67,55 MB ZIP. Gemessen sind 68,47 MB entpackt und 66,21 MB ZIP, obwohl die Normal-Stufe für den 4×-Nachweis auf 768 px angehoben wurde.
 

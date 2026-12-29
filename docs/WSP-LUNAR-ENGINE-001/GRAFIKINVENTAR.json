@@ -4,7 +4,7 @@
  "version": "3.9.2 DEV",
  "task": "WSP-LUNAR-ENGINE-001",
  "base_commit": "3a45e6026d406bb0cc5ed1ea8547586009ba4932",
- "audited_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+ "audited_commit": "6e1931281e13c1531f073acdee8de7729047a3b6",
  "license_note": "Alle Mondmaster sind eigene Originale aus dem Projekt (Quelle siehe docs/V3.8.15-HIRES-WR-ANSICHTEN.md); keine fremden Bilder, keine generierten Ersatzbilder.",
  "higher_resolution_search": "Kein Original über 1254 × 1254 px im Repository, in artwork/, im FINAL-Klon oder in der GewitterRadar-Quelle gefunden (maximale native Größe 1254 px).",
  "runtime_masters": [

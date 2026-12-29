@@ -10,43 +10,43 @@
   "version": "3.9.1 DEV",
   "branch_head_before": "1e89880 (Master-Prompt)"
  },
- "integration_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
- "documentation_commit": "der unmittelbar folgende Commit auf WSP-3.9.xx (Hash im Abschlussbericht an Christian; ein Commit kann seinen eigenen Hash nicht enthalten)",
+ "integration_commit": "6e1931281e13c1531f073acdee8de7729047a3b6",
+ "documentation_commit": "der unmittelbar auf 6e19312 folgende Commit auf WSP-3.9.xx (Hash in der Abschlussmeldung)",
  "rollback": {
   "commit": "3a45e6026d406bb0cc5ed1ea8547586009ba4932",
   "how": "DRA/Zweig auf 3.9.1 DEV; als Marketplace-ZIP nicht möglich (113 638 403 B > Grenze)"
  },
  "gate": {
   "limit_bytes": 99000000,
-  "marketplace_zip_bytes": 66207318,
-  "marketplace_expanded_bytes": 68471496,
+  "marketplace_zip_bytes": 66207571,
+  "marketplace_expanded_bytes": 68472352,
   "passed": true
  },
  "packages": {
   "weather_station_premium.zip": {
    "file": "weather_station_premium.zip",
-   "bytes": 66207318,
-   "expanded_bytes": 68471496,
+   "bytes": 66207571,
+   "expanded_bytes": 68472352,
    "entries": 341,
-   "sha256": "1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58",
-   "content_sha256": "7ce199408cc739a66734ccddbac56f9f3ddfcd3ba9acbdc6e41331692d5c8fa5",
+   "sha256": "416ac3a2993c73a84771ae5223974df720cd5cceaf7a97c4f2f9a11864fb96c6",
+   "content_sha256": "a31d66a504f9384ad6bf26385734c4dc09229dbeed4b56b29e32c3444b924b96",
    "below_limit_compressed": true,
    "below_limit_expanded": true,
-   "headroom_compressed_bytes": 32792682,
-   "headroom_expanded_bytes": 30528504,
+   "headroom_compressed_bytes": 32792429,
+   "headroom_expanded_bytes": 30527648,
    "root_layout": "integration root (manifest.json at ZIP root)"
   },
   "Weather-Station-Premium-V3.9.2-DEV-Installation.zip": {
    "file": "Weather-Station-Premium-V3.9.2-DEV-Installation.zip",
-   "bytes": 66297167,
-   "expanded_bytes": 68626541,
+   "bytes": 66297488,
+   "expanded_bytes": 68627593,
    "entries": 348,
-   "sha256": "23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46",
-   "content_sha256": "8eb69b4d2e9f019d69eb2c8192de823be016693db891d36bae93989096cb10d6",
+   "sha256": "c9dba0933d696fce1b2faaff3e58b0b815d8b8d963b82d6a491d8170db744d3b",
+   "content_sha256": "3e2a5272835f5ecaf635fad7773535ce50a233fb26d45ecfdd4efd7f0bca25b5",
    "below_limit_compressed": true,
    "below_limit_expanded": true,
-   "headroom_compressed_bytes": 32702833,
-   "headroom_expanded_bytes": 30373459
+   "headroom_compressed_bytes": 32702512,
+   "headroom_expanded_bytes": 30372407
   }
  },
  "delivery_files": {
@@ -55,20 +55,20 @@
    "sha256": "221833c9d4fb718a626cac030bd2243e29151374428eb2f9bdb5462c05f686d6"
   },
   "WSP-LUNAR-ENGINE-001-Galerie.zip": {
-   "bytes": 9156149,
-   "sha256": "d5f01dfd485c58cea7fe8360dc19ce38e47a60c3aef6bbb3fefd37112bc46342"
+   "bytes": 9153331,
+   "sha256": "5c7aed1cdb9bb3d9cf995d116bd39760c41a63c226b56f6eef81db199877d08c"
   },
   "Weather-Station-Premium-V3.9.2-DEV-Demo.html": {
-   "bytes": 90664220,
-   "sha256": "14bd43fc144911c54fc4714608b7c30f83cd8007709c60bed64869e2ff55f909"
+   "bytes": 90665356,
+   "sha256": "bef9c18088896f6d2380818fb55ade74b09fdc86f4c0ee18a630c904d5f41d3e"
   },
   "Weather-Station-Premium-V3.9.2-DEV-Installation.zip": {
-   "bytes": 66297167,
-   "sha256": "23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46"
+   "bytes": 66297488,
+   "sha256": "c9dba0933d696fce1b2faaff3e58b0b815d8b8d963b82d6a491d8170db744d3b"
   },
   "weather_station_premium.zip": {
-   "bytes": 66207318,
-   "sha256": "1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58"
+   "bytes": 66207571,
+   "sha256": "416ac3a2993c73a84771ae5223974df720cd5cceaf7a97c4f2f9a11864fb96c6"
   }
  },
  "delivery_location": "deliveries/V3.9.2/ (lokal, nicht eingecheckt; reproduzierbar mit tools/build-marketplace-zip.py, tools/build-lunar-lab.py, frontend/build-demo.py). Marketplace-ZIP deterministisch; Anker content_sha256.",
@@ -80,5 +80,7 @@
  "final": false,
  "published_release": false,
  "installed_on": null,
- "note": "Keine FINAL-Freigabe, keine Installation auf VM109/PROD, kein Release."
+ "note": "Keine FINAL-Freigabe, keine Installation auf VM109/PROD, kein Release.",
+ "engine_commit": "7aed80f39fca18d2c5bfecee113af46b2570ef64",
+ "orientation_rule": "Entscheidung Christian 29.12.2026: Übersicht einheitlich; aktueller Mond, Live-Himmel, WeatherRouter-Mondansicht tatsächlich"
 }

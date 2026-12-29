@@ -21,7 +21,7 @@ Christian Köhler, ursprünglicher Schöpfer und Projektgründer. Umsetzung: Cla
 | Ausgangsstand | 3.9.1 DEV, Commit `3a45e6026d406bb0cc5ed1ea8547586009ba4932` |
 | Zweigkopf vor Arbeitsbeginn | `1e89880` (nur Master-Prompt) |
 | Ziel | 3.9.2 DEV |
-| Integrationscommit | `7aed80f39fca18d2c5bfecee113af46b2570ef64` |
+| Integrationscommit | `6e1931281e13c1531f073acdee8de7729047a3b6` (Engine `7aed80f`, Ausrichtungsregel `6e19312`) |
 | Dokumentations- und Galeriecommit | unmittelbar danach; Hash in der Abschlussmeldung |
 | Rückfall | `3a45e60` über DRA/Zweig. Als Marketplace-Paket nicht möglich, da 3.9.1 entpackt 113 638 403 B misst. |
 
@@ -111,8 +111,8 @@ Jede entfernte Datei ist Blob für Blob byteidentisch im Repository (`retired_al
 
 ## 10. Speicherersparnis und Codec
 
-- **Mond:** 46 985 875 → 5 855 103 Byte inklusive Code, also −87,5 %.
-- **Integration gesamt:** 113 638 403 → 68 471 496 Byte.
+- **Mond:** 46 985 875 → 5 855 906 Byte inklusive Code, also −87,5 %.
+- **Integration gesamt:** 113 638 403 → 68 472 352 Byte.
 - **Codec:** Alle Master sind verlustfreies WebP (VP8L, Alpha), mit Rundlauf geprüft.
 - **Resampling:**
   - `silver-extra` ist pixelidentisch
@@ -124,12 +124,12 @@ Details: [SPEICHERBILANZ.md](SPEICHERBILANZ.md).
 
 ## 11. ZIP-Größe
 
-`weather_station_premium.zip` (Marketplace, Integrationswurzel): **66 207 318 Byte**, SHA-256 `1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58`. [V]
-Installations-ZIP: 66 297 167 Byte, SHA-256 `23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46`.
+`weather_station_premium.zip` (Marketplace, Integrationswurzel): **66 207 571 Byte**, SHA-256 `416ac3a2993c73a84771ae5223974df720cd5cceaf7a97c4f2f9a11864fb96c6`. [V]
+Installations-ZIP: 66 297 488 Byte, SHA-256 `c9dba0933d696fce1b2faaff3e58b0b815d8b8d963b82d6a491d8170db744d3b`.
 
 ## 12. Entpackte Größe
 
-**68 471 496 Byte** (341 Dateien); Installations-ZIP 68 626 541 Byte. Beide Grenzen < 99 000 000 Byte sind automatisch geprüft. [V]
+**68 472 352 Byte** (341 Dateien); Installations-ZIP 68 627 593 Byte. Beide Grenzen < 99 000 000 Byte sind automatisch geprüft. [V]
 
 ## 13. Performance, RAM, Energie
 
@@ -219,11 +219,11 @@ Sieben bestehende Tests wurden angepasst, dokumentiert und nicht abgeschwächt (
 
 | Artefakt | Ort | SHA-256 |
 |---|---|---|
-| Marketplace-ZIP | `deliveries/V3.9.2/weather_station_premium.zip` (lokal, reproduzierbar) | 1ecd80fd53e6c3c6a38e37261c12d0d81964da42c948f2773e50cccd0c9c8f58 |
-| Installations-ZIP | `deliveries/V3.9.2/Weather-Station-Premium-V3.9.2-DEV-Installation.zip` | 23795f09774925207c01c160b6d7c9e4104dffda696ba3f5083ef0ce5a671e46 |
-| Interaktive Standalone-Demo | `deliveries/V3.9.2/Weather-Station-Premium-V3.9.2-DEV-Demo.html` | 14bd43fc144911c54fc4714608b7c30f83cd8007709c60bed64869e2ff55f909 |
+| Marketplace-ZIP | `deliveries/V3.9.2/weather_station_premium.zip` (lokal, reproduzierbar) | 416ac3a2993c73a84771ae5223974df720cd5cceaf7a97c4f2f9a11864fb96c6 |
+| Installations-ZIP | `deliveries/V3.9.2/Weather-Station-Premium-V3.9.2-DEV-Installation.zip` | c9dba0933d696fce1b2faaff3e58b0b815d8b8d963b82d6a491d8170db744d3b |
+| Interaktive Standalone-Demo | `deliveries/V3.9.2/Weather-Station-Premium-V3.9.2-DEV-Demo.html` | bef9c18088896f6d2380818fb55ade74b09fdc86f4c0ee18a630c904d5f41d3e |
 | Lunar Engine Laboratory (Standalone) | `deliveries/V3.9.2/Lunar-Engine-Laboratory-V3.9.2.html` | 221833c9d4fb718a626cac030bd2243e29151374428eb2f9bdb5462c05f686d6 |
-| Galerie (ZIP) | `deliveries/V3.9.2/WSP-LUNAR-ENGINE-001-Galerie.zip` | d5f01dfd485c58cea7fe8360dc19ce38e47a60c3aef6bbb3fefd37112bc46342 |
+| Galerie (ZIP) | `deliveries/V3.9.2/WSP-LUNAR-ENGINE-001-Galerie.zip` | 5c7aed1cdb9bb3d9cf995d116bd39760c41a63c226b56f6eef81db199877d08c |
 | Labor im Repository | [lab/index.html](lab/index.html) | – |
 | Galerie im Repository | [galerie/index.html](galerie/index.html) | – |
 | Liefernachweis | [LIEFERNACHWEIS.json](LIEFERNACHWEIS.json) | – |
