@@ -310,11 +310,54 @@ export function pmeInput(state,{now=Date.now()}={}){
 export function mosaicFromTile(r){
  return r?{contract_version:2,status:'ready',reference_time:r.data_time,layers:[{source_id:'dwd',resource_type:'raster_tile',tile_url:r.tile_url,coverage_verified:true,coverage_scope:'global',attribution:r.attribution,render:{max_zoom:r.max_zoom,opacity:0.8},times:{valid_at:r.data_time},legend:{entries:[]}}]}:null;
 }
-async function loadTile(c,url,{signal}={}){
- const own=parseOperaProtocolUrl('wsp-radar-opera://-|'+url);let headers={Accept:'image/png'};
- if(own){const token=await haAccessToken(hassOf(c));if(!token)throw new Error('missing_opera_tile_authorization');headers.Authorization='Bearer '+token;}
- else if(!/^https:\/\//.test(url))throw new Error('untrusted_tile_url');
- const r=await fetch(url,{signal,credentials:'omit',redirect:own?'error':'follow',headers});if(!r.ok)throw new Error('tile_http_'+r.status);return r.blob();
+/* Radarkacheln nach GewitterRadar-Vorbild (3.9.9): Die Premium Map Engine bricht bei jedem neuen Kachelplan alle
+   laufenden Ladevorgänge ab. Hier laufen sie gemeinsam weiter und landen im Vorrat, damit der nächste Plan sie
+   übernimmt. Höchstens 6 gleichzeitig, 15 s Zeitlimit, zwei Wiederholungen bei Netz- und Serverfehlern.
+   Die Adressen enthalten die Radarzeit, ein Treffer ist deshalb immer dasselbe Bild. */
+export function makeTileStore({get,parallel=6,keep=240,timeout=15000,delays=[1500,4000],wait=(ms)=>new Promise((r)=>setTimeout(r,ms))}={}){
+ const store=new Map(),queue=[];let active=0;
+ const pump=()=>{while(active<parallel&&queue.length){const q=queue.shift();if(q.e.users>0){active++;q.go();}else{store.get(q.url)===q.e&&store.delete(q.url);q.e.reject(abortError());}}};
+ const slot=(url,e)=>new Promise((go)=>{queue.push({url,e,go});pump();});
+ const transient=(err)=>err?.name==='TypeError'||err?.name==='AbortError'||/^tile_http_(5\d\d|408|429)$/.test(String(err?.message));
+ async function run(url,e){
+  for(let n=0;;n++){
+   await slot(url,e);
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
+   try{return await get(url,ctrl.signal);}
+   catch(err){if(n>=delays.length||!transient(err))throw err;}
+   finally{clearTimeout(timer);active--;pump();}
+   await wait(delays[n]);
+  }
+ }
+ function load(url,signal){
+  let e=store.get(url);
+  if(!e){
+   e={users:1,reject:null};
+   e.job=new Promise((res,rej)=>{e.reject=rej;run(url,e).then(res,rej);});
+   e.job.catch(()=>{if(store.get(url)===e)store.delete(url);});
+   store.set(url,e);
+   if(store.size>keep)store.delete(store.keys().next().value);
+  }else{store.delete(url);store.set(url,e);e.users++;}
+  return new Promise((res,rej)=>{
+   const leave=()=>{e.users=Math.max(0,e.users-1);rej(abortError());};
+   if(signal?.aborted)return leave();
+   signal?.addEventListener('abort',leave,{once:true});
+   e.job.then((v)=>{signal?.removeEventListener('abort',leave);e.users=Math.max(0,e.users-1);res(v);},(err)=>{signal?.removeEventListener('abort',leave);e.users=Math.max(0,e.users-1);rej(err);});
+  });
+ }
+ return {load,size:()=>store.size,active:()=>active,queued:()=>queue.length};
+}
+function abortError(){const e=new Error('aborted');e.name='AbortError';return e;}
+let tiles=null;
+function loadTile(c,url,{signal}={}){
+ tiles??=makeTileStore({get:async(u,sig)=>{
+  const own=parseOperaProtocolUrl('wsp-radar-opera://-|'+u);let headers={Accept:'image/png'};
+  if(own){const token=await haAccessToken(hassOf(tiles.c));if(!token)throw new Error('missing_opera_tile_authorization');headers.Authorization='Bearer '+token;}
+  else if(!/^https:\/\//.test(u))throw new Error('untrusted_tile_url');
+  const r=await fetch(u,{signal:sig,credentials:'omit',redirect:own?'error':'follow',headers});if(!r.ok)throw new Error('tile_http_'+r.status);return r.blob();
+ }});
+ tiles.c=c;
+ return tiles.load(url,signal);
 }
 
 /* ---------- Ansicht: eine Sitzung je Karte (c) ---------- */

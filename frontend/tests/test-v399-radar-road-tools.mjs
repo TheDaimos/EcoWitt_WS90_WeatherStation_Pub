@@ -43,3 +43,34 @@ test('tapping the road condition shows every station with its values and the own
  assert.match(d.rows[0].title,/Nord L32 \(A1\)/);assert.equal(d.rows[1].tone,'warn');
  assert.equal(roadStationDetails({stations:null},{obs:null,local:null},now),null);
 });
+
+test('3.9.9 Kachelvorrat: Abbruch durch neuen Plan verwirft keinen Download, Wiederholung, Grenze', async () => {
+  const { makeTileStore } = await import('../map-engine.js?v=3.9.9');
+  const calls = []; const pending = new Map();
+  const get = (url) => { calls.push(url); return new Promise((res, rej) => pending.set(url, { res, rej })); };
+  const store = makeTileStore({ get, parallel: 2, wait: async () => {} });
+  const tick = () => new Promise((r) => setTimeout(r, 0)), quiet = (p) => (p.catch(() => {}), p);
+  // Plan 1 fordert a an und bricht ab (neuer Plan), Plan 2 fordert a erneut an: nur ein Download.
+  const c1 = new AbortController();
+  const first = store.load('a', c1.signal); c1.abort();
+  await assert.rejects(first, { name: 'AbortError' });
+  const second = store.load('a', new AbortController().signal);
+  await tick();
+  assert.equal(calls.length, 1);
+  pending.get('a').res('bild-a');
+  assert.equal(await second, 'bild-a');
+  assert.equal(await store.load('a'), 'bild-a'); assert.equal(calls.length, 1, 'Treffer im Vorrat lädt nicht neu');
+  // Höchstens 2 gleichzeitig.
+  quiet(store.load('b')); quiet(store.load('c')); quiet(store.load('d'));
+  await tick();
+  assert.deepEqual(calls.slice(1), ['b', 'c']); assert.equal(store.queued(), 1);
+  // Serverfehler wird wiederholt, 404 nicht.
+  pending.get('b').rej(new Error('tile_http_503')); await new Promise((r) => setTimeout(r, 0));
+  pending.get('c').rej(new Error('tile_http_404')); await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls.filter((u) => u === 'b').length, 2, '503 wird wiederholt');
+  assert.equal(calls.filter((u) => u === 'c').length, 1, '404 nicht');
+  // Niemand wartet mehr auf e: wird nicht gestartet.
+  const c2 = new AbortController(); const e = store.load('e', c2.signal); c2.abort(); await assert.rejects(e);
+  pending.get('d').res('d'); pending.get('b').res('b'); await tick(); await tick();
+  assert.ok(!calls.includes('e'), 'verwaiste Kachel wird nicht geladen');
+});
