@@ -10,6 +10,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import importlib
 import math
+import sys
 from typing import Any
 
 from .model import SOURCES, converted
@@ -320,10 +321,24 @@ def entity_states(result: dict | None, obs: dict | None, forecast: dict | None, 
     }
 
 
+BRIDGE_MODULE = "custom_components.weather_router.consumer_bridge"
+
+
 def bridge():
-    """WeatherRouter-Brücke optional laden; ohne WR (oder älter als 1.0.6.0) None."""
+    """WeatherRouter-Brücke, falls schon geladen; sonst None. Importiert nie im Event-Loop (3.9.9)."""
+    return sys.modules.get(BRIDGE_MODULE)
+
+
+async def async_bridge(hass: Any):
+    """WeatherRouter-Brücke optional laden; ohne WR (oder älter als 1.0.6.0) None.
+
+    3.9.9: Der erste Import läuft im Import-Executor von Home Assistant. Bisher lief er im Event-Loop,
+    und Home Assistant meldete „Detected blocking call to import_module … inside the event loop“."""
+    mod = bridge()
+    if mod is not None or not hasattr(hass, "async_add_import_executor_job"):
+        return mod
     try:
-        return importlib.import_module("custom_components.weather_router.consumer_bridge")
+        return await hass.async_add_import_executor_job(importlib.import_module, BRIDGE_MODULE)
     except Exception:  # ImportError und alles Weitere: WSP bleibt unberührt
         return None
 
@@ -362,7 +377,7 @@ class RoadMonitor:
         meta = {"geprueft": now.isoformat(timespec="seconds")}
         if "weather_router" not in self.hass.config.components:
             return entity_states(None, None, None, {**meta, "grund": "weatherrouter_nicht_installiert"})
-        mod = bridge()
+        mod = await async_bridge(self.hass)
         if mod is None:
             return entity_states(None, None, None, {**meta, "grund": "weatherrouter_ohne_bruecke"})
         lat, lon = _n(self.hass.config.latitude), _n(self.hass.config.longitude)

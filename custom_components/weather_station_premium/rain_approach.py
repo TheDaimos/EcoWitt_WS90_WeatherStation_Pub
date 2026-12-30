@@ -5,6 +5,8 @@ Sensoren nicht verfügbar; WSP funktioniert unverändert.
 """
 from __future__ import annotations
 
+import importlib
+
 from datetime import datetime, timezone
 from typing import Any
 
@@ -45,6 +47,17 @@ def rain_states(res: dict | None, meta: dict) -> dict[str, tuple[Any, dict]]:
     return {ENTITY_APPROACH: (near, attrs), ENTITY_ARRIVAL: (round(begin), attrs)}
 
 
+
+async def _async_bridge(hass: Any):
+    """Brücke ohne Import im Event-Loop (3.9.9): erst die geladene, sonst Import im Import-Executor."""
+    mod = bridge()
+    if mod is not None or not hasattr(hass, "async_add_import_executor_job"):
+        return mod
+    try:
+        return await hass.async_add_import_executor_job(importlib.import_module, "custom_components.weather_router.consumer_bridge")
+    except Exception:  # ohne WeatherRouter bleibt WSP unberührt
+        return None
+
 class RainMonitor:
     """Abruf alle 5 min, nie parallel; Ergebnis über runtime.state()."""
 
@@ -72,7 +85,7 @@ class RainMonitor:
         meta = {"geprueft": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         if "weather_router" not in self.hass.config.components:
             return rain_states(None, {**meta, "grund": "weatherrouter_nicht_installiert"})
-        mod = bridge()
+        mod = await _async_bridge(self.hass)
         if mod is None or not hasattr(mod, "async_consumer_precipitation_motion"):
             return rain_states(None, {**meta, "grund": "weatherrouter_zu_alt"})
         lat, lon = _n(self.hass.config.latitude), _n(self.hass.config.longitude)
