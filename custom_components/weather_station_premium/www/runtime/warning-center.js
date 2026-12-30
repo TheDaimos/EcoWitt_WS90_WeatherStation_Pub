@@ -4,7 +4,7 @@ import {cachedFloodResponse} from './fachkarten.js?v=3.8.62';
 import {dwdWarningSnapshot,dwdWarningLabel,updateDwdWarnings,updateOptionalRouter,locationContext,routerCapabilityState,applyWarningCatalogue,warningCatalogue,paintDwdWarnings} from './pro-diagnostics.js?v=3.9.2';
 import {warningPeriod,officialLevel,levelLabel} from './warning-assessment.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {mountMap,updateMap,destroyMap} from './map-engine.js?v=3.9.6';
+import {mountMap,updateMap,destroyMap} from './map-engine.js?v=3.9.7';
 import {warningHazard,floodWarnings} from './hazards.js?v=3.8.62';
 
 const sessions=new WeakMap(),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

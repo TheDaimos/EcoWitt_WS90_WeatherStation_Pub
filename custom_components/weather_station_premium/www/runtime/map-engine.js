@@ -11,7 +11,7 @@ import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
-export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.6',PME_PROFILE='WSP-DEV';
+export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.7',PME_PROFILE='WSP-DEV';
 /* Erprobung Schritt für Schritt: nur diese Ansichten dürfen PME benutzen. Warnungscenter und Vorschaubilder bleiben intern. */
 export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';

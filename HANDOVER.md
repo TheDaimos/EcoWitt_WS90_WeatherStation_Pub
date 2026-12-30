@@ -1,3 +1,7 @@
+**V3.9.7 DEV · Taschenuhr-Fenster (30.12.2026).** `frontend/silvester-watch.js`: Dialog in voller Höhe (Telefon: ganzer Bildschirm), Titelzeile als Überlagerung. Die Unschärfe beim Zoomen behebt Silvester-countdown-pub (`watch-zoom.js`, Klasse `moving`). Rückfall 3.9.6 `a068b4f`.
+
+---
+
 **V3.9.6 DEV · One-Pager auf iPads (30.12.2026).** `frontend/weather-station-premium.js`: `_syncOneZoom()` am Ende von `_syncAdaptive()`, Konstanten `ONE_ZOOM_MIN=.78`, `ONE_ZOOM_WIDTH=700`; CSS `.shell[data-one-zoom=true]>header|.overview{zoom:var(--one-zoom)}`. Während verkleinert wird, bleibt das Einpassen (`oneFit`) aus.
 
 Prüfen: `python3 tools/build-demo.py` dann `python3 frontend/tests/test-v396-onepager-ipad.py [Bilder]` · echtes HA `python frontend/tests/ha-onepager-v396.py --pme <PME mit dist/>`.

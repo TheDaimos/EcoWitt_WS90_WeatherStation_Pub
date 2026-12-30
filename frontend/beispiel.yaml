@@ -1,3 +1,4 @@
+# V3.9.7 DEV · Keine neue YAML-Option. Das Fenster der Silvester-Taschenuhr nutzt jetzt die volle Bildschirmhöhe (Telefon: ganzer Bildschirm).
 # V3.9.6 DEV · Keine neue YAML-Option. one_pager.fit_screen (Vorgabe true) passt den One-Pager jetzt auch auf iPads ohne Scrollen ein (gleichmäßig verkleinert, höchstens auf 78 %).
 # V3.9.5 DEV · Keine neue YAML-Option. Neu: Himmel der Premiumkarte in den Einstellungen einzeln schaltbar – „Sonne und Mond“ (Automatisch · Immer · Aus), „Sterne“ (Sternbilder · Nur Sterne · Aus) und „Funkeln“ (An · Aus); je Browser gespeichert.
 # V3.9.4 DEV · Keine neue YAML-Option. Neu: Kartengröße Normal · Groß · Vollbild direkt auf der Karte (Normal/Groß je Browser gespeichert) und echtes Himmelslicht der Premium Map Engine.

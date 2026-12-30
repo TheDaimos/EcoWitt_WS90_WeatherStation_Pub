@@ -1,3 +1,11 @@
+## 3.9.7 – 2026-12-30 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.6 (`a068b4f`).
+- **Silvester-Taschenuhr größer** (Befund Christian: zu kleines Fenster, Details gehen beim Heranzoomen verloren):
+  - Das Fenster nutzt die volle Bildschirmhöhe; auf Telefonen und in kleinen Fenstern den ganzen Bildschirm (Sicherheitsränder beachtet).
+  - Die Titelzeile liegt jetzt über dem Bild statt darüber. Die Uhr wird dadurch am Desktop (1440×900) 369×695 statt 286×540 px groß, am iPad quer 336×632 px.
+  - Die Schärfe beim Zoomen liegt in der eingebetteten Seite Silvester-countdown-pub (eigene Änderung dort, `watch-zoom.js`).
+- Keine neue YAML-Option.
+
 ## 3.9.6 – 2026-12-30 · DEV
 Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.5 (`6db0ab8`).
 - **One-Pager passt auf iPads ohne Scrollen.** Gemessen ragte er vorher je nach Modell 63–235 px (hoch) bzw. 69–160 px (quer) über den Bildschirm; nur das iPad Pro 13" quer passte.
