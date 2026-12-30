@@ -1,3 +1,14 @@
+## 3.9.5 – 2026-12-30 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.4 (`b77e074`).
+- **Himmel der Premiumkarte einzeln schaltbar** (Einstellungen → Kartenengine, unter „Gelände“):
+  - „Sonne und Mond“: *Automatisch · Immer · Aus*. Automatisch blendet den Himmel bei Gefahrenlagen aus, wie die PME es vorsieht.
+  - „Sterne“: *Sternbilder · Nur Sterne · Aus*. Sternbilder zeigen Linien und deutsche Namen (z. B. Orion, Zwillinge) und erscheinen nur bei dunklem Himmel.
+  - „Funkeln“: *An · Aus*.
+  - Vorgabe wie in der PME: Automatisch, Sternbilder, Funkeln an. Gespeichert je Browser (`wsp.dwd.map.sky.v1`). Wirkt sofort bei offener Karte.
+- Umsetzung nur über die vorhandene Szene der PME (`celestial`, `stars`, `twinkle` per `setScene`); an der PME ist nichts geändert. Sonne und Mond lassen sich in der PME nur gemeinsam schalten.
+- Interne Kartenengine: Optionen ausgeblendet, Karte wie bisher. Keine neue YAML-Option.
+- Prüfungen: `test-v395-sky-options.mjs` (5) und `ha-sky-v395.py` im echten Home Assistant mit PME 0.11.7-dev ([Prüfbericht](docs/V3.9.5-HIMMEL-OPTIONEN/PRUEFBERICHT.md)). Leistung auf dem Telefon beurteilt nur Christian.
+
 ## 3.9.4 – 2026-12-30 · DEV
 Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.3 (`bc482e4`).
 - **Echtes Himmelslicht auf der Premiumkarte:** Sonne und Mond werden aus Standort und Uhrzeit berechnet (`engine.sunAt`/`moonAt`) und mit `setLighting('auto', …)` an die PME gegeben. Bisher stand die Sonne fest im Stilprofil „Tag“ (40° hoch, WSW) – auch nachts.

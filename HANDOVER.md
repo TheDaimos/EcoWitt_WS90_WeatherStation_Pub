@@ -1,3 +1,11 @@
+**V3.9.5 DEV · Himmelsoptionen (30.12.2026).** `frontend/map-engine.js`: `SKY_OPTIONS`, `readSky()`/`saveSky()`, `skyScene()`, `applySky()` (nach Mount), `chooseSky()`; Einstellung `skyMarkup()` in `mapEngineSetting()`, Klick über `data-aie-map-sky`/`data-sky-value`.
+
+Prüfen: `node --test frontend/tests/test-v395-sky-options.mjs` · echtes HA `python frontend/tests/ha-sky-v395.py --pme <PME mit dist/> --shots …`.
+
+Rückfall 3.9.4 `b77e074`.
+
+---
+
 **V3.9.4 DEV · Himmelslicht und Kartengröße (30.12.2026).** Alles in `frontend/map-engine.js`:
 - `skyLight(s)` setzt Sonne/Mond über `setLighting('auto', sun, moon, {time, lngLat})`; Aufruf nach Mount, Kamerabewegung, Minutentakt (`s.skyTimer`).
 - `MAP_SIZES`, `chooseMapSize()`, `ensureSize()`, `enterFull()`/`leaveFull()`; Ersatz-Vollbild als `dialog.wsp-map-layer` (Kartenfläche zieht um und kehrt über einen Kommentar-Marker zurück).

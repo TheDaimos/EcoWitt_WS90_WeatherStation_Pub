@@ -11,7 +11,7 @@ import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
-export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.4',PME_PROFILE='WSP-DEV';
+export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.5',PME_PROFILE='WSP-DEV';
 /* Erprobung Schritt für Schritt: nur diese Ansichten dürfen PME benutzen. Warnungscenter und Vorschaubilder bleiben intern. */
 export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -43,6 +43,22 @@ export function terrainScene(terrain=readTerrain(),style=readMapStyle()){
  const t=normalizeTerrain(terrain),dark=!!MAP_STYLES[normalizeMapStyle(style)]?.dark;
  return {shading:t!=='off',shadingStrength:dark?1.7:.8,terrain:t==='3d',exaggeration:1};
 }
+/* Himmel der PME: jede Option einzeln schaltbar. Werte genau wie die Szene der Engine (celestial, stars, twinkle). */
+const SKY_KEY='wsp.dwd.map.sky.v1';
+export const SKY_OPTIONS=Object.freeze({
+ celestial:Object.freeze({label:'Sonne und Mond',modes:[['auto','Automatisch'],['on','Immer'],['off','Aus']],def:'auto'}),
+ stars:Object.freeze({label:'Sterne',modes:[['figures','Sternbilder'],['stars','Nur Sterne'],['off','Aus']],def:'figures'}),
+ twinkle:Object.freeze({label:'Funkeln',modes:[['on','An'],['off','Aus']],def:'on'}),
+});
+let volatileSky={};
+export function normalizeSky(o){const r={};for(const[k,d]of Object.entries(SKY_OPTIONS)){const v=o?.[k];r[k]=d.modes.some(([id])=>id===v)?v:d.def;}return r;}
+export function readSky(){let v;try{const ls=globalThis.localStorage;if(!ls)return normalizeSky(volatileSky);v=ls.getItem(SKY_KEY);}catch{return normalizeSky(volatileSky);}try{return normalizeSky(v?JSON.parse(v):{});}catch{return normalizeSky({});}}
+export function saveSky(key,v){const cur={...readSky(),[key]:v},n=normalizeSky(cur);volatileSky=n;try{globalThis.localStorage?.setItem(SKY_KEY,JSON.stringify(n));}catch{}return n;}
+/** Himmelsteil der Szene. „Automatisch“ lässt den Himmel in der Gefahrenansicht leer, wie die PME es vorsieht. */
+export function skyScene(sky=readSky()){const k=normalizeSky(sky);return {celestial:k.celestial,stars:k.stars,twinkle:k.twinkle==='on'};}
+/** Nach dem Aufbau und bei jeder Wahl: Himmelsteil der Szene an die PME. */
+export function applySky(s,sky=readSky()){if(s?.engine!=='pme'||!s.card?.map?.setScene)return false;try{s.card.map.setScene(skyScene(sky));return true;}catch{return false;}}
+export function chooseSky(c,key,v){const n=saveSky(key,v);const s=sessions.get(c);if(applySky(s,n))skyLight(s);changed();return n;}
 export const TERRAIN_MISSING='Höhendaten fehlen. In der Premium Map Engine unter ‚Speicher‘ laden, dann diese Ansicht neu öffnen.';
 export const TERRAIN_REFUSED='Gelände ist in dieser Fassung der Premium Map Engine nicht freigegeben. Die Karte bleibt flach.';
 /* Zuletzt gesehene Lage der Höhenquelle: Die Einstellungen schließen die Karte dahinter, der Hinweis soll trotzdem stimmen. */
@@ -288,7 +304,7 @@ async function usePme(c,s,{keep=false}={}){
   s.card=card;s.raw=card.map;s.engine='pme';s.phase=null;s.since=Date.now();known.code=null;known.engine=card.engine?.PME_VERSION||null;
   s.slot.dataset.mapState='ready';s.slot.dataset.mapEngine='pme';
   if(!s.camera)card.map.fitBounds(f.bounds,{padding:18,duration:0});
-  creditsBelow(s,card);watch(c,s);terrainNote(c,s);skyLight(s);ensureSize(c,s);if(s.full&&s.dock&&s.slot._foot&&!s.dock.contains(s.slot._foot))s.dock.append(s.slot._foot,s.slot._credits);draw(c,s,true);refreshPmeRadar(c,s);changed();return card.map;
+  creditsBelow(s,card);watch(c,s);terrainNote(c,s);skyLight(s);applySky(s);ensureSize(c,s);if(s.full&&s.dock&&s.slot._foot&&!s.dock.contains(s.slot._foot))s.dock.append(s.slot._foot,s.slot._credits);draw(c,s,true);refreshPmeRadar(c,s);changed();return card.map;
  }catch(e){
   if(!live()){link?.dispose();return null;}
   const code=e?.code&&String(e.code).includes('.')?e.code:'core.init_failed';known.code=code;
@@ -432,13 +448,17 @@ function statusMarkup(c){
   '<dl><dt>Gewünscht</dt><dd>'+(e.wanted?'Premium Map Engine':'Interne Kartenengine')+'</dd><dt>Verwendet</dt><dd>'+esc(e.used)+'</dd><dt>Installierte PME</dt><dd>'+esc(e.installed?e.version||'Version wird gelesen …':'Nicht installiert')+'</dd>'+(e.wanted&&e.profile?'<dt>Kartenprofil</dt><dd>'+esc(e.profile)+'</dd>':'')+(e.wanted&&e.missing.length?'<dt>Nicht verfügbar</dt><dd>'+esc(e.missing.length)+' Kartenfunktion'+(e.missing.length===1?'':'en')+'</dd>':'')+'</dl>'+
   (e.retryable?'<button type="button" class="wsp-map-engine-retry" data-aie-map-engine-retry>Erneut verbinden</button>':'');
 }
+function skyMarkup(){
+ const cur=readSky();
+ return '<div class="wsp-map-terrain" data-map-sky-setting'+(pmeWanted()?'':' hidden')+'>'+Object.entries(SKY_OPTIONS).map(([k,d])=>'<div class="wsp-map-engine-row"><span id="wsp-sky-'+k+'">'+d.label+'</span><div class="aie-size-options" role="radiogroup" aria-labelledby="wsp-sky-'+k+'">'+d.modes.map(([v,l])=>'<button type="button" role="radio" data-aie-map-sky="'+k+'" data-sky-value="'+v+'" aria-checked="'+(v===cur[k])+'" aria-pressed="'+(v===cur[k])+'">'+l+'</button>').join('')+'</div></div>').join('')+'<small>Himmel über der geneigten Karte, berechnet für Standort und Uhrzeit. Sterne und Sternbilder erscheinen nur bei dunklem Himmel. „Automatisch“ blendet den Himmel bei Gefahrenlagen aus. Nur mit der Premium Map Engine, gilt nur für diesen Browser.</small></div>';
+}
 function terrainMarkup(c){
  const cur=readTerrain(),st=terrainState(c),note=st==='missing'?TERRAIN_MISSING:st==='refused'?TERRAIN_REFUSED:'';
  return '<div class="wsp-map-terrain" data-map-terrain-setting'+(pmeWanted()?'':' hidden')+'><div class="wsp-map-engine-row"><span id="wsp-terrain-label">Gelände</span><div class="aie-size-options" role="radiogroup" aria-labelledby="wsp-terrain-label">'+TERRAIN_MODES.map(([v,l])=>'<button type="button" role="radio" data-aie-map-terrain="'+v+'" aria-checked="'+(v===cur)+'" aria-pressed="'+(v===cur)+'">'+l+'</button>').join('')+'</div></div><small data-terrain-setting-note'+(note?'':' hidden')+'>'+esc(note)+'</small><small>Höhenschattierung und echte Höhen ohne Überhöhung, nur mit der Premium Map Engine. Gilt nur für diesen Browser.</small></div>';
 }
 export function mapEngineSetting(c){
  const on=pmeWanted();
- return '<div class="aie-setting wsp-map-engine" data-map-engine-setting><span>Kartenengine</span><div class="wsp-map-engine-row"><span id="wsp-pme-label">Premium Map Engine (PME) verwenden</span><div class="aie-size-options" role="group" aria-labelledby="wsp-pme-label">'+[['own','Aus'],['pme','An']].map(([v,l])=>'<button type="button" data-aie-map-engine="'+v+'" aria-pressed="'+((v==='pme')===on)+'">'+l+'</button>').join('')+'</div></div><div data-map-engine-status aria-live="polite">'+statusMarkup(c)+'</div>'+terrainMarkup(c)+'<small>Gilt für die DWD-Karte und nur für diesen Browser. Die Premium Map Engine ist eine eigene, freiwillige Integration. Fällt sie aus, zeichnet sofort die interne Karte; deine Wahl bleibt gespeichert.</small></div>';
+ return '<div class="aie-setting wsp-map-engine" data-map-engine-setting><span>Kartenengine</span><div class="wsp-map-engine-row"><span id="wsp-pme-label">Premium Map Engine (PME) verwenden</span><div class="aie-size-options" role="group" aria-labelledby="wsp-pme-label">'+[['own','Aus'],['pme','An']].map(([v,l])=>'<button type="button" data-aie-map-engine="'+v+'" aria-pressed="'+((v==='pme')===on)+'">'+l+'</button>').join('')+'</div></div><div data-map-engine-status aria-live="polite">'+statusMarkup(c)+'</div>'+terrainMarkup(c)+skyMarkup()+'<small>Gilt für die DWD-Karte und nur für diesen Browser. Die Premium Map Engine ist eine eigene, freiwillige Integration. Fällt sie aus, zeichnet sofort die interne Karte; deine Wahl bleibt gespeichert.</small></div>';
 }
 /** Nach dem Öffnen der Einstellungen: Anzeige aktuell halten und die Verfügbarkeit einmal prüfen. */
 export function bindMapEngineSetting(c,root){
@@ -446,13 +466,15 @@ export function bindMapEngineSetting(c,root){
  const paint=()=>{if(!box.isConnected){off?.();return;}const out=box.querySelector('[data-map-engine-status]'),html=statusMarkup(c);if(out._html!==html){out._html=html;out.innerHTML=html;}const on=pmeWanted();for(const b of box.querySelectorAll('[data-aie-map-engine]'))b.setAttribute('aria-pressed',String((b.dataset.aieMapEngine==='pme')===on));
   const tb=box.querySelector('[data-map-terrain-setting]');if(tb){tb.hidden=!on;const cur=readTerrain(),st=terrainState(c),note=st==='missing'?TERRAIN_MISSING:st==='refused'?TERRAIN_REFUSED:'',n=tb.querySelector('[data-terrain-setting-note]');
    for(const b of tb.querySelectorAll('[data-aie-map-terrain]')){const v=String(b.dataset.aieMapTerrain===cur);b.setAttribute('aria-checked',v);b.setAttribute('aria-pressed',v);}
-   if(n.textContent!==note)n.textContent=note;n.hidden=!note;}};
+   if(n.textContent!==note)n.textContent=note;n.hidden=!note;}
+  const sb=box.querySelector('[data-map-sky-setting]');if(sb){sb.hidden=!on;const cur=readSky();for(const b of sb.querySelectorAll('[data-aie-map-sky]')){const v=String(cur[b.dataset.aieMapSky]===b.dataset.skyValue);b.setAttribute('aria-checked',v);b.setAttribute('aria-pressed',v);}}};
  off=onEngineChange(paint);paint();void checkEngine(c);
 }
 export function mapEngineClick(c,b,feedback=()=>{}){
  const d=b?.dataset;if(!d)return false;
  if(d.aieMapEngine){const on=d.aieMapEngine==='pme';feedback(c,on?'Premium Map Engine gewünscht.':'Interne Kartenengine aktiv.');void chooseEngine(c,on);return true;}
  if(d.aieMapTerrain){const t=chooseTerrain(c,d.aieMapTerrain);feedback(c,'Gelände: '+TERRAIN_MODES.find(([id])=>id===t)[1]+'.');return true;}
+ if(d.aieMapSky){const k=d.aieMapSky,n=chooseSky(c,k,d.skyValue),o=SKY_OPTIONS[k];if(o){for(const x of b.parentElement?.querySelectorAll?.('[data-aie-map-sky]')??[]){const v=String(x.dataset.skyValue===n[k]);x.setAttribute('aria-checked',v);x.setAttribute('aria-pressed',v);}feedback(c,o.label+': '+o.modes.find(([id])=>id===n[k])[1]+'.');}return true;}
  if(d.aieMapEngineRetry!==undefined){feedback(c,'Verbindung wird geprüft …');void reconnectEngine(c);return true;}
  return false;
 }

@@ -1,3 +1,4 @@
+# V3.9.5 DEV · Keine neue YAML-Option. Neu: Himmel der Premiumkarte in den Einstellungen einzeln schaltbar – „Sonne und Mond“ (Automatisch · Immer · Aus), „Sterne“ (Sternbilder · Nur Sterne · Aus) und „Funkeln“ (An · Aus); je Browser gespeichert.
 # V3.9.4 DEV · Keine neue YAML-Option. Neu: Kartengröße Normal · Groß · Vollbild direkt auf der Karte (Normal/Groß je Browser gespeichert) und echtes Himmelslicht der Premium Map Engine.
 # V3.9.3 DEV · Keine neue YAML-Option. Neu ist die Einstellung „Gelände“ (Aus · Schattierung · Schattierung und 3D) der Premium Map Engine; sie wird je Browser in den Einstellungen gespeichert wie der Kartenstil, nicht in YAML.
 # V3.9.2 DEV · Keine neue YAML-Option. Mondphasen, Mondfenster, Astronomie-Vorschau und Blutmond werden von der Dynamic Lunar Engine aus zwei Original-Mastern berechnet; die Grafikqualität (Normal/High/Extra High) gilt dafür unverändert.
