@@ -1,3 +1,14 @@
+## 3.9.9 – 2026-12-30 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.8 (`382fd1a`). Befunde Christian 30.12. (18:26–18:28).
+- **Niederschlagsradar lädt vollständig:**
+  - Ursache: Jede Kartenbewegung löste nach 240 ms eine neue Radaranfrage aus (WeatherRouter-Protokoll: 67 Anfragen in 2,5 min, teils doppelt je Sekunde). Jede Antwort mit neuem Kachelplan bricht in der Premium Map Engine alle laufenden Kacheldownloads ab; neue Bereiche blieben weiß, bis die nächste Antwort kam.
+  - Jetzt: WeatherRouter plant 3 × 3 Ausschnitte (ein Ausschnitt Rand je Seite, innerhalb der 128 Kacheln je Anfrage). Neu angefragt wird erst, wenn der sichtbare Ausschnitt diesen Bereich verlässt, sich die Kachel-Zoomstufe ändert oder nach fünf Minuten neue Radardaten fällig sind. Bewegungen warten 450 ms auf Ruhe. Bei einer Fehlantwort neuer Versuch nach 45 s statt 5 min. Die Premium Map Engine bleibt unverändert.
+- **Fahrbahnzustand antippbar:** Die Kachel öffnet „Grundlage“: jede DWD-Messstelle mit Name, Kennung, Entfernung, Zustand, Wasserfilm, Fahrbahntemperatur und Messzeit, dazu die eigene Station und die Regel. Die bisherige Zeile mit allen Messstellen entfällt.
+- **Behoben:** Hatte das Browserfenster WeatherRouter beim Öffnen noch nicht erkannt, zeigte die Karte nur die Prognose (Fahrbahntemperatur „DWD-Prognose“), obwohl die WSP-Sensoren gemessene Werte hatten. Jetzt gelten dann die Messstellen der Sensoren (gleiche Regeln). Sensorattribut `messstellen` je Messstelle ergänzt um `name`, `zustand_code`, `fahrbahntemperatur`, `gemessen`.
+- **Kartenwerkzeuge als Symbole:** Größe (Normal · Groß · Vollbild) und Radardarstellung (Präzise · Weich) sind runde Symbole auf der Karte. Kurz tippen öffnet die Auswahl, ziehen verschiebt; die Lage bleibt je Gerät. Im Vollbild stehen Radarzeit, Datenbasis und Kartenquellen nur noch hinter „ⓘ“ unten rechts. Die Quellen bleiben so mit einem Tipp erreichbar, ganz weglassen darf man sie nicht.
+- Tests: neu `frontend/tests/test-v399-radar-road-tools.mjs` (4); `tests/unit/test_dwd003_road_sensors.py` um die neuen Attribute ergänzt. Node 298 bestanden / 15 wie vorher; Python 106 / 14 wie vorher. Die HA-Browsertests 3.9.4–3.9.6 finden die Größenknöpfe weiter unter `.wsp-map-size [data-map-size]`.
+- Bilder: [Kartenwerkzeuge](docs/V3.9.9-RADAR-STRASSE-WERKZEUGE/kartenwerkzeuge.jpg), [Fahrbahnzustand – Grundlage](docs/V3.9.9-RADAR-STRASSE-WERKZEUGE/fahrbahnzustand-grundlage.jpg) (Testdaten). Keine neue YAML-Option.
+
 ## 3.9.8 – 2026-12-30 · DEV
 Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.7 (`5e68c20`).
 - **Fahrbahnzustand aus mehreren Messstellen und der eigenen Station** (Befund Christian 30.12.: „Trocken“ bei ganztägigem Starkregen):

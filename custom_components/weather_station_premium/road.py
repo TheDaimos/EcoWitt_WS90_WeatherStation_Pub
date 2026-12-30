@@ -93,7 +93,7 @@ def combine_road_stations(stations: Any, max_km: float = 30, now: datetime | Non
             "combined": len(use) > 1 and not slip, "score": score,
             "stations": [{"station_id": st.get("station_id"), "name": st.get("name"), "distance_km": st["distance_km"], "condition_code": st["condition_code"],
                           "label": CONDITION_LABELS[OBS_CODES[st["condition_code"]]], "water_film_mm": _n(st.get("water_film_mm")),
-                          "temperature": _n(st.get("surface_temperature_c"))} for st in use]}
+                          "temperature": _n(st.get("surface_temperature_c")), "observed_at": st.get("observed_at")} for st in use]}
 
 
 def assess_road(obs: dict | None = None, forecast: dict | None = None, local: dict | None = None, max_station_km: float | None = None) -> dict:
@@ -302,7 +302,9 @@ def entity_states(result: dict | None, obs: dict | None, forecast: dict | None, 
     attrs = {**base, "stufe": result["level"], "art": result["kind"], "bewertung": result["label"], "hinweise": result["evidence"],
              "messstelle": result["station"], "entfernung_km": result["distance_km"], "messalter_min": None if result["observation_age_min"] is None else round(result["observation_age_min"]),
              "zustand_quelle": {"local": "eigene Station", "stations": "Mittel mehrerer Messstellen", "station": "Messstelle"}.get(result.get("road_condition_source")),
-             "messstellen": [{"id": x["station_id"], "km": x["distance_km"], "zustand": x["label"], "wasserfilm_mm": x["water_film_mm"]} for x in (result.get("stations") or [])]}
+             "messstellen": [{"id": x["station_id"], "name": x.get("name"), "km": x["distance_km"], "zustand": x["label"], "zustand_code": x["condition_code"],
+                              "wasserfilm_mm": x["water_film_mm"], "fahrbahntemperatur": x.get("temperature"), "gemessen": x.get("observed_at")}
+                             for x in (result.get("stations") or [])]}
     assessable = obs is not None or forecast is not None or result["level"] != "none"
     fc_attrs = {**base}
     if forecast is not None:

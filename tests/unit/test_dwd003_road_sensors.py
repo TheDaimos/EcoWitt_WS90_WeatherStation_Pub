@@ -123,5 +123,7 @@ def test_ring_inputs_and_confirmed_rain_only():
     s = road.entity_states(r, obs, fc, {})
     assert s[road.ENTITY_CONDITION][0] == 'Nass' and s[road.ENTITY_CONDITION][1]['zustand_quelle'] == 'eigene Station'
     assert len(s[road.ENTITY_CONDITION][1]['messstellen']) == 3
+    m = s[road.ENTITY_CONDITION][1]['messstellen'][2]   # 3.9.9: Werte je Messstelle für die antippbare Karte
+    assert m['id'] == 'A3' and m['zustand_code'] == 2 and m['fahrbahntemperatur'] == 7.11 and m['gemessen'] == '2026-12-30T13:00:00Z'
     assert road.local_evidence(['drizzle_possible'])['rain_confirmed'] is False
     assert road.local_evidence(['light_rain'])['rain_confirmed'] is True

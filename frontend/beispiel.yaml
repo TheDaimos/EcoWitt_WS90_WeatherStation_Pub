@@ -1,3 +1,4 @@
+# V3.9.9 DEV · Keine neue YAML-Option. Radar plant einen Rand um den Ausschnitt und fragt seltener neu an; Fahrbahnzustand antippbar (Messstellen); Kartenwerkzeuge als verschiebbare Symbole, im Vollbild Angaben hinter „ⓘ“.
 # V3.9.8 DEV · Keine neue YAML-Option. Fahrbahnzustand aus bis zu 3 DWD-Straßenmessstellen (Reichweite wie bisher über PRO „road_station_max_km“, höchstens 50 km) plus eigene Station; Mond standardmäßig aus WeatherRouter (in den Einstellungen abschaltbar).
 # V3.9.7 DEV · Keine neue YAML-Option. Das Fenster der Silvester-Taschenuhr nutzt jetzt die volle Bildschirmhöhe (Telefon: ganzer Bildschirm).
 # V3.9.6 DEV · Keine neue YAML-Option. one_pager.fit_screen (Vorgabe true) passt den One-Pager jetzt auch auf iPads ohne Scrollen ein (gleichmäßig verkleinert, höchstens auf 78 %).

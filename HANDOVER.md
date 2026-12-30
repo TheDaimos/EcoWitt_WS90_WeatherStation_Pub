@@ -1,3 +1,9 @@
+**V3.9.9 DEV · Radar vollständig, Fahrbahnzustand antippbar, Kartenwerkzeuge (30.12.2026).** `frontend/map-engine.js`: `radarArea()`, `radarAreaCovers()` und `refreshPmeRadar` (Rand 3 × 3, neue Anfrage nur bei Verlassen, anderer Kachel-Zoomstufe oder nach 5 min, Fehlversuch nach 45 s); Abschnitt „Kartenwerkzeuge“ (`makeTool`, `toolPlacement`, `readToolPositions`, Speicher `wsp.dwd.map.tools.v1`), `paintRadarTool`, Präzise/Weich nicht mehr in der Fußzeile; Vollbild-CSS mit `wsp-credits-open`. `frontend/fachkarten.js`: `kpiMarkup` (Kennzahl mit `details` als `<details>`), `roadStationDetails`. `frontend/dwd-messages.js` `roadInputs`: Rückgriff auf `sensor.wetterstation_fahrbahnzustand`.`messstellen`. `road.py`: Attribut `messstellen` erweitert, `observed_at` je Messstelle.
+
+Rückfall 3.9.8 `382fd1a`.
+
+---
+
 **V3.9.8 DEV · Fahrbahnzustand aus mehreren Messstellen, Mond aus WeatherRouter (30.12.2026).** `frontend/dwd-road.js`: `combineRoadStations()`, `assessRoad()` als Hülle um `assessRoadCore()` (eigene Station → Nass, `road_condition_source`, `stations`), `localEvidence().rainConfirmed`. `frontend/pro-diagnostics.js`: `refreshRoadWeather` holt zusätzlich `weather_router/consumer/road_ring` (nur wenn `weather.observation.road_surface_condition` angeboten wird), `normalizeRoadRing`, `roadRingRadius`, Snapshot-Feld `ring`; `moonRouterEnabled` Standard an. `frontend/dwd-messages.js` `roadInputs`: Ring vor Einzelmessstelle. `frontend/fachkarten.js` `roadConditionSub`, Messstellenzeile. Python `road.py`: `combine_road_stations`, `assess_road`/`_assess_road_core`, `build_inputs(…, ring, max_km)`, Abruf `async_consumer_road_ring`.
 
 Abhängigkeit: WeatherRouter 1.0.7.5 (`road_ring`, Stationsring-Fix). Ältere WR: nächste Messstelle wie bisher.

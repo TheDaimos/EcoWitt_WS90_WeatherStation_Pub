@@ -55,7 +55,7 @@ export function combineRoadStations(stations,{max_km=30,now=Date.now()}={}){
  return {condition,temperature:temps.length?r2(sum(temps,s=>w(s)*s.surface_temperature_c)/sum(temps,w)):null,
   age_min:Math.max(...use.map(age)),station:slip?slip.station_id:use.length===1?use[0].station_id:use.length+' Messstellen',
   distance_km:slip?slip.distance_km:Math.min(...use.map(s=>s.distance_km)),combined:use.length>1&&!slip,score,
-  stations:use.map(s=>({station_id:s.station_id,name:s.name||null,distance_km:s.distance_km,condition_code:s.condition_code,label:CONDITION_LABELS[OBS_CODES[s.condition_code]],water_film_mm:n(s.water_film_mm),temperature:n(s.surface_temperature_c)}))};
+  stations:use.map(s=>({station_id:s.station_id,name:s.name||null,distance_km:s.distance_km,condition_code:s.condition_code,label:CONDITION_LABELS[OBS_CODES[s.condition_code]],water_film_mm:n(s.water_film_mm),temperature:n(s.surface_temperature_c),observed_at:s.observed_at||null}))};
 }
 /* Fahrbahnzustand mit eigener Station: meldet sie Regen oder spricht der Nässesensor an, ist die Fahrbahn am
    Standort nass – auch wenn die Messstellen trocken melden. Glätte einer Messstelle bleibt unberührt. */

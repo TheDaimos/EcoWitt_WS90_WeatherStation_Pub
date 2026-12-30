@@ -4,7 +4,7 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
-import {localEvidence,combineRoadStations} from './dwd-road.js?v=3.9.8';
+import {localEvidence,combineRoadStations} from './dwd-road.js?v=3.9.9';
 import {warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.62';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
@@ -110,7 +110,10 @@ export function roadInputs(c,snapshot,now=Date.now()){
  const max_station_km=Number.isInteger(cfg)&&cfg>=5&&cfg<=100?cfg:30;
  // 3.9.8: mehrere Messstellen (WR road_ring) vor der einzelnen nächsten Messstelle; Temperatur notfalls aus der Einzelabfrage.
  const multi=snapshot?.ring?.status==='ready'?combineRoadStations(snapshot.ring.stations,{max_km:max_station_km,now}):null;
- const obs=multi?{...multi,temperature:multi.temperature??single?.temperature??null}:single;
+ // 3.9.9: Hat dieses Fenster WeatherRouter noch nicht erkannt, gelten die Messstellen der WSP-Sensoren (gleiche Regeln, Hintergrund).
+ const sensor=(c?._rawHass||c?._hass)?.states?.['sensor.wetterstation_fahrbahnzustand']?.attributes?.messstellen;
+ const fromSensor=!multi&&!single&&Array.isArray(sensor)?combineRoadStations(sensor.map(x=>({station_id:x?.id,name:x?.name,distance_km:x?.km,condition_code:x?.zustand_code,water_film_mm:x?.wasserfilm_mm,surface_temperature_c:x?.fahrbahntemperatur,observed_at:x?.gemessen})),{max_km:max_station_km,now}):null;
+ const obs=multi?{...multi,temperature:multi.temperature??single?.temperature??null}:single||fromSensor;
  return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet:ev.wet,rain:ev.rainConfirmed,wet_sensor:ev.wetSensor,flags:ev.flags,note:ev.note},evidence:ev,max_station_km};
 }
 /* AIE-Zustände und Messwerte der eigenen Station (gleiche Quellen wie road.py). */

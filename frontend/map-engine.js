@@ -7,11 +7,11 @@
 import {mountDwdMap,updateDwdMap,destroyDwdMap,refreshDwdRadar,setDwdMapStyle,readMapStyle,normalizeMapStyle,mapFeatures,radarFromResolution,radarSmooth,destination,MAP_STYLES,MAPLIBRE_VERSION,dwdMapCSS} from './dwd-map.js?v=3.9.1';
 import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot,updateOptionalRouter,updateDwdWarnings,stationRing,precipitationMotion,riverGauges,locationContext} from './pro-diagnostics.js?v=3.9.8';
 import {parseOperaProtocolUrl,haAccessToken} from './radar-opera.js?v=3.8.62';
-import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.9.8';
+import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.9.9';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
-export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.8',PME_PROFILE='WSP-DEV';
+export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.9',PME_PROFILE='WSP-DEV';
 /* Erprobung Schritt für Schritt: nur diese Ansichten dürfen PME benutzen. Warnungscenter und Vorschaubilder bleiben intern. */
 export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -110,19 +110,71 @@ let volatileSize=null;
 export function readMapSize(){try{const v=globalThis.localStorage?.getItem(SIZE_KEY)??volatileSize;return v==='large'?'large':'normal';}catch{return volatileSize==='large'?'large':'normal';}}
 function saveMapSize(v){volatileSize=v;try{globalThis.localStorage?.setItem(SIZE_KEY,v);}catch{}}
 function sizeShown(s){return s.full?'full':readMapSize();}
+/* ---------- Kartenwerkzeuge (3.9.9) ----------
+   Runde Symbole auf der Karte statt Leisten: Größe (Normal · Groß · Vollbild), Radardarstellung (Präzise · Weich) und im
+   Vollbild „ⓘ“ für Radarzeit, Datenbasis und Kartenquellen. Kurz tippen öffnet die Auswahl, ziehen verschiebt das Symbol.
+   Die Lage gilt je Gerät (Anteil der Kartenfläche, passt so zu jeder Größe). Die Größenknöpfe bleiben als
+   `.wsp-map-size [data-map-size]` erhalten (HA-Browsertests 3.9.4–3.9.6). */
+const TOOL_KEY='wsp.dwd.map.tools.v1';
+const TOOL_ICON={
+ size:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ radar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a5 5 0 0 1 .6-9.9A6 6 0 0 1 19 8a4 4 0 0 1-1 7.9H7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 18.5l-1 2M12.5 18.5l-1 2M16.5 18.5l-1 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+ info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 11v6M12 7.5v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+export function readToolPositions(){try{const v=JSON.parse(globalThis.localStorage?.getItem(TOOL_KEY)||'{}');return v&&typeof v==='object'?v:{};}catch{return {};}}
+function saveToolPosition(id,pos){try{const all=readToolPositions();all[id]=pos;globalThis.localStorage?.setItem(TOOL_KEY,JSON.stringify(all));}catch{}}
+/** Lage aus gespeichertem Anteil, immer ganz in der Kartenfläche. */
+export function toolPlacement(pos,box,slot){
+ const fx=Number(pos?.x),fy=Number(pos?.y);if(!Number.isFinite(fx)||!Number.isFinite(fy))return null;
+ const maxX=Math.max(0,slot.w-box.w-4),maxY=Math.max(0,slot.h-box.h-4);
+ return {left:Math.round(Math.min(maxX,Math.max(4,fx*slot.w))),top:Math.round(Math.min(maxY,Math.max(4,fy*slot.h)))};
+}
+function placeTool(slot,box){
+ const pos=readToolPositions()[box.dataset.tool],r=slot.getBoundingClientRect(),b=box.getBoundingClientRect();
+ const at=r.width&&r.height?toolPlacement(pos,{w:b.width||44,h:b.height||44},{w:r.width,h:r.height}):null;
+ if(at){box.style.left=at.left+'px';box.style.top=at.top+'px';box.style.right='auto';box.style.bottom='auto';}else{box.style.left=box.style.top=box.style.right=box.style.bottom='';}
+}
+function closeTools(slot,except){for(const t of slot.querySelectorAll(':scope>.wsp-map-tool')){if(t===except)continue;t.classList.remove('open');t.querySelector('.wsp-tool-btn')?.setAttribute('aria-expanded','false');const m=t.querySelector('.wsp-tool-menu');if(m)m.hidden=true;}if(except?.dataset.tool!=='info')slot.classList.remove('wsp-credits-open');}
+export function makeTool(slot,id,label,menuHtml,extra=''){
+ const box=document.createElement('div');box.className=('wsp-map-tool '+extra).trim();box.dataset.tool=id;
+ box.innerHTML='<button type="button" class="wsp-tool-btn" aria-expanded="false" aria-label="'+label+'" title="'+label+'">'+TOOL_ICON[id]+'</button>'+(menuHtml?'<div class="wsp-tool-menu" role="group" aria-label="'+label+'" hidden>'+menuHtml+'</div>':'');
+ for(const ev of ['touchstart','wheel','dblclick','contextmenu'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+ const btn=box.querySelector('.wsp-tool-btn');let drag=null;
+ btn.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.button>0)return;const r=box.getBoundingClientRect(),sr=slot.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,sr,moved:false};try{btn.setPointerCapture(e.pointerId);}catch{}});
+ btn.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+  if(!drag.moved){drag.moved=true;box.classList.add('dragging');closeTools(slot);}
+  const b=box.getBoundingClientRect(),left=Math.min(drag.sr.width-b.width-4,Math.max(4,e.clientX-drag.sr.left-drag.dx)),top=Math.min(drag.sr.height-b.height-4,Math.max(4,e.clientY-drag.sr.top-drag.dy));
+  box.style.left=left+'px';box.style.top=top+'px';box.style.right='auto';box.style.bottom='auto';e.preventDefault();});
+ const end=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;box.classList.remove('dragging');
+  if(d.moved){const b=box.getBoundingClientRect();saveToolPosition(id,{x:+((b.left-d.sr.left)/d.sr.width).toFixed(4),y:+((b.top-d.sr.top)/d.sr.height).toFixed(4)});box.dataset.justDragged='1';setTimeout(()=>delete box.dataset.justDragged,0);}};
+ btn.addEventListener('pointerup',end);btn.addEventListener('pointercancel',end);
+ btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(box.dataset.justDragged)return;const open=!box.classList.contains('open');closeTools(slot,open?box:null);
+  box.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));const m=box.querySelector('.wsp-tool-menu');
+  if(m){m.hidden=!open;if(open){const sr=slot.getBoundingClientRect(),b=box.getBoundingClientRect();box.classList.toggle('up',b.top-sr.top>sr.height/2);box.classList.toggle('left',b.left-sr.left>sr.width/2);}}
+  if(id==='info')slot.classList.toggle('wsp-credits-open',open);});
+ slot.append(box);requestAnimationFrame(()=>placeTool(slot,box));return box;
+}
 function paintSize(s){
  const slot=s.slot;slot.dataset.mapSize=sizeShown(s);
  for(const b of slot.querySelectorAll(':scope>.wsp-map-size [data-map-size]'))b.setAttribute('aria-pressed',String(b.dataset.mapSize===sizeShown(s)));
+ requestAnimationFrame(()=>{for(const t of slot.querySelectorAll(':scope>.wsp-map-tool'))placeTool(slot,t);});setTimeout(()=>{for(const t of slot.querySelectorAll(':scope>.wsp-map-tool'))placeTool(slot,t);},380);
+}
+function paintRadarTool(s,shown){
+ const t=s.slot?.querySelector(':scope>.wsp-map-tool[data-tool=radar]');if(!t)return;t.hidden=!shown;
+ for(const b of t.querySelectorAll('[data-radar-mode]'))b.setAttribute('aria-pressed',String((b.dataset.radarMode==='smooth')===radarSmooth()));
 }
 function ensureSize(c,s){
- const slot=s.slot;if(!slot?.isConnected)return;let box=slot.querySelector(':scope>.wsp-map-size');
- if(!box){
-  box=document.createElement('div');box.className='wsp-map-size';box.setAttribute('role','group');box.setAttribute('aria-label','Kartengröße');
-  box.innerHTML=MAP_SIZES.map(([v,l])=>'<button type="button" data-map-size="'+v+'" aria-pressed="false">'+l+'</button>').join('');
-  for(const ev of ['pointerdown','touchstart','wheel','dblclick'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
-  box.addEventListener('click',e=>{const b=e.target.closest('[data-map-size]');if(!b)return;e.preventDefault();e.stopPropagation();chooseMapSize(c,b.dataset.mapSize);});
-  slot.append(box);
+ const slot=s.slot;if(!slot?.isConnected)return;
+ if(!slot.querySelector(':scope>.wsp-map-size')){
+  const box=makeTool(slot,'size','Kartengröße',MAP_SIZES.map(([v,l])=>'<button type="button" data-map-size="'+v+'" aria-pressed="false">'+l+'</button>').join(''),'wsp-map-size');
+  box.setAttribute('role','group');box.setAttribute('aria-label','Kartengröße');
+  box.querySelector('.wsp-tool-menu').addEventListener('click',e=>{const b=e.target.closest('[data-map-size]');if(!b)return;e.preventDefault();e.stopPropagation();closeTools(slot);chooseMapSize(c,b.dataset.mapSize);});
  }
+ if(!slot.querySelector(':scope>.wsp-map-tool[data-tool=radar]')){
+  const box=makeTool(slot,'radar','Radardarstellung','<button type="button" data-radar-mode="precise" aria-pressed="false">Präzise</button><button type="button" data-radar-mode="smooth" aria-pressed="false">Weich</button>');box.hidden=true;
+  box.querySelector('.wsp-tool-menu').addEventListener('click',e=>{const b=e.target.closest('[data-radar-mode]');if(!b)return;e.preventDefault();e.stopPropagation();try{localStorage.setItem(RADAR_KEY,b.dataset.radarMode);}catch{}closeTools(slot);s.redraw?.();paintRadarTool(s,true);});
+ }
+ if(!slot.querySelector(':scope>.wsp-map-tool[data-tool=info]'))makeTool(slot,'info','Radarzeit, Datenbasis und Kartenquellen','','wsp-map-info');
+ if(!s.toolsOutside){s.toolsOutside=e=>{if(!e.target.closest?.('.wsp-map-tool')&&!e.target.closest?.('.wsp-map-dock'))closeTools(slot);};slot.addEventListener('pointerdown',s.toolsOutside,true);}
  paintSize(s);
 }
 /** Größe wählen; bei offener Karte sofort wirksam, ohne Neuaufbau. */
@@ -271,7 +323,7 @@ export async function mountMap(c,slot,state,{view=null,instance=view||'karte',st
  if(!slot)return null;const cur=sessions.get(c);
  if(cur&&cur.slot===slot&&cur.view===view&&(cur.engine||cur.phase==='starting')){updateMap(c,state);return cur.raw;}
  destroyMap(c);
- const s={slot,view,instance,style,state:{...state},engine:null,phase:null,raw:null,link:null,card:null,camera:null,tries:0,timer:0,watch:0,moveTimer:0,misses:0,limited:new Set(),offs:[],turn:0,radar:{key:null,at:0,busy:false,again:false}};sessions.set(c,s);
+ const s={slot,view,instance,style,state:{...state},engine:null,phase:null,raw:null,link:null,card:null,camera:null,tries:0,timer:0,watch:0,moveTimer:0,misses:0,limited:new Set(),offs:[],turn:0,radar:{area:null,at:0,busy:false,again:false}};sessions.set(c,s);
  return start(c,s);
 }
 async function start(c,s){
@@ -319,8 +371,7 @@ function remembersCamera(s){try{if(s.engine==='own'&&s.raw?.getCenter){const p=s
 /* Kartenfläche und Fußzeile wie bei der internen Karte, damit der Wechsel nichts verschiebt. */
 function frame(s){
  const {slot}=s;clearFrame(s);slot.innerHTML='<div class="dwd-map-body"><div class="dwd-map-canvas"></div></div>';slot.dataset.mapState='loading';
- const foot=document.createElement('div');foot.className='dwd-map-foot dwd-map-foot-out';foot.innerHTML='<span class="dwd-map-label"></span><div class="dwd-radar-ctl" role="group" aria-label="Radardarstellung" hidden><button type="button" data-radar-mode="precise"><span>Präzise</span></button><button type="button" data-radar-mode="smooth"><span>Weich</span></button></div><small class="dwd-map-source"></small><p class="wsp-terrain-note" data-terrain-note role="note" hidden></p>';
- foot.querySelector('.dwd-radar-ctl').addEventListener('click',e=>{const b=e.target.closest('[data-radar-mode]');if(!b)return;e.stopPropagation();try{localStorage.setItem(RADAR_KEY,b.dataset.radarMode);}catch{}s.redraw?.();});
+ const foot=document.createElement('div');foot.className='dwd-map-foot dwd-map-foot-out';foot.innerHTML='<span class="dwd-map-label"></span><small class="dwd-map-source"></small><p class="wsp-terrain-note" data-terrain-note role="note" hidden></p>';
  const credits=document.createElement('div');credits.className='dwd-map-credits';credits.setAttribute('aria-label','Kartenquellen');credits.innerHTML='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Daten von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
  slot.after(foot);foot.after(credits);slot._foot=foot;slot._credits=credits;return slot.querySelector('.dwd-map-canvas');
 }
@@ -336,7 +387,7 @@ function watch(c,s){
  s.offs.push(link.on('code',({code})=>{if(code==='browser.context_lost')later(CONTEXT_MS,()=>link.codes.includes(code),code);}),
   link.on('feature',f=>{s.limited.add(f);changed();}),
   link.on('connection',({ok,code})=>{if(ok)clearTimeout(s.watch);else later(LOST_MS,()=>link.online===false&&online(hassOf(c)),code||'pme.unavailable');}),
-  card.map.on('camera',()=>{clearTimeout(s.moveTimer);s.moveTimer=setTimeout(()=>{refreshPmeRadar(c,s);skyLight(s);},240);}));
+  card.map.on('camera',()=>{clearTimeout(s.moveTimer);s.moveTimer=setTimeout(()=>{refreshPmeRadar(c,s);skyLight(s);},450);}));
  clearInterval(s.skyTimer);s.skyTimer=setInterval(()=>{if(sessions.get(c)===s&&s.engine==='pme')skyLight(s);},SKY_MS);
 }
 function clearFrame(s){s.slot._foot?.remove();s.slot._credits?.remove();delete s.slot._foot;delete s.slot._credits;}
@@ -385,18 +436,33 @@ function footer(s,out){
   silent=typeof s.card.map.setBaseMap==='function'?0:(warned?.data.features||[]).filter(f=>f.properties.level===null).length,lost=silent+out.rejected.filter(x=>!/^Radar$|^Messstellen$|^Pegel/.test(x.what)).length;
  foot.querySelector('.dwd-map-label').textContent='DWD-Karte · '+(dwd?.validAt?'Radar '+clock(dwd.validAt)+' DWD · ':'')+(opera?.validAt?'OPERA '+clock(opera.validAt)+(dwd?' außerhalb DWD · ':' (DWD nicht verfügbar) · '):'')+'Beobachtungsraum '+clampRadius(s.state.radius)+' km';
  foot.querySelector('.dwd-map-source').textContent=[s.state.simulated?'SIMULATION – erfundene Wetterdaten':'',warned&&!s.state.simulated?'Warnflächen · Quelle: Deutscher Wetterdienst':'',dwd?(radarSmooth()?'Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung':'Quelle: Deutscher Wetterdienst'):'',opera?'Radar außerhalb DWD: EUMETNET OPERA':'',lost?lost+' Angabe'+(lost===1?'':'n')+' nicht darstellbar':'','Dargestellt mit Premium Map Engine'+(known.engine?' (Engine '+known.engine+')':'')].filter(Boolean).join(' · ');
- const ctl=foot.querySelector('.dwd-radar-ctl');ctl.hidden=!radar;for(const b of ctl.querySelectorAll('button'))b.setAttribute('aria-pressed',String((b.dataset.radarMode==='smooth')===radarSmooth()));
+ paintRadarTool(s,!!radar);
 }
-/* Radar für den sichtbaren Ausschnitt, höchstens alle fünf Minuten je Ausschnitt – dieselbe Anfrage wie die interne Karte. */
+/* Radar für den sichtbaren Ausschnitt plus Rand – dieselbe Anfrage wie die interne Karte.
+   3.9.9: Jede neue Antwort mit anderem Kachelplan bricht in der Premium Map Engine alle laufenden Kacheldownloads ab.
+   Vorher ging bei jeder Bewegung eine neue Anfrage raus (am 30.12. 67 Anfragen in 2,5 min), die Karte wurde kaum fertig.
+   Jetzt wird ein Bereich von 3 × 3 Ausschnitten geplant und erst neu angefragt, wenn der sichtbare Ausschnitt ihn verlässt,
+   sich die Kachel-Zoomstufe ändert oder nach fünf Minuten neue Radardaten fällig sind. */
+export function radarArea(bounds,zoom){
+ const [[w,so],[e,n]]=bounds,z=Math.round(zoom),dx=Math.max(e-w,0.05),dy=Math.max(n-so,0.05);
+ if(e-w>=180)return {west:-180,south:-85,east:180,north:85,z,world:true};
+ return {west:Math.max(-180,w-dx),south:Math.max(-85,so-dy),east:Math.min(180,e+dx),north:Math.min(85,n+dy),z,world:false};
+}
+export function radarAreaCovers(area,bounds,zoom){
+ if(!area||area.z!==Math.round(zoom))return false;const [[w,so],[e,n]]=bounds;
+ return area.world||(w>=area.west&&e<=area.east&&so>=area.south&&n<=area.north);
+}
 function refreshPmeRadar(c,s){
  if(sessions.get(c)!==s||s.engine!=='pme'||s.state.radar===false)return;if(s.radar.busy){s.radar.again=true;return;}
- const [[w,so],[e,n]]=s.card.map.getBounds(),wrap=x=>((x+180)%360+360)%360-180,viewport={west:e-w>=360?-180:wrap(w),south:Math.max(-90,so),east:e-w>=360?180:wrap(e),north:Math.min(90,n)},key=Object.values(viewport).map(v=>v.toFixed(2)).join(','),now=Date.now();
- if(key===s.radar.key&&now-s.radar.at<RADAR_MS)return;Object.assign(s.radar,{busy:true,key,at:now});
+ const bounds=s.card.map.getBounds(),zoom=s.card.map.getCamera().zoom,now=Date.now();
+ if(radarAreaCovers(s.radar.area,bounds,zoom)&&now-s.radar.at<RADAR_MS)return;
+ const area=radarArea(bounds,zoom),viewport={west:area.west,south:area.south,east:area.east,north:area.north};
+ Object.assign(s.radar,{busy:true,area,at:now});
  const single=async()=>{for(const cap of ['weather.precipitation.layer','weather.radar.precipitation']){const r=await resolveLatest(c,cap).then(radarFromResolution).catch(()=>null);if(r)return mosaicFromTile(r);}return null;};
- void resolveRadarMosaic(c,undefined,viewport,Math.round(s.card.map.getCamera().zoom)).then(r=>r?.layers?.length||r?.status==='unavailable'?r:single(),single).then(answer=>{
+ void resolveRadarMosaic(c,undefined,viewport,area.z).then(r=>r?.layers?.length||r?.status==='unavailable'?r:single(),single).then(answer=>{
   if(sessions.get(c)!==s||s.engine!=='pme')return;const usable=!!answer?.layers?.length;
   /* Ohne neue Antwort bleibt das letzte Bild mit seiner Uhrzeit stehen, wie bei der internen Karte. */
-  s.radar.failed=!usable;if(usable||answer?.status==='unavailable')s.state.mosaic=usable?answer:null;draw(c,s,true);
+  s.radar.failed=!usable;if(!usable)s.radar.at=Date.now()-RADAR_MS+LOST_MS;if(usable||answer?.status==='unavailable')s.state.mosaic=usable?answer:null;draw(c,s,true);
  }).finally(()=>{s.radar.busy=false;if(s.radar.again){s.radar.again=false;refreshPmeRadar(c,s);}});
 }
 
@@ -409,7 +475,7 @@ export function updateMap(c,state){
 export function refreshRadar(c){const s=sessions.get(c);if(s?.engine==='pme')refreshPmeRadar(c,s);else if(!s||s.engine==='own')refreshDwdRadar(c);}
 export function destroyMap(c){
  const s=sessions.get(c);sessions.delete(c);
- if(s){s.turn++;clearTimeout(s.timer);if(s.full)leaveFull(s);dropPme(s);s.link?.dispose();s.link=null;const pme=s.engine!=='own';delete s.slot.dataset.mapEngine;delete s.slot.dataset.mapSize;s.slot.querySelector(':scope>.wsp-map-size')?.remove();if(pme){delete s.slot.dataset.mapState;clearFrame(s);}}
+ if(s){s.turn++;clearTimeout(s.timer);if(s.full)leaveFull(s);dropPme(s);s.link?.dispose();s.link=null;const pme=s.engine!=='own';delete s.slot.dataset.mapEngine;delete s.slot.dataset.mapSize;for(const t of s.slot.querySelectorAll(':scope>.wsp-map-tool'))t.remove();s.slot.classList.remove('wsp-credits-open');if(s.toolsOutside){s.slot.removeEventListener('pointerdown',s.toolsOutside,true);s.toolsOutside=null;}if(pme){delete s.slot.dataset.mapState;clearFrame(s);}}
  destroyDwdMap(c);if(s)changed();
 }
 /** Karte verlässt die Seite (Dashboardwechsel): PME-Karte und Anmeldung beenden; bei Rückkehr entsteht sie neu. */
@@ -491,7 +557,7 @@ export async function liveState(hass,root){
 export async function openEngine({engine,hass,root,slot,state,style='graphit',live=false,instance='labor',host=null}){
  const c={_hass:hass,_rawHass:hass,_pmeHost:host,shadowRoot:root,forced:engine},from=performance.now();let raw,link=null,card=null;
  if(live)try{await updateOptionalRouter(c);}catch{}
- const s={slot,view:'dwd',instance,style,state:{...state,...(live?{}:{radar:false})},engine:null,phase:null,raw:null,link:null,card:null,camera:null,tries:RETRY_DELAYS.length,timer:0,watch:0,moveTimer:0,misses:0,limited:new Set(),offs:[],turn:0,radar:{key:null,at:0,busy:false,again:false}};
+ const s={slot,view:'dwd',instance,style,state:{...state,...(live?{}:{radar:false})},engine:null,phase:null,raw:null,link:null,card:null,camera:null,tries:RETRY_DELAYS.length,timer:0,watch:0,moveTimer:0,misses:0,limited:new Set(),offs:[],turn:0,radar:{area:null,at:0,busy:false,again:false}};
  sessions.set(c,s);raw=engine==='pme'?await usePme(c,s):await useOwn(c,s,null);
  if(engine==='pme'&&s.engine!=='pme'){const code=known.code;destroyMap(c);throw fail(code||'pme.unavailable');}
  if(!raw){const state=slot.dataset.mapState;destroyMap(c);throw fail(state==='no_webgl'?'browser.webgl_unavailable':'core.init_failed');}
@@ -522,7 +588,6 @@ export const mapEngineCSS=`
 .wsp-map-engine-note{flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:400 11px/1.4 system-ui;color:#f1d395}
 .wsp-map-engine-note button{all:unset;cursor:pointer;font:600 11px/1.4 system-ui;color:#eef6ff;text-decoration:underline;text-underline-offset:2px;min-height:32px;display:inline-flex;align-items:center}
 .wsp-map-engine-note button[hidden]{display:none}.wsp-map-engine-note button:focus-visible{outline:2px solid #e8f4ff;outline-offset:2px}
-.dwd-map-foot .dwd-radar-ctl[hidden]{display:none}
 .wsp-map-terrain{margin:4px 0 10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
 .wsp-map-terrain[hidden]{display:none}
 .wsp-map-terrain .wsp-map-engine-row{margin-bottom:2px}
@@ -537,14 +602,23 @@ export const mapEngineCSS=`
 .wsp-map-layer{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0b1322;overflow:hidden}
 .wsp-map-layer::backdrop{background:#0b1322}
 .dwd-map-slot.wsp-map-pseudo-full{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;border:0!important;padding-top:env(safe-area-inset-top)!important}
-.wsp-map-size{position:absolute;top:8px;left:8px;z-index:5;display:flex;gap:2px;padding:2px;border:1px solid #c9a76599;border-radius:9px;background:#0b1322d9;box-shadow:0 2px 8px #0008}
-.wsp-map-size button{min-height:30px;padding:3px 10px;border:0;border-radius:7px;background:none;color:#dfe6f0;font:500 12px/1 system-ui;cursor:pointer}
-.wsp-map-size button[aria-pressed=true]{background:#1f4f80;color:#fff;box-shadow:inset 0 0 0 1px #c9a76566}
-.wsp-map-size button:focus-visible{outline:2px solid #f1d395;outline-offset:1px}
-@media (pointer:coarse){.wsp-map-size button{min-height:44px;min-width:44px;font-size:13px}}
-.wsp-map-pseudo-full .wsp-map-size{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left))}
-.wsp-map-pseudo-full .wsp-map-size button{min-height:44px;min-width:44px;font-size:13px}
-.dwd-map-slot[data-map-state=no_webgl] .wsp-map-size,.dwd-map-slot[data-map-state=loading] .wsp-map-size{display:none}
+.wsp-map-tool{position:absolute;z-index:6;top:8px;left:8px;touch-action:none}
+.wsp-map-tool[data-tool=radar]{top:60px}.wsp-map-tool[data-tool=info]{top:auto;left:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:none}
+.wsp-map-tool[hidden]{display:none!important}
+.wsp-tool-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #c9a765b3;border-radius:50%;background:radial-gradient(circle at 35% 30%,#203650,#0b1322 70%);color:#f1d395;box-shadow:0 2px 10px #000a,inset 0 1px 0 #ffffff1a;cursor:pointer;touch-action:none}
+.wsp-tool-btn svg{width:22px;height:22px}.wsp-tool-btn:focus-visible{outline:2px solid #f1d395;outline-offset:2px}
+.wsp-map-tool.open .wsp-tool-btn,.wsp-map-tool.dragging .wsp-tool-btn{border-color:#f1d395;box-shadow:0 0 0 3px #c9a76540,0 2px 10px #000a}.wsp-map-tool.dragging{opacity:.85;cursor:grabbing}
+.wsp-tool-menu{position:absolute;top:50px;left:0;display:grid;gap:2px;min-width:120px;padding:4px;border:1px solid #c9a76599;border-radius:12px;background:#0b1322f0;box-shadow:0 6px 18px #000b}
+.wsp-map-tool.up .wsp-tool-menu{top:auto;bottom:50px}.wsp-map-tool.left .wsp-tool-menu{left:auto;right:0}.wsp-tool-menu[hidden]{display:none}
+.wsp-tool-menu button{min-height:44px;padding:4px 14px;border:0;border-radius:9px;background:none;color:#dfe6f0;font:500 14px/1 system-ui;text-align:left;cursor:pointer;white-space:nowrap}
+.wsp-tool-menu button[aria-pressed=true]{background:#1f4f80;color:#fff;box-shadow:inset 0 0 0 1px #c9a76566}.wsp-tool-menu button:focus-visible{outline:2px solid #f1d395;outline-offset:1px}
+.wsp-map-pseudo-full .wsp-map-tool[data-tool=size]:not([style*=top]){top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left))}
+.wsp-map-pseudo-full .wsp-map-tool[data-tool=radar]:not([style*=top]){top:calc(60px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left))}
+.dwd-map-slot[data-map-state=no_webgl] .wsp-map-tool,.dwd-map-slot[data-map-state=loading] .wsp-map-tool{display:none}
+/* Vollbild: Angaben nur hinter „ⓘ“ (Quellen bleiben so erreichbar, wie OpenStreetMap es für kleine Karten erlaubt). */
+.dwd-map-slot[data-map-size=full] .wsp-map-tool[data-tool=info]{display:block}
+.dwd-map-slot[data-map-size=full]:not(.wsp-credits-open) .wsp-map-dock{display:none}
+.dwd-map-slot[data-map-size=full].wsp-credits-open .wsp-map-dock{left:8px;right:8px;bottom:calc(60px + env(safe-area-inset-bottom));max-height:46%;border:1px solid #c9a76599;border-radius:12px;background:#0b1322f2;padding:10px 12px;box-shadow:0 6px 18px #000b}
 .wsp-map-dock{position:absolute;left:0;right:0;bottom:0;z-index:5;max-height:38%;overflow:auto;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(#0b132200,#0b1322e6 22%)}
 .wsp-map-dock .dwd-map-foot{margin:0}.wsp-map-dock .dwd-map-credits{margin:4px 0 0}
 .dwd-map-credits .maplibregl-ctrl.maplibregl-ctrl-attrib{background:transparent}

@@ -7,11 +7,11 @@ import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard,POLLEN_CAPS,poll
 import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.9.8';
 import {motionSummary} from './precip-motion.js?v=3.8.62';
 import {stationLabel} from './dwd-map.js?v=3.9.1';
-import {mountMap,destroyMap} from './map-engine.js?v=3.9.7';
-import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.9.8';
+import {mountMap,destroyMap} from './map-engine.js?v=3.9.9';
+import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.9.9';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.9.8';
-import {roadInputs} from './dwd-messages.js?v=3.9.8';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.9.9';
+import {roadInputs} from './dwd-messages.js?v=3.9.9';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -101,10 +101,17 @@ export function chartSVG(points,{min=null,max=null,yTicks=[],zero=null,from,to,x
   (pts[0]?`<circle cx="${x(pts[0].t)}" cy="${y(pts[0].v)}" r="8" class="fk-now"/>`:'')+'</svg>';
 }
 function hourTicks(from,hours,step){const out=[[from,'Jetzt']];for(let h=step;h<=hours;h+=step)out.push([from+h*3600000,'+'+h+'h']);return out;}
+/* 3.9.9: Eine Kennzahl mit `details` lässt sich antippen und zeigt ihre Grundlage (z. B. die Straßenmessstellen). */
+function kpiMarkup(k){
+ const body=`<span class="fk-ico" aria-hidden="true">${esc(k.icon)}</span><div><small>${esc(k.label)}</small><strong class="${k.tone?'tone-'+k.tone:''}">${esc(k.value)}</strong>${k.sub?`<em>${esc(k.sub)}</em>`:''}</div>`;
+ if(!k.details?.rows?.length)return `<section class="fk-kpi">${body}</section>`;
+ return `<details class="fk-kpi fk-kpi-more"><summary aria-label="${esc(k.label+': '+k.value+' – '+k.details.title)}">${body}<span class="fk-more-hint" aria-hidden="true">${esc(k.details.hint||'Grundlage')} ›</span></summary>`+
+  `<div class="fk-more"><h4>${esc(k.details.title)}</h4><ul>${k.details.rows.map(r=>`<li><b>${esc(r.title)}</b><span class="${r.tone?'tone-'+r.tone:''}">${esc(r.value)}</span>${r.meta?`<small>${esc(r.meta)}</small>`:''}</li>`).join('')}</ul>${k.details.note?`<p>${esc(k.details.note)}</p>`:''}</div></details>`;
+}
 export function fachkarteMarkup({title,subtitle,kpis=[],chart=null,rows=[],result=null,footer='',notice='',map=false}){
  return `<article class="fk-card" aria-label="${esc(title)}"><p class="fk-subtitle">${esc(subtitle)}</p>`+
   (notice?`<p class="fk-notice">${esc(notice)}</p>`:'')+
-  `<div class="fk-values"><div class="fk-kpis">${kpis.map(k=>`<section class="fk-kpi"><span class="fk-ico" aria-hidden="true">${esc(k.icon)}</span><div><small>${esc(k.label)}</small><strong class="${k.tone?'tone-'+k.tone:''}">${esc(k.value)}</strong>${k.sub?`<em>${esc(k.sub)}</em>`:''}</div></section>`).join('')}</div>`+
+  `<div class="fk-values"><div class="fk-kpis">${kpis.map(kpiMarkup).join('')}</div>`+
   (map?`<section class="fk-panel fk-visual fk-map"><div class="fk-map-slot dwd-map-slot" data-fk-map-slot><strong>DWD-Karte</strong><small>wird geladen …</small></div></section>`:'')+
   (chart?`<section class="fk-panel fk-visual"><h3>${esc(chart.title)} <small>${esc(chart.hint||'')}</small></h3>${chart.svg}</section>`:'')+
   (rows.length?`<section class="fk-panel fk-rows">${rows.map(r=>`<div class="fk-row"><span class="fk-ico" aria-hidden="true">${esc(r.icon)}</span><span>${esc(r.label)}</span><b class="${r.tone?'tone-'+r.tone:''}">${esc(r.value)}</b></div>`).join('')}</section>`:'')+
@@ -200,6 +207,18 @@ export function prefetchFachkarten(c,now=Date.now()){
  return true;
 }
 
+/* 3.9.9: Grundlage des Fahrbahnzustands zum Aufklappen: jede DWD-Messstelle mit ihren Werten, dazu die eigene Station. */
+export function roadStationDetails(a,inp,now=Date.now()){
+ const st=a.stations?.length?a.stations:inp?.obs?.stations||[];
+ const ago=t=>{const m=Math.round((now-Date.parse(t))/60000);return Number.isFinite(m)?(m<1?'gerade eben':'vor '+m+' min'):null;};
+ const tone=l=>/Glatt|Eis|Schnee|Reif/.test(l)?'alert':/Nass|Feucht|Nicht trocken/.test(l)?'warn':'';
+ const rows=st.map(x=>({title:(x.name||x.station_id||'Messstelle')+(x.station_id&&x.name?' ('+x.station_id+')':''),value:x.label,tone:tone(x.label),
+  meta:[x.distance_km!=null?de(x.distance_km,1)+' km':null,x.water_film_mm!=null?'Wasserfilm '+de(x.water_film_mm,x.water_film_mm>0&&x.water_film_mm<10?1:0)+' mm':null,x.temperature!=null?'Fahrbahn '+de(x.temperature)+' °C':null,x.observed_at?'gemessen '+ago(x.observed_at):null].filter(Boolean).join(' · ')}));
+ if(inp?.local&&(inp.local.rain||inp.local.wet_sensor||inp.local.note))rows.push({title:'Eigene Station',value:inp.local.rain?'Niederschlag':inp.local.wet_sensor?'Nässesensor':'—',tone:inp.local.rain||inp.local.wet_sensor?'warn':'',meta:[inp.local.rain_rate!=null?de(inp.local.rain_rate,1)+' mm/h':null,inp.local.note].filter(Boolean).join(' · ')});
+ if(!rows.length)return null;
+ const how=a.road_condition_source==='local'?'Regen oder Nässe an der eigenen Station ergibt „Nass“.':a.road_condition_source==='stations'?'Gewichtetes Mittel nach Entfernung; Glätte einer Messstelle zählt immer.':'';
+ return {title:'Grundlage',hint:st.length?st.length+' Messstelle'+(st.length===1?'':'n'):'Grundlage',rows,note:['DWD-Straßenwetter, gemessen.',how].filter(Boolean).join(' ')};
+}
 /* 3.9.8: Herkunft des Fahrbahnzustands sichtbar: eigene Station, Mittel mehrerer Messstellen, eine Messstelle oder Prognose. */
 export function roadConditionSub(a,fcLabel=null){
  const where=a.stations?.length>1?a.stations.length+' Messstellen':a.station?'Messstelle '+a.station:'';
@@ -220,12 +239,11 @@ export async function roadCard(c,now=Date.now()){
  return fachkarteMarkup({title:FACHKARTEN.road,subtitle:'Fahrbahnmodell, nahe Messstellen und eigene Station via WeatherRouter',
   notice:!inp.obs&&!pts.length?'Zurzeit liefert WeatherRouter keine Straßenwetterdaten für deinen Standort.':'',
   kpis:[{icon:'🛣',label:'Fahrbahntemperatur',value:temp!==null?de(temp)+' °C':'—',sub:fromObs?(inp.obs.combined?'Gewichtetes Mittel aus '+inp.obs.station:'Messstelle'+(inp.obs.station?' '+inp.obs.station:'')+(inp.obs.distance_km!=null?' · '+de(inp.obs.distance_km,1)+' km':'')):pts.length?'DWD-Prognose (SWSMOS)':'nicht verfügbar',tone:temp!==null&&temp<=0?'cold':''},
-   {icon:'🛣',label:'Fahrbahnzustand',value:a.road_condition||fcLabel||'—',sub:roadConditionSub(a,fcLabel),tone:a.level==='measured'?'alert':a.local_note||a.road_condition_source==='local'?'warn':''}],
+   {icon:'🛣',label:'Fahrbahnzustand',value:a.road_condition||fcLabel||'—',sub:roadConditionSub(a,fcLabel),tone:a.level==='measured'?'alert':a.local_note||a.road_condition_source==='local'?'warn':'',details:roadStationDetails(a,inp,now)}],
   chart:{title:'Fahrbahntemperatur – Verlauf',hint:'(nächste 6 Stunden · DWD-Prognose)',svg:chartSVG(pts,{min:lo,max:hi,zero:0,from:now,to:now+6*3600000,xTicks:hourTicks(now,6,2),yTicks:[[Math.ceil(hi)-1,'+'+(Math.ceil(hi)-1)+' °C'],[0,'0 °C'],[Math.floor(lo)+1,(Math.floor(lo)+1)+' °C']]})},
   rows:[{icon:'🌡',label:'Lufttemperatur (eigene Station)',value:localNum(c,'temperature')!==null?de(localNum(c,'temperature'))+' °C':'—'},
    {icon:'💧',label:'Taupunkt (eigene Station)',value:localNum(c,'dew_point')!==null?de(localNum(c,'dew_point'))+' °C':'—'},
    {icon:'≋',label:'Wind (eigene Station)',value:!Number.isFinite(ws)?'—':ws===0?'Windstill':(dir(wd)?dir(wd)+' · ':'')+de(ws,0)+' km/h'},
-   ...(a.stations?.length?[{icon:'⌖',label:'Messstellen (DWD, gemessen)',value:a.stations.map(x=>(x.name||x.station_id)+' '+de(x.distance_km,1)+' km: '+x.label+(x.water_film_mm>0?' ('+de(x.water_film_mm,1)+' mm Wasser)':'')).join(' · ')}]:[]),
    {icon:'⚠',label:'Bewertung',value:a.level!=='none'||a.road_condition?a.label:'—',tone:a.level==='none'?'':'warn'},
    {icon:crossing?crossing.v<=0?'↘':'↗':'→',label:'Prognose',value:crossing?(crossing.v<=0?'0 °C oder kälter ab ':'Über 0 °C ab ')+hm(crossing.t):complete?(pts.every(p=>p.v>0)?'Bleibt über 0 °C':'Bleibt bei 0 °C oder darunter'):'—'}],
   result:a.evidence?.filter(Boolean).join(' · ')||'',
@@ -354,6 +372,10 @@ export const fachkartenCSS=`
 .fk-values{display:grid;align-items:start;gap:10px}
 .fk-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fk-kpi{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:10px;border:1px solid #c9a76599;border-radius:12px;background:linear-gradient(145deg,#17283b,#0c1726)}
+.fk-kpis{align-items:start}.fk-kpi-more{display:block;padding:0}.fk-kpi-more[open]{grid-column:1 / -1}.fk-kpi-more>summary{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:10px;cursor:pointer;list-style:none;border-radius:12px;position:relative}.fk-kpi-more>summary::-webkit-details-marker{display:none}
+.fk-kpi-more>summary:focus-visible{outline:2px solid #e8c77a;outline-offset:2px}.fk-more-hint{grid-column:1 / -1;justify-self:end;font-size:.78em;color:#e8c77a;letter-spacing:.02em}.fk-kpi-more[open] .fk-more-hint{opacity:.7}
+.fk-more{padding:0 12px 12px;border-top:1px solid #c9a76555}.fk-more h4{margin:10px 0 6px;font-size:.82em;color:#c9a765;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.fk-more ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fk-more li{display:grid;grid-template-columns:1fr auto;gap:2px 10px}.fk-more li b{font-weight:500;color:#e9eef6;font-size:.9em}.fk-more li span{font-weight:700;color:#f0d79a}.fk-more li small{grid-column:1 / -1;color:#9fb0c6;font-size:.78em}.fk-more p{margin:10px 0 0;color:#9fb0c6;font-size:.76em}
 .fk-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid #c9a765;background:radial-gradient(#1c2b3e,#0b1522);font:400 18px/1 system-ui;color:#f1d395}
 .fk-kpi small{display:block;font:400 11px/1.3 system-ui;color:#c9cfd9}
 .fk-kpi strong{display:block;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(16px,4.6vw,26px);line-height:1.15;color:#f0c66c}
