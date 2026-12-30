@@ -49,8 +49,70 @@ def _fmt_h(h: float) -> str:
     return "unter 1 h" if h < 1 else f"{int(h)}–{int(h) + 1} h"
 
 
+RING_SCORE = {0: 0, 1: 1, 7: 1, 2: 2}
+SLIPPERY_RANK = {3: 1, 4: 2, 5: 3, 6: 4}
+
+
+def _r2(v: float) -> float:
+    return math.floor(v * 100 + 0.5) / 100  # wie Math.round im Frontend
+
+
+def combine_road_stations(stations: Any, max_km: float = 30, now: datetime | None = None) -> dict | None:
+    """3.9.8 · wie combineRoadStations() im Frontend (WeatherRouter road_ring ab WR 1.0.7.5).
+
+    Nur frische Messstellen in Reichweite; Glätte einer Messstelle zählt immer, sonst entfernungsgewichtetes
+    Mittel (1/d², d ≥ 1 km) von trocken 0 · feucht/nicht trocken 1 · nass 2 (< 0,5 Trocken, < 1,5 Feucht, sonst Nass).
+    """
+    now = now or datetime.now(timezone.utc)
+
+    def age(st):
+        t = _time(st.get("observed_at"))
+        return None if t is None else (now - t).total_seconds() / 60
+
+    use = [st for st in (stations if isinstance(stations, list) else []) if isinstance(st, dict)
+           and isinstance(st.get("condition_code"), int) and not isinstance(st.get("condition_code"), bool) and st["condition_code"] in OBS_CODES
+           and _n(st.get("distance_km")) is not None and st["distance_km"] <= max_km
+           and age(st) is not None and -5 <= age(st) <= OBS_MAX_AGE_MIN]
+    if not use:
+        return None
+    w = lambda st: 1 / max(1.0, st["distance_km"]) ** 2
+    slips = sorted((st for st in use if st["condition_code"] in SLIPPERY_RANK), key=lambda st: (-SLIPPERY_RANK[st["condition_code"]], st["distance_km"]))
+    slip = slips[0] if slips else None
+    score = None
+    if slip:
+        condition = slip["condition_code"]
+    else:
+        score = _r2(sum(w(st) * RING_SCORE[st["condition_code"]] for st in use) / sum(w(st) for st in use))
+        condition = 0 if score < 0.5 else 1 if score < 1.5 else 2
+    temps = [st for st in use if _n(st.get("surface_temperature_c")) is not None]
+    return {"condition": condition,
+            "temperature": _r2(sum(w(st) * st["surface_temperature_c"] for st in temps) / sum(w(st) for st in temps)) if temps else None,
+            "age_min": max(age(st) for st in use),
+            "station": slip["station_id"] if slip else use[0]["station_id"] if len(use) == 1 else f"{len(use)} Messstellen",
+            "distance_km": slip["distance_km"] if slip else min(st["distance_km"] for st in use),
+            "combined": len(use) > 1 and not slip, "score": score,
+            "stations": [{"station_id": st.get("station_id"), "name": st.get("name"), "distance_km": st["distance_km"], "condition_code": st["condition_code"],
+                          "label": CONDITION_LABELS[OBS_CODES[st["condition_code"]]], "water_film_mm": _n(st.get("water_film_mm")),
+                          "temperature": _n(st.get("surface_temperature_c"))} for st in use]}
+
+
 def assess_road(obs: dict | None = None, forecast: dict | None = None, local: dict | None = None, max_station_km: float | None = None) -> dict:
-    """Gleiche Regeln wie assessRoad() im Frontend."""
+    """Wie assessRoad() im Frontend: bestätigter Regen oder Nässesensor am Standort → Fahrbahn nass (Glätte bleibt)."""
+    a = _assess_road_core(obs, forecast, local, max_station_km)
+    local = local or {}
+    o = obs if a["station"] else None
+    rc = a["road_condition"]
+    src = ("stations" if (o or {}).get("combined") else "station") if rc else None
+    if (local.get("rain") is True or local.get("wet_sensor") is True) and (rc is None or rc in ("Trocken", "Feucht", "Nicht trocken")):
+        why = "eigene Station: Niederschlag" if local.get("rain") is True else "eigene Station: Nässesensor"
+        if rc and rc != "Nass":
+            a["evidence"] = [x for x in a["evidence"] if not x.startswith("Messstelle trocken, ")] + [f"{'Messstellen im Mittel' if (o or {}).get('combined') else 'Messstelle'} {rc.lower()}, {why}"]
+        rc, src = "Nass", "local"
+    return {**a, "road_condition": rc, "road_condition_source": src, "stations": (o or {}).get("stations")}
+
+
+def _assess_road_core(obs: dict | None = None, forecast: dict | None = None, local: dict | None = None, max_station_km: float | None = None) -> dict:
+    """Gleiche Regeln wie assessRoadCore() im Frontend."""
     evidence: list[str] = []
     far = bool(obs) and _n(max_station_km) is not None and _n(obs.get("distance_km")) is not None and obs["distance_km"] > max_station_km
     if far:
@@ -156,7 +218,7 @@ def parse_resolution(raw: Any, capability: str, source_class: str, kind: str) ->
     return {"value": value, "data_time": stamp, "valid_at": valid, "station": str(station.get("station_id"))[:32] if station.get("station_id") else None, "distance_km": dist}
 
 
-def build_inputs(rows: dict[str, dict | None], local: dict, now: datetime) -> tuple[dict | None, dict | None, dict]:
+def build_inputs(rows: dict[str, dict | None], local: dict, now: datetime, ring: Any = None, max_km: float = 30) -> tuple[dict | None, dict | None, dict]:
     oc, ot, fc, ft = (rows.get(k) for k in ("obs_condition", "obs_temperature", "fc_condition", "fc_temperature"))
     obs = None
     if oc or ot:
@@ -168,6 +230,9 @@ def build_inputs(rows: dict[str, dict | None], local: dict, now: datetime) -> tu
     forecast = None
     if fc:
         forecast = {"condition": fc["value"], "temperature": ft["value"] if ft else None, "hours_ahead": (fc["valid_at"] - now).total_seconds() / 3600}
+    multi = combine_road_stations(ring, max_km, now) if ring else None
+    if multi:
+        obs = {**multi, "temperature": multi["temperature"] if multi["temperature"] is not None else (obs or {}).get("temperature")}
     return obs, forecast, local
 
 
@@ -183,7 +248,7 @@ def local_inputs(hass: Any, configuration: dict) -> dict:
 
     ev = local_evidence(aie_flags(hass), aie_messwerte(hass), read("rain_detected") == 1 or read("surface_moisture") == 1, read("rain_rate"))
     return {"temperature": read("temperature"), "dew_point": read("dew_point"), "rain_rate": read("rain_rate"),
-            "wet": ev["wet"], "flags": ev["flags"], "note": ev["note"]}
+            "wet": ev["wet"], "rain": ev["rain_confirmed"], "wet_sensor": ev["wet_sensor"], "flags": ev["flags"], "note": ev["note"]}
 
 
 AIE_STATE = "sensor.wetterstation_wetterzustand"
@@ -225,7 +290,8 @@ def local_evidence(flags=None, messwerte=None, sensor_wet=False, rain_rate=None)
     wet = rain or wet_sensor or saturated
     note = ("am Standort Nieselregen" if drizzle else "am Standort Niederschlag" if rain else "am Standort nass (Sensor)" if wet_sensor
             else f"am Standort feucht (Luftfeuchte {round(rh)} %)" if saturated else None)
-    return {"wet": wet, "rain": rain, "drizzle": drizzle, "saturated": saturated, "wet_sensor": wet_sensor, "humidity": rh, "note": note, "flags": fl}
+    rain_confirmed = f.get("rain_observed") is True or (rate is not None and rate > 0) or any(k in fl for k in ("light_rain", "moderate_rain", "heavy_rain", "precip_recent"))
+    return {"wet": wet, "rain": rain, "rain_confirmed": rain_confirmed, "drizzle": drizzle, "saturated": saturated, "wet_sensor": wet_sensor, "humidity": rh, "note": note, "flags": fl}
 
 
 def entity_states(result: dict | None, obs: dict | None, forecast: dict | None, meta: dict) -> dict[str, tuple[Any, dict]]:
@@ -234,7 +300,9 @@ def entity_states(result: dict | None, obs: dict | None, forecast: dict | None, 
     if result is None:
         return {e: (None, dict(base)) for e in ROAD_ENTITIES}
     attrs = {**base, "stufe": result["level"], "art": result["kind"], "bewertung": result["label"], "hinweise": result["evidence"],
-             "messstelle": result["station"], "entfernung_km": result["distance_km"], "messalter_min": None if result["observation_age_min"] is None else round(result["observation_age_min"])}
+             "messstelle": result["station"], "entfernung_km": result["distance_km"], "messalter_min": None if result["observation_age_min"] is None else round(result["observation_age_min"]),
+             "zustand_quelle": {"local": "eigene Station", "stations": "Mittel mehrerer Messstellen", "station": "Messstelle"}.get(result.get("road_condition_source")),
+             "messstellen": [{"id": x["station_id"], "km": x["distance_km"], "zustand": x["label"], "wasserfilm_mm": x["water_film_mm"]} for x in (result.get("stations") or [])]}
     assessable = obs is not None or forecast is not None or result["level"] != "none"
     fc_attrs = {**base}
     if forecast is not None:
@@ -307,10 +375,17 @@ class RoadMonitor:
                 rows[key] = parse_resolution(await mod.async_consumer_resolve(self.hass, req), cap, cls, kind)
             except Exception:
                 rows[key] = None
-        obs, forecast, local = build_inputs(rows, local_inputs(self.hass, self._config()), now)
-        if obs and obs["age_min"] > OBS_MAX_AGE_MIN:
-            pass  # assess_road ignoriert veraltete Messungen selbst
         pro = (self._config() or {}).get("pro") or {}
+        max_km = pro.get("road_station_max_km", 30) if isinstance(pro.get("road_station_max_km", 30), (int, float)) else 30
+        ring = None
+        if hasattr(mod, "async_consumer_road_ring"):  # WR ab 1.0.7.5: mehrere Messstellen
+            try:
+                res = await mod.async_consumer_road_ring(self.hass, {"contract_version": 1, "context": {"type": "point", "latitude": lat, "longitude": lon},
+                    "radius_km": max(5, min(50, int(max_km))), "max_stations": 3, "consumer_id": "weather_station_premium"})
+                ring = res.get("stations") if isinstance(res, dict) and res.get("status") == "available" else None
+            except Exception:
+                ring = None
+        obs, forecast, local = build_inputs(rows, local_inputs(self.hass, self._config()), now, ring, max_km)
         result = assess_road(obs, forecast, local, pro.get("road_station_max_km", 30))
         await self._collect_forecast(mod, lat, lon, now)
         return entity_states(result, obs, forecast, {**meta, "grund": "bereit"})

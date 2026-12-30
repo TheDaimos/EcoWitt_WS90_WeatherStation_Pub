@@ -15,6 +15,7 @@ def test_same_cases_as_frontend(case):
     r=road.assess_road(**case['in'])
     assert r['level']==case['level'] and r['kind']==case['kind']
     if case.get('road_condition'):assert r['road_condition']==case['road_condition']
+    if case.get('road_condition_source'):assert r['road_condition_source']==case['road_condition_source']
     assert r['slippery_possible']==(case['level']!='none') and r['label']
 
 NOW=datetime.now(timezone.utc)
@@ -97,3 +98,30 @@ def test_monitor_collects_mosmix_hazards_for_sensor():
     assert [h['id'] for h in mon.forecast_hazards] == ['sturmboeen', 'snow', 'frost']
     class Old: pass
     asyncio.run(mon._collect_forecast(Old(), 53.8, 9.9, now)); assert mon.forecast_hazards == []
+
+
+# 3.9.8 · mehrere Straßenmessstellen (gleiche Fälle wie das Frontend)
+RING = json.loads((ROOT/'tests/fixtures/dwd-road-ring-cases.json').read_text())
+
+@pytest.mark.parametrize('case', RING['cases'], ids=[c['name'] for c in RING['cases']])
+def test_ring_same_cases_as_frontend(case):
+    now = datetime.fromisoformat(RING['now'].replace('Z', '+00:00'))
+    r = road.combine_road_stations(case['stations'], case['max_km'], now)
+    if case['condition'] is None:
+        assert r is None; return
+    assert r['condition'] == case['condition'] and len(r['stations']) == case['count'] and r['station'] == case['station']
+    if 'score' in case: assert r['score'] == case['score']
+    if 'temperature' in case: assert r['temperature'] == case['temperature']
+
+def test_ring_inputs_and_confirmed_rain_only():
+    now = datetime.fromisoformat(RING['now'].replace('Z', '+00:00'))
+    ring = RING['cases'][0]['stations']
+    obs, fc, local = road.build_inputs({}, {'rain': True, 'wet': True, 'note': 'am Standort Niederschlag'}, now, ring, 30)
+    assert obs['station'] == '3 Messstellen' and obs['condition'] == 0
+    r = road.assess_road(obs, fc, local, 30)
+    assert r['road_condition'] == 'Nass' and r['road_condition_source'] == 'local' and len(r['stations']) == 3
+    s = road.entity_states(r, obs, fc, {})
+    assert s[road.ENTITY_CONDITION][0] == 'Nass' and s[road.ENTITY_CONDITION][1]['zustand_quelle'] == 'eigene Station'
+    assert len(s[road.ENTITY_CONDITION][1]['messstellen']) == 3
+    assert road.local_evidence(['drizzle_possible'])['rain_confirmed'] is False
+    assert road.local_evidence(['light_rain'])['rain_confirmed'] is True

@@ -18,7 +18,7 @@ test('diagnostic report contains comparison without coordinates or raw data',asy
 
 test('explicit WR preference persists and falls back to local immediately on disconnect, location or stale sample',async()=>{
  const {c,calls,state}=fixture();const local={phase:.5,fraction:1},original={index:5,fraction:.9,source:'integration'};
- assert.equal(enabled(c),false);assert.equal(preference(c,true),false);assert.equal(select(c,local,original),original);
+ assert.equal(enabled(c),true);assert.equal(preference(c,true),false);assert.equal(select(c,local,original),original); // 3.9.8: Standard an (vorher false), ohne Router-Antwort unverändert
  await discover(c);assert.match(sensorMarkup(c,x=>x),/WeatherRouter/);assert.equal(preference(c,true),true);
  await new Promise(resolve=>setTimeout(resolve,0));assert.equal(active(c)?.phase,'new_moon');assert.equal(select(c,local,original).source,'weather_router');
  assert.equal(select(c,local,original,Date.now()+901000).source,'router_fallback');
@@ -29,3 +29,14 @@ test('explicit WR preference persists and falls back to local immediately on dis
  preference(c,false);assert.equal(select(c,local,original),original);
 });
 test('disabled astronomy cannot be overridden by WR',async()=>{const {c}=fixture();await discover(c);preference(c,true);await new Promise(resolve=>setTimeout(resolve,0));c._config.astronomy=false;assert.equal(active(c),null);assert.equal(select(c,null,{index:-1,source:'disabled'}).source,'disabled');});
+
+test('3.9.8: WR is the default moon source, an explicit off is kept, no router keeps the integration value',async()=>{
+ const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+ try{
+  const a=fixture();assert.equal(enabled(a.c),true);const original={index:5,fraction:.9,source:'integration'};
+  assert.equal(select(a.c,{phase:.5,fraction:1},original),original);
+  await discover(a.c);await operational(a.c);await new Promise(r=>setTimeout(r,0));assert.equal(select(a.c,{phase:.5,fraction:1},original).source,'weather_router');
+  preference(a.c,false);const b=fixture();assert.equal(enabled(b.c),false);
+  const n=fixture(false);store.clear();await discover(n.c);assert.equal(select(n.c,{phase:.5,fraction:1},original),original);assert.equal(n.calls.length,0);
+ }finally{delete globalThis.localStorage;}
+});

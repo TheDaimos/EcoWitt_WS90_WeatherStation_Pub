@@ -1,3 +1,15 @@
+## 3.9.8 – 2026-12-30 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.7 (`5e68c20`).
+- **Fahrbahnzustand aus mehreren Messstellen und der eigenen Station** (Befund Christian 30.12.: „Trocken“ bei ganztägigem Starkregen):
+  - Ursache: Es wurde nur die nächste DWD-Straßenmessstelle gelesen. Deren Sensor meldete trocken (Code 0, Wasserfilm 0,0 mm); die Zuordnung der DWD-Codes war richtig. Eine Messstelle in 8,9 km meldete gleichzeitig nass.
+  - Neu: bis zu 3 frische Messstellen in Reichweite (PRO „road_station_max_km“, höchstens 50 km) über WeatherRouter `road_ring` (ab WR 1.0.7.5). Glätte, Schnee, Eis oder Reif einer Messstelle zählt immer. Sonst entfernungsgewichtetes Mittel (1/d²) von trocken 0 · feucht 1 · nass 2: unter 0,5 Trocken, unter 1,5 Feucht, sonst Nass. Fahrbahntemperatur ebenso gewichtet.
+  - Bestätigter Regen an der eigenen Station (Regenrate > 0, AIE leichter/mäßiger/starker Regen oder kürzlich Niederschlag) oder ein ansprechender Nässesensor ergibt „Nass“, mit Quelle „Eigene Station“. Nur „Niesel/Schnee möglich“ oder gesättigte Luft ändern den gemessenen Zustand nicht. Gemessene Glätte bleibt unberührt.
+  - Karte Straßenverhältnisse: Herkunft des Zustands, neue Zeile mit allen Messstellen (Name, Entfernung, Zustand, Wasserfilm). Sensoren `sensor.wetterstation_fahrbahnzustand` u. a.: neue Attribute `zustand_quelle`, `messstellen`.
+  - Ohne WR 1.0.7.5 bleibt es bei der nächsten Messstelle; ohne WeatherRouter unverändert.
+- **Mond standardmäßig aus WeatherRouter** (Wunsch Christian). Abschalten weiter unter Einstellungen → WeatherRouter → „Mond · Moon Engine“; ein gespeichertes „Aus“ bleibt. Solange WeatherRouter nicht geantwortet hat oder fehlt, unverändert die lokale Berechnung.
+- Tests: neu gemeinsame Fälle `tests/fixtures/dwd-road-ring-cases.json` (JS und Python), 4 neue Fälle in `dwd-road-cases.json`. Geänderte Prüfungen, mit Freigabe des neuen Verhaltens: `test-dwd-003-road.mjs` erwartete bei Messstelle trocken + Nieselregen/Regen „Trocken“, jetzt „Nass“ (zusätzlich: nur „möglich“ bleibt „Trocken“); `local` enthält jetzt `rain`, `wet_sensor`. `test-v3814-moon-view.mjs` erwartete Standard „aus“, jetzt „an“ (+ neuer Test). Versionsanker `?v=3.9.2` → `3.9.8` in `test-dwd-006-pro-mode.mjs` und zwei Szenariodateien. Node 294 bestanden / 15 wie vorher; Python 105 / 14 wie vorher.
+- Bild: [Straßenverhältnisse](docs/V3.9.8-STRASSE-MEHRERE-MESSSTELLEN/strassenverhaeltnisse.jpg) (Testdaten, Messstellen anonymisiert). Keine neue YAML-Option.
+
 ## 3.9.7 – 2026-12-30 · DEV
 Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.6 (`a068b4f`).
 - **Silvester-Taschenuhr größer** (Befund Christian: zu kleines Fenster, Details gehen beim Heranzoomen verloren):

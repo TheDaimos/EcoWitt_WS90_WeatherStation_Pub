@@ -1,3 +1,4 @@
+# V3.9.8 DEV · Keine neue YAML-Option. Fahrbahnzustand aus bis zu 3 DWD-Straßenmessstellen (Reichweite wie bisher über PRO „road_station_max_km“, höchstens 50 km) plus eigene Station; Mond standardmäßig aus WeatherRouter (in den Einstellungen abschaltbar).
 # V3.9.7 DEV · Keine neue YAML-Option. Das Fenster der Silvester-Taschenuhr nutzt jetzt die volle Bildschirmhöhe (Telefon: ganzer Bildschirm).
 # V3.9.6 DEV · Keine neue YAML-Option. one_pager.fit_screen (Vorgabe true) passt den One-Pager jetzt auch auf iPads ohne Scrollen ein (gleichmäßig verkleinert, höchstens auf 78 %).
 # V3.9.5 DEV · Keine neue YAML-Option. Neu: Himmel der Premiumkarte in den Einstellungen einzeln schaltbar – „Sonne und Mond“ (Automatisch · Immer · Aus), „Sterne“ (Sternbilder · Nur Sterne · Aus) und „Funkeln“ (An · Aus); je Browser gespeichert.

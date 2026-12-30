@@ -1464,7 +1464,8 @@ export const moonEngineCSS=`
 const routerMoonPreferenceKey=c=>'wsp.wr.moon:'+JSON.stringify([c._config?.storage_key||c._config?.title||'Wetterstation',...Object.values(c._config?.entities||{}).filter(Boolean).sort()]);
 export function moonRouterEnabled(c){
  const s=moonViewSession(c),key=routerMoonPreferenceKey(c);
- if(s.preferenceKey!==key){s.preferenceKey=key;s.preferred=false;try{s.preferred=globalThis.localStorage?.getItem(key)==='on';}catch{}}
+ // 3.9.8: WeatherRouter ist Standard-Mondquelle; nur ein ausdrückliches „Aus“ (gespeichert) schaltet ab.
+ if(s.preferenceKey!==key){s.preferenceKey=key;s.preferred=true;try{s.preferred=globalThis.localStorage?.getItem(key)!=='off';}catch{}}
  return s.preferred===true;
 }
 export function moonRouterData(c,now=Date.now()){
@@ -1477,6 +1478,8 @@ export function moonRouterData(c,now=Date.now()){
 export function moonDisplaySelection(c,local,original,now=Date.now()){
  const config=c._config?.astronomy;
  if(!moonRouterEnabled(c)||config===false||config?.enabled===false)return original;
+ // Solange WeatherRouter in dieser Sitzung noch nie geantwortet hat (nicht installiert, noch nicht erkannt): unverändert.
+ if(session(c).availability.status!=='ready'&&!moonViewSession(c).result)return original;
  const r=moonRouterData(c,now);
  if(r)return {index:moonPhases.indexOf(r.phase),fraction:r.illumination_percent/100,source:'weather_router'};
  return Number.isFinite(local?.phase)?{index:Math.round(local.phase*8)%8,fraction:local.fraction,source:'router_fallback'}:{index:-1,fraction:null,source:'unavailable'};
@@ -1543,12 +1546,18 @@ export function normalizeRoadValue(raw,field){
  if(!stamp||field.kind==='model'&&!validAt)throw {code:'time_evidence_missing'};
  return {status:raw.freshness?.stale===true?'stale':raw.routing?.degraded===true?'partial':'ready',display_value:label,value:v.value,unit:v.unit,data_time:stamp,valid_at:validAt,station:safeCode(v.station?.station_id)||null,distance_km:num(v.distance_km)??num(v.station?.distance_km),freshness:flag(raw.freshness?.stale)};
 }
+export function roadRingRadius(c){const v=(c?._rawHass||c?._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.config?.pro?.road_station_max_km;return Number.isInteger(v)&&v>=5&&v<=50?v:Number.isInteger(v)&&v>50?50:30;}
+export function normalizeRoadRing(raw){
+ if(raw?.schema!=='weather_router.consumer.road_ring.v1'||raw.contract_version!==1||!Array.isArray(raw.stations))throw {code:'contract_mismatch'};
+ const stations=raw.stations.slice(0,5).filter(x=>x&&typeof x==='object').map(x=>({station_id:safeCode(x.station_id)||null,name:typeof x.name==='string'?x.name.replace(/\s+/g,' ').trim().slice(0,60):null,distance_km:num(x.distance_km),condition_code:Number.isInteger(x.condition_code)?x.condition_code:null,water_film_mm:num(x.water_film_mm),surface_temperature_c:num(x.surface_temperature_c),observed_at:date(x.observed_at),fresh:x.fresh===true}));
+ return {status:raw.status==='available'?'ready':'unavailable',reason:safeCode(raw.reason)||null,stations};
+}
 export function roadWeatherSnapshot(c,now=Date.now()){
  const s=roadSession(c),loc=refLocation(c),avail=session(c).availability.status,same=sameLocation(s.location,loc);
  const rows=ROAD_FIELDS.map(f=>{let r=same?s.rows.find(x=>x.id===f.id):null;if(!r)return {...f,status:'not_checked'};
  const invalid=r.status==='ready'||r.status==='partial'?avail!=='ready'||!connected(hass(c))||(f.kind==='model'?now-Date.parse(r.data_time)>6*3600000||Date.parse(r.valid_at)<now-60000:now-Date.parse(r.data_time)>60*60000):false;
  return {...f,...r,status:invalid?'stale':r.status};});
- return {availability:avail,location_valid:!!loc,running:s.running,checked_at:same?s.finished:null,rows};
+ return {availability:avail,location_valid:!!loc,running:s.running,checked_at:same?s.finished:null,rows,ring:same&&s.ring&&avail==='ready'?s.ring:null};
 }
 export async function refreshRoadWeather(c,{shouldContinue=()=>true,now=Date.now()}={}){
  const s=roadSession(c),diag=session(c);
@@ -1557,7 +1566,7 @@ export async function refreshRoadWeather(c,{shouldContinue=()=>true,now=Date.now
  const loc=refLocation(c);
  if(!loc||diag.availability.status!=='ready'||s.running||diag.busy||refSession(c).running||warningSession(c).running||moonViewSession(c).running||!shouldContinue())return false;
  if(sameLocation(s.location,loc)&&s.attemptAt!==null&&now-s.attemptAt<30000)return false;
- s.location=loc;s.rows=[];s.finished=null;s.attemptAt=now;s.running=true;const epoch=s.epoch;notifyRouterView(c);
+ s.location=loc;s.rows=[];s.ring=null;s.finished=null;s.attemptAt=now;s.running=true;const epoch=s.epoch;notifyRouterView(c);
  try{for(const f of ROAD_FIELDS){
   if(!shouldContinue()||s.epoch!==epoch||!sameLocation(loc,refLocation(c))||diag.availability.status!=='ready')break;
   const cap=diag.catalog.find(x=>x.id===f.id&&eligible(x)&&x.types.includes('value')&&x.contexts.includes('point'));
@@ -1568,6 +1577,12 @@ export async function refreshRoadWeather(c,{shouldContinue=()=>true,now=Date.now
    r=normalizeRoadValue(raw,f);
   }catch(e){r={status:'error',error:safeCode(e?.code)||'road_error'};}
   s.rows.push({id:f.id,...r});notifyRouterView(c);
+ }
+ // 3.9.8: nächste Straßenmessstellen (WR road_ring ab 1.0.7.5); fehlt der Befehl, bleibt es bei der nächsten Messstelle.
+ const ringCap=diag.catalog.find(x=>x.id==='weather.observation.road_surface_condition'&&eligible(x)&&x.contexts.includes('point'));
+ if(ringCap&&shouldContinue()&&s.epoch===epoch&&sameLocation(loc,refLocation(c))&&diag.availability.status==='ready'){
+  try{const raw=await call(hass(c),{type:requestType('road_ring'),contract_version:1,context:{type:'point',latitude:loc.latitude,longitude:loc.longitude},radius_km:roadRingRadius(c),max_stations:3,consumer_id:'weather_station_premium'});
+   s.ring=normalizeRoadRing(raw);}catch(e){s.ring={status:'error',error:safeCode(e?.code)||'road_ring_error',stations:[]};}
  }
  s.finished=new Date().toISOString();return s.rows.length===ROAD_FIELDS.length;
  }finally{s.running=false;notifyRouterView(c);}

@@ -31,10 +31,46 @@ export function localEvidence({flags=[],messwerte=null,sensorWet=false,rainRate=
  const fog=fl.has('fog_possible')||fl.has('mist_possible');
  const wet=rain||wetSensor||saturated;
  const note=drizzle?'am Standort Nieselregen':rain?'am Standort Niederschlag':wetSensor?'am Standort nass (Sensor)':saturated?'am Standort feucht (Luftfeuchte '+Math.round(rh)+' %)':null;
- return {wet,rain,drizzle,saturated,fog,wetSensor,humidity:rh,note,flags:[...fl]};
+ // 3.9.8: bestätigter Niederschlag (gemessen oder von der AIE erkannt, nicht nur „möglich“) – setzt die Fahrbahn auf nass.
+ const rainConfirmed=f.rain_observed===true||(rate!==null&&rate>0)||['light_rain','moderate_rain','heavy_rain','precip_recent'].some(k=>fl.has(k));
+ return {wet,rain,rainConfirmed,drizzle,saturated,fog,wetSensor,humidity:rh,note,flags:[...fl]};
 }
 
-export function assessRoad({obs=null,forecast=null,local=null,max_station_km=null}={}){
+/* 3.9.8 · Fahrbahnzustand aus mehreren DWD-Straßenmessstellen (WeatherRouter road_ring, ab WR 1.0.7.5).
+   Nur frische Messstellen in Reichweite. Glätte (Reif/Schnee/Eis/Glatteis) einer Messstelle zählt immer.
+   Sonst entfernungsgewichtetes Mittel (1/d², d mindestens 1 km) von trocken 0 · feucht/nicht trocken 1 · nass 2:
+   unter 0,5 Trocken, unter 1,5 Feucht, sonst Nass. Fahrbahntemperatur ebenso gewichtet. */
+export const RING_SCORE=Object.freeze({0:0,1:1,7:1,2:2}),SLIPPERY_RANK=Object.freeze({3:1,4:2,5:3,6:4});
+const r2=v=>Math.round(v*100)/100;
+export function combineRoadStations(stations,{max_km=30,now=Date.now()}={}){
+ const age=s=>{const t=Date.parse(s?.observed_at);return Number.isFinite(t)?(now-t)/60000:null;};
+ const use=(Array.isArray(stations)?stations:[]).filter(s=>s&&Number.isInteger(s.condition_code)&&OBS_CODES[s.condition_code]&&n(s.distance_km)!==null&&s.distance_km<=max_km&&age(s)!==null&&age(s)>=-5&&age(s)<=OBS_MAX_AGE_MIN);
+ if(!use.length)return null;
+ const w=s=>1/Math.max(1,s.distance_km)**2,sum=(a,f)=>a.reduce((t,s)=>t+f(s),0);
+ const slip=use.filter(s=>SLIPPERY_RANK[s.condition_code]).sort((a,b)=>SLIPPERY_RANK[b.condition_code]-SLIPPERY_RANK[a.condition_code]||a.distance_km-b.distance_km)[0]||null;
+ let condition,score=null;
+ if(slip)condition=slip.condition_code;
+ else{score=r2(sum(use,s=>w(s)*RING_SCORE[s.condition_code])/sum(use,w));condition=score<0.5?0:score<1.5?1:2;}
+ const temps=use.filter(s=>n(s.surface_temperature_c)!==null);
+ return {condition,temperature:temps.length?r2(sum(temps,s=>w(s)*s.surface_temperature_c)/sum(temps,w)):null,
+  age_min:Math.max(...use.map(age)),station:slip?slip.station_id:use.length===1?use[0].station_id:use.length+' Messstellen',
+  distance_km:slip?slip.distance_km:Math.min(...use.map(s=>s.distance_km)),combined:use.length>1&&!slip,score,
+  stations:use.map(s=>({station_id:s.station_id,name:s.name||null,distance_km:s.distance_km,condition_code:s.condition_code,label:CONDITION_LABELS[OBS_CODES[s.condition_code]],water_film_mm:n(s.water_film_mm),temperature:n(s.surface_temperature_c)}))};
+}
+/* Fahrbahnzustand mit eigener Station: meldet sie Regen oder spricht der Nässesensor an, ist die Fahrbahn am
+   Standort nass – auch wenn die Messstellen trocken melden. Glätte einer Messstelle bleibt unberührt. */
+export function assessRoad(args={}){
+ const a=assessRoadCore(args),local=args.local||null,o=a.station?args.obs:null;
+ const localWet=local?.rain===true||local?.wet_sensor===true;
+ let road_condition=a.road_condition,road_condition_source=road_condition?(o?.combined?'stations':'station'):null;
+ if(localWet&&(road_condition===null||['Trocken','Feucht','Nicht trocken'].includes(road_condition))){
+  road_condition='Nass';road_condition_source='local';
+  const why=local.rain===true?'eigene Station: Niederschlag':'eigene Station: Nässesensor';
+  if(a.road_condition&&a.road_condition!=='Nass')a.evidence=[...a.evidence.filter(x=>!/^Messstelle trocken, /.test(x)),(o?.combined?'Messstellen im Mittel':'Messstelle')+' '+a.road_condition.toLowerCase()+', '+why];
+ }
+ return {...a,road_condition,road_condition_source,stations:o?.stations||null};
+}
+function assessRoadCore({obs=null,forecast=null,local=null,max_station_km=null}={}){
  const evidence=[];
  const far=obs&&n(max_station_km)!==null&&n(obs.distance_km)!==null&&obs.distance_km>max_station_km;
  if(far)evidence.push('Messstelle '+fmt(obs.distance_km)+' km entfernt – außerhalb der eingestellten Reichweite ('+fmt(max_station_km)+' km)');

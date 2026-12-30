@@ -300,5 +300,85 @@
   },
   "level": "measured",
   "kind": "ice"
+ },
+ {
+  "name": "3.9.8: Messstellen trocken, eigene Station Regen → Nass (Quelle eigene Station)",
+  "in": {
+   "obs": {
+    "condition": 0,
+    "temperature": 7.8,
+    "age_min": 20,
+    "station": "3 Messstellen",
+    "distance_km": 3.5,
+    "combined": true
+   },
+   "local": {
+    "temperature": 8,
+    "rain": true,
+    "wet": true,
+    "note": "am Standort Niederschlag"
+   }
+  },
+  "level": "none",
+  "kind": null,
+  "road_condition": "Nass",
+  "road_condition_source": "local"
+ },
+ {
+  "name": "3.9.8: Nässesensor ohne Messstelle → Nass",
+  "in": {
+   "local": {
+    "temperature": 8,
+    "wet_sensor": true,
+    "wet": true,
+    "note": "am Standort nass (Sensor)"
+   }
+  },
+  "level": "none",
+  "kind": null,
+  "road_condition": "Nass",
+  "road_condition_source": "local"
+ },
+ {
+  "name": "3.9.8: nur gesättigte Luft ändert den gemessenen Zustand nicht",
+  "in": {
+   "obs": {
+    "condition": 0,
+    "temperature": 7.8,
+    "age_min": 20,
+    "station": "A1",
+    "distance_km": 3.5
+   },
+   "local": {
+    "temperature": 8,
+    "wet": true,
+    "note": "am Standort feucht (Luftfeuchte 98 %)"
+   }
+  },
+  "level": "none",
+  "kind": null,
+  "road_condition": "Trocken",
+  "road_condition_source": "station"
+ },
+ {
+  "name": "3.9.8: gemessene Glätte bleibt trotz eigenem Regen",
+  "in": {
+   "obs": {
+    "condition": 6,
+    "temperature": -1,
+    "age_min": 10,
+    "station": "A2",
+    "distance_km": 20
+   },
+   "local": {
+    "temperature": 0,
+    "rain": true,
+    "wet": true
+   }
+  },
+  "level": "measured",
+  "kind": "ice",
+  "road_condition": "Glatteis",
+  "road_condition_source": "station"
  }
 ]

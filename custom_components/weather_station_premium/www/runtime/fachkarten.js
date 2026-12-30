@@ -4,14 +4,14 @@ import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard,POLLEN_CAPS,poll
    Verlaufsgrafik, Detailzeilen, Ergebnis-/Quellenzeile. Daten nur über WeatherRouter (station_series,
    Straßenwetter-Abruf, Warnungen) und die eigene Station. Messung, Modell, Warnung und Einschätzung
    werden getrennt ausgewiesen; ohne Daten erscheint „nicht verfügbar“ statt einer erfundenen Aussage. */
-import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.9.2';
+import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.9.8';
 import {motionSummary} from './precip-motion.js?v=3.8.62';
 import {stationLabel} from './dwd-map.js?v=3.9.1';
 import {mountMap,destroyMap} from './map-engine.js?v=3.9.7';
-import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.8.62';
+import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.9.8';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.8.62';
-import {roadInputs} from './dwd-messages.js?v=3.8.62';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.9.8';
+import {roadInputs} from './dwd-messages.js?v=3.9.8';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -200,6 +200,14 @@ export function prefetchFachkarten(c,now=Date.now()){
  return true;
 }
 
+/* 3.9.8: Herkunft des Fahrbahnzustands sichtbar: eigene Station, Mittel mehrerer Messstellen, eine Messstelle oder Prognose. */
+export function roadConditionSub(a,fcLabel=null){
+ const where=a.stations?.length>1?a.stations.length+' Messstellen':a.station?'Messstelle '+a.station:'';
+ if(a.road_condition_source==='local')return 'Eigene Station: '+(/Niesel/.test(a.local_note||'')?'Nieselregen':/Niederschlag/.test(a.local_note||'')?'Niederschlag':'Nässesensor')+(a.stations?.length||a.station?' · DWD '+where+': '+(a.stations?.length?[...new Set(a.stations.map(x=>x.label.toLowerCase()))].join('/'):'gemessen'):'');
+ if(a.road_condition_source==='stations')return 'Gemessen · gewichtetes Mittel aus '+where+(a.local_note?' · '+a.local_note:'');
+ if(a.road_condition)return 'Gemessen'+(a.station?' · Messstelle '+a.station:'')+(a.local_note?' · '+a.local_note:'');
+ return (fcLabel?'DWD-Prognose (SWSMOS)':'')+(a.local_note?(fcLabel?' · ':'')+a.local_note:'');
+}
 export async function roadCard(c,now=Date.now()){
  if(roadWeatherSnapshot(c))refreshRoadWeather(c).catch(()=>false);else await refreshRoadWeather(c).catch(()=>false);
  const snap=roadWeatherSnapshot(c),inp=roadInputs(c,snap,now),a=assessRoad(inp);
@@ -209,18 +217,19 @@ export async function roadCard(c,now=Date.now()){
  const ws=c._wind?.('wind_speed')??localNum(c,'wind_speed'),wd=localNum(c,'wind_direction');
  const crossing=pts.find((p,i)=>i&&p.t-pts[i-1].t<=3600000&&Number.isFinite(p.v)&&Number.isFinite(pts[i-1].v)&&(p.v>0)!==(pts[i-1].v>0));
  const complete=pts.length>=6&&pts.every((p,i)=>Number.isFinite(p.v)&&(!i||p.t-pts[i-1].t===3600000));
- return fachkarteMarkup({title:FACHKARTEN.road,subtitle:'Fahrbahnmodell und regionale Messwerte via WeatherRouter',
+ return fachkarteMarkup({title:FACHKARTEN.road,subtitle:'Fahrbahnmodell, nahe Messstellen und eigene Station via WeatherRouter',
   notice:!inp.obs&&!pts.length?'Zurzeit liefert WeatherRouter keine Straßenwetterdaten für deinen Standort.':'',
-  kpis:[{icon:'🛣',label:'Fahrbahntemperatur',value:temp!==null?de(temp)+' °C':'—',sub:fromObs?'Messstelle'+(inp.obs.station?' '+inp.obs.station:'')+(inp.obs.distance_km!=null?' · '+Math.round(inp.obs.distance_km)+' km':''):pts.length?'DWD-Prognose (SWSMOS)':'nicht verfügbar',tone:temp!==null&&temp<=0?'cold':''},
-   {icon:'🛣',label:'Fahrbahnzustand',value:a.road_condition||fcLabel||'—',sub:(a.road_condition?'Gemessen'+(a.station?' · Messstelle '+a.station:''):fcLabel?'DWD-Prognose (SWSMOS)':'')+(a.local_note?' · '+a.local_note:''),tone:a.level==='measured'?'alert':a.local_note?'warn':''}],
+  kpis:[{icon:'🛣',label:'Fahrbahntemperatur',value:temp!==null?de(temp)+' °C':'—',sub:fromObs?(inp.obs.combined?'Gewichtetes Mittel aus '+inp.obs.station:'Messstelle'+(inp.obs.station?' '+inp.obs.station:'')+(inp.obs.distance_km!=null?' · '+de(inp.obs.distance_km,1)+' km':'')):pts.length?'DWD-Prognose (SWSMOS)':'nicht verfügbar',tone:temp!==null&&temp<=0?'cold':''},
+   {icon:'🛣',label:'Fahrbahnzustand',value:a.road_condition||fcLabel||'—',sub:roadConditionSub(a,fcLabel),tone:a.level==='measured'?'alert':a.local_note||a.road_condition_source==='local'?'warn':''}],
   chart:{title:'Fahrbahntemperatur – Verlauf',hint:'(nächste 6 Stunden · DWD-Prognose)',svg:chartSVG(pts,{min:lo,max:hi,zero:0,from:now,to:now+6*3600000,xTicks:hourTicks(now,6,2),yTicks:[[Math.ceil(hi)-1,'+'+(Math.ceil(hi)-1)+' °C'],[0,'0 °C'],[Math.floor(lo)+1,(Math.floor(lo)+1)+' °C']]})},
   rows:[{icon:'🌡',label:'Lufttemperatur (eigene Station)',value:localNum(c,'temperature')!==null?de(localNum(c,'temperature'))+' °C':'—'},
    {icon:'💧',label:'Taupunkt (eigene Station)',value:localNum(c,'dew_point')!==null?de(localNum(c,'dew_point'))+' °C':'—'},
    {icon:'≋',label:'Wind (eigene Station)',value:!Number.isFinite(ws)?'—':ws===0?'Windstill':(dir(wd)?dir(wd)+' · ':'')+de(ws,0)+' km/h'},
+   ...(a.stations?.length?[{icon:'⌖',label:'Messstellen (DWD, gemessen)',value:a.stations.map(x=>(x.name||x.station_id)+' '+de(x.distance_km,1)+' km: '+x.label+(x.water_film_mm>0?' ('+de(x.water_film_mm,1)+' mm Wasser)':'')).join(' · ')}]:[]),
    {icon:'⚠',label:'Bewertung',value:a.level!=='none'||a.road_condition?a.label:'—',tone:a.level==='none'?'':'warn'},
    {icon:crossing?crossing.v<=0?'↘':'↗':'→',label:'Prognose',value:crossing?(crossing.v<=0?'0 °C oder kälter ab ':'Über 0 °C ab ')+hm(crossing.t):complete?(pts.every(p=>p.v>0)?'Bleibt über 0 °C':'Bleibt bei 0 °C oder darunter'):'—'}],
   result:a.evidence?.filter(Boolean).join(' · ')||'',
-  footer:'Messung: DWD-Straßenmessstelle · Prognose: DWD SWSMOS · lokal: eigene Station · über WeatherRouter'});
+  footer:'Messung: bis zu 3 DWD-Straßenmessstellen (entfernungsgewichtet) · Prognose: DWD SWSMOS · lokal: eigene Station · über WeatherRouter'});
 }
 export async function iceCard(c,now=Date.now()){
  const [cs,ts]=await Promise.all([series(c,'weather.point.road_surface_condition',12),series(c,'weather.point.road_surface_temperature',12)]);

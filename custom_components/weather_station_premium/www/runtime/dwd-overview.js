@@ -3,7 +3,7 @@
    WeatherRouter reference and warning sessions; it starts no request,
    no timer and stores no weather data. Local values are shown as local
    measurements beside the reference, never corrected or substituted. */
-import {dwdReferenceSnapshot,dwdInstrumentRows,dwdInstrumentsEnabled,dwdWarningSnapshot,dwdWarningLabel} from './pro-diagnostics.js?v=3.9.2';
+import {dwdReferenceSnapshot,dwdInstrumentRows,dwdInstrumentsEnabled,dwdWarningSnapshot,dwdWarningLabel} from './pro-diagnostics.js?v=3.9.8';
 import {DWD_OVERVIEW} from './views.js?v=3.8.62';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

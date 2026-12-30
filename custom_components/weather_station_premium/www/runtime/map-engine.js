@@ -5,13 +5,13 @@
    interne Karte; der Wunsch bleibt gespeichert. Inhalte und Datenabrufe bleiben hier, PME zeichnet nur.
    Die PME bekommt nur vier Consumer-Befehle über die vorhandene HA-Verbindung; keine Adressen, keine zweite Verbindung. */
 import {mountDwdMap,updateDwdMap,destroyDwdMap,refreshDwdRadar,setDwdMapStyle,readMapStyle,normalizeMapStyle,mapFeatures,radarFromResolution,radarSmooth,destination,MAP_STYLES,MAPLIBRE_VERSION,dwdMapCSS} from './dwd-map.js?v=3.9.1';
-import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot,updateOptionalRouter,updateDwdWarnings,stationRing,precipitationMotion,riverGauges,locationContext} from './pro-diagnostics.js?v=3.9.2';
+import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot,updateOptionalRouter,updateDwdWarnings,stationRing,precipitationMotion,riverGauges,locationContext} from './pro-diagnostics.js?v=3.9.8';
 import {parseOperaProtocolUrl,haAccessToken} from './radar-opera.js?v=3.8.62';
-import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.8.62';
+import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.9.8';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
-export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.7',PME_PROFILE='WSP-DEV';
+export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.8',PME_PROFILE='WSP-DEV';
 /* Erprobung Schritt für Schritt: nur diese Ansichten dürfen PME benutzen. Warnungscenter und Vorschaubilder bleiben intern. */
 export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';

@@ -4,7 +4,7 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
-import {localEvidence} from './dwd-road.js?v=3.8.62';
+import {localEvidence,combineRoadStations} from './dwd-road.js?v=3.9.8';
 import {warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.62';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
@@ -100,7 +100,7 @@ const ok=r=>r&&(r.status==='ready'||r.status==='partial');
 export function roadInputs(c,snapshot,now=Date.now()){
  const row=id=>snapshot?.rows?.find(r=>r.id===id),oc=row(ROAD_IDS.obsCond),ot=row(ROAD_IDS.obsTemp),fc=row(ROAD_IDS.fcCond),ft=row(ROAD_IDS.fcTemp);
  const age=r=>ok(r)&&Date.parse(r.data_time)?(now-Date.parse(r.data_time))/60000:null;
- const obs=ok(oc)||ok(ot)?{condition:ok(oc)?oc.value:null,temperature:ok(ot)?ot.value:null,age_min:age(oc)??age(ot),station:(ok(oc)?oc.station:null)||(ok(ot)?ot.station:null),distance_km:(ok(oc)?oc.distance_km:null)??(ok(ot)?ot.distance_km:null)}:null;
+ const single=ok(oc)||ok(ot)?{condition:ok(oc)?oc.value:null,temperature:ok(ot)?ot.value:null,age_min:age(oc)??age(ot),station:(ok(oc)?oc.station:null)||(ok(ot)?ot.station:null),distance_km:(ok(oc)?oc.distance_km:null)??(ok(ot)?ot.distance_km:null)}:null;
  const forecast=ok(fc)&&Date.parse(fc.valid_at)?{condition:fc.value,temperature:ok(ft)?ft.value:null,hours_ahead:(Date.parse(fc.valid_at)-now)/3600000}:null;
  const num=k=>{const st=typeof c?._state==='function'?c._state(k):null;const v=Number(st?.state);return st&&Number.isFinite(v)?v:null;};
  const on=k=>{const st=typeof c?._state==='function'?c._state(k):null;return st?st.state==='on':null;};
@@ -108,7 +108,10 @@ export function roadInputs(c,snapshot,now=Date.now()){
  const ev=localEvidence(aieLocal(c,{sensorWet:wet,rainRate:num('rain_rate')}));
  const cfg=(c?._rawHass||c?._hass)?.states?.['sensor.wetterstation_konfiguration']?.attributes?.config?.pro?.road_station_max_km;
  const max_station_km=Number.isInteger(cfg)&&cfg>=5&&cfg<=100?cfg:30;
- return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet:ev.wet,flags:ev.flags,note:ev.note},evidence:ev,max_station_km};
+ // 3.9.8: mehrere Messstellen (WR road_ring) vor der einzelnen nächsten Messstelle; Temperatur notfalls aus der Einzelabfrage.
+ const multi=snapshot?.ring?.status==='ready'?combineRoadStations(snapshot.ring.stations,{max_km:max_station_km,now}):null;
+ const obs=multi?{...multi,temperature:multi.temperature??single?.temperature??null}:single;
+ return {obs,forecast,local:{temperature:num('temperature'),dew_point:num('dew_point'),rain_rate:num('rain_rate'),wet:ev.wet,rain:ev.rainConfirmed,wet_sensor:ev.wetSensor,flags:ev.flags,note:ev.note},evidence:ev,max_station_km};
 }
 /* AIE-Zustände und Messwerte der eigenen Station (gleiche Quellen wie road.py). */
 export function aieLocal(c,{sensorWet=false,rainRate=null}={}){

@@ -1,5 +1,5 @@
 import {graphicQualityMarkup,normalizeGraphicQuality} from './graphic-quality.js?v=3.9.2';
-import {routerSensorPreferenceMarkup,paintRouterSensorPreference,locationContext} from './pro-diagnostics.js?v=3.9.2';
+import {routerSensorPreferenceMarkup,paintRouterSensorPreference,locationContext} from './pro-diagnostics.js?v=3.9.8';
 import {mapStyleSetting,mapStyleClick,renderMapStyleThumbs} from './dwd-map.js?v=3.9.1';
 import {mapEngineSetting,mapEngineClick,bindMapEngineSetting,syncMapStyle} from './map-engine.js?v=3.9.7';
 import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.13';
