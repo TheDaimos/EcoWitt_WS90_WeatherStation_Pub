@@ -1,3 +1,4 @@
+# V3.9.4 DEV · Keine neue YAML-Option. Neu: Kartengröße Normal · Groß · Vollbild direkt auf der Karte (Normal/Groß je Browser gespeichert) und echtes Himmelslicht der Premium Map Engine.
 # V3.9.3 DEV · Keine neue YAML-Option. Neu ist die Einstellung „Gelände“ (Aus · Schattierung · Schattierung und 3D) der Premium Map Engine; sie wird je Browser in den Einstellungen gespeichert wie der Kartenstil, nicht in YAML.
 # V3.9.2 DEV · Keine neue YAML-Option. Mondphasen, Mondfenster, Astronomie-Vorschau und Blutmond werden von der Dynamic Lunar Engine aus zwei Original-Mastern berechnet; die Grafikqualität (Normal/High/Extra High) gilt dafür unverändert.
 # V3.9.1 DEV · Keine neue YAML-Option. Kartengesten bleiben nach einem Drei-Finger-Screenshot unter Android bedienbar.

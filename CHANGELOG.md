@@ -1,3 +1,15 @@
+## 3.9.4 – 2026-12-30 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.3 (`bc482e4`).
+- **Echtes Himmelslicht auf der Premiumkarte:** Sonne und Mond werden aus Standort und Uhrzeit berechnet (`engine.sunAt`/`moonAt`) und mit `setLighting('auto', …)` an die PME gegeben. Bisher stand die Sonne fest im Stilprofil „Tag“ (40° hoch, WSW) – auch nachts.
+  - Gesetzt beim Aufbau, nach jeder Kamerabewegung und einmal pro Minute; Zeitgeber wird beim Abbau gelöscht.
+  - Optional angefragt: `core.lighting`, `celestial.sun_moon`, `celestial.stars`. Ohne Freigabe bleibt alles wie bisher.
+- **Kartengröße Normal · Groß · Vollbild:** Bedienfeld oben links auf der Karte, für PME und interne Karte.
+  - Groß wird je Browser gespeichert (`wsp.dwd.map.size.v1`), Vollbild nie.
+  - Vollbild über die Vollbild-Schnittstelle des Browsers; ohne sie (iPhone, Companion-App) als eigene oberste Ebene über dem ganzen Bildschirm. Esc bzw. Verlassen führt auf die vorige Größe zurück, der Dialog bleibt offen.
+  - Im Vollbild liegen Fußzeile und Quellenvermerk vollständig in der Kartenfläche; Knöpfe auf Touch-Geräten 44 px.
+- Interne Kartenengine ohne PME wie bisher. Keine neue YAML-Option.
+- Prüfungen: `test-v394-sky-size.mjs` (5) und `ha-map-v394.py` im echten Home Assistant mit PME 0.11.7-dev ([Prüfbericht](docs/V3.9.4-HIMMEL-GROESSE/PRUEFBERICHT.md)). Leistung auf dem Telefon beurteilt nur Christian.
+
 ## 3.9.3 – 2026-12-29 · DEV
 Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.2 (`53390c2`).
 - **Gelände auf der Premiumkarte:** neue Einstellung „Gelände“ mit *Aus · Schattierung · Schattierung und 3D*, Vorgabe Schattierung.

@@ -1,3 +1,15 @@
+**V3.9.4 DEV · Himmelslicht und Kartengröße (30.12.2026).** Alles in `frontend/map-engine.js`:
+- `skyLight(s)` setzt Sonne/Mond über `setLighting('auto', sun, moon, {time, lngLat})`; Aufruf nach Mount, Kamerabewegung, Minutentakt (`s.skyTimer`).
+- `MAP_SIZES`, `chooseMapSize()`, `ensureSize()`, `enterFull()`/`leaveFull()`; Ersatz-Vollbild als `dialog.wsp-map-layer` (Kartenfläche zieht um und kehrt über einen Kommentar-Marker zurück).
+
+Prüfen:
+- `node --test frontend/tests/test-v394-sky-size.mjs`
+- echtes HA: `python frontend/tests/ha-map-v394.py --pme <premium-map-engine-dev mit dist/> --shots …` (Voraussetzungen wie 3.9.3)
+
+Leistung auf dem Telefon beurteilt nur Christian. Rückfall 3.9.3 `bc482e4`.
+
+---
+
 **V3.9.3 DEV · Gelände auf der Premiumkarte (29.12.2026).** Alles in `frontend/map-engine.js`:
 - `TERRAIN_*`, `terrainScene()`, `chooseTerrain()`, `terrainState()`; Einstellung in `mapEngineSetting()`.
 - PME-Funktion `terrain.relief3d` optional.

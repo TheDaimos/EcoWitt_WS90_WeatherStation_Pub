@@ -11,7 +11,7 @@ import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.8.62';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
-export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.3',PME_PROFILE='WSP-DEV';
+export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.4',PME_PROFILE='WSP-DEV';
 /* Erprobung Schritt für Schritt: nur diese Ansichten dürfen PME benutzen. Warnungscenter und Vorschaubilder bleiben intern. */
 export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -19,7 +19,7 @@ export const RETRY_DELAYS=Object.freeze([15000,60000,300000]); // höchstens dre
 const RADAR_MS=300000,LOST_MS=45000,CONTEXT_MS=12000;
 /* Bereit heißt: erster vollständiger Aufbau. Die Karte ist schon vorher zu sehen; langsame Netze und Geräte bekommen Zeit. */
 const LIMITS={handshakeTimeout:6000,loadTimeout:30000,readyTimeout:45000};
-const REQUEST={required:['core.map','data.weather_station'],optional:['precipitation.radar_tiles','hazard.areas','hydrology.gauges','terrain.relief3d'],dataContracts:{'pme.layers':[1],'weather_router.consumer':[1,2]}};
+const REQUEST={required:['core.map','data.weather_station'],optional:['precipitation.radar_tiles','hazard.areas','hydrology.gauges','terrain.relief3d','core.lighting','celestial.sun_moon','celestial.stars'],dataContracts:{'pme.layers':[1],'weather_router.consumer':[1,2]}};
 /* Gleichnamige Premiumstile sind in beiden Engines vorhanden; die übrigen bekommen den nächstliegenden. */
 export const PME_THEMES=Object.freeze({platin:'platin',bronze:'bronze',graphit:'graphit',mitternacht:'mitternacht',positron:'meteo-light',liberty:'aurora-color',bright:'aurora-light',dark:'meteo-dark',fiord:'aurora-dark'});
 
@@ -72,6 +72,78 @@ function terrainNote(c,s){
 }
 /** Einstellung „Gelände“ wurde geändert: speichern und eine offene PME-Karte ohne Neuaufbau umstellen. */
 export function chooseTerrain(c,v){const t=saveTerrain(v);const s=sessions.get(c);if(s)applyTerrain(c,s);changed();return t;}
+
+/* ---------- Himmelslicht (3.9.4) ----------
+   Sonne, Mond, Dämmerung und Sterne für die echte Uhrzeit und die Kartenmitte. Ohne diesen Aufruf zeigt die PME
+   ihr festes Lichtprofil „Tag“ (Sonne 40° hoch im Westsüdwesten) – auch nachts. Gerechnet wird mit der Ephemeride
+   der Engine (sunAt/moonAt), erneuert jede Minute und nach dem Verschieben der Karte. Ältere Engines ohne
+   sunAt behalten ihr Profil. */
+const SKY_MS=60000;
+export function skyLight(s,time=Date.now()){
+ const eng=s?.card?.engine,map=s?.card?.map;if(s?.engine!=='pme'||!map?.setLighting||typeof eng?.sunAt!=='function')return null;
+ try{const at=map.getCamera().center,sun=eng.sunAt(time,at),moon=eng.moonAt?.(time,at)??null;map.setLighting('auto',sun,moon,{time,lngLat:at});s.skyAt=time;return {sun,moon};}catch{return null;}
+}
+
+/* ---------- Kartengröße (3.9.4): Normal · Groß · Vollbild ----------
+   Normal und Groß gelten je Browser (wie der Kartenstil); Vollbild ist ein vorübergehender Zustand. Vollbild nutzt die
+   Vollbild-Schnittstelle des Browsers und sonst eine bildschirmfüllende Fläche (z. B. Companion-App, iPhone).
+   Im Vollbild wandern Fußzeile und Quellenvermerk in die Kartenfläche, damit der Vermerk sichtbar bleibt. */
+const SIZE_KEY='wsp.dwd.map.size.v1';
+export const MAP_SIZES=Object.freeze([['normal','Normal'],['large','Groß'],['full','Vollbild']]);
+let volatileSize=null;
+export function readMapSize(){try{const v=globalThis.localStorage?.getItem(SIZE_KEY)??volatileSize;return v==='large'?'large':'normal';}catch{return volatileSize==='large'?'large':'normal';}}
+function saveMapSize(v){volatileSize=v;try{globalThis.localStorage?.setItem(SIZE_KEY,v);}catch{}}
+function sizeShown(s){return s.full?'full':readMapSize();}
+function paintSize(s){
+ const slot=s.slot;slot.dataset.mapSize=sizeShown(s);
+ for(const b of slot.querySelectorAll(':scope>.wsp-map-size [data-map-size]'))b.setAttribute('aria-pressed',String(b.dataset.mapSize===sizeShown(s)));
+}
+function ensureSize(c,s){
+ const slot=s.slot;if(!slot?.isConnected)return;let box=slot.querySelector(':scope>.wsp-map-size');
+ if(!box){
+  box=document.createElement('div');box.className='wsp-map-size';box.setAttribute('role','group');box.setAttribute('aria-label','Kartengröße');
+  box.innerHTML=MAP_SIZES.map(([v,l])=>'<button type="button" data-map-size="'+v+'" aria-pressed="false">'+l+'</button>').join('');
+  for(const ev of ['pointerdown','touchstart','wheel','dblclick'])box.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-map-size]');if(!b)return;e.preventDefault();e.stopPropagation();chooseMapSize(c,b.dataset.mapSize);});
+  slot.append(box);
+ }
+ paintSize(s);
+}
+/** Größe wählen; bei offener Karte sofort wirksam, ohne Neuaufbau. */
+export function chooseMapSize(c,v){
+ const s=sessions.get(c);if(!s){if(v!=='full')saveMapSize(v);return v;}
+ if(v==='full'){if(!s.full)enterFull(c,s);}else{saveMapSize(v);if(s.full)leaveFull(s);}
+ paintSize(s);resized(s);return v;
+}
+function resized(s){const go=()=>{try{const gl=s.card?.map?.map||(s.engine==='own'?s.raw:null);gl?.resize?.();}catch{}};requestAnimationFrame(go);setTimeout(go,350);}
+function enterFull(c,s){
+ const slot=s.slot;s.full=true;s.fullHome={foot:slot._foot?.parentNode?[slot._foot.parentNode,slot._foot.nextSibling]:null};
+ const dock=document.createElement('div');dock.className='wsp-map-dock';if(slot._foot)dock.append(slot._foot);if(slot._credits)dock.append(slot._credits);slot.append(dock);s.dock=dock;
+ const native=slot.requestFullscreen&&document.fullscreenEnabled!==false;
+ /* Ohne Vollbild-Schnittstelle (iPhone, manche WebViews): eigene modale Ebene ganz oben. Ein position:fixed im
+    Kartendialog bliebe in dessen Rahmen gefangen. Die Kartenfläche zieht samt Zeichenfläche um und kehrt danach zurück. */
+ const pseudo=()=>{
+  if(!s.full)return;const layer=document.createElement('dialog');layer.className='wsp-map-layer';layer.setAttribute('aria-label','Karte im Vollbild');
+  const mark=document.createComment('wsp-map-slot');slot.before(mark);s.mark=mark;(slot.getRootNode()?.host?slot.getRootNode():slot.ownerDocument.body).append(layer);
+  layer.append(slot);layer.addEventListener('cancel',e=>{e.preventDefault();chooseMapSize(c,readMapSize());});
+  try{layer.showModal();}catch{layer.setAttribute('open','');}
+  s.layer=layer;slot.classList.add('wsp-map-pseudo-full');s.fullKind='fläche';paintSize(s);resized(s);
+ };
+ s.onKey=e=>{if(e.key==='Escape'&&s.full&&s.fullKind==='fläche'){e.stopPropagation();e.preventDefault();chooseMapSize(c,readMapSize());}};
+ slot.ownerDocument.addEventListener('keydown',s.onKey,true);
+ s.onFs=()=>{const doc=slot.ownerDocument,fs=doc.fullscreenElement;if(!fs&&s.full&&s.fullKind==='browser')chooseMapSize(c,readMapSize());};
+ slot.ownerDocument.addEventListener('fullscreenchange',s.onFs);
+ if(native){s.fullKind='browser';slot.requestFullscreen({navigationUI:'hide'}).then(()=>{resized(s);},()=>{if(s.full)pseudo();});}else pseudo();
+}
+function leaveFull(s){
+ const slot=s.slot,doc=slot.ownerDocument;s.full=false;slot.classList.remove('wsp-map-pseudo-full');
+ if(s.layer){if(s.mark?.parentNode){s.mark.replaceWith(slot);}try{s.layer.close();}catch{}s.layer.remove();s.layer=null;s.mark=null;}
+ doc.removeEventListener('keydown',s.onKey,true);doc.removeEventListener('fullscreenchange',s.onFs);
+ if(s.fullKind==='browser'&&doc.fullscreenElement)doc.exitFullscreen?.().catch(()=>{});
+ s.fullKind=null;
+ /* Fußzeile und Vermerk wieder unter die Karte */
+ if(s.dock){const after=slot;if(slot._credits)after.after(slot._credits);if(slot._foot)after.after(slot._foot);s.dock.remove();s.dock=null;}
+}
 
 /* ---------- Zustände ---------- */
 export const ENGINE_STATES=Object.freeze({
@@ -194,7 +266,7 @@ async function start(c,s){
 async function useOwn(c,s,code){
  if(sessions.get(c)!==s)return null;const mine=++s.turn;dropPme(s);clearFrame(s);s.engine='own';s.phase=null;s.slot.dataset.mapEngine='own';
  const map=await mountDwdMap(c,s.slot,ownState(s.state),{style:s.style});if(sessions.get(c)!==s||s.turn!==mine)return map;
- s.raw=map;if(map&&s.camera)try{map.jumpTo(s.camera);}catch{}
+ s.raw=map;if(map&&s.camera)try{map.jumpTo(s.camera);}catch{}ensureSize(c,s);
  note(c,s,code);if(code)planRetry(c,s,code);changed();return map;
 }
 /* Nur Felder der internen Karte; Radar holt sie selbst. */
@@ -216,7 +288,7 @@ async function usePme(c,s,{keep=false}={}){
   s.card=card;s.raw=card.map;s.engine='pme';s.phase=null;s.since=Date.now();known.code=null;known.engine=card.engine?.PME_VERSION||null;
   s.slot.dataset.mapState='ready';s.slot.dataset.mapEngine='pme';
   if(!s.camera)card.map.fitBounds(f.bounds,{padding:18,duration:0});
-  creditsBelow(s,card);watch(c,s);terrainNote(c,s);draw(c,s,true);refreshPmeRadar(c,s);changed();return card.map;
+  creditsBelow(s,card);watch(c,s);terrainNote(c,s);skyLight(s);ensureSize(c,s);if(s.full&&s.dock&&s.slot._foot&&!s.dock.contains(s.slot._foot))s.dock.append(s.slot._foot,s.slot._credits);draw(c,s,true);refreshPmeRadar(c,s);changed();return card.map;
  }catch(e){
   if(!live()){link?.dispose();return null;}
   const code=e?.code&&String(e.code).includes('.')?e.code:'core.init_failed';known.code=code;
@@ -248,11 +320,12 @@ function watch(c,s){
  s.offs.push(link.on('code',({code})=>{if(code==='browser.context_lost')later(CONTEXT_MS,()=>link.codes.includes(code),code);}),
   link.on('feature',f=>{s.limited.add(f);changed();}),
   link.on('connection',({ok,code})=>{if(ok)clearTimeout(s.watch);else later(LOST_MS,()=>link.online===false&&online(hassOf(c)),code||'pme.unavailable');}),
-  card.map.on('camera',()=>{clearTimeout(s.moveTimer);s.moveTimer=setTimeout(()=>refreshPmeRadar(c,s),240);}));
+  card.map.on('camera',()=>{clearTimeout(s.moveTimer);s.moveTimer=setTimeout(()=>{refreshPmeRadar(c,s);skyLight(s);},240);}));
+ clearInterval(s.skyTimer);s.skyTimer=setInterval(()=>{if(sessions.get(c)===s&&s.engine==='pme')skyLight(s);},SKY_MS);
 }
 function clearFrame(s){s.slot._foot?.remove();s.slot._credits?.remove();delete s.slot._foot;delete s.slot._credits;}
 function dropPme(s){
- clearTimeout(s.watch);clearTimeout(s.moveTimer);for(const off of s.offs.splice(0))try{off?.();}catch{}
+ clearTimeout(s.watch);clearTimeout(s.moveTimer);clearInterval(s.skyTimer);for(const off of s.offs.splice(0))try{off?.();}catch{}
  if(s.card){try{s.card.destroy();}catch{}s.card=null;s.raw=null;}
 }
 function switchToOwn(c,s,code){
@@ -320,7 +393,7 @@ export function updateMap(c,state){
 export function refreshRadar(c){const s=sessions.get(c);if(s?.engine==='pme')refreshPmeRadar(c,s);else if(!s||s.engine==='own')refreshDwdRadar(c);}
 export function destroyMap(c){
  const s=sessions.get(c);sessions.delete(c);
- if(s){s.turn++;clearTimeout(s.timer);dropPme(s);s.link?.dispose();s.link=null;const pme=s.engine!=='own';delete s.slot.dataset.mapEngine;if(pme){delete s.slot.dataset.mapState;clearFrame(s);}}
+ if(s){s.turn++;clearTimeout(s.timer);if(s.full)leaveFull(s);dropPme(s);s.link?.dispose();s.link=null;const pme=s.engine!=='own';delete s.slot.dataset.mapEngine;delete s.slot.dataset.mapSize;s.slot.querySelector(':scope>.wsp-map-size')?.remove();if(pme){delete s.slot.dataset.mapState;clearFrame(s);}}
  destroyDwdMap(c);if(s)changed();
 }
 /** Karte verlässt die Seite (Dashboardwechsel): PME-Karte und Anmeldung beenden; bei Rückkehr entsteht sie neu. */
@@ -436,6 +509,22 @@ export const mapEngineCSS=`
 .wsp-map-terrain>small[data-terrain-setting-note]{color:#f1d395}.wsp-map-terrain>small[hidden]{display:none}
 .dwd-map-foot .wsp-terrain-note{flex:0 0 100%;margin:2px 0 0;font:400 11px/1.4 system-ui;color:#f1d395}
 .dwd-map-foot .wsp-terrain-note[hidden]{display:none}
+.dwd-map-slot[data-map-size=large]{height:clamp(380px,68vh,760px)!important;min-height:380px!important}
+.dwd-map-slot[data-map-size=full]{height:100%!important;min-height:0!important;margin:0!important;border-radius:0!important;border:0!important}
+.dwd-map-slot:fullscreen{width:100vw;height:100vh;background:#0b1322}
+.wsp-map-layer{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#0b1322;overflow:hidden}
+.wsp-map-layer::backdrop{background:#0b1322}
+.dwd-map-slot.wsp-map-pseudo-full{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;border:0!important;padding-top:env(safe-area-inset-top)!important}
+.wsp-map-size{position:absolute;top:8px;left:8px;z-index:5;display:flex;gap:2px;padding:2px;border:1px solid #c9a76599;border-radius:9px;background:#0b1322d9;box-shadow:0 2px 8px #0008}
+.wsp-map-size button{min-height:30px;padding:3px 10px;border:0;border-radius:7px;background:none;color:#dfe6f0;font:500 12px/1 system-ui;cursor:pointer}
+.wsp-map-size button[aria-pressed=true]{background:#1f4f80;color:#fff;box-shadow:inset 0 0 0 1px #c9a76566}
+.wsp-map-size button:focus-visible{outline:2px solid #f1d395;outline-offset:1px}
+@media (pointer:coarse){.wsp-map-size button{min-height:44px;min-width:44px;font-size:13px}}
+.wsp-map-pseudo-full .wsp-map-size{top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left))}
+.wsp-map-pseudo-full .wsp-map-size button{min-height:44px;min-width:44px;font-size:13px}
+.dwd-map-slot[data-map-state=no_webgl] .wsp-map-size,.dwd-map-slot[data-map-state=loading] .wsp-map-size{display:none}
+.wsp-map-dock{position:absolute;left:0;right:0;bottom:0;z-index:5;max-height:38%;overflow:auto;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(#0b132200,#0b1322e6 22%)}
+.wsp-map-dock .dwd-map-foot{margin:0}.wsp-map-dock .dwd-map-credits{margin:4px 0 0}
 .dwd-map-credits .maplibregl-ctrl.maplibregl-ctrl-attrib{background:transparent}
 `;
 /** Beide Stilblöcke für einen fremden Platz (Labor). */
