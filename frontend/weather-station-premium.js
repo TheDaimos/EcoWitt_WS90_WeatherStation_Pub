@@ -25,7 +25,7 @@ import {assessHazards,hazardsCSS} from './hazards.js?v=3.8.62';
 import {assessRoad} from './dwd-road.js?v=3.8.62';
 import {fachkarteClick,fachkartenCSS,prefetchFachkarten,cachedMotionSummary,cachedMotion,cachedForecastHazards,cachedRing,cachedSeasonal,cachedGauges} from './fachkarten.js?v=3.8.62';
 import {dwdMapCSS} from './dwd-map.js?v=3.9.1';
-import {mountMap,updateMap,destroyMap,refreshRadar,suspendMap,resumeMap,noticeHass,mapEngineCSS} from './map-engine.js?v=3.9.5';
+import {mountMap,updateMap,destroyMap,refreshRadar,suspendMap,resumeMap,noticeHass,mapEngineCSS} from './map-engine.js?v=3.9.6';
 import {rainSetup,rainPackage,rainStatistics} from './rain-setup.js?v=2.4.0';
 import {diagnosticCSS,diagnosticMarkup,updateDiagnostics,openDiagnostic,diagnosticPeriod,copyDiagnostic} from './diagnostics.js?v=3.0.11';
 import {resolveLatest,locationContext,refreshRoadWeather,roadWeatherSnapshot,openProDiagnostics,proDiagnosticClick,proDiagnosticCSS,rememberProDiagnosticParent,restoreProDiagnosticParent,forgetProDiagnosticParent,openDwdReference,dwdReferenceClick,dwdReferenceCSS,updateOptionalRouter,stopOptionalRouter,updateDwdInstrumentReferences,paintDwdInstruments,dwdInstrumentSlot,dwdInstrumentCSS,toggleDwdInstruments,updateDwdWarnings,paintDwdWarnings,warningCatalogue,warningCenterMenu,openDwdWarnings,dwdWarningClick,dwdWarningCSS,openMoonEngine,moonEngineClick,moonEngineCSS,moonRouterEnabled,moonRouterData,moonDisplaySelection,updateOperationalMoon,setMoonRouterPreference,paintRouterSensorPreference,openRoadWeather,roadWeatherClick,dwdWarningSnapshot} from './pro-diagnostics.js?v=3.9.2';
@@ -36,7 +36,8 @@ import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
 import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity,proSettings} from './configuration-model.js?v=3.0.11';
-const TAG='weather-station-premium',VERSION='3.9.5',asset=(n,q='high')=>graphicAsset(n,q);
+const ONE_ZOOM_MIN=.78,ONE_ZOOM_WIDTH=700;
+const TAG='weather-station-premium',VERSION='3.9.6',asset=(n,q='high')=>graphicAsset(n,q);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
@@ -196,6 +197,7 @@ const premium202CSS=`
 @container station (max-width:350px){.shell[data-icon-size=medium]{--instrument-size:48px}}
 /* A shared size cap in the compact one-page overview; four distinct steps even at tight heights. */
 .overview[data-preset=one_pager]{--instrument-size:min(var(--one-wish,72px),96px)}
+.shell[data-one-zoom=true]>.overview:not([hidden]),.shell[data-one-zoom=true]>header:has(~.overview:not([hidden])){zoom:var(--one-zoom,1)}
 .shell[data-icon-size=small] .overview[data-preset=one_pager]{--one-wish:48px;--one-tight-size:32px}
 .shell[data-icon-size=medium] .overview[data-preset=one_pager]{--one-wish:64px;--one-tight-size:40px}
 .shell[data-icon-size=large] .overview[data-preset=one_pager]{--one-wish:80px;--one-tight-size:44px}
@@ -495,7 +497,7 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   const topMinimum=Math.max(160,...panels.slice(0,4).map(panelMinimum)),lowerMinimum=Math.max(skyMinimum,160,...panels.slice(4).map(panelMinimum));
   ov._fitMeasurement={body,topMinimum,lowerMinimum,skyMinimum};
   const wasFit=ov.dataset.oneFit==='true',reserve=body-topMinimum-lowerMinimum-7;
-  let fit=candidate&&!ov._fitLock&&reserve>=(wasFit?0:16);
+  let fit=candidate&&!ov._fitLock&&!(ov._zoom<1)&&reserve>=(wasFit?0:16);
   // Oscillation guard: a third switch under unchanged external geometry locks the safe scroll layout
   // until the viewport, container, card offset or preset really changes.
   if(fit!==wasFit){ov._fitSwitches=(ov._fitSwitches||0)+1;if(ov._fitSwitches>=3){ov._fitLock=true;fit=false;}}
@@ -505,8 +507,29 @@ ha-card::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--
   // Do not feed fitted row heights back into the natural scroll layout.
   if(fit){const next=Math.floor(top),prior=parseFloat(ov.style.getPropertyValue('--one-top'));if(!Number.isFinite(prior)||Math.abs(next-prior)>2)setStyle('--one-top',next+'px');}
   else if(ov.style.getPropertyValue('--one-top'))ov.style.removeProperty('--one-top');
+  this._syncOneZoom(card,ov,cfg,width,height,fit);
   if(this._preset==='one_pager'&&sky)sky.hidden=cfg.show_astronomy===false;
   this._syncLunar();compactAstronomy(this);syncVisibility(this,this._asset);
+ }
+ /* V3.9.6: Tablets (iPad) – passt der One-Pager weder eingepasst noch natürlich in die Höhe, werden Kopf und Instrumente
+    gemeinsam mit CSS-zoom verkleinert (neu umbrochen, keine Information entfällt), höchstens bis ONE_ZOOM_MIN. Darunter bleibt das Scrollen.
+    Nur bei one_pager.fit_screen (Vorgabe an) und ab 700 px Kartenbreite; Telefone bleiben unverändert. Schrittweise Annäherung mit Sperre. */
+ _syncOneZoom(card,ov,cfg,width,height,fit){
+  const shell=card.querySelector('.shell');if(!shell)return;
+  const set=z=>{ov._zoom=z;if(z<1){shell.style.setProperty('--one-zoom',z.toFixed(3));shell.dataset.oneZoom='true';}else{shell.style.removeProperty('--one-zoom');delete shell.dataset.oneZoom;}ov.dataset.oneZoom=z<1?z.toFixed(2):'1';};
+  const geometry=[Math.round(width/8),Math.round(height/8),this._preset].join(':');
+  if(ov._zoomGeometry!==geometry){ov._zoomGeometry=geometry;ov._zoomSteps=0;if(ov._zoom<1){set(1);return;}}
+  const wanted=this._preset==='one_pager'&&cfg.fit_screen!==false&&width>=ONE_ZOOM_WIDTH&&!fit&&!ov.hidden;
+  if(!wanted){if(ov._zoom<1)set(1);return;}
+  if((ov._zoomSteps||0)>=6)return;
+  const cur=ov._zoom||1,total=card.getBoundingClientRect().height;if(!(total>0)||!(height>0))return;
+  let next=cur;
+  if(total>height+1)next=cur*(height-2)/total;
+  else if(cur<1&&total<height-24)next=Math.min(1,cur*(height-2)/total);
+  next=Math.max(ONE_ZOOM_MIN,next); // zu wenig Platz: nicht kleiner als die Untergrenze, den Rest scrollt man wie bisher
+  next=Math.min(1,Math.floor(next*1000)/1000);
+  if(Math.abs(next-cur)<.008)return;
+  ov._zoomSteps=(ov._zoomSteps||0)+1;set(next);
  }
  _miniMetrics(includeTemperature=false){const keys=[...(includeTemperature?['temperature']:[]),'humidity','dew_point','wind_speed','wind_gust','rain','pressure','illuminance','uv_index'];return keys.filter(k=>this._id(k)||(k==='rain'&&this._id('rain_total'))).map(k=>`<button class="mini-metric" data-metric="${k}" data-open="${k}" aria-label="${defs[k][0]} Historie"><ha-icon icon="mdi:${defs[k][1]}"></ha-icon><span class="label">${k==='rain'?'Regen · Sensorwert':defs[k][0]}</span><span class="reading" ${k==='rain'?'data-rain-raw':`data-live="${k}"`}>—</span></button>`).join('');}
  _openViewMenu(){this._warningCenter?.destroy?.();const m=this.shadowRoot.querySelector('.menu');m.hidden=false;m.setAttribute('aria-label','Ansicht auswählen');m.querySelector('.menubox').innerHTML=`<div class="menutitle view-menu-title"><span>Ansicht auswählen</span><button data-close-menu aria-label="Schließen"><img class="premium-close-icon" src="${this._asset('close-premium')}" alt=""></button></div>${(()=>{this._menuView=menuViewChoices(viewChoices(),!!proState(this).active,this._viewChoice||this._preset);return '';})()}${this._menuView.choices.map(([id,v],i)=>(i===0?'<h3 class="view-family">'+this._menuView.family+'</h3>':'')+`<button class="choice view-choice ${id===(this._viewChoice||this._preset)?'active':''}" data-view-choice="${id}" aria-pressed="${id===(this._viewChoice||this._preset)}"><ha-icon icon="mdi:${v.icon}"></ha-icon><span>${v.name}<small>${v.edition}</small></span><span>${id===(this._viewChoice||this._preset)?'●':'○'}</span></button>`).join('')}${(()=>{const a=DWD_OVERVIEW===(this._viewChoice||this._preset);if(!this._menuView.dwdExtras&&!a)return '';return `<button class="choice view-choice ${a?'active':''}" data-view-choice="${DWD_OVERVIEW}" aria-pressed="${a}"><ha-icon icon="mdi:${DWD_OVERVIEW_VIEW.icon}"></ha-icon><span>${DWD_OVERVIEW_VIEW.name}<small>Referenzmessungen & Warnstatus</small></span><span>${a?'●':'○'}</span></button>`;})()}${this._menuView.dwdExtras?'<h3 class="view-family">Fachkarten · DWD</h3><button class="choice view-choice" data-fachkarte="region"><ha-icon icon="mdi:map-legend"></ha-icon><span>Regionale Wetterlage<small>Karte, Warnungen & Zusammenfassung</small></span><span>›</span></button><button class="choice view-choice" data-fachkarte="road"><ha-icon icon="mdi:road-variant"></ha-icon><span>Straßenverhältnisse<small>Fahrbahnmodell & Messstellen</small></span><span>›</span></button><button class="choice view-choice" data-fachkarte="ice"><ha-icon icon="mdi:snowflake-alert"></ha-icon><span>Glätteentwicklung<small>Warnung, Modell & lokale Evidenz</small></span><span>›</span></button><button class="choice view-choice" data-fachkarte="precip"><ha-icon icon="mdi:weather-pouring"></ha-icon><span>Niederschlagsentwicklung<small>Standortprognose</small></span><span>›</span></button><button class="choice view-choice" data-road-view><ha-icon icon="mdi:table"></ha-icon><span>Straßenwetter · Rohwerte<small>Messungen & Fahrbahnprognose</small></span><span>›</span></button>':''}`;m.querySelector('.menubox').insertAdjacentHTML('beforeend',warningCenterMenu(this));if(!m.open)m.showModal();m.querySelector('.active')?.focus();}

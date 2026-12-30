@@ -1,3 +1,11 @@
+**V3.9.6 DEV · One-Pager auf iPads (30.12.2026).** `frontend/weather-station-premium.js`: `_syncOneZoom()` am Ende von `_syncAdaptive()`, Konstanten `ONE_ZOOM_MIN=.78`, `ONE_ZOOM_WIDTH=700`; CSS `.shell[data-one-zoom=true]>header|.overview{zoom:var(--one-zoom)}`. Während verkleinert wird, bleibt das Einpassen (`oneFit`) aus.
+
+Prüfen: `python3 tools/build-demo.py` dann `python3 frontend/tests/test-v396-onepager-ipad.py [Bilder]` · echtes HA `python frontend/tests/ha-onepager-v396.py --pme <PME mit dist/>`.
+
+Rückfall 3.9.5 `6db0ab8`.
+
+---
+
 **V3.9.5 DEV · Himmelsoptionen (30.12.2026).** `frontend/map-engine.js`: `SKY_OPTIONS`, `readSky()`/`saveSky()`, `skyScene()`, `applySky()` (nach Mount), `chooseSky()`; Einstellung `skyMarkup()` in `mapEngineSetting()`, Klick über `data-aie-map-sky`/`data-sky-value`.
 
 Prüfen: `node --test frontend/tests/test-v395-sky-options.mjs` · echtes HA `python frontend/tests/ha-sky-v395.py --pme <PME mit dist/> --shots …`.

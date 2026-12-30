@@ -1,3 +1,13 @@
+## 3.9.6 – 2026-12-30 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.5 (`6db0ab8`).
+- **One-Pager passt auf iPads ohne Scrollen.** Gemessen ragte er vorher je nach Modell 63–235 px (hoch) bzw. 69–160 px (quer) über den Bildschirm; nur das iPad Pro 13" quer passte.
+  - Wenn das vorhandene Einpassen nicht reicht, werden Kopf und Instrumente gemeinsam gleichmäßig verkleinert (CSS `zoom`, neu umbrochen, keine Information entfällt), höchstens auf 78 %. Reicht auch das nicht, bleibt der Rest wie bisher scrollbar.
+  - Nur ab 700 px Kartenbreite (Tablets, Desktop) und mit `one_pager.fit_screen` (Vorgabe an). Telefone unverändert; Detailansicht, Dialoge und Karten werden nicht verkleinert.
+  - Schrittweise Annäherung mit Sperre gegen Hin- und Herspringen; neu bewertet bei Größen- oder Ausrichtungswechsel.
+- Gemessene Verkleinerung (Chromium, HA-Kopfzeile abgezogen): iPad mini 0,81 · iPad 11" 0,92 hoch / 0,88 quer · iPad Pro 11" 0,94 / 0,91 · iPad Pro 13" 0,90 hoch, quer unverändert.
+- `frontend/beispiel.yaml`: `fit_screen` beschreibt das Verhalten. Keine neue YAML-Option.
+- Prüfungen: `test-v396-onepager-ipad.py` (Demo, 14 Prüfungen) und `ha-onepager-v396.py` (echtes HA, Dashboard und Seitenleisten-Panel, ohne Stationssensoren). Safari/WebKit und die Companion-App auf dem iPad prüft Christian. ([Prüfbericht](docs/V3.9.6-ONEPAGER-IPAD/PRUEFBERICHT.md))
+
 ## 3.9.5 – 2026-12-30 · DEV
 Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.4 (`b77e074`).
 - **Himmel der Premiumkarte einzeln schaltbar** (Einstellungen → Kartenengine, unter „Gelände“):

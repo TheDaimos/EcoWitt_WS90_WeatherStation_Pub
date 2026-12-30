@@ -1,3 +1,4 @@
+# V3.9.6 DEV · Keine neue YAML-Option. one_pager.fit_screen (Vorgabe true) passt den One-Pager jetzt auch auf iPads ohne Scrollen ein (gleichmäßig verkleinert, höchstens auf 78 %).
 # V3.9.5 DEV · Keine neue YAML-Option. Neu: Himmel der Premiumkarte in den Einstellungen einzeln schaltbar – „Sonne und Mond“ (Automatisch · Immer · Aus), „Sterne“ (Sternbilder · Nur Sterne · Aus) und „Funkeln“ (An · Aus); je Browser gespeichert.
 # V3.9.4 DEV · Keine neue YAML-Option. Neu: Kartengröße Normal · Groß · Vollbild direkt auf der Karte (Normal/Groß je Browser gespeichert) und echtes Himmelslicht der Premium Map Engine.
 # V3.9.3 DEV · Keine neue YAML-Option. Neu ist die Einstellung „Gelände“ (Aus · Schattierung · Schattierung und 3D) der Premium Map Engine; sie wird je Browser in den Einstellungen gespeichert wie der Kartenstil, nicht in YAML.
@@ -374,6 +375,9 @@ one_pager:
   # false = feste Querformat-Logik, schmale Karten bleiben responsiv.
   auto_orientation: true
   # true = bei geringer verfügbarer Höhe kompakter darstellen (Standard).
+  #        Ab 700 px Kartenbreite (Tablets wie iPad, Desktop) wird der One-Pager zusätzlich
+  #        gleichmäßig verkleinert, bis er ohne Scrollen auf den Bildschirm passt – höchstens
+  #        auf 78 %; reicht das nicht, bleibt der Rest scrollbar. Telefone bleiben unverändert.
   # false = normale Größen; bei Platzmangel in beiden Modi Scrollen erlaubt.
   fit_screen: true
   # true = kompakte Verlaufsdiagramme anzeigen; false = nur Live-Messwerte.
