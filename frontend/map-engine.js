@@ -7,11 +7,11 @@
 import {mountDwdMap,updateDwdMap,destroyDwdMap,refreshDwdRadar,setDwdMapStyle,readMapStyle,normalizeMapStyle,mapFeatures,radarFromResolution,radarSmooth,destination,MAP_STYLES,MAPLIBRE_VERSION,dwdMapCSS} from './dwd-map.js?v=3.9.1';
 import {resolveRadarMosaic,resolveLatest,dwdWarningSnapshot,updateOptionalRouter,updateDwdWarnings,stationRing,precipitationMotion,riverGauges,locationContext} from './pro-diagnostics.js?v=3.9.8';
 import {parseOperaProtocolUrl,haAccessToken} from './radar-opera.js?v=3.8.62';
-import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.9.9';
+import {stageThresholds,clampRadius} from './dwd-messages.js?v=3.9.10';
 import {proSettings} from './configuration-model.js?v=3.0.11';
 import {warningHazard} from './hazards.js?v=3.8.62';
 
-export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.9',PME_PROFILE='WSP-DEV';
+export const PME_DOMAIN='premium_map_engine',PME_CLIENT='/premium_map_engine/client.js',APP_ID='weather_station_premium',APP_VERSION='3.9.10',PME_PROFILE='WSP-DEV';
 /* Erprobung Schritt für Schritt: nur diese Ansichten dürfen PME benutzen. Warnungscenter und Vorschaubilder bleiben intern. */
 export const PME_VIEWS=Object.freeze({dwd:'DWD-Karte'});
 const WISH_KEY='wsp.map.engine.v1',RADAR_KEY='wsp.dwd.map.radar.v1';
@@ -313,8 +313,9 @@ export function mosaicFromTile(r){
 /* Radarkacheln nach GewitterRadar-Vorbild (3.9.9): Die Premium Map Engine bricht bei jedem neuen Kachelplan alle
    laufenden Ladevorgänge ab. Hier laufen sie gemeinsam weiter und landen im Vorrat, damit der nächste Plan sie
    übernimmt. Höchstens 6 gleichzeitig, 15 s Zeitlimit, zwei Wiederholungen bei Netz- und Serverfehlern.
-   Die Adressen enthalten die Radarzeit, ein Treffer ist deshalb immer dasselbe Bild. */
-export function makeTileStore({get,parallel=6,keep=240,timeout=15000,delays=[1500,4000],wait=(ms)=>new Promise((r)=>setTimeout(r,ms))}={}){
+   3.9.10: Die DWD-Adressen enthalten KEINE Radarzeit. Schlüssel ist deshalb Adresse plus Radarzeit (sofern die Engine sie
+   mitgibt), und kein Bild ist älter als 5 Minuten. Bisher blieben alte oder leere DWD-Kacheln über neue Radarbilder hinweg stehen. */
+export function makeTileStore({get,parallel=6,keep=240,timeout=15000,delays=[1500,4000],wait=(ms)=>new Promise((r)=>setTimeout(r,ms)),maxAge=300000,clock=()=>Date.now()}={}){
  const store=new Map(),queue=[];let active=0;
  const pump=()=>{while(active<parallel&&queue.length){const q=queue.shift();if(q.e.users>0){active++;q.go();}else{store.get(q.url)===q.e&&store.delete(q.url);q.e.reject(abortError());}}};
  const slot=(url,e)=>new Promise((go)=>{queue.push({url,e,go});pump();});
@@ -323,21 +324,23 @@ export function makeTileStore({get,parallel=6,keep=240,timeout=15000,delays=[150
   for(let n=0;;n++){
    await slot(url,e);
    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
-   try{return await get(url,ctrl.signal);}
+   try{return await get(e.url??url,ctrl.signal);}
    catch(err){if(n>=delays.length||!transient(err))throw err;}
    finally{clearTimeout(timer);active--;pump();}
    await wait(delays[n]);
   }
  }
- function load(url,signal){
-  let e=store.get(url);
+ function load(url,signal,frame=null){
+  const key=url+'#'+(frame??'');
+  let e=store.get(key);
+  if(e&&e.at!=null&&clock()-e.at>maxAge){store.delete(key);e=undefined;}
   if(!e){
-   e={users:1,reject:null};
-   e.job=new Promise((res,rej)=>{e.reject=rej;run(url,e).then(res,rej);});
-   e.job.catch(()=>{if(store.get(url)===e)store.delete(url);});
-   store.set(url,e);
+   e={users:1,reject:null,url};
+   e.job=new Promise((res,rej)=>{e.reject=rej;run(key,e).then((v)=>{e.at=clock();res(v);},rej);});
+   e.job.catch(()=>{if(store.get(key)===e)store.delete(key);});
+   store.set(key,e);
    if(store.size>keep)store.delete(store.keys().next().value);
-  }else{store.delete(url);store.set(url,e);e.users++;}
+  }else{store.delete(key);store.set(key,e);e.users++;}
   return new Promise((res,rej)=>{
    const leave=()=>{e.users=Math.max(0,e.users-1);rej(abortError());};
    if(signal?.aborted)return leave();
@@ -349,7 +352,7 @@ export function makeTileStore({get,parallel=6,keep=240,timeout=15000,delays=[150
 }
 function abortError(){const e=new Error('aborted');e.name='AbortError';return e;}
 let tiles=null;
-function loadTile(c,url,{signal}={}){
+function loadTile(c,url,{signal,frame}={}){
  tiles??=makeTileStore({get:async(u,sig)=>{
   const own=parseOperaProtocolUrl('wsp-radar-opera://-|'+u);let headers={Accept:'image/png'};
   if(own){const token=await haAccessToken(hassOf(tiles.c));if(!token)throw new Error('missing_opera_tile_authorization');headers.Authorization='Bearer '+token;}
@@ -357,7 +360,7 @@ function loadTile(c,url,{signal}={}){
   const r=await fetch(u,{signal:sig,credentials:'omit',redirect:own?'error':'follow',headers});if(!r.ok)throw new Error('tile_http_'+r.status);return r.blob();
  }});
  tiles.c=c;
- return tiles.load(url,signal);
+ return tiles.load(url,signal,frame);
 }
 
 /* ---------- Ansicht: eine Sitzung je Karte (c) ---------- */

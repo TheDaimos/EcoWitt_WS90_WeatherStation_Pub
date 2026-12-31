@@ -1,3 +1,7 @@
+**V3.9.10 DEV · DWD-Radar blieb leer (31.12.2026).** `frontend/map-engine.js` `makeTileStore`: Schlüssel Adresse + `frame` (Radarzeit von der Engine), `maxAge` 5 min, geladen wird `e.url`; `loadTile` reicht `frame` durch. Rückfall 3.9.9.
+
+---
+
 **V3.9.9 DEV · Radar vollständig, Fahrbahnzustand antippbar, Kartenwerkzeuge (30.12.2026).** `frontend/map-engine.js`: `radarArea()`, `radarAreaCovers()` und `refreshPmeRadar` (Rand 3 × 3, neue Anfrage nur bei Verlassen, anderer Kachel-Zoomstufe oder nach 5 min, Fehlversuch nach 45 s); Abschnitt „Kartenwerkzeuge“ (`makeTool`, `toolPlacement`, `readToolPositions`, Speicher `wsp.dwd.map.tools.v1`), `paintRadarTool`, Präzise/Weich nicht mehr in der Fußzeile; Vollbild-CSS mit `wsp-credits-open`; `makeTileStore` (gemeinsamer Kachelvorrat, 6 parallel, 2 Wiederholungen) hinter `loadTile`. `frontend/fachkarten.js`: `kpiMarkup` (Kennzahl mit `details` als `<details>`), `roadStationDetails`. `frontend/dwd-messages.js` `roadInputs`: Rückgriff auf `sensor.wetterstation_fahrbahnzustand`.`messstellen`. `road.py`: Attribut `messstellen` erweitert, `observed_at` je Messstelle.
 
 Rückfall 3.9.8 `382fd1a`.

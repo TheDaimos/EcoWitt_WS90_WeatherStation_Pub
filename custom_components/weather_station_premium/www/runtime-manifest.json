@@ -1,5 +1,5 @@
 {
-  "frontend_version": "3.9.9",
+  "frontend_version": "3.9.10",
   "meteorological_reference_version": "2.4.0",
   "sunrise_context_version": "3.0.8",
   "source_of_truth": "frontend/",
@@ -18,8 +18,8 @@
       "bytes": 38653
     },
     "aie.js": {
-      "sha256": "6d70bcc4a4579d98ad319824af95a5229e34c9451ce0358ee70b9358ec0ff9b2",
-      "bytes": 85489
+      "sha256": "f7a5bd8d2dcd4eaa36c5f671b7192bfb9c647c4daff3cd72a2fd5058d9f41715",
+      "bytes": 85490
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0",
@@ -918,12 +918,12 @@
       "bytes": 27942
     },
     "dwd-map.js": {
-      "sha256": "b6ba9d8b802a70de368666dd4b55e6ab569b81b2b987cdcaa3ee6bbecd50ce9f",
-      "bytes": 35500
+      "sha256": "111664d4a9cfe78e2ed49300247ecd7711cdd12ecacb8e78f5c48f6d8edbe237",
+      "bytes": 35501
     },
     "dwd-messages.js": {
-      "sha256": "aabb2c51dec265de281faefb537cac77c4220d89fa41df6c828dbc3f17a0eae6",
-      "bytes": 32022
+      "sha256": "407983628134cf10f84f2c3994aa2f1ddeeedc2963e22161501b7cb5fda4dda9",
+      "bytes": 32023
     },
     "dwd-overview.js": {
       "sha256": "10ddff6a7df44dcf837242ad33e6e718bae93baacb376e0d280b0b0afd2f0e79",
@@ -934,8 +934,8 @@
       "bytes": 10221
     },
     "fachkarten.js": {
-      "sha256": "d1c23faf23f61a185646a31de6a6c4e24a9825b106e7a1e0cd19439e7a6d6adf",
-      "bytes": 49895
+      "sha256": "21d44bf7f08ba19e1b8ea701ea75503877f1a819bac150438acc74f6eda1b19e",
+      "bytes": 49899
     },
     "fireworks/calendar.js": {
       "sha256": "9281cd45a0a378889aa8f2d1098ee3c35e89d5b76e6141efd7faafd8100653b4",
@@ -1042,8 +1042,8 @@
       "bytes": 8106
     },
     "map-engine.js": {
-      "sha256": "08d7e9ff0a0cc7d1950f768b22395259502c390ed14a76697069e3ae9359bf9b",
-      "bytes": 65959
+      "sha256": "bb0f0b7e3d7715040f1f11eba16dfd6424f5cf3f8694854cc5ea819c492f95d4",
+      "bytes": 66326
     },
     "menu-elegance.js": {
       "sha256": "d930ce228009cb8814d4509c1c991ddd1c30b4f1057cb6a37ba527b86e9415fd",
@@ -1150,8 +1150,8 @@
       "bytes": 1515
     },
     "warning-center.js": {
-      "sha256": "4ea761dce03f1e39ca83a1ba4c56aa687822e528cf6093e87cbee94bbf85d09a",
-      "bytes": 20784
+      "sha256": "d872a48dba48ddcc99862889db98a0d451d824077411acdb33982cf226ef5bc8",
+      "bytes": 20786
     },
     "weather-artwork.js": {
       "sha256": "d534ec068a18005f017004cc6467a70d422b339e981a7c7570fcd1fe6a44ddcb",
@@ -1186,8 +1186,8 @@
       "bytes": 75967
     },
     "weather-station-premium.js": {
-      "sha256": "63117adae5e0c62512543015269fe7a0acb169ba6d5a79c22b9b83637ef4b919",
-      "bytes": 195312
+      "sha256": "de58868a60e19cd2978fb6fbd214423c06231d34965461eee8f15b2451d7f1f8",
+      "bytes": 195317
     },
     "weather-words.js": {
       "sha256": "f1c8e1ff9c1f7b4fd71513fe64037640735cf757175d7e8bf032af99690602eb",

@@ -45,7 +45,7 @@ test('tapping the road condition shows every station with its values and the own
 });
 
 test('3.9.9 Kachelvorrat: Abbruch durch neuen Plan verwirft keinen Download, Wiederholung, Grenze', async () => {
-  const { makeTileStore } = await import('../map-engine.js?v=3.9.9');
+  const { makeTileStore } = await import('../map-engine.js?v=3.9.10');
   const calls = []; const pending = new Map();
   const get = (url) => { calls.push(url); return new Promise((res, rej) => pending.set(url, { res, rej })); };
   const store = makeTileStore({ get, parallel: 2, wait: async () => {} });
@@ -73,4 +73,15 @@ test('3.9.9 Kachelvorrat: Abbruch durch neuen Plan verwirft keinen Download, Wie
   const c2 = new AbortController(); const e = store.load('e', c2.signal); c2.abort(); await assert.rejects(e);
   pending.get('d').res('d'); pending.get('b').res('b'); await tick(); await tick();
   assert.ok(!calls.includes('e'), 'verwaiste Kachel wird nicht geladen');
+});
+
+test('3.9.10 Kachelvorrat: neues Radarbild trotz gleicher Adresse, kein Bild älter als 5 min', async () => {
+  const { makeTileStore } = await import('../map-engine.js?v=3.9.10');
+  let now = 0; const calls = [];
+  const store = makeTileStore({ get: async (u) => { calls.push(u); return 'bild' + calls.length; }, wait: async () => {}, clock: () => now, maxAge: 1000 });
+  assert.equal(await store.load('https://dwd/x', undefined, '00:25'), 'bild1');
+  assert.equal(await store.load('https://dwd/x', undefined, '00:25'), 'bild1', 'gleiches Radarbild aus dem Vorrat');
+  assert.equal(await store.load('https://dwd/x', undefined, '00:30'), 'bild2', 'neues Radarbild, gleiche Adresse: neu laden');
+  assert.deepEqual(calls, ['https://dwd/x', 'https://dwd/x'], 'geladen wird immer die Adresse');
+  now = 1500; assert.equal(await store.load('https://dwd/x', undefined, '00:30'), 'bild3', 'nach maxAge neu laden');
 });

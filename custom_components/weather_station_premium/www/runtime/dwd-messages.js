@@ -4,7 +4,7 @@
    (nächster Blitz im 20-Minuten-Fenster). Meldungen nur bei echter Änderung, mit Hysterese,
    nur für die laufende Kartensitzung (keine Wetterdaten im Browser-Speicher). */
 
-import {localEvidence,combineRoadStations} from './dwd-road.js?v=3.9.9';
+import {localEvidence,combineRoadStations} from './dwd-road.js?v=3.9.10';
 import {warningPeriod,officialLevel} from './warning-assessment.js?v=3.8.62';
 import {warningHazard} from './hazards.js?v=3.8.62';
 

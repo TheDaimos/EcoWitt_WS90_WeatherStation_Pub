@@ -1,3 +1,9 @@
+## 3.9.10 – 2026-12-31 · DEV
+Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.9. Befund Christian 31.12.2026, 01:26 (Bilder vom Telefon).
+- **Behoben: DWD-Radar blieb nach einiger Zeit leer**, nur OPERA rund um Deutschland war zu sehen. Ursache in 3.9.9: Der Kachelvorrat sortierte nach der Kacheladresse in der Annahme, sie enthalte die Radarzeit. Die DWD-Adressen enthalten keine Zeit, deshalb blieben alte oder leere DWD-Kacheln über neue Radarbilder hinweg stehen. Jetzt gilt Adresse plus Radarzeit (die Premium Map Engine ab 0.10.7 gibt sie mit), und kein Bild ist älter als 5 Minuten, auch mit älterer Engine. Derselbe Fehler steckte in der Premium Map Engine 0.10.5/0.10.6 und ist dort ebenfalls behoben (0.10.7).
+- Tests: `frontend/tests/test-v399-radar-road-tools.mjs` um einen Fall ergänzt (neues Radarbild bei gleicher Adresse, Altern nach 5 Minuten). Node 300 bestanden / 15 wie vorher; Python 100 bestanden.
+- Rückfall 3.9.9.
+
 ## 3.9.9 – 2026-12-30 · DEV
 Christian Köhler · Weather Station Premium. Linie `WSP-3.9.xx` auf Grundlage 3.9.8 (`382fd1a`). Befunde Christian 30.12. (18:26–18:28).
 - **Niederschlagsradar lädt vollständig:**

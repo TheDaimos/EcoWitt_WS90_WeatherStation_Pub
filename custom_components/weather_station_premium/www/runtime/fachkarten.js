@@ -7,11 +7,11 @@ import {forecastHazards,floodWarnings,FLOOD_CAPABILITY,uvHazard,POLLEN_CAPS,poll
 import {stationSeries,precipitationNowcast,precipitationMotion,stationRing,resolveHazardFeed,resolveLatest,riverGauges,refreshRoadWeather,roadWeatherSnapshot,dwdWarningSnapshot,forgetProDiagnosticParent,locationContext,updateDwdWarnings} from './pro-diagnostics.js?v=3.9.8';
 import {motionSummary} from './precip-motion.js?v=3.8.62';
 import {stationLabel} from './dwd-map.js?v=3.9.1';
-import {mountMap,destroyMap} from './map-engine.js?v=3.9.9';
-import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.9.9';
+import {mountMap,destroyMap} from './map-engine.js?v=3.9.10';
+import {currentLightning,RADIUS_DEFAULT,aieLocal} from './dwd-messages.js?v=3.9.10';
 import {proSettings} from './configuration-model.js?v=3.0.11';
-import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.9.9';
-import {roadInputs} from './dwd-messages.js?v=3.9.9';
+import {assessRoad,FORECAST_CODES,CONDITION_LABELS,localEvidence} from './dwd-road.js?v=3.9.10';
+import {roadInputs} from './dwd-messages.js?v=3.9.10';
 
 export const FACHKARTEN=Object.freeze({region:'Regionale Wetterlage',road:'Straßenverhältnisse',ice:'Glätteentwicklung',precip:'Niederschlagsentwicklung'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
